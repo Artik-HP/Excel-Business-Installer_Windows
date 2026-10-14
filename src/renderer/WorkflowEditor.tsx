@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { exportReports } from "../shared/primitives";
+import { integrationIds } from "../shared/integrations";
 import {
   compareOps,
   stepKinds,
@@ -50,6 +51,8 @@ const blankStep = (kind: StepKind, d: Defaults): Step => {
       return { ...base, kind, metric: "lowStockCount", op: ">", value: 0 };
     case "notify":
       return { ...base, kind, message: "", level: "info" };
+    case "send":
+      return { ...base, kind, channel: "telegram", message: "", level: "info" };
   }
 };
 const blankTrigger = (kind: Trigger["kind"]): Trigger => {
@@ -653,6 +656,50 @@ function StepCard({
             </select>
           </Field>
           <p className="footnote">{t("wfMessageHint")}</p>
+        </>
+      )}
+
+      {step.kind === "send" && (
+        <>
+          <div className="form-grid">
+            <Field label={t("wfChannel")}>
+              <select
+                value={step.channel}
+                onChange={(e) =>
+                  onChange({ channel: e.target.value as "telegram" | "webhook" })
+                }
+              >
+                {integrationIds.map((c) => (
+                  <option key={c} value={c}>
+                    {t(`wfChannel_${c}` as Key)}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label={t("wfLevel")}>
+              <select
+                value={step.level}
+                onChange={(e) =>
+                  onChange({ level: e.target.value as "info" | "warn" | "error" })
+                }
+              >
+                <option value="info">{t("wfLevel_info")}</option>
+                <option value="warn">{t("wfLevel_warn")}</option>
+                <option value="error">{t("wfLevel_error")}</option>
+              </select>
+            </Field>
+          </div>
+          <Field label={t("wfMessage")}>
+            <textarea
+              rows={2}
+              maxLength={1000}
+              value={step.message}
+              onChange={(e) => onChange({ message: e.target.value })}
+            />
+          </Field>
+          <p className="footnote">
+            {t("wfMessageHint")}. {t("wfSendHint")}
+          </p>
         </>
       )}
 

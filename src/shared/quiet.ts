@@ -63,4 +63,6 @@ export const quietActions: ReadonlySet<Action> = new Set<Action>([
   "workflowFolders",
   "notifications",
   "automationStatus",
+  "integrations",
+  "integrationTest",
 ]);

@@ -15,6 +15,8 @@ const ru = {
   cond_false:
     "Условие не выполнено: {metric} = {actual}, нужно {op} {value}; сценарий остановлен",
   notified: "Уведомление создано",
+  sent: "Отправлено во внешний сервис: {channel}",
+  send_unavailable: "Отправка во внешние сервисы сейчас недоступна",
   retry: "Ошибка: {error}. Повтор {attempt} из {retries} через {seconds} с",
   awaiting: "Ожидает подтверждения",
   approved: "Подтверждено",
@@ -63,6 +65,8 @@ const uk: Record<WfKey, string> = {
   cond_false:
     "Умову не виконано: {metric} = {actual}, потрібно {op} {value}; сценарій зупинено",
   notified: "Сповіщення створено",
+  sent: "Надіслано у зовнішній сервіс: {channel}",
+  send_unavailable: "Надсилання у зовнішні сервіси зараз недоступне",
   retry: "Помилка: {error}. Повтор {attempt} з {retries} через {seconds} с",
   awaiting: "Очікує підтвердження",
   approved: "Підтверджено",
@@ -110,6 +114,8 @@ const en: Record<WfKey, string> = {
   cond_false:
     "Condition not met: {metric} = {actual}, need {op} {value}; the workflow stopped",
   notified: "Notification created",
+  sent: "Sent to an external service: {channel}",
+  send_unavailable: "Sending to external services is unavailable right now",
   retry: "Error: {error}. Retry {attempt} of {retries} in {seconds} s",
   awaiting: "Waiting for approval",
   approved: "Approved",

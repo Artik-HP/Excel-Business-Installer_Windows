@@ -29,6 +29,7 @@ import {
   Tags,
   FileText,
   Workflow,
+  Plug,
 } from "lucide-react";
 import type {
   Action,
@@ -50,6 +51,7 @@ import { PricelistsPage } from "./Pricelists";
 import { AnalyticsPage } from "./Analytics";
 import { DocumentsPage } from "./Documents";
 import { AutomationPage } from "./Automation";
+import { IntegrationsPage } from "./Integrations";
 import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
@@ -70,6 +72,7 @@ const nav = [
   ["reports", Files],
   ["documents", FileText],
   ["automation", Workflow],
+  ["integrations", Plug],
   ["history", History],
   ["assistant", Sparkles],
   ["settings", Settings],
@@ -286,6 +289,9 @@ export function App() {
       break;
     case "automation":
       content = <AutomationPage key={String(data.demo)} />;
+      break;
+    case "integrations":
+      content = <IntegrationsPage />;
       break;
     case "products":
       content = (

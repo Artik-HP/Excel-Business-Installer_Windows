@@ -2,6 +2,7 @@ import { parentPort, workerData } from "node:worker_threads";
 import { Service } from "./service.js";
 import { POLL_MS } from "./workflow/timing.js";
 import type { Action } from "../shared/contracts.js";
+import type { SendResult } from "../shared/integrations.js";
 
 const port = parentPort!;
 const service = new Service(workerData.directory);
@@ -20,21 +21,30 @@ function exec<T>(fn: () => Promise<T> | T): Promise<T> {
   return result;
 }
 
-// Запросы к main: печать страницы в PDF выполняет Chromium, которого в worker нет.
+// Запросы к main: печать в PDF выполняет Chromium, а токены внешних сервисов есть только у main.
 let hostId = 0;
 const hostPending = new Map<
   number,
-  { resolve: () => void; reject: (e: Error) => void }
+  { resolve: (value?: unknown) => void; reject: (e: Error) => void }
 >();
+const hostCall = <T>(payload: Record<string, unknown>) =>
+  new Promise<T>((resolve, reject) => {
+    const id = ++hostId;
+    hostPending.set(id, {
+      resolve: resolve as (value?: unknown) => void,
+      reject,
+    });
+    port.postMessage({ host: { id, ...payload } });
+  });
 service.host = {
   exec,
   event: (event) => port.postMessage({ event }),
-  pdf: (html, file) =>
-    new Promise<void>((resolve, reject) => {
-      const id = ++hostId;
-      hostPending.set(id, { resolve, reject });
-      port.postMessage({ host: { id, op: "pdf", html, file } });
-    }),
+  pdf: (html, file) => hostCall<void>({ op: "pdf", html, file }),
+  send: (channel, message) =>
+    hostCall<SendResult>({ op: "send", channel, message }),
+  // Без ответа: сбой внешнего сервиса не должен задерживать автоматизацию.
+  mirror: (message) =>
+    port.postMessage({ host: { id: 0, op: "mirror", message } }),
 };
 
 // Автоматизация: регулярно (раз в 15 секунд) проверяются расписания, папки и очередь запусков.
@@ -56,13 +66,17 @@ type Request = {
 };
 port.on(
   "message",
-  (message: Request | { hostResult: { id: number; error?: string } }) => {
+  (
+    message:
+      | Request
+      | { hostResult: { id: number; error?: string; result?: unknown } },
+  ) => {
     if ("hostResult" in message) {
       const waiting = hostPending.get(message.hostResult.id);
       hostPending.delete(message.hostResult.id);
       if (message.hostResult.error)
         waiting?.reject(new Error(message.hostResult.error));
-      else waiting?.resolve();
+      else waiting?.resolve(message.hostResult.result);
       return;
     }
     if (message.action === "cancel") {

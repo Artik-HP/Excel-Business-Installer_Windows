@@ -310,6 +310,21 @@ function notifyStep(step: Of<"notify">, env: StepEnv): StepResult {
   return { message: wfText(env.lang, "notified") };
 }
 
+const CHANNEL = { telegram: "Telegram", webhook: "Webhook" } as const;
+async function sendStep(step: Of<"send">, env: StepEnv): Promise<StepResult> {
+  const host = env.svc.host;
+  if (!host.send) throw new Error(wfText(env.lang, "send_unavailable"));
+  const result = await host.send(step.channel, {
+    level: step.level,
+    title: env.workflow,
+    body: template(step.message, env),
+  });
+  if (!result.ok) throw new Error(result.message);
+  return {
+    message: wfText(env.lang, "sent", { channel: CHANNEL[step.channel] }),
+  };
+}
+
 /** Выполняет один шаг. Ошибка шага — исключение: повторы и остановку запуска решает движок. */
 export async function runStep(step: Step, env: StepEnv): Promise<StepResult> {
   switch (step.kind) {
@@ -327,6 +342,8 @@ export async function runStep(step: Step, env: StepEnv): Promise<StepResult> {
       return conditionStep(step, env);
     case "notify":
       return notifyStep(step, env);
+    case "send":
+      return sendStep(step, env);
   }
 }
 

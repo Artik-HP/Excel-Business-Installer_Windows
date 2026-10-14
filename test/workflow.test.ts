@@ -1419,6 +1419,137 @@ describe("Notifications", () => {
   });
 });
 
+describe("External services", () => {
+  const sendStep = (over: Record<string, unknown> = {}) =>
+    step("send", {
+      channel: "telegram",
+      message: "Файл {fileName}, сценарий {workflow}",
+      ...over,
+    });
+
+  it("sends the message through the host with the workflow name as the title", async () => {
+    const c = setup();
+    const sent: unknown[] = [];
+    c.svc.host = {
+      ...localHost,
+      send: async (channel, message) => {
+        sent.push({ channel, message });
+        return { ok: true, message: "ок" };
+      },
+    };
+    const { detail } = await runNow(
+      c,
+      define({
+        name: "Отправка",
+        steps: [sendStep({ level: "warn" }), sendStep({ channel: "webhook" })],
+      }),
+    );
+    expect(detail.status).toBe("done");
+    expect(sent).toEqual([
+      {
+        channel: "telegram",
+        message: {
+          level: "warn",
+          title: "Отправка",
+          body: "Файл {fileName}, сценарий Отправка",
+        },
+      },
+      {
+        channel: "webhook",
+        message: {
+          level: "info",
+          title: "Отправка",
+          body: "Файл {fileName}, сценарий Отправка",
+        },
+      },
+    ]);
+    expect(detail.log[0].message).toBe(
+      "Отправлено во внешний сервис: Telegram",
+    );
+    expect(detail.log[1].message).toBe(
+      "Отправлено во внешний сервис: Webhook",
+    );
+  });
+
+  it("fails the step with the reason from the service and retries it", async () => {
+    const c = setup();
+    let calls = 0;
+    c.svc.host = {
+      ...localHost,
+      send: async () => {
+        calls++;
+        return calls < 2
+          ? { ok: false, message: "Сервер отклонил токен или доступ" }
+          : { ok: true, message: "ок" };
+      },
+    };
+    const wf = c.engine.save(
+      undefined,
+      define({ steps: [sendStep({ retries: 1, retryDelaySec: 5 })] }),
+    );
+    const run = c.engine.run(wf.id);
+    await c.engine.settle();
+    expect(c.engine.detail(run.id).status).toBe("queued");
+    expect(c.engine.detail(run.id).log[0].message).toContain(
+      "Сервер отклонил токен или доступ",
+    );
+    await tick(c, 6 * SECOND);
+    expect(c.engine.detail(run.id).status).toBe("done");
+    expect(calls).toBe(2);
+    // без повторов ошибка завершает запуск и сообщает о себе
+    c.svc.host = {
+      ...localHost,
+      send: async () => ({ ok: false, message: "Токен бота не задан" }),
+    };
+    const failed = await runNow(c, define({ name: "Без повторов", steps: [sendStep()] }));
+    expect(failed.detail.status).toBe("failed");
+    expect(failed.detail.error).toBe("Токен бота не задан");
+  });
+
+  it("explains when sending is not available at all", async () => {
+    const c = setup();
+    const { detail } = await runNow(c, define({ steps: [sendStep()] }));
+    expect(detail.status).toBe("failed");
+    expect(detail.error).toBe("Отправка во внешние сервисы сейчас недоступна");
+  });
+
+  it("copies every notification to the mirror, once and with the same text", async () => {
+    const c = setup();
+    const copies: unknown[] = [];
+    c.svc.host = { ...localHost, mirror: (m) => copies.push(m) };
+    await runNow(c, define({ name: "Копия", steps: [notify("Привет")] }));
+    expect(copies).toEqual([
+      { level: "info", title: "Копия", body: "Привет" },
+    ]);
+    // ошибка сценария тоже становится уведомлением и тоже копируется
+    copies.length = 0;
+    await runNow(
+      c,
+      define({ name: "Сломан", steps: [sendStep()] }),
+    );
+    expect(copies).toHaveLength(1);
+    expect(copies[0]).toMatchObject({
+      level: "error",
+      title: "Сценарий «Сломан» не выполнен",
+    });
+  });
+
+  it("validates the step definition", () => {
+    const parse = (over: Record<string, unknown>) =>
+      workflowDef.safeParse({
+        name: "Т",
+        enabled: false,
+        trigger: { kind: "manual" },
+        steps: [{ id: randomUUID(), kind: "send", message: "м", channel: "telegram", ...over }],
+      });
+    expect(parse({}).success).toBe(true);
+    expect(parse({ channel: "email" }).success).toBe(false);
+    expect(parse({ message: "" }).success).toBe(false);
+    expect(parse({ message: "я".repeat(1001) }).success).toBe(false);
+    expect(parse({ level: "debug" }).success).toBe(false);
+  });
+});
+
 describe("Cleaning old records", () => {
   it("removes old finished runs beyond the newest two hundred", async () => {
     const c = setup();

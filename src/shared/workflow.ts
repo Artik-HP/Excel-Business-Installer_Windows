@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { id, exportReports } from "./primitives.js";
+import { integrationIds } from "./integrations.js";
 
 // Автоматизация: сценарии «когда → что делать». Шаги берутся только из фиксированного набора:
 // произвольных команд, скриптов и путей нет. Папки выбираются системным диалогом и хранятся
@@ -124,6 +125,14 @@ export const stepSchema = z.discriminatedUnion("kind", [
     message: z.string().trim().min(1).max(300),
     level: z.enum(["info", "warn"]).default("info"),
   }),
+  /** Сообщение во внешний сервис (Telegram, веб-хук): нужна включённая интеграция. */
+  z.object({
+    ...base,
+    kind: z.literal("send"),
+    channel: z.enum(integrationIds),
+    message: z.string().trim().min(1).max(1000),
+    level: z.enum(["info", "warn", "error"]).default("info"),
+  }),
 ]);
 export type Step = z.output<typeof stepSchema>;
 export type StepKind = Step["kind"];
@@ -135,6 +144,7 @@ export const stepKinds = [
   "priceListApply",
   "condition",
   "notify",
+  "send",
 ] as const satisfies readonly StepKind[];
 /** Шаги, которые выполняются только после подтверждения пользователя. */
 export const needsApproval = (step: { kind: StepKind }) =>

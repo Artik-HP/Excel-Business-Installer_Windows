@@ -10,6 +10,9 @@ const sameEverywhere = new Set<string>([
   "cp1251",
   "anTabAbc",
   "docPdfShort",
+  // названия сервисов
+  "wfChannel_telegram",
+  "igSys_cloud",
 ]);
 // Слова, которые по-русски и по-украински пишутся одинаково (проверено вручную).
 const sameInUkrainian = new Set<string>([
@@ -127,6 +130,11 @@ const sameInUkrainian = new Set<string>([
   "wfLogStatus",
   "wfLog_retry",
   "wfSeconds",
+  // интеграции (слова совпадают по-русски и по-украински)
+  "wfChannel_webhook",
+  "igWebhook",
+  "igTokenTelegram",
+  "igSystem",
 ]);
 
 describe("Localisation", () => {

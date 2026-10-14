@@ -7,6 +7,7 @@ import { pricelist } from "./pricelist";
 import { analytics } from "./analytics";
 import { documents } from "./documents";
 import { automation } from "./automation";
+import { integrations } from "./integrations";
 
 // Новые модули добавляют свои словари сюда: по одному файлу на модуль (ru/uk/en).
 export const modulesRu = {
@@ -19,6 +20,7 @@ export const modulesRu = {
   ...analytics.ru,
   ...documents.ru,
   ...automation.ru,
+  ...integrations.ru,
 };
 export const modulesUk = {
   ...system.uk,
@@ -30,6 +32,7 @@ export const modulesUk = {
   ...analytics.uk,
   ...documents.uk,
   ...automation.uk,
+  ...integrations.uk,
 };
 export const modulesEn = {
   ...system.en,
@@ -41,5 +44,6 @@ export const modulesEn = {
   ...analytics.en,
   ...documents.en,
   ...automation.en,
+  ...integrations.en,
 };
 export { baseEn } from "./base-en";

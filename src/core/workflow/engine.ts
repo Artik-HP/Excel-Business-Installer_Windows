@@ -597,6 +597,8 @@ export class WorkflowEngine {
       run,
     );
     this.svc.host.event({ type: "notify", level, title, body });
+    // Копия во внешние сервисы (если пользователь включил «дублировать»); ответа не ждём.
+    this.svc.host.mirror?.({ level, title, body });
     this.changed();
   }
   notifications(filter: {

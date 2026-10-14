@@ -6,6 +6,8 @@ import {
   session,
   Menu,
   Notification,
+  safeStorage,
+  net,
 } from "electron";
 import { Worker } from "node:worker_threads";
 import path from "node:path";
@@ -19,6 +21,16 @@ import { brand } from "./shared/brand.js";
 import { composePage } from "./core/documents/render.js";
 import type { DocBuild } from "./shared/documents.js";
 import type { AutomationEvent } from "./shared/workflow.js";
+import {
+  integrationIds,
+  notifyLevels,
+  type ExternalMessage,
+  type IntegrationId,
+  type integrationActions,
+} from "./shared/integrations.js";
+import type { z } from "zod";
+import { Integrations } from "./core/integrations/index.js";
+import { IntegrationStore } from "./core/integrations/store.js";
 import {
   specFor,
   tableOpenFilters,
@@ -39,6 +51,7 @@ else if (
   app.setPath("userData", process.env.STOREFLOW_TEST_DATA);
 let win: BrowserWindow;
 let worker: Worker;
+let integrations: Integrations;
 let requestId = 0;
 const pending = new Map<
   number,
@@ -176,6 +189,79 @@ async function printForWorker(request: {
     });
   }
 }
+/** Запрос worker к main: печать в PDF или отправка во внешний сервис (токены есть только здесь). */
+type HostRequest = { id: number; op: string; [field: string]: unknown };
+function externalMessage(value: unknown): ExternalMessage | null {
+  const m = value as Partial<ExternalMessage> | null;
+  if (
+    !m ||
+    typeof m.title !== "string" ||
+    typeof m.body !== "string" ||
+    !notifyLevels.includes(m.level as ExternalMessage["level"])
+  )
+    return null;
+  return {
+    level: m.level as ExternalMessage["level"],
+    title: m.title.slice(0, 300),
+    body: m.body.slice(0, 4000),
+  };
+}
+async function hostRequest(request: HostRequest) {
+  if (request.op === "pdf")
+    return printForWorker(request as Parameters<typeof printForWorker>[0]);
+  if (request.op === "mirror") {
+    const message = externalMessage(request.message);
+    if (message) void integrations.mirror(message);
+    return;
+  }
+  try {
+    const message = externalMessage(request.message);
+    if (
+      request.op !== "send" ||
+      !integrationIds.includes(request.channel as IntegrationId) ||
+      !message
+    )
+      throw new Error("Недопустимый запрос отправки");
+    const result = await integrations.send(
+      request.channel as IntegrationId,
+      message,
+    );
+    worker.postMessage({ hostResult: { id: request.id, result } });
+  } catch (e) {
+    worker.postMessage({
+      hostResult: {
+        id: request.id,
+        error: e instanceof Error ? e.message : "Ошибка отправки",
+      },
+    });
+  }
+}
+/** Действия раздела «Интеграции»: выполняет только main, потому что секреты не покидают его. */
+function integrationAction(key: Action, input: unknown) {
+  switch (key) {
+    case "integrations":
+      return integrations.list();
+    case "integrationSave": {
+      const p = input as z.output<typeof integrationActions.integrationSave>;
+      return integrations.save(p.id, p.enabled, p.config);
+    }
+    case "integrationSecretSet": {
+      const p = input as { id: IntegrationId; value: string };
+      return integrations.setSecret(p.id, p.value);
+    }
+    case "integrationSecretClear":
+      return integrations.clearSecret((input as { id: IntegrationId }).id);
+    default:
+      return integrations.test((input as { id: IntegrationId }).id);
+  }
+}
+const integrationKeys = new Set<Action>([
+  "integrations",
+  "integrationSave",
+  "integrationSecretSet",
+  "integrationSecretClear",
+  "integrationTest",
+]);
 /** События автоматизации: окно обновляет списки, а свёрнутому окну уведомление показывает система. */
 function forwardEvent(event: AutomationEvent) {
   if (win && !win.isDestroyed()) win.webContents.send("storeflow:event", event);
@@ -208,6 +294,28 @@ else {
     .then(async () => {
       Menu.setApplicationMenu(null);
       const url = pathToFileURL(path.join(here, "../renderer/index.html")).href;
+      // Внешние сервисы: токены шифруются средствами Windows (DPAPI); запросы идут через сетевой
+      // стек Chromium (системный прокси, хранилище сертификатов). В автотестах адрес Telegram
+      // можно подменить на локальный сервер, но только вместе с отдельным каталогом данных.
+      const testMode =
+        (!app.isPackaged || process.argv.includes("--verify")) &&
+        Boolean(process.env.STOREFLOW_TEST_DATA);
+      integrations = new Integrations(
+        new IntegrationStore(
+          path.join(app.getPath("userData"), "integrations.json"),
+          {
+            available: () => safeStorage.isEncryptionAvailable(),
+            encrypt: (text) => safeStorage.encryptString(text),
+            decrypt: (data) => safeStorage.decryptString(data),
+          },
+        ),
+        (target, init) => net.fetch(target, init),
+        {
+          telegramBase: testMode
+            ? process.env.STOREFLOW_TELEGRAM_API
+            : undefined,
+        },
+      );
       worker = new Worker(path.join(here, "core/worker.js"), {
         workerData: { directory: app.getPath("userData") },
       });
@@ -219,14 +327,14 @@ else {
           error?: string;
           progress?: Progress;
           event?: AutomationEvent;
-          host?: { id: number; op: string; html: string; file: string };
+          host?: HostRequest;
         }) => {
           if (message.event) {
             forwardEvent(message.event);
             return;
           }
           if (message.host) {
-            void printForWorker(message.host);
+            void hostRequest(message.host);
             return;
           }
           if (message.progress) {
@@ -302,6 +410,15 @@ else {
                 ].join(", "),
             );
           const parsed = result.data;
+          if (integrationKeys.has(key)) {
+            try {
+              return await integrationAction(key, parsed);
+            } catch (e) {
+              throw new Error(
+                e instanceof Error ? e.message : "Ошибка операции",
+              );
+            }
+          }
           let file: string | undefined;
           let secondary: string | undefined;
           if (

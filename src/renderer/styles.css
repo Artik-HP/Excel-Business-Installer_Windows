@@ -1607,3 +1607,29 @@ details > summary {
   margin: 8px 0 12px;
   color: var(--muted);
 }
+
+/* ---- Интеграции ---- */
+.ig-card {
+  margin-bottom: 18px;
+}
+.ig-card h2 {
+  margin: 0 0 4px;
+}
+.ig-secret {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+.ig-secret .field {
+  flex: 1;
+}
+.ig-secret button {
+  margin-bottom: 14px;
+}
+.ig-ok {
+  color: #267865;
+}
+[data-theme="dark"] .ig-ok {
+  color: #a3d8bf;
+}

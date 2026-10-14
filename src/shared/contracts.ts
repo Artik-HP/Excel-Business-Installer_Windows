@@ -9,6 +9,7 @@ import { pricelistActions } from "./pricelist.js";
 import { analysisActions } from "./analysis.js";
 import { documentActions } from "./documents.js";
 import { workflowActions, type AutomationEvent } from "./workflow.js";
+import { integrationActions } from "./integrations.js";
 export const productSchema = z.object({
   id: id.optional(),
   sku: text,
@@ -387,6 +388,7 @@ export const actions = {
   ...analysisActions,
   ...documentActions,
   ...workflowActions,
+  ...integrationActions,
 };
 export type Action = keyof typeof actions;
 export type ApiResult =
