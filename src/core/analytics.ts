@@ -1,5 +1,6 @@
 import type { Metrics, Period } from "../shared/contracts.js";
 import { Database } from "./database.js";
+import { availabilityRows } from "./availability.js";
 
 export class Analytics {
   constructor(public db: Database) {}
@@ -94,6 +95,14 @@ export class Analytics {
           "Розничная цена",
           "Минимум",
           "Активен",
+          "Оптовая цена",
+          "Производитель",
+          "Максимальный запас",
+          "Страховой запас",
+          "Упаковка",
+          "Срок годности (дней)",
+          "Место хранения",
+          "Изображение",
         ],
         rows: this.db
           .all<{
@@ -106,6 +115,14 @@ export class Analytics {
             price: number;
             minimum: number;
             active: number;
+            wholesale: number;
+            manufacturer: string;
+            maximum: number;
+            safety: number;
+            pack: number;
+            shelfDays: number;
+            location: string;
+            image: string;
           }>("SELECT * FROM products ORDER BY name")
           .map((r) => [
             r.sku,
@@ -117,6 +134,81 @@ export class Analytics {
             r.price / 100,
             r.minimum / 1000,
             r.active,
+            r.wholesale / 100,
+            r.manufacturer,
+            r.maximum / 1000,
+            r.safety / 1000,
+            r.pack / 1000,
+            r.shelfDays,
+            r.location,
+            r.image,
+          ]),
+      };
+    if (kind === "availability")
+      return {
+        headers: [
+          "Магазин",
+          "SKU",
+          "Товар",
+          "Единица",
+          "Остаток",
+          "В резерве",
+          "Доступно",
+          "В пути",
+          "Ожидается",
+          "Прогноз",
+        ],
+        rows: availabilityRows(this.db, { store: p.store }).map((r) => [
+          r.storeName,
+          r.sku,
+          r.name,
+          r.unit,
+          r.qty / 1000,
+          r.reserved / 1000,
+          r.available / 1000,
+          r.incoming / 1000,
+          r.expected / 1000,
+          r.forecast / 1000,
+        ]),
+      };
+    if (kind === "reservations")
+      return {
+        headers: [
+          "Дата UTC",
+          "Магазин",
+          "SKU",
+          "Товар",
+          "Количество",
+          "Покупатель",
+          "Действует до",
+          "Статус",
+          "Примечание",
+        ],
+        rows: this.db
+          .all<{
+            created: string;
+            store: string;
+            sku: string;
+            name: string;
+            qty: number;
+            customer: string;
+            until: string | null;
+            status: string;
+            note: string;
+          }>(
+            `SELECT r.created,s.name store,p.sku,p.name,r.qty,r.customer,r.until,r.status,r.note FROM reservations r JOIN stores s ON s.id=r.store JOIN products p ON p.id=r.product WHERE (? IS NULL OR r.store=?) AND r.created>=? AND r.created<=? ORDER BY r.created`,
+            ...dates,
+          )
+          .map((r) => [
+            r.created,
+            r.store,
+            r.sku,
+            r.name,
+            r.qty / 1000,
+            r.customer,
+            r.until ?? "",
+            r.status,
+            r.note,
           ]),
       };
     if (["stock", "low", "unsold"].includes(kind)) {

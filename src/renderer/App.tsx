@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   LayoutDashboard,
   Package,
@@ -34,6 +40,7 @@ import { ProductForm, EntityForm, DocumentForm, ReturnForm } from "./Forms";
 import { Dashboard } from "./Dashboard";
 import { ExcelPage } from "./Excel";
 import { TransferPage } from "./Transfer";
+import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
 import { scaled } from "../core/numbers";
@@ -118,6 +125,12 @@ export function App() {
     );
     setTheme(result.settings.theme ?? "light");
   }, [search, page, category, sort, store, from, to]);
+  // Обработчики кнопок держат «старую» версию refresh (до setCategory("") и т. п.). После действия
+  // обновление данных должно использовать актуальные фильтры, иначе устаревший снимок
+  // перезапишет правильный (гонка при переключении демо).
+  const refreshRef = useRef(refresh);
+  refreshRef.current = refresh;
+  const refreshLatest = useCallback(() => refreshRef.current(), []);
   useEffect(() => {
     let valid = true;
     const timer = setTimeout(() => {
@@ -144,7 +157,7 @@ export function App() {
     try {
       const value = await window.storeflow.call<T>(action, input);
       if (!quietActions.has(action)) {
-        await refresh();
+        await refreshLatest();
         if (value !== null) setNotice(t("success"));
       }
       return value;
@@ -347,8 +360,15 @@ export function App() {
               <article className="panel entity" key={e.id}>
                 <span className="entity-icon">{e.name[0]}</span>
                 <h2>{e.name}</h2>
+                {"kind" in e && e.kind === "warehouse" && (
+                  <span className="badge">{t("stKindWarehouse")}</span>
+                )}
+                {!e.active && <span className="badge">{t("archived")}</span>}
                 {"address" in e && <p>{String(e.address || "—")}</p>}
                 <p>{e.contact || "—"}</p>
+                {"phone" in e && (e.phone || e.email) && (
+                  <p>{[e.phone, e.email].filter(Boolean).join(" · ")}</p>
+                )}
                 <button onClick={() => editEntity(kind, e)}>
                   {t("edit")} <ChevronRight size={14} />
                 </button>
@@ -388,20 +408,36 @@ export function App() {
                 t("sku"),
                 t("name"),
                 t("quantity"),
+                t("stReserved"),
+                t("stAvailable"),
+                t("stIncoming"),
                 t("value"),
                 t("status"),
+                t("actions"),
               ]}
               rows={data.balances.map((b) => [
                 b.storeName,
                 b.sku,
                 b.name,
                 quantity(b.qty) + " " + t(b.unit as Key),
+                b.reserved ? quantity(b.reserved) : "—",
+                <strong key="a">{quantity(b.available)}</strong>,
+                b.incoming ? quantity(b.incoming) : "—",
                 money(b.value),
                 b.qty <= b.minimum ? (
                   <span className="badge amber">{t("low")}</span>
                 ) : (
                   "—"
                 ),
+                <button
+                  key="r"
+                  disabled={busy || b.available <= 0}
+                  onClick={() =>
+                    setModal(<ReserveForm balance={b} close={close} />)
+                  }
+                >
+                  {t("stReserve")}
+                </button>,
               ])}
             />
           </section>
@@ -440,6 +476,8 @@ export function App() {
                 ])}
             />
           </section>
+          <ReservationsPanel />
+          <MovementsPanel />
         </>
       );
       break;
@@ -523,6 +561,8 @@ export function App() {
               "transfers",
               "adjustments",
               "catalog",
+              "availability",
+              "reservations",
             ] as const
           ).map((k) => (
             <button
@@ -735,7 +775,16 @@ export function App() {
   }
   return (
     <Context.Provider
-      value={{ data, t, money, quantity, act, refresh, busy, confirm }}
+      value={{
+        data,
+        t,
+        money,
+        quantity,
+        act,
+        refresh: refreshLatest,
+        busy,
+        confirm,
+      }}
     >
       <div className="app">
         <aside className="sidebar">
@@ -792,6 +841,7 @@ export function App() {
                 {data.stores.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name}
+                    {s.kind === "warehouse" ? ` · ${t("stKindWarehouse")}` : ""}
                   </option>
                 ))}
               </select>

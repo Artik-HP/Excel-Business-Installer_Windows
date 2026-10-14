@@ -502,5 +502,28 @@ export class Service {
       lines: [{ product: products[0].id, qty: 3000 }],
     });
     this.ledger.receiveTransfer(transfer.id);
+    // Для наглядности: один резерв и цены поставщика у части товаров.
+    this.ledger.reserve({
+      store: stores[0].id,
+      product: products[2].id,
+      qty: 2000,
+      customer: "Покупатель • ДЕМО",
+      note: "Демонстрационный резерв",
+    });
+    for (const p of products.slice(0, 6))
+      this.ledger.saveProductSupplier(
+        {
+          product: p.id,
+          supplier: supplier.id,
+          code: "ДЕМО-" + p.sku.slice(-3),
+          price: Math.round(p.cost * 0.9),
+          moq: 0,
+          pack: 0,
+          leadDays: 3,
+          note: "",
+          primary: false,
+        },
+        "demo",
+      );
   }
 }

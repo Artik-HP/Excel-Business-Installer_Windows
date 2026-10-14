@@ -25,4 +25,9 @@ export const quietActions: ReadonlySet<Action> = new Set<Action>([
   "transferRuns",
   "transferRunLog",
   "transferTemplates",
+  "availability",
+  "reservations",
+  "stockMovements",
+  "productSuppliers",
+  "priceHistory",
 ]);

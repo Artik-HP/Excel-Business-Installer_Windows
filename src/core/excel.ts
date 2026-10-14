@@ -267,7 +267,7 @@ export class ExcelEngine {
         }
         if (p.mode === "sales") {
           const cumulative = (sold.get(old!.id) ?? 0) + qty;
-          if (cumulative > this.ledger.balance(p.store!, old!.id).qty)
+          if (cumulative > this.ledger.available(p.store!, old!.id))
             throw new Error("Недостаточно товара: " + old!.name);
           sold.set(old!.id, cumulative);
         }
@@ -323,7 +323,7 @@ export class ExcelEngine {
   applyRecord(record: Planned, p: z.infer<typeof actions.excelCommit>) {
     const product =
       p.mode === "catalog"
-        ? this.ledger.saveProductInside(record.product)
+        ? this.ledger.saveProductInside(record.product, "import " + p.id)
         : this.ledger.product(record.product.id!);
     if (p.mode !== "catalog")
       this.ledger.postInside(

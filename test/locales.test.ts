@@ -46,6 +46,13 @@ const sameInUkrainian = new Set<string>([
   "tfKind_skip",
   "tfFile",
   "tfLog",
+  // резервы, карточки товара/точки/поставщика (слова совпадают по-русски и по-украински)
+  "stAvailable",
+  "stDocument",
+  "stKindLabel",
+  "stKindStore",
+  "stKindWarehouse",
+  "stPhone",
 ]);
 
 describe("Localisation", () => {

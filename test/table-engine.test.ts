@@ -212,9 +212,15 @@ describe("CSV export settings", () => {
     const raw = fs.readFileSync(csv);
     expect(raw[0]).not.toBe(0xef); // no BOM
     const text = new TextDecoder("windows-1251").decode(raw);
-    expect(text.split("\r\n")[0]).toBe(
-      "SKU,Название,Штрихкод,Категория,Единица,Закупочная цена,Розничная цена,Минимум,Активен",
-    );
+    // Первые девять столбцов остались прежними (совместимость со старыми файлами и макросами);
+    // поля расширенной карточки добавлены только в конец.
+    expect(
+      text
+        .split("\r\n")[0]
+        .startsWith(
+          "SKU,Название,Штрихкод,Категория,Единица,Закупочная цена,Розничная цена,Минимум,Активен,",
+        ),
+    ).toBe(true);
     expect(text).toContain('"Чай, зелёный"');
     const tsv = path.join(dir, "c.tsv");
     await svc.execute("export", { report: "catalog" }, tsv);

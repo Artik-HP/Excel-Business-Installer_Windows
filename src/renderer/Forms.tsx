@@ -10,6 +10,7 @@ import type {
 import type { Key } from "./i18n";
 import { scaled, mulDiv } from "../core/numbers";
 import { useUI, Field, Modal } from "./ui";
+import { ProductExtras } from "./Stock";
 
 export function ProductForm({
   product,
@@ -39,6 +40,15 @@ export function ProductForm({
       supplier: value("supplier") || null,
       tax: scaled(value("tax"), 2),
       active: f.get("active") === "on",
+      // Расширенная карточка: всегда передаётся целиком, чтобы поля не «сбрасывались».
+      wholesale: scaled(value("wholesale") || "0", 2),
+      manufacturer: value("manufacturer"),
+      maximum: scaled(value("maximum") || "0", 3),
+      safety: scaled(value("safety") || "0", 3),
+      pack: scaled(value("pack") || "0", 3),
+      shelfDays: Number(value("shelfDays") || 0),
+      location: value("location"),
+      image: value("image"),
     };
     await act("productSave", input);
     close();
@@ -101,11 +111,13 @@ export function ProductForm({
           <Field label={t("supplier")}>
             <select name="supplier" defaultValue={product?.supplier ?? ""}>
               <option value="">—</option>
-              {data.suppliers.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
+              {data.suppliers
+                .filter((s) => s.active || s.id === product?.supplier)
+                .map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
             </select>
           </Field>
           <Field label={t("description")}>
@@ -115,6 +127,66 @@ export function ProductForm({
             />
           </Field>
         </div>
+        <details>
+          <summary>{t("stMoreFields")}</summary>
+          <div className="form-grid">
+            <Field label={t("stWholesale")}>
+              <input
+                name="wholesale"
+                inputMode="decimal"
+                defaultValue={String((product?.wholesale ?? 0) / 100)}
+              />
+            </Field>
+            <Field label={t("stManufacturer")}>
+              <input
+                name="manufacturer"
+                maxLength={150}
+                defaultValue={product?.manufacturer ?? ""}
+              />
+            </Field>
+            {(["maximum", "safety", "pack"] as const).map((k) => (
+              <Field
+                key={k}
+                label={t(
+                  k === "maximum"
+                    ? "stMaximum"
+                    : k === "safety"
+                      ? "stSafety"
+                      : "stPack",
+                )}
+              >
+                <input
+                  name={k}
+                  inputMode="decimal"
+                  defaultValue={String((product?.[k] ?? 0) / 1000)}
+                />
+              </Field>
+            ))}
+            <Field label={t("stShelfDays")}>
+              <input
+                name="shelfDays"
+                type="number"
+                min={0}
+                max={36500}
+                defaultValue={product?.shelfDays ?? 0}
+              />
+            </Field>
+            <Field label={t("stLocation")}>
+              <input
+                name="location"
+                maxLength={150}
+                defaultValue={product?.location ?? ""}
+              />
+            </Field>
+            <Field label={t("stImage")}>
+              <input
+                name="image"
+                maxLength={500}
+                defaultValue={product?.image ?? ""}
+              />
+            </Field>
+          </div>
+        </details>
         <div className="modal-actions">
           <button type="button" onClick={close}>
             {t("cancel")}
@@ -124,6 +196,11 @@ export function ProductForm({
           </button>
         </div>
       </form>
+      {product ? (
+        <ProductExtras product={product} />
+      ) : (
+        <p className="footnote">{t("stSaveFirst")}</p>
+      )}
     </Modal>
   );
 }
@@ -141,16 +218,32 @@ export function EntityForm({
   async function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const input = {
+    const value = (k: string) => String(f.get(k) ?? "");
+    const base = {
       id: entity?.id,
-      name: String(f.get("name")),
-      contact: String(f.get("contact")),
-      address: String(f.get("address") ?? ""),
+      name: value("name"),
+      contact: value("contact"),
+      address: value("address"),
       active: f.get("active") === "on",
     };
-    await act(kind === "store" ? "storeSave" : "supplierSave", input);
+    if (kind === "store")
+      await act("storeSave", { ...base, kind: value("kind") || "store" });
+    else
+      await act("supplierSave", {
+        ...base,
+        phone: value("phone"),
+        email: value("email"),
+        currency: value("currency"),
+        paymentTerms: value("paymentTerms"),
+        leadDays: Number(value("leadDays") || 0),
+        minOrder: scaled(value("minOrder") || "0", 2),
+        note: value("note"),
+      });
     close();
   }
+  const store = kind === "store" ? (entity as Store | undefined) : undefined;
+  const supplier =
+    kind === "supplier" ? (entity as Supplier | undefined) : undefined;
   return (
     <Modal
       title={
@@ -173,28 +266,87 @@ export function EntityForm({
         <Field label={t("name")}>
           <input name="name" defaultValue={entity?.name ?? ""} required />
         </Field>
+        <Field label={t("active")}>
+          <input
+            name="active"
+            type="checkbox"
+            defaultChecked={entity ? Boolean(entity.active) : true}
+          />
+        </Field>
         {kind === "store" && (
-          <Field label={t("active")}>
-            <input
-              name="active"
-              type="checkbox"
-              defaultChecked={
-                entity && "active" in entity ? Boolean(entity.active) : true
-              }
-            />
+          <Field label={t("stKindLabel")}>
+            <select name="kind" defaultValue={store?.kind ?? "store"}>
+              <option value="store">{t("stKindStore")}</option>
+              <option value="warehouse">{t("stKindWarehouse")}</option>
+            </select>
           </Field>
         )}
-        {kind === "store" && (
-          <Field label={t("address")}>
-            <input
-              name="address"
-              defaultValue={entity && "address" in entity ? entity.address : ""}
-            />
-          </Field>
-        )}
+        <Field label={t("address")}>
+          <input
+            name="address"
+            defaultValue={store?.address ?? supplier?.address ?? ""}
+          />
+        </Field>
         <Field label={t("contact")}>
           <input name="contact" defaultValue={entity?.contact ?? ""} />
         </Field>
+        {kind === "supplier" && (
+          <div className="form-grid">
+            <Field label={t("stPhone")}>
+              <input
+                name="phone"
+                maxLength={60}
+                defaultValue={supplier?.phone ?? ""}
+              />
+            </Field>
+            <Field label={t("stEmail")}>
+              <input
+                name="email"
+                type="email"
+                maxLength={200}
+                defaultValue={supplier?.email ?? ""}
+              />
+            </Field>
+            <Field label={t("stCurrency")}>
+              <select name="currency" defaultValue={supplier?.currency ?? ""}>
+                <option value="">{t("stNone")}</option>
+                {(["UAH", "RUB", "EUR", "USD"] as const).map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </Field>
+            <Field label={t("stPaymentTerms")}>
+              <input
+                name="paymentTerms"
+                maxLength={300}
+                defaultValue={supplier?.paymentTerms ?? ""}
+              />
+            </Field>
+            <Field label={t("stLeadDays")}>
+              <input
+                name="leadDays"
+                type="number"
+                min={0}
+                max={3650}
+                defaultValue={supplier?.leadDays ?? 0}
+              />
+            </Field>
+            <Field label={t("stMinOrder")}>
+              <input
+                name="minOrder"
+                inputMode="decimal"
+                defaultValue={String((supplier?.minOrder ?? 0) / 100)}
+              />
+            </Field>
+            <Field label={t("stNote")}>
+              <textarea
+                name="note"
+                maxLength={1000}
+                defaultValue={supplier?.note ?? ""}
+              />
+            </Field>
+          </div>
+        )}
         <div className="modal-actions">
           <button type="button" onClick={close}>
             {t("cancel")}

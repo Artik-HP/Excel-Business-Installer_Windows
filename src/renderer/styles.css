@@ -1199,3 +1199,13 @@ ul.changes ins {
     grid-template-columns: 1fr;
   }
 }
+.supplier-add {
+  margin: 12px 0 18px;
+}
+.supplier-add .form-grid {
+  margin-bottom: 8px;
+}
+details > summary {
+  cursor: pointer;
+  margin: 8px 0;
+}

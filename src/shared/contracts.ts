@@ -3,6 +3,7 @@ import { id, text, amount, qty } from "./primitives.js";
 import { systemActions } from "./system.js";
 import { tableActions, encodingChoice, delimiterChoice } from "./table.js";
 import { transferActions } from "./transfer.js";
+import { stockActions } from "./stock.js";
 export const productSchema = z.object({
   id: id.optional(),
   sku: text,
@@ -18,21 +19,61 @@ export const productSchema = z.object({
   supplier: id.nullable().default(null),
   active: z.boolean().default(true),
   tax: z.number().int().min(0).max(10000).default(0),
+  // Расширенная карточка (миграция v4). Не переданное значение при обновлении не затирается,
+  // поэтому прежние клиенты и импорт не теряют эти данные.
+  wholesale: amount.optional(),
+  manufacturer: z.string().trim().max(150).optional(),
+  maximum: qty.optional(),
+  safety: qty.optional(),
+  pack: qty.optional(),
+  shelfDays: z.number().int().min(0).max(36500).optional(),
+  location: z.string().trim().max(150).optional(),
+  image: z.string().trim().max(500).optional(),
 });
 export type ProductInput = z.input<typeof productSchema>;
-export type Product = z.output<typeof productSchema> & {
-  id: string;
-  created: string;
-  updated: string;
+/** Поля расширенной карточки: в БД всегда заполнены (по умолчанию 0 / пустая строка). */
+export type ProductExtra = {
+  wholesale: number;
+  manufacturer: string;
+  maximum: number;
+  safety: number;
+  pack: number;
+  shelfDays: number;
+  location: string;
+  image: string;
 };
+export type Product = Omit<z.output<typeof productSchema>, keyof ProductExtra> &
+  ProductExtra & {
+    id: string;
+    created: string;
+    updated: string;
+  };
+export type StoreKind = "store" | "warehouse";
 export type Store = {
   id: string;
   name: string;
   address: string;
   contact: string;
   active: number;
+  kind: StoreKind;
 };
-export type Supplier = { id: string; name: string; contact: string };
+export const supplierCurrencies = ["", "UAH", "RUB", "EUR", "USD"] as const;
+export type Supplier = {
+  id: string;
+  name: string;
+  contact: string;
+  phone: string;
+  email: string;
+  address: string;
+  currency: (typeof supplierCurrencies)[number];
+  paymentTerms: string;
+  /** Срок поставки, дней. */
+  leadDays: number;
+  /** Минимальная сумма заказа, копейки. */
+  minOrder: number;
+  note: string;
+  active: number;
+};
 export type Balance = {
   store: string;
   product: string;
@@ -43,6 +84,12 @@ export type Balance = {
   unit: string;
   minimum: number;
   storeName: string;
+  /** Активные резервы. */
+  reserved: number;
+  /** Остаток минус резервы: столько можно продать или списать. */
+  available: number;
+  /** Перемещения в пути, направленные в эту точку. */
+  incoming: number;
 };
 export type Document = {
   id: string;
@@ -172,11 +219,29 @@ const coreActions = {
     address: z.string().max(500).default(""),
     contact: z.string().max(300).default(""),
     active: z.boolean().default(true),
+    kind: z.enum(["store", "warehouse"]).optional(),
   }),
   supplierSave: z.object({
     id: id.optional(),
     name: text,
     contact: z.string().max(300).default(""),
+    // Карточка поставщика (миграция v4); не переданное при обновлении не затирается.
+    phone: z.string().trim().max(60).optional(),
+    email: z
+      .string()
+      .trim()
+      .max(200)
+      .refine((v) => !v || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), {
+        message: "Некорректный адрес электронной почты",
+      })
+      .optional(),
+    address: z.string().trim().max(500).optional(),
+    currency: z.enum(supplierCurrencies).optional(),
+    paymentTerms: z.string().trim().max(300).optional(),
+    leadDays: z.number().int().min(0).max(3650).optional(),
+    minOrder: amount.optional(),
+    note: z.string().trim().max(1000).optional(),
+    active: z.boolean().optional(),
   }),
   post: z.object({
     id,
@@ -298,6 +363,8 @@ const coreActions = {
       "receipts",
       "transfers",
       "adjustments",
+      "availability",
+      "reservations",
     ]),
     store: id.optional(),
     from: z.string().datetime().optional(),
@@ -326,6 +393,7 @@ export const actions = {
   ...systemActions,
   ...tableActions,
   ...transferActions,
+  ...stockActions,
 };
 export type Action = keyof typeof actions;
 export type ApiResult =
