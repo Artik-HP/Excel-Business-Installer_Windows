@@ -117,6 +117,16 @@ const sameInUkrainian = new Set<string>([
   "docSite",
   "docBank",
   "docLogo",
+  // автоматизация (слова совпадают по-русски и по-украински)
+  "wfTabRuns",
+  "wfFolder",
+  "wfWhat_priceList",
+  "wfFormat",
+  "wfStore",
+  "wfRunFile",
+  "wfLogStatus",
+  "wfLog_retry",
+  "wfSeconds",
 ]);
 
 describe("Localisation", () => {

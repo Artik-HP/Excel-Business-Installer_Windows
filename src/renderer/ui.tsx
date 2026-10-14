@@ -9,6 +9,7 @@ import {
   type ReactElement,
 } from "react";
 import type { Snapshot, Action } from "../shared/contracts";
+import type { AutomationStatus } from "../shared/workflow";
 import type { Key } from "./i18n";
 export type UIContext = {
   data: Snapshot;
@@ -21,6 +22,12 @@ export type UIContext = {
   confirm: (message: string) => Promise<boolean>;
   /** Период и точка, выбранные вверху страницы (ISO-даты). */
   period: { store?: string; from?: string; to?: string };
+  /** Растёт при любом изменении очереди, подтверждений и уведомлений автоматизации. */
+  automationTick: number;
+  /** Сообщить окну, что состояние автоматизации изменилось (обновить списки и значок). */
+  automationChanged: () => void;
+  /** Краткая сводка автоматизации для значка в меню и колокольчика; null — ещё не получена. */
+  automation: AutomationStatus | null;
 };
 export const Context = createContext<UIContext | null>(null);
 export function useUI() {

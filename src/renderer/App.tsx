@@ -28,6 +28,7 @@ import {
   ClipboardList,
   Tags,
   FileText,
+  Workflow,
 } from "lucide-react";
 import type {
   Action,
@@ -37,6 +38,7 @@ import type {
   Supplier,
   Line,
 } from "../shared/contracts";
+import type { AutomationStatus } from "../shared/workflow";
 import { dictionaries, intlLocale, type Key, type Lang } from "./i18n";
 import { Context, Field, Modal, Table } from "./ui";
 import { ProductForm, EntityForm, DocumentForm, ReturnForm } from "./Forms";
@@ -47,6 +49,7 @@ import { PurchasingPage } from "./Purchasing";
 import { PricelistsPage } from "./Pricelists";
 import { AnalyticsPage } from "./Analytics";
 import { DocumentsPage } from "./Documents";
+import { AutomationPage } from "./Automation";
 import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
@@ -66,6 +69,7 @@ const nav = [
   ["analytics", ChartNoAxesCombined],
   ["reports", Files],
   ["documents", FileText],
+  ["automation", Workflow],
   ["history", History],
   ["assistant", Sparkles],
   ["settings", Settings],
@@ -160,6 +164,32 @@ export function App() {
     const timer = setTimeout(() => setNotice(""), 4500);
     return () => clearTimeout(timer);
   }, [notice]);
+  // Автоматизация работает в фоне (worker): окно узнаёт о её событиях и обновляет значок и списки.
+  const [automationTick, setAutomationTick] = useState(0);
+  const [automation, setAutomation] = useState<AutomationStatus | null>(null);
+  const automationChanged = useCallback(
+    () => setAutomationTick((n) => n + 1),
+    [],
+  );
+  useEffect(
+    () =>
+      window.storeflow.onEvent((event) => {
+        automationChanged();
+        if (event.type === "notify") setNotice(event.title);
+      }),
+    [automationChanged],
+  );
+  const demo = data?.demo;
+  useEffect(() => {
+    let live = true;
+    void window.storeflow
+      .call<AutomationStatus>("automationStatus", {})
+      .then((status) => live && setAutomation(status))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [automationTick, demo]);
   // Фоновые запросы аналитики идут параллельно с действиями пользователя: «занято» держим счётчиком,
   // а ход длительной операции (импорт) не сбрасываем из-за чужого быстрого запроса.
   const pending = useRef(0);
@@ -231,6 +261,8 @@ export function App() {
   const documents = data.documents.filter((d) =>
     section === "sales" ? d.kind === "sale" || d.kind === "return" : true,
   );
+  // Подтверждения и непрочитанные уведомления — то, что требует внимания пользователя.
+  const attention = (automation?.pending ?? 0) + (automation?.unread ?? 0);
   const editProduct = (product?: Product) =>
     setModal(<ProductForm product={product} close={close} />);
   const editEntity = (kind: "store" | "supplier", entity?: Store | Supplier) =>
@@ -251,6 +283,9 @@ export function App() {
       break;
     case "documents":
       content = <DocumentsPage key={String(data.demo)} />;
+      break;
+    case "automation":
+      content = <AutomationPage key={String(data.demo)} />;
       break;
     case "products":
       content = (
@@ -826,6 +861,9 @@ export function App() {
         busy,
         confirm,
         period,
+        automationTick,
+        automationChanged,
+        automation,
       }}
     >
       <div className="app">
@@ -856,6 +894,11 @@ export function App() {
               >
                 <Icon size={19} />
                 <span>{t(key)}</span>
+                {key === "automation" && attention > 0 && (
+                  <span className="nav-badge" aria-hidden="true">
+                    {attention}
+                  </span>
+                )}
                 {section === key && <span className="nav-dot" />}
               </button>
             ))}
@@ -906,7 +949,7 @@ export function App() {
                 onClick={() => setNotification((v) => !v)}
               >
                 <Bell size={19} />
-                {data.metrics.low > 0 && <i />}
+                {(data.metrics.low > 0 || attention > 0) && <i />}
               </button>
             </div>
           </header>
@@ -934,9 +977,22 @@ export function App() {
             {data.demo && <div className="demo-banner">{t("demoHint")}</div>}
             {notification && (
               <div className="notice">
-                {data.metrics.low
-                  ? `${t("low")}: ${data.metrics.low}`
-                  : t("noNotifications")}
+                {data.metrics.low > 0
+                  ? `${t("low")}: ${data.metrics.low} `
+                  : attention === 0 && t("noNotifications")}
+                {attention > 0 && (
+                  <button
+                    className="link-button"
+                    onClick={() => {
+                      setSection("automation");
+                      setNotification(false);
+                    }}
+                  >
+                    {t("automation")}: {t("wfTabApprovals")}{" "}
+                    {automation?.pending ?? 0} · {t("wfTabNotices")}{" "}
+                    {automation?.unread ?? 0}
+                  </button>
+                )}
               </div>
             )}
             {["home", "analytics", "sales", "reports", "stock"].includes(

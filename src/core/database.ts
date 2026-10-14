@@ -160,6 +160,7 @@ export class Database {
     )
       throw new Error("Нельзя перезаписать рабочую базу");
     await backup(this.db, file);
+    Database.standalone(file);
     Database.verify(file);
   }
   static async snapshotFile(source: string, target: string) {
@@ -169,7 +170,20 @@ export class Database {
     } finally {
       db.close();
     }
+    Database.standalone(target);
     Database.verify(target);
+  }
+  /**
+   * Копия — один самодостаточный файл. Без перевода из режима WAL рядом с ней остаются файлы
+   * «-wal» и «-shm»; при восстановлении база снова открывается в режиме WAL.
+   */
+  private static standalone(file: string) {
+    const copy = new DatabaseSync(file);
+    try {
+      copy.exec("PRAGMA journal_mode=DELETE");
+    } finally {
+      copy.close();
+    }
   }
   /** Проверка файла: бросает первую найденную проблему. */
   static verify(file: string) {

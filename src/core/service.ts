@@ -22,6 +22,8 @@ import { Pricelists } from "./pricelist.js";
 import { Analysis } from "./analysis.js";
 import { ReportBuilder } from "./reportbuilder.js";
 import { Documents } from "./documents/index.js";
+import { localHost, type Host } from "./host.js";
+import { WorkflowEngine } from "./workflow/engine.js";
 import { ExcelEngine } from "./excel.js";
 import { moduleHandlers } from "./modules/index.js";
 import { TransferSessions } from "./table/session.js";
@@ -48,7 +50,10 @@ export class Service {
   analysis!: Analysis;
   reports!: ReportBuilder;
   documents!: Documents;
+  workflow!: WorkflowEngine;
   excel!: ExcelEngine;
+  /** Связь с окном и очередью worker; без неё (тесты) действует локальная реализация. */
+  host: Host = localHost;
   demo = false;
   /** Сеансы конструктора переноса: открытые файлы только в памяти. */
   transfers = new TransferSessions();
@@ -56,6 +61,7 @@ export class Service {
     this.open();
   }
   open() {
+    this.workflow?.dispose();
     this.db = new Database(
       path.join(this.directory, this.demo ? "demo.sqlite" : "storeflow.sqlite"),
     );
@@ -87,6 +93,7 @@ export class Service {
     );
     this.excel = new ExcelEngine(this.ledger);
     this.applyWriteSettings();
+    this.workflow = new WorkflowEngine(this);
   }
   /** Кодировка и разделитель CSV из настроек применяются ко всем текстовым экспортам. */
   applyWriteSettings() {

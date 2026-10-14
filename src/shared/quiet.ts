@@ -57,4 +57,10 @@ export const quietActions: ReadonlySet<Action> = new Set<Action>([
   "docJournal",
   "docSources",
   "docHtml",
+  "workflowList",
+  "workflowRuns",
+  "workflowRunDetail",
+  "workflowFolders",
+  "notifications",
+  "automationStatus",
 ]);

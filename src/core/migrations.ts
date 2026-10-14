@@ -144,6 +144,21 @@ CREATE INDEX doc_journal_created ON doc_journal(created);
 CREATE TRIGGER doc_journal_frozen BEFORE UPDATE ON doc_journal WHEN NOT(OLD.status='issued' AND NEW.status='cancelled' AND NEW.id=OLD.id AND NEW.kind=OLD.kind AND NEW.number=OLD.number AND NEW.source IS OLD.source AND NEW.title=OLD.title AND NEW.created=OLD.created AND NEW.lang=OLD.lang AND NEW.model=OLD.model) BEGIN SELECT RAISE(ABORT,'Сформированный документ изменять нельзя: его можно только отменить'); END;
 CREATE TRIGGER doc_journal_no_delete BEFORE DELETE ON doc_journal BEGIN SELECT RAISE(ABORT,'Документы журнала не удаляются: отмените документ'); END;`;
 
+/**
+ * Версия 9: автоматизация. Сценарии, выбранные папки (путь задаёт только системный диалог), запуски с
+ * журналом шагов, отметки обработанных файлов и уведомления. Запуск хранит копию сценария, поэтому
+ * правка или удаление сценария не меняет уже начатый запуск.
+ */
+const workflowSql = `
+CREATE TABLE workflow_folders(id TEXT PRIMARY KEY, path TEXT NOT NULL UNIQUE, label TEXT NOT NULL, created TEXT NOT NULL);
+CREATE TABLE workflows(id TEXT PRIMARY KEY, name TEXT NOT NULL, enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)), def TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL, last_fired TEXT, baseline TEXT);
+CREATE TABLE workflow_runs(id TEXT PRIMARY KEY, workflow TEXT NOT NULL, name TEXT NOT NULL, trigger_kind TEXT NOT NULL CHECK(trigger_kind IN ('manual','interval','daily','folder')), created TEXT NOT NULL, run_after TEXT, started TEXT, finished TEXT, status TEXT NOT NULL CHECK(status IN ('queued','running','awaiting','done','failed','cancelled','skipped')), step INTEGER NOT NULL DEFAULT 0 CHECK(step>=0), attempt INTEGER NOT NULL DEFAULT 0 CHECK(attempt>=0), def TEXT NOT NULL, context TEXT NOT NULL DEFAULT '{}', approved TEXT NOT NULL DEFAULT '[]', log TEXT NOT NULL DEFAULT '[]', error TEXT NOT NULL DEFAULT '', approval TEXT);
+CREATE INDEX workflow_runs_status ON workflow_runs(status,created);
+CREATE INDEX workflow_runs_workflow ON workflow_runs(workflow,created);
+CREATE TABLE workflow_files(workflow TEXT NOT NULL, key TEXT NOT NULL, seen TEXT NOT NULL, PRIMARY KEY(workflow,key));
+CREATE TABLE notifications(id TEXT PRIMARY KEY, created TEXT NOT NULL, level TEXT NOT NULL CHECK(level IN ('info','warn','error')), title TEXT NOT NULL, body TEXT NOT NULL DEFAULT '', run TEXT, is_read INTEGER NOT NULL DEFAULT 0 CHECK(is_read IN (0,1)));
+CREATE INDEX notifications_unread ON notifications(is_read,created);`;
+
 export const migrations: Migration[] = [
   { version: 2, name: "immutable-history", sql: immutableHistorySql },
   { version: 3, name: "transfer-templates-and-runs", sql: transferSql },
@@ -180,6 +195,12 @@ export const migrations: Migration[] = [
   },
   { version: 7, name: "report-views", sql: reportsSql },
   { version: 8, name: "documents", sql: documentsSql },
+  {
+    version: 9,
+    name: "workflow",
+    sql: workflowSql,
+    numeric: { workflow_runs: ["step", "attempt"] },
+  },
 ];
 
 export const LATEST_VERSION = Math.max(1, ...migrations.map((m) => m.version));

@@ -1,0 +1,683 @@
+import { useEffect, useState } from "react";
+import { exportReports } from "../shared/primitives";
+import {
+  compareOps,
+  stepKinds,
+  workflowDef,
+  workflowMetrics,
+  type FolderRow,
+  type Step,
+  type StepKind,
+  type Trigger,
+  type WorkflowDef,
+} from "../shared/workflow";
+import type { Key } from "./i18n";
+import { Field, Modal, useUI } from "./ui";
+
+// Редактор сценария: название, когда запускать и список шагов из фиксированного набора.
+const weekdayOrder = [1, 2, 3, 4, 5, 6, 0];
+type Defaults = { store: string; supplier: string };
+
+const blankStep = (kind: StepKind, d: Defaults): Step => {
+  const base = { id: crypto.randomUUID(), retries: 0, retryDelaySec: 60 };
+  switch (kind) {
+    case "export":
+      return {
+        ...base,
+        kind,
+        what: { kind: "report", report: "sales" },
+        format: "xlsx",
+        days: 30,
+        folder: null,
+        name: "{what}-{date}",
+      };
+    case "backup":
+      return { ...base, kind, folder: null };
+    case "purchaseDrafts":
+      return {
+        ...base,
+        kind,
+        store: d.store,
+        windowDays: 30,
+        coverDays: 14,
+        supplierChoice: "primary",
+      };
+    case "priceListAnalyze":
+      return { ...base, kind, supplier: d.supplier };
+    case "priceListApply":
+      return { ...base, kind };
+    case "condition":
+      return { ...base, kind, metric: "lowStockCount", op: ">", value: 0 };
+    case "notify":
+      return { ...base, kind, message: "", level: "info" };
+  }
+};
+const blankTrigger = (kind: Trigger["kind"]): Trigger => {
+  switch (kind) {
+    case "manual":
+      return { kind };
+    case "interval":
+      return { kind, minutes: 60 };
+    case "daily":
+      return { kind, time: "09:00", weekdays: [0, 1, 2, 3, 4, 5, 6] };
+    case "folder":
+      return { kind, folder: null, pattern: "*.xlsx" };
+  }
+};
+
+/** Выбор уже известной папки или добавление новой через системный диалог. */
+function FolderField({
+  label,
+  value,
+  folders,
+  onPicked,
+  onChange,
+}: {
+  label: string;
+  value: string | null;
+  folders: FolderRow[];
+  onPicked: (row: FolderRow) => void;
+  onChange: (id: string | null) => void;
+}) {
+  const { t, act, busy } = useUI();
+  const pick = () =>
+    void act<FolderRow | null>("workflowFolderPick", {})
+      .then((row) => {
+        if (!row) return;
+        onPicked(row);
+        onChange(row.id);
+      })
+      .catch(() => {});
+  return (
+    <div className="wf-folder">
+      <Field label={label}>
+        <select
+          value={value ?? ""}
+          onChange={(e) => onChange(e.target.value || null)}
+        >
+          <option value="">{t("wfNoFolder")}</option>
+          {folders.map((f) => (
+            <option key={f.id} value={f.id} title={f.path}>
+              {f.label} — {f.path}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <button
+        type="button"
+        disabled={busy}
+        aria-label={`${t("wfPickFolder")}: ${label}`}
+        onClick={pick}
+      >
+        {t("wfPickFolder")}
+      </button>
+    </div>
+  );
+}
+
+export function WorkflowEditor({
+  id,
+  initial,
+  close,
+  onSaved,
+}: {
+  id?: string;
+  initial: WorkflowDef;
+  close: () => void;
+  onSaved: () => void;
+}) {
+  const { t, act, busy, data } = useUI();
+  const [def, setDef] = useState<WorkflowDef>(initial);
+  const [folders, setFolders] = useState<FolderRow[]>([]);
+  const [error, setError] = useState("");
+  const defaults: Defaults = {
+    store: data.stores.find((s) => s.active)?.id ?? "",
+    supplier: data.suppliers.find((s) => s.active)?.id ?? "",
+  };
+  useEffect(() => {
+    void window.storeflow
+      .call<FolderRow[]>("workflowFolders", {})
+      .then(setFolders)
+      .catch(() => setFolders([]));
+  }, []);
+  const patchStep = (index: number, patch: Partial<Step>) =>
+    setDef((d) => ({
+      ...d,
+      steps: d.steps.map((s, i) => (i === index ? ({ ...s, ...patch } as Step) : s)),
+    }));
+  const move = (index: number, by: number) =>
+    setDef((d) => {
+      const steps = [...d.steps];
+      const target = index + by;
+      if (target < 0 || target >= steps.length) return d;
+      [steps[index], steps[target]] = [steps[target], steps[index]];
+      return { ...d, steps };
+    });
+  const addFolder = (row: FolderRow) =>
+    setFolders((list) => (list.some((f) => f.id === row.id) ? list : [...list, row]));
+
+  const save = () => {
+    const parsed = workflowDef.safeParse(def);
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0];
+      const code = (issue as { params?: { code?: string } }).params?.code;
+      // Без своего кода: называем раздел (название, «Когда» или шаг №), а не внутреннее имя поля.
+      const sections: Record<string, Key> = {
+        name: "wfName",
+        trigger: "wfTrigger",
+        steps: "wfSteps",
+      };
+      const [head, index] = issue.path.map(String);
+      const where = [
+        sections[head] ? t(sections[head]) : head,
+        issue.path[1] !== undefined && /^\d+$/.test(index)
+          ? `№ ${Number(index) + 1}`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" › ");
+      setError(
+        code ? t(`wfErr_${code}` as Key) : `${t("wfErrFields")}: ${where}`,
+      );
+      return;
+    }
+    setError("");
+    void act("workflowSave", { id, workflow: parsed.data })
+      .then(() => {
+        onSaved();
+        close();
+      })
+      .catch((e) => setError(e instanceof Error ? e.message : String(e)));
+  };
+
+  const trigger = def.trigger;
+  const setTrigger = (next: Trigger) => setDef((d) => ({ ...d, trigger: next }));
+
+  return (
+    <Modal title={id ? t("wfEditorEdit") : t("wfEditorNew")} close={close}>
+      <div className="wf-editor">
+        {error && (
+          <p className="error-text" role="alert">
+            {error}
+          </p>
+        )}
+        <Field label={t("wfName")}>
+          <input
+            value={def.name}
+            maxLength={120}
+            onChange={(e) => setDef({ ...def, name: e.target.value })}
+          />
+        </Field>
+        <label className="inline-check">
+          <input
+            type="checkbox"
+            checked={def.enabled}
+            onChange={(e) => setDef({ ...def, enabled: e.target.checked })}
+          />
+          {t("wfEnabled")}
+        </label>
+
+        <fieldset className="wf-block">
+          <legend>{t("wfTrigger")}</legend>
+          <Field label={t("wfTriggerType")}>
+            <select
+              value={trigger.kind}
+              onChange={(e) => setTrigger(blankTrigger(e.target.value as Trigger["kind"]))}
+            >
+              {(["manual", "interval", "daily", "folder"] as const).map((k) => (
+                <option key={k} value={k}>
+                  {t(`wfTrigger_${k}` as Key)}
+                </option>
+              ))}
+            </select>
+          </Field>
+          {trigger.kind === "interval" && (
+            <Field label={t("wfMinutes")}>
+              <input
+                type="number"
+                min={5}
+                max={10080}
+                value={trigger.minutes}
+                onChange={(e) =>
+                  setTrigger({ ...trigger, minutes: Number(e.target.value) })
+                }
+              />
+            </Field>
+          )}
+          {trigger.kind === "daily" && (
+            <>
+              <Field label={t("wfTime")}>
+                <input
+                  type="time"
+                  value={trigger.time}
+                  onChange={(e) => setTrigger({ ...trigger, time: e.target.value })}
+                />
+              </Field>
+              <fieldset className="checks">
+                <legend>{t("wfWeekdays")}</legend>
+                {weekdayOrder.map((d) => (
+                  <label key={d} className="inline-check">
+                    <input
+                      type="checkbox"
+                      checked={trigger.weekdays.includes(d)}
+                      onChange={(e) =>
+                        setTrigger({
+                          ...trigger,
+                          weekdays: e.target.checked
+                            ? [...trigger.weekdays, d]
+                            : trigger.weekdays.filter((x) => x !== d),
+                        })
+                      }
+                    />
+                    {t(`anWd${d}` as Key)}
+                  </label>
+                ))}
+              </fieldset>
+            </>
+          )}
+          {trigger.kind === "folder" && (
+            <>
+              <FolderField
+                label={t("wfFolder")}
+                value={trigger.folder}
+                folders={folders}
+                onPicked={addFolder}
+                onChange={(folder) => setTrigger({ ...trigger, folder })}
+              />
+              <Field label={t("wfPattern")}>
+                <input
+                  value={trigger.pattern}
+                  maxLength={60}
+                  onChange={(e) => setTrigger({ ...trigger, pattern: e.target.value })}
+                />
+              </Field>
+              <p className="footnote">
+                {t("wfPatternHint")}. {t("wfFolderHint")}
+              </p>
+            </>
+          )}
+        </fieldset>
+
+        <h3>{t("wfSteps")}</h3>
+        {def.steps.map((s, i) => (
+          <StepCard
+            key={s.id}
+            index={i}
+            step={s}
+            last={i === def.steps.length - 1}
+            folders={folders}
+            onPicked={addFolder}
+            onChange={(patch) => patchStep(i, patch)}
+            onMove={(by) => move(i, by)}
+            onRemove={() =>
+              setDef((d) => ({ ...d, steps: d.steps.filter((x) => x.id !== s.id) }))
+            }
+          />
+        ))}
+        <Field label={t("wfStepAdd")}>
+          <select
+            value=""
+            onChange={(e) => {
+              if (!e.target.value) return;
+              const step = blankStep(e.target.value as StepKind, defaults);
+              setDef((d) => ({ ...d, steps: [...d.steps, step] }));
+            }}
+          >
+            <option value="">—</option>
+            {stepKinds.map((k) => (
+              <option key={k} value={k}>
+                {t(`wfStep_${k}` as Key)}
+              </option>
+            ))}
+          </select>
+        </Field>
+
+        <div className="toolbar">
+          <button className="primary" disabled={busy} onClick={save}>
+            {t("wfSave")}
+          </button>
+          <button type="button" onClick={close}>
+            {t("wfCancel")}
+          </button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+function StepCard({
+  index,
+  step,
+  last,
+  folders,
+  onPicked,
+  onChange,
+  onMove,
+  onRemove,
+}: {
+  index: number;
+  step: Step;
+  last: boolean;
+  folders: FolderRow[];
+  onPicked: (row: FolderRow) => void;
+  onChange: (patch: Partial<Step>) => void;
+  onMove: (by: number) => void;
+  onRemove: () => void;
+}) {
+  const { t, data } = useUI();
+  const title = `${index + 1}. ${t(`wfStep_${step.kind}` as Key)}`;
+  const retryable = step.kind !== "condition" && step.kind !== "notify";
+  return (
+    <section className="wf-step" role="group" aria-label={title}>
+      <div className="wf-step-head">
+        <strong>{title}</strong>
+        <span className="row-actions">
+          <button
+            type="button"
+            disabled={index === 0}
+            aria-label={`${t("wfStepUp")}: ${title}`}
+            onClick={() => onMove(-1)}
+          >
+            ↑
+          </button>
+          <button
+            type="button"
+            disabled={last}
+            aria-label={`${t("wfStepDown")}: ${title}`}
+            onClick={() => onMove(1)}
+          >
+            ↓
+          </button>
+          <button
+            type="button"
+            aria-label={`${t("wfStepRemove")}: ${title}`}
+            onClick={onRemove}
+          >
+            ×
+          </button>
+        </span>
+      </div>
+
+      {step.kind === "export" && (
+        <>
+          <div className="form-grid">
+            <Field label={t("wfWhat")}>
+              <select
+                value={step.what.kind}
+                onChange={(e) => {
+                  const k = e.target.value;
+                  onChange({
+                    what:
+                      k === "report"
+                        ? { kind: "report", report: "sales" }
+                        : k === "management"
+                          ? { kind: "management" }
+                          : { kind: "priceList", priceKind: "retail" },
+                    format: k === "report" ? step.format : step.format === "csv" ? "xlsx" : step.format,
+                  });
+                }}
+              >
+                {(["report", "management", "priceList"] as const).map((k) => (
+                  <option key={k} value={k}>
+                    {t(`wfWhat_${k}` as Key)}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            {step.what.kind === "report" && (
+              <Field label={t("wfReport")}>
+                <select
+                  value={step.what.report}
+                  onChange={(e) =>
+                    onChange({
+                      what: {
+                        kind: "report",
+                        report: e.target.value as (typeof exportReports)[number],
+                      },
+                    })
+                  }
+                >
+                  {exportReports.map((r) => (
+                    <option key={r} value={r}>
+                      {t(r as Key)}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            )}
+            {step.what.kind === "priceList" && (
+              <Field label={t("wfPriceKind")}>
+                <select
+                  value={step.what.priceKind}
+                  onChange={(e) =>
+                    onChange({
+                      what: {
+                        kind: "priceList",
+                        priceKind: e.target.value as "retail" | "wholesale",
+                      },
+                    })
+                  }
+                >
+                  <option value="retail">{t("docRetail")}</option>
+                  <option value="wholesale">{t("docWholesale")}</option>
+                </select>
+              </Field>
+            )}
+            <Field label={t("wfFormat")}>
+              <select
+                value={step.format}
+                onChange={(e) =>
+                  onChange({ format: e.target.value as "xlsx" | "csv" | "pdf" })
+                }
+              >
+                <option value="xlsx">XLSX</option>
+                {step.what.kind === "report" && <option value="csv">CSV</option>}
+                <option value="pdf">PDF</option>
+              </select>
+            </Field>
+            {step.what.kind !== "priceList" && (
+              <Field label={t("wfDays")}>
+                <input
+                  type="number"
+                  min={0}
+                  max={3650}
+                  value={step.days}
+                  onChange={(e) => onChange({ days: Number(e.target.value) })}
+                />
+              </Field>
+            )}
+          </div>
+          <FolderField
+            label={t("wfFolder")}
+            value={step.folder}
+            folders={folders}
+            onPicked={onPicked}
+            onChange={(folder) => onChange({ folder })}
+          />
+          <Field label={t("wfFileName")}>
+            <input
+              value={step.name}
+              maxLength={80}
+              onChange={(e) => onChange({ name: e.target.value })}
+            />
+          </Field>
+          <p className="footnote">{t("wfFileNameHint")}</p>
+        </>
+      )}
+
+      {step.kind === "backup" && (
+        <FolderField
+          label={t("wfFolder")}
+          value={step.folder}
+          folders={folders}
+          onPicked={onPicked}
+          onChange={(folder) => onChange({ folder })}
+        />
+      )}
+
+      {step.kind === "purchaseDrafts" && (
+        <>
+          <div className="form-grid">
+            <Field label={t("wfStore")}>
+              <select value={step.store} onChange={(e) => onChange({ store: e.target.value })}>
+                <option value="">—</option>
+                {data.stores
+                  .filter((s) => s.active)
+                  .map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
+              </select>
+            </Field>
+            <Field label={t("wfWindow")}>
+              <select
+                value={step.windowDays}
+                onChange={(e) =>
+                  onChange({ windowDays: Number(e.target.value) as 7 | 30 | 60 | 90 })
+                }
+              >
+                {[7, 30, 60, 90].map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label={t("wfCover")}>
+              <input
+                type="number"
+                min={0}
+                max={365}
+                value={step.coverDays}
+                onChange={(e) => onChange({ coverDays: Number(e.target.value) })}
+              />
+            </Field>
+            <Field label={t("wfChoice")}>
+              <select
+                value={step.supplierChoice}
+                onChange={(e) =>
+                  onChange({ supplierChoice: e.target.value as "primary" | "cheapest" })
+                }
+              >
+                <option value="primary">{t("wfChoice_primary")}</option>
+                <option value="cheapest">{t("wfChoice_cheapest")}</option>
+              </select>
+            </Field>
+          </div>
+          <p className="footnote">{t("wfDraftsHint")}</p>
+        </>
+      )}
+
+      {step.kind === "priceListAnalyze" && (
+        <>
+          <Field label={t("wfSupplier")}>
+            <select value={step.supplier} onChange={(e) => onChange({ supplier: e.target.value })}>
+              <option value="">—</option>
+              {data.suppliers
+                .filter((s) => s.active)
+                .map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+            </select>
+          </Field>
+          <p className="footnote">{t("wfAnalyzeHint")}</p>
+        </>
+      )}
+
+      {step.kind === "priceListApply" && (
+        <p className="notice">{t("wfApplyHint")}</p>
+      )}
+
+      {step.kind === "condition" && (
+        <>
+          <div className="form-grid three">
+            <Field label={t("wfMetric")}>
+              <select
+                value={step.metric}
+                onChange={(e) =>
+                  onChange({ metric: e.target.value as (typeof workflowMetrics)[number] })
+                }
+              >
+                {workflowMetrics.map((m) => (
+                  <option key={m} value={m}>
+                    {t(`wfMetric_${m}` as Key)}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label={t("wfCompare")}>
+              <select
+                value={step.op}
+                onChange={(e) => onChange({ op: e.target.value as (typeof compareOps)[number] })}
+              >
+                {compareOps.map((o) => (
+                  <option key={o} value={o}>
+                    {o}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label={t("wfValue")}>
+              <input
+                type="number"
+                min={0}
+                value={step.value}
+                onChange={(e) => onChange({ value: Number(e.target.value) })}
+              />
+            </Field>
+          </div>
+          <p className="footnote">{t("wfConditionHint")}</p>
+        </>
+      )}
+
+      {step.kind === "notify" && (
+        <>
+          <Field label={t("wfMessage")}>
+            <textarea
+              rows={2}
+              maxLength={300}
+              value={step.message}
+              onChange={(e) => onChange({ message: e.target.value })}
+            />
+          </Field>
+          <Field label={t("wfLevel")}>
+            <select
+              value={step.level}
+              onChange={(e) => onChange({ level: e.target.value as "info" | "warn" })}
+            >
+              <option value="info">{t("wfLevel_info")}</option>
+              <option value="warn">{t("wfLevel_warn")}</option>
+            </select>
+          </Field>
+          <p className="footnote">{t("wfMessageHint")}</p>
+        </>
+      )}
+
+      {retryable && step.kind !== "priceListApply" && (
+        <div className="form-grid">
+          <Field label={t("wfRetries")}>
+            <input
+              type="number"
+              min={0}
+              max={5}
+              value={step.retries}
+              onChange={(e) => onChange({ retries: Number(e.target.value) })}
+            />
+          </Field>
+          <Field label={t("wfRetryDelay")}>
+            <input
+              type="number"
+              min={5}
+              max={3600}
+              value={step.retryDelaySec}
+              onChange={(e) => onChange({ retryDelaySec: Number(e.target.value) })}
+            />
+          </Field>
+        </div>
+      )}
+    </section>
+  );
+}

@@ -8,6 +8,7 @@ import { purchasingActions } from "./purchasing.js";
 import { pricelistActions } from "./pricelist.js";
 import { analysisActions } from "./analysis.js";
 import { documentActions } from "./documents.js";
+import { workflowActions, type AutomationEvent } from "./workflow.js";
 export const productSchema = z.object({
   id: id.optional(),
   sku: text,
@@ -385,6 +386,7 @@ export const actions = {
   ...pricelistActions,
   ...analysisActions,
   ...documentActions,
+  ...workflowActions,
 };
 export type Action = keyof typeof actions;
 export type ApiResult =
@@ -403,6 +405,7 @@ export type Progress = { phase: string; completed: number; total: number };
 export interface Bridge {
   call<T = ApiResult>(action: Action, input?: unknown): Promise<T>;
   onProgress(callback: (progress: Progress) => void): () => void;
+  onEvent(callback: (event: AutomationEvent) => void): () => void;
   pathForFile(file: File): string;
 }
 declare global {

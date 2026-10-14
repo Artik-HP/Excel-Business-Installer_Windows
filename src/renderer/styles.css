@@ -1484,3 +1484,126 @@ details > summary {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Автоматизация ---- */
+.badge.red {
+  color: #a43535;
+  background: #fdeaea;
+}
+[data-theme="dark"] .badge.red {
+  background: #562e31;
+  color: #ffbabc;
+}
+.nav-badge {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 650;
+  text-align: center;
+}
+.nav-badge + .nav-dot {
+  margin-left: 6px;
+}
+.tab-count {
+  margin-left: 7px;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+}
+.link-button {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+  padding: 0 0 0 8px;
+  font-size: 12px;
+}
+.wf-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wf-editor h3 {
+  margin: 14px 0 6px;
+}
+.wf-block {
+  margin: 10px 0;
+  padding: 12px 16px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.wf-block legend {
+  padding: 0 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.wf-step {
+  margin: 0 0 10px;
+  padding: 12px 16px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.wf-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.wf-folder {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.wf-folder .field {
+  flex: 1;
+}
+.wf-folder button {
+  margin-bottom: 14px;
+}
+.wf-approval {
+  margin: 0 0 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.wf-approval h3 {
+  margin: 0 0 8px;
+}
+.wf-approval ul {
+  margin: 4px 0 8px;
+  padding-left: 20px;
+}
+.wf-notices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wf-notices li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+}
+.wf-notices li.unread {
+  border-left-color: var(--accent);
+  background: var(--soft);
+}
+.wf-notices li.read {
+  color: var(--muted);
+}
+.wf-approval small {
+  display: block;
+  margin: 8px 0 12px;
+  color: var(--muted);
+}

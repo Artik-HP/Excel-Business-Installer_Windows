@@ -1,4 +1,12 @@
-import { app, BrowserWindow, ipcMain, dialog, session, Menu } from "electron";
+import {
+  app,
+  BrowserWindow,
+  ipcMain,
+  dialog,
+  session,
+  Menu,
+  Notification,
+} from "electron";
 import { Worker } from "node:worker_threads";
 import path from "node:path";
 import fs from "node:fs";
@@ -10,6 +18,7 @@ import { validateDroppedPath } from "./core/table/paths.js";
 import { brand } from "./shared/brand.js";
 import { composePage } from "./core/documents/render.js";
 import type { DocBuild } from "./shared/documents.js";
+import type { AutomationEvent } from "./shared/workflow.js";
 import {
   specFor,
   tableOpenFilters,
@@ -129,14 +138,62 @@ async function exportPdf(input: unknown): Promise<string | null> {
       body: built.body,
     }),
   );
-  const temp = saved.filePath + "." + randomUUID() + ".tmp";
+  writeFileAtomic(saved.filePath, pdf);
+  return saved.filePath;
+}
+/** Запись через временный файл: частично записанный PDF не появляется. */
+function writeFileAtomic(file: string, data: Buffer) {
+  const temp = file + "." + randomUUID() + ".tmp";
   try {
-    fs.writeFileSync(temp, pdf);
-    fs.renameSync(temp, saved.filePath);
+    fs.writeFileSync(temp, data);
+    fs.renameSync(temp, file);
   } finally {
     fs.rmSync(temp, { force: true });
   }
-  return saved.filePath;
+}
+/** Запрос worker: напечатать готовую страницу в PDF-файл (его путь выбрал сам сценарий). */
+async function printForWorker(request: {
+  id: number;
+  op: string;
+  html: string;
+  file: string;
+}) {
+  try {
+    if (
+      request.op !== "pdf" ||
+      !path.isAbsolute(request.file) ||
+      !request.file.toLowerCase().endsWith(".pdf")
+    )
+      throw new Error("Недопустимый запрос печати");
+    writeFileAtomic(request.file, await htmlToPdf(request.html));
+    worker.postMessage({ hostResult: { id: request.id } });
+  } catch (e) {
+    worker.postMessage({
+      hostResult: {
+        id: request.id,
+        error: e instanceof Error ? e.message : "Ошибка печати",
+      },
+    });
+  }
+}
+/** События автоматизации: окно обновляет списки, а свёрнутому окну уведомление показывает система. */
+function forwardEvent(event: AutomationEvent) {
+  if (win && !win.isDestroyed()) win.webContents.send("storeflow:event", event);
+  if (
+    event.type === "notify" &&
+    win &&
+    !win.isDestroyed() &&
+    !win.isFocused() &&
+    Notification.isSupported()
+  ) {
+    const toast = new Notification({ title: event.title, body: event.body });
+    toast.on("click", () => {
+      if (win.isMinimized()) win.restore();
+      win.show();
+      win.focus();
+    });
+    toast.show();
+  }
 }
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
@@ -161,7 +218,17 @@ else {
           data: unknown;
           error?: string;
           progress?: Progress;
+          event?: AutomationEvent;
+          host?: { id: number; op: string; html: string; file: string };
         }) => {
+          if (message.event) {
+            forwardEvent(message.event);
+            return;
+          }
+          if (message.host) {
+            void printForWorker(message.host);
+            return;
+          }
           if (message.progress) {
             if (win && !win.isDestroyed())
               win.webContents.send("storeflow:progress", message.progress);
@@ -221,9 +288,18 @@ else {
           const key = action as Action;
           const result = actions[key].safeParse(input ?? {});
           if (!result.success)
+            // Свои проверки схем (например, сценариев) несут понятное сообщение; для остальных — имя поля.
             throw new Error(
               "Проверьте заполнение полей: " +
-                result.error.issues.map((i) => i.path.join(".")).join(", "),
+                [
+                  ...new Set(
+                    result.error.issues.map((i) =>
+                      i.code === "custom" && i.message
+                        ? i.message
+                        : i.path.join("."),
+                    ),
+                  ),
+                ].join(", "),
             );
           const parsed = result.data;
           let file: string | undefined;
@@ -318,9 +394,11 @@ else {
             if (spec.open) {
               const picked = await dialog.showOpenDialog(win, {
                 title: spec.open.title,
-                properties: spec.open.multi
-                  ? ["openFile", "multiSelections"]
-                  : ["openFile"],
+                properties: spec.open.directory
+                  ? ["openDirectory", "createDirectory"]
+                  : spec.open.multi
+                    ? ["openFile", "multiSelections"]
+                    : ["openFile"],
                 filters: spec.open.filters,
               });
               if (picked.canceled || !picked.filePaths.length) return null;

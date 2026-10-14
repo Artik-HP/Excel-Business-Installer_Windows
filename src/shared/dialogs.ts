@@ -2,6 +2,7 @@ import type { Action } from "./contracts.js";
 import type { FileFilter } from "./filters.js";
 import { transferDialogs } from "./transfer-dialogs.js";
 import { documentDialogs } from "./documents-dialogs.js";
+import { workflowDialogs } from "./workflow-dialogs.js";
 import {
   purchasingDialogs,
   pricelistDialogs,
@@ -15,7 +16,13 @@ export type { FileFilter } from "./filters.js";
 // renderer получает лишь результат операции, но не путь и не может подставить свой.
 export type DialogSpec = {
   /** Выбор существующих файлов (результат в ctx.files). */
-  open?: { filters: FileFilter[]; multi?: boolean; title?: string };
+  open?: {
+    filters: FileFilter[];
+    multi?: boolean;
+    title?: string;
+    /** Выбор папки вместо файла (результат в ctx.file). */
+    directory?: boolean;
+  };
   /** Выбор места сохранения (результат в ctx.file). */
   save?: { defaultName: string; filters: FileFilter[]; title?: string };
   /** Подтверждение перед выбором файлов (родное окно ОС). */
@@ -32,6 +39,7 @@ export const dialogSpecs: DialogSpecs = {
   ...pricelistDialogs,
   ...reportDialogs,
   ...documentDialogs,
+  ...workflowDialogs,
 };
 
 /** Описание диалогов для действия (если оно работает с файлами). */
