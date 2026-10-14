@@ -12,10 +12,13 @@ import {
   type Audit,
 } from "../shared/contracts.js";
 import { brand } from "../shared/brand.js";
+import { DatabaseSync } from "node:sqlite";
 import { Database } from "./database.js";
+import { LATEST_VERSION } from "./migrations.js";
 import { Ledger } from "./ledger.js";
 import { Analytics } from "./analytics.js";
 import { ExcelEngine } from "./excel.js";
+import { moduleHandlers } from "./modules/index.js";
 
 const catalogFilter =
   "(storeflow_fold(name) LIKE ? ESCAPE '\\' OR storeflow_fold(sku) LIKE ? ESCAPE '\\' OR storeflow_fold(barcode) LIKE ? ESCAPE '\\') AND (?='' OR category=?)";
@@ -49,6 +52,14 @@ export class Service {
       this.demo ? "demo" : "real",
     );
     this.ledger = new Ledger(this.db);
+    if (this.db.migratedFrom !== undefined)
+      this.ledger.audit("db.migrate", "schema", {
+        from: this.db.migratedFrom,
+        to: LATEST_VERSION,
+        backup: this.db.migrationBackupFile
+          ? path.basename(this.db.migrationBackupFile)
+          : null,
+      });
     this.analytics = new Analytics(this.db);
     this.excel = new ExcelEngine(this.ledger);
   }
@@ -113,11 +124,24 @@ export class Service {
     input: unknown,
     file?: string,
     secondary?: string,
+    files?: string[],
   ): Promise<unknown> {
     // Revalidate at the service boundary even when Electron already checked the payload.
     const schema = actions[action];
     if (!schema) throw new Error("Неизвестная операция");
-    schema.parse(input);
+    const parsed = schema.parse(input);
+    const handle = moduleHandlers[action] as
+      | ((
+          svc: Service,
+          value: unknown,
+          ctx: { file?: string; secondary?: string; files?: string[] },
+        ) => unknown)
+      | undefined;
+    if (handle) {
+      // Действия модулей; прежние действия обрабатываются ниже без изменений.
+      this.excel.cancelled = false;
+      return handle(this, parsed, { file, secondary, files });
+    }
     switch (action) {
       case "snapshot":
         return this.snapshot(input);
@@ -322,13 +346,13 @@ export class Service {
     const staged = target + ".restore-" + randomUUID();
     try {
       await Database.snapshotFile(file, staged);
-      const checked = new Database(staged);
+      // Только чтение: временная копия не должна мигрировать до подмены рабочей базы.
+      const checked = new DatabaseSync(staged, { readOnly: true });
       try {
-        if (
-          checked.one<{ value: string }>(
-            "SELECT value FROM settings WHERE key='dataKind'",
-          )?.value !== (this.demo ? "demo" : "real")
-        )
+        const kind = checked
+          .prepare("SELECT value FROM settings WHERE key='dataKind'")
+          .get() as { value: string } | undefined;
+        if (kind?.value !== (this.demo ? "demo" : "real"))
           throw new Error("Демо-копия и рабочая база несовместимы");
       } finally {
         checked.close();

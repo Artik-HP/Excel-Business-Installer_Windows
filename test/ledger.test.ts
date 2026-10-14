@@ -8,6 +8,7 @@ import { Ledger } from "../src/core/ledger";
 import { Analytics } from "../src/core/analytics";
 import { Service } from "../src/core/service";
 import { scaled, mulDiv } from "../src/core/numbers";
+import { LATEST_VERSION } from "../src/core/migrations";
 
 const open: Database[] = [];
 const dirs: string[] = [];
@@ -380,7 +381,7 @@ describe("Persistence and backups", () => {
     expect(new Ledger(second).product(product.id).name).toBe("Товар");
     expect(
       second.one<{ user_version: number }>("PRAGMA user_version")?.user_version,
-    ).toBe(1);
+    ).toBe(LATEST_VERSION);
   });
   it("backs up an open WAL database, restores and keeps recovery copy", async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sf-"));

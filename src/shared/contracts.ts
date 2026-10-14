@@ -1,9 +1,6 @@
 import { z } from "zod";
-
-const id = z.string().uuid();
-const text = z.string().trim().min(1).max(300);
-const amount = z.number().int().min(0).max(1_000_000_000);
-const qty = z.number().int().min(0).max(1_000_000_000);
+import { id, text, amount, qty } from "./primitives.js";
+import { systemActions } from "./system.js";
 export const productSchema = z.object({
   id: id.optional(),
   sku: text,
@@ -148,7 +145,7 @@ export type Validation = {
   count: number;
   duplicate: boolean;
 };
-export const actions = {
+const coreActions = {
   snapshot: z.object({
     search: z.string().max(300).default(""),
     page: z.number().int().min(0).max(10000).default(0),
@@ -211,7 +208,7 @@ export const actions = {
   receiveTransfer: z.object({ id }),
   lines: z.object({ id }),
   settings: z.object({
-    language: z.enum(["ru", "uk"]),
+    language: z.enum(["ru", "uk", "en"]),
     theme: z.enum(["light", "dark"]),
     currency: z.enum(["UAH", "RUB", "EUR", "USD"]),
     autoBackup: z.enum(["off", "daily"]),
@@ -308,6 +305,9 @@ export const actions = {
   }),
   demoReset: z.object({}),
 };
+// Новые возможности подключаются отдельными модулями (src/shared/<модуль>.ts) и
+// обработчиками в src/core/modules; существующие действия не меняются.
+export const actions = { ...coreActions, ...systemActions };
 export type Action = keyof typeof actions;
 export type ApiResult =
   | Snapshot

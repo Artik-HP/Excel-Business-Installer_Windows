@@ -554,3 +554,29 @@ test("switching to demo clears a catalog category from the real database", async
   ).toHaveValue("");
   await expect(page.getByText("36 · Страница 1")).toBeVisible();
 });
+test("settings: system panel with integrity check and English interface", async () => {
+  await nav("Настройки");
+  await expect(
+    page.getByRole("region", { name: "Система и данные" }),
+  ).toBeVisible();
+  await expect(page.getByText("Версия схемы базы")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Проверить целостность базы" })
+    .click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("status")).toContainText("Ошибок не найдено");
+  await dialog.getByRole("button", { name: "Закрыть", exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+  await page.getByLabel("Язык", { exact: true }).selectOption("en");
+  await expect(
+    page.getByRole("heading", { name: "Settings", exact: true }).first(),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Check database integrity" }),
+  ).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.getByLabel("Language", { exact: true }).selectOption("ru");
+  await expect(
+    page.getByRole("heading", { name: "Настройки", exact: true }).first(),
+  ).toBeVisible();
+});

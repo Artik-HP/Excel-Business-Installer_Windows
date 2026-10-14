@@ -6,6 +6,7 @@ import os from "node:os";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { actions, type Action, type Progress } from "./shared/contracts.js";
 import { brand } from "./shared/brand.js";
+import { specFor } from "./shared/dialogs.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const smoke = process.argv.includes("--smoke");
@@ -31,11 +32,12 @@ function callWorker(
   input: unknown = {},
   file?: string,
   secondary?: string,
+  files?: string[],
 ): Promise<unknown> {
   return new Promise((resolve, reject) => {
     const id = ++requestId;
     pending.set(id, { resolve, reject });
-    worker.postMessage({ id, action, input, file, secondary });
+    worker.postMessage({ id, action, input, file, secondary, files });
   });
 }
 if (!app.requestSingleInstanceLock()) app.quit();
@@ -185,8 +187,45 @@ else {
             )
               throw new Error("Нельзя перезаписать рабочую базу");
           }
+          // Действия новых модулей: диалоги описаны декларативно (shared/dialogs.ts).
+          let files: string[] | undefined;
+          const spec = specFor(key, parsed);
+          if (spec) {
+            if (spec.confirm) {
+              const answer = await dialog.showMessageBox(win, {
+                type: "warning",
+                buttons: ["Отмена", spec.confirm.button],
+                defaultId: 0,
+                cancelId: 0,
+                title: spec.confirm.title ?? brand.name,
+                message: spec.confirm.message,
+              });
+              if (answer.response !== 1) return null;
+            }
+            if (spec.open) {
+              const picked = await dialog.showOpenDialog(win, {
+                title: spec.open.title,
+                properties: spec.open.multi
+                  ? ["openFile", "multiSelections"]
+                  : ["openFile"],
+                filters: spec.open.filters,
+              });
+              if (picked.canceled || !picked.filePaths.length) return null;
+              files = picked.filePaths;
+              file = picked.filePaths[0];
+            }
+            if (spec.save) {
+              const saved = await dialog.showSaveDialog(win, {
+                title: spec.save.title,
+                defaultPath: spec.save.defaultName,
+                filters: spec.save.filters,
+              });
+              if (saved.canceled || !saved.filePath) return null;
+              file = saved.filePath;
+            }
+          }
           try {
-            return await callWorker(key, parsed, file, secondary);
+            return await callWorker(key, parsed, file, secondary, files);
           } catch (e) {
             const message = e instanceof Error ? e.message : "Ошибка операции";
             fs.appendFileSync(

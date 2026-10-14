@@ -326,8 +326,16 @@ it.each(["total", "fractional"])(
     const file = path.join(dir, "bad-copy.sqlite");
     await svc.db.backupTo(file);
     const changed = new Database(file);
-    if (kind === "total")
+    if (kind === "total") {
+      // Immutability triggers forbid this edit; a forged backup removes the trigger and restores
+      // it verbatim so only the totals check (not the schema check) can catch the forgery.
+      const trigger = changed.one<{ sql: string }>(
+        "SELECT sql FROM sqlite_master WHERE name='documents_immutable'",
+      )!.sql;
+      changed.run("DROP TRIGGER documents_immutable");
       changed.run("UPDATE documents SET total=total+1 WHERE id=?", sale.id);
+      changed.db.exec(trigger);
+    }
     else changed.run("UPDATE products SET cost=1.5 WHERE id=?", product.id);
     changed.close();
     await expect(svc.restore(file)).rejects.toThrow(

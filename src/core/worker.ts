@@ -13,6 +13,7 @@ parentPort!.on(
     input: unknown;
     file?: string;
     secondary?: string;
+    files?: string[];
   }) => {
     if (message.action === "cancel") {
       service.excel.cancelled = true;
@@ -31,6 +32,7 @@ parentPort!.on(
                 message.input,
                 message.file,
                 message.secondary,
+                message.files,
               );
         parentPort!.postMessage({ id: message.id, data });
       } catch (e) {

@@ -1,4 +1,6 @@
-export const ru = {
+import { modulesRu, modulesUk, modulesEn, baseEn } from "./locales";
+
+const baseRu = {
   resetDemo: "Сбросить демо",
   resetDemoConfirm:
     "Пересоздать демонстрационную базу? Её текущая копия будет сохранена.",
@@ -191,6 +193,8 @@ export const ru = {
   returns: "Возвраты",
   report: "Отчёт",
 };
+// Русский — язык по умолчанию. Словари модулей (locales/*) дополняют основной.
+export const ru = { ...baseRu, ...modulesRu };
 export type Key = keyof typeof ru;
 export const uk: Record<Key, string> = {
   ...ru,
@@ -384,4 +388,14 @@ export const uk: Record<Key, string> = {
   page: "Сторінка",
   returns: "Повернення",
   report: "Звіт",
+  ...modulesUk,
+};
+// English: base translations + modules. Untranslated keys fall back to Russian; a test guards this.
+export const en: Record<Key, string> = { ...ru, ...baseEn, ...modulesEn };
+export type Lang = "ru" | "uk" | "en";
+export const dictionaries: Record<Lang, Record<Key, string>> = { ru, uk, en };
+export const intlLocale: Record<Lang, string> = {
+  ru: "ru-RU",
+  uk: "uk-UA",
+  en: "en-US",
 };

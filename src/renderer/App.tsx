@@ -27,11 +27,13 @@ import type {
   Supplier,
   Line,
 } from "../shared/contracts";
-import { ru, uk, type Key } from "./i18n";
+import { dictionaries, intlLocale, type Key, type Lang } from "./i18n";
 import { Context, Field, Modal, Table } from "./ui";
 import { ProductForm, EntityForm, DocumentForm, ReturnForm } from "./Forms";
 import { Dashboard } from "./Dashboard";
 import { ExcelPage } from "./Excel";
+import { SystemPanel } from "./SystemPanel";
+import { quietActions } from "../shared/quiet";
 import { scaled } from "../core/numbers";
 
 const nav = [
@@ -71,7 +73,7 @@ export function App() {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const [modal, setModal] = useState<ReactNode | null>(null);
-  const [lang, setLang] = useState<"ru" | "uk">("ru");
+  const [lang, setLang] = useState<Lang>("ru");
   const [theme, setTheme] = useState("light");
   const [selected, setSelected] = useState<string[]>([]);
   const [notification, setNotification] = useState(false);
@@ -79,15 +81,15 @@ export function App() {
     message: string;
     resolve: (v: boolean) => void;
   } | null>(null);
-  const t = useCallback((k: Key) => (lang === "uk" ? uk : ru)[k], [lang]);
+  const t = useCallback((k: Key) => dictionaries[lang][k], [lang]);
   const currency = data?.settings.currency ?? "UAH";
   const money = (v: number) =>
-    new Intl.NumberFormat(lang === "uk" ? "uk-UA" : "ru-RU", {
+    new Intl.NumberFormat(intlLocale[lang], {
       style: "currency",
       currency,
     }).format(v / 100);
   const quantity = (v: number) =>
-    new Intl.NumberFormat(lang === "uk" ? "uk-UA" : "ru-RU", {
+    new Intl.NumberFormat(intlLocale[lang], {
       maximumFractionDigits: 3,
     }).format(v / 1000);
   const period = {
@@ -106,7 +108,11 @@ export function App() {
       to: to ? new Date(to + "T23:59:59.999").toISOString() : undefined,
     });
     setData(result);
-    setLang(result.settings.language === "uk" ? "uk" : "ru");
+    setLang(
+      result.settings.language === "uk" || result.settings.language === "en"
+        ? result.settings.language
+        : "ru",
+    );
     setTheme(result.settings.theme ?? "light");
   }, [search, page, category, sort, store, from, to]);
   useEffect(() => {
@@ -134,15 +140,7 @@ export function App() {
     setError("");
     try {
       const value = await window.storeflow.call<T>(action, input);
-      if (
-        ![
-          "snapshot",
-          "lines",
-          "excelValidate",
-          "excelOpen",
-          "backups",
-        ].includes(action)
-      ) {
+      if (!quietActions.has(action)) {
         await refresh();
         if (value !== null) setNotice(t("success"));
       }
@@ -571,6 +569,7 @@ export function App() {
                 >
                   <option value="ru">Русский</option>
                   <option value="uk">Українська</option>
+                  <option value="en">English</option>
                 </select>
               </Field>
               <Field label={t("theme")}>
@@ -690,6 +689,7 @@ export function App() {
               </button>
             )}
           </section>
+          <SystemPanel />
           <p className="footnote">
             {data.brand.fullName} · {data.brand.version} ·{" "}
             {data.brand.developer}
