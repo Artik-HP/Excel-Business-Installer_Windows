@@ -478,7 +478,8 @@ export class ExcelEngine {
       rows,
     };
   }
-  async write(file: string, headers: string[], rows: (string | number)[][]) {
+  /** Файл нельзя записывать поверх открытой исходной книги. */
+  async assertWritable(file: string) {
     const resolved = await fs.realpath(file).catch(() => path.resolve(file));
     if (
       [...this.files.values()].some(
@@ -488,6 +489,9 @@ export class ExcelEngine {
       throw new Error(
         "Нельзя перезаписать исходную книгу; сохраните новую копию",
       );
+  }
+  async write(file: string, headers: string[], rows: (string | number)[][]) {
+    await this.assertWritable(file);
     // CSV/TSV/TXT/JSON/XML/HTML/SQL: общий писатель (атомарная запись, защита от формул).
     if (path.extname(file).toLowerCase() !== ".xlsx") {
       const options = { ...this.writeDefaults };

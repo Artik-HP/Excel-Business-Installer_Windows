@@ -3,10 +3,13 @@ import { Worker } from "node:worker_threads";
 import path from "node:path";
 import fs from "node:fs";
 import os from "node:os";
+import { randomUUID } from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { actions, type Action, type Progress } from "./shared/contracts.js";
 import { validateDroppedPath } from "./core/table/paths.js";
 import { brand } from "./shared/brand.js";
+import { composePage } from "./core/documents/render.js";
+import type { DocBuild } from "./shared/documents.js";
 import {
   specFor,
   tableOpenFilters,
@@ -44,6 +47,75 @@ function callWorker(
     pending.set(id, { resolve, reject });
     worker.postMessage({ id, action, input, file, secondary, files });
   });
+}
+/**
+ * Печать готовой страницы документа в PDF средствами Chromium. Страница строится программой,
+ * поэтому окно работает без скриптов и без сети: любые запросы, кроме самой страницы, отклоняются.
+ */
+async function htmlToPdf(html: string): Promise<Buffer> {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "storeflow-pdf-"));
+  const file = path.join(dir, "document.html");
+  fs.writeFileSync(file, html, "utf8");
+  const pageUrl = pathToFileURL(file).href;
+  const printer = new BrowserWindow({
+    show: false,
+    width: 900,
+    height: 1200,
+    webPreferences: {
+      sandbox: true,
+      contextIsolation: true,
+      nodeIntegration: false,
+      javascript: false,
+      webSecurity: true,
+      devTools: false,
+      partition: "storeflow-pdf-" + randomUUID(),
+    },
+  });
+  printer.webContents.session.webRequest.onBeforeRequest((details, done) =>
+    done({
+      cancel: details.url !== pageUrl && !details.url.startsWith("data:"),
+    }),
+  );
+  printer.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+  printer.webContents.on("will-navigate", (event) => event.preventDefault());
+  try {
+    await printer.loadURL(pageUrl);
+    return await printer.webContents.printToPDF({
+      preferCSSPageSize: true,
+      printBackground: true,
+      generateTaggedPDF: true,
+    });
+  } finally {
+    printer.destroy();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+/** Документ → PDF: worker строит страницу, main спрашивает место сохранения и печатает. */
+async function exportPdf(input: unknown): Promise<string | null> {
+  const built = (await callWorker("docHtml", input)) as DocBuild;
+  const saved = await dialog.showSaveDialog(win, {
+    title: "Сохранить документ в PDF",
+    defaultPath: built.name + ".pdf",
+    filters: [{ name: "PDF", extensions: ["pdf"] }],
+  });
+  if (saved.canceled || !saved.filePath) return null;
+  const pdf = await htmlToPdf(
+    composePage({
+      title: built.title,
+      lang: built.model.lang,
+      css: built.css,
+      pageCss: built.pageCss,
+      body: built.body,
+    }),
+  );
+  const temp = saved.filePath + "." + randomUUID() + ".tmp";
+  try {
+    fs.writeFileSync(temp, pdf);
+    fs.renameSync(temp, saved.filePath);
+  } finally {
+    fs.rmSync(temp, { force: true });
+  }
+  return saved.filePath;
 }
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
@@ -189,6 +261,20 @@ else {
                 path.join(app.getPath("userData"), "storeflow.sqlite")
             )
               throw new Error("Нельзя перезаписать рабочую базу");
+          }
+          // Печатная форма в PDF: страницу строит worker, а печатает Chromium в main.
+          if (key === "docPdf") {
+            try {
+              return await exportPdf(parsed);
+            } catch (e) {
+              const message =
+                e instanceof Error ? e.message : "Ошибка операции";
+              fs.appendFileSync(
+                path.join(app.getPath("userData"), "errors.log"),
+                `${new Date().toISOString()} ${key} ${message}\n`,
+              );
+              throw new Error(message);
+            }
           }
           // Перетащенный файл: путь проверяется (локальный файл поддерживаемого типа).
           if (key === "excelOpenPath")

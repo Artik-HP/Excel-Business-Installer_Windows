@@ -546,6 +546,21 @@ function PurchaseDetailModal({
         >
           {t("poExport")}
         </button>
+        <button
+          disabled={busy || !o.lines}
+          onClick={() =>
+            void act("docPdf", {
+              source: { kind: "purchaseOrder", id },
+              lang:
+                data.settings.language === "uk" ||
+                data.settings.language === "en"
+                  ? data.settings.language
+                  : "ru",
+            }).catch((e) => fail(e))
+          }
+        >
+          {t("docPdf")}
+        </button>
         <button disabled={busy || !o.lines} onClick={() => setSub("reconcile")}>
           {t("poReconcile")}
         </button>

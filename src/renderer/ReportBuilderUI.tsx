@@ -351,6 +351,21 @@ export function ReportBuilderPage() {
         >
           {t("rbExport")}
         </button>
+        <button
+          disabled={busy || !measures.length}
+          onClick={() =>
+            void act("docPdf", {
+              source: { kind: "builder", definition: definition() },
+              lang:
+                data.settings.language === "uk" ||
+                data.settings.language === "en"
+                  ? data.settings.language
+                  : "ru",
+            }).catch(fail)
+          }
+        >
+          {t("docPdf")}
+        </button>
         <input
           className="view-name"
           aria-label={t("rbViewName")}

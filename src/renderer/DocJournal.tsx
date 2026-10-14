@@ -1,0 +1,138 @@
+import { useEffect, useState } from "react";
+import {
+  numberedKinds,
+  type DocBuild,
+  type JournalRow,
+  type NumberedKind,
+} from "../shared/documents";
+import { DocPreview } from "./DocPreview";
+import type { Key } from "./i18n";
+import { Modal, Table, useUI } from "./ui";
+
+/** Подпись вида нумерованного документа в списках. */
+export const numberedLabel = (kind: NumberedKind): Key =>
+  kind === "offer"
+    ? "docK_offer"
+    : kind === "invoice"
+      ? "docK_invoice"
+      : (kind as Key);
+
+/** Журнал сформированных документов: открыть, сохранить в файл или отменить. */
+export function DocJournal({ reload }: { reload: number }) {
+  const { t, act, busy, confirm } = useUI();
+  const [kind, setKind] = useState<NumberedKind | "">("");
+  const [rows, setRows] = useState<JournalRow[]>([]);
+  const [open, setOpen] = useState<DocBuild | null>(null);
+  const [tick, setTick] = useState(0);
+  const [error, setError] = useState("");
+  const fail = (e: unknown) =>
+    setError(e instanceof Error ? e.message : String(e));
+  useEffect(() => {
+    void act<JournalRow[]>("docJournal", { kind: kind || undefined })
+      .then(setRows)
+      .catch(fail);
+  }, [kind, reload, tick]);
+  const show = (row: JournalRow) =>
+    void act<DocBuild>("docBuild", {
+      source: { kind: "journal", id: row.id },
+      lang: row.lang,
+    })
+      .then(setOpen)
+      .catch(fail);
+  const file = (action: "docPdf" | "docXlsx", row: JournalRow) =>
+    void act(action, {
+      source: { kind: "journal", id: row.id },
+      lang: row.lang,
+    }).catch(fail);
+  return (
+    <section className="panel">
+      <p className="footnote">{t("docJournalHint")}</p>
+      {error && (
+        <p className="error-text" role="alert">
+          {error}
+        </p>
+      )}
+      <div className="toolbar">
+        <label className="inline-check">
+          {t("docJournalFilter")}
+          <select
+            aria-label={t("docJournalFilter")}
+            value={kind}
+            onChange={(e) => setKind(e.target.value as NumberedKind | "")}
+          >
+            <option value="">{t("docAllKinds")}</option>
+            {numberedKinds.map((k) => (
+              <option key={k} value={k}>
+                {t(numberedLabel(k))}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {rows.length === 0 ? (
+        <p>{t("docJournalEmpty")}</p>
+      ) : (
+        <Table
+          headers={[
+            t("docNumber"),
+            t("docTitle"),
+            t("docDate"),
+            t("docStatus"),
+            "",
+          ]}
+          rows={rows.map((r) => [
+            <code key="n">{r.number}</code>,
+            r.title,
+            new Date(r.created).toLocaleString(),
+            <span
+              key="s"
+              className={"badge " + (r.status === "issued" ? "green" : "amber")}
+            >
+              {t(`docStatus_${r.status}` as Key)}
+            </span>,
+            <span key="a" className="row-actions">
+              <button disabled={busy} onClick={() => show(r)}>
+                {t("docOpen")}
+              </button>
+              <button
+                disabled={busy}
+                aria-label={`${t("docPdf")}: ${r.number}`}
+                onClick={() => file("docPdf", r)}
+              >
+                PDF
+              </button>
+              <button
+                disabled={busy}
+                aria-label={`${t("docXlsx")}: ${r.number}`}
+                onClick={() => file("docXlsx", r)}
+              >
+                XLSX
+              </button>
+              {r.status === "issued" && (
+                <button
+                  disabled={busy}
+                  aria-label={`${t("docCancel")}: ${r.number}`}
+                  onClick={() =>
+                    void confirm(t("docCancelConfirm")).then((yes) => {
+                      if (yes)
+                        void act("docCancel", { id: r.id })
+                          .then(() => setTick((n) => n + 1))
+                          .catch(fail);
+                    })
+                  }
+                >
+                  {t("docCancel")}
+                </button>
+              )}
+            </span>,
+          ])}
+        />
+      )}
+      {open && (
+        <Modal title={open.title} close={() => setOpen(null)}>
+          <DocPreview build={open} />
+        </Modal>
+      )}
+    </section>
+  );
+}

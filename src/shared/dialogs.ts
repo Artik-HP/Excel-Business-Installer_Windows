@@ -1,6 +1,7 @@
 import type { Action } from "./contracts.js";
 import type { FileFilter } from "./filters.js";
 import { transferDialogs } from "./transfer-dialogs.js";
+import { documentDialogs } from "./documents-dialogs.js";
 import {
   purchasingDialogs,
   pricelistDialogs,
@@ -30,6 +31,7 @@ export const dialogSpecs: DialogSpecs = {
   ...purchasingDialogs,
   ...pricelistDialogs,
   ...reportDialogs,
+  ...documentDialogs,
 };
 
 /** Описание диалогов для действия (если оно работает с файлами). */

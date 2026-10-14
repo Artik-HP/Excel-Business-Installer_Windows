@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { id, text, amount, qty } from "./primitives.js";
+import { id, text, amount, qty, exportReports } from "./primitives.js";
 import { systemActions } from "./system.js";
 import { tableActions, encodingChoice, delimiterChoice } from "./table.js";
 import { transferActions } from "./transfer.js";
@@ -7,6 +7,7 @@ import { stockActions } from "./stock.js";
 import { purchasingActions } from "./purchasing.js";
 import { pricelistActions } from "./pricelist.js";
 import { analysisActions } from "./analysis.js";
+import { documentActions } from "./documents.js";
 export const productSchema = z.object({
   id: id.optional(),
   sku: text,
@@ -351,24 +352,7 @@ const coreActions = {
     mapping: z.record(z.string(), z.string()),
   }),
   export: z.object({
-    report: z.enum([
-      "catalog",
-      "stock",
-      "sales",
-      "movements",
-      "low",
-      "unsold",
-      "stores",
-      "categories",
-      "profit",
-      "returns",
-      "prices",
-      "receipts",
-      "transfers",
-      "adjustments",
-      "availability",
-      "reservations",
-    ]),
+    report: z.enum(exportReports),
     store: id.optional(),
     from: z.string().datetime().optional(),
     to: z.string().datetime().optional(),
@@ -400,6 +384,7 @@ export const actions = {
   ...purchasingActions,
   ...pricelistActions,
   ...analysisActions,
+  ...documentActions,
 };
 export type Action = keyof typeof actions;
 export type ApiResult =

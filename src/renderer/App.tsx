@@ -27,6 +27,7 @@ import {
   ArrowLeftRight,
   ClipboardList,
   Tags,
+  FileText,
 } from "lucide-react";
 import type {
   Action,
@@ -45,6 +46,7 @@ import { TransferPage } from "./Transfer";
 import { PurchasingPage } from "./Purchasing";
 import { PricelistsPage } from "./Pricelists";
 import { AnalyticsPage } from "./Analytics";
+import { DocumentsPage } from "./Documents";
 import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
@@ -63,6 +65,7 @@ const nav = [
   ["xfer", ArrowLeftRight],
   ["analytics", ChartNoAxesCombined],
   ["reports", Files],
+  ["documents", FileText],
   ["history", History],
   ["assistant", Sparkles],
   ["settings", Settings],
@@ -234,6 +237,10 @@ export function App() {
     setModal(<EntityForm kind={kind} entity={entity} close={close} />);
   const exportReport = (report: string) =>
     safe(() => act("export", { report, ...period }));
+  const printReport = (report: string) =>
+    safe(() =>
+      act("docPdf", { source: { kind: "report", report, ...period }, lang }),
+    );
   let content: ReactNode;
   switch (section) {
     case "home":
@@ -241,6 +248,9 @@ export function App() {
       break;
     case "analytics":
       content = <AnalyticsPage key={String(data.demo)} />;
+      break;
+    case "documents":
+      content = <DocumentsPage key={String(data.demo)} />;
       break;
     case "products":
       content = (
@@ -587,18 +597,27 @@ export function App() {
               "reservations",
             ] as const
           ).map((k) => (
-            <button
-              className="panel report-card"
-              key={k}
-              onClick={() => exportReport(k)}
-              disabled={busy}
-            >
-              <FileSpreadsheet size={24} />
-              <strong>{t(k)}</strong>
-              <span>
-                {t("export")} <ArrowUpRight size={15} />
-              </span>
-            </button>
+            <div className="report-item" key={k}>
+              <button
+                className="panel report-card"
+                onClick={() => exportReport(k)}
+                disabled={busy}
+              >
+                <FileSpreadsheet size={24} />
+                <strong>{t(k)}</strong>
+                <span>
+                  {t("export")} <ArrowUpRight size={15} />
+                </span>
+              </button>
+              <button
+                className="report-pdf"
+                aria-label={`${t("docPdf")}: ${t(k)}`}
+                onClick={() => printReport(k)}
+                disabled={busy}
+              >
+                PDF
+              </button>
+            </div>
           ))}
         </div>
       );

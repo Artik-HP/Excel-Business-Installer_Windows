@@ -52,4 +52,9 @@ export const quietActions: ReadonlySet<Action> = new Set<Action>([
   "reportCatalog",
   "reportRun",
   "reportViews",
+  "companyGet",
+  "docBuild",
+  "docJournal",
+  "docSources",
+  "docHtml",
 ]);

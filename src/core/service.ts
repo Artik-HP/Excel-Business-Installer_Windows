@@ -21,6 +21,7 @@ import { Purchasing } from "./purchasing.js";
 import { Pricelists } from "./pricelist.js";
 import { Analysis } from "./analysis.js";
 import { ReportBuilder } from "./reportbuilder.js";
+import { Documents } from "./documents/index.js";
 import { ExcelEngine } from "./excel.js";
 import { moduleHandlers } from "./modules/index.js";
 import { TransferSessions } from "./table/session.js";
@@ -46,6 +47,7 @@ export class Service {
   pricelists!: Pricelists;
   analysis!: Analysis;
   reports!: ReportBuilder;
+  documents!: Documents;
   excel!: ExcelEngine;
   demo = false;
   /** Сеансы конструктора переноса: открытые файлы только в памяти. */
@@ -76,6 +78,13 @@ export class Service {
     this.pricelists = new Pricelists(this.ledger);
     this.analysis = new Analysis(this.db);
     this.reports = new ReportBuilder(this.db);
+    this.documents = new Documents(
+      this.ledger,
+      this.purchasing,
+      this.analytics,
+      this.analysis,
+      this.reports,
+    );
     this.excel = new ExcelEngine(this.ledger);
     this.applyWriteSettings();
   }

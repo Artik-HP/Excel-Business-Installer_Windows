@@ -8,3 +8,22 @@ export const qty = z.number().int().min(0).max(1_000_000_000);
 export const isoDateTime = z.string().datetime();
 /** Календарная дата без времени: ГГГГ-ММ-ДД. */
 export const dayString = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+/** Стандартные отчёты раздела «Отчёты» (экспорт XLSX и печатные формы). */
+export const exportReports = [
+  "catalog",
+  "stock",
+  "sales",
+  "movements",
+  "low",
+  "unsold",
+  "stores",
+  "categories",
+  "profit",
+  "returns",
+  "prices",
+  "receipts",
+  "transfers",
+  "adjustments",
+  "availability",
+  "reservations",
+] as const;

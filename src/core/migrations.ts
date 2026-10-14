@@ -130,6 +130,20 @@ CREATE TRIGGER pricelist_runs_no_delete BEFORE DELETE ON pricelist_runs BEGIN SE
 const reportsSql = `
 CREATE TABLE report_views(id TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE, definition TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL);`;
 
+/**
+ * Версия 8: печатные документы. Профиль компании (одна строка) и журнал нумерованных документов:
+ * запись хранит снимок содержимого, поэтому позднее изменение товаров и реквизитов не меняет
+ * выданный документ. Журнал неизменяем: документ можно только отменить.
+ */
+const documentsSql = `
+CREATE TABLE company_profile(id INTEGER PRIMARY KEY CHECK(id=1), name TEXT NOT NULL DEFAULT '', legalName TEXT NOT NULL DEFAULT '', taxId TEXT NOT NULL DEFAULT '', address TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '', email TEXT NOT NULL DEFAULT '', site TEXT NOT NULL DEFAULT '', bank TEXT NOT NULL DEFAULT '', account TEXT NOT NULL DEFAULT '', footer TEXT NOT NULL DEFAULT '', logo TEXT NOT NULL DEFAULT '', updated TEXT NOT NULL DEFAULT '');
+INSERT INTO company_profile(id) VALUES(1);
+CREATE TABLE doc_journal(id TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK(kind IN ('receipt','sale','return','writeoff','supplierReturn','adjustment','transfer','offer','invoice')), number TEXT NOT NULL UNIQUE, source TEXT, title TEXT NOT NULL, created TEXT NOT NULL, lang TEXT NOT NULL CHECK(lang IN ('ru','uk','en')), status TEXT NOT NULL DEFAULT 'issued' CHECK(status IN ('issued','cancelled')), model TEXT NOT NULL);
+CREATE UNIQUE INDEX doc_journal_source ON doc_journal(kind,source) WHERE source IS NOT NULL;
+CREATE INDEX doc_journal_created ON doc_journal(created);
+CREATE TRIGGER doc_journal_frozen BEFORE UPDATE ON doc_journal WHEN NOT(OLD.status='issued' AND NEW.status='cancelled' AND NEW.id=OLD.id AND NEW.kind=OLD.kind AND NEW.number=OLD.number AND NEW.source IS OLD.source AND NEW.title=OLD.title AND NEW.created=OLD.created AND NEW.lang=OLD.lang AND NEW.model=OLD.model) BEGIN SELECT RAISE(ABORT,'Сформированный документ изменять нельзя: его можно только отменить'); END;
+CREATE TRIGGER doc_journal_no_delete BEFORE DELETE ON doc_journal BEGIN SELECT RAISE(ABORT,'Документы журнала не удаляются: отмените документ'); END;`;
+
 export const migrations: Migration[] = [
   { version: 2, name: "immutable-history", sql: immutableHistorySql },
   { version: 3, name: "transfer-templates-and-runs", sql: transferSql },
@@ -165,6 +179,7 @@ export const migrations: Migration[] = [
     },
   },
   { version: 7, name: "report-views", sql: reportsSql },
+  { version: 8, name: "documents", sql: documentsSql },
 ];
 
 export const LATEST_VERSION = Math.max(1, ...migrations.map((m) => m.version));
