@@ -15,6 +15,7 @@
     "test": "vitest run",
     "test:ui": "npm run build && playwright test",
     "test:load": "tsx scripts/load.ts",
+    "bench:transfer": "tsx scripts/bench-transfer.ts",
     "build:win": "npm run typecheck && npm run lint && npm test && npm run build && npm run licenses && electron-builder --config electron-builder.cjs --win nsis portable --x64",
     "licenses": "node scripts/licenses.mjs",
     "start": "electron ."

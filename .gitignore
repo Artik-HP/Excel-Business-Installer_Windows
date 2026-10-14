@@ -7,3 +7,4 @@ playwright-report/
 *.log
 load-results.json
 .tmp-*/
+bench-results.json
