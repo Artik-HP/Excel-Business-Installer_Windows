@@ -2,7 +2,9 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
+  useState,
   cloneElement,
   isValidElement,
   type ReactNode,
@@ -107,13 +109,114 @@ export function Empty() {
     </div>
   );
 }
-export function Table({
-  headers,
-  rows,
-}: {
-  headers: string[];
-  rows: ReactNode[][];
-}) {
+/** С такого числа строк таблица рисует только видимое окно: тысячи строк не раздувают страницу. */
+export const VIRTUAL_FROM = 150;
+const OVERSCAN = 12;
+const VIEW_HEIGHT = 560;
+
+type TableProps = { headers: string[]; rows: ReactNode[][] };
+export function Table(props: TableProps) {
+  return props.rows.length >= VIRTUAL_FROM ? (
+    <VirtualTable key={props.headers.join("|")} {...props} />
+  ) : (
+    <PlainTable {...props} />
+  );
+}
+
+/**
+ * Длинная таблица: в странице только строки в окне прокрутки и по запасу сверху и снизу, остальное —
+ * пустые распорки. Ширина столбцов один раз снимается с первых строк и дальше не прыгает; текст,
+ * не поместившийся в ячейку, обрезается с многоточием (полный текст — во всплывающей подсказке).
+ */
+function VirtualTable({ headers, rows }: TableProps) {
+  const box = useRef<HTMLDivElement>(null);
+  const [top, setTop] = useState(0);
+  const [rowH, setRowH] = useState(40);
+  const [widths, setWidths] = useState<number[] | null>(null);
+  const first = Math.max(0, Math.floor(top / rowH) - OVERSCAN);
+  const last = Math.min(
+    rows.length,
+    first + Math.ceil(VIEW_HEIGHT / rowH) + 2 * OVERSCAN,
+  );
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el || widths !== null) return;
+    const row = el.querySelector("tbody tr:not([aria-hidden])");
+    if (row) setRowH(Math.max(24, Math.round(row.getBoundingClientRect().height)));
+    setWidths(
+      Array.from(el.querySelectorAll("thead th")).map((th) =>
+        Math.ceil(th.getBoundingClientRect().width),
+      ),
+    );
+  }, [widths]);
+  useEffect(() => {
+    const reset = () => setWidths(null);
+    window.addEventListener("resize", reset);
+    return () => window.removeEventListener("resize", reset);
+  }, []);
+  const spacer = (height: number, key: string) =>
+    height > 0 && (
+      <tr key={key} aria-hidden="true" className="vt-spacer" style={{ height }}>
+        <td colSpan={headers.length} />
+      </tr>
+    );
+  return (
+    <div
+      className="table-wrap virtual"
+      ref={box}
+      tabIndex={0}
+      style={{ maxHeight: VIEW_HEIGHT }}
+      onScroll={(e) => {
+        const next = e.currentTarget.scrollTop;
+        setTop((prev) =>
+          Math.floor(prev / rowH) === Math.floor(next / rowH) ? prev : next,
+        );
+      }}
+    >
+      <table
+        aria-rowcount={rows.length + 1}
+        style={
+          widths
+            ? {
+                tableLayout: "fixed",
+                width: widths.reduce((a, b) => a + b, 0),
+              }
+            : undefined
+        }
+      >
+        {widths && (
+          <colgroup>
+            {widths.map((w, i) => (
+              <col key={i} style={{ width: w }} />
+            ))}
+          </colgroup>
+        )}
+        <thead>
+          <tr aria-rowindex={1}>
+            {headers.map((h, i) => (
+              <th key={i}>{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {spacer(first * rowH, "top")}
+          {rows.slice(first, last).map((row, i) => (
+            <tr key={first + i} aria-rowindex={first + i + 2}>
+              {row.map((c, j) => (
+                <td key={j} title={typeof c === "string" ? c : undefined}>
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+          {spacer((rows.length - last) * rowH, "bottom")}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function PlainTable({ headers, rows }: TableProps) {
   return (
     <div className="table-wrap">
       <table>

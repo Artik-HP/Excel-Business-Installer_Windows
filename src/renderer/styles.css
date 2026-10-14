@@ -1766,3 +1766,26 @@ details > summary {
   font-size: 12px;
   line-height: 1.7;
 }
+
+/* ---- Длинные таблицы (окно прокрутки) ---- */
+.table-wrap.virtual {
+  overflow: auto;
+}
+.table-wrap.virtual:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.table-wrap.virtual thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.table-wrap.virtual td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.table-wrap.virtual .vt-spacer td {
+  padding: 0;
+  border: 0;
+}
