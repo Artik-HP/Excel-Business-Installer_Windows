@@ -38,6 +38,16 @@ export const systemHandlers: Handlers = {
       tables,
     };
   },
+  preferences: (svc, input) => {
+    for (const [key, value] of Object.entries(input))
+      if (value !== undefined)
+        svc.db.run(
+          "INSERT INTO settings VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+          key,
+          value,
+        );
+    return null;
+  },
   // Проверка работает на отдельном read-only соединении: рабочие данные не изменяются.
   integrityCheck: (svc): IntegrityReport => {
     const { version, issues } = Database.diagnose(svc.db.file, true);

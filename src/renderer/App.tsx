@@ -30,6 +30,7 @@ import {
   FileText,
   Workflow,
   Plug,
+  Lock,
 } from "lucide-react";
 import type {
   Action,
@@ -40,6 +41,8 @@ import type {
   Line,
 } from "../shared/contracts";
 import type { AutomationStatus } from "../shared/workflow";
+import type { SessionInfo } from "../shared/auth";
+import { can, sectionCapability } from "../shared/permissions";
 import { dictionaries, intlLocale, type Key, type Lang } from "./i18n";
 import { Context, Field, Modal, Table } from "./ui";
 import { ProductForm, EntityForm, DocumentForm, ReturnForm } from "./Forms";
@@ -53,6 +56,7 @@ import { DocumentsPage } from "./Documents";
 import { AutomationPage } from "./Automation";
 import { IntegrationsPage } from "./Integrations";
 import { AssistantPage } from "./Assistant";
+import { LoginScreen, UsersPanel, useIdleLock } from "./Auth";
 import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
@@ -101,8 +105,34 @@ export function App() {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const [modal, setModal] = useState<ReactNode | null>(null);
-  const [lang, setLang] = useState<Lang>("ru");
-  const [theme, setTheme] = useState("light");
+  // Язык и тема запоминаются в браузере окна, чтобы экран входа (данных ещё нет) выглядел как программа.
+  const remembered = (key: string) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  };
+  const [lang, setLang] = useState<Lang>(() => {
+    const v = remembered("storeflow.lang");
+    return v === "uk" || v === "en" ? v : "ru";
+  });
+  const [theme, setTheme] = useState(() =>
+    remembered("storeflow.theme") === "dark" ? "dark" : "light",
+  );
+  // Вход: пока защита не включена, окно работает как раньше; иначе до входа данные не запрашиваются.
+  const [session, setSession] = useState<SessionInfo & { ready: boolean }>({
+    ready: false,
+    protected: false,
+    user: null,
+  });
+  useEffect(() => {
+    void window.storeflow
+      .call<SessionInfo>("session", {})
+      .then((s) => setSession({ ready: true, ...s }))
+      .catch(() => setSession({ ready: true, protected: false, user: null }));
+  }, []);
+  const locked = session.ready && session.protected && !session.user;
   const [selected, setSelected] = useState<string[]>([]);
   const [notification, setNotification] = useState(false);
   const [confirmation, setConfirmation] = useState<{
@@ -150,6 +180,7 @@ export function App() {
   refreshRef.current = refresh;
   const refreshLatest = useCallback(() => refreshRef.current(), []);
   useEffect(() => {
+    if (!session.ready || locked) return;
     let valid = true;
     const timer = setTimeout(() => {
       if (valid) void refresh().catch((e) => setError(String(e)));
@@ -158,11 +189,23 @@ export function App() {
       valid = false;
       clearTimeout(timer);
     };
-  }, [refresh]);
+  }, [refresh, session.ready, locked, session.user?.id]);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = lang;
+    try {
+      localStorage.setItem("storeflow.theme", theme);
+      localStorage.setItem("storeflow.lang", lang);
+    } catch {
+      /* без запоминания экран входа просто откроется на русском */
+    }
   }, [theme, lang]);
+  const lock = () => {
+    void window.storeflow.call("logout", {}).catch(() => undefined);
+    setData(null);
+    setSession({ ready: true, protected: true, user: null });
+  };
+  useIdleLock(session.protected && session.user !== null, 15, lock);
   useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => setNotice(""), 4500);
@@ -263,6 +306,23 @@ export function App() {
     setFrom(local(start));
     setTo(local(now));
   }
+  if (!session.ready)
+    return (
+      <div className="boot">
+        <h1>StoreFlow</h1>
+        <p>{t("loading")}</p>
+      </div>
+    );
+  if (locked)
+    return (
+      <LoginScreen
+        t={t}
+        brandName="StoreFlow"
+        onSignedIn={(user) =>
+          setSession({ ready: true, protected: true, user })
+        }
+      />
+    );
   if (!data)
     return (
       <div className="boot">
@@ -272,6 +332,13 @@ export function App() {
     );
   const documents = data.documents.filter((d) =>
     section === "sales" ? d.kind === "sale" || d.kind === "return" : true,
+  );
+  // Разделы меню по правам роли; без защиты видны все.
+  const visibleNav = nav.filter(
+    ([key]) =>
+      !session.protected ||
+      (session.user !== null &&
+        can(session.user.role, sectionCapability[key] ?? "admin")),
   );
   // Подтверждения и непрочитанные уведомления — то, что требует внимания пользователя.
   const attention = (automation?.pending ?? 0) + (automation?.unread ?? 0);
@@ -854,6 +921,7 @@ export function App() {
             )}
           </section>
           <SystemPanel />
+          <UsersPanel />
           <p className="footnote">
             {data.brand.fullName} · {data.brand.version} ·{" "}
             {data.brand.developer}
@@ -880,6 +948,9 @@ export function App() {
         automationChanged,
         automation,
         navigate: openSection,
+        session,
+        sessionChanged: (info) => setSession({ ready: true, ...info }),
+        lock,
       }}
     >
       <div className="app">
@@ -896,7 +967,7 @@ export function App() {
             <span>{t(data.demo ? "demo" : "real")}</span>
           </div>
           <nav aria-label={t("select")}>
-            {nav.map(([key, Icon]) => (
+            {visibleNav.map(([key, Icon]) => (
               <button
                 key={key}
                 className={section === key ? "active" : ""}
@@ -945,7 +1016,7 @@ export function App() {
                 aria-label={t("theme")}
                 onClick={() =>
                   safe(() =>
-                    changeSettings({
+                    act("preferences", {
                       theme: theme === "light" ? "dark" : "light",
                     }),
                   )
@@ -953,6 +1024,22 @@ export function App() {
               >
                 {theme === "light" ? <Moon size={19} /> : <Sun size={19} />}
               </button>
+              {session.protected && session.user && (
+                <>
+                  <span className="user-chip">
+                    {session.user.name} ·{" "}
+                    {t(`auRole_${session.user.role}` as Key)}
+                  </span>
+                  <button
+                    className="icon-button"
+                    aria-label={t("auLock")}
+                    title={t("auLock")}
+                    onClick={lock}
+                  >
+                    <Lock size={19} />
+                  </button>
+                </>
+              )}
               <button
                 className="icon-button"
                 aria-label={t("notifications")}

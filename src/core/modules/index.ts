@@ -9,6 +9,7 @@ import { analysisHandlers } from "./analysis.js";
 import { documentHandlers } from "./documents.js";
 import { workflowHandlers } from "./workflow.js";
 import { assistantHandlers } from "./assistant.js";
+import { authHandlers } from "./auth.js";
 
 // Реестр обработчиков модулей. Каждый этап добавляет сюда свой модуль.
 export const moduleHandlers: Handlers = {
@@ -22,5 +23,6 @@ export const moduleHandlers: Handlers = {
   ...documentHandlers,
   ...workflowHandlers,
   ...assistantHandlers,
+  ...authHandlers,
 };
 export type { Ctx, Handlers } from "./types.js";

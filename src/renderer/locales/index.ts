@@ -9,6 +9,7 @@ import { documents } from "./documents";
 import { automation } from "./automation";
 import { integrations } from "./integrations";
 import { assistant } from "./assistant";
+import { auth } from "./auth";
 
 // Новые модули добавляют свои словари сюда: по одному файлу на модуль (ru/uk/en).
 export const modulesRu = {
@@ -23,6 +24,7 @@ export const modulesRu = {
   ...automation.ru,
   ...integrations.ru,
   ...assistant.ru,
+  ...auth.ru,
 };
 export const modulesUk = {
   ...system.uk,
@@ -36,6 +38,7 @@ export const modulesUk = {
   ...automation.uk,
   ...integrations.uk,
   ...assistant.uk,
+  ...auth.uk,
 };
 export const modulesEn = {
   ...system.en,
@@ -49,5 +52,6 @@ export const modulesEn = {
   ...automation.en,
   ...integrations.en,
   ...assistant.en,
+  ...auth.en,
 };
 export { baseEn } from "./base-en";

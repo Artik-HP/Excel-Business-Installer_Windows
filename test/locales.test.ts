@@ -13,6 +13,7 @@ const sameEverywhere = new Set<string>([
   // названия сервисов
   "wfChannel_telegram",
   "igSys_cloud",
+  "auPin",
 ]);
 // Слова, которые по-русски и по-украински пишутся одинаково (проверено вручную).
 const sameInUkrainian = new Set<string>([
@@ -138,6 +139,10 @@ const sameInUkrainian = new Set<string>([
   // помощник
   "asPlan",
   "asStepFile",
+  // вход и роли
+  "auBack",
+  "auRole",
+  "auRole_manager",
 ]);
 
 describe("Localisation", () => {

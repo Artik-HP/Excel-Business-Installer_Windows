@@ -32,6 +32,14 @@ import {
 import type { z } from "zod";
 import { Integrations } from "./core/integrations/index.js";
 import { IntegrationStore } from "./core/integrations/store.js";
+import { UserStore } from "./core/auth/users.js";
+import type { authEvents, SessionUser } from "./shared/auth.js";
+import {
+  can,
+  capabilityOf,
+  internalActions,
+  publicActions,
+} from "./shared/permissions.js";
 import {
   specFor,
   tableOpenFilters,
@@ -53,6 +61,11 @@ else if (
 let win: BrowserWindow;
 let worker: Worker;
 let integrations: Integrations;
+/** Пользователи этого компьютера и вошедший пользователь (только в памяти main). */
+let users: UserStore;
+let current: SessionUser | null = null;
+/** Защита включена, когда есть хотя бы один пользователь; файл читается при изменениях, а не на каждый вызов. */
+let protectedOn = false;
 let requestId = 0;
 const pending = new Map<
   number,
@@ -269,6 +282,130 @@ async function planWithModel(input: { query: string }) {
       : { query: input.query, modelError: answer.message },
   );
 }
+const authKeys = new Set<Action>([
+  "session",
+  "login",
+  "logout",
+  "userList",
+  "userCreate",
+  "userSetPin",
+  "userSetRole",
+  "userSetActive",
+  "userRemove",
+  "userRecover",
+  "protectionOff",
+]);
+/** Запись о событии входа в историю операций; сбой записи не мешает работе. */
+function auditAuth(
+  event: (typeof authEvents)[number],
+  name: string,
+  detail = "",
+) {
+  void callWorker("authAudit", { event, name, detail }).catch(() => undefined);
+}
+/**
+ * Единый шлюз: каждое действие из окна проходит его перед выполнением. Пока защита выключена,
+ * разрешено всё (как раньше); после включения без входа доступны только публичные действия, а
+ * дальше — то, что разрешает роль. Служебные действия окну недоступны вовсе.
+ */
+function authorize(key: Action, input: unknown) {
+  if ((internalActions as readonly string[]).includes(key))
+    throw new Error("Недопустимая операция");
+  if ((publicActions as readonly string[]).includes(key)) return;
+  if (!protectedOn) return;
+  if (!current) throw new Error("Требуется вход в программу");
+  const need = capabilityOf(key, input);
+  if (!need || !can(current.role, need))
+    throw new Error("Недостаточно прав для этого действия");
+}
+function authAction(key: Action, input: unknown) {
+  switch (key) {
+    case "session":
+      return { protected: protectedOn, user: current };
+    case "login": {
+      const p = input as { name: string; pin: string };
+      const result = users.login(p.name, p.pin);
+      if (result.ok) {
+        current = result.user;
+        auditAuth("login", result.user.name);
+      } else auditAuth("loginFailed", p.name, result.message);
+      return result;
+    }
+    case "logout":
+      if (current) auditAuth("logout", current.name);
+      current = null;
+      return null;
+    case "userList":
+      return users.list();
+    case "userCreate": {
+      const p = input as {
+        name: string;
+        role: SessionUser["role"];
+        pin: string;
+      };
+      const result = users.create(p);
+      auditAuth("userCreate", result.user.name, result.user.role);
+      if (!protectedOn) {
+        // Первый пользователь включает защиту и сразу входит: его не выбрасывает на экран входа.
+        protectedOn = true;
+        current = {
+          id: result.user.id,
+          name: result.user.name,
+          role: result.user.role,
+        };
+        auditAuth("protectionOn", result.user.name);
+      }
+      return result;
+    }
+    case "userSetPin": {
+      const p = input as { id: string; pin: string };
+      const user = users.setPin(p.id, p.pin);
+      auditAuth("userPin", user.name);
+      return user;
+    }
+    case "userSetRole": {
+      const p = input as { id: string; role: SessionUser["role"] };
+      const user = users.setRole(p.id, p.role);
+      if (current?.id === user.id) current = { ...current, role: user.role };
+      auditAuth("userRole", user.name, user.role);
+      return user;
+    }
+    case "userSetActive": {
+      const p = input as { id: string; active: boolean };
+      const user = users.setActive(p.id, p.active);
+      if (!p.active && current?.id === user.id) current = null;
+      auditAuth("userActive", user.name, String(p.active));
+      return user;
+    }
+    case "userRemove": {
+      const p = input as { id: string };
+      const user = users.find(p.id);
+      users.remove(p.id);
+      if (current?.id === p.id) current = null;
+      auditAuth("userRemove", user?.name ?? "");
+      return null;
+    }
+    case "userRecover": {
+      const p = input as { code: string; pin: string };
+      const result = users.recover(p.code, p.pin);
+      current = result.user;
+      auditAuth("recover", result.user.name);
+      return result;
+    }
+    default: {
+      // protectionOff
+      const p = input as { pin: string };
+      if (!current || !users.verify(current.id, p.pin))
+        throw new Error("PIN не подходит");
+      const name = current.name;
+      users.disable();
+      protectedOn = false;
+      current = null;
+      auditAuth("protectionOff", name);
+      return null;
+    }
+  }
+}
 const integrationKeys = new Set<Action>([
   "integrations",
   "integrationSave",
@@ -278,7 +415,10 @@ const integrationKeys = new Set<Action>([
 ]);
 /** События автоматизации: окно обновляет списки, а свёрнутому окну уведомление показывает система. */
 function forwardEvent(event: AutomationEvent) {
-  if (win && !win.isDestroyed()) win.webContents.send("storeflow:event", event);
+  // Пока программа заблокирована, содержимое уведомлений никому не показывается.
+  const locked = protectedOn && !current;
+  if (win && !win.isDestroyed() && !locked)
+    win.webContents.send("storeflow:event", event);
   if (
     event.type === "notify" &&
     win &&
@@ -286,7 +426,11 @@ function forwardEvent(event: AutomationEvent) {
     !win.isFocused() &&
     Notification.isSupported()
   ) {
-    const toast = new Notification({ title: event.title, body: event.body });
+    const toast = new Notification(
+      locked
+        ? { title: brand.name, body: "Есть новое уведомление" }
+        : { title: event.title, body: event.body },
+    );
     toast.on("click", () => {
       if (win.isMinimized()) win.restore();
       win.show();
@@ -330,6 +474,8 @@ else {
             : undefined,
         },
       );
+      users = new UserStore(path.join(app.getPath("userData"), "users.json"));
+      protectedOn = users.protected;
       worker = new Worker(path.join(here, "core/worker.js"), {
         workerData: { directory: app.getPath("userData") },
       });
@@ -408,6 +554,8 @@ else {
           if (typeof action !== "string" || !Object.hasOwn(actions, action))
             throw new Error("Неизвестная операция");
           const key = action as Action;
+          // Права проверяются до разбора ввода: без входа или прав не раскрываются даже названия полей.
+          authorize(key, input ?? {});
           const result = actions[key].safeParse(input ?? {});
           if (!result.success)
             // Свои проверки схем (например, сценариев) несут понятное сообщение; для остальных — имя поля.
@@ -424,6 +572,7 @@ else {
                 ].join(", "),
             );
           const parsed = result.data;
+          if (authKeys.has(key)) return authAction(key, parsed);
           if (key === "assistantPlan" && (parsed as { useModel: boolean }).useModel)
             return planWithModel(parsed as { query: string });
           if (integrationKeys.has(key)) {

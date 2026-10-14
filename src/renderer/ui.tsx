@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { Snapshot, Action } from "../shared/contracts";
 import type { AutomationStatus } from "../shared/workflow";
+import type { SessionInfo } from "../shared/auth";
 import type { Key } from "./i18n";
 export type UIContext = {
   data: Snapshot;
@@ -30,6 +31,11 @@ export type UIContext = {
   automation: AutomationStatus | null;
   /** Открыть раздел меню (например, по шагу плана помощника). */
   navigate: (section: Key) => void;
+  /** Защита и вошедший пользователь (защита выключена — вход не нужен, разрешено всё). */
+  session: SessionInfo;
+  sessionChanged: (info: SessionInfo) => void;
+  /** Заблокировать программу: потребуется новый вход. */
+  lock: () => void;
 };
 export const Context = createContext<UIContext | null>(null);
 export function useUI() {

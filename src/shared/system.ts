@@ -4,6 +4,11 @@ import { z } from "zod";
 export const systemActions = {
   dbInfo: z.object({}),
   integrityCheck: z.object({}),
+  /** Язык и тема: личные настройки, доступные любому вошедшему пользователю (остальное — «settings»). */
+  preferences: z.object({
+    language: z.enum(["ru", "uk", "en"]).optional(),
+    theme: z.enum(["light", "dark"]).optional(),
+  }),
 };
 
 export type DbInfo = {

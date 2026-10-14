@@ -11,6 +11,7 @@ import { documentActions } from "./documents.js";
 import { workflowActions, type AutomationEvent } from "./workflow.js";
 import { integrationActions } from "./integrations.js";
 import { assistantActions } from "./assistant.js";
+import { authActions } from "./auth.js";
 export const productSchema = z.object({
   id: id.optional(),
   sku: text,
@@ -391,6 +392,7 @@ export const actions = {
   ...workflowActions,
   ...integrationActions,
   ...assistantActions,
+  ...authActions,
 };
 export type Action = keyof typeof actions;
 export type ApiResult =
