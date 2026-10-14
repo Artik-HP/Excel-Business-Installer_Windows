@@ -21,7 +21,9 @@
   },
   "dependencies": {
     "exceljs": "^4.4.0",
+    "fast-xml-parser": "^5.11.2",
     "lucide-react": "^0.577.0",
+    "parse5": "^8.0.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "yauzl": "^3.4.0",

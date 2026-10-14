@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { id, text, amount, qty } from "./primitives.js";
 import { systemActions } from "./system.js";
+import { tableActions, encodingChoice, delimiterChoice } from "./table.js";
 export const productSchema = z.object({
   id: id.optional(),
   sku: text,
@@ -131,6 +132,12 @@ export type ExcelSheet = {
 export type Preview = {
   token: string;
   fileName: string;
+  /** Формат источника: xlsx, csv, json … (для подсказок в интерфейсе). */
+  format?: string;
+  encoding?: string;
+  delimiter?: string;
+  /** Предупреждения чтения: переименованные заголовки, макросы XLSM, пропущенные операторы SQL. */
+  warnings?: string[];
   sheets: {
     name: string;
     headers: string[];
@@ -212,8 +219,14 @@ const coreActions = {
     theme: z.enum(["light", "dark"]),
     currency: z.enum(["UAH", "RUB", "EUR", "USD"]),
     autoBackup: z.enum(["off", "daily"]),
+    // Параметры экспорта CSV (необязательные: прежние клиенты их не передают).
+    csvDelimiter: z.enum([";", ",", "	", "|"]).optional(),
+    csvEncoding: z.enum(["utf-8-bom", "utf-8", "windows-1251"]).optional(),
   }),
-  excelOpen: z.object({}),
+  excelOpen: z.object({
+    encoding: encodingChoice.optional(),
+    delimiter: delimiterChoice.optional(),
+  }),
   cancel: z.object({}),
   excelEdit: z.object({
     token: id,
@@ -307,7 +320,7 @@ const coreActions = {
 };
 // Новые возможности подключаются отдельными модулями (src/shared/<модуль>.ts) и
 // обработчиками в src/core/modules; существующие действия не меняются.
-export const actions = { ...coreActions, ...systemActions };
+export const actions = { ...coreActions, ...systemActions, ...tableActions };
 export type Action = keyof typeof actions;
 export type ApiResult =
   | Snapshot
@@ -325,6 +338,7 @@ export type Progress = { phase: string; completed: number; total: number };
 export interface Bridge {
   call<T = ApiResult>(action: Action, input?: unknown): Promise<T>;
   onProgress(callback: (progress: Progress) => void): () => void;
+  pathForFile(file: File): string;
 }
 declare global {
   interface Window {

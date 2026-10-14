@@ -13,7 +13,8 @@ export const systemHandlers: Handlers = {
       .map((t) => ({
         name: t.name,
         // Имя таблицы берётся из sqlite_master, а не из ввода пользователя.
-        rows: svc.db.one<{ n: number }>(`SELECT COUNT(*) n FROM "${t.name}"`)!.n,
+        rows: svc.db.one<{ n: number }>(`SELECT COUNT(*) n FROM "${t.name}"`)!
+          .n,
       }));
     const last = svc.db.one<{ details: string }>(
       "SELECT details FROM audit WHERE action='db.migrate' ORDER BY id DESC LIMIT 1",
@@ -21,7 +22,9 @@ export const systemHandlers: Handlers = {
     let backup: string | null = null;
     if (last) {
       try {
-        backup = (JSON.parse(last.details) as { backup?: string | null }).backup ?? null;
+        backup =
+          (JSON.parse(last.details) as { backup?: string | null }).backup ??
+          null;
       } catch {
         backup = null;
       }

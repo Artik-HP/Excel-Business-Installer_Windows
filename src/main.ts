@@ -5,8 +5,13 @@ import fs from "node:fs";
 import os from "node:os";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { actions, type Action, type Progress } from "./shared/contracts.js";
+import { validateDroppedPath } from "./core/table/paths.js";
 import { brand } from "./shared/brand.js";
-import { specFor } from "./shared/dialogs.js";
+import {
+  specFor,
+  tableOpenFilters,
+  tableSaveFilters,
+} from "./shared/dialogs.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const smoke = process.argv.includes("--smoke");
@@ -137,11 +142,10 @@ else {
           ) {
             const result = await dialog.showOpenDialog(win, {
               properties: ["openFile"],
-              filters: [
+              filters:
                 key === "restore"
-                  ? { name: "SQLite", extensions: ["sqlite"] }
-                  : { name: "Excel", extensions: ["xlsx"] },
-              ],
+                  ? [{ name: "SQLite", extensions: ["sqlite"] }]
+                  : tableOpenFilters,
             });
             if (result.canceled) return null;
             if (key === "excelCombine") secondary = result.filePaths[0];
@@ -171,11 +175,10 @@ else {
                 key === "backup"
                   ? "StoreFlow-backup.sqlite"
                   : "StoreFlow-report.xlsx",
-              filters: [
+              filters:
                 key === "backup"
-                  ? { name: "SQLite", extensions: ["sqlite"] }
-                  : { name: "Excel", extensions: ["xlsx"] },
-              ],
+                  ? [{ name: "SQLite", extensions: ["sqlite"] }]
+                  : tableSaveFilters,
             });
             if (result.canceled) return null;
             file = result.filePath;
@@ -187,6 +190,9 @@ else {
             )
               throw new Error("Нельзя перезаписать рабочую базу");
           }
+          // Перетащенный файл: путь проверяется (локальный файл поддерживаемого типа).
+          if (key === "excelOpenPath")
+            file = await validateDroppedPath((parsed as { path: string }).path);
           // Действия новых модулей: диалоги описаны декларативно (shared/dialogs.ts).
           let files: string[] | undefined;
           const spec = specFor(key, parsed);

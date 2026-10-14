@@ -141,7 +141,7 @@ test("shop acceptance: preview 500 products, receipt, sale, return, export and r
   await book.xlsx.writeFile(file);
   await mockFile(file);
   await nav("Excel");
-  await page.getByRole("button", { name: "Выбрать XLSX" }).click();
+  await page.getByRole("button", { name: "Открыть таблицу" }).click();
   await expect(page.getByText("500 строк", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Проверить без записи" }).click();
   await expect(
@@ -298,7 +298,10 @@ test("network transfer, error feedback and IPC boundary", async () => {
       node: typeof Reflect.get(window, "require"),
       bridge: Object.keys(window.storeflow),
     })),
-  ).toEqual({ node: "undefined", bridge: ["call", "onProgress"] });
+  ).toEqual({
+    node: "undefined",
+    bridge: ["call", "pathForFile", "onProgress"],
+  });
   await expect(
     page.evaluate(() => window.storeflow.call("post", {})),
   ).rejects.toThrow();
@@ -385,7 +388,7 @@ test("workbook editor corrects cells, appends columns and exports an independent
     { original, output },
   );
   await nav("Excel");
-  await page.getByRole("button", { name: "Выбрать XLSX" }).click();
+  await page.getByRole("button", { name: "Открыть таблицу" }).click();
   await page.getByRole("button", { name: "Редактор таблицы" }).click();
   const editor = page.getByRole("dialog", { name: "Редактор таблицы" });
   await editor.getByLabel("2 · Название", { exact: true }).fill("Зелёный чай");
@@ -506,7 +509,7 @@ test("workbook append at a page boundary edits the correct new row and protects 
   const before = fs.readFileSync(original);
   await mockFile(original);
   await nav("Excel");
-  await page.getByRole("button", { name: "Выбрать XLSX" }).click();
+  await page.getByRole("button", { name: "Открыть таблицу" }).click();
   await page.getByRole("button", { name: "Редактор таблицы" }).click();
   const editor = page.getByRole("dialog", { name: "Редактор таблицы" });
   await editor
@@ -579,4 +582,69 @@ test("settings: system panel with integrity check and English interface", async 
   await expect(
     page.getByRole("heading", { name: "Настройки", exact: true }).first(),
   ).toBeVisible();
+});
+
+test("opens a windows-1251 CSV, shows format info, re-reads with another encoding and imports", async () => {
+  const file = path.join(dir, "прайс.csv");
+  // "SKU;Название;Цена" in windows-1251 followed by two products
+  const text = "SKU;Название;Цена\nA-1;Чай;10,50\nA-2;Кофе;7\n";
+  const table = new TextDecoder("windows-1251");
+  void table;
+  const bytes = Buffer.from(
+    [...text].map((ch) => {
+      const code = ch.charCodeAt(0);
+      if (code < 128) return code;
+      if (code >= 0x410 && code <= 0x44f) return code - 0x410 + 0xc0;
+      if (ch === "ё") return 0xb8;
+      if (ch === "Ё") return 0xa8;
+      return 0x3f;
+    }),
+  );
+  fs.writeFileSync(file, bytes);
+  await mockFile(file);
+  await nav("Excel");
+  await page.getByRole("button", { name: "Открыть таблицу" }).click();
+  await expect(page.getByTestId("file-info")).toContainText("CSV");
+  await expect(page.getByTestId("file-info")).toContainText("windows-1251");
+  await expect(page.getByTestId("file-info")).toContainText(";");
+  await expect(page.getByText("2 строк", { exact: true })).toBeVisible();
+  // force a wrong encoding, then correct it with "re-read"
+  await page.getByLabel("Кодировка", { exact: true }).selectOption("utf-8");
+  await page.getByRole("button", { name: "Перечитать файл" }).click();
+  await expect(page.getByTestId("file-info")).toContainText("utf-8");
+  await page
+    .getByLabel("Кодировка", { exact: true })
+    .selectOption("windows-1251");
+  await page.getByRole("button", { name: "Перечитать файл" }).click();
+  await expect(page.getByTestId("file-info")).toContainText("windows-1251");
+  await expect(
+    page.getByRole("cell", { name: "Чай", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Проверить без записи" }).click();
+  await expect(
+    page.getByText("Создать: 2 · Обновить: 0 · Ошибки: 0"),
+  ).toBeVisible();
+});
+
+test("settings: CSV export options are saved and applied", async () => {
+  await nav("Настройки");
+  await page
+    .getByLabel("Кодировка CSV при экспорте", { exact: true })
+    .selectOption("windows-1251");
+  await page
+    .getByLabel("Разделитель CSV при экспорте", { exact: true })
+    .selectOption(",");
+  await expect(
+    page.getByLabel("Кодировка CSV при экспорте", { exact: true }),
+  ).toHaveValue("windows-1251");
+  const settings = await page.evaluate(
+    async () =>
+      (await (
+        window as unknown as {
+          storeflow: { call: (a: string, i: unknown) => Promise<unknown> };
+        }
+      ).storeflow.call("snapshot", {})) as { settings: Record<string, string> },
+  );
+  expect(settings.settings.csvEncoding).toBe("windows-1251");
+  expect(settings.settings.csvDelimiter).toBe(",");
 });

@@ -162,6 +162,8 @@ export function App() {
       theme,
       currency,
       autoBackup: data?.settings.autoBackup ?? "off",
+      csvDelimiter: data?.settings.csvDelimiter,
+      csvEncoding: data?.settings.csvEncoding,
       ...patch,
     });
   }
@@ -604,6 +606,31 @@ export function App() {
                 >
                   <option value="off">{t("off")}</option>
                   <option value="daily">{t("daily")}</option>
+                </select>
+              </Field>
+              <Field label={t("csvDelimiterSetting")}>
+                <select
+                  value={data.settings.csvDelimiter ?? ";"}
+                  onChange={(e) =>
+                    safe(() => changeSettings({ csvDelimiter: e.target.value }))
+                  }
+                >
+                  <option value=";">{t("semicolon")}</option>
+                  <option value=",">{t("comma")}</option>
+                  <option value={"\t"}>{t("tabChar")}</option>
+                  <option value="|">{t("pipe")}</option>
+                </select>
+              </Field>
+              <Field label={t("csvEncodingSetting")}>
+                <select
+                  value={data.settings.csvEncoding ?? "utf-8-bom"}
+                  onChange={(e) =>
+                    safe(() => changeSettings({ csvEncoding: e.target.value }))
+                  }
+                >
+                  <option value="utf-8-bom">{t("utf8bom")}</option>
+                  <option value="utf-8">{t("utf8")}</option>
+                  <option value="windows-1251">{t("cp1251")}</option>
                 </select>
               </Field>
             </div>

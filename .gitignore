@@ -6,3 +6,4 @@ playwright-report/
 *.sqlite*
 *.log
 load-results.json
+.tmp-*/

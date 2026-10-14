@@ -31,7 +31,17 @@ export function ExcelPage({ store }: { store: string }) {
   const [headers, setHeaders] = useState("SKU\tНазвание\tЦена");
   const [rows, setRows] = useState("");
   const [editor, setEditor] = useState(false);
+  const [encoding, setEncoding] = useState("auto");
+  const [delimiter, setDelimiter] = useState("auto");
   const sheet = preview?.sheets.find((s) => s.name === sheetName);
+  const textual = ["csv", "tsv", "txt", "json", "xml", "html", "sql"].includes(
+    preview?.format ?? "",
+  );
+  function show(p: Preview) {
+    setPreview(p);
+    chooseSheet(p, p.sheets[0].name);
+    setMessage("");
+  }
   function chooseSheet(p: Preview, name: string) {
     setSheet(name);
     const s = p.sheets.find((s) => s.name === name)!;
@@ -48,9 +58,30 @@ export function ExcelPage({ store }: { store: string }) {
   async function open() {
     const p = await act<Preview | null>("excelOpen");
     if (p) {
-      setPreview(p);
-      chooseSheet(p, p.sheets[0].name);
-      setMessage("");
+      show(p);
+      setEncoding("auto");
+      setDelimiter("auto");
+    }
+  }
+  async function reread() {
+    if (!preview) return;
+    show(
+      await act<Preview>("excelReopen", {
+        token: preview.token,
+        encoding,
+        delimiter,
+      }),
+    );
+  }
+  // Перетащенный файл: путь выдаёт браузерный слой Electron, проверяет main.
+  async function openDropped(file: File) {
+    const p = await act<Preview | null>("excelOpenPath", {
+      path: window.storeflow.pathForFile(file),
+    });
+    if (p) {
+      show(p);
+      setEncoding("auto");
+      setDelimiter("auto");
     }
   }
   const input = {
@@ -62,7 +93,15 @@ export function ExcelPage({ store }: { store: string }) {
     store: store || undefined,
   };
   return (
-    <>
+    <div
+      className="drop-area"
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => {
+        e.preventDefault();
+        const file = e.dataTransfer.files[0];
+        if (file && !busy) void openDropped(file).catch(() => {});
+      }}
+    >
       <div className="toolbar">
         <button
           className="primary"
@@ -104,6 +143,73 @@ export function ExcelPage({ store }: { store: string }) {
                 {sheet.count} {t("rows")}
               </span>
             </div>
+            {preview.format && (
+              <p className="footnote" data-testid="file-info">
+                {t("fileFormat")}: {preview.format.toUpperCase()}
+                {preview.encoding &&
+                  ` · ${t("fileEncoding")}: ${preview.encoding}`}
+                {preview.delimiter &&
+                  ` · ${t("fileDelimiter")}: ${preview.delimiter === "\t" ? t("tabChar") : preview.delimiter}`}
+              </p>
+            )}
+            {!!preview.warnings?.length && (
+              <details className="notice">
+                <summary>
+                  {t("previewWarnings")} ({preview.warnings.length})
+                </summary>
+                <ul>
+                  {preview.warnings.slice(0, 20).map((w) => (
+                    <li key={w}>{w}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            {textual && (
+              <div className="toolbar">
+                <Field label={t("fileEncoding")}>
+                  <select
+                    value={encoding}
+                    onChange={(e) => setEncoding(e.target.value)}
+                  >
+                    <option value="auto">{t("autoDetect")}</option>
+                    {[
+                      "utf-8",
+                      "windows-1251",
+                      "utf-16le",
+                      "utf-16be",
+                      "ibm866",
+                      "koi8-u",
+                    ].map((e) => (
+                      <option key={e} value={e}>
+                        {e}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                {["csv", "tsv", "txt"].includes(preview.format ?? "") && (
+                  <Field label={t("fileDelimiter")}>
+                    <select
+                      value={delimiter}
+                      onChange={(e) => setDelimiter(e.target.value)}
+                    >
+                      <option value="auto">{t("autoDetect")}</option>
+                      <option value=";">{t("semicolon")}</option>
+                      <option value=",">{t("comma")}</option>
+                      <option value={"\t"}>{t("tabChar")}</option>
+                      <option value="|">{t("pipe")}</option>
+                    </select>
+                  </Field>
+                )}
+                <button
+                  disabled={busy}
+                  onClick={() => {
+                    void reread().catch(() => {});
+                  }}
+                >
+                  {t("reread")}
+                </button>
+              </div>
+            )}
             <div className="form-grid">
               <Field label={t("sheet")}>
                 <select
@@ -275,7 +381,8 @@ export function ExcelPage({ store }: { store: string }) {
         <div className="empty">
           <div className="empty-icon">▤</div>
           <h3>{t("openExcel")}</h3>
-          <p>XLSX · 50 000 {t("rows")} · 30 МБ</p>
+          <p>{t("openLimits")}</p>
+          <p>{t("dropHint")}</p>
         </div>
       )}
       {message && <div className="notice">{message}</div>}
@@ -336,6 +443,6 @@ export function ExcelPage({ store }: { store: string }) {
           </div>
         </Modal>
       )}
-    </>
+    </div>
   );
 }

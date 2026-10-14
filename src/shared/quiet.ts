@@ -10,4 +10,6 @@ export const quietActions: ReadonlySet<Action> = new Set<Action>([
   "backups",
   "dbInfo",
   "integrityCheck",
+  "excelReopen",
+  "excelOpenPath",
 ]);

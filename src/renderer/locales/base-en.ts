@@ -114,7 +114,7 @@ export const baseEn = {
   days30: "30 days",
   month: "This month",
   yesterday: "Yesterday",
-  openExcel: "Choose XLSX",
+  openExcel: "Open table",
   preview: "Preview",
   mapping: "Mapping",
   validation: "Validation",

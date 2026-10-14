@@ -62,6 +62,21 @@ export class Service {
       });
     this.analytics = new Analytics(this.db);
     this.excel = new ExcelEngine(this.ledger);
+    this.applyWriteSettings();
+  }
+  /** Кодировка и разделитель CSV из настроек применяются ко всем текстовым экспортам. */
+  applyWriteSettings() {
+    const get = (key: string) =>
+      this.db.one<{ value: string }>(
+        "SELECT value FROM settings WHERE key=?",
+        key,
+      )?.value;
+    const encoding = get("csvEncoding") ?? "utf-8-bom";
+    this.excel.writeDefaults = {
+      delimiter: get("csvDelimiter") ?? ";",
+      encoding: encoding === "windows-1251" ? "windows-1251" : "utf-8",
+      bom: encoding === "utf-8-bom",
+    };
   }
   snapshot(input: unknown): Snapshot {
     const p = actions.snapshot.parse(input);
@@ -199,20 +214,31 @@ export class Service {
             "Валюту учёта нельзя менять после проведения документов",
           );
         this.db.transaction(() => {
-          for (const [key, value] of Object.entries(settings))
+          for (const [key, value] of Object.entries(settings)) {
+            // Необязательные настройки, которые клиент не передал, не затираются.
+            if (value === undefined) continue;
             this.db.run(
               "INSERT INTO settings VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
               key,
               value,
             );
+          }
         });
+        this.applyWriteSettings();
         return null;
       }
       case "cancel":
         this.excel.cancelled = true;
         return null;
-      case "excelOpen":
-        return file ? this.excel.open(file) : null;
+      case "excelOpen": {
+        const p = actions.excelOpen.parse(input);
+        return file
+          ? this.excel.open(file, undefined, {
+              encoding: p.encoding,
+              delimiter: p.delimiter,
+            })
+          : null;
+      }
       case "excelValidate":
         return this.excel.plan(actions.excelValidate.parse(input)).validation;
       case "excelCommit":

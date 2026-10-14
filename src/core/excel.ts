@@ -1,8 +1,8 @@
 import ExcelJS from "exceljs";
 import fs from "node:fs/promises";
+import { createReadStream } from "node:fs";
 import path from "node:path";
 import { randomUUID, createHash } from "node:crypto";
-import yauzl from "yauzl";
 import { setImmediate } from "node:timers/promises";
 import type { z } from "zod";
 import { z as schema } from "zod";
@@ -12,10 +12,18 @@ import {
   type Preview,
   type Validation,
   type ProductInput,
-  type Mapping,
 } from "../shared/contracts.js";
 import { normalizeHeader, scaled, mulDiv } from "./numbers.js";
 import { Ledger, fingerprint } from "./ledger.js";
+import {
+  readTableFile,
+  writeTableFile,
+  type ReadOptions,
+  type WriteOptions,
+} from "./table/formats.js";
+
+// Словарь заголовков вынесен в table/aliases; экспорт сохранён для совместимости.
+export { autoMapping } from "./table/aliases.js";
 
 type ImportInput = z.infer<typeof actions.excelValidate>;
 type Planned = {
@@ -24,141 +32,45 @@ type Planned = {
   price: number;
   created?: string;
 };
-const aliases: Record<string, string[]> = {
-  sku: ["sku", "артикул", "код"],
-  name: ["название", "наименование", "назва", "найменування"],
-  barcode: ["штрихкод", "штрих код"],
-  category: ["категория", "категорія"],
-  price: ["цена", "ціна", "розничная цена", "роздрібна ціна"],
-  cost: ["закупочная цена", "закупівельна ціна", "себестоимость"],
-  quantity: ["количество", "кількість", "остаток", "залишок"],
-  unit: ["единица", "одиниця", "единица измерения"],
-  supplier: ["поставщик", "постачальник"],
-  date: ["дата", "date"],
+type OpenFile = {
+  hash: string;
+  fileName: string;
+  source: string;
+  sheets: ExcelSheet[];
+  format?: string;
+  encoding?: string;
+  delimiter?: string;
+  warnings?: string[];
 };
-export function autoMapping(headers: string[]): Mapping {
-  return Object.fromEntries(
-    Object.entries(aliases).map(([key, names]) => [
-      key,
-      headers.find((h) => names.includes(normalizeHeader(h))) ?? "",
-    ]),
-  );
+/** SHA-256 содержимого файла потоком (совпадает с прежним хешем XLSX — идентичность импортов сохраняется). */
+async function hashFile(file: string): Promise<string> {
+  const hash = createHash("sha256");
+  for await (const chunk of createReadStream(file))
+    hash.update(chunk as Buffer);
+  return hash.digest("hex");
 }
 export class ExcelEngine {
-  files = new Map<
-    string,
-    { hash: string; fileName: string; source: string; sheets: ExcelSheet[] }
-  >();
+  files = new Map<string, OpenFile>();
   cancelled = false;
   progress: (phase: string, completed: number, total: number) => void =
     () => {};
+  /** Параметры записи текстовых форматов (кодировка/разделитель CSV из настроек). */
+  writeDefaults: WriteOptions = {};
   constructor(public ledger: Ledger) {}
-  async open(file: string, preserveToken?: string): Promise<Preview> {
+  /** Открывает таблицу любого поддерживаемого формата (XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL). */
+  async open(
+    file: string,
+    preserveToken?: string,
+    options: Omit<ReadOptions, "cancelled"> = {},
+  ): Promise<Preview> {
     this.cancelled = false;
     this.progress("read", 0, 1);
-    if (path.extname(file).toLowerCase() !== ".xlsx")
-      throw new Error("Поддерживается формат XLSX");
-    const stat = await fs.stat(file);
-    if (stat.size > 30 * 1024 * 1024)
-      throw new Error("Максимальный размер книги — 30 МБ");
-    const data = await fs.readFile(file);
-    if (data.length < 4 || data[0] !== 0x50 || data[1] !== 0x4b)
-      throw new Error("Повреждённый XLSX");
-    await new Promise<void>((resolve, reject) => {
-      yauzl.fromBuffer(data, { lazyEntries: true }, (error, zip) => {
-        if (error || !zip) {
-          reject(new Error("Повреждённый XLSX"));
-          return;
-        }
-        let expanded = 0;
-        let count = 0;
-        zip.on("error", reject);
-        zip.on("entry", (entry: yauzl.Entry) => {
-          expanded += entry.uncompressedSize;
-          count++;
-          if (expanded > 200 * 1024 * 1024 || count > 10000) {
-            zip.close();
-            reject(new Error("Превышен безопасный размер распакованной книги"));
-          } else zip.readEntry();
-        });
-        zip.on("end", resolve);
-        zip.readEntry();
-      });
+    const result = await readTableFile(file, {
+      ...options,
+      cancelled: () => this.cancelled,
     });
-    const book = new ExcelJS.Workbook();
-    try {
-      await book.xlsx.load(
-        data as unknown as Parameters<typeof book.xlsx.load>[0],
-      );
-    } catch {
-      throw new Error(
-        "Не удалось прочитать XLSX: файл повреждён или зашифрован",
-      );
-    }
     if (this.cancelled) throw new Error("Операция отменена");
-    const sheets: ExcelSheet[] = book.worksheets.map((ws) => {
-      const rowCount = ws.rowCount;
-      const columnCount = ws.columnCount;
-      if (rowCount > 50030 || columnCount > 100)
-        throw new Error("Лимит: 50 000 строк и 100 столбцов");
-      let headerRow = 0;
-      let fallbackRow = 0;
-      for (let i = 1; i <= Math.min(rowCount, 30); i++) {
-        const row = ws.getRow(i);
-        const labels = Array.from({ length: columnCount }, (_, j) =>
-          row.getCell(j + 1).text.trim(),
-        );
-        if (labels.filter(Boolean).length >= 2) {
-          fallbackRow ||= i;
-          const mapping = autoMapping(labels);
-          if (mapping.sku && mapping.name) {
-            headerRow = i;
-            break;
-          }
-        }
-      }
-      headerRow ||= fallbackRow;
-      if (!headerRow) return { name: ws.name, headers: [], rows: [] };
-      const headers = Array.from(
-        { length: columnCount },
-        (_, j) =>
-          ws
-            .getRow(headerRow)
-            .getCell(j + 1)
-            .text.trim() || `Колонка ${j + 1}`,
-      );
-      if (new Set(headers).size !== headers.length)
-        throw new Error("Повторяющиеся заголовки в листе " + ws.name);
-      const rows: string[][] = [];
-      const rowNumbers: number[] = [];
-      for (let i = headerRow + 1; i <= rowCount; i++) {
-        const cells = Array.from({ length: columnCount }, (_, j) => {
-          const cell = ws.getRow(i).getCell(j + 1);
-          if (cell.isMerged)
-            throw new Error(
-              "Объединённые ячейки данных требуют разделения в исходной книге",
-            );
-          if (
-            cell.type === ExcelJS.ValueType.Formula &&
-            cell.result === undefined
-          )
-            throw new Error("Формула без сохранённого результата");
-          const v =
-            cell.type === ExcelJS.ValueType.Formula ? cell.result : cell.value;
-          const text = v instanceof Date ? v.toISOString() : cell.text;
-          if (text.length > 10000)
-            throw new Error("Слишком длинное значение ячейки");
-          return text;
-        });
-        if (cells.some((c) => c.trim())) {
-          rows.push(cells);
-          rowNumbers.push(i);
-        }
-        if (rows.length > 50000) throw new Error("Лимит: 50 000 строк данных");
-      }
-      return { name: ws.name, headers, rows, headerRow, rowNumbers };
-    });
-    if (!sheets.some((s) => s.rows.length))
+    if (!result.sheets.some((s) => s.rows.length))
       throw new Error("В книге нет строк данных");
     const token = randomUUID();
     if (this.files.size >= 3)
@@ -166,21 +78,17 @@ export class ExcelEngine {
         [...this.files.keys()].find((key) => key !== preserveToken)!,
       );
     this.files.set(token, {
-      hash: createHash("sha256").update(data).digest("hex"),
+      hash: await hashFile(file),
       fileName: path.basename(file),
       source: await fs.realpath(file),
-      sheets,
+      sheets: result.sheets,
+      format: result.format,
+      encoding: result.encoding,
+      delimiter: result.delimiter,
+      warnings: result.warnings,
     });
     this.progress("read", 1, 1);
-    return {
-      token,
-      fileName: path.basename(file),
-      sheets: sheets.map((s) => ({
-        ...s,
-        count: s.rows.length,
-        rows: s.rows.slice(0, 20),
-      })),
-    };
+    return this.preview(token);
   }
   plan(p: ImportInput): {
     validation: Validation;
@@ -460,6 +368,10 @@ export class ExcelEngine {
     return {
       token,
       fileName: file.fileName,
+      format: file.format,
+      encoding: file.encoding,
+      delimiter: file.delimiter,
+      warnings: file.warnings,
       sheets: file.sheets.map((s) => ({
         ...s,
         count: s.rows.length,
@@ -576,6 +488,13 @@ export class ExcelEngine {
       throw new Error(
         "Нельзя перезаписать исходную книгу; сохраните новую копию",
       );
+    // CSV/TSV/TXT/JSON/XML/HTML/SQL: общий писатель (атомарная запись, защита от формул).
+    if (path.extname(file).toLowerCase() !== ".xlsx") {
+      const options = { ...this.writeDefaults };
+      if (path.extname(file).toLowerCase() === ".tsv") delete options.delimiter;
+      await writeTableFile(file, headers, rows, options);
+      return;
+    }
     const book = new ExcelJS.Workbook();
     book.creator = "StoreFlow";
     const sheet = book.addWorksheet("StoreFlow");

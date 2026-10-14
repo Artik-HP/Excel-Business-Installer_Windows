@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { ru, uk, en, dictionaries, type Key } from "../src/renderer/i18n";
 
 // Строки, которые одинаковы во всех языках (названия форматов, бренд, символы).
-const sameEverywhere = new Set<string>(["excel", "none"]);
+const sameEverywhere = new Set<string>(["excel", "none", "cp1251"]);
 // Слова, которые по-русски и по-украински пишутся одинаково (проверено вручную).
 const sameInUkrainian = new Set<string>([
   "barcode",
@@ -20,6 +20,8 @@ const sameInUkrainian = new Set<string>([
   "template",
   "previous",
   "theme",
+  "fileFormat",
+  "utf8",
 ]);
 
 describe("Localisation", () => {
