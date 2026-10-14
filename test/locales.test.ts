@@ -59,6 +59,19 @@ const sameInUkrainian = new Set<string>([
   "poColStock",
   "poNumber",
   "poRecResult",
+  // прайс-листы (слова и числа совпадают по-русски и по-украински)
+  "plRate",
+  "plCode",
+  "plNew",
+  "plStatus_duplicate",
+  "plRateCurrency",
+  "plRateDay",
+  "plRateValue",
+  "plScope",
+  "plScope_product",
+  "plRound_5",
+  "plRound_10",
+  "plFile",
 ]);
 
 describe("Localisation", () => {

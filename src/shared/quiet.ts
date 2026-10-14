@@ -34,4 +34,12 @@ export const quietActions: ReadonlySet<Action> = new Set<Action>([
   "purchases",
   "purchase",
   "priceCompare",
+  "rates",
+  "markups",
+  "pricelistProfile",
+  "pricelistAnalyze",
+  "pricelistRows",
+  "pricelistDecide",
+  "pricelistClose",
+  "pricelistRuns",
 ]);

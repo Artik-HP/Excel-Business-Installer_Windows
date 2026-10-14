@@ -109,6 +109,23 @@ CREATE TRIGGER purchase_lines_received_grows BEFORE UPDATE OF received ON purcha
 CREATE TRIGGER purchase_orders_identity BEFORE UPDATE ON purchase_orders WHEN NEW.number<>OLD.number OR (OLD.status<>'draft' AND (NEW.supplier<>OLD.supplier OR NEW.store<>OLD.store)) BEGIN SELECT RAISE(ABORT,'Номер, поставщик и точка утверждённого заказа неизменяемы'); END;
 CREATE TRIGGER purchase_orders_no_delete BEFORE DELETE ON purchase_orders WHEN OLD.status<>'draft' BEGIN SELECT RAISE(ABORT,'Утверждённые заказы нельзя удалять'); END;`;
 
+/**
+ * Версия 6: прайс-листы поставщиков. Курсы валют (единиц базовой валюты за единицу иностранной,
+ * ×1 000 000), правила наценки, псевдонимы товаров у поставщика (код или название → товар),
+ * профили сопоставления столбцов и журнал применённых импортов с изменениями для отката.
+ * Запись журнала неизменяема, кроме отметки об откате.
+ */
+const pricelistSql = `
+CREATE TABLE exchange_rates(currency TEXT NOT NULL CHECK(currency IN ('UAH','RUB','EUR','USD')), day TEXT NOT NULL, rate INTEGER NOT NULL CHECK(rate>0), note TEXT NOT NULL DEFAULT '', PRIMARY KEY(currency,day));
+CREATE TABLE markup_rules(id TEXT PRIMARY KEY, scope TEXT NOT NULL CHECK(scope IN ('all','supplier','category','product')), target TEXT NOT NULL DEFAULT '', percent INTEGER NOT NULL CHECK(percent>=-9000 AND percent<=1000000), rounding TEXT NOT NULL CHECK(rounding IN ('none','0.10','1','5','10','end99','end90')), note TEXT NOT NULL DEFAULT '', created TEXT NOT NULL, UNIQUE(scope,target));
+CREATE TABLE product_aliases(supplier TEXT NOT NULL REFERENCES suppliers(id), alias TEXT NOT NULL, product TEXT NOT NULL REFERENCES products(id), created TEXT NOT NULL, PRIMARY KEY(supplier,alias));
+CREATE INDEX product_aliases_product ON product_aliases(product);
+CREATE TABLE pricelist_profiles(supplier TEXT PRIMARY KEY REFERENCES suppliers(id), mapping TEXT NOT NULL, options TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE TABLE pricelist_runs(id TEXT PRIMARY KEY, supplier TEXT NOT NULL REFERENCES suppliers(id), created TEXT NOT NULL, file TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('applied','rolledBack')), currency TEXT NOT NULL, rate INTEGER NOT NULL, summary TEXT NOT NULL, changes TEXT NOT NULL, options TEXT NOT NULL, rolledBack TEXT);
+CREATE INDEX pricelist_runs_created ON pricelist_runs(created);
+CREATE TRIGGER pricelist_runs_frozen BEFORE UPDATE ON pricelist_runs WHEN NEW.id<>OLD.id OR NEW.supplier<>OLD.supplier OR NEW.created<>OLD.created OR NEW.file<>OLD.file OR NEW.currency<>OLD.currency OR NEW.rate<>OLD.rate OR NEW.summary<>OLD.summary OR NEW.changes<>OLD.changes OR NEW.options<>OLD.options BEGIN SELECT RAISE(ABORT,'Журнал импорта прайс-листов неизменяем'); END;
+CREATE TRIGGER pricelist_runs_no_delete BEFORE DELETE ON pricelist_runs BEGIN SELECT RAISE(ABORT,'Журнал импорта прайс-листов нельзя удалять'); END;`;
+
 export const migrations: Migration[] = [
   { version: 2, name: "immutable-history", sql: immutableHistorySql },
   { version: 3, name: "transfer-templates-and-runs", sql: transferSql },
@@ -131,6 +148,16 @@ export const migrations: Migration[] = [
     numeric: {
       numbering: ["value"],
       purchase_lines: ["qty", "price", "received"],
+    },
+  },
+  {
+    version: 6,
+    name: "pricelists",
+    sql: pricelistSql,
+    numeric: {
+      exchange_rates: ["rate"],
+      markup_rules: ["percent"],
+      pricelist_runs: ["rate"],
     },
   },
 ];

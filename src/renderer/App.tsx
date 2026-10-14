@@ -26,6 +26,7 @@ import {
   ArrowUpRight,
   ArrowLeftRight,
   ClipboardList,
+  Tags,
 } from "lucide-react";
 import type {
   Action,
@@ -42,6 +43,7 @@ import { Dashboard } from "./Dashboard";
 import { ExcelPage } from "./Excel";
 import { TransferPage } from "./Transfer";
 import { PurchasingPage } from "./Purchasing";
+import { PricelistsPage } from "./Pricelists";
 import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
@@ -55,6 +57,7 @@ const nav = [
   ["stores", StoreIcon],
   ["suppliers", Truck],
   ["purchasing", ClipboardList],
+  ["pricelists", Tags],
   ["excel", FileSpreadsheet],
   ["xfer", ArrowLeftRight],
   ["analytics", ChartNoAxesCombined],
@@ -541,6 +544,9 @@ export function App() {
       break;
     case "excel":
       content = <ExcelPage key={store + data.demo} store={store} />;
+      break;
+    case "pricelists":
+      content = <PricelistsPage key={String(data.demo)} />;
       break;
     case "purchasing":
       content = <PurchasingPage key={String(data.demo)} />;

@@ -3,6 +3,7 @@ import { table } from "./table";
 import { transfer } from "./transfer";
 import { stock } from "./stock";
 import { purchasing } from "./purchasing";
+import { pricelist } from "./pricelist";
 
 // Новые модули добавляют свои словари сюда: по одному файлу на модуль (ru/uk/en).
 export const modulesRu = {
@@ -11,6 +12,7 @@ export const modulesRu = {
   ...transfer.ru,
   ...stock.ru,
   ...purchasing.ru,
+  ...pricelist.ru,
 };
 export const modulesUk = {
   ...system.uk,
@@ -18,6 +20,7 @@ export const modulesUk = {
   ...transfer.uk,
   ...stock.uk,
   ...purchasing.uk,
+  ...pricelist.uk,
 };
 export const modulesEn = {
   ...system.en,
@@ -25,5 +28,6 @@ export const modulesEn = {
   ...transfer.en,
   ...stock.en,
   ...purchasing.en,
+  ...pricelist.en,
 };
 export { baseEn } from "./base-en";

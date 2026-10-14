@@ -18,6 +18,7 @@ import { LATEST_VERSION } from "./migrations.js";
 import { Ledger } from "./ledger.js";
 import { Analytics } from "./analytics.js";
 import { Purchasing } from "./purchasing.js";
+import { Pricelists } from "./pricelist.js";
 import { ExcelEngine } from "./excel.js";
 import { moduleHandlers } from "./modules/index.js";
 import { TransferSessions } from "./table/session.js";
@@ -40,6 +41,7 @@ export class Service {
   ledger!: Ledger;
   analytics!: Analytics;
   purchasing!: Purchasing;
+  pricelists!: Pricelists;
   excel!: ExcelEngine;
   demo = false;
   /** Сеансы конструктора переноса: открытые файлы только в памяти. */
@@ -67,6 +69,7 @@ export class Service {
       });
     this.analytics = new Analytics(this.db);
     this.purchasing = new Purchasing(this.ledger);
+    this.pricelists = new Pricelists(this.ledger);
     this.excel = new ExcelEngine(this.ledger);
     this.applyWriteSettings();
   }

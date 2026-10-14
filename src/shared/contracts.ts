@@ -5,6 +5,7 @@ import { tableActions, encodingChoice, delimiterChoice } from "./table.js";
 import { transferActions } from "./transfer.js";
 import { stockActions } from "./stock.js";
 import { purchasingActions } from "./purchasing.js";
+import { pricelistActions } from "./pricelist.js";
 export const productSchema = z.object({
   id: id.optional(),
   sku: text,
@@ -396,6 +397,7 @@ export const actions = {
   ...transferActions,
   ...stockActions,
   ...purchasingActions,
+  ...pricelistActions,
 };
 export type Action = keyof typeof actions;
 export type ApiResult =

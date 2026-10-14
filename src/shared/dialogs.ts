@@ -1,7 +1,7 @@
 import type { Action } from "./contracts.js";
 import type { FileFilter } from "./filters.js";
 import { transferDialogs } from "./transfer-dialogs.js";
-import { purchasingDialogs } from "./purchasing-dialogs.js";
+import { purchasingDialogs, pricelistDialogs } from "./purchasing-dialogs.js";
 
 export { tableOpenFilters, tableSaveFilters } from "./filters.js";
 export type { FileFilter } from "./filters.js";
@@ -24,6 +24,7 @@ export type DialogSpecs = Partial<
 export const dialogSpecs: DialogSpecs = {
   ...transferDialogs,
   ...purchasingDialogs,
+  ...pricelistDialogs,
 };
 
 /** Описание диалогов для действия (если оно работает с файлами). */

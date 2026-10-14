@@ -21,3 +21,14 @@ export const purchasingDialogs = {
         }
       : undefined,
 };
+
+// Диалог экспорта таблицы сверки прайс-листа (модуль прайс-листов использует тот же набор фильтров).
+export const pricelistDialogs = {
+  pricelistExport: (): DialogSpec => ({
+    save: {
+      defaultName: "StoreFlow-прайс-лист-поставщика.xlsx",
+      filters: tableSaveFilters,
+      title: "Сохранить результат анализа прайс-листа",
+    },
+  }),
+};
