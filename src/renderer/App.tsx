@@ -25,6 +25,7 @@ import {
   ChevronRight,
   ArrowUpRight,
   ArrowLeftRight,
+  ClipboardList,
 } from "lucide-react";
 import type {
   Action,
@@ -40,6 +41,7 @@ import { ProductForm, EntityForm, DocumentForm, ReturnForm } from "./Forms";
 import { Dashboard } from "./Dashboard";
 import { ExcelPage } from "./Excel";
 import { TransferPage } from "./Transfer";
+import { PurchasingPage } from "./Purchasing";
 import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
@@ -52,6 +54,7 @@ const nav = [
   ["sales", ShoppingBag],
   ["stores", StoreIcon],
   ["suppliers", Truck],
+  ["purchasing", ClipboardList],
   ["excel", FileSpreadsheet],
   ["xfer", ArrowLeftRight],
   ["analytics", ChartNoAxesCombined],
@@ -538,6 +541,9 @@ export function App() {
       break;
     case "excel":
       content = <ExcelPage key={store + data.demo} store={store} />;
+      break;
+    case "purchasing":
+      content = <PurchasingPage key={String(data.demo)} />;
       break;
     case "xfer":
       content = <TransferPage key={String(data.demo)} />;

@@ -1,6 +1,7 @@
 import type { Action } from "./contracts.js";
 import type { FileFilter } from "./filters.js";
 import { transferDialogs } from "./transfer-dialogs.js";
+import { purchasingDialogs } from "./purchasing-dialogs.js";
 
 export { tableOpenFilters, tableSaveFilters } from "./filters.js";
 export type { FileFilter } from "./filters.js";
@@ -20,7 +21,10 @@ export type DialogSpecs = Partial<
 >;
 
 // Модули добавляют свои записи через spread (src/shared/<модуль>-dialogs.ts).
-export const dialogSpecs: DialogSpecs = { ...transferDialogs };
+export const dialogSpecs: DialogSpecs = {
+  ...transferDialogs,
+  ...purchasingDialogs,
+};
 
 /** Описание диалогов для действия (если оно работает с файлами). */
 export function specFor(

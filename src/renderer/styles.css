@@ -171,6 +171,10 @@ nav {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  /* Разделов много: на невысоких экранах меню прокручивается, а не уходит за край окна. */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 nav button {
   justify-content: flex-start;
@@ -199,6 +203,7 @@ nav button:hover {
   margin-left: auto;
 }
 .sidebar-bottom {
+  flex: none;
   margin-top: auto;
   font-size: 10px;
   color: var(--muted);
@@ -1208,4 +1213,31 @@ ul.changes ins {
 details > summary {
   cursor: pointer;
   margin: 8px 0;
+}
+.badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.offers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.modal-actions.wrap {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-height: 900px) {
+  .sidebar {
+    padding: 18px 14px;
+  }
+  nav button {
+    padding: 9px 12px;
+  }
+  .sidebar-bottom {
+    padding-top: 12px;
+  }
 }

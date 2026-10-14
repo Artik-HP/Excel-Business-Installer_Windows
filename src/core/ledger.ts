@@ -201,6 +201,24 @@ export class Ledger {
     });
     return this.db.one<Supplier>("SELECT * FROM suppliers WHERE id=?", id)!;
   }
+  /**
+   * Сквозная нумерация документов: PREFIX-ГГГГ-0001. Счётчик растёт в той же транзакции, что и
+   * документ, поэтому при откате номер не теряется (номера идут без пропусков).
+   */
+  nextNumber(series: string, prefix: string, at = new Date()): string {
+    const year = at.getFullYear();
+    this.db.run(
+      "INSERT INTO numbering(series,year,value) VALUES(?,?,1) ON CONFLICT(series,year) DO UPDATE SET value=value+1",
+      series,
+      year,
+    );
+    const value = this.db.one<{ value: number }>(
+      "SELECT value FROM numbering WHERE series=? AND year=?",
+      series,
+      year,
+    )!.value;
+    return `${prefix}-${year}-${String(value).padStart(4, "0")}`;
+  }
   checkStore(id: string) {
     if (!this.db.one("SELECT id FROM stores WHERE id=? AND active=1", id))
       throw new Error("Выберите активный магазин");

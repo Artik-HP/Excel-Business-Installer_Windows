@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import { ru, uk, en, dictionaries, type Key } from "../src/renderer/i18n";
 
 // Строки, которые одинаковы во всех языках (названия форматов, бренд, символы).
@@ -53,6 +55,10 @@ const sameInUkrainian = new Set<string>([
   "stKindStore",
   "stKindWarehouse",
   "stPhone",
+  // закупки
+  "poColStock",
+  "poNumber",
+  "poRecResult",
 ]);
 
 describe("Localisation", () => {
@@ -79,6 +85,36 @@ describe("Localisation", () => {
       expect(untranslated).toEqual([]);
     },
   );
+  it("registers every locale module file in the dictionaries", async () => {
+    // Каждый файл src/renderer/locales/<модуль>.ts с объектом { ru, uk, en } обязан попасть в словари:
+    // забытая строка в index.ts иначе проходила бы незамеченной до открытия экрана.
+    const dir = path.resolve("src/renderer/locales");
+    const files = fs
+      .readdirSync(dir)
+      .filter(
+        (f) => f.endsWith(".ts") && !["index.ts", "base-en.ts"].includes(f),
+      );
+    expect(files.length).toBeGreaterThan(3);
+    for (const file of files) {
+      const mod = (await import(path.join(dir, file))) as Record<
+        string,
+        {
+          ru?: Record<string, string>;
+          uk?: Record<string, string>;
+          en?: Record<string, string>;
+        }
+      >;
+      const parts = Object.values(mod).filter((v) => v && v.ru && v.uk && v.en);
+      expect(parts.length, file).toBeGreaterThan(0);
+      for (const part of parts)
+        for (const lang of ["ru", "uk", "en"] as const)
+          for (const key of Object.keys(part[lang]!))
+            expect(
+              dictionaries[lang],
+              `${file}: ${lang}.${key}`,
+            ).toHaveProperty(key);
+    }
+  });
   it("English strings contain no Cyrillic letters", () => {
     const bad = keys.filter((key) => /[А-Яа-яЁёІіЇїЄє]/.test(en[key]));
     expect(bad).toEqual([]);

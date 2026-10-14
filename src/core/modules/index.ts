@@ -3,6 +3,7 @@ import { systemHandlers } from "./system.js";
 import { tableHandlers } from "./table.js";
 import { transferHandlers } from "./transfer.js";
 import { stockHandlers } from "./stock.js";
+import { purchasingHandlers } from "./purchasing.js";
 
 // Реестр обработчиков модулей. Каждый этап добавляет сюда свой модуль.
 export const moduleHandlers: Handlers = {
@@ -10,5 +11,6 @@ export const moduleHandlers: Handlers = {
   ...tableHandlers,
   ...transferHandlers,
   ...stockHandlers,
+  ...purchasingHandlers,
 };
 export type { Ctx, Handlers } from "./types.js";

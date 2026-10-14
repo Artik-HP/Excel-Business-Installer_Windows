@@ -85,6 +85,30 @@ CREATE INDEX price_history_product ON price_history(product,id);
 CREATE TRIGGER price_history_no_update BEFORE UPDATE ON price_history BEGIN SELECT RAISE(ABORT,'История цен неизменяема'); END;
 CREATE TRIGGER price_history_no_delete BEFORE DELETE ON price_history BEGIN SELECT RAISE(ABORT,'История цен нельзя удалять'); END;`;
 
+/**
+ * Версия 5: закупки. Заказы поставщикам с жизненным циклом, позиции с принятым количеством,
+ * приёмки (каждая — проведённый документ поступления) и сквозная нумерация документов.
+ * Защита на уровне БД: после утверждения заказа позиции нельзя менять и удалять, принятое
+ * количество только растёт, приёмки неизменяемы, номер и (после утверждения) поставщик/точка
+ * не меняются.
+ */
+const purchasingSql = `
+CREATE TABLE numbering(series TEXT NOT NULL, year INTEGER NOT NULL, value INTEGER NOT NULL CHECK(value>=0), PRIMARY KEY(series,year));
+CREATE TABLE purchase_orders(id TEXT PRIMARY KEY, number TEXT NOT NULL UNIQUE, supplier TEXT NOT NULL REFERENCES suppliers(id), store TEXT NOT NULL REFERENCES stores(id), status TEXT NOT NULL CHECK(status IN ('draft','approved','sent','partial','received','closed','cancelled')), note TEXT NOT NULL DEFAULT '', expected TEXT, created TEXT NOT NULL, updated TEXT NOT NULL, approved TEXT, sent TEXT, closed TEXT);
+CREATE INDEX purchase_orders_status ON purchase_orders(status);
+CREATE INDEX purchase_orders_supplier ON purchase_orders(supplier);
+CREATE TABLE purchase_lines(id TEXT PRIMARY KEY, purchase TEXT NOT NULL REFERENCES purchase_orders(id), product TEXT NOT NULL REFERENCES products(id), qty INTEGER NOT NULL CHECK(qty>0), price INTEGER NOT NULL CHECK(price>=0), received INTEGER NOT NULL DEFAULT 0 CHECK(received>=0), CHECK(received<=qty), UNIQUE(purchase,product));
+CREATE INDEX purchase_lines_product ON purchase_lines(product);
+CREATE TABLE purchase_receipts(id TEXT PRIMARY KEY REFERENCES documents(id), purchase TEXT NOT NULL REFERENCES purchase_orders(id), invoice TEXT NOT NULL DEFAULT '', created TEXT NOT NULL);
+CREATE INDEX purchase_receipts_purchase ON purchase_receipts(purchase);
+CREATE TRIGGER purchase_receipts_no_update BEFORE UPDATE ON purchase_receipts BEGIN SELECT RAISE(ABORT,'Приёмки по заказу неизменяемы'); END;
+CREATE TRIGGER purchase_receipts_no_delete BEFORE DELETE ON purchase_receipts BEGIN SELECT RAISE(ABORT,'Приёмки по заказу нельзя удалять'); END;
+CREATE TRIGGER purchase_lines_frozen BEFORE UPDATE OF purchase,product,qty,price ON purchase_lines WHEN (SELECT status FROM purchase_orders WHERE id=OLD.purchase)<>'draft' BEGIN SELECT RAISE(ABORT,'Позиции утверждённого заказа неизменяемы'); END;
+CREATE TRIGGER purchase_lines_no_delete BEFORE DELETE ON purchase_lines WHEN (SELECT status FROM purchase_orders WHERE id=OLD.purchase)<>'draft' BEGIN SELECT RAISE(ABORT,'Позиции утверждённого заказа нельзя удалять'); END;
+CREATE TRIGGER purchase_lines_received_grows BEFORE UPDATE OF received ON purchase_lines WHEN NEW.received<OLD.received BEGIN SELECT RAISE(ABORT,'Принятое количество не может уменьшаться'); END;
+CREATE TRIGGER purchase_orders_identity BEFORE UPDATE ON purchase_orders WHEN NEW.number<>OLD.number OR (OLD.status<>'draft' AND (NEW.supplier<>OLD.supplier OR NEW.store<>OLD.store)) BEGIN SELECT RAISE(ABORT,'Номер, поставщик и точка утверждённого заказа неизменяемы'); END;
+CREATE TRIGGER purchase_orders_no_delete BEFORE DELETE ON purchase_orders WHEN OLD.status<>'draft' BEGIN SELECT RAISE(ABORT,'Утверждённые заказы нельзя удалять'); END;`;
+
 export const migrations: Migration[] = [
   { version: 2, name: "immutable-history", sql: immutableHistorySql },
   { version: 3, name: "transfer-templates-and-runs", sql: transferSql },
@@ -98,6 +122,15 @@ export const migrations: Migration[] = [
       product_suppliers: ["price", "moq", "pack", "leadDays"],
       reservations: ["qty"],
       price_history: ["oldValue", "newValue"],
+    },
+  },
+  {
+    version: 5,
+    name: "purchasing",
+    sql: purchasingSql,
+    numeric: {
+      numbering: ["value"],
+      purchase_lines: ["qty", "price", "received"],
     },
   },
 ];

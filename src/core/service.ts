@@ -17,6 +17,7 @@ import { Database } from "./database.js";
 import { LATEST_VERSION } from "./migrations.js";
 import { Ledger } from "./ledger.js";
 import { Analytics } from "./analytics.js";
+import { Purchasing } from "./purchasing.js";
 import { ExcelEngine } from "./excel.js";
 import { moduleHandlers } from "./modules/index.js";
 import { TransferSessions } from "./table/session.js";
@@ -38,6 +39,7 @@ export class Service {
   db!: Database;
   ledger!: Ledger;
   analytics!: Analytics;
+  purchasing!: Purchasing;
   excel!: ExcelEngine;
   demo = false;
   /** Сеансы конструктора переноса: открытые файлы только в памяти. */
@@ -64,6 +66,7 @@ export class Service {
           : null,
       });
     this.analytics = new Analytics(this.db);
+    this.purchasing = new Purchasing(this.ledger);
     this.excel = new ExcelEngine(this.ledger);
     this.applyWriteSettings();
   }
@@ -502,6 +505,20 @@ export class Service {
       lines: [{ product: products[0].id, qty: 3000 }],
     });
     this.ledger.receiveTransfer(transfer.id);
+    // Для наглядности закупок: одного товара в каждой точке остаётся мало.
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    for (const s of stores) {
+      const left = this.ledger.balance(s.id, products[3].id).qty;
+      if (left > 2000)
+        this.ledger.post({
+          id: randomUUID(),
+          kind: "sale",
+          store: s.id,
+          created: yesterday.toISOString(),
+          lines: [{ product: products[3].id, qty: left - 2000 }],
+        });
+    }
     // Для наглядности: один резерв и цены поставщика у части товаров.
     this.ledger.reserve({
       store: stores[0].id,
