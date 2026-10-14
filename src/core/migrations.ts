@@ -126,6 +126,10 @@ CREATE INDEX pricelist_runs_created ON pricelist_runs(created);
 CREATE TRIGGER pricelist_runs_frozen BEFORE UPDATE ON pricelist_runs WHEN NEW.id<>OLD.id OR NEW.supplier<>OLD.supplier OR NEW.created<>OLD.created OR NEW.file<>OLD.file OR NEW.currency<>OLD.currency OR NEW.rate<>OLD.rate OR NEW.summary<>OLD.summary OR NEW.changes<>OLD.changes OR NEW.options<>OLD.options BEGIN SELECT RAISE(ABORT,'Журнал импорта прайс-листов неизменяем'); END;
 CREATE TRIGGER pricelist_runs_no_delete BEFORE DELETE ON pricelist_runs BEGIN SELECT RAISE(ABORT,'Журнал импорта прайс-листов нельзя удалять'); END;`;
 
+/** Версия 7: сохранённые представления конструктора отчётов. */
+const reportsSql = `
+CREATE TABLE report_views(id TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE, definition TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL);`;
+
 export const migrations: Migration[] = [
   { version: 2, name: "immutable-history", sql: immutableHistorySql },
   { version: 3, name: "transfer-templates-and-runs", sql: transferSql },
@@ -160,6 +164,7 @@ export const migrations: Migration[] = [
       pricelist_runs: ["rate"],
     },
   },
+  { version: 7, name: "report-views", sql: reportsSql },
 ];
 
 export const LATEST_VERSION = Math.max(1, ...migrations.map((m) => m.version));

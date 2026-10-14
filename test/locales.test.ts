@@ -4,7 +4,7 @@ import path from "node:path";
 import { ru, uk, en, dictionaries, type Key } from "../src/renderer/i18n";
 
 // Строки, которые одинаковы во всех языках (названия форматов, бренд, символы).
-const sameEverywhere = new Set<string>(["excel", "none", "cp1251"]);
+const sameEverywhere = new Set<string>(["excel", "none", "cp1251", "anTabAbc"]);
 // Слова, которые по-русски и по-украински пишутся одинаково (проверено вручную).
 const sameInUkrainian = new Set<string>([
   "barcode",
@@ -72,6 +72,26 @@ const sameInUkrainian = new Set<string>([
   "plRound_5",
   "plRound_10",
   "plFile",
+  // аналитика и конструктор отчётов (слова и сокращения совпадают по-русски и по-украински)
+  "anBasis",
+  "anMargin",
+  "anTo",
+  "anWd1",
+  "anWd2",
+  "anWd3",
+  "anWd4",
+  "anWd5",
+  "anWd6",
+  "rbDim_brand",
+  "rbDim_day",
+  "rbDim_product",
+  "rbDim_sku",
+  "rbDim_status",
+  "rbDim_store",
+  "rbFltStore",
+  "rbFltTo",
+  "rbM_margin",
+  "rbOrder",
 ]);
 
 describe("Localisation", () => {

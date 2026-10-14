@@ -32,3 +32,14 @@ export const pricelistDialogs = {
     },
   }),
 };
+
+// Экспорт отчёта конструктора.
+export const reportDialogs = {
+  reportExport: (): DialogSpec => ({
+    save: {
+      defaultName: "StoreFlow-отчёт.xlsx",
+      filters: tableSaveFilters,
+      title: "Сохранить отчёт",
+    },
+  }),
+};

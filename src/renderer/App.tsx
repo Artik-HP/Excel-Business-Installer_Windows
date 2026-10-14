@@ -44,6 +44,7 @@ import { ExcelPage } from "./Excel";
 import { TransferPage } from "./Transfer";
 import { PurchasingPage } from "./Purchasing";
 import { PricelistsPage } from "./Pricelists";
+import { AnalyticsPage } from "./Analytics";
 import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
@@ -156,9 +157,13 @@ export function App() {
     const timer = setTimeout(() => setNotice(""), 4500);
     return () => clearTimeout(timer);
   }, [notice]);
+  // Фоновые запросы аналитики идут параллельно с действиями пользователя: «занято» держим счётчиком,
+  // а ход длительной операции (импорт) не сбрасываем из-за чужого быстрого запроса.
+  const pending = useRef(0);
   const act = async <T,>(action: Action, input: unknown = {}): Promise<T> => {
+    pending.current++;
     setBusy(true);
-    setProgress(null);
+    if (!quietActions.has(action)) setProgress(null);
     setError("");
     try {
       const value = await window.storeflow.call<T>(action, input);
@@ -171,8 +176,11 @@ export function App() {
       setError(e instanceof Error ? e.message : String(e));
       throw e;
     } finally {
-      setBusy(false);
-      setProgress(null);
+      pending.current--;
+      if (!pending.current) {
+        setBusy(false);
+        setProgress(null);
+      }
     }
   };
   const confirm = (message: string) =>
@@ -229,8 +237,10 @@ export function App() {
   let content: ReactNode;
   switch (section) {
     case "home":
+      content = <Dashboard />;
+      break;
     case "analytics":
-      content = <Dashboard extended={section === "analytics"} />;
+      content = <AnalyticsPage key={String(data.demo)} />;
       break;
     case "products":
       content = (
@@ -796,6 +806,7 @@ export function App() {
         refresh: refreshLatest,
         busy,
         confirm,
+        period,
       }}
     >
       <div className="app">

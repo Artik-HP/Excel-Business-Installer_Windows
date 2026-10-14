@@ -1241,3 +1241,103 @@ details > summary {
     padding-top: 12px;
   }
 }
+
+/* ---- Аналитика, диаграммы и конструктор отчётов ---- */
+.analytics-page {
+  min-width: 0;
+}
+.chart {
+  display: block;
+  width: 100%;
+  max-width: 920px;
+  height: auto;
+  color: var(--text);
+}
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin: 16px 0 18px;
+}
+.chart.pie-svg {
+  width: 168px;
+  height: 168px;
+  flex: none;
+}
+.legend {
+  flex: 1;
+  min-width: 190px;
+  max-width: 460px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.legend i {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+.legend span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kpi .kpi-delta {
+  margin-top: 8px;
+}
+.delta {
+  font-style: normal;
+  font-weight: 650;
+}
+.delta.up {
+  color: #1c8a5c;
+}
+.delta.down {
+  color: #c0392b;
+}
+.delta.flat {
+  color: var(--muted);
+}
+.kpi-0 .delta {
+  color: #fff;
+}
+[data-theme="dark"] .delta.up {
+  color: #6fd3a2;
+}
+[data-theme="dark"] .delta.down {
+  color: #ff9a9d;
+}
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0 0 18px;
+  font-size: 12px;
+}
+.views .row-actions {
+  gap: 2px;
+}
+.form-grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .form-grid.three {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.view-name {
+  min-width: 230px;
+}

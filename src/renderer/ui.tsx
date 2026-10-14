@@ -19,6 +19,8 @@ export type UIContext = {
   refresh: () => Promise<void>;
   busy: boolean;
   confirm: (message: string) => Promise<boolean>;
+  /** Период и точка, выбранные вверху страницы (ISO-даты). */
+  period: { store?: string; from?: string; to?: string };
 };
 export const Context = createContext<UIContext | null>(null);
 export function useUI() {

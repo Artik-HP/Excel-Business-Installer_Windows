@@ -4,6 +4,7 @@ import { transfer } from "./transfer";
 import { stock } from "./stock";
 import { purchasing } from "./purchasing";
 import { pricelist } from "./pricelist";
+import { analytics } from "./analytics";
 
 // Новые модули добавляют свои словари сюда: по одному файлу на модуль (ru/uk/en).
 export const modulesRu = {
@@ -13,6 +14,7 @@ export const modulesRu = {
   ...stock.ru,
   ...purchasing.ru,
   ...pricelist.ru,
+  ...analytics.ru,
 };
 export const modulesUk = {
   ...system.uk,
@@ -21,6 +23,7 @@ export const modulesUk = {
   ...stock.uk,
   ...purchasing.uk,
   ...pricelist.uk,
+  ...analytics.uk,
 };
 export const modulesEn = {
   ...system.en,
@@ -29,5 +32,6 @@ export const modulesEn = {
   ...stock.en,
   ...purchasing.en,
   ...pricelist.en,
+  ...analytics.en,
 };
 export { baseEn } from "./base-en";

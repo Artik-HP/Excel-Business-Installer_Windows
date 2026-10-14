@@ -1,28 +1,56 @@
+import type { KpiCompare, KpiDelta } from "../shared/analysis";
+import { PieChart } from "./Charts";
 import { useUI, Empty, Table } from "./ui";
 import type { Key } from "./i18n";
+import { useQuery } from "./useQuery";
+
+/** Изменение показателя к предыдущему периоду: стрелка и процент (при нулевой базе — прочерк). */
+function Delta({ d }: { d?: KpiDelta }) {
+  if (!d) return null;
+  if (d.percent === null) return <em className="delta flat">—</em>;
+  const dir = d.percent > 0 ? "up" : d.percent < 0 ? "down" : "flat";
+  const arrow = dir === "up" ? "▲" : dir === "down" ? "▼" : "●";
+  const text = Math.abs(d.percent).toLocaleString(
+    document.documentElement.lang || undefined,
+    { maximumFractionDigits: 1 },
+  );
+  return (
+    <em className={`delta ${dir}`}>
+      {arrow} {dir === "down" ? "−" : dir === "up" ? "+" : ""}
+      {text}%
+    </em>
+  );
+}
+
 export function Dashboard({ extended = false }: { extended?: boolean }) {
   const { data, t, money, quantity } = useUI();
   const m = data.metrics;
+  const cmp = useQuery<KpiCompare>("kpiCompare", {});
+  const deltas = cmp?.deltas ?? null;
   const cards = [
     {
       label: t("revenue"),
       value: money(m.revenue),
       hint: t("today") + ": " + money(m.today),
+      delta: deltas?.revenue,
     },
     {
       label: t("grossProfit"),
       value: money(m.grossProfit),
       hint: t("costOfSales") + ": " + money(m.cost),
+      delta: deltas?.profit,
     },
     {
       label: t("salesCount"),
       value: String(m.sales),
       hint: t("average") + ": " + money(m.average),
+      delta: deltas?.sales,
     },
     {
       label: t("inventoryValue"),
       value: money(m.inventoryValue),
       hint: t("low") + ": " + m.low,
+      delta: undefined,
     },
   ];
   const max = Math.max(1, ...m.daily.map((d) => Math.abs(d.revenue)));
@@ -40,6 +68,11 @@ export function Dashboard({ extended = false }: { extended?: boolean }) {
             <p>{c.label}</p>
             <strong>{c.value}</strong>
             <span>{c.hint}</span>
+            {c.delta && (
+              <span className="kpi-delta" title={t("anVsPrev")}>
+                <Delta d={c.delta} /> {t("anVsPrev")}
+              </span>
+            )}
           </article>
         ))}
       </div>
@@ -135,6 +168,17 @@ export function Dashboard({ extended = false }: { extended?: boolean }) {
             headers={[t("category"), t("revenue")]}
             rows={m.categories.map((r) => [r.name, money(r.revenue)])}
           />
+          {extended && (
+            <PieChart
+              items={m.categories.map((r) => ({
+                label: r.name,
+                value: r.revenue,
+              }))}
+              format={money}
+              label={t("anCatShare")}
+              other={t("anOther")}
+            />
+          )}
         </section>
       </div>
       {extended && (
