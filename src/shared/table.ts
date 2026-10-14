@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { id } from "./primitives.js";
+import { checkSchema, cleanOpSchema } from "./clean.js";
 
 // Табличный модуль: чтение любых форматов, очистка, правила, сопоставление, перенос.
 export const encodingChoice = z.enum([
@@ -22,4 +23,24 @@ export const tableActions = {
   }),
   /** Файл, перетащенный в окно: путь проверяет main (абсолютный локальный файл допустимого типа). */
   excelOpenPath: z.object({ path: z.string().min(3).max(2000) }),
+  /** Очистка открытой таблицы: apply=false — только предпросмотр, apply=true — применить к рабочей копии (с undo). */
+  excelClean: z.object({
+    token: id,
+    sheet: z.string().min(1).max(300),
+    ops: z.array(cleanOpSchema).min(1).max(30),
+    apply: z.boolean().default(false),
+  }),
+  excelCheck: z.object({
+    token: id,
+    sheet: z.string().min(1).max(300),
+    checks: z.array(checkSchema).min(1).max(20),
+  }),
+  excelUndo: z.object({ token: id, sheet: z.string().min(1).max(300) }),
+  excelRedo: z.object({ token: id, sheet: z.string().min(1).max(300) }),
+  excelDeleteRows: z.object({
+    token: id,
+    sheet: z.string().min(1).max(300),
+    /** Индексы строк в таблице данных (с нуля). */
+    rows: z.array(z.number().int().min(0).max(1_000_000)).min(1).max(5000),
+  }),
 };

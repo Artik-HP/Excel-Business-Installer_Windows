@@ -231,4 +231,6 @@ export const transferActions = {
   }),
   transferTemplateDelete: z.object({ name: z.string().min(1).max(200) }),
 };
-export const REPLACE_CONFIRM_WORD = "ЗАМЕНИТЬ";
+/** Слово подтверждения режима «Заменить» (по языку интерфейса: ru / uk / en). */
+export const REPLACE_CONFIRM_WORDS = ["ЗАМЕНИТЬ", "ЗАМІНИТИ", "REPLACE"];
+export const REPLACE_CONFIRM_WORD = REPLACE_CONFIRM_WORDS[0];

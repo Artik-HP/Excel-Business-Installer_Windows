@@ -865,3 +865,337 @@ details pre {
     transition: none !important;
   }
 }
+
+/* ---- Конструктор переноса и инструменты данных ---- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 9px 13px;
+  font-size: 12px;
+}
+.tabs button:hover {
+  background: var(--soft);
+}
+.tabs button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.templates-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 18px;
+}
+.templates-bar strong {
+  font-size: 12px;
+  margin-right: 6px;
+}
+.templates-bar select,
+.templates-bar input,
+.templates-bar button {
+  font-size: 12px;
+}
+.wizard-nav {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0 26px;
+}
+.pad {
+  padding: 20px 23px 0;
+  margin: 0 0 6px;
+}
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.mode-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  align-items: start;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  cursor: pointer;
+}
+.mode-card input {
+  grid-row: span 2;
+  margin-top: 3px;
+}
+.mode-card span {
+  grid-column: 2;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.mode-card:hover {
+  background: var(--soft);
+}
+.mode-card:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.mode-card.active {
+  border-color: var(--accent);
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.mode-card.danger.active {
+  border-color: #c25454;
+  box-shadow: inset 0 0 0 1px #c25454;
+}
+.file-card {
+  margin-bottom: 16px;
+  padding: 16px 18px;
+}
+.file-card h3 {
+  margin: 0;
+  font-size: 14px;
+  word-break: break-all;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.chip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 110px;
+  padding: 11px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.chip b {
+  font-size: 20px;
+  font-weight: 600;
+}
+.chip span {
+  font-size: 10px;
+  color: var(--muted);
+}
+.run-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 16px 0;
+}
+.run-box .field {
+  margin-bottom: 0;
+  min-width: 260px;
+}
+td .narrow {
+  display: block;
+  width: 100%;
+  max-width: 130px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.badge.kind-insert {
+  color: #267865;
+  background: #e9f5ef;
+}
+.badge.kind-update {
+  color: #2c5aa0;
+  background: #e6eefb;
+}
+.badge.kind-conflict,
+.badge.kind-skip {
+  color: #956317;
+  background: #fcf2db;
+}
+.badge.kind-error {
+  color: #a43535;
+  background: #fff0f0;
+}
+ul.changes {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+ul.changes del {
+  color: #a43535;
+}
+ul.changes ins {
+  color: #267865;
+  font-weight: 600;
+  text-decoration: none;
+}
+.report-menu summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 6px 9px;
+  font-size: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.report-menu button {
+  display: flex;
+  width: 100%;
+  margin-top: 4px;
+  font-size: 10px;
+}
+/* редактор правил */
+.rule-group {
+  margin: 10px 0;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+}
+.rule-group .rule-group {
+  background: var(--panel);
+}
+.rule-group[data-depth="1"] {
+  border-left-color: #c58b2a;
+}
+.rule-group[data-depth="2"] {
+  border-left-color: #5a74c9;
+}
+.rule-group[data-depth="3"] {
+  border-left-color: #b45a9c;
+}
+.rule-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.rule-cond {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.rule-cond select,
+.rule-cond input,
+.rule-head select {
+  padding: 7px 9px;
+  font-size: 12px;
+}
+.rule-group .toolbar {
+  margin: 10px 0 0;
+}
+.inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.inline-check input {
+  padding: 0;
+}
+/* конструктор очистки */
+.op-builder {
+  display: grid;
+  gap: 14px;
+}
+.op-card {
+  margin-bottom: 0;
+  padding: 16px 18px;
+}
+.op-card h3 {
+  margin: 0;
+  font-size: 13px;
+}
+.op-card .form-grid {
+  margin-top: 12px;
+}
+.field.wide {
+  grid-column: 1 / -1;
+}
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0 0 15px;
+  padding: 8px 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.checks legend {
+  padding: 0 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.functions {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+  word-break: break-word;
+}
+.op-reports {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.op-reports li {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.drop-area {
+  border-radius: 12px;
+}
+[data-theme="dark"] .badge.kind-insert {
+  background: #29493e;
+  color: #a3d8bf;
+}
+[data-theme="dark"] .badge.kind-update {
+  background: #283a59;
+  color: #b3cbf2;
+}
+[data-theme="dark"] .badge.kind-conflict,
+[data-theme="dark"] .badge.kind-skip {
+  background: #554629;
+  color: #e7cf9b;
+}
+[data-theme="dark"] .badge.kind-error {
+  background: #562e31;
+  color: #ffbabc;
+}
+[data-theme="dark"] ul.changes del {
+  color: #ff9a9d;
+}
+[data-theme="dark"] ul.changes ins {
+  color: #8fd6b8;
+}
+@media (max-width: 1200px) {
+  .mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .mode-grid {
+    grid-template-columns: 1fr;
+  }
+}

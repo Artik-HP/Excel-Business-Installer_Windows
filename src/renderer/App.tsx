@@ -18,6 +18,7 @@ import {
   Moon,
   ChevronRight,
   ArrowUpRight,
+  ArrowLeftRight,
 } from "lucide-react";
 import type {
   Action,
@@ -32,6 +33,7 @@ import { Context, Field, Modal, Table } from "./ui";
 import { ProductForm, EntityForm, DocumentForm, ReturnForm } from "./Forms";
 import { Dashboard } from "./Dashboard";
 import { ExcelPage } from "./Excel";
+import { TransferPage } from "./Transfer";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
 import { scaled } from "../core/numbers";
@@ -44,6 +46,7 @@ const nav = [
   ["stores", StoreIcon],
   ["suppliers", Truck],
   ["excel", FileSpreadsheet],
+  ["xfer", ArrowLeftRight],
   ["analytics", ChartNoAxesCombined],
   ["reports", Files],
   ["history", History],
@@ -497,6 +500,9 @@ export function App() {
       break;
     case "excel":
       content = <ExcelPage key={store + data.demo} store={store} />;
+      break;
+    case "xfer":
+      content = <TransferPage key={String(data.demo)} />;
       break;
     case "reports":
       content = (

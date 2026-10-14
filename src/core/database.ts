@@ -1,11 +1,7 @@
 import { DatabaseSync, backup } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
-import {
-  migrations,
-  LATEST_VERSION,
-  numericColumnsAt,
-} from "./migrations.js";
+import { migrations, LATEST_VERSION, numericColumnsAt } from "./migrations.js";
 
 // Исходная схема (версия 1). Развитие схемы — только через migrations.ts.
 export const schema = `
@@ -202,10 +198,7 @@ export class Database {
           version,
           issues: [`${w.copy} создана более новой версией приложения`],
         };
-      if (
-        version < 1 ||
-        db.prepare("PRAGMA foreign_key_check").all().length
-      )
+      if (version < 1 || db.prepare("PRAGMA foreign_key_check").all().length)
         return { version, issues: [broken] };
       // Отвергаем иные ограничения и неожиданные триггеры: схема должна совпасть с цепочкой миграций.
       const expected = new Database(":memory:", { targetVersion: version });
@@ -231,9 +224,7 @@ export class Database {
           )
           .join(" OR ");
         if (db.prepare(`SELECT 1 FROM ${table} WHERE ${invalid} LIMIT 1`).get())
-          issues.push(
-            `${w.inCopy} некорректные денежные суммы или количества`,
-          );
+          issues.push(`${w.inCopy} некорректные денежные суммы или количества`);
       }
       if (
         db
@@ -242,9 +233,7 @@ export class Database {
           )
           .get()
       )
-        issues.push(
-          `Итоги документов ${w.copyGen} не соответствуют позициям`,
-        );
+        issues.push(`Итоги документов ${w.copyGen} не соответствуют позициям`);
       if (
         db
           .prepare(

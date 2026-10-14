@@ -1,4 +1,68 @@
 import type { Handlers } from "./types.js";
+import type { Service } from "../service.js";
+import type { CleanReport } from "../../shared/clean.js";
+import type { ExcelSheet, Preview } from "../../shared/contracts.js";
+import { applyClean } from "../table/clean.js";
+import { runChecks } from "../table/validate.js";
+import { fingerprint } from "../ledger.js";
+
+// Инструменты данных открытой таблицы: очистка с предпросмотром, проверки, удаление строк, undo/redo.
+// Рабочая копия живёт в памяти; исходный файл не изменяется.
+type Snapshot = Pick<ExcelSheet, "headers" | "rows" | "rowNumbers">;
+type History = { undo: Snapshot[]; redo: Snapshot[] };
+const histories = new WeakMap<object, Map<string, History>>();
+const MAX_HISTORY = 20;
+const PREVIEW_ROWS = 20;
+
+function entryOf(svc: Service, token: string) {
+  const entry = svc.excel.files.get(token);
+  if (!entry) throw new Error("Выберите файл повторно");
+  return entry;
+}
+function sheetOf(svc: Service, token: string, name: string) {
+  const entry = entryOf(svc, token);
+  const sheet = entry.sheets.find((s) => s.name === name);
+  if (!sheet) throw new Error("Выберите файл и лист повторно");
+  return { entry, sheet };
+}
+function historyOf(entry: object, sheet: string): History {
+  let all = histories.get(entry);
+  if (!all) histories.set(entry, (all = new Map()));
+  let h = all.get(sheet);
+  if (!h) all.set(sheet, (h = { undo: [], redo: [] }));
+  return h;
+}
+const snapshot = (s: ExcelSheet): Snapshot => ({
+  headers: s.headers,
+  rows: s.rows,
+  rowNumbers: s.rowNumbers,
+});
+function restore(sheet: ExcelSheet, s: Snapshot) {
+  sheet.headers = s.headers;
+  sheet.rows = s.rows;
+  sheet.rowNumbers = s.rowNumbers;
+}
+function commit(
+  svc: Service,
+  token: string,
+  entry: ReturnType<typeof entryOf>,
+): Preview {
+  // Идентичность содержимого изменилась: повторный импорт не будет принят за прежний.
+  entry.hash = fingerprint(entry.sheets);
+  return svc.excel.preview(token);
+}
+export type CleanResponse = {
+  applied: boolean;
+  reports: CleanReport[];
+  rowsBefore: number;
+  rowsAfter: number;
+  headers: string[];
+  /** Первые строки результата для предпросмотра. */
+  sample: string[][];
+  preview?: Preview;
+  canUndo: boolean;
+  canRedo: boolean;
+};
 
 export const tableHandlers: Handlers = {
   excelReopen: async (svc, input) => {
@@ -14,4 +78,113 @@ export const tableHandlers: Handlers = {
   // Путь уже проверен в main; без него (прямой вызов) действие ничего не делает.
   excelOpenPath: (svc, _input, ctx) =>
     ctx.file ? svc.excel.open(ctx.file) : null,
+  excelClean: (svc, input): CleanResponse => {
+    const { entry, sheet } = sheetOf(svc, input.token, input.sheet);
+    const result = applyClean(
+      {
+        headers: sheet.headers,
+        rows: sheet.rows,
+        rowNumbers: sheet.rowNumbers,
+      },
+      input.ops,
+    );
+    const history = historyOf(entry, input.sheet);
+    const response: CleanResponse = {
+      applied: input.apply,
+      reports: result.reports,
+      rowsBefore: sheet.rows.length,
+      rowsAfter: result.table.rows.length,
+      headers: result.table.headers,
+      sample: result.table.rows.slice(0, PREVIEW_ROWS),
+      canUndo: history.undo.length > 0,
+      canRedo: history.redo.length > 0,
+    };
+    if (!input.apply) return response;
+    history.undo.push(snapshot(sheet));
+    if (history.undo.length > MAX_HISTORY) history.undo.shift();
+    history.redo = [];
+    sheet.headers = result.table.headers;
+    sheet.rows = result.table.rows;
+    sheet.rowNumbers = result.table.rowNumbers;
+    svc.ledger.audit("excel.clean", input.token, {
+      sheet: input.sheet,
+      steps: result.reports.map((r) => ({
+        op: r.op,
+        changed: r.changed,
+        removed: r.removed,
+        added: r.added,
+      })),
+    });
+    return {
+      ...response,
+      preview: commit(svc, input.token, entry),
+      canUndo: true,
+      canRedo: false,
+    };
+  },
+  excelCheck: (svc, input) => {
+    const { sheet } = sheetOf(svc, input.token, input.sheet);
+    return runChecks(
+      {
+        headers: sheet.headers,
+        rows: sheet.rows,
+        rowNumbers: sheet.rowNumbers,
+      },
+      input.checks,
+    );
+  },
+  excelDeleteRows: (svc, input): CleanResponse => {
+    const { entry, sheet } = sheetOf(svc, input.token, input.sheet);
+    const drop = new Set(input.rows);
+    if ([...drop].some((i) => i >= sheet.rows.length))
+      throw new Error("Строка вне таблицы");
+    const history = historyOf(entry, input.sheet);
+    history.undo.push(snapshot(sheet));
+    if (history.undo.length > MAX_HISTORY) history.undo.shift();
+    history.redo = [];
+    const keep = sheet.rows.map((_, i) => !drop.has(i));
+    const before = sheet.rows.length;
+    sheet.rowNumbers = (
+      sheet.rowNumbers ??
+      sheet.rows.map((_, i) => i + (sheet.headerRow ?? 1) + 1)
+    ).filter((_, i) => keep[i]);
+    sheet.rows = sheet.rows.filter((_, i) => keep[i]);
+    return {
+      applied: true,
+      reports: [],
+      rowsBefore: before,
+      rowsAfter: sheet.rows.length,
+      headers: sheet.headers,
+      sample: sheet.rows.slice(0, PREVIEW_ROWS),
+      preview: commit(svc, input.token, entry),
+      canUndo: true,
+      canRedo: false,
+    };
+  },
+  excelUndo: (svc, input) => {
+    const { entry, sheet } = sheetOf(svc, input.token, input.sheet);
+    const history = historyOf(entry, input.sheet);
+    const previous = history.undo.pop();
+    if (!previous) throw new Error("Нечего отменять");
+    history.redo.push(snapshot(sheet));
+    restore(sheet, previous);
+    return {
+      preview: commit(svc, input.token, entry),
+      canUndo: history.undo.length > 0,
+      canRedo: true,
+    };
+  },
+  excelRedo: (svc, input) => {
+    const { entry, sheet } = sheetOf(svc, input.token, input.sheet);
+    const history = historyOf(entry, input.sheet);
+    const next = history.redo.pop();
+    if (!next) throw new Error("Нечего повторять");
+    history.undo.push(snapshot(sheet));
+    restore(sheet, next);
+    return {
+      preview: commit(svc, input.token, entry),
+      canUndo: true,
+      canRedo: history.redo.length > 0,
+    };
+  },
 };

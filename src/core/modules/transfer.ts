@@ -7,6 +7,7 @@ import type { Handlers } from "./types.js";
 import type { Service } from "../service.js";
 import {
   REPLACE_CONFIRM_WORD,
+  REPLACE_CONFIRM_WORDS,
   transferDefSchema,
   type TransferDef,
   type TransferFileInfo,
@@ -156,9 +157,14 @@ export const transferHandlers: Handlers = {
   },
   transferRun: async (svc, input, ctx) => {
     if (!ctx.file) return null;
-    if (input.def.mode === "replace" && input.confirm !== REPLACE_CONFIRM_WORD)
+    if (
+      input.def.mode === "replace" &&
+      !REPLACE_CONFIRM_WORDS.includes(
+        (input.confirm ?? "").trim().toUpperCase(),
+      )
+    )
       throw new Error(
-        `Режим «Заменить» необратимо подменяет данные результата: введите слово ${REPLACE_CONFIRM_WORD} для подтверждения`,
+        `Режим «Заменить» необратимо подменяет данные результата: введите слово ${REPLACE_CONFIRM_WORD} (или REPLACE) для подтверждения`,
       );
     const { sources, target } = handles(svc, input);
     const id = randomUUID();

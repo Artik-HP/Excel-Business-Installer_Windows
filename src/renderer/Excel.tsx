@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Workbook } from "./Workbook";
+import { DataTools } from "./DataTools";
 import type { Preview, Validation, Mapping } from "../shared/contracts";
 import type { Key } from "./i18n";
 import { useUI, Table, Field, Modal } from "./ui";
@@ -31,6 +32,7 @@ export function ExcelPage({ store }: { store: string }) {
   const [headers, setHeaders] = useState("SKU\tНазвание\tЦена");
   const [rows, setRows] = useState("");
   const [editor, setEditor] = useState(false);
+  const [tools, setTools] = useState(false);
   const [encoding, setEncoding] = useState("auto");
   const [delimiter, setDelimiter] = useState("auto");
   const sheet = preview?.sheets.find((s) => s.name === sheetName);
@@ -136,7 +138,12 @@ export function ExcelPage({ store }: { store: string }) {
       {preview && sheet ? (
         <>
           <section className="panel">
-            <button onClick={() => setEditor(true)}>{t("editWorkbook")}</button>
+            <div className="toolbar">
+              <button onClick={() => setEditor(true)}>
+                {t("editWorkbook")}
+              </button>
+              <button onClick={() => setTools(true)}>{t("dataTools")}</button>
+            </div>
             <div className="panel-heading">
               <h2>{preview.fileName}</h2>
               <span>
@@ -397,6 +404,17 @@ export function ExcelPage({ store }: { store: string }) {
           ])}
         />
       </section>
+      {tools && preview && (
+        <DataTools
+          preview={preview}
+          sheet={sheetName}
+          change={(p) => {
+            setPreview(p);
+            setValidation(null);
+          }}
+          close={() => setTools(false)}
+        />
+      )}
       {editor && preview && (
         <Workbook
           preview={preview}
