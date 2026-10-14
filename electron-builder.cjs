@@ -8,17 +8,20 @@ module.exports = {
   // STOREFLOW_BUILD_OUT позволяет собирать вне рабочей папки (например, когда редактор
   // удерживает открытым release/win-unpacked/resources/app.asar).
   directories: { output: process.env.STOREFLOW_BUILD_OUT || "release" },
+  // FINAL_REPORT.md в поставку не входит: он содержит контрольные суммы самих установщиков, а файл не может
+  // содержать собственную сумму (отчёт лежит рядом с установщиками в release и в репозитории).
   files: [
     "dist/**/*",
     "assets/**/*",
     "package.json",
     "README.md",
     "docs/*.md",
+    "!docs/FINAL_REPORT.md",
     "docs/*.txt",
   ],
   asar: true,
   extraFiles: [
-    { from: "docs", to: "docs", filter: ["*.md", "*.txt"] },
+    { from: "docs", to: "docs", filter: ["*.md", "*.txt", "!FINAL_REPORT.md"] },
     { from: "README.md", to: "README.md" },
   ],
   npmRebuild: false,
