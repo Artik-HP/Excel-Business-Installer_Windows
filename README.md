@@ -9,9 +9,14 @@
 
 ## Запуск
 
-Готовые локальные файлы: `release/StoreFlow-Setup-0.1.0.exe` (установщик NSIS) и
-`release/StoreFlow-Portable-0.1.0.exe`. Конечному пользователю не нужны Node.js,
-Python, Git, Telegram или браузер. Обе версии хранят данные в пользовательском
+Готовые файлы версии 0.2.0 лежат в папке `release` (в репозиторий не входят; сборка — см.
+[docs/BUILD_WINDOWS.md](docs/BUILD_WINDOWS.md)): `StoreFlow-Setup-0.2.0.exe` — установщик NSIS с флажком
+«Создать ярлык на рабочем столе» (по умолчанию включён), `StoreFlow-Portable-0.2.0.exe` — запуск без
+установки, `StoreFlow-Setup-0.2.0.msi` — необязательный MSI для тихой установки администратором.
+Контрольные суммы — `release/SHA256SUMS-0.2.0.txt`. **Файлы не подписаны**: SmartScreen может
+показать предупреждение (см. [ограничения](docs/KNOWN_LIMITATIONS.md)). Итог работы и честный список
+сделанного и несделанного — [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md). Конечному пользователю не нужны
+Node.js, Python, Git, Telegram или браузер. Обе версии хранят данные в пользовательском
 каталоге Electron `%APPDATA%/storeflow-desktop`, а не рядом с EXE. Portable означает
 запуск без установки; база при этом не путешествует вместе с EXE.
 
@@ -71,7 +76,7 @@ Python, Git, Telegram или браузер. Обе версии хранят д
 ## Разработка (PowerShell)
 
 ```powershell
-cd 'D:\Проекты\bisness-excel-desktop'
+cd 'D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows'
 npm ci
 npm run dev
 ```
@@ -89,12 +94,16 @@ npm run test:load
 npm run build:win
 ```
 
+Проверка собранных установщиков одной командой — `scripts/verify-release.ps1` (см.
+[BUILD_WINDOWS.md](docs/BUILD_WINDOWS.md)). На Windows 11 с «Управлением приложениями» собирайте и
+запускайте файлы из каталога на системном диске, а не из папки проекта на другом диске.
+
 Брендинг: `src/shared/brand.ts` (название, разработчик, appId, версия, logo, icon).
 Стабильный appId и каталог данных сохраняйте при обновлениях. Иконка — `assets/icon.ico`.
 
 ## Документация
 
-- [Пользовательское руководство](docs/USER_GUIDE_RU.md)
+- [Итоговый отчёт](docs/FINAL_REPORT.md), [Пользовательское руководство](docs/USER_GUIDE_RU.md)
 - [Архитектура](docs/ARCHITECTURE.md), [База и правила учёта](docs/DATABASE.md)
 - [Excel, форматы и конструктор переноса](docs/EXCEL_MODULE.md), [Windows-сборка](docs/BUILD_WINDOWS.md)
 - [План расширения и журнал](docs/EXPANSION_PLAN.md), [Матрица требований](docs/REQUIREMENTS_MATRIX.md),

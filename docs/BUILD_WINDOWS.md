@@ -16,13 +16,51 @@ SQLite встроена в runtime; npmRebuild выключен, сторонн�
 через `signExecutable=false`. Для коммерческой цифровой подписи нужны реальные
 сертификат и защищённый процесс подписания. Неподписанный EXE может вызывать SmartScreen.
 
-Если редактор удерживает открытым `release/win-unpacked/resources/app.asar`
-(сборка падает с `EBUSY`), можно собрать в другой каталог:
+Издатель («Издатель» в «Параметры → Приложения», свойства EXE, производитель MSI) берётся из
+`author.name`: в `package.json` и `electron-builder.cjs` это объект `{ name: "StoreFlow" }`. Строка
+вместо объекта оставляла издателя пустым, а в свойствах EXE оставалась запись Electron «GitHub, Inc.».
+
+## Сборка вне папки проекта (`STOREFLOW_BUILD_OUT`)
+
+Результат можно собрать в другой каталог. Это нужно в двух случаях: редактор удерживает открытым
+`release/win-unpacked/resources/app.asar` (сборка падает с `EBUSY`) и **Windows 11 с «Управлением
+приложениями» (Smart App Control)** — см. «Известные барьеры окружения». Порядок, которым собраны
+итоговые файлы 0.2.0:
 
 ```powershell
-$env:STOREFLOW_BUILD_OUT = 'C:\temp\storeflow-out'
-npx electron-builder --config electron-builder.cjs --win nsis --x64
+cd 'D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows'
+$env:STOREFLOW_BUILD_OUT = "$env:LOCALAPPDATA\Temp\storeflow-final-build"
+npm run build
+npm run licenses
+npx electron-builder --config electron-builder.cjs --win nsis portable --x64
+Remove-Item Env:\STOREFLOW_BUILD_OUT
 ```
+
+Проверенные файлы затем копируются в `release` вместе с `SHA256SUMS-<версия>.txt`; запускать и проверять
+их нужно из каталога сборки на системном диске, а не из папки проекта.
+
+## MSI (необязательно)
+
+`electron-builder` собирает MSI через WiX. NSIS-установщик остаётся основным: в MSI нет страницы с флажком
+ярлыка (оба ярлыка создаются всегда), а установка идёт для текущего пользователя в
+`%LOCALAPPDATA%\Programs\storeflow-desktop`. Проверка ICE, которую `light.exe` запускает при сборке,
+без прав администратора падает с `LGHT1105`, поэтому MSI собирается с пропуском проверки — **файл не прошёл
+формальную валидацию Windows Installer**, хотя устанавливается, запускается и удаляется (проверено).
+Временный конфиг лежит вне репозитория:
+
+```js
+// builder-msi.cjs
+module.exports = { ...require('<путь к проекту>/electron-builder.cjs'), msi: { additionalLightArgs: ['-sval'] } };
+```
+
+```powershell
+$env:STOREFLOW_BUILD_OUT = "$env:LOCALAPPDATA\Temp\storeflow-msi-build"
+npx electron-builder --config <путь>\builder-msi.cjs --win msi --x64 --prepackaged <каталог сборки>\win-unpacked
+Remove-Item Env:\STOREFLOW_BUILD_OUT
+```
+
+Тихая установка и удаление: `msiexec /i StoreFlow-Setup-0.2.0.msi /qn` и `msiexec /x StoreFlow-Setup-0.2.0.msi /qn`.
+Данные пользователя при удалении не затрагиваются.
 
 ## Что делает установщик (NSIS, `build/installer.nsh`)
 
@@ -46,6 +84,22 @@ npx electron-builder --config electron-builder.cjs --win nsis --x64
 
 ## Проверка установщика
 
+**Одним запуском:** `scripts/verify-release.ps1` проходит все проверки ниже и печатает таблицу ОК/ОШИБКА
+(код 1, если что-то не прошло): мастер с флажком ярлыка включённым и выключенным, цель ярлыков, версия и
+издатель в реестре и в свойствах EXE, совпадение установленных EXE и `app.asar` с собранными, дымовой запуск,
+удаление через мастер с ответом «Нет», тихое удаление, обновление поверх старой версии, Portable, MSI,
+неизменность рабочей базы. Скрипт отказывается работать, если программа уже установлена, и никогда не
+отвечает «Да» на вопрос об удалении данных:
+
+```powershell
+.\scripts\verify-release.ps1 -BuildDir "$env:LOCALAPPDATA\Temp\storeflow-final-build" `
+  -Msi "$env:LOCALAPPDATA\Temp\storeflow-msi-build\StoreFlow Business Manager 0.2.0.msi" `
+  -Baseline "$env:LOCALAPPDATA\Temp\storeflow-baseline\StoreFlow-Setup-0.1.0.exe"
+```
+
+`-Msi` и `-Baseline` (установщик старой версии для проверки обновления) необязательны. Во время работы скрипт
+управляет окнами мастера: не трогайте мышь и клавиатуру. Ниже — те же проверки по отдельности.
+
 Скрипт `scripts/installer-gui-test.ps1` проходит настоящий мастер через UI
 Automation и Win32-сообщения (клик по кнопке доставляется как `WM_COMMAND`;
 `BM_CLICK` на странице nsDialogs не срабатывает, `SendMessage` блокируется на
@@ -62,7 +116,8 @@ Automation и Win32-сообщения (клик по кнопке достав�
 Скрипт никогда не запускает установленную программу. **Не используйте `-DeleteData yes`
 на компьютере с реальными данными**: это сотрёт `%APPDATA%\storeflow-desktop`.
 
-Проверка готового EXE в отдельной временной базе:
+Проверка готового EXE в отдельной временной базе (при сборке в `STOREFLOW_BUILD_OUT` укажите EXE из
+каталога сборки на системном диске):
 
 ```powershell
 $env:STOREFLOW_PACKAGED_EXE = (Resolve-Path 'release/win-unpacked/StoreFlow Business Manager.exe').Path
@@ -78,15 +133,23 @@ node scripts/smoke.mjs "$env:LOCALAPPDATA\Programs\StoreFlow Business Manager\St
 ## CI
 
 `.github/workflows/build-windows.yml` повторяет локальную сборку на `windows-latest`
-(typecheck, lint, тесты, аудит зависимостей, `build:win`, артефакты установщика).
-Workflow подготовлен, но **на этой машине не запускался**: результаты CI не
+(typecheck, lint, тесты, аудит зависимостей, `build:win`, артефакты установщика);
+UI-тесты (`playwright`) и проверку установщика в нём не запускаются. Workflow подготовлен, но
+**ни разу не запускался** (репозиторий не отправлялся на GitHub): результаты CI не
 проверены. Подробные фактические результаты сборки/запуска — в
 [EXPANSION_PLAN.md](EXPANSION_PLAN.md) и [STORE_MANAGER_PROGRESS.md](STORE_MANAGER_PROGRESS.md).
 
 ## Известные барьеры окружения
 
-- Windows Code Integrity может блокировать запуск свежесобранного неподписанного EXE
-  (`spawn UNKNOWN` при сборке NSIS, код 4551 при запуске). Это политика машины, а не
-  ошибка приложения; помогает повторный запуск или подпись.
+- **Windows 11 и «Управление приложениями» (Smart App Control).** На машине, где проходила приёмка
+  (Windows 11 Home, сборка 10.0.26300), запуск свежесобранных неподписанных EXE из папки проекта на
+  диске D: блокировался (журнал Code Integrity: события 3033, 3077, 3118), а сборка NSIS в папке проекта
+  падала с `spawn UNKNOWN`. Сборка в каталоге на системном диске (`STOREFLOW_BUILD_OUT`, см. выше) прошла,
+  а установленная, портативная и MSI-версии запускаются нормально. Настройки безопасности Windows не
+  менялись; почему политика различает диски, отдельно не выяснялось. Для пользователей это значит:
+  неподписанный установщик на компьютере с включённым Smart App Control может быть заблокирован
+  полностью — решение только цифровая подпись (см. [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)).
+- Другие политики Code Integrity (код 4551 при запуске) — тоже политика машины, а не ошибка
+  приложения; помогает повторный запуск или подпись.
 - VS Code и другие Electron-программы кэшируют открытые `.asar`, из-за чего каталог
   `release/win-unpacked` может не удаляться (используйте `STOREFLOW_BUILD_OUT`).
