@@ -3,7 +3,9 @@ module.exports = {
   appId: brand.appId,
   productName: brand.fullName,
   extraMetadata: { version: brand.version, author: brand.developer },
-  directories: { output: "release" },
+  // STOREFLOW_BUILD_OUT позволяет собирать вне рабочей папки (например, когда редактор
+  // удерживает открытым release/win-unpacked/resources/app.asar).
+  directories: { output: process.env.STOREFLOW_BUILD_OUT || "release" },
   files: [
     "dist/**/*",
     "assets/**/*",
@@ -26,8 +28,14 @@ module.exports = {
   nsis: {
     oneClick: false,
     allowToChangeInstallationDirectory: true,
-    createDesktopShortcut: true,
+    // Ярлык рабочего стола создаёт и удаляет build/installer.nsh по выбору пользователя
+    // (интерактивный чекбокс, по умолчанию включён). Ярлык «Пуск» создаётся всегда.
+    createDesktopShortcut: false,
+    createStartMenuShortcut: true,
+    // Данные пользователя не удаляются; в интерактивном режиме деинсталлятор спрашивает отдельно.
     deleteAppDataOnUninstall: false,
+    // Русский — язык по умолчанию (первый в списке).
+    installerLanguages: ["ru_RU", "uk_UA", "en_US"],
     artifactName: "StoreFlow-Setup-${version}.exe",
   },
   portable: { artifactName: "StoreFlow-Portable-${version}.exe" },
