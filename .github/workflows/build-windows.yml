@@ -1,0 +1,36 @@
+name: build-windows
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Dependency audit (runtime)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Build installers (NSIS + Portable)
+        run: npm run build:win
+      - name: SHA-256
+        shell: pwsh
+        run: Get-FileHash release\*.exe -Algorithm SHA256 | Format-Table -AutoSize
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storeflow-windows
+          path: |
+            release/*.exe
+            release/*.blockmap
+          if-no-files-found: error

@@ -1,0 +1,10 @@
+import { z } from "zod";
+
+// Общие строительные блоки схем действий. Деньги — целые копейки, количества — тысячные доли.
+export const id = z.string().uuid();
+export const text = z.string().trim().min(1).max(300);
+export const amount = z.number().int().min(0).max(1_000_000_000);
+export const qty = z.number().int().min(0).max(1_000_000_000);
+export const isoDateTime = z.string().datetime();
+/** Календарная дата без времени: ГГГГ-ММ-ДД. */
+export const dayString = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);

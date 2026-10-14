@@ -1,0 +1,42 @@
+const { brand } = require("./dist/main/shared/brand.js");
+module.exports = {
+  appId: brand.appId,
+  productName: brand.fullName,
+  extraMetadata: { version: brand.version, author: brand.developer },
+  // STOREFLOW_BUILD_OUT позволяет собирать вне рабочей папки (например, когда редактор
+  // удерживает открытым release/win-unpacked/resources/app.asar).
+  directories: { output: process.env.STOREFLOW_BUILD_OUT || "release" },
+  files: [
+    "dist/**/*",
+    "assets/**/*",
+    "package.json",
+    "README.md",
+    "docs/*.md",
+    "docs/*.txt",
+  ],
+  asar: true,
+  extraFiles: [
+    { from: "docs", to: "docs", filter: ["*.md", "*.txt"] },
+    { from: "README.md", to: "README.md" },
+  ],
+  npmRebuild: false,
+  win: {
+    icon: brand.icon,
+    target: ["nsis", "portable"],
+    signExecutable: false,
+  },
+  nsis: {
+    oneClick: false,
+    allowToChangeInstallationDirectory: true,
+    // Ярлык рабочего стола создаёт и удаляет build/installer.nsh по выбору пользователя
+    // (интерактивный чекбокс, по умолчанию включён). Ярлык «Пуск» создаётся всегда.
+    createDesktopShortcut: false,
+    createStartMenuShortcut: true,
+    // Данные пользователя не удаляются; в интерактивном режиме деинсталлятор спрашивает отдельно.
+    deleteAppDataOnUninstall: false,
+    // Русский — язык по умолчанию (первый в списке).
+    installerLanguages: ["ru_RU", "uk_UA", "en_US"],
+    artifactName: "StoreFlow-Setup-${version}.exe",
+  },
+  portable: { artifactName: "StoreFlow-Portable-${version}.exe" },
+};

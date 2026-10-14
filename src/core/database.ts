@@ -1,0 +1,272 @@
+import { DatabaseSync, backup } from "node:sqlite";
+import fs from "node:fs";
+import path from "node:path";
+import {
+  migrations,
+  LATEST_VERSION,
+  numericColumnsAt,
+} from "./migrations.js";
+
+// Исходная схема (версия 1). Развитие схемы — только через migrations.ts.
+export const schema = `
+CREATE TABLE stores(id TEXT PRIMARY KEY, name TEXT NOT NULL, address TEXT NOT NULL, contact TEXT NOT NULL, active INTEGER NOT NULL CHECK(active IN (0,1)));
+CREATE TABLE suppliers(id TEXT PRIMARY KEY, name TEXT NOT NULL, contact TEXT NOT NULL);
+CREATE TABLE categories(name TEXT PRIMARY KEY);
+CREATE TABLE products(id TEXT PRIMARY KEY, sku TEXT NOT NULL UNIQUE, barcode TEXT, name TEXT NOT NULL, category TEXT REFERENCES categories(name), brand TEXT NOT NULL, description TEXT NOT NULL, unit TEXT NOT NULL CHECK(unit IN ('pcs','kg','l')), cost INTEGER NOT NULL CHECK(cost>=0), price INTEGER NOT NULL CHECK(price>=0), minimum INTEGER NOT NULL CHECK(minimum>=0), supplier TEXT REFERENCES suppliers(id), active INTEGER NOT NULL CHECK(active IN(0,1)), tax INTEGER NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE UNIQUE INDEX product_barcode ON products(barcode) WHERE barcode IS NOT NULL;
+CREATE INDEX product_name ON products(name);
+CREATE INDEX product_category ON products(category);
+CREATE TABLE balances(store TEXT NOT NULL REFERENCES stores(id), product TEXT NOT NULL REFERENCES products(id), qty INTEGER NOT NULL CHECK(qty>=0), value INTEGER NOT NULL CHECK(value>=0), PRIMARY KEY(store,product));
+CREATE TABLE store_prices(store TEXT REFERENCES stores(id), product TEXT REFERENCES products(id), price INTEGER NOT NULL CHECK(price>=0), PRIMARY KEY(store,product));
+CREATE TABLE documents(id TEXT PRIMARY KEY, kind TEXT NOT NULL, store TEXT NOT NULL REFERENCES stores(id), target TEXT REFERENCES stores(id), status TEXT NOT NULL, created TEXT NOT NULL, total INTEGER NOT NULL, cost INTEGER NOT NULL, discount INTEGER NOT NULL, note TEXT NOT NULL, reference TEXT REFERENCES documents(id), fingerprint TEXT NOT NULL);
+CREATE INDEX documents_period ON documents(created,store,kind);
+CREATE TABLE lines(id TEXT PRIMARY KEY, document TEXT NOT NULL REFERENCES documents(id), product TEXT NOT NULL REFERENCES products(id), qty INTEGER NOT NULL CHECK(qty>0), amount INTEGER NOT NULL CHECK(amount>=0), cost INTEGER NOT NULL CHECK(cost>=0), discount INTEGER NOT NULL CHECK(discount>=0), source TEXT REFERENCES lines(id));
+CREATE INDEX lines_doc ON lines(document);
+CREATE INDEX lines_product ON lines(product);
+CREATE INDEX lines_source ON lines(source);
+CREATE TABLE movements(id INTEGER PRIMARY KEY, document TEXT NOT NULL REFERENCES documents(id), store TEXT NOT NULL REFERENCES stores(id), product TEXT NOT NULL REFERENCES products(id), qty INTEGER NOT NULL, value INTEGER NOT NULL);
+CREATE INDEX movements_stock ON movements(store,product);
+CREATE TABLE imports(id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL UNIQUE, created TEXT NOT NULL, count INTEGER NOT NULL);
+CREATE TABLE templates(name TEXT PRIMARY KEY, mapping TEXT NOT NULL);
+CREATE TABLE audit(id INTEGER PRIMARY KEY, created TEXT NOT NULL, action TEXT NOT NULL, entity TEXT NOT NULL, details TEXT NOT NULL);
+CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+PRAGMA user_version=1;`;
+
+export type DatabaseOptions = {
+  /** Собрать схему только до этой версии (для сравнения резервных копий). */
+  targetVersion?: number;
+  /** Делать копию перед миграцией существующей базы (по умолчанию да). */
+  migrationBackup?: boolean;
+};
+export type Diagnosis = { version: number; issues: string[] };
+type Wording = { copy: string; copyGen: string; inCopy: string };
+const backupWording: Wording = {
+  copy: "Резервная копия",
+  copyGen: "резервной копии",
+  inCopy: "В копии",
+};
+const liveWording: Wording = {
+  copy: "База данных",
+  copyGen: "базы данных",
+  inCopy: "В базе",
+};
+
+export class Database {
+  db: DatabaseSync;
+  /** Версия базы до миграции, если при открытии выполнялась миграция существующей базы. */
+  migratedFrom?: number;
+  /** Копия, сделанная перед миграцией. */
+  migrationBackupFile?: string;
+  constructor(
+    public file: string,
+    options: DatabaseOptions = {},
+  ) {
+    if (file !== ":memory:")
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+    this.db = new DatabaseSync(file);
+    try {
+      this.db.function("storeflow_fold", { deterministic: true }, (value) =>
+        typeof value === "string" ? value.normalize("NFKC").toLowerCase() : "",
+      );
+      this.db.exec(
+        "PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA synchronous=FULL;",
+      );
+      const target = options.targetVersion ?? LATEST_VERSION;
+      const version = this.one<{ user_version: number }>(
+        "PRAGMA user_version",
+      )!.user_version;
+      if (version > LATEST_VERSION)
+        throw new Error(
+          "Версия базы несовместима с приложением: она создана более новой версией",
+        );
+      if (version === 0) {
+        this.transaction(() => this.db.exec(schema));
+        this.migrate(1, target);
+      } else if (version < target) {
+        if (file !== ":memory:" && options.migrationBackup !== false)
+          this.migrationBackupFile = this.backupBeforeMigration(
+            version,
+            target,
+          );
+        this.migrate(version, target);
+        this.migratedFrom = version;
+      } else if (version > target) {
+        throw new Error("Версия базы несовместима с приложением");
+      }
+    } catch (error) {
+      this.db.close();
+      throw error;
+    }
+  }
+  private backupBeforeMigration(from: number, to: number): string {
+    const dir = path.join(path.dirname(this.file), "backups");
+    fs.mkdirSync(dir, { recursive: true });
+    const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+    const out = path.join(
+      dir,
+      `pre-migration-v${from}-to-v${to}-${stamp}-${path.basename(this.file)}`,
+    );
+    // VACUUM INTO даёт согласованную копию синхронно (backup() асинхронный).
+    this.db.prepare("VACUUM INTO ?").run(out);
+    Database.verify(out);
+    return out;
+  }
+  private migrate(from: number, to: number) {
+    for (const m of migrations) {
+      if (m.version <= from || m.version > to) continue;
+      if (m.foreignKeysOff) this.db.exec("PRAGMA foreign_keys=OFF");
+      try {
+        this.transaction(() => {
+          this.db.exec(m.sql);
+          if (m.foreignKeysOff && this.all("PRAGMA foreign_key_check").length)
+            throw new Error(`Миграция ${m.version} нарушила внешние ключи`);
+          this.db.exec(`PRAGMA user_version=${m.version}`);
+        });
+      } finally {
+        if (m.foreignKeysOff) this.db.exec("PRAGMA foreign_keys=ON");
+      }
+    }
+  }
+  all<T>(sql: string, ...params: (string | number | null)[]): T[] {
+    return this.db.prepare(sql).all(...params) as unknown as T[];
+  }
+  one<T>(sql: string, ...params: (string | number | null)[]): T | undefined {
+    return this.all<T>(sql, ...params)[0];
+  }
+  run(sql: string, ...params: (string | number | null)[]) {
+    return this.db.prepare(sql).run(...params);
+  }
+  transaction<T>(fn: () => T): T {
+    this.db.exec("BEGIN IMMEDIATE");
+    try {
+      const value = fn();
+      this.db.exec("COMMIT");
+      return value;
+    } catch (e) {
+      this.db.exec("ROLLBACK");
+      throw e;
+    }
+  }
+  async transactionAsync<T>(fn: () => Promise<T>): Promise<T> {
+    this.db.exec("BEGIN IMMEDIATE");
+    try {
+      const value = await fn();
+      this.db.exec("COMMIT");
+      return value;
+    } catch (e) {
+      this.db.exec("ROLLBACK");
+      throw e;
+    }
+  }
+  async backupTo(file: string) {
+    if (
+      path.resolve(file).toLowerCase() === path.resolve(this.file).toLowerCase()
+    )
+      throw new Error("Нельзя перезаписать рабочую базу");
+    await backup(this.db, file);
+    Database.verify(file);
+  }
+  static async snapshotFile(source: string, target: string) {
+    const db = new DatabaseSync(source, { readOnly: true });
+    try {
+      await backup(db, target);
+    } finally {
+      db.close();
+    }
+    Database.verify(target);
+  }
+  /** Проверка файла: бросает первую найденную проблему. */
+  static verify(file: string) {
+    const { issues } = Database.diagnose(file);
+    if (issues.length) throw new Error(issues[0]);
+  }
+  /**
+   * Диагностика файла базы или копии без изменений: целостность SQLite, версия, внешние ключи,
+   * точное совпадение структуры с цепочкой миграций, целые деньги/количества,
+   * итоги документов, согласованность остатков и журнала движений.
+   */
+  static diagnose(file: string, live = false): Diagnosis {
+    const w = live ? liveWording : backupWording;
+    const db = new DatabaseSync(file, { readOnly: true });
+    try {
+      const check = db.prepare("PRAGMA integrity_check").get() as {
+        integrity_check: string;
+      };
+      const version = (
+        db.prepare("PRAGMA user_version").get() as { user_version: number }
+      ).user_version;
+      const broken = `${w.copy} повреждена или имеет другую версию`;
+      if (check.integrity_check !== "ok") return { version, issues: [broken] };
+      if (version > LATEST_VERSION)
+        return {
+          version,
+          issues: [`${w.copy} создана более новой версией приложения`],
+        };
+      if (
+        version < 1 ||
+        db.prepare("PRAGMA foreign_key_check").all().length
+      )
+        return { version, issues: [broken] };
+      // Отвергаем иные ограничения и неожиданные триггеры: схема должна совпасть с цепочкой миграций.
+      const expected = new Database(":memory:", { targetVersion: version });
+      try {
+        const query =
+          "SELECT type,name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name";
+        if (
+          JSON.stringify(db.prepare(query).all()) !==
+          JSON.stringify(expected.db.prepare(query).all())
+        )
+          return { version, issues: [`Структура ${w.copyGen} несовместима`] };
+      } finally {
+        expected.close();
+      }
+      const issues: string[] = [];
+      for (const [table, columns] of Object.entries(
+        numericColumnsAt(version),
+      )) {
+        const invalid = columns
+          .map(
+            (column) =>
+              `typeof(${column})<>'integer' OR ${column}>9007199254740991 OR ${column} < -9007199254740991`,
+          )
+          .join(" OR ");
+        if (db.prepare(`SELECT 1 FROM ${table} WHERE ${invalid} LIMIT 1`).get())
+          issues.push(
+            `${w.inCopy} некорректные денежные суммы или количества`,
+          );
+      }
+      if (
+        db
+          .prepare(
+            `SELECT d.id FROM documents d LEFT JOIN lines l ON l.document=d.id GROUP BY d.id HAVING d.total<>COALESCE(SUM(l.amount),0) OR d.cost<>COALESCE(SUM(l.cost),0) OR d.discount<>COALESCE(SUM(l.discount),0) LIMIT 1`,
+          )
+          .get()
+      )
+        issues.push(
+          `Итоги документов ${w.copyGen} не соответствуют позициям`,
+        );
+      if (
+        db
+          .prepare(
+            `SELECT b.store FROM balances b LEFT JOIN (SELECT store,product,SUM(qty) q,SUM(value) v FROM movements GROUP BY store,product) m ON m.store=b.store AND m.product=b.product WHERE b.qty<>COALESCE(m.q,0) OR b.value<>COALESCE(m.v,0) LIMIT 1`,
+          )
+          .get()
+      )
+        issues.push(`Остатки ${w.copyGen} не соответствуют журналу`);
+      if (
+        db
+          .prepare(
+            "SELECT m.store FROM movements m LEFT JOIN balances b ON b.store=m.store AND b.product=m.product WHERE b.store IS NULL LIMIT 1",
+          )
+          .get()
+      )
+        issues.push(`${w.inCopy} отсутствуют остатки журнала`);
+      return { version, issues: [...new Set(issues)] };
+    } finally {
+      db.close();
+    }
+  }
+  close() {
+    this.db.close();
+  }
+}
