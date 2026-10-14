@@ -52,6 +52,7 @@ function callWorker(
  * Печать готовой страницы документа в PDF средствами Chromium. Страница строится программой,
  * поэтому окно работает без скриптов и без сети: любые запросы, кроме самой страницы, отклоняются.
  */
+const PDF_TIMEOUT_MS = 120_000;
 async function htmlToPdf(html: string): Promise<Buffer> {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "storeflow-pdf-"));
   const file = path.join(dir, "document.html");
@@ -78,14 +79,34 @@ async function htmlToPdf(html: string): Promise<Buffer> {
   );
   printer.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   printer.webContents.on("will-navigate", (event) => event.preventDefault());
+  let timer: NodeJS.Timeout | undefined;
   try {
-    await printer.loadURL(pageUrl);
-    return await printer.webContents.printToPDF({
-      preferCSSPageSize: true,
-      printBackground: true,
-      generateTaggedPDF: true,
+    const printed = (async () => {
+      await printer.loadURL(pageUrl);
+      return printer.webContents.printToPDF({
+        preferCSSPageSize: true,
+        printBackground: true,
+        // Размеченный (tagged) PDF для таблиц на тысячи строк в 15 раз крупнее и медленнее (замер на
+        // 3 000 строк: 6,2 МБ против 0,4 МБ), а текст в обычном PDF так же выделяется и копируется.
+        generateTaggedPDF: false,
+      });
+    })();
+    // Если печать не успела, окно закрывается раньше её завершения: поздняя ошибка не должна «всплыть».
+    printed.catch(() => undefined);
+    const timeout = new Promise<never>((_, reject) => {
+      timer = setTimeout(
+        () =>
+          reject(
+            new Error(
+              "Печать в PDF заняла слишком много времени: сократите документ",
+            ),
+          ),
+        PDF_TIMEOUT_MS,
+      );
     });
+    return await Promise.race([printed, timeout]);
   } finally {
+    clearTimeout(timer);
     printer.destroy();
     fs.rmSync(dir, { recursive: true, force: true });
   }

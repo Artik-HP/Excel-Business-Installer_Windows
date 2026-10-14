@@ -474,7 +474,10 @@ test("documents: PDF from the purchase order dialog, the reports page and the re
   const po = await order(c);
   await nav("Закупки");
   await page.getByRole("tab", { name: "Заказы поставщикам" }).click();
-  await page.getByRole("button", { name: new RegExp(po.order.number) }).click();
+  await page
+    .getByRole("row", { name: new RegExp(po.order.number) })
+    .getByRole("button", { name: "Открыть" })
+    .click();
   const dialog = page.getByRole("dialog", { name: /Заказ поставщику PO-/ });
   const orderPdf = path.join(dir, "заказ.pdf");
   await mockDialogs(orderPdf);
@@ -485,7 +488,9 @@ test("documents: PDF from the purchase order dialog, the reports page and the re
   await nav("Отчёты");
   const reportPdf = path.join(dir, "продажи.pdf");
   await mockDialogs(reportPdf);
-  await page.getByRole("button", { name: "Сохранить PDF: Продажи" }).click();
+  await page
+    .getByRole("button", { name: "Сохранить PDF: Продажи", exact: true })
+    .click();
   await expect.poll(() => fs.existsSync(reportPdf)).toBe(true);
   expect((await readPdf(reportPdf)).pages[0]).toContain("Продажи");
   await nav("Аналитика");
