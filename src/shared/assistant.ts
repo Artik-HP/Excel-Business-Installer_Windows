@@ -77,6 +77,10 @@ export const assistantActions = {
     useModel: z.boolean().default(false),
     intent: intentSchema.optional(),
     note: z.string().max(300).optional(),
+    /** Сырой ответ внешней модели: разбирается и проверяется здесь, как локальный разбор. */
+    modelAnswer: z.string().max(4000).optional(),
+    /** Почему внешняя модель не использована (показывается в плане, запрос разбирается локально). */
+    modelError: z.string().max(300).optional(),
   }),
   /** Сохранение результата плана в файл Excel (место выбирает пользователь в системном диалоге). */
   assistantExport: z.object({ intent: intentSchema }),

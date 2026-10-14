@@ -496,6 +496,135 @@ describe("Languages", () => {
   });
 });
 
+describe("Answer of an external model", () => {
+  const withModel = (c: Ctx, modelAnswer: string, query = "любой текст") =>
+    c.svc.assistant.plan({ query, modelAnswer });
+  const today = () => {
+    const d = new Date();
+    const p = (n: number) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  };
+
+  it("builds the same plan as the local parsing from a clean JSON answer", () => {
+    const c = setup();
+    const plan = withModel(c, '{"name":"lowStock","threshold":5,"inclusive":false}');
+    expect(plan).toMatchObject({ recognized: true, engine: "model" });
+    expect(plan.intent).toEqual({ name: "lowStock", threshold: 5, inclusive: false, store: undefined });
+    expect(plan.preview).toEqual(c.plan("Остатки меньше пяти").preview);
+    expect(plan.warnings).toEqual([]);
+  });
+  it("takes the JSON out of code fences and chatter", () => {
+    const c = setup();
+    const plan = withModel(
+      c,
+      'Конечно! Вот ответ:\n```json\n{"name":"deadStock","days":60}\n```\nНадеюсь, это поможет.',
+    );
+    expect(plan.intent).toMatchObject({ name: "deadStock", days: 60 });
+    expect(plan.engine).toBe("model");
+  });
+  it("finds the store and the supplier by name, with endings, and warns about unknown ones", () => {
+    const c = setup();
+    const plan = withModel(c, '{"name":"reorder","coverDays":10,"store":"Центре","supplier":"Альфе"}');
+    expect(plan.intent).toMatchObject({
+      name: "reorder",
+      coverDays: 10,
+      store: c.center.id,
+      supplier: c.alpha.id,
+    });
+    const unknown = withModel(c, '{"name":"lowStock","threshold":5,"store":"Нет такого"}');
+    expect(unknown.intent).toMatchObject({ name: "lowStock", store: undefined });
+    expect(unknown.warnings).toContain("Точка «Нет такого» не найдена: показаны все точки.");
+    const noSupplier = withModel(c, '{"name":"costIncrease","days":30,"supplier":"Гамма"}');
+    expect(noSupplier.warnings).toContain("Поставщик «Гамма» не найден: показаны все поставщики.");
+  });
+  it("turns a number of days into a period that ends today", () => {
+    const c = setup();
+    const sales = withModel(c, '{"name":"salesReport","days":7}');
+    const range = (sales.intent as { range: { from: string; to: string } }).range;
+    expect(range.to).toBe(today());
+    const from = new Date(range.from + "T00:00:00");
+    const to = new Date(range.to + "T00:00:00");
+    expect(Math.round((to.getTime() - from.getTime()) / 86_400_000)).toBe(6);
+    expect(withModel(c, '{"name":"topProducts","days":30,"metric":"profit","limit":3}').intent).toMatchObject({
+      name: "topProducts",
+      metric: "profit",
+      limit: 3,
+    });
+  });
+  it("accepts only categories that exist in the catalogue", () => {
+    const c = setup();
+    expect(withModel(c, '{"name":"transferByCategory","category":"чай"}').intent).toEqual({
+      name: "transferByCategory",
+      category: "Чай",
+    });
+    expect(withModel(c, '{"name":"transferByCategory","category":"Выдуманная"}').intent).toEqual({
+      name: "transferByCategory",
+      category: undefined,
+    });
+  });
+  it("rejects anything outside the schema and falls back to the local rules", () => {
+    const c = setup();
+    const bad = [
+      '{"name":"runCommand","command":"del *.*"}',
+      '{"name":"lowStock","threshold":-5}',
+      '{"name":"lowStock","threshold":1.5}',
+      '{"name":"deadStock","days":99999}',
+      '{"name":"topProducts","metric":"profits"}',
+      "Я не знаю, что ответить",
+      "{ это не JSON }",
+      "",
+    ];
+    for (const answer of bad) {
+      const none = withModel(c, answer);
+      expect(none.recognized, answer).toBe(false);
+      expect(none.warnings.join(" "), answer).toContain("Ответ внешней модели не удалось использовать");
+      // а понятный локальным правилам запрос всё равно разобран
+      const local = withModel(c, answer, "Остатки меньше пяти");
+      expect(local).toMatchObject({ recognized: true, engine: "local" });
+      expect(local.warnings.join(" "), answer).toContain("Запрос разобран локальными правилами");
+    }
+  });
+  it("ignores extra fields: a model cannot name an action, a path or a query", () => {
+    const c = setup();
+    const plan = withModel(
+      c,
+      '{"name":"lowStock","threshold":5,"inclusive":false,"sql":"DROP TABLE products","path":"C:/Windows","action":"backup"}',
+    );
+    expect(Object.keys(plan.intent!).sort()).toEqual(["inclusive", "name", "store", "threshold"].sort());
+    expect(JSON.stringify(plan)).not.toContain("DROP TABLE");
+    expect(c.svc.db.one<{ n: number }>("SELECT COUNT(*) n FROM products")!.n).toBe(3);
+  });
+  it("«unknown» from the model leads to local parsing", () => {
+    const c = setup();
+    const plan = withModel(c, '{"name":"unknown"}', "Остатки меньше пяти");
+    expect(plan).toMatchObject({ recognized: true, engine: "local" });
+    expect(plan.warnings).toContain("Запрос разобран локальными правилами.");
+    const none = withModel(c, '{"name":"unknown"}', "привет");
+    expect(none.recognized).toBe(false);
+    expect(none.warnings).not.toContain("Ответ внешней модели не удалось использовать.");
+  });
+  it("tells why the model was not used and still understands the request locally", () => {
+    const c = setup();
+    const plan = c.svc.assistant.plan({
+      query: "Остатки меньше пяти",
+      modelError: "Сервер модели отклонил ключ или доступ",
+    });
+    expect(plan.recognized).toBe(true);
+    expect(plan.warnings[0]).toBe(
+      "Внешняя модель недоступна: Сервер модели отклонил ключ или доступ. Запрос разобран локальными правилами.",
+    );
+  });
+  it("accepts the answer through the action only after the schema", async () => {
+    const c = setup();
+    const plan = await run<Plan>(c.svc, "assistantPlan", {
+      query: "x",
+      modelAnswer: '{"name":"lowStock","threshold":5}',
+    });
+    expect(plan.engine).toBe("model");
+    expect(actions.assistantPlan.safeParse({ query: "x", modelAnswer: "я".repeat(4001) }).success).toBe(false);
+  });
+});
+
 describe("Texts", () => {
   const placeholders = (text: string) =>
     [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();

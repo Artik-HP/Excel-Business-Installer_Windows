@@ -21,6 +21,16 @@ const ru = {
     "Сообщение уходит как JSON: source, level, title, body, time. Допустим адрес https:// (http:// — только для этого компьютера). Перенаправления не выполняются.",
   igMirror: "Дублировать уведомления автоматизации",
   igMinLevel: "Не ниже важности",
+  igModel: "Внешняя модель для помощника",
+  igModelAbout:
+    "Необязательно: помощник сможет понимать свободные формулировки с помощью модели любого OpenAI-совместимого сервера — облачного или установленного на этом компьютере (Ollama, LM Studio). Без модели помощник работает по встроенным правилам.",
+  igBaseUrl: "Адрес сервера (до /chat/completions)",
+  igModelName: "Имя модели",
+  igModelHint:
+    "Например, https://api.openai.com/v1 и gpt-4o-mini; для своего сервера — http://localhost:11434/v1. Для проверки используйте «Отправить тест»: работа с конкретными облачными сервисами зависит от их условий.",
+  igKeyModel: "Ключ API (для сервера на этом компьютере не нужен)",
+  igPrivacyModel:
+    "Если на странице помощника отмечено «внешняя модель», серверу модели уходит только текст вашего запроса; данные базы не передаются. Ответ модели проверяется схемой: названия действий, путей и запросов в нём не принимаются.",
   igTokenTelegram: "Токен бота",
   igTokenWebhook: "Токен (значение заголовка)",
   igTokenSave: "Сохранить токен",
@@ -77,6 +87,16 @@ const uk: Record<keyof typeof ru, string> = {
     "Повідомлення йде як JSON: source, level, title, body, time. Допустима адреса https:// (http:// — лише для цього комп'ютера). Перенаправлення не виконуються.",
   igMirror: "Дублювати сповіщення автоматизації",
   igMinLevel: "Не нижче важливості",
+  igModel: "Зовнішня модель для помічника",
+  igModelAbout:
+    "Необов’язково: помічник зможе розуміти вільні формулювання за допомогою моделі будь-якого OpenAI-сумісного сервера — хмарного або встановленого на цьому комп’ютері (Ollama, LM Studio). Без моделі помічник працює за вбудованими правилами.",
+  igBaseUrl: "Адреса сервера (до /chat/completions)",
+  igModelName: "Назва моделі",
+  igModelHint:
+    "Наприклад, https://api.openai.com/v1 і gpt-4o-mini; для власного сервера — http://localhost:11434/v1. Для перевірки скористайтеся «Надіслати тест»: робота з конкретними хмарними сервісами залежить від їхніх умов.",
+  igKeyModel: "Ключ API (для сервера на цьому комп’ютері не потрібен)",
+  igPrivacyModel:
+    "Якщо на сторінці помічника позначено «зовнішня модель», серверу моделі йде лише текст вашого запиту; дані бази не передаються. Відповідь моделі перевіряється схемою: назви дій, шляхів і запитів у ній не приймаються.",
   igTokenTelegram: "Токен бота",
   igTokenWebhook: "Токен (значення заголовка)",
   igTokenSave: "Зберегти токен",
@@ -133,6 +153,16 @@ const en: Record<keyof typeof ru, string> = {
     "The message is sent as JSON: source, level, title, body, time. https:// is allowed (http:// only for this computer). Redirects are not followed.",
   igMirror: "Duplicate automation notifications",
   igMinLevel: "At least importance",
+  igModel: "External model for the assistant",
+  igModelAbout:
+    "Optional: the assistant can understand free wording with the help of a model on any OpenAI-compatible server — in the cloud or installed on this computer (Ollama, LM Studio). Without a model the assistant works by its built-in rules.",
+  igBaseUrl: "Server address (up to /chat/completions)",
+  igModelName: "Model name",
+  igModelHint:
+    "For example https://api.openai.com/v1 and gpt-4o-mini; for your own server http://localhost:11434/v1. Use “Send a test” to check it: how a particular cloud service works depends on its terms.",
+  igKeyModel: "API key (not needed for a server on this computer)",
+  igPrivacyModel:
+    "If “external model” is ticked on the assistant page, only the text of your request goes to the model server; no database data is sent. The model's answer is checked by a schema: names of actions, paths or queries are not accepted.",
   igTokenTelegram: "Bot token",
   igTokenWebhook: "Token (header value)",
   igTokenSave: "Save token",

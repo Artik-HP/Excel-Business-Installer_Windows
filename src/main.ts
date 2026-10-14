@@ -22,10 +22,11 @@ import { composePage } from "./core/documents/render.js";
 import type { DocBuild } from "./shared/documents.js";
 import type { AutomationEvent } from "./shared/workflow.js";
 import {
-  integrationIds,
+  notificationChannels,
   notifyLevels,
   type ExternalMessage,
   type IntegrationId,
+  type NotificationChannel,
   type integrationActions,
 } from "./shared/integrations.js";
 import type { z } from "zod";
@@ -218,12 +219,12 @@ async function hostRequest(request: HostRequest) {
     const message = externalMessage(request.message);
     if (
       request.op !== "send" ||
-      !integrationIds.includes(request.channel as IntegrationId) ||
+      !notificationChannels.includes(request.channel as NotificationChannel) ||
       !message
     )
       throw new Error("Недопустимый запрос отправки");
     const result = await integrations.send(
-      request.channel as IntegrationId,
+      request.channel as NotificationChannel,
       message,
     );
     worker.postMessage({ hostResult: { id: request.id, result } });
@@ -254,6 +255,19 @@ function integrationAction(key: Action, input: unknown) {
     default:
       return integrations.test((input as { id: IntegrationId }).id);
   }
+}
+/**
+ * Запрос к помощнику «через внешнюю модель»: ключ есть только у main. Модели уходит лишь текст
+ * запроса; её ответ worker проверяет схемой. Если модель недоступна, запрос разбирается локально.
+ */
+async function planWithModel(input: { query: string }) {
+  const answer = await integrations.askModel(input.query);
+  return callWorker(
+    "assistantPlan",
+    answer.ok
+      ? { query: input.query, modelAnswer: answer.text }
+      : { query: input.query, modelError: answer.message },
+  );
 }
 const integrationKeys = new Set<Action>([
   "integrations",
@@ -410,6 +424,8 @@ else {
                 ].join(", "),
             );
           const parsed = result.data;
+          if (key === "assistantPlan" && (parsed as { useModel: boolean }).useModel)
+            return planWithModel(parsed as { query: string });
           if (integrationKeys.has(key)) {
             try {
               return await integrationAction(key, parsed);

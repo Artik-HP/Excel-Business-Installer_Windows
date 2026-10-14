@@ -25,15 +25,25 @@ let dir: string;
 let server: http.Server;
 let seen: Seen[];
 let base: string;
+/** Что отвечает «модель» на запрос помощника и с каким статусом. */
+let modelReply = "{}";
+let modelStatus = 200;
 test.beforeEach(async () => {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), "storeflow-ig-"));
   seen = [];
+  modelReply = "{}";
+  modelStatus = 200;
   server = http.createServer((req, res) => {
     let body = "";
     req.on("data", (c) => (body += c));
     req.on("end", () => {
       seen.push({ method: req.method, url: req.url, headers: req.headers, body });
-      if (req.url?.includes("/sendMessage")) {
+      if (req.url?.endsWith("/chat/completions")) {
+        res.writeHead(modelStatus, { "content-type": "application/json" });
+        res.end(
+          JSON.stringify({ choices: [{ message: { role: "assistant", content: modelReply } }] }),
+        );
+      } else if (req.url?.includes("/sendMessage")) {
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify({ ok: true, result: {} }));
       } else {
@@ -268,4 +278,63 @@ test("integrations speak English", async () => {
   await expect(
     card("Webhook (REST)").getByRole("button", { name: "Send a test: Webhook (REST)" }),
   ).toBeVisible();
+});
+
+test("model: a key is stored encrypted, a test reaches the server, the assistant uses it only when asked", async () => {
+  const key = "sk-test-key-123456";
+  await nav("Интеграции");
+  const card = page.getByRole("region", { name: "Внешняя модель для помощника" });
+  await card.getByLabel("Адрес сервера (до /chat/completions)").fill(`${base}/v1`);
+  await card.getByLabel("Имя модели").fill("test-model");
+  await card.getByLabel("Ключ API (для сервера на этом компьютере не нужен)").fill(key);
+  await card
+    .getByRole("button", { name: "Сохранить токен: Внешняя модель для помощника" })
+    .click();
+  await expect(card.getByText("Токен сохранён", { exact: false }).first()).toBeVisible();
+  await card.getByLabel("Включить").check();
+  await card
+    .getByRole("button", { name: "Сохранить настройки: Внешняя модель для помощника" })
+    .click();
+  await expect(card.getByText("Настройки сохранены")).toBeVisible();
+  await card.getByRole("button", { name: "Отправить тест: Внешняя модель для помощника" }).click();
+  await expect(card.getByText("Модель ответила")).toBeVisible();
+  expect(seen).toHaveLength(1);
+  expect(seen[0].url).toBe("/v1/chat/completions");
+  expect(seen[0].headers.authorization).toBe(`Bearer ${key}`);
+  expect(fs.readFileSync(file(), "utf8")).not.toContain(key);
+  expect(JSON.stringify(await call("integrations", {}))).not.toContain(key);
+  // у модели нет настроек «дублировать уведомления»
+  await expect(card.getByLabel("Дублировать уведомления автоматизации")).toHaveCount(0);
+
+  // страница помощника: переключатель появился, без него запрос модели не уходит
+  seen.length = 0;
+  modelReply = '{"name":"lowStock","threshold":5,"inclusive":false}';
+  await nav("AI-помощник");
+  await page.getByLabel("Что нужно сделать").fill("Покажи что-нибудь ненужное");
+  await page.getByRole("button", { name: "Составить план" }).click();
+  await expect(page.getByRole("heading", { name: "Запрос не понят" })).toBeVisible();
+  expect(seen).toHaveLength(0);
+  await page.getByLabel("Разобрать запрос внешней моделью").check();
+  await page.getByRole("button", { name: "Составить план" }).click();
+  const plan = page.getByRole("region", { name: "План", exact: true });
+  await expect(plan.getByRole("heading", { name: "Товары с малым остатком" })).toBeVisible();
+  await expect(plan.getByText("Разобрано внешней моделью")).toBeVisible();
+  // на сервер ушёл только текст запроса
+  expect(seen).toHaveLength(1);
+  const body = JSON.parse(seen[0].body) as { messages: { role: string; content: string }[] };
+  expect(body.messages[1]).toEqual({ role: "user", content: "Покажи что-нибудь ненужное" });
+  expect(JSON.stringify(body)).not.toContain(key);
+
+  // сервер недоступен: запрос всё равно разобран локальными правилами, причина показана
+  modelStatus = 500;
+  await page.getByLabel("Что нужно сделать").fill("Остатки меньше пяти");
+  await page.getByRole("button", { name: "Составить план" }).click();
+  await expect(plan.getByText("Внешняя модель недоступна", { exact: false })).toBeVisible();
+  await expect(plan.getByText("Разобрано локальными правилами")).toBeVisible();
+});
+
+test("model: without a connected model the assistant says where to add one", async () => {
+  await nav("AI-помощник");
+  await expect(page.getByText("Внешняя модель не подключена", { exact: false })).toBeVisible();
+  await expect(page.getByLabel("Разобрать запрос внешней моделью")).toHaveCount(0);
 });

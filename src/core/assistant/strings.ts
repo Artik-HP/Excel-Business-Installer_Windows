@@ -98,6 +98,11 @@ const ru = {
   w_belowMin: "Сумма заказа ниже минимальной у поставщиков: {count}.",
   w_truncated: "В предпросмотре первые {shown} строк из {total}; в файл попадут все.",
   w_noSupplierMatch: "У выбранного поставщика нечего заказывать.",
+  w_storeUnknown: "Точка «{name}» не найдена: показаны все точки.",
+  w_supplierUnknown: "Поставщик «{name}» не найден: показаны все поставщики.",
+  w_modelBad: "Ответ внешней модели не удалось использовать.",
+  w_modelFallback: "Запрос разобран локальными правилами.",
+  w_modelDown: "Внешняя модель недоступна: {reason}. Запрос разобран локальными правилами.",
 };
 export type AsKey = keyof typeof ru;
 const uk: Record<AsKey, string> = {
@@ -195,6 +200,11 @@ const uk: Record<AsKey, string> = {
   w_belowMin: "Сума замовлення нижча за мінімальну в постачальників: {count}.",
   w_truncated: "У попередньому перегляді перші {shown} рядків із {total}; у файл потраплять усі.",
   w_noSupplierMatch: "У вибраного постачальника нічого замовляти.",
+  w_storeUnknown: "Точку «{name}» не знайдено: показано всі точки.",
+  w_supplierUnknown: "Постачальника «{name}» не знайдено: показано всіх постачальників.",
+  w_modelBad: "Відповідь зовнішньої моделі не вдалося використати.",
+  w_modelFallback: "Запит розібрано локальними правилами.",
+  w_modelDown: "Зовнішня модель недоступна: {reason}. Запит розібрано локальними правилами.",
 };
 const en: Record<AsKey, string> = {
   title_lowStock: "Products with low stock",
@@ -291,6 +301,11 @@ const en: Record<AsKey, string> = {
   w_belowMin: "Suppliers whose order is below their minimum: {count}.",
   w_truncated: "The preview shows the first {shown} rows of {total}; the file will contain all of them.",
   w_noSupplierMatch: "The chosen supplier has nothing to order.",
+  w_storeUnknown: "Store “{name}” was not found: all stores are shown.",
+  w_supplierUnknown: "Supplier “{name}” was not found: all suppliers are shown.",
+  w_modelBad: "The answer of the external model could not be used.",
+  w_modelFallback: "The request was understood by local rules.",
+  w_modelDown: "The external model is unavailable: {reason}. The request was understood by local rules.",
 };
 const dictionaries: Record<AsLang, Record<AsKey, string>> = { ru, uk, en };
 

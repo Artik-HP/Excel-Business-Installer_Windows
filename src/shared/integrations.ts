@@ -3,7 +3,11 @@ import { z } from "zod";
 // Внешние сервисы: необязательны, по умолчанию выключены, программа работает без них. Секреты
 // (токены) хранит только main в зашифрованном виде; окно может лишь задать или удалить секрет и
 // узнать, что он сохранён.
-export const integrationIds = ["telegram", "webhook"] as const;
+/** Куда можно отправлять сообщения (шаг сценария, дублирование уведомлений). */
+export const notificationChannels = ["telegram", "webhook"] as const;
+export type NotificationChannel = (typeof notificationChannels)[number];
+/** Все внешние сервисы: каналы сообщений и необязательная модель для помощника. */
+export const integrationIds = [...notificationChannels, "llm"] as const;
 export type IntegrationId = (typeof integrationIds)[number];
 export const notifyLevels = ["info", "warn", "error"] as const;
 export type NotifyLevel = (typeof notifyLevels)[number];
@@ -58,9 +62,30 @@ export const webhookConfig = z.object({
   mirror: z.boolean().default(false),
   minLevel: level.default("warn"),
 });
+/**
+ * Внешняя модель для помощника: любой OpenAI-совместимый сервер (облачный или свой, например
+ * Ollama или LM Studio на этом компьютере). Уходит только текст запроса.
+ */
+export const llmConfig = z.object({
+  /** Адрес до «/chat/completions», например https://api.openai.com/v1; пусто — не указан. */
+  baseUrl: z
+    .string()
+    .trim()
+    .max(300)
+    .refine((v) => v === "" || webhookUrlProblem(v) === null, {
+      message: "Нужен адрес https:// (http:// допустим только для localhost)",
+    }),
+  /** Имя модели, как его ждёт сервер. */
+  model: z.string().trim().max(100),
+});
 export type TelegramConfig = z.output<typeof telegramConfig>;
 export type WebhookConfig = z.output<typeof webhookConfig>;
-export type IntegrationConfig = TelegramConfig | WebhookConfig;
+export type LlmConfig = z.output<typeof llmConfig>;
+export type IntegrationConfig = TelegramConfig | WebhookConfig | LlmConfig;
+/** У каналов сообщений есть «дублирование» уведомлений, у модели — нет. */
+export const isChannelConfig = (
+  c: IntegrationConfig,
+): c is TelegramConfig | WebhookConfig => "mirror" in c;
 
 export const integrationActions = {
   /** Список с состоянием; секреты не возвращаются. */
@@ -75,6 +100,11 @@ export const integrationActions = {
       id: z.literal("webhook"),
       enabled: z.boolean(),
       config: webhookConfig,
+    }),
+    z.object({
+      id: z.literal("llm"),
+      enabled: z.boolean(),
+      config: llmConfig,
     }),
   ]),
   /** Секрет принимается один раз и сразу шифруется; обратно окно его не получает. */

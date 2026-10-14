@@ -23,7 +23,10 @@ export type ParseContext = {
 export type ParseNote =
   | { kind: "storeAmbiguous" }
   | { kind: "supplierAmbiguous" }
-  | { kind: "daysClamped"; days: number };
+  | { kind: "daysClamped"; days: number }
+  | { kind: "storeUnknown"; name: string }
+  | { kind: "supplierUnknown"; name: string }
+  | { kind: "modelBad" };
 export type ParseResult = { intent: Intent | null; notes: ParseNote[] };
 
 const S = {

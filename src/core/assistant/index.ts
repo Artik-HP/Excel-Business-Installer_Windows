@@ -10,6 +10,7 @@ import {
   type PlanTable,
 } from "../../shared/assistant.js";
 import type { Service } from "../service.js";
+import { intentFromModel } from "./model.js";
 import { parseIntent, type ParseContext, type ParseNote } from "./parser.js";
 import { asText, type AsKey, type AsLang } from "./strings.js";
 
@@ -79,20 +80,43 @@ export class Assistant {
 
   /** Запрос → план. `intent` (если задан) — уже проверенное намерение от внешней модели. */
   plan(
-    input: { query: string; intent?: Intent; note?: string },
+    input: {
+      query: string;
+      intent?: Intent;
+      note?: string;
+      modelAnswer?: string;
+      modelError?: string;
+    },
     now = new Date(),
   ): Plan {
     const lang = this.lang();
     const t = (key: AsKey, params: Record<string, string | number> = {}) =>
       asText(lang, key, params);
     const warnings: string[] = input.note ? [input.note] : [];
+    if (input.modelError)
+      warnings.push(t("w_modelDown", { reason: input.modelError }));
+    const ctx = this.context(now);
     let intent: Intent | null = input.intent ?? null;
-    const engine = input.intent ? "model" : "local";
+    let engine: Plan["engine"] = input.intent ? "model" : "local";
+    // Ответ внешней модели проверяется той же схемой, что и локальный разбор.
+    if (!intent && input.modelAnswer !== undefined) {
+      const fromModel = intentFromModel(input.modelAnswer, ctx);
+      const checked = intentSchema.safeParse(fromModel.intent);
+      if (checked.success) {
+        intent = checked.data;
+        engine = "model";
+        for (const n of fromModel.notes) warnings.push(this.note(n, t));
+      } else if (fromModel.notes.some((n) => n.kind === "modelBad")) {
+        warnings.push(t("w_modelBad"));
+      }
+    }
     if (!intent) {
-      const parsed = parseIntent(input.query, this.context(now));
+      const parsed = parseIntent(input.query, ctx);
       const checked = intentSchema.safeParse(parsed.intent);
       intent = checked.success ? checked.data : null;
       for (const n of parsed.notes) warnings.push(this.note(n, t));
+      if (intent && input.modelAnswer !== undefined)
+        warnings.push(t("w_modelFallback"));
     }
     if (!intent)
       return {
@@ -142,6 +166,12 @@ export class Assistant {
         return t("w_supplierAmbiguous");
       case "daysClamped":
         return t("w_daysClamped", { days: n.days });
+      case "storeUnknown":
+        return t("w_storeUnknown", { name: n.name });
+      case "supplierUnknown":
+        return t("w_supplierUnknown", { name: n.name });
+      case "modelBad":
+        return t("w_modelBad");
     }
   }
 

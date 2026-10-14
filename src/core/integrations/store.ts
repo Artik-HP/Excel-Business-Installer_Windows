@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { z } from "zod";
 import {
   integrationIds,
+  llmConfig,
   telegramConfig,
   webhookConfig,
   type IntegrationConfig,
@@ -39,10 +40,16 @@ type Entry = z.output<typeof entrySchema>;
 const parsers = {
   telegram: telegramConfig,
   webhook: webhookConfig,
+  llm: llmConfig,
+} as const;
+const empty = {
+  telegram: { chatId: "" },
+  webhook: { url: "" },
+  llm: { baseUrl: "", model: "" },
 } as const;
 /** Настройки по умолчанию: пустые, интеграция выключена. */
 export const defaultConfig = (id: IntegrationId): IntegrationConfig =>
-  parsers[id].parse(id === "webhook" ? { url: "" } : { chatId: "" });
+  parsers[id].parse(empty[id]);
 
 /**
  * Настройки внешних сервисов этого компьютера. Лежат в каталоге данных программы, а не в базе:

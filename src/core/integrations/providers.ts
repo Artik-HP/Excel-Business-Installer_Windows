@@ -1,6 +1,7 @@
 import {
   webhookUrlProblem,
   type ExternalMessage,
+  type LlmConfig,
   type NotifyLevel,
   type SendResult,
   type TelegramConfig,
@@ -118,5 +119,89 @@ export async function sendWebhook(
     return { ok: false, message: `Сервер ответил ошибкой ${res.status}` };
   } catch (e) {
     return { ok: false, message: networkMessage(e) };
+  }
+}
+
+// ---------- внешняя модель для помощника ----------
+const LLM_TIMEOUT_MS = 30_000;
+/** Инструкция модели: ответить одним JSON-объектом из фиксированного набора; данных программы в ней нет. */
+export const llmSystemPrompt = (today: string) =>
+  [
+    "You convert a request about a small retail business into ONE JSON object. Reply with the JSON object only, no prose, no code fences.",
+    `Today is ${today}. Use these shapes (omit optional fields you cannot fill; names are copied from the request as the user wrote them):`,
+    '{"name":"lowStock","threshold":<whole number of units or null for "at or below the product minimum">,"inclusive":<true if "at most", false if "less than">,"store":"<store name>"}',
+    '{"name":"deadStock","days":<days without sales>,"store":"<store name>"}',
+    '{"name":"salesReport","days":<last N days>,"store":"<store name>"}',
+    '{"name":"topProducts","days":<last N days>,"metric":"revenue"|"profit"|"qty","limit":<how many>,"store":"<store name>"}',
+    '{"name":"reorder","coverDays":<days of sales to cover>,"store":"<store name>","supplier":"<supplier name>"}',
+    '{"name":"costIncrease","days":<last N days>,"supplier":"<supplier name>"}',
+    '{"name":"stockValue","store":"<store name>"}',
+    '{"name":"summary","days":<last N days>,"store":"<store name>"}',
+    '{"name":"mergeFiles","count":<number of files>}',
+    '{"name":"comparePricelists"}',
+    '{"name":"transferByCategory","category":"<category name>"}',
+    'If the request matches none of these, reply {"name":"unknown"}.',
+  ].join("\n");
+
+/** Запрос к OpenAI-совместимому серверу; возвращает текст ответа модели (его проверяет помощник). */
+export async function askModel(
+  fetchImpl: FetchLike,
+  secret: string | null,
+  config: LlmConfig,
+  query: string,
+  today: string,
+): Promise<SendResult & { text: string }> {
+  const fail = (message: string) => ({ ok: false, message, text: "" });
+  if (!config.baseUrl) return fail("Не указан адрес сервера модели");
+  const problem = webhookUrlProblem(config.baseUrl);
+  if (problem) return fail(problem);
+  if (!config.model) return fail("Не указано имя модели");
+  const loopback = ["localhost", "127.0.0.1", "[::1]"].includes(
+    new URL(config.baseUrl).hostname,
+  );
+  if (!secret && !loopback) return fail("Не задан ключ API");
+  const headers: Record<string, string> = {
+    "content-type": "application/json; charset=utf-8",
+    "user-agent": "StoreFlow",
+  };
+  if (secret) headers.authorization = `Bearer ${secret}`;
+  try {
+    const res = await httpPost(
+      fetchImpl,
+      `${config.baseUrl.replace(/\/+$/, "")}/chat/completions`,
+      headers,
+      JSON.stringify({
+        model: config.model,
+        temperature: 0,
+        max_tokens: 300,
+        messages: [
+          { role: "system", content: llmSystemPrompt(today) },
+          { role: "user", content: query },
+        ],
+      }),
+      LLM_TIMEOUT_MS,
+    );
+    if (res.status === 401 || res.status === 403)
+      return fail("Сервер модели отклонил ключ или доступ");
+    if (res.status === 404)
+      return fail("Адрес сервера или имя модели указаны неверно");
+    if (res.status === 429)
+      return fail("Слишком много запросов к модели: повторите позже");
+    if (res.status >= 300) return fail(`Сервер модели ответил ошибкой ${res.status}`);
+    let text: unknown;
+    try {
+      text = (
+        JSON.parse(res.text) as {
+          choices?: { message?: { content?: unknown } }[];
+        }
+      ).choices?.[0]?.message?.content;
+    } catch {
+      /* ниже: ответ не в ожидаемом виде */
+    }
+    if (typeof text !== "string" || !text.trim())
+      return fail("Ответ модели не похож на ожидаемый");
+    return { ok: true, message: "Модель ответила", text: text.slice(0, 4000) };
+  } catch (e) {
+    return fail(networkMessage(e).replace("10 секунд", "30 секунд"));
   }
 }

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { id, exportReports } from "./primitives.js";
-import { integrationIds } from "./integrations.js";
+import { notificationChannels } from "./integrations.js";
 
 // Автоматизация: сценарии «когда → что делать». Шаги берутся только из фиксированного набора:
 // произвольных команд, скриптов и путей нет. Папки выбираются системным диалогом и хранятся
@@ -129,7 +129,7 @@ export const stepSchema = z.discriminatedUnion("kind", [
   z.object({
     ...base,
     kind: z.literal("send"),
-    channel: z.enum(integrationIds),
+    channel: z.enum(notificationChannels),
     message: z.string().trim().min(1).max(1000),
     level: z.enum(["info", "warn", "error"]).default("info"),
   }),

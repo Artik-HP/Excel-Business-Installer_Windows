@@ -1,12 +1,14 @@
 import { useEffect, useState, type ReactNode } from "react";
-import type {
-  IntegrationConfig,
-  IntegrationInfo,
-  IntegrationList,
-  NotifyLevel,
-  SendResult,
-  TelegramConfig,
-  WebhookConfig,
+import {
+  isChannelConfig,
+  type IntegrationConfig,
+  type IntegrationInfo,
+  type IntegrationList,
+  type LlmConfig,
+  type NotifyLevel,
+  type SendResult,
+  type TelegramConfig,
+  type WebhookConfig,
 } from "../shared/integrations";
 import type { Key } from "./i18n";
 import { Field, Table, useUI } from "./ui";
@@ -80,7 +82,7 @@ function IntegrationCard({
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(
     null,
   );
-  const telegram = info.id === "telegram";
+  const kind = info.id;
   const dirty =
     enabled !== info.enabled ||
     JSON.stringify(config) !== JSON.stringify(info.config);
@@ -89,12 +91,15 @@ function IntegrationCard({
     setStatus({ ok: true, text });
     reload();
   };
-  const patch = (change: Partial<TelegramConfig & WebhookConfig>) =>
-    setConfig((c) => ({ ...c, ...change }));
+  const patch = (
+    change: Partial<TelegramConfig & WebhookConfig & LlmConfig>,
+  ) => setConfig((c) => ({ ...c, ...change }) as IntegrationConfig);
   const field = (label: string, control: ReactNode) => (
     <Field label={label}>{control}</Field>
   );
-  const title = t(telegram ? "igTelegram" : "igWebhook");
+  const title = t(
+    kind === "telegram" ? "igTelegram" : kind === "webhook" ? "igWebhook" : "igModel",
+  );
   const save = () =>
     void act("integrationSave", { id: info.id, enabled, config })
       .then(() => done(t("igSaved")))
@@ -103,7 +108,13 @@ function IntegrationCard({
     <section className="panel ig-card" aria-label={title}>
       <h2>{title}</h2>
       <p className="footnote">
-        {t(telegram ? "igTelegramAbout" : "igWebhookAbout")}
+        {t(
+          kind === "telegram"
+            ? "igTelegramAbout"
+            : kind === "webhook"
+              ? "igWebhookAbout"
+              : "igModelAbout",
+        )}
       </p>
       <label className="inline-check">
         <input
@@ -114,7 +125,7 @@ function IntegrationCard({
         {t("igEnable")}
       </label>
       <div className="form-grid">
-        {telegram ? (
+        {kind === "telegram" ? (
           field(
             t("igChatId"),
             <input
@@ -123,6 +134,27 @@ function IntegrationCard({
               onChange={(e) => patch({ chatId: e.target.value })}
             />,
           )
+        ) : kind === "llm" ? (
+          <>
+            {field(
+              t("igBaseUrl"),
+              <input
+                value={(config as LlmConfig).baseUrl}
+                maxLength={300}
+                placeholder="https://api.openai.com/v1"
+                onChange={(e) => patch({ baseUrl: e.target.value })}
+              />,
+            )}
+            {field(
+              t("igModelName"),
+              <input
+                value={(config as LlmConfig).model}
+                maxLength={100}
+                placeholder="gpt-4o-mini"
+                onChange={(e) => patch({ model: e.target.value })}
+              />,
+            )}
+          </>
         ) : (
           <>
             {field(
@@ -144,34 +176,52 @@ function IntegrationCard({
           </>
         )}
       </div>
-      <p className="footnote">{t(telegram ? "igChatHint" : "igWebhookHint")}</p>
-      <div className="form-grid">
-        <label className="inline-check">
-          <input
-            type="checkbox"
-            checked={config.mirror}
-            onChange={(e) => patch({ mirror: e.target.checked })}
-          />
-          {t("igMirror")}
-        </label>
-        {field(
-          t("igMinLevel"),
-          <select
-            value={config.minLevel}
-            onChange={(e) => patch({ minLevel: e.target.value as NotifyLevel })}
-          >
-            {levels.map((l) => (
-              <option key={l} value={l}>
-                {t(`wfLevel_${l}` as Key)}
-              </option>
-            ))}
-          </select>,
+      <p className="footnote">
+        {t(
+          kind === "telegram"
+            ? "igChatHint"
+            : kind === "webhook"
+              ? "igWebhookHint"
+              : "igModelHint",
         )}
-      </div>
+      </p>
+      {isChannelConfig(config) && (
+        <div className="form-grid">
+          <label className="inline-check">
+            <input
+              type="checkbox"
+              checked={config.mirror}
+              onChange={(e) => patch({ mirror: e.target.checked })}
+            />
+            {t("igMirror")}
+          </label>
+          {field(
+            t("igMinLevel"),
+            <select
+              value={config.minLevel}
+              onChange={(e) =>
+                patch({ minLevel: e.target.value as NotifyLevel })
+              }
+            >
+              {levels.map((l) => (
+                <option key={l} value={l}>
+                  {t(`wfLevel_${l}` as Key)}
+                </option>
+              ))}
+            </select>,
+          )}
+        </div>
+      )}
 
       <div className="ig-secret">
         {field(
-          t(telegram ? "igTokenTelegram" : "igTokenWebhook"),
+          t(
+            kind === "telegram"
+              ? "igTokenTelegram"
+              : kind === "webhook"
+                ? "igTokenWebhook"
+                : "igKeyModel",
+          ),
           <input
             type="password"
             autoComplete="off"
@@ -250,7 +300,9 @@ function IntegrationCard({
           {info.lastTest.message}
         </p>
       )}
-      <p className="footnote">{t("igPrivacy")}</p>
+      <p className="footnote">
+        {t(kind === "llm" ? "igPrivacyModel" : "igPrivacy")}
+      </p>
     </section>
   );
 }
