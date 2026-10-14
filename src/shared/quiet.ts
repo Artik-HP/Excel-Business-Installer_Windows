@@ -12,4 +12,12 @@ export const quietActions: ReadonlySet<Action> = new Set<Action>([
   "integrityCheck",
   "excelReopen",
   "excelOpenPath",
+  "transferOpen",
+  "transferReopen",
+  "transferClose",
+  "transferSuggest",
+  "transferPlan",
+  "transferRuns",
+  "transferRunLog",
+  "transferTemplates",
 ]);

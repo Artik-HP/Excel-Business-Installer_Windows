@@ -2,6 +2,7 @@ import { z } from "zod";
 import { id, text, amount, qty } from "./primitives.js";
 import { systemActions } from "./system.js";
 import { tableActions, encodingChoice, delimiterChoice } from "./table.js";
+import { transferActions } from "./transfer.js";
 export const productSchema = z.object({
   id: id.optional(),
   sku: text,
@@ -320,7 +321,12 @@ const coreActions = {
 };
 // Новые возможности подключаются отдельными модулями (src/shared/<модуль>.ts) и
 // обработчиками в src/core/modules; существующие действия не меняются.
-export const actions = { ...coreActions, ...systemActions, ...tableActions };
+export const actions = {
+  ...coreActions,
+  ...systemActions,
+  ...tableActions,
+  ...transferActions,
+};
 export type Action = keyof typeof actions;
 export type ApiResult =
   | Snapshot

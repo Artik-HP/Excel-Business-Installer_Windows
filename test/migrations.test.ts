@@ -307,7 +307,9 @@ describe("System module", () => {
     open.push(svc.db);
     const info = (await svc.execute("dbInfo", {})) as DbInfo;
     expect(info.lastMigrationBackup).toMatch(
-      /^pre-migration-v1-to-v2-.*storeflow\.sqlite$/,
+      new RegExp(
+        `^pre-migration-v1-to-v${LATEST_VERSION}-.*storeflow\\.sqlite$`,
+      ),
     );
     expect(
       svc.db.one<{ details: string }>(

@@ -43,8 +43,15 @@ CREATE TRIGGER movements_no_delete BEFORE DELETE ON movements BEGIN SELECT RAISE
 CREATE TRIGGER audit_no_update BEFORE UPDATE ON audit BEGIN SELECT RAISE(ABORT,'Журнал изменений неизменяем'); END;
 CREATE TRIGGER audit_no_delete BEFORE DELETE ON audit BEGIN SELECT RAISE(ABORT,'Журнал изменений нельзя удалять'); END;`;
 
+/** Шаблоны переноса и журнал запусков (конструктор переноса данных). */
+const transferSql = `
+CREATE TABLE transfer_templates(name TEXT PRIMARY KEY, def TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE TABLE transfer_runs(id TEXT PRIMARY KEY, created TEXT NOT NULL, finished TEXT, mode TEXT NOT NULL, template TEXT, status TEXT NOT NULL CHECK(status IN ('running','done','failed','cancelled','rolledBack')), summary TEXT NOT NULL, sources TEXT NOT NULL, outputs TEXT NOT NULL, backup TEXT, log TEXT NOT NULL, error TEXT);
+CREATE INDEX transfer_runs_created ON transfer_runs(created);`;
+
 export const migrations: Migration[] = [
   { version: 2, name: "immutable-history", sql: immutableHistorySql },
+  { version: 3, name: "transfer-templates-and-runs", sql: transferSql },
 ];
 
 export const LATEST_VERSION = Math.max(1, ...migrations.map((m) => m.version));

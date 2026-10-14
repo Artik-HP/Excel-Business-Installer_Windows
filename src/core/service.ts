@@ -19,6 +19,7 @@ import { Ledger } from "./ledger.js";
 import { Analytics } from "./analytics.js";
 import { ExcelEngine } from "./excel.js";
 import { moduleHandlers } from "./modules/index.js";
+import { TransferSessions } from "./table/session.js";
 
 const catalogFilter =
   "(storeflow_fold(name) LIKE ? ESCAPE '\\' OR storeflow_fold(sku) LIKE ? ESCAPE '\\' OR storeflow_fold(barcode) LIKE ? ESCAPE '\\') AND (?='' OR category=?)";
@@ -39,6 +40,8 @@ export class Service {
   analytics!: Analytics;
   excel!: ExcelEngine;
   demo = false;
+  /** Сеансы конструктора переноса: открытые файлы только в памяти. */
+  transfers = new TransferSessions();
   constructor(public directory: string) {
     this.open();
   }

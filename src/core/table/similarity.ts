@@ -155,7 +155,11 @@ export function tokenSimilarity(a: string[], b: string[]): number {
     let at = -1;
     for (let j = 0; j < b.length; j++) {
       if (used[j]) continue;
-      const s = x === b[j] ? 1 : jaroWinkler(x, b[j]);
+      // Сокращения («пак.» / «пакетиков», «мол» / «молоко»): общий префикс ≥ 3 букв считается совпадением.
+      const prefix =
+        Math.min(x.length, b[j].length) >= 3 &&
+        (x.startsWith(b[j]) || b[j].startsWith(x));
+      const s = x === b[j] ? 1 : prefix ? 0.9 : jaroWinkler(x, b[j]);
       if (s > best) {
         best = s;
         at = j;
