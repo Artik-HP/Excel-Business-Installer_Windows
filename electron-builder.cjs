@@ -2,7 +2,9 @@ const { brand } = require("./dist/main/shared/brand.js");
 module.exports = {
   appId: brand.appId,
   productName: brand.fullName,
-  extraMetadata: { version: brand.version, author: brand.developer },
+  // electron-builder берёт издателя (реестр «Установка и удаление», свойства EXE, MSI) только из author.name:
+  // строка вместо объекта оставляла поле «Издатель» пустым.
+  extraMetadata: { version: brand.version, author: { name: brand.developer } },
   // STOREFLOW_BUILD_OUT позволяет собирать вне рабочей папки (например, когда редактор
   // удерживает открытым release/win-unpacked/resources/app.asar).
   directories: { output: process.env.STOREFLOW_BUILD_OUT || "release" },
