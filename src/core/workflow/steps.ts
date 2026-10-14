@@ -176,35 +176,12 @@ async function draftsStep(
       supplierChoice: step.supplierChoice,
     }),
   );
-  const created: string[] = [];
-  let skipped = 0;
-  for (const group of plan.groups) {
-    const lines = group.lines
-      .filter((l) => l.qty > 0)
-      .map((l) => ({ product: l.product, qty: l.qty, price: l.price }));
-    if (!lines.length) continue;
-    const open = svc.db.one<{ number: string }>(
-      "SELECT number FROM purchase_orders WHERE supplier=? AND store=? AND status IN ('draft','approved') LIMIT 1",
-      group.supplier,
-      step.store,
-    );
-    if (open) {
-      skipped++;
-      continue;
-    }
-    const detail = await env.exec(() =>
-      svc.purchasing.save({
-        supplier: group.supplier,
-        store: step.store,
-        note: wfText(env.lang, "draft_note", { name: env.workflow }).slice(
-          0,
-          300,
-        ),
-        lines,
-      }),
-    );
-    created.push(detail.order.number);
-  }
+  const { created, skipped } = await env.exec(() =>
+    svc.purchasing.createDrafts(
+      plan,
+      wfText(env.lang, "draft_note", { name: env.workflow }),
+    ),
+  );
   const parts = [
     created.length
       ? wfText(env.lang, "drafts_done", {

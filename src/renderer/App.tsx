@@ -52,6 +52,7 @@ import { AnalyticsPage } from "./Analytics";
 import { DocumentsPage } from "./Documents";
 import { AutomationPage } from "./Automation";
 import { IntegrationsPage } from "./Integrations";
+import { AssistantPage } from "./Assistant";
 import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
@@ -237,6 +238,14 @@ export function App() {
     void fn().catch((e) =>
       setError(e instanceof Error ? e.message : String(e)),
     );
+  };
+  /** Переход в раздел из меню, колокольчика и шагов помощника. */
+  const openSection = (key: Key) => {
+    setSection(key);
+    setPage(0);
+    setSelected([]);
+    setNotification(false);
+    safe(() => refresh());
   };
   function preset(n: number | "month" | "today" | "yesterday" | "all") {
     if (n === "all") {
@@ -682,7 +691,7 @@ export function App() {
       );
       break;
     case "assistant":
-      content = <Assistant period={period} />;
+      content = <AssistantPage />;
       break;
     case "settings":
       content = (
@@ -870,6 +879,7 @@ export function App() {
         automationTick,
         automationChanged,
         automation,
+        navigate: openSection,
       }}
     >
       <div className="app">
@@ -890,13 +900,7 @@ export function App() {
               <button
                 key={key}
                 className={section === key ? "active" : ""}
-                onClick={() => {
-                  setSection(key);
-                  setPage(0);
-                  setSelected([]);
-                  setNotification(false);
-                  safe(() => refresh());
-                }}
+                onClick={() => openSection(key)}
               >
                 <Icon size={19} />
                 <span>{t(key)}</span>
@@ -989,10 +993,7 @@ export function App() {
                 {attention > 0 && (
                   <button
                     className="link-button"
-                    onClick={() => {
-                      setSection("automation");
-                      setNotification(false);
-                    }}
+                    onClick={() => openSection("automation")}
                   >
                     {t("automation")}: {t("wfTabApprovals")}{" "}
                     {automation?.pending ?? 0} · {t("wfTabNotices")}{" "}
@@ -1148,36 +1149,5 @@ function PriceInner({
         </button>
       </div>
     </Modal>
-  );
-}
-function Assistant({
-  period,
-}: {
-  period: { store?: string; from?: string; to?: string };
-}) {
-  const { t, act, busy } = useUI();
-  const [query, setQuery] = useState("");
-  const [result, setResult] = useState("");
-  return (
-    <section className="panel assistant-panel">
-      <Sparkles size={32} />
-      <h2>{t("localAssistant")}</h2>
-      <p>{t("assistantInfo")}</p>
-      <Field label={t("query")}>
-        <textarea value={query} onChange={(e) => setQuery(e.target.value)} />
-      </Field>
-      <button
-        className="primary"
-        disabled={!query || busy}
-        onClick={() => {
-          void act<string>("assistant", { query, ...period })
-            .then(setResult)
-            .catch(() => {});
-        }}
-      >
-        {t("ask")}
-      </button>
-      {result && <div className="assistant-answer">{result}</div>}
-    </section>
   );
 }

@@ -28,6 +28,8 @@ export type UIContext = {
   automationChanged: () => void;
   /** Краткая сводка автоматизации для значка в меню и колокольчика; null — ещё не получена. */
   automation: AutomationStatus | null;
+  /** Открыть раздел меню (например, по шагу плана помощника). */
+  navigate: (section: Key) => void;
 };
 export const Context = createContext<UIContext | null>(null);
 export function useUI() {

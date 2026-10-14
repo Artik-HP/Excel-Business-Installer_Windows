@@ -1633,3 +1633,88 @@ details > summary {
 [data-theme="dark"] .ig-ok {
   color: #a3d8bf;
 }
+
+/* ---- Помощник ---- */
+.as-heading {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.as-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.as-examples button {
+  font-size: 12px;
+  border-radius: 16px;
+  padding: 6px 12px;
+}
+.assistant-page .panel {
+  margin-bottom: 18px;
+}
+.as-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.as-plan-head h2 {
+  margin: 0;
+}
+.as-params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+}
+.as-params div {
+  display: flex;
+  gap: 8px;
+}
+.as-params dt {
+  color: var(--muted);
+}
+.as-params dd {
+  margin: 0;
+  font-weight: 600;
+}
+.as-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.as-facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+}
+.as-facts span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.as-facts strong {
+  font-size: 18px;
+}
+.as-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.as-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.as-step-label {
+  flex: 1;
+}

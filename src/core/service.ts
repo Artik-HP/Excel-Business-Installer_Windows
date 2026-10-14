@@ -24,6 +24,7 @@ import { ReportBuilder } from "./reportbuilder.js";
 import { Documents } from "./documents/index.js";
 import { localHost, type Host } from "./host.js";
 import { WorkflowEngine } from "./workflow/engine.js";
+import { Assistant } from "./assistant/index.js";
 import { ExcelEngine } from "./excel.js";
 import { moduleHandlers } from "./modules/index.js";
 import { TransferSessions } from "./table/session.js";
@@ -51,6 +52,8 @@ export class Service {
   reports!: ReportBuilder;
   documents!: Documents;
   workflow!: WorkflowEngine;
+  /** Помощник читает сервисы в момент вызова, поэтому переживает смену базы. */
+  readonly assistant = new Assistant(this);
   excel!: ExcelEngine;
   /** Связь с окном и очередью worker; без неё (тесты) действует локальная реализация. */
   host: Host = localHost;

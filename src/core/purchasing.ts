@@ -209,6 +209,45 @@ export class Purchasing {
     };
   }
 
+  /**
+   * Черновики заказов по плану закупки: по одному на поставщика. Поставщику, у которого в этой точке
+   * уже есть черновик или утверждённый заказ, новый не создаётся (его правят вручную). Выполняется
+   * одним куском в очереди worker; заказы никому не отправляются.
+   */
+  createDrafts(
+    plan: ReorderPlan,
+    note: string,
+    onlySupplier?: string,
+  ): { created: string[]; skipped: number } {
+    const created: string[] = [];
+    let skipped = 0;
+    for (const group of plan.groups) {
+      if (onlySupplier && group.supplier !== onlySupplier) continue;
+      const lines = group.lines
+        .filter((l) => l.qty > 0)
+        .map((l) => ({ product: l.product, qty: l.qty, price: l.price }));
+      if (!lines.length) continue;
+      const open = this.db.one<{ number: string }>(
+        "SELECT number FROM purchase_orders WHERE supplier=? AND store=? AND status IN ('draft','approved') LIMIT 1",
+        group.supplier,
+        plan.store,
+      );
+      if (open) {
+        skipped++;
+        continue;
+      }
+      created.push(
+        this.save({
+          supplier: group.supplier,
+          store: plan.store,
+          note: note.slice(0, 300),
+          lines,
+        }).order.number,
+      );
+    }
+    return { created, skipped };
+  }
+
   // ---------- заказы ----------
   list(filter: {
     status: string;

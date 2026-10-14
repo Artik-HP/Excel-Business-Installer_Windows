@@ -135,6 +135,9 @@ const sameInUkrainian = new Set<string>([
   "igWebhook",
   "igTokenTelegram",
   "igSystem",
+  // помощник
+  "asPlan",
+  "asStepFile",
 ]);
 
 describe("Localisation", () => {

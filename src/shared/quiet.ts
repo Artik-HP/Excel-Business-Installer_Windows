@@ -65,4 +65,5 @@ export const quietActions: ReadonlySet<Action> = new Set<Action>([
   "automationStatus",
   "integrations",
   "integrationTest",
+  "assistantPlan",
 ]);
