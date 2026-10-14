@@ -1,4 +1,4 @@
-import { DatabaseSync, backup } from "node:sqlite";
+import { DatabaseSync, backup, type StatementSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
 import { migrations, LATEST_VERSION, numericColumnsAt } from "./migrations.js";
@@ -27,6 +27,9 @@ CREATE TABLE templates(name TEXT PRIMARY KEY, mapping TEXT NOT NULL);
 CREATE TABLE audit(id INTEGER PRIMARY KEY, created TEXT NOT NULL, action TEXT NOT NULL, entity TEXT NOT NULL, details TEXT NOT NULL);
 CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 PRAGMA user_version=1;`;
+
+/** Сколько подготовленных запросов держит одно соединение (в программе их заметно меньше). */
+const STATEMENT_CACHE = 256;
 
 export type DatabaseOptions = {
   /** Собрать схему только до этой версии (для сравнения резервных копий). */
@@ -123,14 +126,31 @@ export class Database {
       }
     }
   }
+  /**
+   * Подготовленные запросы переиспользуются: разбор длинного SQL заново на каждой строке импорта
+   * стоил заметной доли времени (карточка товара — 24 столбца). Выполнение запроса синхронное и
+   * не прерывается другим вызовом, поэтому один объект безопасно используют все. Кеш ограничен:
+   * запросы с меняющимся текстом вытесняют самые старые, а не копятся.
+   */
+  private statements = new Map<string, StatementSync>();
+  private statement(sql: string): StatementSync {
+    let statement = this.statements.get(sql);
+    if (!statement) {
+      statement = this.db.prepare(sql);
+      this.statements.set(sql, statement);
+      if (this.statements.size > STATEMENT_CACHE)
+        this.statements.delete(this.statements.keys().next().value!);
+    }
+    return statement;
+  }
   all<T>(sql: string, ...params: (string | number | null)[]): T[] {
-    return this.db.prepare(sql).all(...params) as unknown as T[];
+    return this.statement(sql).all(...params) as unknown as T[];
   }
   one<T>(sql: string, ...params: (string | number | null)[]): T | undefined {
     return this.all<T>(sql, ...params)[0];
   }
   run(sql: string, ...params: (string | number | null)[]) {
-    return this.db.prepare(sql).run(...params);
+    return this.statement(sql).run(...params);
   }
   transaction<T>(fn: () => T): T {
     this.db.exec("BEGIN IMMEDIATE");
@@ -270,6 +290,7 @@ export class Database {
     }
   }
   close() {
+    this.statements.clear();
     this.db.close();
   }
 }
