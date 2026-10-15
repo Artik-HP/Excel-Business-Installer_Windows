@@ -284,6 +284,26 @@ export class Database {
           .get()
       )
         issues.push(`${w.inCopy} отсутствуют остатки журнала`);
+      if (version >= 10) {
+        // Партии: остаток партии равен сумме её движений, а сумма партий товара — остатку товара.
+        // Достаточно одного расхождения в любую сторону (в том числе строки без пары).
+        if (
+          db
+            .prepare(
+              `SELECT 1 FROM (SELECT store,lot,SUM(qty) q FROM lot_movements GROUP BY store,lot) m LEFT JOIN lot_balances b ON b.store=m.store AND b.lot=m.lot WHERE COALESCE(b.qty,0)<>m.q UNION ALL SELECT 1 FROM lot_balances b LEFT JOIN (SELECT store,lot,SUM(qty) q FROM lot_movements GROUP BY store,lot) m ON m.store=b.store AND m.lot=b.lot WHERE b.qty<>COALESCE(m.q,0) LIMIT 1`,
+            )
+            .get()
+        )
+          issues.push(`Остатки партий ${w.copyGen} не соответствуют движениям`);
+        if (
+          db
+            .prepare(
+              `SELECT 1 FROM (SELECT lb.store store,l.product product,SUM(lb.qty) q FROM lot_balances lb JOIN lots l ON l.id=lb.lot GROUP BY lb.store,l.product) x LEFT JOIN balances b ON b.store=x.store AND b.product=x.product WHERE COALESCE(b.qty,0)<>x.q UNION ALL SELECT 1 FROM balances b LEFT JOIN (SELECT lb.store store,l.product product,SUM(lb.qty) q FROM lot_balances lb JOIN lots l ON l.id=lb.lot GROUP BY lb.store,l.product) x ON x.store=b.store AND x.product=b.product WHERE b.qty<>COALESCE(x.q,0) LIMIT 1`,
+            )
+            .get()
+        )
+          issues.push(`Сумма партий ${w.copyGen} не равна остатку товара`);
+      }
       return { version, issues: [...new Set(issues)] };
     } finally {
       db.close();
