@@ -2,6 +2,9 @@ import { z } from "zod";
 
 // Служебные действия: версия схемы и проверка целостности базы.
 export const systemActions = {
+  backgroundStatus: z.object({}),
+  backgroundSet: z.object({ enabled: z.boolean() }),
+  backgroundQuit: z.object({}),
   dbInfo: z.object({}),
   integrityCheck: z.object({}),
   /** Язык и тема: личные настройки, доступные любому вошедшему пользователю (остальное — «settings»). */

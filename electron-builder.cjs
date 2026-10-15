@@ -1,5 +1,8 @@
 const { brand } = require("./dist/main/shared/brand.js");
+const { signingOptions } = require("./scripts/signing.cjs");
+const signing = signingOptions();
 module.exports = {
+  forceCodeSigning: signing.forceCodeSigning,
   appId: brand.appId,
   productName: brand.fullName,
   // electron-builder берёт издателя (реестр «Установка и удаление», свойства EXE, MSI) только из author.name:
@@ -28,7 +31,10 @@ module.exports = {
   win: {
     icon: brand.icon,
     target: ["nsis", "portable"],
-    signExecutable: false,
+    signExecutable: signing.signExecutable,
+    ...(signing.signtoolOptions
+      ? { signtoolOptions: signing.signtoolOptions }
+      : {}),
   },
   nsis: {
     oneClick: false,

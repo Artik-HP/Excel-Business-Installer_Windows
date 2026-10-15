@@ -88,6 +88,7 @@ const exportWhat = z.discriminatedUnion("kind", [
   }),
 ]);
 export const stepSchema = z.discriminatedUnion("kind", [
+  z.object({ ...base, kind: z.literal("cloudSync"), profile: id }),
   z.object({
     ...base,
     kind: z.literal("export"),
@@ -137,6 +138,7 @@ export const stepSchema = z.discriminatedUnion("kind", [
 export type Step = z.output<typeof stepSchema>;
 export type StepKind = Step["kind"];
 export const stepKinds = [
+  "cloudSync",
   "export",
   "backup",
   "purchaseDrafts",

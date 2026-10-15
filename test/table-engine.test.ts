@@ -134,7 +134,9 @@ describe("Existing import pipeline fed by every format", () => {
     const { svc, dir } = setup();
     const file = path.join(dir, "old.xls");
     fs.writeFileSync(file, "binary");
-    await expect(svc.excel.open(file)).rejects.toThrow("XLSX или CSV");
+    await expect(svc.excel.open(file)).rejects.toThrow(
+      "Повреждённая книга XLS/XLSB",
+    );
   });
 
   it("reports renamed duplicate headers as a preview warning instead of failing", async () => {

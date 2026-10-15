@@ -1,0 +1,211 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { randomUUID } from "node:crypto";
+import type { ConnectionConfig } from "../../shared/connections.js";
+import { readTableFile, writeTableFile } from "../table/formats.js";
+import { ConnectionStore } from "./store.js";
+import { OAuth } from "./oauth.js";
+import { ConnectionHttp, type Transport } from "./http.js";
+import {
+  createProviders,
+  type ProviderRegistry,
+  type Requester,
+} from "./providers.js";
+export class Connections {
+  readonly providers: ProviderRegistry;
+  readonly http: ConnectionHttp;
+  readonly oauth: OAuth;
+  private refreshing = new Map<string, Promise<void>>();
+  private authorizing = new Set<string>();
+  constructor(
+    readonly store: ConnectionStore,
+    transport: Transport,
+    openBrowser: (url: string) => Promise<void>,
+  ) {
+    this.http = new ConnectionHttp(transport);
+    this.oauth = new OAuth(this.http, openBrowser);
+    this.providers = createProviders(this.http);
+  }
+  list() {
+    return {
+      ...this.store.list(),
+      adapters: this.providers
+        .list()
+        .filter((id) => id !== "googleSheets" && id !== "oneDrive"),
+    };
+  }
+  save(config: ConnectionConfig) {
+    if (config.adapter && config.provider !== "rest")
+      throw new Error("CRM/POS-адаптер выбирается для REST-подключения");
+    this.providers.get(config.adapter ?? config.provider);
+    if (
+      config.id &&
+      (this.authorizing.has(config.id) || this.refreshing.has(config.id))
+    )
+      throw new Error("Дождитесь завершения авторизации или обновления токена");
+    return this.store.save(config);
+  }
+  disconnect(id: string) {
+    if (this.authorizing.has(id) || this.refreshing.has(id))
+      throw new Error("Дождитесь завершения авторизации или обновления токена");
+    this.store.disconnect(id);
+    return this.list();
+  }
+  setSecret(id: string, value: string) {
+    if (this.authorizing.has(id) || this.refreshing.has(id))
+      throw new Error("Дождитесь завершения авторизации или обновления токена");
+    if (/[\r\n]/.test(value))
+      throw new Error("Секрет не должен содержать переводов строки");
+    const config = this.store.entry(id).config;
+    this.store.setSecret(
+      id,
+      config.provider === "rest"
+        ? { apiToken: value || undefined }
+        : { clientSecret: value || undefined },
+    );
+    return this.list();
+  }
+  async authorize(id: string) {
+    if (this.authorizing.has(id)) throw new Error("Вход уже выполняется");
+    if (!this.store.encryption)
+      throw new Error("Шифрование Windows недоступно");
+    const config = this.store.entry(id).config;
+    if (config.provider === "rest")
+      throw new Error("REST использует Bearer API-токен");
+    this.authorizing.add(id);
+    try {
+      const tokens = await this.oauth.authorize(
+        config,
+        this.store.secret(id).clientSecret,
+      );
+      this.store.setSecret(id, { tokens });
+      this.store.error(id, null);
+      return this.list();
+    } catch (e) {
+      this.store.error(id, e instanceof Error ? e.message : "Ошибка OAuth");
+      throw e;
+    } finally {
+      this.authorizing.delete(id);
+    }
+  }
+  private async refresh(id: string) {
+    let waiting = this.refreshing.get(id);
+    if (!waiting) {
+      waiting = (async () => {
+        const config = this.store.entry(id).config;
+        const secret = this.store.secret(id);
+        if (!secret.tokens)
+          throw new Error("Сначала подключите учётную запись");
+        const tokens = await this.oauth.refresh(
+          config,
+          secret.tokens,
+          secret.clientSecret,
+        );
+        this.store.setSecret(id, { tokens });
+      })();
+      this.refreshing.set(id, waiting);
+    }
+    try {
+      await waiting;
+    } finally {
+      if (this.refreshing.get(id) === waiting) this.refreshing.delete(id);
+    }
+  }
+  private requester(id: string): Requester {
+    return async (url, init = {}) => {
+      const config = this.store.entry(id).config;
+      let secret = this.store.secret(id);
+      const expected =
+        config.provider === "googleSheets"
+          ? "https://sheets.googleapis.com"
+          : config.provider === "oneDrive"
+            ? "https://graph.microsoft.com"
+            : new URL(config.baseUrl).origin;
+      if (new URL(url).origin !== expected)
+        throw new Error("Запрос с токеном к постороннему серверу запрещён");
+      if (
+        config.provider !== "rest" &&
+        (!secret.tokens || secret.tokens.expires < Date.now() + 60000)
+      ) {
+        await this.refresh(id);
+        secret = this.store.secret(id);
+      }
+      const send = () =>
+        this.http.response(
+          url,
+          {
+            ...init,
+            headers: {
+              ...init.headers,
+              ...(secret.tokens?.access || secret.apiToken
+                ? {
+                    Authorization:
+                      "Bearer " + (secret.tokens?.access ?? secret.apiToken),
+                  }
+                : {}),
+            },
+          },
+          !init.method || ["GET", "PUT"].includes(init.method),
+        );
+      let res = await send();
+      if (res.status === 401 && config.provider !== "rest") {
+        await res.body?.cancel();
+        await this.refresh(id);
+        secret = this.store.secret(id);
+        res = await send();
+      }
+      return res;
+    };
+  }
+  async inspect(id: string, resource: string) {
+    const config = this.store.entry(id).config;
+    return this.providers
+      .get(config.adapter ?? config.provider)
+      .inspect(config, resource, this.requester(id));
+  }
+  async download(id: string, resource: string, range: string, file: string) {
+    const config = this.store.entry(id).config;
+    const result = await this.providers
+      .get(config.adapter ?? config.provider)
+      .download(config, resource, range, this.requester(id));
+    const temp = file + "." + randomUUID() + ".tmp";
+    // Keep an existing destination before replacing it; incoming data never overwrites a source silently.
+    const existed = await fs.stat(file).catch(() => null);
+    if (existed)
+      await fs.copyFile(
+        file,
+        file + ".before-sync-" + Date.now() + ".bak",
+        fs.constants.COPYFILE_EXCL,
+      );
+    if (Buffer.isBuffer(result)) {
+      try {
+        await fs.writeFile(temp, result, { flag: "wx" });
+        await fs.rename(temp, file);
+      } finally {
+        await fs.rm(temp, { force: true });
+      }
+    } else await writeTableFile(file, result.headers, result.rows);
+    return {
+      fileName: path.basename(file),
+      rows: Buffer.isBuffer(result) ? null : result.rows.length,
+    };
+  }
+  async upload(id: string, resource: string, range: string, file: string) {
+    const config = this.store.entry(id).config;
+    const stat = await fs.stat(file);
+    if (stat.size > 200 * 1024 * 1024)
+      throw new Error("Максимальный размер загрузки — 200 МБ");
+    const data =
+      config.provider === "oneDrive"
+        ? await fs.readFile(file)
+        : await readTableFile(file).then((r) => {
+            const sheet = r.sheets.find((s) => s.headers.length);
+            if (!sheet) throw new Error("В файле нет таблицы");
+            return { headers: sheet.headers, rows: sheet.rows };
+          });
+    await this.providers
+      .get(config.adapter ?? config.provider)
+      .upload(config, resource, range, data, this.requester(id));
+    return { fileName: path.basename(file) };
+  }
+}

@@ -304,6 +304,12 @@ async function sendStep(step: Of<"send">, env: StepEnv): Promise<StepResult> {
 
 /** Выполняет один шаг. Ошибка шага — исключение: повторы и остановку запуска решает движок. */
 export async function runStep(step: Step, env: StepEnv): Promise<StepResult> {
+  if (step.kind === "cloudSync") {
+    if (!env.svc.host.sync)
+      throw new Error("Синхронизация недоступна в этом процессе");
+    await env.svc.host.sync(step.profile);
+    return { message: step.profile };
+  }
   switch (step.kind) {
     case "export":
       return exportStep(step, env);

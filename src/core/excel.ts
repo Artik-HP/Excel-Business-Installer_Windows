@@ -68,6 +68,7 @@ export class ExcelEngine {
     const result = await readTableFile(file, {
       ...options,
       cancelled: () => this.cancelled,
+      progress: this.progress,
     });
     if (this.cancelled) throw new Error("Операция отменена");
     if (!result.sheets.some((s) => s.rows.length))

@@ -1,10 +1,12 @@
 {
   "name": "storeflow-desktop",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Локальный складской и торговый учёт StoreFlow",
-  "author": { "name": "StoreFlow" },
+  "author": {
+    "name": "StoreFlow"
+  },
   "license": "UNLICENSED",
   "main": "dist/main/main.js",
   "scripts": {
@@ -28,6 +30,8 @@
     "qrcode-generator": "2.0.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "saxes": "6.0.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "yauzl": "^3.4.0",
     "zod": "^4.3.6"
   },

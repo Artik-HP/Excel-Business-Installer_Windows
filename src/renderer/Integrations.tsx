@@ -12,6 +12,7 @@ import {
 } from "../shared/integrations";
 import type { Key } from "./i18n";
 import { Field, Table, useUI } from "./ui";
+import { ConnectionsPanel } from "./Connections";
 
 // Раздел «Интеграции»: необязательные внешние сервисы. Токен принимается один раз и сразу
 // шифруется в main; обратно в окно он не приходит, поэтому поле всегда пустое.
@@ -38,6 +39,7 @@ export function IntegrationsPage() {
   return (
     <div className="integrations-page">
       <p className="footnote">{t("igIntro")}</p>
+      <ConnectionsPanel />
       {error && (
         <p className="error-text" role="alert">
           {error}
@@ -91,14 +93,17 @@ function IntegrationCard({
     setStatus({ ok: true, text });
     reload();
   };
-  const patch = (
-    change: Partial<TelegramConfig & WebhookConfig & LlmConfig>,
-  ) => setConfig((c) => ({ ...c, ...change }) as IntegrationConfig);
+  const patch = (change: Partial<TelegramConfig & WebhookConfig & LlmConfig>) =>
+    setConfig((c) => ({ ...c, ...change }) as IntegrationConfig);
   const field = (label: string, control: ReactNode) => (
     <Field label={label}>{control}</Field>
   );
   const title = t(
-    kind === "telegram" ? "igTelegram" : kind === "webhook" ? "igWebhook" : "igModel",
+    kind === "telegram"
+      ? "igTelegram"
+      : kind === "webhook"
+        ? "igWebhook"
+        : "igModel",
   );
   const save = () =>
     void act("integrationSave", { id: info.id, enabled, config })

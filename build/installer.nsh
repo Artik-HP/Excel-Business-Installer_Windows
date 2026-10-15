@@ -114,6 +114,15 @@ LangString sfDeleteDataPrompt 1058 "Видалити також дані кор�
 
 !else
 
+  ; Remove only this user's scheduled background task before deleting the installed EXE.
+  !macro customUnInit
+    ${IfNot} ${isUpdated}
+    IfFileExists "$INSTDIR\${APP_EXECUTABLE_FILENAME}" 0 sfNoBackgroundTask
+    nsExec::ExecToLog '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" --remove-background-task'
+    sfNoBackgroundTask:
+    ${EndIf}
+  !macroend
+
   ; Удаление программы.
   !macro customUnInstall
     ; Ярлык рабочего стола создан нашим customInstall, шаблон его не удаляет.

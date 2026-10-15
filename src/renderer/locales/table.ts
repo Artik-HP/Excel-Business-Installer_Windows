@@ -10,7 +10,7 @@ export const table = {
     previewWarnings: "Предупреждения при чтении",
     dropHint: "Или перетащите файл в это окно",
     openLimits:
-      "XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL · редактирование до 50 000 строк",
+      "XLSX, XLSM, XLS, XLSB, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL · редактирование до 50 000 строк; большие XLSX — потоковый конструктор переноса",
     csvDelimiterSetting: "Разделитель CSV при экспорте",
     csvEncodingSetting: "Кодировка CSV при экспорте",
     utf8bom: "UTF-8 с BOM (лучше всего для Excel)",
@@ -31,7 +31,7 @@ export const table = {
     previewWarnings: "Попередження під час читання",
     dropHint: "Або перетягніть файл у це вікно",
     openLimits:
-      "XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL · редагування до 50 000 рядків",
+      "XLSX, XLSM, XLS, XLSB, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL · редагування до 50 000 рядків; великі XLSX — потоковий конструктор перенесення",
     csvDelimiterSetting: "Роздільник CSV під час експорту",
     csvEncodingSetting: "Кодування CSV під час експорту",
     utf8bom: "UTF-8 з BOM (найкраще для Excel)",
@@ -52,7 +52,7 @@ export const table = {
     previewWarnings: "Reading warnings",
     dropHint: "Or drop a file into this window",
     openLimits:
-      "XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL · editing up to 50,000 rows",
+      "XLSX, XLSM, XLS, XLSB, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL · editing up to 50,000 rows; large XLSX use the streaming transfer constructor",
     csvDelimiterSetting: "CSV delimiter on export",
     csvEncodingSetting: "CSV encoding on export",
     utf8bom: "UTF-8 with BOM (best for Excel)",

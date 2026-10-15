@@ -12,6 +12,8 @@ import { workflowActions, type AutomationEvent } from "./workflow.js";
 import { integrationActions } from "./integrations.js";
 import { assistantActions } from "./assistant.js";
 import { authActions } from "./auth.js";
+import { lotActions, batchSchema } from "./lots.js";
+import { connectionActions } from "./connections.js";
 export const productSchema = z.object({
   id: id.optional(),
   sku: text,
@@ -263,6 +265,7 @@ const coreActions = {
     ]),
     store: id,
     target: id.optional(),
+    lotPolicy: z.enum(["fifo", "fefo"]).optional(),
     note: z.string().max(2000).default(""),
     discount: amount.default(0),
     lines: z
@@ -272,6 +275,7 @@ const coreActions = {
           qty,
           price: amount.optional(),
           discount: amount.default(0),
+          batch: batchSchema.optional(),
         }),
       )
       .min(1)
@@ -393,6 +397,8 @@ export const actions = {
   ...integrationActions,
   ...assistantActions,
   ...authActions,
+  ...lotActions,
+  ...connectionActions,
 };
 export type Action = keyof typeof actions;
 export type ApiResult =

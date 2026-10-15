@@ -17,7 +17,8 @@ import {
   sniffCsv,
 } from "./csv.js";
 import { LIMITS, buildSheet, findHeaderRow, uniqueHeaders } from "./sheet.js";
-import { assertWorkbookBytes, readXlsxSheets } from "./xlsx.js";
+import { readLegacy } from "./legacy.js";
+import { StreamingWorkbook, type WorkbookHooks } from "./xlsx-stream.js";
 import { readJsonTables } from "./json.js";
 import { readXmlMatrix, xmlFooter, xmlHeader, xmlName, xmlRow } from "./xml.js";
 import { readHtmlTables, htmlFooter, htmlHeader, htmlRow } from "./html.js";
@@ -27,6 +28,8 @@ import { readSqlTables, sqlHeader, sqlRows } from "./sql.js";
 export type TableFormat =
   | "xlsx"
   | "xlsm"
+  | "xls"
+  | "xlsb"
   | "ods"
   | "csv"
   | "tsv"
@@ -38,6 +41,8 @@ export type TableFormat =
 const byExtension: Record<string, TableFormat> = {
   ".xlsx": "xlsx",
   ".xlsm": "xlsm",
+  ".xls": "xls",
+  ".xlsb": "xlsb",
   ".ods": "ods",
   ".csv": "csv",
   ".tsv": "tsv",
@@ -63,10 +68,6 @@ export const writeFormats: TableFormat[] = [
 
 export function detectFormat(file: string): TableFormat {
   const ext = path.extname(file).toLowerCase();
-  if (ext === ".xls" || ext === ".xlsb")
-    throw new Error(
-      `Формат ${ext.toUpperCase()} не поддерживается: сохраните файл в Excel как XLSX или CSV (Файл → Сохранить как).`,
-    );
   const format = byExtension[ext];
   if (!format)
     throw new Error(
@@ -75,7 +76,7 @@ export function detectFormat(file: string): TableFormat {
   return format;
 }
 
-export type ReadOptions = CsvReadOptions & { cancelled?: () => boolean };
+export type ReadOptions = CsvReadOptions & WorkbookHooks;
 export type ReadResult = {
   format: TableFormat;
   sheets: ExcelSheet[];
@@ -120,14 +121,38 @@ export async function readTableFile(
   const format = detectFormat(file);
   const stat = await fsp.stat(file);
   const warnings: string[] = [];
+  if (format === "xls" || format === "xlsb") {
+    const sheets = await readLegacy(file, options.cancelled ?? (() => false));
+    warnings.push(
+      "XLS/XLSB: читаются значения и сохранённые результаты формул. Макросы и оформление не переносятся; результат сохраняется как XLSX/CSV.",
+    );
+    return { format, sheets, warnings, bytes: stat.size };
+  }
   if (format === "xlsx" || format === "xlsm") {
-    if (stat.size > LIMITS.maxXlsxBytes)
-      throw new Error("Максимальный размер книги — 30 МБ");
-    const data = await fsp.readFile(file);
-    assertWorkbookBytes(data, stat.size);
-    const sheets = await readXlsxSheets(data, {
-      cancelled: options.cancelled ?? (() => false),
-    });
+    const workbook = await StreamingWorkbook.open(file, options);
+    const sheets: ExcelSheet[] = [];
+    try {
+      for (const info of workbook.sheets) {
+        const matrix: string[][] = [];
+        const problems = new Map<number, string>();
+        for await (const row of workbook.rows(info.name)) {
+          if (row.number > LIMITS.maxXlsxRows + LIMITS.headerScanRows)
+            throw new Error(
+              "Лимит редактора: 50 000 строк; откройте большой XLSX в конструкторе переноса (потоковый режим)",
+            );
+          while (matrix.length < row.number) matrix.push([]);
+          matrix[row.number - 1] = row.cells;
+          if (row.problem) problems.set(row.number - 1, row.problem);
+        }
+        const sheet = buildSheet(info.name, matrix, warnings, (index) => {
+          if (problems.has(index)) throw new Error(problems.get(index));
+        });
+        workbook.checkMerges((sheet.headerRow ?? 1) + 1);
+        sheets.push(sheet);
+      }
+    } finally {
+      workbook.close();
+    }
     if (format === "xlsm")
       warnings.push(
         "Файл XLSM: макросы не читаются и не сохраняются; результат записывается как XLSX.",
@@ -257,6 +282,65 @@ export async function openRowStream(
 ): Promise<RowStream> {
   const format = detectFormat(file);
   const warnings: string[] = [];
+  if (format === "xlsx" || format === "xlsm") {
+    const workbook = await StreamingWorkbook.open(file, options);
+    try {
+      const selected = options.sheet
+        ? workbook.sheets.find((s) => s.name === options.sheet)
+        : workbook.sheets[0];
+      if (!selected) throw new Error("Лист не найден или книга пуста");
+      const source = workbook.rows(selected.name);
+      const head: { cells: string[]; number: number; problem?: string }[] = [];
+      while (head.length < LIMITS.headerScanRows) {
+        const next = await source.next();
+        if (next.done) break;
+        head.push(next.value);
+      }
+      if (!head.length) throw new Error("Лист пуст");
+      const matrix = head.map((r) => r.cells);
+      const width = Math.max(...matrix.map((r) => r.length));
+      const index = (findHeaderRow(matrix, width) || 1) - 1;
+      const headerRow = head[index].number;
+      workbook.checkMerges(headerRow + 1);
+      const headers = uniqueHeaders(padTo(head[index].cells, width), warnings);
+      if (format === "xlsm")
+        warnings.push("Макросы не выполняются и не сохраняются.");
+      async function* rows(): AsyncGenerator<StreamRow> {
+        try {
+          async function* remaining() {
+            yield* head.slice(index + 1);
+            yield* source;
+          }
+          for await (const row of remaining()) {
+            if (options.cancelled?.()) throw new Error("Операция отменена");
+            if (row.problem)
+              throw new Error(`Строка ${row.number}: ${row.problem}`);
+            if (row.cells.slice(width).some((v) => v.trim()))
+              throw new Error(
+                "Строка шире заголовка: проверьте структуру XLSX",
+              );
+            if (!isBlank(row.cells))
+              yield { cells: padTo(row.cells, width), number: row.number };
+          }
+          workbook.checkMerges(headerRow + 1);
+        } finally {
+          await source.return(undefined);
+          workbook.close();
+        }
+      }
+      return {
+        format,
+        sheet: selected.name,
+        headers,
+        headerRow,
+        rows: rows(),
+        warnings,
+      };
+    } catch (e) {
+      workbook.close();
+      throw e;
+    }
+  }
   if (format === "csv" || format === "tsv" || format === "txt") {
     const csvOptions: CsvReadOptions = {
       ...options,
@@ -395,7 +479,7 @@ export async function createTableWriter(
         await finish();
       },
       abort: async () => {
-        writer.abort();
+        await writer.abort();
         await discard();
       },
     };
@@ -500,7 +584,7 @@ export async function createTableWriter(
       await finish();
     },
     abort: async () => {
-      stream.destroy();
+      if(!stream.closed)await new Promise<void>((resolve)=>{stream.once("close",resolve);stream.destroy();});
       await discard();
     },
   };

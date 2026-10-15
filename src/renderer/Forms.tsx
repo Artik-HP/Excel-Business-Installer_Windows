@@ -365,6 +365,9 @@ type FormLine = {
   qty: string;
   price: string;
   discount: string;
+  batch?: string;
+  expiry?: string;
+  serials?: string;
 };
 export function DocumentForm({
   sale,
@@ -378,6 +381,7 @@ export function DocumentForm({
   const [error, setError] = useState("");
   const { data, t, act, busy, confirm, money } = useUI();
   const [kind, setKind] = useState(sale ? "sale" : "receipt");
+  const [lotPolicy, setLotPolicy] = useState<"fifo" | "fefo">("fefo");
   const [lines, setLines] = useState<FormLine[]>([
     {
       key: crypto.randomUUID(),
@@ -443,6 +447,7 @@ export function DocumentForm({
     const input = {
       id: docId,
       kind,
+      lotPolicy,
       store: String(f.get("store")),
       target: String(f.get("target") || "") || undefined,
       note: String(f.get("note") ?? ""),
@@ -452,6 +457,20 @@ export function DocumentForm({
         qty: scaled(l.qty, 3),
         price: l.price ? scaled(l.price, 2) : undefined,
         discount: sale ? scaled(l.discount, 2) : 0,
+        batch:
+          l.batch || l.expiry || l.serials
+            ? {
+                code: l.batch ?? "",
+                expiry:
+                  kind === "receipt" || kind === "adjustment"
+                    ? l.expiry || undefined
+                    : undefined,
+                serials: (l.serials ?? "")
+                  .split(",")
+                  .map((s) => s.trim())
+                  .filter(Boolean),
+              }
+            : undefined,
       })),
     };
     if (!(await confirm(t("confirmPost")))) return;
@@ -525,6 +544,16 @@ export function DocumentForm({
         <Field label={t("search")}>
           <input value={query} onChange={(e) => setQuery(e.target.value)} />
         </Field>
+        <Field label={t("lotPolicy")}>
+          <select
+            value={lotPolicy}
+            onChange={(e) => setLotPolicy(e.target.value as "fifo" | "fefo")}
+          >
+            <option value="fefo">{t("lotFEFO")}</option>
+            <option value="fifo">{t("lotFIFO")}</option>
+          </select>
+        </Field>
+        <p className="footnote">{t("lotHelp")}</p>
         <div className="document-lines">
           {lines.map((line, i) => (
             <div className="doc-line" key={line.key}>
@@ -582,6 +611,30 @@ export function DocumentForm({
               >
                 {t("remove")}
               </button>
+              <details>
+                <summary>{t("lotTitle")}</summary>
+                <Field label={t("lotCode")}>
+                  <input
+                    value={line.batch ?? ""}
+                    onChange={(e) => update(i, { batch: e.target.value })}
+                  />
+                </Field>
+                <Field label={t("lotSerials")}>
+                  <input
+                    value={line.serials ?? ""}
+                    onChange={(e) => update(i, { serials: e.target.value })}
+                  />
+                </Field>
+                {(kind === "receipt" || kind === "adjustment") && (
+                  <Field label={t("lotExpiry")}>
+                    <input
+                      type="date"
+                      value={line.expiry ?? ""}
+                      onChange={(e) => update(i, { expiry: e.target.value })}
+                    />
+                  </Field>
+                )}
+              </details>
             </div>
           ))}
         </div>

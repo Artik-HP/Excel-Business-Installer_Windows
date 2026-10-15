@@ -7,6 +7,8 @@ export const tableOpenFilters: FileFilter[] = [
     extensions: [
       "xlsx",
       "xlsm",
+      "xls",
+      "xlsb",
       "ods",
       "csv",
       "tsv",
@@ -18,7 +20,10 @@ export const tableOpenFilters: FileFilter[] = [
       "sql",
     ],
   },
-  { name: "Excel (XLSX, XLSM)", extensions: ["xlsx", "xlsm"] },
+  {
+    name: "Excel (XLSX, XLSM, XLS, XLSB)",
+    extensions: ["xlsx", "xlsm", "xls", "xlsb"],
+  },
   { name: "CSV / TSV / TXT", extensions: ["csv", "tsv", "txt"] },
   {
     name: "JSON / XML / HTML / SQL",

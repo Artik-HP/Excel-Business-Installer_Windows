@@ -1,5 +1,11 @@
 # StoreFlow Business Manager
 
+Текущая версия разработки — **0.3.0**: XLS/XLSB, потоковый XLSX, партии/серии/сроки и FIFO/FEFO,
+Google Sheets/Microsoft Graph/REST, профили синхронизации, фоновый режим Windows Task Scheduler
+и конфигурация настоящей цифровой подписи. Состояние и ограничения — [COMMERCIAL_RELEASE.md](docs/COMMERCIAL_RELEASE.md),
+инструкции подключений — [CONNECTIONS.md](docs/CONNECTIONS.md), [фона](docs/BACKGROUND.md) и [подписи](docs/SIGNING.md).
+Сертификат и реальные OAuth-аккаунты не входят в исходники. Подписанный коммерческий выпуск требует их отдельной проверки.
+
 Независимое Windows-приложение для локального управленческого учёта одного магазина
 или сети. Основной AI_Agent_Artik, его команды и Excel-модуль сохраняются.
 Версия 0.2.0 (ветка расширения; точка отката — тег `baseline-0.1.0`): учёт магазина/склада,
@@ -7,7 +13,7 @@
 в [REQUIREMENTS_MATRIX.md](docs/REQUIREMENTS_MATRIX.md) и
 [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md). Это не фискальное ПО и не РРО/ПРРО.
 
-## Запуск
+## Исторический релиз 0.2.0 и общие правила запуска
 
 Готовые файлы версии 0.2.0 лежат в папке `release` (в репозиторий не входят; сборка — см.
 [docs/BUILD_WINDOWS.md](docs/BUILD_WINDOWS.md)): `StoreFlow-Setup-0.2.0.exe` — установщик NSIS с флажком

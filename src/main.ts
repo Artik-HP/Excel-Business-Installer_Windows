@@ -8,6 +8,7 @@ import {
   Notification,
   safeStorage,
   net,
+  shell,
 } from "electron";
 import { Worker } from "node:worker_threads";
 import path from "node:path";
@@ -32,6 +33,12 @@ import {
 import type { z } from "zod";
 import { Integrations } from "./core/integrations/index.js";
 import { IntegrationStore } from "./core/integrations/store.js";
+import { Connections } from "./core/connections/index.js";
+import { ConnectionStore } from "./core/connections/store.js";
+import { assertConnectionFile } from "./core/connections/paths.js";
+import type { ConnectionConfig } from "./shared/connections.js";
+import { BackgroundSettings } from "./core/background.js";
+import { SyncProfiles } from "./core/connections/sync.js";
 import { UserStore } from "./core/auth/users.js";
 import type { authEvents, SessionUser } from "./shared/auth.js";
 import {
@@ -47,6 +54,108 @@ import {
 } from "./shared/dialogs.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+let connections: Connections;
+let backgroundSettings: BackgroundSettings;
+let syncProfiles: SyncProfiles;
+let backgroundMode = process.argv.includes("--background");
+let quitting = false;
+let quitReady = false;
+let drained: (() => void) | undefined;
+async function revealUI() {
+  backgroundMode = false;
+  if (win && !win.isDestroyed()) {
+    if (
+      win.webContents.getURL() !==
+      pathToFileURL(path.join(here, "../renderer/index.html")).href
+    )
+      await win.loadURL(
+        pathToFileURL(path.join(here, "../renderer/index.html")).href,
+      );
+    win.show();
+    if (win.isMinimized()) win.restore();
+    win.focus();
+  }
+}
+async function connectionAction(key: Action, input: unknown) {
+  const p = input as {
+    id: string;
+    value: string;
+    resource: string;
+    range: string;
+  };
+  switch (key) {
+    case "connectionSyncList":
+      return syncProfiles.list();
+    case "connectionSyncRun":
+      return syncProfiles.run((input as { profile: string }).profile);
+    case "connectionSyncSave": {
+      const config = input as {
+        id: string;
+        resource: string;
+        range: string;
+        direction: "download" | "upload";
+      };
+      let file: string | undefined;
+      if (config.direction === "download") {
+        const picked = await dialog.showSaveDialog(win, {
+          defaultPath: "StoreFlow-sync.xlsx",
+          filters: tableSaveFilters,
+        });
+        if (!picked.canceled) file = picked.filePath;
+      } else {
+        const picked = await dialog.showOpenDialog(win, {
+          properties: ["openFile"],
+          filters: tableOpenFilters,
+        });
+        if (!picked.canceled) file = picked.filePaths[0];
+      }
+      if (!file) return null;
+      return syncProfiles.save(config, file);
+    }
+    case "connectionList":
+      return connections.list();
+    case "connectionSave":
+      return connections.save(input as ConnectionConfig);
+    case "connectionSecret":
+      return connections.setSecret(p.id, p.value);
+    case "connectionAuthorize":
+      return connections.authorize(p.id);
+    case "connectionDisconnect":
+      return connections.disconnect(p.id);
+    case "connectionInspect":
+      return connections.inspect(p.id, p.resource);
+    case "connectionDownload": {
+      const config = connections.store.entry(p.id).config;
+      const result = await dialog.showSaveDialog(win, {
+        defaultPath:
+          config.provider === "oneDrive"
+            ? path.basename(p.resource) || "StoreFlow-download.xlsx"
+            : "StoreFlow-cloud.xlsx",
+        filters:
+          config.provider === "oneDrive"
+            ? [{ name: "Files", extensions: ["*"] }]
+            : tableSaveFilters,
+      });
+      if (result.canceled || !result.filePath) return null;
+      await assertConnectionFile(result.filePath, app.getPath("userData"));
+      return connections.download(p.id, p.resource, p.range, result.filePath);
+    }
+    case "connectionUpload": {
+      const result = await dialog.showOpenDialog(win, {
+        properties: ["openFile"],
+        filters:
+          connections.store.entry(p.id).config.provider === "oneDrive"
+            ? [{ name: "Files", extensions: ["*"] }]
+            : tableOpenFilters,
+      });
+      if (result.canceled || !result.filePaths[0]) return null;
+      await assertConnectionFile(result.filePaths[0], app.getPath("userData"));
+      return connections.upload(p.id, p.resource, p.range, result.filePaths[0]);
+    }
+    default:
+      throw new Error("Неизвестное действие подключения");
+  }
+}
 const smoke = process.argv.includes("--smoke");
 if (smoke)
   app.setPath(
@@ -221,6 +330,22 @@ function externalMessage(value: unknown): ExternalMessage | null {
   };
 }
 async function hostRequest(request: HostRequest) {
+  if (request.op === "sync") {
+    try {
+      if (typeof request.profile !== "string")
+        throw new Error("Некорректный профиль синхронизации");
+      const result = await syncProfiles.run(request.profile);
+      worker.postMessage({ hostResult: { id: request.id, result } });
+    } catch (e) {
+      worker.postMessage({
+        hostResult: {
+          id: request.id,
+          error: e instanceof Error ? e.message : "Ошибка синхронизации",
+        },
+      });
+    }
+    return;
+  }
   if (request.op === "pdf")
     return printForWorker(request as Parameters<typeof printForWorker>[0]);
   if (request.op === "mirror") {
@@ -439,9 +564,24 @@ function forwardEvent(event: AutomationEvent) {
     toast.show();
   }
 }
-if (!app.requestSingleInstanceLock()) app.quit();
+if (process.argv.includes("--remove-background-task")) {
+  void app
+    .whenReady()
+    .then(async () => {
+      const settings = new BackgroundSettings(
+        app.getPath("userData"),
+        process.execPath,
+        true,
+      );
+      await settings.set(false);
+      app.exit(0);
+    })
+    .catch(() => app.exit(1));
+} else if (!app.requestSingleInstanceLock()) app.quit();
 else {
-  app.on("second-instance", () => {
+  app.on("second-instance", (_event, args) => {
+    if (args.includes("--background")) return;
+    void revealUI();
     if (win) {
       if (win.isMinimized()) win.restore();
       win.focus();
@@ -451,6 +591,18 @@ else {
     .whenReady()
     .then(async () => {
       Menu.setApplicationMenu(null);
+      backgroundSettings = new BackgroundSettings(
+        app.getPath("userData"),
+        process.execPath,
+        app.isPackaged &&
+          !process.env.PORTABLE_EXECUTABLE_FILE &&
+          fs.existsSync(
+            path.join(
+              path.dirname(process.execPath),
+              "Uninstall " + brand.fullName + ".exe",
+            ),
+          ),
+      );
       const url = pathToFileURL(path.join(here, "../renderer/index.html")).href;
       // Внешние сервисы: токены шифруются средствами Windows (DPAPI); запросы идут через сетевой
       // стек Chromium (системный прокси, хранилище сертификатов). В автотестах адрес Telegram
@@ -475,6 +627,21 @@ else {
         },
       );
       users = new UserStore(path.join(app.getPath("userData"), "users.json"));
+      connections = new Connections(
+        new ConnectionStore(
+          path.join(app.getPath("userData"), "connections.json"),
+          {
+            available: () => safeStorage.isEncryptionAvailable(),
+            encrypt: (text) => safeStorage.encryptString(text),
+            decrypt: (bytes) => safeStorage.decryptString(bytes),
+          },
+        ),
+        (target, init) => net.fetch(target, init),
+        async (url) => {
+          await shell.openExternal(url);
+        },
+      );
+      syncProfiles = new SyncProfiles(app.getPath("userData"), connections);
       protectedOn = users.protected;
       worker = new Worker(path.join(here, "core/worker.js"), {
         workerData: { directory: app.getPath("userData") },
@@ -488,7 +655,12 @@ else {
           progress?: Progress;
           event?: AutomationEvent;
           host?: HostRequest;
+          shutdownReady?: boolean;
         }) => {
+          if (message.shutdownReady) {
+            drained?.();
+            return;
+          }
           if (message.event) {
             forwardEvent(message.event);
             return;
@@ -519,6 +691,7 @@ else {
       );
       session.defaultSession.setPermissionCheckHandler(() => false);
       win = new BrowserWindow({
+        show: !backgroundMode,
         width: 1440,
         height: 920,
         minWidth: 950,
@@ -572,8 +745,22 @@ else {
                 ].join(", "),
             );
           const parsed = result.data;
+          if (key === "backgroundStatus") return backgroundSettings.status();
+          if (key === "backgroundSet")
+            return backgroundSettings.set(
+              (parsed as { enabled: boolean }).enabled,
+            );
+          if (key === "backgroundQuit") {
+            setImmediate(() => app.quit());
+            return null;
+          }
+          if (key.startsWith("connection"))
+            return connectionAction(key, parsed);
           if (authKeys.has(key)) return authAction(key, parsed);
-          if (key === "assistantPlan" && (parsed as { useModel: boolean }).useModel)
+          if (
+            key === "assistantPlan" &&
+            (parsed as { useModel: boolean }).useModel
+          )
             return planWithModel(parsed as { query: string });
           if (integrationKeys.has(key)) {
             try {
@@ -711,7 +898,13 @@ else {
           }
         },
       );
-      await win.loadURL(url);
+      win.on("close", (event) => {
+        if (!quitting && backgroundSettings.enabled && !smoke) {
+          event.preventDefault();
+          win.hide();
+        }
+      });
+      if (!backgroundMode) await win.loadURL(url);
       if (smoke) {
         await callWorker("snapshot", {});
         await new Promise((resolve) => setTimeout(resolve, 1200));
@@ -746,7 +939,23 @@ else {
       app.exit(1);
     });
 }
-app.on("window-all-closed", () => app.quit());
-app.on("before-quit", () => {
-  if (worker) void worker.terminate();
+app.on("window-all-closed", () => {
+  if (!backgroundMode && !backgroundSettings?.enabled) app.quit();
+});
+app.on("before-quit", (event) => {
+  if (quitReady || !worker) return;
+  event.preventDefault();
+  if (quitting) return;
+  quitting = true;
+  const waiting = new Promise<void>((resolve) => {
+    drained = resolve;
+  });
+  worker.postMessage({ shutdown: true });
+  const timer = setTimeout(() => drained?.(), 30000);
+  void waiting.finally(async () => {
+    clearTimeout(timer);
+    await worker.terminate();
+    quitReady = true;
+    app.quit();
+  });
 });

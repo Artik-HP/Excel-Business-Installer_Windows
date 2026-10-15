@@ -313,7 +313,8 @@ export class CsvWriter {
     });
   }
   /** Прервать запись и закрыть поток (файл удаляет вызывающий код). */
-  abort() {
-    this.stream.destroy();
+  async abort() {
+    if(this.stream.closed)return;
+    await new Promise<void>((resolve)=>{this.stream.once("close",resolve);this.stream.destroy();});
   }
 }

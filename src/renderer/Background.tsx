@@ -1,0 +1,60 @@
+import { useEffect, useState } from "react";
+import { Field, useUI } from "./ui";
+type Status = { enabled: boolean; available: boolean; taskName: string };
+export function BackgroundPanel() {
+  const { t, act, busy, confirm } = useUI();
+  const [status, setStatus] = useState<Status | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let live = true;
+    void window.storeflow
+      .call<Status>("backgroundStatus", {})
+      .then((s) => {
+        if (live) setStatus(s);
+      })
+      .catch((e) => {
+        if (live) setError(String(e));
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+  return (
+    <section className="panel">
+      <h2>{t("bgTitle")}</h2>
+      <p className="footnote">{t("bgHelp")}</p>
+      {error && (
+        <p className="error-text" role="alert">
+          {error}
+        </p>
+      )}
+      {status && (
+        <>
+          <Field label={t("bgEnable")}>
+            <input
+              type="checkbox"
+              checked={status.enabled}
+              disabled={busy || !status.available}
+              onChange={(e) =>
+                void act<Status>("backgroundSet", { enabled: e.target.checked })
+                  .then(setStatus)
+                  .catch((e) => setError(String(e)))
+              }
+            />
+          </Field>
+          <p>{status.available ? status.taskName : t("bgInstalledOnly")}</p>
+        </>
+      )}
+      <button
+        disabled={busy}
+        onClick={() =>
+          void confirm(t("bgQuitConfirm"))
+            .then((ok) => (ok ? act("backgroundQuit") : undefined))
+            .catch((e) => setError(String(e)))
+        }
+      >
+        {t("bgQuit")}
+      </button>
+    </section>
+  );
+}

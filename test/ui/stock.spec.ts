@@ -42,6 +42,51 @@ test.afterEach(async () => {
 
 const nav = (name: string) =>
   page.locator("nav").getByRole("button", { name, exact: true }).click();
+
+test("batches: receipt form records unique serials and shows expiry and history", async () => {
+  const { store, tea } = await shop();
+  await nav("Склады и остатки");
+  await page
+    .getByRole("button", { name: "Складская операция", exact: true })
+    .click();
+  const form = page.getByRole("dialog", {
+    name: "Складская операция",
+    exact: true,
+  });
+  await form.getByLabel("Магазин", { exact: true }).selectOption(store.id);
+  await form.getByLabel("Товары", { exact: true }).selectOption(tea.id);
+  await form.getByLabel("Количество", { exact: true }).fill("2");
+  await form
+    .locator("summary")
+    .filter({ hasText: "Партии и серийные номера" })
+    .click();
+  await form.getByLabel("Партия", { exact: true }).fill("UI-BATCH");
+  await form
+    .getByLabel("Серийные номера (через запятую)", { exact: true })
+    .fill("UI-001,UI-002");
+  await form.getByLabel("Годен до", { exact: true }).fill("2099-12-31");
+  await form.getByRole("button", { name: "Провести", exact: true }).click();
+  await confirmDialog();
+  await expect(form).not.toBeVisible();
+  const panel = page
+    .locator("section")
+    .filter({
+      has: page.getByRole("heading", {
+        name: "Партии и серийные номера",
+        exact: true,
+      }),
+    });
+  await expect(panel.getByText("UI-001", { exact: true })).toBeVisible();
+  await expect(panel.getByText("UI-002", { exact: true })).toBeVisible();
+  await panel
+    .getByRole("row")
+    .filter({ hasText: "UI-001" })
+    .getByRole("button", { name: "Движения партии", exact: true })
+    .click();
+  await expect(
+    page.getByRole("dialog", { name: "Движения партии", exact: true }),
+  ).toContainText("UI-BATCH");
+});
 const call = <T>(action: string, input: unknown) =>
   page.evaluate(([a, i]) => window.storeflow.call<T>(a as never, i), [
     action,

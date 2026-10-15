@@ -39,12 +39,12 @@ describe("Format detection", () => {
     ["a.CSV", "csv"],
     ["a.xlsx", "xlsx"],
     ["a.xlsm", "xlsm"],
+    ["a.xls", "xls"],
+    ["a.XLSB", "xlsb"],
     ["a.htm", "html"],
     ["a.json", "json"],
   ])("detects %s", (file, format) => expect(detectFormat(file)).toBe(format));
   it("explains legacy and unknown formats instead of failing silently", () => {
-    expect(() => detectFormat("a.xls")).toThrow("XLSX или CSV");
-    expect(() => detectFormat("a.XLSB")).toThrow("не поддерживается");
     expect(() => detectFormat("a.pdf")).toThrow("Неподдерживаемый формат");
     expect(() => detectFormat("noext")).toThrow("без расширения");
   });

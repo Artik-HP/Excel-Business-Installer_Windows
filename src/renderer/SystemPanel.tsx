@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { DbInfo, IntegrityReport } from "../shared/system";
 import { useUI, Modal } from "./ui";
+import { BackgroundPanel } from "./Background";
 
 // Версия схемы, сведения о миграциях и проверка целостности базы (read-only).
 export function SystemPanel() {
@@ -23,63 +24,66 @@ export function SystemPanel() {
     };
   }, [data.demo, data.audit.length]);
   return (
-    <section className="panel" aria-label={t("systemPanel")}>
-      <h2>{t("systemPanel")}</h2>
-      {error && <p className="error-text">{error}</p>}
-      {info && (
-        <p>
-          {t("schemaVersion")}: <b>{info.version}</b> / {info.latest} ·{" "}
-          {t("dataKind")}: {t(info.kind)} · {t("lastMigration")}:{" "}
-          {info.lastMigrationBackup ?? t("none")}
-        </p>
-      )}
-      <div className="toolbar">
-        <button
-          disabled={busy}
-          onClick={() => {
-            void act<IntegrityReport>("integrityCheck")
-              .then(setReport)
-              .catch((e) => setError(String(e)));
-          }}
-        >
-          {t("integrityCheck")}
-        </button>
-      </div>
-      {report && (
-        <Modal title={t("integrityCheck")} close={() => setReport(null)}>
-          <p role="status">
-            {report.ok ? t("integrityOk") : t("integrityBad")}
+    <>
+      <BackgroundPanel />
+      <section className="panel" aria-label={t("systemPanel")}>
+        <h2>{t("systemPanel")}</h2>
+        {error && <p className="error-text">{error}</p>}
+        {info && (
+          <p>
+            {t("schemaVersion")}: <b>{info.version}</b> / {info.latest} ·{" "}
+            {t("dataKind")}: {t(info.kind)} · {t("lastMigration")}:{" "}
+            {info.lastMigrationBackup ?? t("none")}
           </p>
-          {!report.ok && (
-            <ul>
-              {report.issues.map((issue) => (
-                <li key={issue}>{issue}</li>
-              ))}
-            </ul>
-          )}
-          <p className="footnote">
-            {t("schemaVersion")}: {report.version} · {t("checkedAt")}:{" "}
-            {new Date(report.checkedAt).toLocaleString()}
-          </p>
-          {info && (
-            <details>
-              <summary>{t("tablesTitle")}</summary>
+        )}
+        <div className="toolbar">
+          <button
+            disabled={busy}
+            onClick={() => {
+              void act<IntegrityReport>("integrityCheck")
+                .then(setReport)
+                .catch((e) => setError(String(e)));
+            }}
+          >
+            {t("integrityCheck")}
+          </button>
+        </div>
+        {report && (
+          <Modal title={t("integrityCheck")} close={() => setReport(null)}>
+            <p role="status">
+              {report.ok ? t("integrityOk") : t("integrityBad")}
+            </p>
+            {!report.ok && (
               <ul>
-                {info.tables.map((tb) => (
-                  <li key={tb.name}>
-                    {tb.name}: {tb.rows}
-                  </li>
+                {report.issues.map((issue) => (
+                  <li key={issue}>{issue}</li>
                 ))}
               </ul>
-            </details>
-          )}
-          <div className="modal-actions">
-            <button className="primary" onClick={() => setReport(null)}>
-              {t("close")}
-            </button>
-          </div>
-        </Modal>
-      )}
-    </section>
+            )}
+            <p className="footnote">
+              {t("schemaVersion")}: {report.version} · {t("checkedAt")}:{" "}
+              {new Date(report.checkedAt).toLocaleString()}
+            </p>
+            {info && (
+              <details>
+                <summary>{t("tablesTitle")}</summary>
+                <ul>
+                  {info.tables.map((tb) => (
+                    <li key={tb.name}>
+                      {tb.name}: {tb.rows}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            <div className="modal-actions">
+              <button className="primary" onClick={() => setReport(null)}>
+                {t("close")}
+              </button>
+            </div>
+          </Modal>
+        )}
+      </section>
+    </>
   );
 }

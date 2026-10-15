@@ -66,10 +66,14 @@ export const publicActions = [
   "userRecover",
 ] as const satisfies readonly Action[];
 /** Только для main: окно вызвать их не может. */
-export const internalActions = ["authAudit"] as const satisfies readonly Action[];
+export const internalActions = [
+  "authAudit",
+] as const satisfies readonly Action[];
 
 export const actionGroups: Record<Capability, readonly Action[]> = {
   read: [
+    "lotBalances",
+    "lotMovements",
     "snapshot",
     "productSearch",
     "lines",
@@ -189,6 +193,7 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "docPdf",
   ],
   automation: [
+    "connectionSyncList",
     "workflowList",
     "workflowSave",
     "workflowToggle",
@@ -209,6 +214,9 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
   ],
   assistant: ["assistantPlan", "assistantExport"],
   admin: [
+    "backgroundStatus",
+    "backgroundSet",
+    "backgroundQuit",
     "settings",
     "backup",
     "backups",
@@ -223,6 +231,16 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
   ],
   danger: ["restore", "demo", "demoReset"],
   integrations: [
+    "connectionSyncSave",
+    "connectionSyncRun",
+    "connectionList",
+    "connectionSave",
+    "connectionSecret",
+    "connectionAuthorize",
+    "connectionDisconnect",
+    "connectionInspect",
+    "connectionDownload",
+    "connectionUpload",
     "integrations",
     "integrationSave",
     "integrationSecretSet",

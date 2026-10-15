@@ -1,6 +1,7 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { StreamingWorkbook } from "./xlsx-stream.js";
 import type { TransferFileInfo } from "../../shared/transfer.js";
 import {
   detectFormat,
@@ -35,6 +36,36 @@ export async function describeFile(
   const format = detectFormat(filePath);
   const stat = await fsp.stat(filePath);
   const name = path.basename(filePath);
+  if (format === "xlsx" || format === "xlsm") {
+    const metadata = await StreamingWorkbook.open(filePath, read);
+    const names = metadata.sheets.map((s) => s.name);
+    metadata.close();
+    const sheets: TransferFileInfo["sheets"] = [];
+    const warnings: string[] = [];
+    for (const sheet of names) {
+      const stream = await openRowStream(filePath, { ...read, sheet });
+      const sample: string[][] = [];
+      for await (const row of stream.rows) {
+        sample.push(row.cells);
+        if (sample.length >= SAMPLE_ROWS) break;
+      }
+      sheets.push({
+        name: sheet,
+        headers: stream.headers,
+        sample,
+        count: null,
+      });
+      warnings.push(...stream.warnings);
+    }
+    return {
+      id,
+      name,
+      format,
+      bytes: stat.size,
+      sheets,
+      warnings: [...new Set(warnings)],
+    };
+  }
   if (format === "csv" || format === "tsv" || format === "txt") {
     const stream = await openRowStream(filePath, read);
     const sample: string[][] = [];

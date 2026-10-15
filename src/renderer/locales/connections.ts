@@ -1,0 +1,133 @@
+const ru = {
+  cxAdapter: "CRM/POS-адаптер",
+  wfStep_cloudSync: "Синхронизация с облаком / API",
+  cxSyncTitle: "Профили синхронизации",
+  cxSyncProfile: "Профиль обмена",
+  cxSyncHint:
+    "Создайте профиль здесь, затем выберите его в шаге Синхронизация раздела Автоматизация. Доступны расписание, журнал и повторы.",
+  cxSyncDirection: "Направление обмена",
+  cxSyncConsent:
+    "Разрешить обмен с выбранным ресурсом? Сохранённый профиль можно будет запускать автоматически по расписанию. Существующий локальный файл перед заменой копируется в .bak.",
+  cxSyncSave: "Выбрать файл и сохранить профиль",
+  cxSyncNow: "Синхронизировать сейчас",
+  bgTitle: "Фоновая автоматизация Windows",
+  bgEnable: "Запускать задания при входе в Windows",
+  bgHelp:
+    "Планировщик запускает StoreFlow без открытого интерфейса. При включённом режиме закрытие окна оставляет задания работающими. Повторы и журнал доступны в Автоматизации. Выполнение идёт от текущего пользователя, пока он вошёл в Windows; приложение и фон используют один процесс.",
+  bgInstalledOnly:
+    "Доступно после установки NSIS; Portable, MSI и dev не регистрируют задания",
+  bgQuit: "Полностью завершить StoreFlow",
+  bgQuitConfirm:
+    "Остановить фон и выйти? Текущий шаг завершится безопасно; расписание продолжится при следующем запуске.",
+  cxTitle: "Облачные подключения и REST / CRM / POS",
+  cxName: "Название подключения",
+  cxKind: "Провайдер",
+  cxClient: "Идентификатор OAuth-клиента",
+  cxTenant: "Microsoft tenant (common — личные и рабочие аккаунты)",
+  cxBase: "Адрес REST API",
+  cxSecret: "Client secret / Bearer-токен (только запись)",
+  cxSecretSave: "Сохранить секрет",
+  cxSignIn: "Войти в браузере",
+  cxDisconnect: "Отключить аккаунт",
+  cxResource: "Spreadsheet ID / путь OneDrive / REST-ресурс",
+  cxRange: "Диапазон Google Sheets",
+  cxInspect: "Посмотреть ресурс",
+  cxDownload: "Скачать в файл",
+  cxUpload: "Загрузить из файла",
+  cxUploadConfirm: "Запись изменит данные внешнего сервиса. Продолжить?",
+  cxConnected: "Подключено",
+  cxDisconnected: "Требуется вход или API-токен",
+  cxHelp:
+    "Google: включите Sheets API и создайте OAuth Desktop client. Microsoft: зарегистрируйте public desktop client с redirect http://localhost/callback и Files.ReadWrite. Секреты шифрует Windows. Укажите ресурс; запись выполняется только по подтверждению. Настройка и ограничения — docs/CONNECTIONS.md.",
+  cxDone: "Операция завершена",
+  cxNew: "Новое подключение",
+};
+const uk: Record<keyof typeof ru, string> = {
+  cxAdapter: "CRM/POS-модуль",
+  wfStep_cloudSync: "Синхронізація з хмарою / API",
+  cxSyncTitle: "Профілі синхронізації",
+  cxSyncProfile: "Профіль обміну",
+  cxSyncHint:
+    "Створіть профіль тут, потім оберіть його у кроці Синхронізація розділу Автоматизація. Доступні розклад, журнал і повтори.",
+  cxSyncDirection: "Напрямок обміну",
+  cxSyncConsent:
+    "Дозволити обмін з обраним ресурсом? Профіль можна буде запускати автоматично за розкладом. Наявний локальний файл перед заміною копіюється у .bak.",
+  cxSyncSave: "Обрати файл і зберегти профіль",
+  cxSyncNow: "Синхронізувати зараз",
+  bgTitle: "Фонова автоматизація Windows",
+  bgEnable: "Запускати завдання при вході у Windows",
+  bgHelp:
+    "Планувальник запускає StoreFlow без відкритого інтерфейсу. Закриття вікна залишає завдання активними, якщо режим увімкнено. Повтори й журнал — в Автоматизації. Працює від поточного користувача під час його сеансу; інтерфейс і фон використовують один процес.",
+  bgInstalledOnly:
+    "Доступно після встановлення NSIS; Portable, MSI і dev не реєструють завдання",
+  bgQuit: "Повністю завершити StoreFlow",
+  bgQuitConfirm:
+    "Зупинити фон і вийти? Поточний крок завершиться безпечно; розклад продовжиться після наступного запуску.",
+  cxTitle: "Хмарні підключення та REST / CRM / POS",
+  cxName: "Назва підключення",
+  cxKind: "Сервіс",
+  cxClient: "Ідентифікатор OAuth-клієнта",
+  cxTenant: "Microsoft tenant (common — особисті й робочі акаунти)",
+  cxBase: "Адреса REST API",
+  cxSecret: "Client secret / Bearer-токен (лише запис)",
+  cxSecretSave: "Зберегти секрет",
+  cxSignIn: "Увійти в браузері",
+  cxDisconnect: "Відключити акаунт",
+  cxResource: "Spreadsheet ID / шлях OneDrive / REST-ресурс",
+  cxRange: "Діапазон Google Sheets",
+  cxInspect: "Переглянути ресурс",
+  cxDownload: "Завантажити у файл",
+  cxUpload: "Завантажити з файлу",
+  cxUploadConfirm: "Запис змінить дані зовнішнього сервісу. Продовжити?",
+  cxConnected: "Підключено",
+  cxDisconnected: "Потрібен вхід або API-токен",
+  cxHelp:
+    "Google: увімкніть Sheets API та створіть OAuth Desktop client. Microsoft: зареєструйте public desktop client з redirect http://localhost/callback і Files.ReadWrite. Секрети шифрує Windows. Запис — лише після підтвердження. Деталі — docs/CONNECTIONS.md.",
+  cxDone: "Операцію завершено",
+  cxNew: "Нове підключення",
+};
+const en: Record<keyof typeof ru, string> = {
+  cxAdapter: "CRM/POS adapter",
+  wfStep_cloudSync: "Cloud / API synchronization",
+  cxSyncTitle: "Synchronization profiles",
+  cxSyncProfile: "Exchange profile",
+  cxSyncHint:
+    "Create a profile here, then select it in an Automation synchronization step. Schedules, logs and retries are supported.",
+  cxSyncDirection: "Exchange direction",
+  cxSyncConsent:
+    "Allow this exchange? Saved profiles can run automatically on a schedule. An existing local file is copied to .bak before replacement.",
+  cxSyncSave: "Choose file and save profile",
+  cxSyncNow: "Synchronize now",
+  bgTitle: "Windows background automation",
+  bgEnable: "Run jobs when signing in to Windows",
+  bgHelp:
+    "Task Scheduler starts StoreFlow without an open interface. When enabled, closing the window keeps jobs running. Retries and logs are available in Automation. Runs as the current signed-in user; the UI and background share one process.",
+  bgInstalledOnly:
+    "Available in an installed NSIS build; Portable, MSI and dev do not register tasks",
+  bgQuit: "Quit StoreFlow completely",
+  bgQuitConfirm:
+    "Stop background execution and quit? The current step will finish safely; schedules resume on the next launch.",
+  cxTitle: "Cloud connections and REST / CRM / POS",
+  cxName: "Connection name",
+  cxKind: "Provider",
+  cxClient: "OAuth Client ID",
+  cxTenant: "Microsoft tenant (common — personal and work accounts)",
+  cxBase: "REST URL",
+  cxSecret: "Client secret / Bearer token (write only)",
+  cxSecretSave: "Save secret",
+  cxSignIn: "Sign in using browser",
+  cxDisconnect: "Disconnect account",
+  cxResource: "Spreadsheet ID / OneDrive path / REST resource",
+  cxRange: "Google Sheets range",
+  cxInspect: "Inspect resource",
+  cxDownload: "Download to file",
+  cxUpload: "Upload from file",
+  cxUploadConfirm: "This will change data in the external service. Continue?",
+  cxConnected: "Connected",
+  cxDisconnected: "Sign in or supply an API token",
+  cxHelp:
+    "Google: enable Sheets API and create an OAuth Desktop client. Microsoft: register a public desktop client with http://localhost/callback redirect and Files.ReadWrite. Windows encrypts secrets. Writes require confirmation. Setup and limits: docs/CONNECTIONS.md.",
+  cxDone: "Operation completed",
+  cxNew: "New connection",
+};
+export const connections = { ru, uk, en };

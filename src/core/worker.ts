@@ -37,6 +37,7 @@ const hostCall = <T>(payload: Record<string, unknown>) =>
     port.postMessage({ host: { id, ...payload } });
   });
 service.host = {
+  sync: (profile) => hostCall({ op: "sync", profile }),
   exec,
   event: (event) => port.postMessage({ event }),
   pdf: (html, file) => hostCall<void>({ op: "pdf", html, file }),
@@ -48,7 +49,7 @@ service.host = {
 };
 
 // Автоматизация: регулярно (раз в 15 секунд) проверяются расписания, папки и очередь запусков.
-setInterval(() => {
+const pollTimer = setInterval(() => {
   try {
     service.workflow.tick();
   } catch (e) {
@@ -69,8 +70,26 @@ port.on(
   (
     message:
       | Request
+      | { shutdown: true }
       | { hostResult: { id: number; error?: string; result?: unknown } },
   ) => {
+    if ("shutdown" in message) {
+      clearInterval(pollTimer);
+      service.workflow.dispose();
+      service.excel.cancelled = true;
+      void service.workflow
+        .settle()
+        .then(() => queue)
+        .then(() => {
+          service.db.close();
+          port.postMessage({ shutdownReady: true });
+        })
+        .catch((e) => {
+          console.error("Shutdown:", e);
+          port.postMessage({ shutdownReady: true });
+        });
+      return;
+    }
     if ("hostResult" in message) {
       const waiting = hostPending.get(message.hostResult.id);
       hostPending.delete(message.hostResult.id);

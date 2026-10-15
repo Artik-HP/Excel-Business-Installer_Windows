@@ -89,6 +89,7 @@ Electron включает Chromium и Node.js; их уведомления на�
 | safe-buffer | 5.1.2 | MIT |
 | safe-buffer | 5.2.1 | MIT |
 | saxes | 5.0.1 | ISC |
+| saxes | 6.0.0 | ISC |
 | scheduler | 0.28.0 | MIT |
 | setimmediate | 1.0.5 | MIT |
 | string_decoder | 1.1.1 | MIT |
@@ -101,6 +102,7 @@ Electron включает Chromium и Node.js; их уведомления на�
 | util-deprecate | 1.0.2 | MIT |
 | uuid | 11.1.1 | MIT |
 | wrappy | 1.0.2 | ISC |
+| xlsx | 0.20.3 | Apache-2.0 |
 | xml-naming | 0.3.0 | MIT |
 | xmlchars | 2.2.0 | MIT |
 | yauzl | 3.4.0 | MIT |

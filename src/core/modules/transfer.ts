@@ -116,7 +116,7 @@ export const transferHandlers: Handlers = {
     const session = svc.transfers.open(input.session);
     const files: TransferFileInfo[] = [];
     for (const p of ctx.files)
-      files.push((await svc.transfers.add(session, p)).info);
+      files.push((await svc.transfers.add(session, p, hooksOf(svc))).info);
     return { session: session.id, files };
   },
   transferReopen: async (svc, input) => {

@@ -174,6 +174,7 @@ async function loadTarget(
     ...handle.read,
     sheet: handle.sheet,
     cancelled: hooks.cancelled,
+    progress: hooks.progress,
   });
   const rows: string[][] = [];
   const numbers: number[] = [];
@@ -399,6 +400,7 @@ export async function runTransfer(
         ...source.read,
         sheet: source.sheet,
         cancelled: hooks.cancelled,
+        progress: hooks.progress,
       });
       for (const w of stream.warnings)
         if (!plan.warnings.includes(w)) plan.warnings.push(w);

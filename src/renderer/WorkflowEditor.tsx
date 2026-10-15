@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { exportReports } from "../shared/primitives";
 import { integrationIds } from "../shared/integrations";
+import type { SyncProfile } from "../shared/connections";
 import {
   compareOps,
   stepKinds,
@@ -17,11 +18,53 @@ import { Field, Modal, useUI } from "./ui";
 
 // Редактор сценария: название, когда запускать и список шагов из фиксированного набора.
 const weekdayOrder = [1, 2, 3, 4, 5, 6, 0];
+function SyncProfileField({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (id: string) => void;
+}) {
+  const { t } = useUI();
+  const [rows, setRows] = useState<SyncProfile[]>([]);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let live = true;
+    void window.storeflow
+      .call<SyncProfile[]>("connectionSyncList", {})
+      .then((r) => {
+        if (live) setRows(r);
+      })
+      .catch((e) => {
+        if (live) setError(String(e));
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+  return (
+    <Field label={t("cxSyncProfile")}>
+      <select value={value} onChange={(e) => onChange(e.target.value)} required>
+        <option value="">—</option>
+        {rows.map((r) => (
+          <option key={r.id} value={r.id}>
+            {r.name} · {r.fileName} ·{" "}
+            {r.direction === "download" ? t("cxDownload") : t("cxUpload")}
+          </option>
+        ))}
+      </select>
+      <p className="footnote">{t("cxSyncHint")}</p>
+      {error && <p role="alert">{error}</p>}
+    </Field>
+  );
+}
 type Defaults = { store: string; supplier: string };
 
 const blankStep = (kind: StepKind, d: Defaults): Step => {
   const base = { id: crypto.randomUUID(), retries: 0, retryDelaySec: 60 };
   switch (kind) {
+    case "cloudSync":
+      return { ...base, kind, profile: "" };
     case "export":
       return {
         ...base,
@@ -146,7 +189,9 @@ export function WorkflowEditor({
   const patchStep = (index: number, patch: Partial<Step>) =>
     setDef((d) => ({
       ...d,
-      steps: d.steps.map((s, i) => (i === index ? ({ ...s, ...patch } as Step) : s)),
+      steps: d.steps.map((s, i) =>
+        i === index ? ({ ...s, ...patch } as Step) : s,
+      ),
     }));
   const move = (index: number, by: number) =>
     setDef((d) => {
@@ -157,7 +202,9 @@ export function WorkflowEditor({
       return { ...d, steps };
     });
   const addFolder = (row: FolderRow) =>
-    setFolders((list) => (list.some((f) => f.id === row.id) ? list : [...list, row]));
+    setFolders((list) =>
+      list.some((f) => f.id === row.id) ? list : [...list, row],
+    );
 
   const save = () => {
     const parsed = workflowDef.safeParse(def);
@@ -194,7 +241,8 @@ export function WorkflowEditor({
   };
 
   const trigger = def.trigger;
-  const setTrigger = (next: Trigger) => setDef((d) => ({ ...d, trigger: next }));
+  const setTrigger = (next: Trigger) =>
+    setDef((d) => ({ ...d, trigger: next }));
 
   return (
     <Modal title={id ? t("wfEditorEdit") : t("wfEditorNew")} close={close}>
@@ -225,7 +273,9 @@ export function WorkflowEditor({
           <Field label={t("wfTriggerType")}>
             <select
               value={trigger.kind}
-              onChange={(e) => setTrigger(blankTrigger(e.target.value as Trigger["kind"]))}
+              onChange={(e) =>
+                setTrigger(blankTrigger(e.target.value as Trigger["kind"]))
+              }
             >
               {(["manual", "interval", "daily", "folder"] as const).map((k) => (
                 <option key={k} value={k}>
@@ -253,7 +303,9 @@ export function WorkflowEditor({
                 <input
                   type="time"
                   value={trigger.time}
-                  onChange={(e) => setTrigger({ ...trigger, time: e.target.value })}
+                  onChange={(e) =>
+                    setTrigger({ ...trigger, time: e.target.value })
+                  }
                 />
               </Field>
               <fieldset className="checks">
@@ -291,7 +343,9 @@ export function WorkflowEditor({
                 <input
                   value={trigger.pattern}
                   maxLength={60}
-                  onChange={(e) => setTrigger({ ...trigger, pattern: e.target.value })}
+                  onChange={(e) =>
+                    setTrigger({ ...trigger, pattern: e.target.value })
+                  }
                 />
               </Field>
               <p className="footnote">
@@ -313,7 +367,10 @@ export function WorkflowEditor({
             onChange={(patch) => patchStep(i, patch)}
             onMove={(by) => move(i, by)}
             onRemove={() =>
-              setDef((d) => ({ ...d, steps: d.steps.filter((x) => x.id !== s.id) }))
+              setDef((d) => ({
+                ...d,
+                steps: d.steps.filter((x) => x.id !== s.id),
+              }))
             }
           />
         ))}
@@ -416,7 +473,12 @@ function StepCard({
                         : k === "management"
                           ? { kind: "management" }
                           : { kind: "priceList", priceKind: "retail" },
-                    format: k === "report" ? step.format : step.format === "csv" ? "xlsx" : step.format,
+                    format:
+                      k === "report"
+                        ? step.format
+                        : step.format === "csv"
+                          ? "xlsx"
+                          : step.format,
                   });
                 }}
               >
@@ -435,7 +497,8 @@ function StepCard({
                     onChange({
                       what: {
                         kind: "report",
-                        report: e.target.value as (typeof exportReports)[number],
+                        report: e.target
+                          .value as (typeof exportReports)[number],
                       },
                     })
                   }
@@ -474,7 +537,9 @@ function StepCard({
                 }
               >
                 <option value="xlsx">XLSX</option>
-                {step.what.kind === "report" && <option value="csv">CSV</option>}
+                {step.what.kind === "report" && (
+                  <option value="csv">CSV</option>
+                )}
                 <option value="pdf">PDF</option>
               </select>
             </Field>
@@ -522,7 +587,10 @@ function StepCard({
         <>
           <div className="form-grid">
             <Field label={t("wfStore")}>
-              <select value={step.store} onChange={(e) => onChange({ store: e.target.value })}>
+              <select
+                value={step.store}
+                onChange={(e) => onChange({ store: e.target.value })}
+              >
                 <option value="">—</option>
                 {data.stores
                   .filter((s) => s.active)
@@ -537,7 +605,9 @@ function StepCard({
               <select
                 value={step.windowDays}
                 onChange={(e) =>
-                  onChange({ windowDays: Number(e.target.value) as 7 | 30 | 60 | 90 })
+                  onChange({
+                    windowDays: Number(e.target.value) as 7 | 30 | 60 | 90,
+                  })
                 }
               >
                 {[7, 30, 60, 90].map((d) => (
@@ -553,14 +623,18 @@ function StepCard({
                 min={0}
                 max={365}
                 value={step.coverDays}
-                onChange={(e) => onChange({ coverDays: Number(e.target.value) })}
+                onChange={(e) =>
+                  onChange({ coverDays: Number(e.target.value) })
+                }
               />
             </Field>
             <Field label={t("wfChoice")}>
               <select
                 value={step.supplierChoice}
                 onChange={(e) =>
-                  onChange({ supplierChoice: e.target.value as "primary" | "cheapest" })
+                  onChange({
+                    supplierChoice: e.target.value as "primary" | "cheapest",
+                  })
                 }
               >
                 <option value="primary">{t("wfChoice_primary")}</option>
@@ -575,7 +649,10 @@ function StepCard({
       {step.kind === "priceListAnalyze" && (
         <>
           <Field label={t("wfSupplier")}>
-            <select value={step.supplier} onChange={(e) => onChange({ supplier: e.target.value })}>
+            <select
+              value={step.supplier}
+              onChange={(e) => onChange({ supplier: e.target.value })}
+            >
               <option value="">—</option>
               {data.suppliers
                 .filter((s) => s.active)
@@ -601,7 +678,9 @@ function StepCard({
               <select
                 value={step.metric}
                 onChange={(e) =>
-                  onChange({ metric: e.target.value as (typeof workflowMetrics)[number] })
+                  onChange({
+                    metric: e.target.value as (typeof workflowMetrics)[number],
+                  })
                 }
               >
                 {workflowMetrics.map((m) => (
@@ -614,7 +693,11 @@ function StepCard({
             <Field label={t("wfCompare")}>
               <select
                 value={step.op}
-                onChange={(e) => onChange({ op: e.target.value as (typeof compareOps)[number] })}
+                onChange={(e) =>
+                  onChange({
+                    op: e.target.value as (typeof compareOps)[number],
+                  })
+                }
               >
                 {compareOps.map((o) => (
                   <option key={o} value={o}>
@@ -649,7 +732,9 @@ function StepCard({
           <Field label={t("wfLevel")}>
             <select
               value={step.level}
-              onChange={(e) => onChange({ level: e.target.value as "info" | "warn" })}
+              onChange={(e) =>
+                onChange({ level: e.target.value as "info" | "warn" })
+              }
             >
               <option value="info">{t("wfLevel_info")}</option>
               <option value="warn">{t("wfLevel_warn")}</option>
@@ -666,7 +751,9 @@ function StepCard({
               <select
                 value={step.channel}
                 onChange={(e) =>
-                  onChange({ channel: e.target.value as "telegram" | "webhook" })
+                  onChange({
+                    channel: e.target.value as "telegram" | "webhook",
+                  })
                 }
               >
                 {integrationIds.map((c) => (
@@ -680,7 +767,9 @@ function StepCard({
               <select
                 value={step.level}
                 onChange={(e) =>
-                  onChange({ level: e.target.value as "info" | "warn" | "error" })
+                  onChange({
+                    level: e.target.value as "info" | "warn" | "error",
+                  })
                 }
               >
                 <option value="info">{t("wfLevel_info")}</option>
@@ -703,6 +792,13 @@ function StepCard({
         </>
       )}
 
+      {step.kind === "cloudSync" && (
+        <SyncProfileField
+          value={step.profile}
+          onChange={(profile) => onChange({ profile })}
+        />
+      )}
+
       {retryable && step.kind !== "priceListApply" && (
         <div className="form-grid">
           <Field label={t("wfRetries")}>
@@ -720,7 +816,9 @@ function StepCard({
               min={5}
               max={3600}
               value={step.retryDelaySec}
-              onChange={(e) => onChange({ retryDelaySec: Number(e.target.value) })}
+              onChange={(e) =>
+                onChange({ retryDelaySec: Number(e.target.value) })
+              }
             />
           </Field>
         </div>

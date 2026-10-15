@@ -58,6 +58,7 @@ import { IntegrationsPage } from "./Integrations";
 import { AssistantPage } from "./Assistant";
 import { LoginScreen, UsersPanel, useIdleLock } from "./Auth";
 import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
+import { LotsPanel } from "./Lots";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
 import { scaled } from "../core/numbers";
@@ -620,6 +621,7 @@ export function App() {
             />
           </section>
           <ReservationsPanel />
+          <LotsPanel />
           <MovementsPanel />
         </>
       );

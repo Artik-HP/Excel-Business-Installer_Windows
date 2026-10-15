@@ -1,0 +1,383 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { setImmediate } from "node:timers/promises";
+import yauzl from "yauzl";
+import { SaxesParser } from "saxes";
+import { XMLParser } from "fast-xml-parser";
+import { SSF } from "xlsx";
+import { LIMITS } from "./sheet.js";
+import { assertSafeXml } from "./xml.js";
+
+type Node = {
+  name: string;
+  attrs: Record<string, string>;
+  text: string;
+  children: Node[];
+};
+export type WorkbookHooks = {
+  cancelled?: () => boolean;
+  progress?: (phase: string, done: number, total: number) => void;
+};
+const array = <T>(value: T | T[] | undefined): T[] =>
+  value === undefined ? [] : Array.isArray(value) ? value : [value];
+const local = (name: string) => name.split(":").at(-1)!;
+const child = (node: Node, name: string) =>
+  node.children.find((c) => c.name === name);
+const textOf = (node: Node): string =>
+  node.name === "rPh"
+    ? ""
+    : node.name === "t"
+      ? node.text
+      : node.children.map(textOf).join("");
+
+/** ZIP entries and shared strings stay on disk. RAM holds at most one XML chunk and its rows. */
+export class StreamingWorkbook {
+  private entries = new Map<string, yauzl.Entry>();
+  private strings?: DatabaseSync;
+  private temp?: string;
+  private closed = false;
+  private date1904 = false;
+  private styles: string[] = [];
+  sheets: { name: string; entry: string }[] = [];
+  dataStartsAt = 0;
+  private merges: { start: number; end: number }[] = [];
+  checkMerges(start: number) {
+    this.dataStartsAt = start;
+    if (this.merges.some((m) => m.end >= start))
+      throw new Error(
+        "Объединённые ячейки данных требуют разделения в исходной книге",
+      );
+  }
+  private constructor(
+    private zip: yauzl.ZipFile,
+    private hooks: WorkbookHooks,
+  ) {}
+
+  static async open(
+    file: string,
+    hooks: WorkbookHooks = {},
+  ): Promise<StreamingWorkbook> {
+    if (fs.statSync(file).size > 512 * 1024 * 1024)
+      throw new Error("Потоковый XLSX: максимальный размер архива — 512 МБ");
+    const zip = await new Promise<yauzl.ZipFile>((resolve, reject) =>
+      yauzl.open(
+        file,
+        { lazyEntries: true, autoClose: false, strictFileNames: true },
+        (e, z) =>
+          e || !z
+            ? reject(new Error("Повреждённый XLSX или зашифрованная книга"))
+            : resolve(z),
+      ),
+    );
+    const source = new StreamingWorkbook(zip, hooks);
+    try {
+      await new Promise<void>((resolve, reject) => {
+        let expanded = 0;
+        zip.on("error", reject);
+        zip.on("entry", (entry: yauzl.Entry) => {
+          expanded += entry.uncompressedSize;
+          if (
+            source.entries.has(entry.fileName) ||
+            entry.generalPurposeBitFlag & 1 ||
+            expanded > 4 * 1024 ** 3 ||
+            source.entries.size >= 10000
+          ) {
+            reject(new Error("Небезопасный или слишком большой архив XLSX"));
+            return;
+          }
+          source.entries.set(entry.fileName, entry);
+          zip.readEntry();
+        });
+        zip.once("end", resolve);
+        zip.readEntry();
+      });
+      await source.initialize();
+      return source;
+    } catch (e) {
+      source.close();
+      throw e;
+    }
+  }
+
+  private check() {
+    if (this.hooks.cancelled?.()) throw new Error("Операция отменена");
+  }
+  private async stream(name: string): Promise<fs.ReadStream> {
+    this.check();
+    const entry = this.entries.get(name);
+    if (!entry) throw new Error("Повреждённый XLSX: отсутствует " + name);
+    return new Promise((resolve, reject) =>
+      this.zip.openReadStream(entry, (e, stream) =>
+        e || !stream
+          ? reject(new Error("Не удалось распаковать XLSX"))
+          : resolve(stream as fs.ReadStream),
+      ),
+    );
+  }
+  private async xml(name: string) {
+    const entry = this.entries.get(name);
+    if (!entry || entry.uncompressedSize > 4 * 1024 * 1024)
+      throw new Error("Повреждённые или слишком большие метаданные XLSX");
+    const stream = await this.stream(name);
+    const chunks: Buffer[] = [];
+    for await (const chunk of stream) {
+      this.check();
+      chunks.push(chunk as Buffer);
+    }
+    const buffer = Buffer.concat(chunks);
+    const text = new TextDecoder(
+      buffer[0] === 0xff && buffer[1] === 0xfe ? "utf-16le" : "utf-8",
+    ).decode(buffer);
+    assertSafeXml(text);
+    return new XMLParser({
+      ignoreAttributes: false,
+      removeNSPrefix: true,
+      parseTagValue: false,
+    }).parse(text);
+  }
+  private async initialize() {
+    const book = await this.xml("xl/workbook.xml");
+    const rels = await this.xml("xl/_rels/workbook.xml.rels");
+    this.date1904 = ["1", "true"].includes(
+      String(book.workbook?.workbookPr?.["@_date1904"]),
+    );
+    const relationships = array<{ [key: string]: string }>(
+      rels.Relationships?.Relationship,
+    );
+    for (const sheet of array<Record<string, string>>(
+      book.workbook?.sheets?.sheet,
+    )) {
+      const rel = relationships.find((r) => r["@_Id"] === sheet["@_id"]);
+      if (!rel || rel["@_TargetMode"] === "External")
+        throw new Error("Некорректная ссылка листа XLSX");
+      const entry = path.posix.normalize(
+        rel["@_Target"].startsWith("/")
+          ? rel["@_Target"].slice(1)
+          : "xl/" + rel["@_Target"],
+      );
+      if (!entry.startsWith("xl/") || !this.entries.has(entry))
+        throw new Error("Некорректный путь листа XLSX");
+      this.sheets.push({ name: sheet["@_name"], entry });
+    }
+    if (this.entries.has("xl/styles.xml")) {
+      const styles = (await this.xml("xl/styles.xml")).styleSheet;
+      const formats = new Map(
+        array<Record<string, string>>(styles?.numFmts?.numFmt).map((f) => [
+          Number(f["@_numFmtId"]),
+          f["@_formatCode"],
+        ]),
+      );
+      this.styles = array<Record<string, string>>(styles?.cellXfs?.xf).map(
+        (f) =>
+          formats.get(Number(f["@_numFmtId"])) ??
+          SSF.get_table()[Number(f["@_numFmtId"])] ??
+          "General",
+      );
+    }
+    if (this.entries.has("xl/sharedStrings.xml")) {
+      this.temp = fs.mkdtempSync(path.join(os.tmpdir(), "storeflow-xlsx-"));
+      this.strings = new DatabaseSync(path.join(this.temp, "strings.sqlite"));
+      this.strings.exec(
+        "PRAGMA journal_mode=OFF; CREATE TABLE strings(id INTEGER PRIMARY KEY,value TEXT NOT NULL)",
+      );
+      const insert = this.strings.prepare("INSERT INTO strings VALUES(?,?)");
+      let id = 0;
+      this.strings.exec("BEGIN");
+      for await (const item of this.items("xl/sharedStrings.xml", "si")) {
+        const text = textOf(item);
+        if (text.length > LIMITS.maxCell)
+          throw new Error("Слишком длинное значение ячейки");
+        insert.run(id++, text);
+        if (id % 2000 === 0) {
+          this.check();
+          await setImmediate();
+        }
+      }
+      this.strings.exec("COMMIT");
+    }
+  }
+
+  private async *items(name: string, tag: string): AsyncGenerator<Node> {
+    const stream = await this.stream(name);
+    const parser = new SaxesParser();
+    let stack: Node[] = [];
+    let depth = 0;
+    let size = 0;
+    let characters = 0;
+    let queue: Node[] = [];
+    let decoded = 0;
+    let decoder: TextDecoder | undefined;
+    parser.on("doctype", () => {
+      throw new Error("DOCTYPE запрещён в XLSX");
+    });
+    parser.on("opentag", (t) => {
+      if (++depth > 64) throw new Error("Слишком глубокий XML в XLSX");
+      const name = local(t.name);
+      if (name === tag || stack.length) {
+        if (++size > 10000) throw new Error("Слишком сложная строка XLSX");
+        const node: Node = {
+          name,
+          attrs: t.attributes as Record<string, string>,
+          text: "",
+          children: [],
+        };
+        stack.at(-1)?.children.push(node);
+        stack.push(node);
+      }
+      if (tag === "row" && name === "mergeCell") {
+        const range = String(t.attributes.ref ?? "").match(
+          /^[A-Z]+(\d+):[A-Z]+(\d+)$/,
+        );
+        if (range) {
+          if (this.merges.length >= 10000)
+            throw new Error("Слишком много объединённых диапазонов XLSX");
+          this.merges.push({ start: Number(range[1]), end: Number(range[2]) });
+        }
+        if (
+          range &&
+          Number(range[2]) >= this.dataStartsAt &&
+          this.dataStartsAt > 0
+        )
+          throw new Error(
+            "Объединённые ячейки данных требуют разделения в исходной книге",
+          );
+      }
+    });
+    const addText = (text: string) => {
+      const node = stack.at(-1);
+      if (node) {
+        characters += text.length;
+        if (
+          characters >
+          LIMITS.maxCell * (tag === "si" ? 1 : LIMITS.maxColumns)
+        )
+          throw new Error("Слишком длинная строка XLSX");
+        node.text += text;
+        if (node.text.length > LIMITS.maxCell)
+          throw new Error("Слишком длинное значение ячейки");
+      }
+    };
+    parser.on("text", addText);
+    parser.on("cdata", addText);
+    parser.on("closetag", () => {
+      depth--;
+      if (stack.length) {
+        const node = stack.pop()!;
+        if (!stack.length) {
+          queue.push(node);
+          size = 0;
+          characters = 0;
+        }
+      }
+    });
+    try {
+      for await (const chunk of stream) {
+        this.check();
+        const buffer = chunk as Buffer;
+        decoder ??= new TextDecoder(
+          buffer[0] === 0xff && buffer[1] === 0xfe ? "utf-16le" : "utf-8",
+          { fatal: true },
+        );
+        parser.write(decoder.decode(buffer, { stream: true }));
+        decoded += buffer.length;
+        this.hooks.progress?.(
+          "read",
+          decoded,
+          this.entries.get(name)!.uncompressedSize,
+        );
+        for (const node of queue) yield node;
+        queue = [];
+      }
+      parser.write(decoder?.decode() ?? "").close();
+      for (const node of queue) yield node;
+    } finally {
+      stream.destroy();
+      stack = [];
+    }
+  }
+
+  async *rows(
+    sheetName: string,
+  ): AsyncGenerator<{ cells: string[]; number: number; problem?: string }> {
+    this.merges = [];
+    this.dataStartsAt = 0;
+    const sheet = this.sheets.find((s) => s.name === sheetName);
+    if (!sheet) throw new Error("Лист не найден: " + sheetName);
+    const lookup = this.strings?.prepare(
+      "SELECT value FROM strings WHERE id=?",
+    );
+    let previous = 0;
+    for await (const row of this.items(sheet.entry, "row")) {
+      const number = Number(row.attrs.r ?? previous + 1);
+      if (
+        !Number.isSafeInteger(number) ||
+        number <= previous ||
+        number > 1048576
+      )
+        throw new Error("Некорректный номер строки XLSX");
+      previous = number;
+      const cells: string[] = [];
+      let problem: string | undefined;
+      for (const cell of row.children.filter((n) => n.name === "c")) {
+        const ref = cell.attrs.r?.match(/^([A-Z]+)\d+$/)?.[1];
+        let col = 0;
+        if (ref) for (const c of ref) col = col * 26 + c.charCodeAt(0) - 64;
+        else col = cells.length + 1;
+        if (col > LIMITS.maxColumns) throw new Error("Лимит: 200 столбцов");
+        while (cells.length < col) cells.push("");
+        const value = child(cell, "v");
+        let text = value?.text ?? "";
+        if (child(cell, "f") && (!value || (!text && cell.attrs.t !== "str")))
+          problem = "Формула без сохранённого результата";
+        if (cell.attrs.t === "s") {
+          const index = Number(text);
+          const found =
+            Number.isSafeInteger(index) && index >= 0
+              ? (lookup?.get(index) as { value: string } | undefined)
+              : undefined;
+          if (!found) throw new Error("Повреждённый индекс общей строки XLSX");
+          text = found.value;
+        } else if (cell.attrs.t === "inlineStr")
+          text = textOf(child(cell, "is") ?? cell);
+        else if (cell.attrs.t === "e")
+          problem = "Ошибка формулы Excel: " + text;
+        else if (cell.attrs.t === "b") text = text === "1" ? "true" : "false";
+        else if (cell.attrs.t === "d" && text) {
+          const date = new Date(text);
+          if (!Number.isFinite(date.getTime()))
+            throw new Error("Некорректная дата XLSX");
+          text = date.toISOString();
+        } else if (
+          text &&
+          SSF.is_date(this.styles[Number(cell.attrs.s ?? 0)] ?? "General") &&
+          !["str", "inlineStr"].includes(cell.attrs.t)
+        ) {
+          const serial = Number(text);
+          if (!Number.isFinite(serial))
+            throw new Error("Некорректная дата XLSX");
+          const date = new Date(
+            Math.round(
+              (serial - 25569 + (this.date1904 ? 1462 : 0)) * 86400000,
+            ),
+          );
+          if (!Number.isFinite(date.getTime()))
+            throw new Error("Дата вне диапазона XLSX");
+          text = date.toISOString();
+        }
+        if (text.length > LIMITS.maxCell)
+          throw new Error("Слишком длинное значение ячейки");
+        cells[col - 1] = text;
+      }
+      yield { cells, number, problem };
+    }
+  }
+  close() {
+    if (this.closed) return;
+    this.closed = true;
+    this.strings?.close();
+    this.zip.close();
+    if (this.temp) fs.rmSync(this.temp, { recursive: true, force: true });
+  }
+}

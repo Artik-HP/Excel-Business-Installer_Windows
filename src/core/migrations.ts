@@ -201,6 +201,12 @@ export const migrations: Migration[] = [
     sql: workflowSql,
     numeric: { workflow_runs: ["step", "attempt"] },
   },
+  {
+    version: 10,
+    name: "lots-serials-expiry",
+    sql: lotSql,
+    numeric: { lot_balances: ["qty"], lot_movements: ["qty"] },
+  },
 ];
 
 export const LATEST_VERSION = Math.max(1, ...migrations.map((m) => m.version));
@@ -215,3 +221,4 @@ export function numericColumnsAt(version: number): Record<string, string[]> {
         result[table] = [...new Set([...(result[table] ?? []), ...columns])];
   return result;
 }
+import { lotSql } from "./lots.js";

@@ -16,6 +16,7 @@ import type {
   ReservationRow,
 } from "../shared/stock.js";
 import { Database } from "./database.js";
+import { Lots } from "./lots.js";
 import { add, mulDiv } from "./numbers.js";
 import { INCOMING_SQL, RESERVED_SQL } from "./availability.js";
 import type { z } from "zod";
@@ -39,6 +40,9 @@ export function fingerprint(value: unknown): string {
 }
 export class Ledger {
   constructor(public db: Database) {}
+  get lots() {
+    return new Lots(this.db);
+  }
   audit(action: string, entity: string, details: unknown) {
     this.db.run(
       "INSERT INTO audit(created,action,entity,details) VALUES(?,?,?,?)",
@@ -382,9 +386,10 @@ export class Ledger {
     );
     for (const l of lines) {
       if (!l.quantity) continue;
+      const lineId = randomUUID();
       this.db.run(
         "INSERT INTO lines VALUES(?,?,?,?,?,?,?,?)",
-        randomUUID(),
+        lineId,
         p.id,
         l.product,
         l.quantity,
@@ -400,6 +405,28 @@ export class Ledger {
         l.outgoing ? -l.quantity : l.quantity,
         l.outgoing ? -l.cost : l.cost,
       );
+      if (l.batch?.serials.length && this.product(l.product).unit !== "pcs")
+        throw new Error("Серийные номера доступны только для штучного товара");
+      if (l.outgoing)
+        this.lots.outgoing(
+          p.id,
+          lineId,
+          p.store,
+          l.product,
+          l.quantity,
+          p.lotPolicy ?? "fefo",
+          l.batch,
+          p.kind !== "sale",
+        );
+      else
+        this.lots.receipt(
+          p.id,
+          lineId,
+          p.store,
+          l.product,
+          l.quantity,
+          l.batch,
+        );
     }
     this.audit("document." + p.kind, p.id, p);
     return this.document(p.id);
@@ -459,9 +486,10 @@ export class Ledger {
         hash,
       );
       for (const l of lines) {
+        const lineId = randomUUID();
         this.db.run(
           "INSERT INTO lines VALUES(?,?,?,?,?,?,?,?)",
-          randomUUID(),
+          lineId,
           p.id,
           l.product,
           l.qty,
@@ -471,6 +499,14 @@ export class Ledger {
           l.line,
         );
         this.move(p.id, sale.store, l.product, l.qty, l.cost);
+        this.lots.returnLine(
+          p.id,
+          lineId,
+          sale.store,
+          l.line,
+          l.qty,
+          l.product,
+        );
       }
       this.audit("document.return", p.id, p);
       return this.document(p.id);
@@ -485,6 +521,7 @@ export class Ledger {
       this.checkStore(doc.target);
       for (const l of this.lines(id))
         this.move(id, doc.target, l.product, l.qty, l.cost);
+      this.lots.receiveTransfer(id, doc.target);
       this.db.run("UPDATE documents SET status='received' WHERE id=?", id);
       this.audit("transfer.receive", id, {});
       return this.document(id);
