@@ -645,6 +645,15 @@ else {
       protectedOn = users.protected;
       worker = new Worker(path.join(here, "core/worker.js"), {
         workerData: { directory: app.getPath("userData") },
+        // Ускоренный опрос автоматизации — только в режиме проверки, как и подмена каталога данных:
+        // в обычной работе переменные окружения не меняют периоды.
+        env: testMode
+          ? process.env
+          : {
+              ...process.env,
+              STOREFLOW_TEST_DATA: "",
+              STOREFLOW_TEST_FAST_POLL: "",
+            },
       });
       worker.on(
         "message",

@@ -5,6 +5,11 @@ import { createHash, randomUUID } from "node:crypto";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 const exec = promisify(execFile);
+/** Системные программы запускаются по полному пути из System32, а не по имени (порядок поиска CreateProcess). */
+const systemExe = (name: string) =>
+  process.platform === "win32"
+    ? path.join(process.env.SystemRoot ?? "C:\\Windows", "System32", name)
+    : name;
 const xml = (text: string) =>
   text.replace(
     /[<>&"']/g,
@@ -28,7 +33,7 @@ export class BackgroundSettings {
     private executable: string,
     private installed: boolean,
     private command = async (exe: string, args: string[]) => {
-      const result = await exec(exe, args, {
+      const result = await exec(systemExe(exe), args, {
         windowsHide: true,
         timeout: 30000,
       });
@@ -57,8 +62,23 @@ export class BackgroundSettings {
       taskName: this.taskName,
     };
   }
+  /** Есть ли наша задача в планировщике (проверка не зависит от языка сообщений Windows). */
+  private async taskExists(): Promise<boolean> {
+    try {
+      await this.command("schtasks.exe", ["/Query", "/TN", this.taskName]);
+      return true;
+    } catch {
+      return false;
+    }
+  }
   async set(enabled: boolean) {
-    if (!enabled && !this.enabled) return this.status();
+    // Выключение не должно зависеть от файла настроек и от того, что задачу кто-то уже удалил.
+    if (
+      !enabled &&
+      !this.enabled &&
+      !(this.installed && process.platform === "win32" && (await this.taskExists()))
+    )
+      return this.status();
     if (!this.installed || process.platform !== "win32")
       throw new Error(
         "Фоновый автозапуск доступен в установленной Windows-версии; Portable и dev-режим не регистрируют задания",
@@ -86,7 +106,7 @@ export class BackgroundSettings {
       } finally {
         fs.rmSync(folder, { recursive: true, force: true });
       }
-    } else if (this.enabled) {
+    } else if (await this.taskExists()) {
       await this.command("schtasks.exe", [
         "/Delete",
         "/TN",

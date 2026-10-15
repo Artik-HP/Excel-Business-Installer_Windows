@@ -10,3 +10,5 @@ playwright-report/
 load-results.json
 .tmp-*/
 bench-results.json
+# Шаблон расширения Terminal Keeper запускает команды при открытии папки: в репозитории ему не место.
+.vscode/sessions.json
