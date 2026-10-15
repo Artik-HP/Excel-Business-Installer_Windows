@@ -24,6 +24,7 @@ import { ReportBuilder } from "./reportbuilder.js";
 import { Documents } from "./documents/index.js";
 import { localHost, type Host } from "./host.js";
 import { WorkflowEngine } from "./workflow/engine.js";
+import { LocalRegistry } from "./local-registry.js";
 import { Assistant } from "./assistant/index.js";
 import { ExcelEngine } from "./excel.js";
 import { moduleHandlers } from "./modules/index.js";
@@ -58,6 +59,8 @@ export class Service {
   /** Связь с окном и очередью worker; без неё (тесты) действует локальная реализация. */
   host: Host = localHost;
   demo = false;
+  /** Переносы, выполненные на этом компьютере: откат чужого журнала из восстановленной базы запрещён. */
+  localTransfers!: LocalRegistry;
   /** Сеансы конструктора переноса: открытые файлы только в памяти. */
   transfers = new TransferSessions();
   constructor(public directory: string) {
@@ -97,6 +100,14 @@ export class Service {
     this.excel = new ExcelEngine(this.ledger);
     this.applyWriteSettings();
     this.workflow = new WorkflowEngine(this);
+    this.localTransfers = new LocalRegistry(
+      path.join(this.directory, "transfer-runs.json"),
+    );
+    // Первый запуск с этой защитой: журнал в собственной базе считается выполненным здесь.
+    if (!this.localTransfers.exists())
+      this.localTransfers.init(
+        this.db.all<{ id: string }>("SELECT id FROM transfer_runs").map((r) => r.id),
+      );
   }
   /** Кодировка и разделитель CSV из настроек применяются ко всем текстовым экспортам. */
   applyWriteSettings() {

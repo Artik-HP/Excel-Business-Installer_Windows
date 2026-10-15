@@ -177,6 +177,7 @@ export const transferHandlers: Handlers = {
       input.template ?? null,
       JSON.stringify(sources.map((s) => s.name)),
     );
+    svc.localTransfers.add(id);
     try {
       const result = await runTransfer({
         def: input.def,
@@ -261,6 +262,11 @@ export const transferHandlers: Handlers = {
     if (!row) throw new Error("Запуск не найден");
     if (row.status !== "done")
       throw new Error("Откатить можно только завершённый перенос");
+    // Журнал из восстановленной базы — данные, а не разрешение копировать и удалять файлы.
+    if (!svc.localTransfers.has(row.id))
+      throw new Error(
+        "Этот перенос выполнен не на этом компьютере: откат недоступен",
+      );
     const outputs = JSON.parse(row.outputs) as TransferOutput[];
     const backup = row.backup
       ? (JSON.parse(row.backup) as { original: string; copy: string })
