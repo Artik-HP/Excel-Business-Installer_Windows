@@ -19,7 +19,11 @@ type Node = {
 export type WorkbookHooks = {
   cancelled?: () => boolean;
   progress?: (phase: string, done: number, total: number) => void;
+  /** Предел общих строк в памяти (число и символы); больше — индекс на диске. Для проверок. */
+  memoryStrings?: { count: number; chars: number };
 };
+/** Таблица общих строк обычной книги умещается в память: так чтение быстрее запросов к диску в 10 раз. */
+const MEMORY_STRINGS = { count: 500_000, chars: 16_000_000 };
 const array = <T>(value: T | T[] | undefined): T[] =>
   value === undefined ? [] : Array.isArray(value) ? value : [value];
 const local = (name: string) => name.split(":").at(-1)!;
@@ -48,6 +52,8 @@ export function excelDays(serial: number, date1904: boolean): number {
 export class StreamingWorkbook {
   private entries = new Map<string, yauzl.Entry>();
   private strings?: DatabaseSync;
+  /** Общие строки в памяти, пока их немного; иначе null и индекс на диске (`strings`). */
+  private sharedMemory: string[] | null = null;
   private temp?: string;
   private closed = false;
   private date1904 = false;
@@ -189,25 +195,41 @@ export class StreamingWorkbook {
       );
     }
     if (this.entries.has("xl/sharedStrings.xml")) {
-      this.temp = fs.mkdtempSync(path.join(os.tmpdir(), "storeflow-xlsx-"));
-      this.strings = new DatabaseSync(path.join(this.temp, "strings.sqlite"));
-      this.strings.exec(
-        "PRAGMA journal_mode=OFF; CREATE TABLE strings(id INTEGER PRIMARY KEY,value TEXT NOT NULL)",
-      );
-      const insert = this.strings.prepare("INSERT INTO strings VALUES(?,?)");
+      const limit = this.hooks.memoryStrings ?? MEMORY_STRINGS;
+      let memory: string[] | null = [];
+      let chars = 0;
+      let insert: ReturnType<DatabaseSync["prepare"]> | undefined;
+      // Переход на диск: книга с огромной таблицей строк не должна занимать оперативную память.
+      const spill = () => {
+        this.temp = fs.mkdtempSync(path.join(os.tmpdir(), "storeflow-xlsx-"));
+        this.strings = new DatabaseSync(path.join(this.temp, "strings.sqlite"));
+        this.strings.exec(
+          "PRAGMA journal_mode=OFF; CREATE TABLE strings(id INTEGER PRIMARY KEY,value TEXT NOT NULL)",
+        );
+        insert = this.strings.prepare("INSERT INTO strings VALUES(?,?)");
+        this.strings.exec("BEGIN");
+        memory!.forEach((value, i) => insert!.run(i, value));
+        memory = null;
+      };
+      if (limit.count <= 0) spill();
       let id = 0;
-      this.strings.exec("BEGIN");
       for await (const item of this.items("xl/sharedStrings.xml", "si")) {
         const text = textOf(item);
         if (text.length > LIMITS.maxCell)
           throw new Error("Слишком длинное значение ячейки");
-        insert.run(id++, text);
+        if (memory) {
+          memory.push(text);
+          chars += text.length;
+          if (memory.length > limit.count || chars > limit.chars) spill();
+        } else insert!.run(id, text);
+        id++;
         if (id % 2000 === 0) {
           this.check();
           await setImmediate();
         }
       }
-      this.strings.exec("COMMIT");
+      if (this.strings) this.strings.exec("COMMIT");
+      else this.sharedMemory = memory;
     }
   }
 
@@ -347,10 +369,13 @@ export class StreamingWorkbook {
           const index = Number(text);
           const found =
             Number.isSafeInteger(index) && index >= 0
-              ? (lookup?.get(index) as { value: string } | undefined)
+              ? this.sharedMemory
+                ? this.sharedMemory[index]
+                : (lookup?.get(index) as { value: string } | undefined)?.value
               : undefined;
-          if (!found) throw new Error("Повреждённый индекс общей строки XLSX");
-          text = found.value;
+          if (found === undefined)
+            throw new Error("Повреждённый индекс общей строки XLSX");
+          text = found;
         } else if (cell.attrs.t === "inlineStr")
           text = textOf(child(cell, "is") ?? cell);
         else if (cell.attrs.t === "e")
@@ -387,6 +412,7 @@ export class StreamingWorkbook {
     if (this.closed) return;
     this.closed = true;
     this.strings?.close();
+    this.sharedMemory = null;
     this.zip.close();
     if (this.temp) fs.rmSync(this.temp, { recursive: true, force: true });
   }
