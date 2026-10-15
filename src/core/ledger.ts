@@ -90,6 +90,11 @@ export class Ledger {
     if (next.maximum > 0 && next.maximum < p.minimum)
       throw new Error("Максимальный запас не может быть меньше минимального");
     if (next.image) checkImageRef(next.image);
+    if (
+      p.supplier &&
+      !this.db.one("SELECT id FROM suppliers WHERE id=?", p.supplier)
+    )
+      throw new Error("Поставщик не найден");
     if (p.category)
       this.db.run(
         "INSERT OR IGNORE INTO categories(name) VALUES(?)",

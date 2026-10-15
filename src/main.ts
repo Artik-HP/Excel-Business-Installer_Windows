@@ -38,6 +38,7 @@ import { ConnectionStore } from "./core/connections/store.js";
 import { assertConnectionFile } from "./core/connections/paths.js";
 import type { ConnectionConfig } from "./shared/connections.js";
 import { BackgroundSettings } from "./core/background.js";
+import { humanizeDbError } from "./core/errors.js";
 import { SyncProfiles } from "./core/connections/sync.js";
 import { UserStore } from "./core/auth/users.js";
 import type { authEvents, SessionUser } from "./shared/auth.js";
@@ -901,9 +902,7 @@ else {
               path.join(app.getPath("userData"), "errors.log"),
               new Date().toISOString() + " " + key + " " + message + "\n",
             );
-            if (message.includes("UNIQUE constraint"))
-              throw new Error("SKU или штрихкод уже существует");
-            throw new Error(message);
+            throw new Error(humanizeDbError(message) ?? message);
           }
         },
       );

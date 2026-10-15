@@ -25,6 +25,7 @@ import { approvalOf, runStep, type RunVars, type StepEnv } from "./steps.js";
 import { wfText, type WfKey, type WfLang } from "./strings.js";
 import { STABLE_MS } from "./timing.js";
 import { FolderTrust } from "./trust.js";
+import { humanizeDbError } from "../errors.js";
 
 // Движок автоматизации: расписание, наблюдение за папками, очередь запусков (по одному), повторы,
 // подтверждения опасных шагов, журнал и уведомления. Состояние хранится в базе, поэтому очередь и
@@ -89,7 +90,10 @@ const parseJson = <T>(json: string | null, fallback: T): T => {
     return fallback;
   }
 };
-const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
+const messageOf = (e: unknown) => {
+  const message = e instanceof Error ? e.message : String(e);
+  return humanizeDbError(message) ?? message;
+};
 
 export class WorkflowEngine {
   /** Часы движка: в тестах подменяются. */
