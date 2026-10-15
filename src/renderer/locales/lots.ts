@@ -12,6 +12,8 @@ const ru = {
   lotHelp:
     "Отбор партий не меняет средневзвешенную себестоимость. Продажа просроченных партий блокируется. При поступлении можно указать партию, срок и уникальные серии; при расходе — нужную партию/серии или автоматический отбор.",
   lotHistory: "Движения партии",
+  lotSearch: "Поиск: номер партии или серии, артикул, название",
+  lotMore: "Показать ещё",
 };
 const uk: Record<keyof typeof ru, string> = {
   lotTitle: "Партії та серійні номери",
@@ -27,6 +29,8 @@ const uk: Record<keyof typeof ru, string> = {
   lotHelp:
     "Відбір партій не змінює середньозважену собівартість. Продаж прострочених партій блокується. При надходженні вкажіть партію, термін і серії; при витраті — потрібну партію/серії або автоматичний відбір.",
   lotHistory: "Рух партії",
+  lotSearch: "Пошук: номер партії або серії, артикул, назва",
+  lotMore: "Показати ще",
 };
 const en: Record<keyof typeof ru, string> = {
   lotTitle: "Batches and serial numbers",
@@ -42,5 +46,7 @@ const en: Record<keyof typeof ru, string> = {
   lotHelp:
     "Physical batch selection preserves weighted-average costing. Sales of expired batches are blocked. Enter batch, expiry and unique serials on receipts; choose a batch/serials or automatic allocation on issues.",
   lotHistory: "Batch movements",
+  lotSearch: "Search: batch or serial number, SKU, name",
+  lotMore: "Show more",
 };
 export const lots = { ru, uk, en };

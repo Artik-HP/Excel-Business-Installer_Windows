@@ -47,6 +47,8 @@ export const lotActions = {
     product: id.optional(),
     days: z.number().int().min(0).max(3650).default(30),
     expiring: z.boolean().default(false),
+    /** Часть номера партии или серии, артикула или названия товара. */
+    search: z.string().trim().max(100).default(""),
     limit: z.number().int().min(1).max(5000).default(500),
   }),
   lotMovements: z.object({

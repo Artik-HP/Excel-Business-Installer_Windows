@@ -2,19 +2,27 @@ import { useState } from "react";
 import type { LotRow, LotMovement } from "../shared/lots";
 import { useQuery } from "./useQuery";
 import { Field, Modal, Table, useUI } from "./ui";
+const PAGE = 500;
+const MAX = 5000;
+const HISTORY_PAGE = 200;
+const HISTORY_MAX = 1000;
 export function LotsPanel() {
   const { t, quantity } = useUI();
   const [expiring, setExpiring] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+  // Списки показываются порциями: «Показать ещё» увеличивает предел, пока он не достиг максимума запроса.
+  const [limit, setLimit] = useState(PAGE);
+  const [historyLimit, setHistoryLimit] = useState(HISTORY_PAGE);
   const rows = useQuery<LotRow[]>(
     "lotBalances",
-    { days: 30, expiring, limit: 1000 },
-    [expiring],
+    { days: 30, expiring, search, limit },
+    [expiring, search, limit],
   );
   const history = useQuery<LotMovement[]>(
     "lotMovements",
-    { lot: selected ?? "none", limit: 200 },
-    [selected],
+    { lot: selected ?? "none", limit: historyLimit },
+    [selected, historyLimit],
   );
   const warnings = rows?.filter((r) => r.expired || r.soon).length ?? 0;
   return (
@@ -26,6 +34,17 @@ export function LotsPanel() {
           {t("lotExpiry")}: {warnings} · {t("lotExpired")} / {t("lotSoon")}
         </p>
       )}
+      <Field label={t("lotSearch")}>
+        <input
+          type="search"
+          value={search}
+          maxLength={100}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setLimit(PAGE);
+          }}
+        />
+      </Field>
       <Field label={t("lotAlerts")}>
         <input
           type="checkbox"
@@ -67,8 +86,19 @@ export function LotsPanel() {
           </button>,
         ])}
       />
+      {rows && rows.length >= limit && limit < MAX && (
+        <button onClick={() => setLimit((v) => Math.min(MAX, v + PAGE))}>
+          {t("lotMore")}
+        </button>
+      )}
       {selected && (
-        <Modal title={t("lotHistory")} close={() => setSelected(null)}>
+        <Modal
+          title={t("lotHistory")}
+          close={() => {
+            setSelected(null);
+            setHistoryLimit(HISTORY_PAGE);
+          }}
+        >
           <Table
             headers={[
               t("date"),
@@ -85,6 +115,15 @@ export function LotsPanel() {
               r.document ?? "—",
             ])}
           />
+          {history && history.length >= historyLimit && historyLimit < HISTORY_MAX && (
+            <button
+              onClick={() =>
+                setHistoryLimit((v) => Math.min(HISTORY_MAX, v + HISTORY_PAGE))
+              }
+            >
+              {t("lotMore")}
+            </button>
+          )}
         </Modal>
       )}
     </section>

@@ -229,21 +229,30 @@ export class Lots {
     product?: string;
     days: number;
     expiring: boolean;
+    search?: string;
     limit: number;
   }): LotRow[] {
     const day = today();
     const until = new Date(day + "T12:00:00Z");
     until.setUTCDate(until.getUTCDate() + f.days);
     const end = until.toISOString().slice(0, 10);
+    // Поиск без учёта регистра и без подстановочных знаков: % и _ ищутся как обычные символы.
+    const search = (f.search ?? "").normalize("NFKC").toLowerCase();
+    const like = "%" + search.replace(/[\\%_]/g, "\\$&") + "%";
     return this.db
       .all<Omit<LotRow, "expired" | "soon">>(
-        "SELECT l.*,p.sku,p.name,b.store,s.name storeName,b.qty FROM lot_balances b JOIN lots l ON l.id=b.lot JOIN products p ON p.id=l.product JOIN stores s ON s.id=b.store WHERE b.qty>0 AND (? IS NULL OR b.store=?) AND (? IS NULL OR l.product=?) AND (?=0 OR l.expiry<=?) ORDER BY (l.expiry IS NULL),l.expiry,p.name LIMIT ?",
+        "SELECT l.*,p.sku,p.name,b.store,s.name storeName,b.qty FROM lot_balances b JOIN lots l ON l.id=b.lot JOIN products p ON p.id=l.product JOIN stores s ON s.id=b.store WHERE b.qty>0 AND (? IS NULL OR b.store=?) AND (? IS NULL OR l.product=?) AND (?=0 OR l.expiry<=?) AND (?='' OR storeflow_fold(l.code) LIKE ? ESCAPE '\\' OR storeflow_fold(l.serial) LIKE ? ESCAPE '\\' OR storeflow_fold(p.sku) LIKE ? ESCAPE '\\' OR storeflow_fold(p.name) LIKE ? ESCAPE '\\') ORDER BY (l.expiry IS NULL),l.expiry,p.name LIMIT ?",
         f.store ?? null,
         f.store ?? null,
         f.product ?? null,
         f.product ?? null,
         Number(f.expiring),
         end,
+        search,
+        like,
+        like,
+        like,
+        like,
         f.limit,
       )
       .map((r) => ({
