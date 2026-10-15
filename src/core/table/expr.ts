@@ -7,7 +7,12 @@ import {
   today,
   toIso,
 } from "./dates.js";
-import { compileSafeRegex, safeExec, safeTest } from "./safe-regex.js";
+import {
+  compileSafeRegex,
+  safeExec,
+  safeReplace,
+  safeTest,
+} from "./safe-regex.js";
 
 // Язык выражений для вычисляемых столбцов, условий и преобразований.
 // Собственный разбор (без eval/Function): исполняется только то, что описано грамматикой.
@@ -236,7 +241,7 @@ const functions: Record<string, Fn> = {
     return m[g === undefined ? (m.length > 1 ? 1 : 0) : int(g)] ?? "";
   }),
   REGEXREPLACE: eager(3, 3, ([s, p, r]) =>
-    text(s).replace(compileSafeRegex(text(p), "giu"), text(r)),
+    safeReplace(compileSafeRegex(text(p), "giu"), text(s), text(r)),
   ),
   SPLIT: eager(
     3,

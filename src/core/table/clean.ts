@@ -3,7 +3,7 @@ import { Decimal } from "./decimal.js";
 import { dayNumber, formatDate, fromDayNumber, parseDate } from "./dates.js";
 import { compile, ExprError } from "./expr.js";
 import { compileRule, describeRule, type OtherTable } from "./rules.js";
-import { compileSafeRegex, MAX_INPUT_LENGTH, safeExec } from "./safe-regex.js";
+import { compileSafeRegex, safeExec, safeReplace } from "./safe-regex.js";
 import { fold } from "./similarity.js";
 
 // Операции очистки таблиц. Чистые функции: исходная таблица не изменяется, результат — новая.
@@ -551,7 +551,7 @@ export function applyOp(
       return {
         // Регулярное выражение не применяется к слишком длинной ячейке (как и в safeTest): она остаётся как есть.
         work: mapCells(w, cols, c, (v) =>
-          op.regex && v.length > MAX_INPUT_LENGTH ? v : v.replace(re, replacement),
+          op.regex ? safeReplace(re, v, replacement) : v.replace(re, replacement),
         ),
         report,
       };

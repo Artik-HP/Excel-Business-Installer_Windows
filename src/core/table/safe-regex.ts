@@ -1,3 +1,4 @@
+import vm from "node:vm";
 // Пользовательские регулярные выражения выполняются в рабочем потоке без возможности прерывания,
 // поэтому «катастрофические» шаблоны (экспоненциальный возврат) отвергаются заранее, а длина
 // проверяемой строки ограничена. Проверка эвристическая и намеренно строгая.
@@ -116,6 +117,57 @@ export function hasNestedQuantifier(pattern: string): boolean {
   return false;
 }
 
+/** Сколько неограниченных повторов (*, +, {n,}) в шаблоне вне классов символов. */
+export function unboundedCount(pattern: string): number {
+  let count = 0;
+  let inClass = false;
+  for (let i = 0; i < pattern.length; i++) {
+    const c = pattern[i];
+    if (c === "\\") {
+      i++;
+      continue;
+    }
+    if (inClass) {
+      if (c === "]") inClass = false;
+      continue;
+    }
+    if (c === "[") inClass = true;
+    else if (c === "*" || c === "+") count++;
+    else if (c === "{" && /^\{\d+,\}/.test(pattern.slice(i))) count++;
+  }
+  return count;
+}
+
+/**
+ * Два и больше неограниченных повтора (a*a*b, .*.*x) дают полиномиальный перебор, который на строке в 2 000
+ * символов идёт секундами и минутами. Такие шаблоны не отвергаются, а выполняются под таймером: движок
+ * прерывает выполнение через MATCH_TIMEOUT_MS. Таймер дорог (десятки микросекунд на вызов), поэтому
+ * остальные шаблоны исполняются обычным путём.
+ */
+export const MATCH_TIMEOUT_MS = 250;
+const guarded = new WeakSet<RegExp>();
+let sandbox: vm.Context | undefined;
+const scripts = new Map<string, vm.Script>();
+function runGuarded<T>(code: string, re: RegExp, value: string, extra = ""): T {
+  sandbox ??= vm.createContext({});
+  let script = scripts.get(code);
+  if (!script) scripts.set(code, (script = new vm.Script(code)));
+  Object.assign(sandbox, { re, s: value, r: extra });
+  try {
+    return script.runInContext(sandbox, { timeout: MATCH_TIMEOUT_MS }) as T;
+  } catch (e) {
+    if ((e as { code?: string }).code === "ERR_SCRIPT_EXECUTION_TIMEOUT")
+      throw new Error(
+        "Регулярное выражение выполняется слишком долго: упростите шаблон",
+      );
+    throw e;
+  } finally {
+    Object.assign(sandbox, { re: null, s: "", r: "" });
+  }
+}
+const clip = (value: string) =>
+  value.length > MAX_INPUT_LENGTH ? value.slice(0, MAX_INPUT_LENGTH) : value;
+
 export function compileSafeRegex(pattern: string, flags = "iu"): RegExp {
   if (!pattern) throw new Error("Пустое регулярное выражение");
   if (pattern.length > MAX_PATTERN_LENGTH)
@@ -128,21 +180,36 @@ export function compileSafeRegex(pattern: string, flags = "iu"): RegExp {
     throw new Error(
       "Регулярное выражение отвергнуто: вложенные повторения могут «зависнуть» программу",
     );
+  let re: RegExp;
   try {
-    return new RegExp(pattern, flags);
+    re = new RegExp(pattern, flags);
   } catch {
     throw new Error("Некорректное регулярное выражение");
   }
+  if (unboundedCount(pattern) >= 2) guarded.add(re);
+  return re;
 }
 export function safeTest(re: RegExp, value: string): boolean {
   re.lastIndex = 0;
-  return re.test(
-    value.length > MAX_INPUT_LENGTH ? value.slice(0, MAX_INPUT_LENGTH) : value,
-  );
+  return guarded.has(re)
+    ? runGuarded<boolean>("re.test(s)", re, clip(value))
+    : re.test(clip(value));
 }
 export function safeExec(re: RegExp, value: string): RegExpExecArray | null {
   re.lastIndex = 0;
-  return re.exec(
-    value.length > MAX_INPUT_LENGTH ? value.slice(0, MAX_INPUT_LENGTH) : value,
-  );
+  return guarded.has(re)
+    ? runGuarded<RegExpExecArray | null>("re.exec(s)", re, clip(value))
+    : re.exec(clip(value));
+}
+/** Замена по шаблону; слишком длинная строка остаётся как есть (как и при проверке совпадения). */
+export function safeReplace(
+  re: RegExp,
+  value: string,
+  replacement: string,
+): string {
+  if (value.length > MAX_INPUT_LENGTH) return value;
+  re.lastIndex = 0;
+  return guarded.has(re)
+    ? runGuarded<string>("s.replace(re, r)", re, value, replacement)
+    : value.replace(re, replacement);
 }
