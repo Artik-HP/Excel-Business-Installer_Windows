@@ -4,8 +4,42 @@
 export const MAX_PATTERN_LENGTH = 200;
 export const MAX_INPUT_LENGTH = 2000;
 
-type Group = { quantified: boolean };
-/** Есть ли в шаблоне повторяемая группа, внутри которой тоже есть повторение: (a+)+, (.*)*, (a{2,})+ … */
+type Group = {
+  /** Внутри есть повторение (+, *, {n,m}). */
+  quantified: boolean;
+  /** Есть «|» на этом уровне. */
+  alternation: boolean;
+  /** Ветки альтернативы: текст, только если ветка — обычные символы. */
+  branches: string[];
+  current: string;
+  /** Внутри не только обычные символы (класс, вложенная группа, точка, повторение…). */
+  complex: boolean;
+  /** Внутри (на любой глубине) есть альтернатива с пересекающимися ветками. */
+  ambiguous: boolean;
+};
+const newGroup = (): Group => ({
+  quantified: false,
+  alternation: false,
+  branches: [],
+  current: "",
+  complex: false,
+  ambiguous: false,
+});
+/**
+ * Ветки не пересекаются, если все они — обычный текст и начинаются с разных символов:
+ * (foo|bar) разбирается одним способом, а (a|aa), (a|a), (\d|\d\d), (.|a) — несколькими.
+ */
+const disjoint = (group: Group): boolean =>
+  !group.complex &&
+  group.branches.every((b) => b.length > 0) &&
+  new Set(group.branches.map((b) => b[0].toLowerCase())).size ===
+    group.branches.length;
+
+/**
+ * Есть ли в шаблоне повторяемая группа, внутри которой тоже есть повторение: (a+)+, (.*)*, (a{2,})+ …
+ * Или группа с альтернативой, у которой ветки могут пересекаться, повторяемая без верхнего предела:
+ * (a|aa)+, (\d|\d\d)*. Число способов разобрать строку у таких шаблонов растёт экспоненциально.
+ */
 export function hasNestedQuantifier(pattern: string): boolean {
   const stack: Group[] = [];
   let inClass = false;
@@ -15,9 +49,16 @@ export function hasNestedQuantifier(pattern: string): boolean {
     if (c === "{") return /^\{\d+(,\d*)?\}/.test(pattern.slice(i));
     return false;
   };
+  const unboundedAt = (i: number): boolean => {
+    const c = pattern[i];
+    if (c === "+" || c === "*") return true;
+    return c === "{" && /^\{\d+,\}/.test(pattern.slice(i));
+  };
+  const top = () => stack[stack.length - 1];
   for (let i = 0; i < pattern.length; i++) {
     const c = pattern[i];
     if (c === "\\") {
+      if (stack.length) top().complex = true;
       i++;
       continue;
     }
@@ -27,24 +68,50 @@ export function hasNestedQuantifier(pattern: string): boolean {
     }
     if (c === "[") {
       inClass = true;
+      if (stack.length) top().complex = true;
       continue;
     }
     if (c === "(") {
-      stack.push({ quantified: false });
+      if (stack.length) top().complex = true; // вложенная группа
+      const group = newGroup();
+      stack.push(group);
+      // (?: … ) — обычная группа без запоминания; (?= … ), (?<name> … ) и прочее — сложные
+      if (pattern.startsWith("?:", i + 1)) i += 2;
+      else if (pattern[i + 1] === "?") group.complex = true;
+      continue;
+    }
+    if (c === "|" && stack.length) {
+      const group = top();
+      group.alternation = true;
+      group.branches.push(group.current);
+      group.current = "";
       continue;
     }
     if (c === ")") {
       const group = stack.pop();
       if (!group) continue;
+      group.branches.push(group.current);
       const repeats = isQuantifierAt(i + 1);
       if (repeats && group.quantified) return true;
-      // повторение группы или повторение внутри неё — «повторение» и для охватывающей группы
-      if (stack.length && (repeats || group.quantified))
-        stack[stack.length - 1].quantified = true;
+      const ambiguous =
+        group.ambiguous || (group.alternation && !disjoint(group));
+      if (ambiguous && unboundedAt(i + 1)) return true;
+      if (stack.length) {
+        if (ambiguous) top().ambiguous = true;
+        // повторение группы или повторение внутри неё — «повторение» и для охватывающей группы
+        if (repeats || group.quantified) top().quantified = true;
+      }
       continue;
     }
-    if (isQuantifierAt(i) && stack.length)
-      stack[stack.length - 1].quantified = true;
+    if (isQuantifierAt(i) && stack.length) {
+      top().quantified = true;
+      top().complex = true;
+      continue;
+    }
+    if (stack.length) {
+      if (/[.?^$]/.test(c)) top().complex = true;
+      else top().current += c;
+    }
   }
   return false;
 }
