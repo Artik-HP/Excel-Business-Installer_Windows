@@ -43,6 +43,9 @@ function searchPattern(search: string) {
   );
 }
 
+/** Сколько ежедневных автокопий базы хранится. */
+export const AUTO_BACKUPS_KEPT = 30;
+
 export class Service {
   db!: Database;
   ledger!: Ledger;
@@ -478,6 +481,23 @@ export class Service {
       "lastAutoBackup",
       new Date().toISOString().slice(0, 10),
     );
+    this.pruneAutomaticBackups(dir);
+  }
+  /**
+   * Ежедневные автокопии не копятся бесконечно: остаются последние AUTO_BACKUPS_KEPT. Удаляются только
+   * файлы вида storeflow-<время>.sqlite / demo-<время>.sqlite; ручные копии, копии перед восстановлением и
+   * перед миграцией (и всё остальное в каталоге) не трогаются.
+   */
+  pruneAutomaticBackups(dir: string) {
+    const kind = this.demo ? "demo" : "storeflow";
+    const own = new RegExp("^" + kind + "-(\\d{10,})\\.sqlite$");
+    const files = fs
+      .readdirSync(dir)
+      .map((name) => ({ name, stamp: Number(own.exec(name)?.[1] ?? NaN) }))
+      .filter((f) => Number.isFinite(f.stamp))
+      .sort((a, b) => a.stamp - b.stamp);
+    for (const f of files.slice(0, Math.max(0, files.length - AUTO_BACKUPS_KEPT)))
+      fs.rmSync(path.join(dir, f.name), { force: true });
   }
   seedDemo() {
     const stores = ["Центр • ДЕМО", "Подол • ДЕМО", "Левый берег • ДЕМО"].map(

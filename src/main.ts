@@ -55,6 +55,16 @@ import {
 } from "./shared/dialogs.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+/** Журнал ошибок операций; после 1 МБ переименовывается в errors.log.1, чтобы не расти бесконечно. */
+function logError(key: string, message: string) {
+  const file = path.join(app.getPath("userData"), "errors.log");
+  try {
+    if (fs.statSync(file).size > 1_000_000) fs.renameSync(file, file + ".1");
+  } catch {
+    /* журнала ещё нет */
+  }
+  fs.appendFileSync(file, `${new Date().toISOString()} ${key} ${message}\n`);
+}
 let connections: Connections;
 let backgroundSettings: BackgroundSettings;
 let syncProfiles: SyncProfiles;
@@ -845,10 +855,7 @@ else {
             } catch (e) {
               const message =
                 e instanceof Error ? e.message : "Ошибка операции";
-              fs.appendFileSync(
-                path.join(app.getPath("userData"), "errors.log"),
-                `${new Date().toISOString()} ${key} ${message}\n`,
-              );
+              logError(key, message);
               throw new Error(message);
             }
           }
@@ -898,10 +905,7 @@ else {
             return await callWorker(key, parsed, file, secondary, files);
           } catch (e) {
             const message = e instanceof Error ? e.message : "Ошибка операции";
-            fs.appendFileSync(
-              path.join(app.getPath("userData"), "errors.log"),
-              new Date().toISOString() + " " + key + " " + message + "\n",
-            );
+            logError(key, message);
             throw new Error(humanizeDbError(message) ?? message);
           }
         },

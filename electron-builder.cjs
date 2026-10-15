@@ -27,6 +27,19 @@ module.exports = {
     { from: "docs", to: "docs", filter: ["*.md", "*.txt", "!FINAL_REPORT.md"] },
     { from: "README.md", to: "README.md" },
   ],
+  // «Предохранители» Electron: по умолчанию собранный EXE умеет работать как обычный Node (ELECTRON_RUN_AS_NODE),
+  // принимает NODE_OPTIONS и грузит приложение не только из app.asar, а целостность asar не проверяет.
+  // Всё это — известные способы подменить код программы или запустить свой скрипт под её именем.
+  electronFuses: {
+    runAsNode: false,
+    enableNodeOptionsEnvironmentVariable: false,
+    enableEmbeddedAsarIntegrityValidation: true,
+    onlyLoadAppFromAsar: true,
+    // Оставлено включённым: Playwright подключается к собранному EXE через --inspect (UI-набор и приёмка).
+    enableNodeCliInspectArguments: true,
+    // Интерфейс загружается как file://, ему нужны эти права.
+    grantFileProtocolExtraPrivileges: true,
+  },
   npmRebuild: false,
   win: {
     icon: brand.icon,
