@@ -7,7 +7,11 @@ import { Connections } from "../src/core/connections";
 import { ConnectionStore } from "../src/core/connections/store";
 import { ConnectionHttp } from "../src/core/connections/http";
 import { OAuth } from "../src/core/connections/oauth";
-import { restUrl } from "../src/core/connections/providers";
+import {
+  createProviders,
+  GRAPH_MAX_PAGES,
+  restUrl,
+} from "../src/core/connections/providers";
 import { assertConnectionFile } from "../src/core/connections/paths";
 const dirs: string[] = [];
 it("loads a registered CRM adapter without changing the connection schema or renderer", async () => {
@@ -296,4 +300,61 @@ it("reports offline, forbidden, malformed JSON and rate limits without echoing r
     ok: true,
   });
   expect(calls).toBe(3);
+});
+
+function graphProvider() {
+  return createProviders(new ConnectionHttp(async () => new Response())).get(
+    "oneDrive",
+  );
+}
+const entry = (n: number) => ({ id: "id" + n, name: "f" + n + ".xlsx", file: {} });
+it("OneDrive browse follows @odata.nextLink across pages", async () => {
+  const seen: string[] = [];
+  const names = await graphProvider().inspect(
+    config("oneDrive"),
+    "Folder",
+    async (url) => {
+      seen.push(url);
+      return seen.length === 1
+        ? json({
+            value: [entry(1), { id: "d", name: "Dir", folder: {} }],
+            "@odata.nextLink": "https://graph.microsoft.com/v1.0/next?page=2",
+          })
+        : json({ value: [entry(2)] });
+    },
+  );
+  expect(seen).toHaveLength(2);
+  expect(names.map((n) => n.name)).toEqual(["f1.xlsx", "Dir", "f2.xlsx"]);
+  expect(names[1].type).toBe("folder");
+});
+it("OneDrive browse refuses a next-page link to another host, so the token is never sent there", async () => {
+  let calls = 0;
+  await expect(
+    graphProvider().inspect(config("oneDrive"), "", async () => {
+      calls++;
+      return json({
+        value: [entry(1)],
+        "@odata.nextLink": "https://evil.example/steal?token=1",
+      });
+    }),
+  ).rejects.toThrow("недоверенную");
+  expect(calls).toBe(1);
+  for (const link of ["http://graph.microsoft.com/x", "https://user:p@graph.microsoft.com/x", "not a url"])
+    await expect(
+      graphProvider().inspect(config("oneDrive"), "", async () =>
+        json({ value: [], "@odata.nextLink": link }),
+      ),
+    ).rejects.toThrow();
+});
+it("OneDrive browse stops after a bounded number of pages", async () => {
+  let calls = 0;
+  const names = await graphProvider().inspect(config("oneDrive"), "", async () => {
+    calls++;
+    return json({
+      value: [entry(calls)],
+      "@odata.nextLink": "https://graph.microsoft.com/v1.0/next?page=" + calls,
+    });
+  });
+  expect(calls).toBe(GRAPH_MAX_PAGES);
+  expect(names).toHaveLength(GRAPH_MAX_PAGES);
 });

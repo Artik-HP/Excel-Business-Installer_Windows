@@ -62,6 +62,26 @@ function remotePath(value: string) {
     .map(encode)
     .join("/");
 }
+/** Сколько страниц каталога OneDrive читается за один просмотр (по 100 записей). */
+export const GRAPH_MAX_PAGES = 20;
+/** Ссылка на следующую страницу несёт токен доступа, поэтому ведёт только на graph.microsoft.com по https. */
+function nextGraphLink(value: unknown): string | null {
+  if (value === undefined || value === null || value === "") return null;
+  let url: URL;
+  try {
+    url = new URL(String(value));
+  } catch {
+    throw new Error("Graph вернул некорректную ссылку на следующую страницу");
+  }
+  if (
+    url.protocol !== "https:" ||
+    url.hostname !== "graph.microsoft.com" ||
+    url.username ||
+    url.password
+  )
+    throw new Error("Graph вернул недоверенную ссылку на следующую страницу");
+  return url.href;
+}
 function table(raw: unknown): RemoteTable {
   if (
     !Array.isArray(raw) ||
@@ -150,16 +170,23 @@ export function createProviders(http: ConnectionHttp): ProviderRegistry {
     id: "oneDrive",
     async inspect(_c, resource, request) {
       const target = resource ? `root:/${remotePath(resource)}:` : "root";
-      const raw = (await http.json(
-        await request(
-          `https://graph.microsoft.com/v1.0/me/drive/${target}/children?$top=100&$select=id,name,folder,file`,
-        ),
-      )) as { value?: { id: string; name: string; folder?: unknown }[] };
-      return (raw.value ?? []).map((v) => ({
-        id: v.id,
-        name: v.name,
-        type: v.folder ? "folder" : "file",
-      }));
+      let url: string | null = `https://graph.microsoft.com/v1.0/me/drive/${target}/children?$top=100&$select=id,name,folder,file`;
+      const entries: { id: string; name: string; type: "folder" | "file" }[] = [];
+      // Graph отдаёт каталог страницами: идём по @odata.nextLink (не более GRAPH_MAX_PAGES страниц).
+      for (let page = 0; url && page < GRAPH_MAX_PAGES; page++) {
+        const raw = (await http.json(await request(url))) as {
+          value?: { id: string; name: string; folder?: unknown }[];
+          "@odata.nextLink"?: unknown;
+        };
+        for (const v of raw.value ?? [])
+          entries.push({
+            id: v.id,
+            name: v.name,
+            type: v.folder ? "folder" : "file",
+          });
+        url = nextGraphLink(raw["@odata.nextLink"]);
+      }
+      return entries;
     },
     async download(_c, resource, _range, request) {
       const res = await request(
