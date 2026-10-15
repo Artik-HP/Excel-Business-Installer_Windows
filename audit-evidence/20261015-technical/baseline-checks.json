@@ -1,0 +1,14 @@
+﻿[
+    {
+        "command":  "npm run typecheck",
+        "exitCode":  0
+    },
+    {
+        "command":  "npm run lint",
+        "exitCode":  0
+    },
+    {
+        "command":  "npm test -- --reporter=default --reporter=json --outputFile=audit-evidence/20261015-technical/unit-results.json",
+        "exitCode":  0
+    }
+]

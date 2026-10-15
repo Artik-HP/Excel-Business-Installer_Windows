@@ -1,0 +1,140 @@
+[
+  {
+    "command": "npm run bench:transfer -- 10000,100000",
+    "result": "passed8benchmarkoperations;100kCSVtoXLSX2.15s;updatepeak559MiB",
+    "logs": "bench-transfer.log; bench-results.json",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "npm ls --depth=0",
+    "result": "passed,exit0",
+    "logs": "dependencies.log",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "npm run typecheck",
+    "result": "passed",
+    "logs": "typecheck.log; typecheck-final.log",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "npm run lint",
+    "result": "passed",
+    "logs": "lint.log; lint-final.log",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "npm test -- --reporter=default --reporter=json --outputFile=audit-evidence/20261015-technical/unit-results.json",
+    "result": "837 passed (before added regressions)",
+    "logs": "unit.log; unit-results.json",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "npm test -- --reporter=default --reporter=json --outputFile=audit-evidence/20261015-technical/final-unit-results.json",
+    "result": "837 passed,9 failed",
+    "logs": "unit-final.log; final-unit-results.json",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "STOREFLOW_BUILD_OUT=C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-audit-20261015\\build; npm run build:win",
+    "result": "passed before added regressions",
+    "logs": "build-win.log",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "STOREFLOW_PACKAGED_EXE=<C build win-unpacked EXE>; npx --no-install playwright test --reporter=list,json",
+    "result": "81 passed",
+    "logs": "ui-packaged.log; ui-results.json",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "node scripts/audit-ui.mjs <C build EXE>",
+    "result": "passed18screens,643controls,0pageerrors",
+    "logs": "ui-navigation.log; ui-map/runtime-ui.json",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "npm run test:load",
+    "result": "passed50kproducts/20ksales/report50k",
+    "logs": "load.log; load-results.json",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "npx --no-install tsx scripts/bench-xlsx.ts 1000000",
+    "result": "passed1mrows/147MiBpeakRSS",
+    "logs": "xlsx-million.log",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "npm audit --json",
+    "result": "0 known advisories",
+    "logs": "npm-audit.json",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "electron-builder --config electron-builder.cjs --win msi --x64 (separate C output)",
+    "result": "failed LGHT1105",
+    "logs": "build-msi.log",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "WiX smoke.exe <existing0.2MSI> -cub <darice.cub>",
+    "result": "SMOK1105; exit0 not validation success",
+    "logs": "msi-ice-old.log",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "node scripts/audit-msi.cjs C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-audit-20261015\\msi-diagnostic",
+    "result": "diagnostic MSI built with -sval,ICE NOT passed",
+    "logs": "build-msi-diagnostic-r2.log",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "scripts/verify-release.ps1 ...",
+    "result": "blocked by existing user installation guard",
+    "logs": "installer.log",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "node scripts/audit-launch.mjs",
+    "result": "3 actual EXEs passed with minimal child PATH",
+    "logs": "launch-minimal-path.json",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "node scripts/verify-installed-background.mjs <installed D EXE> <audit directory>",
+    "result": "passed registration/query/remove/reopen/graceful quit",
+    "logs": "background-installed.log; installed-background.json",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "node scripts/verify-package.mjs <C build> <evidence package.json>",
+    "result": "passed120compiled/19bundleddocs",
+    "logs": "package.json",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "Get-AuthenticodeSignature -LiteralPath <each4newartifacts>",
+    "result": "NotSigned all4; no signer/timestamp",
+    "logs": "artifacts-final.json",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "WindowsInstaller.Installer.OpenDatabase(path,0), Property/Shortcut/Feature/_Tables",
+    "result": "read-only tables extracted; no Control/Dialog tables",
+    "logs": "msi-tables.json; msi-controls.json",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "gh run view 38795542179 /38510302267; gh run view 38795542179 --log-failed",
+    "result": "real CI failure23tests on current run",
+    "logs": "ci-current.json; ci-previous.json; ci-failure-summary.log",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  },
+  {
+    "command": "node scripts/audit-inventory.mjs",
+    "result": "169source/57testfiles/168IPC/546controlsites",
+    "logs": "inventory.json; UI_MAP.md; IPC_MAP.md",
+    "note": "Environment notation is descriptive; not a shell replay script. External credentials are omitted."
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "limitation": "This removes developer runtimes from child PATH; it is not a clean Windows VM",
+  "results": [
+    {
+      "executable": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-audit-20261015\\build\\win-unpacked\\StoreFlow Business Manager.exe",
+      "exitCode": 0,
+      "externalDeveloperRuntimesOnPath": false,
+      "output": "{\n  \"exe\": \"C:\\\\Users\\\\artik\\\\AppData\\\\Local\\\\Temp\\\\storeflow-audit-20261015\\\\build\\\\win-unpacked\\\\StoreFlow Business Manager.exe\",\n  \"ok\": true,\n  \"runId\": \"da1751dc-b72f-4b43-a76f-d15c3d612b35\",\n  \"platform\": \"win32\",\n  \"versions\": {\n    \"node\": \"24.21.0\",\n    \"acorn\": \"8.18.0\",\n    \"ada\": \"4.0.0\",\n    \"amaro\": \"1.1.11\",\n    \"ares\": \"1.34.8\",\n    \"brotli\": \"1.2.0\",\n    \"cldr\": \"48.0\",\n    \"icu\": \"78.2\",\n    \"llhttp\": \"9.4.3\",\n    \"merve\": \"1.2.2\",\n    \"modules\": \"149\",\n    \"napi\": \"10\",\n    \"nbytes\": \"0.1.4\",\n    \"ncrypto\": \"0.0.1\",\n    \"nghttp2\": \"1.70.0\",\n    \"nghttp3\": \"\",\n    \"ngtcp2\": \"\",\n    \"openssl\": \"0.0.0\",\n    \"simdjson\": \"4.6.7\",\n    \"simdutf\": \"7.7.0\",\n    \"sqlite\": \"3.53.4\",\n    \"tz\": \"2026d\",\n    \"undici\": \"7.29.1\",\n    \"unicode\": \"17.0\",\n    \"uv\": \"1.52.1\",\n    \"uvwasi\": \"0.0.23\",\n    \"v8\": \"15.2.124.28-electron.0\",\n    \"zlib\": \"1.3.2.1-motley\",\n    \"zstd\": \"1.6.0\",\n    \"electron\": \"44.7.0\",\n    \"chrome\": \"152.0.7977.130\"\n  },\n  \"screenshot\": \"C:\\\\Users\\\\artik\\\\AppData\\\\Local\\\\Temp\\\\storeflow-smoke-siy0Yb\\\\smoke.png\"\n}\n",
+      "error": ""
+    },
+    {
+      "executable": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-audit-20261015\\build\\StoreFlow-Portable-0.3.0.exe",
+      "exitCode": 0,
+      "externalDeveloperRuntimesOnPath": false,
+      "output": "{\n  \"exe\": \"C:\\\\Users\\\\artik\\\\AppData\\\\Local\\\\Temp\\\\storeflow-audit-20261015\\\\build\\\\StoreFlow-Portable-0.3.0.exe\",\n  \"ok\": true,\n  \"runId\": \"04bfeea9-9a11-4986-806a-e4dc4df440de\",\n  \"platform\": \"win32\",\n  \"versions\": {\n    \"node\": \"24.21.0\",\n    \"acorn\": \"8.18.0\",\n    \"ada\": \"4.0.0\",\n    \"amaro\": \"1.1.11\",\n    \"ares\": \"1.34.8\",\n    \"brotli\": \"1.2.0\",\n    \"cldr\": \"48.0\",\n    \"icu\": \"78.2\",\n    \"llhttp\": \"9.4.3\",\n    \"merve\": \"1.2.2\",\n    \"modules\": \"149\",\n    \"napi\": \"10\",\n    \"nbytes\": \"0.1.4\",\n    \"ncrypto\": \"0.0.1\",\n    \"nghttp2\": \"1.70.0\",\n    \"nghttp3\": \"\",\n    \"ngtcp2\": \"\",\n    \"openssl\": \"0.0.0\",\n    \"simdjson\": \"4.6.7\",\n    \"simdutf\": \"7.7.0\",\n    \"sqlite\": \"3.53.4\",\n    \"tz\": \"2026d\",\n    \"undici\": \"7.29.1\",\n    \"unicode\": \"17.0\",\n    \"uv\": \"1.52.1\",\n    \"uvwasi\": \"0.0.23\",\n    \"v8\": \"15.2.124.28-electron.0\",\n    \"zlib\": \"1.3.2.1-motley\",\n    \"zstd\": \"1.6.0\",\n    \"electron\": \"44.7.0\",\n    \"chrome\": \"152.0.7977.130\"\n  },\n  \"screenshot\": \"C:\\\\Users\\\\artik\\\\AppData\\\\Local\\\\Temp\\\\storeflow-smoke-KcVC06\\\\smoke.png\"\n}\n",
+      "error": ""
+    },
+    {
+      "executable": "D:\\Program Files (x86)\\StoreFlow Business Manager\\StoreFlow Business Manager.exe",
+      "exitCode": 0,
+      "externalDeveloperRuntimesOnPath": false,
+      "output": "{\n  \"exe\": \"D:\\\\Program Files (x86)\\\\StoreFlow Business Manager\\\\StoreFlow Business Manager.exe\",\n  \"ok\": true,\n  \"runId\": \"d9cad0bf-4664-46ac-8843-fc22c109ee45\",\n  \"platform\": \"win32\",\n  \"versions\": {\n    \"node\": \"24.21.0\",\n    \"acorn\": \"8.18.0\",\n    \"ada\": \"4.0.0\",\n    \"amaro\": \"1.1.11\",\n    \"ares\": \"1.34.8\",\n    \"brotli\": \"1.2.0\",\n    \"cldr\": \"48.0\",\n    \"icu\": \"78.2\",\n    \"llhttp\": \"9.4.3\",\n    \"merve\": \"1.2.2\",\n    \"modules\": \"149\",\n    \"napi\": \"10\",\n    \"nbytes\": \"0.1.4\",\n    \"ncrypto\": \"0.0.1\",\n    \"nghttp2\": \"1.70.0\",\n    \"nghttp3\": \"\",\n    \"ngtcp2\": \"\",\n    \"openssl\": \"0.0.0\",\n    \"simdjson\": \"4.6.7\",\n    \"simdutf\": \"7.7.0\",\n    \"sqlite\": \"3.53.4\",\n    \"tz\": \"2026d\",\n    \"undici\": \"7.29.1\",\n    \"unicode\": \"17.0\",\n    \"uv\": \"1.52.1\",\n    \"uvwasi\": \"0.0.23\",\n    \"v8\": \"15.2.124.28-electron.0\",\n    \"zlib\": \"1.3.2.1-motley\",\n    \"zstd\": \"1.6.0\",\n    \"electron\": \"44.7.0\",\n    \"chrome\": \"152.0.7977.130\"\n  },\n  \"screenshot\": \"C:\\\\Users\\\\artik\\\\AppData\\\\Local\\\\Temp\\\\storeflow-smoke-7Wc9UN\\\\smoke.png\"\n}\n",
+      "error": ""
+    }
+  ]
+}
