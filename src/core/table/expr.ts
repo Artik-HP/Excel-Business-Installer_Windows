@@ -19,6 +19,16 @@ import {
 // Арифметика — точная десятичная. Пример: ROUND([Закупка] * 1.15, 2) & " грн"
 export type Value = Decimal | string | boolean | null;
 export class ExprError extends Error {}
+/** Отвергнутый или слишком долгий шаблон — ошибка выражения: режим «пусто при ошибке» её обрабатывает. */
+const regex = <T>(run: () => T): T => {
+  try {
+    return run();
+  } catch (e) {
+    throw e instanceof ExprError
+      ? e
+      : new ExprError(e instanceof Error ? e.message : String(e));
+  }
+};
 
 type Node =
   | { t: "num"; v: Decimal }
@@ -233,15 +243,15 @@ const functions: Record<string, Fn> = {
     foldText(text(s)).endsWith(foldText(text(p))),
   ),
   REGEXMATCH: eager(2, 2, ([s, p]) =>
-    safeTest(compileSafeRegex(text(p)), text(s)),
+    regex(() => safeTest(compileSafeRegex(text(p)), text(s))),
   ),
   REGEXEXTRACT: eager(2, 3, ([s, p, g]) => {
-    const m = safeExec(compileSafeRegex(text(p)), text(s));
+    const m = regex(() => safeExec(compileSafeRegex(text(p)), text(s)));
     if (!m) return "";
     return m[g === undefined ? (m.length > 1 ? 1 : 0) : int(g)] ?? "";
   }),
   REGEXREPLACE: eager(3, 3, ([s, p, r]) =>
-    safeReplace(compileSafeRegex(text(p), "giu"), text(s), text(r)),
+    regex(() => safeReplace(compileSafeRegex(text(p), "giu"), text(s), text(r))),
   ),
   SPLIT: eager(
     3,

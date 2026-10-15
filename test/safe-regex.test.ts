@@ -93,3 +93,17 @@ describe("Time-bounded execution of risky patterns", () => {
     expect(safeReplace(compileSafeRegex("a", "giu"), long, "b")).toBe(long);
   });
 });
+
+describe("Regex errors inside expressions", () => {
+  it("a rejected pattern is an expression error, so 'blank on error' can handle it", async () => {
+    const { compile, ExprError } = await import("../src/core/table/expr");
+    const bad = compile('REGEXMATCH([a], "(a+)+$")', ["a"]);
+    expect(() => bad.evaluateText(["aaa"])).toThrow(ExprError);
+    const empty = compile('REGEXEXTRACT("x", [a])', ["a"]);
+    expect(() => empty.evaluateText([""])).toThrow(ExprError);
+    const slow = compile('REGEXMATCH([a], "a*a*a*b")', ["a"]);
+    expect(() => slow.evaluateText(["a".repeat(2000)])).toThrow(ExprError);
+    const fine = compile('REGEXMATCH([a], "^ab")', ["a"]);
+    expect(fine.evaluateText(["abc"])).toBe("TRUE");
+  });
+});
