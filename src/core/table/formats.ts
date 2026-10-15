@@ -440,6 +440,24 @@ export interface TableWriter {
 }
 const XLSX_MAX_ROWS = 1_048_575;
 
+/**
+ * Таблица хранит значения строками, поэтому число и логическое значение из исходной книги дошли бы до
+ * новой книги текстом. Возвращаем тип там, где это не может испортить данные: «true»/«false» и десятичные
+ * числа в точной записи (12.5, но не 12.50 и не 1.2.3). Целые числа остаются текстом: так артикулы
+ * («12345»), штрихкоды и коды с ведущими нулями («007») не превращаются в числа и находятся по тексту.
+ */
+export function typedXlsxCell(value: string | number | null): string | number | boolean {
+  if (value === null) return "";
+  if (typeof value !== "string") return value;
+  if (value === "true") return true;
+  if (value === "false") return false;
+  if (/^-?(0|[1-9]\d{0,14})\.\d{1,10}$/.test(value)) {
+    const number = Number(value);
+    if (String(number) === value) return number;
+  }
+  return value;
+}
+
 async function writeChunk(stream: fs.WriteStream, data: string) {
   if (!stream.write(data, "utf8"))
     await new Promise<void>((resolve) => stream.once("drain", resolve));
@@ -520,7 +538,7 @@ export async function createTableWriter(
           sheet = newSheet();
           rows = 0;
         }
-        sheet.addRow(row.map((c) => (c === null ? "" : c))).commit();
+        sheet.addRow(row.map(typedXlsxCell)).commit();
         rows++;
       },
       close: async () => {
