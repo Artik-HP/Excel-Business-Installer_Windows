@@ -18,6 +18,7 @@ import {
 } from "./csv.js";
 import { LIMITS, buildSheet, findHeaderRow, uniqueHeaders } from "./sheet.js";
 import { readLegacy } from "./legacy.js";
+import { friendlyReadError } from "./read-errors.js";
 import { StreamingWorkbook, type WorkbookHooks } from "./xlsx-stream.js";
 import { readJsonTables } from "./json.js";
 import { readXmlMatrix, xmlFooter, xmlHeader, xmlName, xmlRow } from "./xml.js";
@@ -115,6 +116,16 @@ async function readText(
 const baseName = (file: string) => path.basename(file, path.extname(file));
 
 export async function readTableFile(
+  file: string,
+  options: ReadOptions = {},
+): Promise<ReadResult> {
+  try {
+    return await readTableFileRaw(file, options);
+  } catch (e) {
+    throw friendlyReadError(e, file);
+  }
+}
+async function readTableFileRaw(
   file: string,
   options: ReadOptions = {},
 ): Promise<ReadResult> {
@@ -277,6 +288,28 @@ const padTo = (cells: string[], width: number) =>
  * форматы — целиком в память (см. LIMITS). sheetName выбирает лист многолистовых форматов.
  */
 export async function openRowStream(
+  file: string,
+  options: ReadOptions & { sheet?: string } = {},
+): Promise<RowStream> {
+  try {
+    const stream = await openRowStreamRaw(file, options);
+    return { ...stream, rows: guardRows(stream.rows, file) };
+  } catch (e) {
+    throw friendlyReadError(e, file);
+  }
+}
+/** Ошибки чтения строк (повреждённый файл посреди потока) получают тот же понятный вид. */
+async function* guardRows(
+  rows: AsyncGenerator<StreamRow>,
+  file: string,
+): AsyncGenerator<StreamRow> {
+  try {
+    yield* rows;
+  } catch (e) {
+    throw friendlyReadError(e, file);
+  }
+}
+async function openRowStreamRaw(
   file: string,
   options: ReadOptions & { sheet?: string } = {},
 ): Promise<RowStream> {

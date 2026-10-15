@@ -43,6 +43,7 @@ export async function readLegacy(
   if (cancelled()) throw new Error("Операция отменена");
   return book.SheetNames.map((name) => {
     const sheet = book.Sheets[name];
+    if (!sheet) throw new Error("Повреждённая книга XLS/XLSB: лист «" + name + "» не читается");
     const range = XLSX.utils.decode_range(
       sheet["!fullref"] ?? sheet["!ref"] ?? "A1",
     );

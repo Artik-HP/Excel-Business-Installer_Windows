@@ -168,7 +168,11 @@ export class StreamingWorkbook {
       book.workbook?.sheets?.sheet,
     )) {
       const rel = relationships.find((r) => r["@_Id"] === sheet["@_id"]);
-      if (!rel || rel["@_TargetMode"] === "External")
+      if (
+        !rel ||
+        rel["@_TargetMode"] === "External" ||
+        typeof rel["@_Target"] !== "string"
+      )
         throw new Error("Некорректная ссылка листа XLSX");
       const entry = path.posix.normalize(
         rel["@_Target"].startsWith("/")
