@@ -350,7 +350,7 @@ export function ExcelPage({ store }: { store: string }) {
                   <button
                     onClick={() => {
                       void act("excelSave", {
-                        headers: ["Строка", "Ошибка"],
+                        headers: ["#", t("errors")],
                         rows: validation.errors.map((r) => [
                           String(r.row),
                           r.message,
@@ -387,7 +387,7 @@ export function ExcelPage({ store }: { store: string }) {
       ) : (
         <div className="empty">
           <div className="empty-icon">▤</div>
-          <h3>{t("openExcel")}</h3>
+          <h2>{t("openExcel")}</h2>
           <p>{t("openLimits")}</p>
           <p>{t("dropHint")}</p>
         </div>

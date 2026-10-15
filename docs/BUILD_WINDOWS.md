@@ -39,6 +39,29 @@ Remove-Item Env:\STOREFLOW_BUILD_OUT
 Проверенные файлы затем копируются в `release` вместе с `SHA256SUMS-<версия>.txt`; запускать и проверять
 их нужно из каталога сборки на системном диске, а не из папки проекта.
 
+## Предохранители Electron (`electronFuses` в `electron-builder.cjs`)
+
+Собранный EXE записывает настройки безопасности прямо в бинарник Electron:
+
+| Предохранитель | Значение | Что это значит |
+|---|---|---|
+| `runAsNode` | выключен | EXE не работает как обычный Node: `ELECTRON_RUN_AS_NODE=1 StoreFlow.exe -e "…"` запускает программу, а не скрипт |
+| `enableNodeOptionsEnvironmentVariable` | выключен | переменная `NODE_OPTIONS` игнорируется |
+| `onlyLoadAppFromAsar` | включён | код загружается только из `resources/app.asar`, подмена папкой `resources/app` не действует |
+| `enableEmbeddedAsarIntegrityValidation` | включён | при запуске проверяется целостность `app.asar` |
+| `enableNodeCliInspectArguments` | **включён** | оставлено ради UI-тестов Playwright на собранном EXE (`--inspect`); отключать только вместе с переходом тестов на другой способ подключения |
+| `grantFileProtocolExtraPrivileges` | включён | интерфейс загружается как `file://` и нуждается в этих правах |
+
+Проверить значения в готовом EXE:
+
+```powershell
+npx @electron/fuses read --app "$env:LOCALAPPDATA\Temp\storeflow-final-build\win-unpacked\StoreFlow Business Manager.exe"
+```
+
+Скрипты проверки и тесты, которым раньше нужен был `ELECTRON_RUN_AS_NODE`, его не используют (в них эта
+переменная удаляется из окружения). Собранные EXE нельзя запускать без изолированной папки данных:
+для проверок используйте `--smoke` (временная папка) или `--verify` вместе с `STOREFLOW_TEST_DATA`.
+
 ## MSI (необязательно)
 
 `electron-builder` собирает MSI через WiX. NSIS-установщик остаётся основным: в MSI нет страницы с флажком

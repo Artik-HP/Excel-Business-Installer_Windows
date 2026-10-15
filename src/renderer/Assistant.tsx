@@ -147,7 +147,7 @@ export function AssistantPage() {
           )}
         </div>
         <p className="footnote">{t(modelReady ? "asModelHint" : "asNoModel")}</p>
-        <h3 className="as-heading">{t("asExamples")}</h3>
+        <h2 className="as-heading">{t("asExamples")}</h2>
         <div className="as-examples">
           {examples.map((k) => (
             <button key={k} disabled={busy} onClick={() => ask(t(k))}>
@@ -157,7 +157,7 @@ export function AssistantPage() {
         </div>
         {history.length > 0 && (
           <>
-            <h3 className="as-heading">{t("asHistory")}</h3>
+            <h2 className="as-heading">{t("asHistory")}</h2>
             <div className="as-examples">
               {history.map((h) => (
                 <button key={h} disabled={busy} onClick={() => ask(h)}>

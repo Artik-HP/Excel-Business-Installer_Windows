@@ -546,9 +546,15 @@ code {
   margin: 0 auto 15px;
   border-radius: 15px;
 }
-.empty h3 {
+.empty h3,
+.empty h2 {
   color: var(--text);
   font-weight: 550;
+}
+/* Заголовок пустого состояния — h2 (после h1 страницы), но выглядит как прежний h3 */
+.empty h2 {
+  font-size: 18px;
+  margin-bottom: 18px;
 }
 .empty p {
   max-width: 360px;
@@ -1638,6 +1644,7 @@ details > summary {
 .as-heading {
   margin: 18px 0 8px;
   font-size: 13px;
+  font-weight: 700;
   color: var(--muted);
 }
 .as-examples {
