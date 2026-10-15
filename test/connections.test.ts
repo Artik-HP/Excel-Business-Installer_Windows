@@ -239,6 +239,23 @@ it("uses native loopback OAuth with state validation and S256 proof, without exp
     challenge,
   );
 });
+it("Microsoft sign-in also answers on the IPv6 loopback, because \"localhost\" may resolve to ::1 first", async () => {
+  const oauth = new OAuth(
+    new ConnectionHttp(async () =>
+      json({ access_token: "access", refresh_token: "r", expires_in: 3600 }),
+    ),
+    async (raw) => {
+      const url = new URL(raw);
+      const redirect = new URL(url.searchParams.get("redirect_uri")!);
+      expect(redirect.hostname).toBe("localhost");
+      const state = url.searchParams.get("state");
+      const callback = `http://[::1]:${redirect.port}/callback?state=${state}&code=one-time-code`;
+      await fetch(callback);
+    },
+  );
+  const tokens = await oauth.authorize(config("oneDrive"));
+  expect(tokens.access).toBe("access");
+});
 it("keeps REST requests on the configured origin, refuses redirects and protects live data paths", async () => {
   expect(() =>
     restUrl("https://api.example.test/", "https://other.test/data"),

@@ -105,6 +105,23 @@ export class OAuth {
       server.listen(0, "127.0.0.1", resolve);
     });
     const port = (server.address() as { port: number }).port;
+    // Для Microsoft адрес возврата — «localhost», который на части компьютеров сначала разрешается в ::1:
+    // тот же порт слушаем и на IPv6-петле (если она есть). Только петля, наружу порт не открывается.
+    const servers = [server];
+    if (config.provider !== "googleSheets") {
+      const v6 = http.createServer();
+      v6.requestTimeout = 5000;
+      v6.headersTimeout = 5000;
+      try {
+        await new Promise<void>((resolve, reject) => {
+          v6.once("error", reject);
+          v6.listen(port, "::1", resolve);
+        });
+        servers.push(v6);
+      } catch {
+        v6.close();
+      }
+    }
     const redirect = `http://${config.provider === "googleSheets" ? "127.0.0.1" : "localhost"}:${port}/callback`;
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
@@ -113,7 +130,7 @@ export class OAuth {
           () => reject(new Error("Время входа истекло (3 минуты)")),
           180000,
         );
-        server.on("request", (req, res) => {
+        const handle = (req: http.IncomingMessage, res: http.ServerResponse) => {
           res.setHeader("Cache-Control", "no-store");
           res.setHeader("Content-Type", "text/plain; charset=utf-8");
           const url = new URL(req.url ?? "/", redirect);
@@ -146,7 +163,8 @@ export class OAuth {
             "Авторизация получена. Можно закрыть эту вкладку и вернуться в StoreFlow.",
           );
           resolve(value);
-        });
+        };
+        for (const s of servers) s.on("request", handle);
       });
       // Attach rejection handling before opening a browser; no unhandled timeout if opening fails.
       void code.catch(() => {});
@@ -177,8 +195,10 @@ export class OAuth {
       );
     } finally {
       if (timer) clearTimeout(timer);
-      server.closeAllConnections();
-      server.close();
+      for (const s of servers) {
+        s.closeAllConnections();
+        s.close();
+      }
     }
   }
 }
