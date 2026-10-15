@@ -24,6 +24,7 @@ import { dailyDue, intervalDue, wildcardMatch } from "./schedule.js";
 import { approvalOf, runStep, type RunVars, type StepEnv } from "./steps.js";
 import { wfText, type WfKey, type WfLang } from "./strings.js";
 import { STABLE_MS } from "./timing.js";
+import { FolderTrust } from "./trust.js";
 
 // Движок автоматизации: расписание, наблюдение за папками, очередь запусков (по одному), повторы,
 // подтверждения опасных шагов, журнал и уведомления. Состояние хранится в базе, поэтому очередь и
@@ -101,7 +102,20 @@ export class WorkflowEngine {
   private warned = new Map<string, number>();
   private lastPrune = 0;
 
+  private trust: FolderTrust;
+
   constructor(private svc: Service) {
+    this.trust = new FolderTrust(
+      path.join(svc.directory, "workflow-folders.json"),
+    );
+    // Первый запуск с этой защитой: папки, уже записанные в собственной базе, считаются выбранными здесь.
+    // Позже (после восстановления из копии) записи о папках без выбора на этом компьютере не доверяются.
+    if (!this.trust.exists())
+      this.trust.init(
+        this.db
+          .all<{ path: string }>("SELECT path FROM workflow_folders")
+          .map((f) => f.path),
+      );
     this.recover();
   }
   private get db(): Database {
@@ -119,6 +133,30 @@ export class WorkflowEngine {
   /** Движок отключается, когда сервис переключился на другую базу. */
   dispose() {
     this.disposed = true;
+  }
+  /**
+   * База заменена копией: сценарии, расписания и очередь пришли вместе с данными и не получили
+   * согласия пользователя на этом компьютере. Всё выключается и отменяется; пользователь включает
+   * нужное сам (папки при этом подтверждаются выбором в системном диалоге).
+   */
+  afterRestore() {
+    for (const r of this.db.all<{ id: string }>(
+      "SELECT id FROM workflow_runs WHERE status IN ('queued','awaiting')",
+    ))
+      this.terminate(r.id, "cancelled", this.text("restore_cancelled"));
+    const had = this.db.one<{ n: number }>(
+      "SELECT COUNT(*) n FROM workflows WHERE enabled=1",
+    )!.n;
+    this.db.run("UPDATE workflows SET enabled=0,baseline=NULL");
+    this.db.run("DELETE FROM workflow_files");
+    this.svc.ledger.audit("workflow.restoreDisabled", "workflows", { had });
+    if (had > 0)
+      this.notify(
+        "warn",
+        this.text("n_restore_title"),
+        this.text("n_restore_body"),
+      );
+    this.changed();
   }
   /** Ждёт, пока выполнятся все запуски, которым уже пора. Нужен тестам и закрытию программы. */
   async settle(): Promise<void> {
@@ -206,9 +244,15 @@ export class WorkflowEngine {
           "В шаге «Прайс-лист» выберите существующего поставщика",
         );
     }
-    for (const id of folderIds)
-      if (!this.db.one("SELECT id FROM workflow_folders WHERE id=?", id))
-        throw new Error("Выбранная папка не найдена: выберите её заново");
+    for (const id of folderIds) {
+      const row = this.db.one<{ path: string }>(
+        "SELECT path FROM workflow_folders WHERE id=?",
+        id,
+      );
+      if (!row) throw new Error("Выбранная папка не найдена: выберите её заново");
+      if (def.enabled && !this.trust.has(row.path))
+        throw new Error(this.text("untrusted"));
+    }
   }
   save(id: string | undefined, def: WorkflowDef): WorkflowRow {
     this.assertReferences(def);
@@ -281,6 +325,8 @@ export class WorkflowEngine {
   registerFolder(dir: string): FolderRow {
     const real = fs.realpathSync(dir);
     if (!fs.statSync(real).isDirectory()) throw new Error("Выберите папку");
+    // Папка выбрана пользователем на этом компьютере: только так ей начинают доверять.
+    this.trust.add(real);
     const existing = this.db.one<FolderRow>(
       "SELECT id,path,label FROM workflow_folders WHERE path=?",
       real,
@@ -307,6 +353,7 @@ export class WorkflowEngine {
       id,
     );
     if (!row) throw new Error("Выбранная папка не найдена");
+    if (!this.trust.has(row.path)) throw new Error(this.text("untrusted"));
     if (!fs.existsSync(row.path) || !fs.statSync(row.path).isDirectory())
       throw new Error("Папка недоступна: " + row.path);
     return row.path;
@@ -884,7 +931,12 @@ export class WorkflowEngine {
     return {
       svc: this.svc,
       lang: this.lang(),
-      exec: (fn) => this.svc.host.exec(fn),
+      // Замена базы (демо, восстановление) выключает движок; шаг, уже стоящий в очереди worker, не выполняется.
+      exec: (fn) =>
+        this.svc.host.exec(() => {
+          if (this.disposed) throw new Error(this.text("stopped"));
+          return fn();
+        }),
       now,
       workflow: run.row.name,
       vars: run.vars,

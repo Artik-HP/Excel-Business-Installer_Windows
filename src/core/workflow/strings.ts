@@ -49,6 +49,12 @@ const ru = {
   n_files_body:
     "Сценарий «{name}»: взято {count} файлов, остальные будут обработаны позже.",
   draft_note: "Создано сценарием «{name}»",
+  n_restore_title: "Сценарии выключены после восстановления",
+  n_restore_body:
+    "Восстановленные сценарии не запускаются сами: проверьте папки и включите нужные заново.",
+  restore_cancelled: "Запуск отменён: база восстановлена из копии",
+  untrusted: "Папка не подтверждена на этом компьютере: выберите её заново",
+  stopped: "Сценарий остановлен: база данных была заменена",
 };
 export type WfKey = keyof typeof ru;
 const uk: Record<WfKey, string> = {
@@ -99,6 +105,12 @@ const uk: Record<WfKey, string> = {
   n_files_body:
     "Сценарій «{name}»: взято {count} файлів, решту буде оброблено пізніше.",
   draft_note: "Створено сценарієм «{name}»",
+  n_restore_title: "Сценарії вимкнено після відновлення",
+  n_restore_body:
+    "Відновлені сценарії не запускаються самі: перевірте папки та ввімкніть потрібні знову.",
+  restore_cancelled: "Запуск скасовано: базу відновлено з копії",
+  untrusted: "Папку не підтверджено на цьому комп'ютері: виберіть її знову",
+  stopped: "Сценарій зупинено: базу даних було замінено",
 };
 const en: Record<WfKey, string> = {
   export_done: "File saved: {file}",
@@ -149,6 +161,12 @@ const en: Record<WfKey, string> = {
   n_files_body:
     "Workflow “{name}”: took {count} files, the rest will be processed later.",
   draft_note: "Created by the workflow “{name}”",
+  n_restore_title: "Workflows turned off after a restore",
+  n_restore_body:
+    "Restored workflows do not start on their own: check the folders and turn on the ones you need again.",
+  restore_cancelled: "Run cancelled: the database was restored from a copy",
+  untrusted: "The folder is not confirmed on this computer: choose it again",
+  stopped: "The workflow was stopped: the database was replaced",
 };
 const dictionaries: Record<WfLang, Record<WfKey, string>> = { ru, uk, en };
 

@@ -426,6 +426,8 @@ export class Service {
         this.open();
         replacementOpen = true;
         this.ledger.audit("backup.restore", target, { rollback });
+        // Сценарии и очередь из копии не получали согласия на этом компьютере.
+        this.workflow.afterRestore();
       } catch (e) {
         if (replacementOpen) this.db.close();
         if (fs.existsSync(previous)) {
