@@ -33,6 +33,18 @@ const textOf = (node: Node): string =>
       : node.children.map(textOf).join("");
 
 /** ZIP entries and shared strings stay on disk. RAM holds at most one XML chunk and its rows. */
+/**
+ * Дни от 1970-01-01 для серийного номера Excel. В системе 1900 Excel считает несуществующий
+ * 29.02.1900 (номер 60), поэтому номера 1–59 сдвинуты на день относительно номеров от 61.
+ */
+export function excelDays(serial: number, date1904: boolean): number {
+  if (date1904) return serial - 25569 + 1462;
+  if (serial >= 1 && serial < 60) return serial - 25568;
+  if (serial >= 60 && serial < 61)
+    throw new Error("Дата 29.02.1900 в Excel не существует");
+  return serial - 25569;
+}
+
 export class StreamingWorkbook {
   private entries = new Map<string, yauzl.Entry>();
   private strings?: DatabaseSync;
@@ -358,9 +370,7 @@ export class StreamingWorkbook {
           if (!Number.isFinite(serial))
             throw new Error("Некорректная дата XLSX");
           const date = new Date(
-            Math.round(
-              (serial - 25569 + (this.date1904 ? 1462 : 0)) * 86400000,
-            ),
+            Math.round(excelDays(serial, this.date1904) * 86400000),
           );
           if (!Number.isFinite(date.getTime()))
             throw new Error("Дата вне диапазона XLSX");
