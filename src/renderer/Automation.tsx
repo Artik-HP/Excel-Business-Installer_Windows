@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import type { Action } from "../shared/contracts";
 import type {
   FolderRow,
@@ -22,6 +22,8 @@ const fill = (text: string, params: Record<string, string | number>) =>
     Object.hasOwn(params, key) ? String(params[key]) : whole,
   );
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
+/** Куда вкладки сообщают, что список не загрузился: пустой список и сбой чтения — разные вещи. */
+const LoadErrorContext = createContext<(error: string) => void>(() => {});
 
 /**
  * Данные вкладки. Фоновые обновления идут «тихо», мимо общего индикатора занятости,
@@ -33,13 +35,20 @@ function useLive<T>(
   deps: unknown[] = [],
 ): T | null {
   const { automationTick, data } = useUI();
+  const report = useContext(LoadErrorContext);
   const [value, setValue] = useState<T | null>(null);
   useEffect(() => {
     let live = true;
     void window.storeflow
       .call<T>(action, input)
-      .then((v) => live && setValue(v))
-      .catch(() => {});
+      .then((v) => {
+        if (!live) return;
+        setValue(v);
+        report("");
+      })
+      .catch((e) => {
+        if (live) report(message(e));
+      });
     return () => {
       live = false;
     };
@@ -59,8 +68,9 @@ const statusBadge = (s: RunStatus) =>
         : "";
 
 export function AutomationPage() {
-  const { t, data, automation } = useUI();
+  const { t, data, automation, automationChanged } = useUI();
   const [tab, setTab] = useState<Tab>("scenarios");
+  const [loadError, setLoadError] = useState("");
   const tabs: [Tab, Key][] = [
     ["scenarios", "wfTabScenarios"],
     ["runs", "wfTabRuns"],
@@ -77,6 +87,14 @@ export function AutomationPage() {
     <div className="automation-page">
       <p className="footnote">{t("wfIntro")}</p>
       {data.demo && <p className="notice">{t("wfDemoNote")}</p>}
+      {loadError && (
+        <p className="error-text" role="alert">
+          {t("wfLoadFailed")}: {loadError}{" "}
+          <button type="button" onClick={automationChanged}>
+            {t("wfRetry")}
+          </button>
+        </p>
+      )}
       <div className="tabs" role="tablist">
         {tabs.map(([k, label]) => (
           <button
@@ -91,10 +109,12 @@ export function AutomationPage() {
           </button>
         ))}
       </div>
-      {tab === "scenarios" && <Scenarios showRuns={() => setTab("runs")} />}
-      {tab === "runs" && <Runs />}
-      {tab === "approvals" && <Approvals />}
-      {tab === "notices" && <Notices />}
+      <LoadErrorContext.Provider value={setLoadError}>
+        {tab === "scenarios" && <Scenarios showRuns={() => setTab("runs")} />}
+        {tab === "runs" && <Runs />}
+        {tab === "approvals" && <Approvals />}
+        {tab === "notices" && <Notices />}
+      </LoadErrorContext.Provider>
     </div>
   );
 }

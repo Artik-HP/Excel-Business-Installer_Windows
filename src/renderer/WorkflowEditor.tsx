@@ -184,7 +184,11 @@ export function WorkflowEditor({
     void window.storeflow
       .call<FolderRow[]>("workflowFolders", {})
       .then(setFolders)
-      .catch(() => setFolders([]));
+      .catch((e) => {
+        // Пустой список папок и сбой чтения — разные вещи: причину показываем в редакторе.
+        setFolders([]);
+        setError(e instanceof Error ? e.message : String(e));
+      });
   }, []);
   const patchStep = (index: number, patch: Partial<Step>) =>
     setDef((d) => ({
