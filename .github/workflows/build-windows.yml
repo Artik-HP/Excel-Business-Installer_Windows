@@ -20,10 +20,14 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+      - name: UI tests (real Electron window)
+        run: npm run test:ui
       - name: Dependency audit (runtime)
         run: npm audit --omit=dev --audit-level=high
       - name: Build installers (NSIS + Portable)
         run: npm run build:win
+      - name: Verify packaged files (asar contents, version, bundled documents)
+        run: node scripts/verify-package.mjs release
       - name: SHA-256
         shell: pwsh
         run: Get-FileHash release\*.exe -Algorithm SHA256 | Format-Table -AutoSize
@@ -34,3 +38,15 @@ jobs:
             release/*.exe
             release/*.blockmap
           if-no-files-found: error
+      # Диагностика сохраняется и при сбое: без неё красный запуск нечем разбирать.
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostics
+          path: |
+            test-results/
+            playwright-report/
+            release/builder-debug.yml
+            release/latest.yml
+          if-no-files-found: ignore
