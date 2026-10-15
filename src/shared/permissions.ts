@@ -272,6 +272,14 @@ export function capabilityOf(
     return (input as { kind?: string } | undefined)?.kind === "sale"
       ? "sell"
       : "stock";
+  // Сценарий с шагом синхронизации запускает обмен, настроенный владельцем: создать или изменить такой
+  // сценарий может только тот, у кого есть право на подключения (иначе менеджер получил бы его через сценарий).
+  if (action === "workflowSave") {
+    const steps = (input as { workflow?: { steps?: { kind?: unknown }[] } } | undefined)
+      ?.workflow?.steps;
+    if (Array.isArray(steps) && steps.some((s) => s?.kind === "cloudSync"))
+      return "integrations";
+  }
   return byAction.get(action);
 }
 /** Для проверки полноты: все классифицированные действия (кроме `post`, который решает функция). */

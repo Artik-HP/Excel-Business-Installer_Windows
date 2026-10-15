@@ -153,6 +153,17 @@ describe("Roles", () => {
     expect(can("seller", capabilityOf("post", { kind: "sale" })!)).toBe(true);
     expect(can("seller", capabilityOf("post", { kind: "receipt" })!)).toBe(false);
   });
+  it("a workflow with a cloud-sync step needs the right to manage connections", () => {
+    const withSync = { workflow: { steps: [{ kind: "backup" }, { kind: "cloudSync" }] } };
+    const without = { workflow: { steps: [{ kind: "backup" }] } };
+    expect(capabilityOf("workflowSave", withSync)).toBe("integrations");
+    expect(can("manager", capabilityOf("workflowSave", withSync)!)).toBe(false);
+    expect(can("owner", capabilityOf("workflowSave", withSync)!)).toBe(true);
+    expect(capabilityOf("workflowSave", without)).toBe("automation");
+    expect(can("manager", capabilityOf("workflowSave", without)!)).toBe(true);
+    // непонятный ввод остаётся обычным правом на автоматизацию: разбор схемы отклонит его позже
+    expect(capabilityOf("workflowSave", undefined)).toBe("automation");
+  });
   it("every menu section needs a capability that exists", () => {
     for (const [section, capability] of Object.entries(sectionCapability))
       expect(capabilities, section).toContain(capability);
