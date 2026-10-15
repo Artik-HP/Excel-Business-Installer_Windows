@@ -81,13 +81,18 @@ function table(raw: unknown): RemoteTable {
   const values = raw.map((row: unknown[]) =>
     row.map((v) => (v === null ? "" : String(v))),
   );
-  const headers = values.shift()!;
-  if (!headers.length) throw new Error("Таблица не содержит заголовков");
+  const first = values.shift()!;
+  if (!first.length) throw new Error("Таблица не содержит заголовков");
+  // Ширина — по самой широкой строке: данные правее заголовков не отбрасываются молча,
+  // для них добавляются заголовки «Столбец N».
+  const width = Math.max(first.length, ...values.map((r) => r.length));
+  const headers = Array.from(
+    { length: width },
+    (_, i) => first[i] ?? `Столбец ${i + 1}`,
+  );
   return {
     headers,
-    rows: values.map((r) =>
-      Array.from({ length: headers.length }, (_, i) => r[i] ?? ""),
-    ),
+    rows: values.map((r) => Array.from({ length: width }, (_, i) => r[i] ?? "")),
   };
 }
 function values(data: RemoteTable | Buffer) {

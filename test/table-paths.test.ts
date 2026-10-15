@@ -25,7 +25,7 @@ describe("Dropped file path validation", () => {
     const file = path.join(dir, "Прайс 2026.csv");
     fs.writeFileSync(file, "a;b\n1;2\n");
     expect((await validateDroppedPath(file)).toLowerCase()).toBe(
-      fs.realpathSync(file).toLowerCase(),
+      fs.realpathSync.native(file).toLowerCase(),
     );
     // forward slashes are normalised
     expect(await validateDroppedPath(file.replaceAll("\\", "/"))).toBeTruthy();

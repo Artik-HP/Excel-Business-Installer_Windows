@@ -4,6 +4,8 @@ release/
 test-results/
 playwright-report/
 *.sqlite*
+# Синтетическая фикстура базы 0.1.0 нужна тестам миграции: без неё в чистом клоне они падают.
+!test/fixtures/*.sqlite
 *.log
 load-results.json
 .tmp-*/

@@ -53,7 +53,10 @@ it("loads a registered CRM adapter without changing the connection schema or ren
   );
 });
 const tmp = () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sf-cx-"));
+  // Канонический путь: на Windows временный каталог может быть задан коротким именем (RUNNER~1).
+  const dir = fs.realpathSync.native(
+    fs.mkdtempSync(path.join(os.tmpdir(), "sf-cx-")),
+  );
   dirs.push(dir);
   return dir;
 };
