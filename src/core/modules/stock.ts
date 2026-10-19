@@ -59,7 +59,7 @@ function movements(svc: Service, f: Movements): MovementPage {
 export const stockHandlers: Handlers = {
   lotBalances: (svc, input) => svc.ledger.lots.balances(input),
   lotMovements: (svc, input) =>
-    svc.ledger.lots.movements(input.lot, input.limit),
+    svc.ledger.lots.movements(input.lot, input.limit, input.offset),
   availability: (svc, input) => availabilityRows(svc.db, input),
   reservations: (svc, input): ReservationRow[] => {
     const today = new Date();

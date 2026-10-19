@@ -26,6 +26,9 @@ export class LocalRegistry {
   has(value: string): boolean {
     return this.read().includes(this.normalize(value));
   }
+  snapshot(): string[] {
+    return this.read();
+  }
   add(value: string) {
     const list = this.read();
     const key = this.normalize(value);
@@ -39,7 +42,13 @@ export class LocalRegistry {
   }
   private write(list: string[]) {
     const temp = `${this.file}.${randomUUID()}.tmp`;
-    fs.writeFileSync(temp, JSON.stringify(list, null, 2), "utf8");
+    const fd = fs.openSync(temp, "wx");
+    try {
+      fs.writeFileSync(fd, JSON.stringify(list, null, 2), "utf8");
+      fs.fsyncSync(fd);
+    } finally {
+      fs.closeSync(fd);
+    }
     fs.renameSync(temp, this.file);
   }
 }

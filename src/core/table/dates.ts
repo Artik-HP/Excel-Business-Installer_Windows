@@ -67,16 +67,46 @@ export function toIso(date: ParsedDate, withTime = false): string {
     ? `${day}T${pad(date.hour)}:${pad(date.minute ?? 0)}:${pad(date.second ?? 0)}`
     : day;
 }
-/** Формат вида «ДД.ММ.ГГГГ», «ГГГГ-ММ-ДД», «DD/MM/YYYY». */
+const DATE_TOKEN =
+  /YYYY|ГГГГ|yyyy|гггг|YY|ГГ|yy|гг|MM|ММ|mm|мм|DD|ДД|dd|дд|HH|ЧЧ|hh|чч|SS|СС|ss|сс/g;
+type DateToken = "year4" | "year2" | "month" | "monthOrMinute" | "day" | "hour" | "second";
+function tokenKind(token: string): DateToken {
+  const c = token[0];
+  if ("YyГг".includes(c)) return token.length === 4 ? "year4" : "year2";
+  // Заглавные ММ/MM — месяц (как в «ДД.ММ.ГГГГ»); строчные mm/мм — как в Excel: минуты рядом с часами и секундами, иначе месяц.
+  if (c === "M" || c === "М") return "month";
+  if (c === "m" || c === "м") return "monthOrMinute";
+  if ("DdДд".includes(c)) return "day";
+  if ("HhЧч".includes(c)) return "hour";
+  return "second";
+}
+/**
+ * Формат вида «ДД.ММ.ГГГГ», «ГГГГ-ММ-ДД», «DD/MM/YYYY». Понимает и привычную запись Excel:
+ * «dd.mm.yyyy», «yyyy-mm-dd», «hh:mm:ss». Строчное «mm» — минуты, если рядом час или секунды
+ * («hh:mm», «mm:ss»), иначе месяц. Прочий текст в шаблоне выводится как есть.
+ */
 export function formatDate(date: ParsedDate, pattern: string): string {
-  return pattern
-    .replace(/YYYY|ГГГГ/g, pad(date.year, 4))
-    .replace(/YY|ГГ/g, pad(date.year % 100))
-    .replace(/MM|ММ/g, pad(date.month))
-    .replace(/DD|ДД/g, pad(date.day))
-    .replace(/HH|ЧЧ/g, pad(date.hour ?? 0))
-    .replace(/mm|мм/g, pad(date.minute ?? 0))
-    .replace(/SS|СС/g, pad(date.second ?? 0));
+  const matches = [...pattern.matchAll(DATE_TOKEN)];
+  const kinds = matches.map((m) => tokenKind(m[0]));
+  let out = "";
+  let last = 0;
+  matches.forEach((m, i) => {
+    out += pattern.slice(last, m.index);
+    last = (m.index ?? 0) + m[0].length;
+    const kind = kinds[i];
+    if (kind === "year4") out += pad(date.year, 4);
+    else if (kind === "year2") out += pad(date.year % 100);
+    else if (kind === "month") out += pad(date.month);
+    else if (kind === "monthOrMinute")
+      out +=
+        kinds[i - 1] === "hour" || kinds[i + 1] === "second"
+          ? pad(date.minute ?? 0)
+          : pad(date.month);
+    else if (kind === "day") out += pad(date.day);
+    else if (kind === "hour") out += pad(date.hour ?? 0);
+    else out += pad(date.second ?? 0);
+  });
+  return out + pattern.slice(last);
 }
 /** Число дней с 1970-01-01 (UTC, без времени): для сравнения и арифметики. */
 export function dayNumber(date: ParsedDate): number {

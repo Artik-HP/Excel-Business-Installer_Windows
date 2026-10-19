@@ -2,6 +2,8 @@ import { DatabaseSync, backup, type StatementSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
 import { migrations, LATEST_VERSION, numericColumnsAt } from "./migrations.js";
+import { sortKey } from "./text-order.js";
+import { searchFold } from "./search-fold.js";
 
 // Исходная схема (версия 1). Развитие схемы — только через migrations.ts.
 export const schema = `
@@ -65,7 +67,10 @@ export class Database {
     this.db = new DatabaseSync(file);
     try {
       this.db.function("storeflow_fold", { deterministic: true }, (value) =>
-        typeof value === "string" ? value.normalize("NFKC").toLowerCase() : "",
+        typeof value === "string" ? searchFold(value) : "",
+      );
+      this.db.function("storeflow_sortkey", { deterministic: true }, (value) =>
+        sortKey(value),
       );
       this.db.exec(
         "PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA synchronous=FULL;",

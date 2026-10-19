@@ -9,6 +9,7 @@ import type {
 } from "../shared/analysis.js";
 import { reportDefinition } from "../shared/analysis.js";
 import type { Database } from "./database.js";
+import { likePattern } from "./search-fold.js";
 
 // Конструктор отчётов. Поля, группировки и величины берутся ТОЛЬКО из белого списка ниже:
 // пользовательский ввод никогда не попадает в SQL как текст (только значения параметров).
@@ -188,8 +189,12 @@ const SPECS: Record<ReportDataset, Spec> = {
     from: "FROM purchase_lines pl JOIN purchase_orders po ON po.id=pl.purchase JOIN products p ON p.id=pl.product JOIN stores s ON s.id=po.store JOIN suppliers sp ON sp.id=po.supplier",
     where: "po.status<>'draft'",
     dims: {
-      day: { label: "День", sql: "substr(po.created,1,10)" },
-      month: { label: "Месяц", sql: "substr(po.created,1,7)" },
+      // Местные день и месяц, как в наборе «продажи»: срез по UTC уносил ночные заказы в соседние сутки и месяцы.
+      day: { label: "День", sql: "date(po.created,'localtime')" },
+      month: {
+        label: "Месяц",
+        sql: "strftime('%Y-%m',po.created,'localtime')",
+      },
       store: { label: "Магазин", sql: "s.name" },
       supplier: { label: "Поставщик", sql: "sp.name" },
       status: { label: "Статус", sql: "po.status" },
@@ -244,13 +249,6 @@ const SPECS: Record<ReportDataset, Spec> = {
 };
 const isRatio = (m: Measure): m is Ratio => "num" in m;
 const SAFETY_LIMIT = 100_000;
-const likePattern = (search: string) =>
-  "%" +
-  search
-    .normalize("NFKC")
-    .toLowerCase()
-    .replace(/[\\%_]/g, "\\$&") +
-  "%";
 /** Начало и конец местного дня в UTC (даты отчёта — местные). */
 const dayStart = (day: string) => new Date(`${day}T00:00:00`).toISOString();
 const dayEnd = (day: string) => new Date(`${day}T23:59:59.999`).toISOString();
@@ -429,7 +427,7 @@ export class ReportBuilder {
   views(): ReportView[] {
     return this.db
       .all<{ id: string; name: string; definition: string; updated: string }>(
-        "SELECT id,name,definition,updated FROM report_views ORDER BY name",
+        "SELECT id,name,definition,updated FROM report_views ORDER BY storeflow_sortkey(name),name,id",
       )
       .flatMap((r) => {
         try {

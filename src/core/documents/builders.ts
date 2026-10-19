@@ -508,7 +508,7 @@ export function priceList(
     price: number;
     wholesale: number;
   }>(
-    `SELECT p.sku,p.barcode,p.name,COALESCE(p.category,'') category,p.unit,p.price,p.wholesale FROM products p WHERE p.active=1 AND (? IS NULL OR p.category=?) AND (?=0 OR EXISTS(SELECT 1 FROM balances b WHERE b.product=p.id AND b.qty>0 AND (? IS NULL OR b.store=?))) ORDER BY p.category,p.name LIMIT ${maxRows + 1}`,
+    `SELECT p.sku,p.barcode,p.name,COALESCE(p.category,'') category,p.unit,p.price,p.wholesale FROM products p WHERE p.active=1 AND (? IS NULL OR p.category=?) AND (?=0 OR EXISTS(SELECT 1 FROM balances b WHERE b.product=p.id AND b.qty>0 AND (? IS NULL OR b.store=?))) ORDER BY storeflow_sortkey(p.category),p.category,storeflow_sortkey(p.name),p.name,p.sku LIMIT ${maxRows + 1}`,
     src.category ?? null,
     src.category ?? null,
     src.inStockOnly ? 1 : 0,
@@ -907,7 +907,7 @@ export function management(
     qty: number;
     minimum: number;
   }>(
-    `SELECT p.sku,p.name,s.name store,COALESCE(b.qty,0) qty,p.minimum FROM products p CROSS JOIN stores s LEFT JOIN balances b ON b.product=p.id AND b.store=s.id WHERE p.active=1 AND s.active=1 AND (? IS NULL OR s.id=?) AND COALESCE(b.qty,0)<=p.minimum ORDER BY COALESCE(b.qty,0)*1.0/CASE WHEN p.minimum=0 THEN 1 ELSE p.minimum END,p.name LIMIT 15`,
+    `SELECT p.sku,p.name,s.name store,COALESCE(b.qty,0) qty,p.minimum FROM products p CROSS JOIN stores s LEFT JOIN balances b ON b.product=p.id AND b.store=s.id WHERE p.active=1 AND s.active=1 AND (? IS NULL OR s.id=?) AND COALESCE(b.qty,0)<=p.minimum ORDER BY COALESCE(b.qty,0)*1.0/CASE WHEN p.minimum=0 THEN 1 ELSE p.minimum END,storeflow_sortkey(p.name),p.name,p.sku,s.name LIMIT 15`,
     src.store ?? null,
     src.store ?? null,
   );

@@ -50,9 +50,12 @@ export const lotActions = {
     /** Часть номера партии или серии, артикула или названия товара. */
     search: z.string().trim().max(100).default(""),
     limit: z.number().int().min(1).max(5000).default(500),
+    offset: z.number().int().min(0).max(10_000_000).default(0),
+    includeEmpty: z.boolean().default(false),
   }),
   lotMovements: z.object({
     lot: z.string().min(1).max(300),
     limit: z.number().int().min(1).max(1000).default(200),
+    offset: z.number().int().min(0).max(10_000_000).default(0),
   }),
 };

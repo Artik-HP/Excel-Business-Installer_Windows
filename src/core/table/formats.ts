@@ -3,6 +3,7 @@ import fsp from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import ExcelJS from "exceljs";
+import { utils as sheetUtils, write as writeSheetBook } from "xlsx";
 import type { ExcelSheet } from "../../shared/contracts.js";
 import {
   type Encoding,
@@ -17,6 +18,14 @@ import {
   sniffCsv,
 } from "./csv.js";
 import { LIMITS, buildSheet, findHeaderRow, uniqueHeaders } from "./sheet.js";
+import {
+  dateFormatFor,
+  plainRow,
+  rememberCellValues,
+  sheetFromRows,
+  writerRow,
+  type NativeCell,
+} from "./cell-values.js";
 import { readLegacy } from "./legacy.js";
 import { friendlyReadError } from "./read-errors.js";
 import { StreamingWorkbook, type WorkbookHooks } from "./xlsx-stream.js";
@@ -55,9 +64,10 @@ const byExtension: Record<string, TableFormat> = {
   ".sql": "sql",
 };
 export const readExtensions = [...new Set(Object.values(byExtension))];
-/** Форматы, в которые умеет писать StoreFlow (ODS/XLSM — только чтение). */
+/** Форматы записи; ODS ограничен размером рабочего редактора. XLSM — только чтение. */
 export const writeFormats: TableFormat[] = [
   "xlsx",
+  "ods",
   "csv",
   "tsv",
   "txt",
@@ -145,6 +155,7 @@ async function readTableFileRaw(
     try {
       for (const info of workbook.sheets) {
         const matrix: string[][] = [];
+        const values = new Map<number, NativeCell[]>();
         const problems = new Map<number, string>();
         for await (const row of workbook.rows(info.name)) {
           if (row.number > LIMITS.maxXlsxRows + LIMITS.headerScanRows)
@@ -153,12 +164,14 @@ async function readTableFileRaw(
             );
           while (matrix.length < row.number) matrix.push([]);
           matrix[row.number - 1] = row.cells;
+          values.set(row.number, row.values);
           if (row.problem) problems.set(row.number - 1, row.problem);
         }
         const sheet = buildSheet(info.name, matrix, warnings, (index) => {
           if (problems.has(index)) throw new Error(problems.get(index));
         });
         workbook.checkMerges((sheet.headerRow ?? 1) + 1);
+        rememberCellValues(sheet, values);
         sheets.push(sheet);
       }
     } finally {
@@ -197,6 +210,8 @@ async function readTableFileRaw(
       if (options.cancelled?.()) throw new Error("Операция отменена");
     }
     const sheet = buildSheet(baseName(file), matrix, warnings);
+    if (matrix.slice(sheet.headerRow).some(row => row.length < sheet.headers.length))
+      warnings.push("CSV/TSV/TXT: отсутствующие поля коротких строк дополнены пустыми ячейками. Условие «пустая ячейка» выбирает их вместе с явно пустыми полями; условие «отсутствует» не различает исходный синтаксис CSV.");
     return {
       format,
       sheets: [sheet],
@@ -460,10 +475,18 @@ export type WriteOptions = {
   bom?: boolean;
   /** Нейтрализация формул в текстовых форматах; по умолчанию включена. */
   neutralize?: boolean;
+  /** Десятичный разделитель чисел в CSV/TSV/TXT; по умолчанию точка. */
+  decimal?: "." | ",";
+  /**
+   * Номера столбцов, значения которых хранятся текстом, но по смыслу числа (столбцы конструктора переноса с типом
+   * «число»): десятичный разделитель настройки применяется и к ним. Артикулы и прочий текст не затрагиваются.
+   */
+  decimalColumns?: number[];
   sheetName?: string;
   tableName?: string;
 };
-export type Cell = string | number | null;
+/** Ячейка строки для записи. Date — настоящая дата книги: XLSX/ODS пишут её датой, текстовые форматы — ISO-текстом. */
+export type Cell = string | number | boolean | Date | null;
 export interface TableWriter {
   write(row: Cell[]): Promise<void>;
   /** Атомарно завершает файл (временный файл переименовывается в целевой). */
@@ -515,16 +538,44 @@ export async function createTableWriter(
   const discard = async () => {
     await fsp.rm(temp, { force: true });
   };
+  if (format === "ods") {
+    const rows: Cell[][] = [];
+    return {
+      write: async row => {
+        if (rows.length >= LIMITS.maxXlsxRows) throw new Error(`Запись ODS: лимит ${LIMITS.maxXlsxRows} строк; выберите потоковый XLSX или CSV`);
+        rows.push(writerRow(row));
+      },
+      close: async () => {
+        const book = sheetUtils.book_new();
+        sheetUtils.book_append_sheet(book, sheetFromRows(headers, rows), options.sheetName ?? "StoreFlow");
+        await fsp.writeFile(temp, writeSheetBook(book, { type: "buffer", bookType: "ods" }));
+        await finish();
+      },
+      abort: discard,
+    };
+  }
   if (format === "csv" || format === "tsv" || format === "txt") {
     const writer = new CsvWriter(temp, {
-      delimiter: options.delimiter ?? (format === "tsv" ? "\t" : ";"),
+      // TSV — это табуляция: настройка разделителя CSV (по умолчанию «;») её не меняет.
+      delimiter: format === "tsv" ? "\t" : (options.delimiter ?? ";"),
       encoding: options.encoding ?? "utf-8",
       bom: options.bom ?? (options.encoding ?? "utf-8") === "utf-8",
       neutralize: options.neutralize ?? true,
+      decimal: options.decimal,
     });
     await writer.write(headers);
+    const numeric = new Set(options.decimalColumns ?? []);
+    const shape = (row: Cell[]) => {
+      const plain = plainRow(row);
+      if (options.decimal !== "," || !numeric.size) return plain;
+      return plain.map((value, i) =>
+        numeric.has(i) && typeof value === "string" && /^-?\d+\.\d+$/.test(value)
+          ? value.replace(".", ",")
+          : value,
+      );
+    };
     return {
-      write: (row) => writer.write(row),
+      write: (row) => writer.write(shape(row)),
       close: async () => {
         await writer.close();
         await finish();
@@ -571,7 +622,13 @@ export async function createTableWriter(
           sheet = newSheet();
           rows = 0;
         }
-        sheet.addRow(row.map(typedXlsxCell)).commit();
+        const cells = writerRow(row).map((value) => value ?? "");
+        const added = sheet.addRow(cells);
+        // Дата пишется датой в исходном формате ячейки, а не текстом.
+        cells.forEach((value, i) => {
+          if (value instanceof Date) added.getCell(i + 1).numFmt = dateFormatFor(value);
+        });
+        added.commit();
         rows++;
       },
       close: async () => {
@@ -594,7 +651,7 @@ export async function createTableWriter(
   const table = options.tableName ?? (path.basename(file, ext) || "data");
   const names = headers.map(xmlName);
   let first = true;
-  let sqlBatch: Cell[][] = [];
+  let sqlBatch: Exclude<Cell, Date>[][] = [];
   const flushSql = async () => {
     if (sqlBatch.length)
       await writeChunk(stream, sqlRows(table, headers, sqlBatch));
@@ -605,7 +662,8 @@ export async function createTableWriter(
   if (format === "html") await writeChunk(stream, htmlHeader(table, headers));
   if (format === "sql") await writeChunk(stream, sqlHeader(table, headers));
   return {
-    write: async (row) => {
+    write: async (cells) => {
+      const row = plainRow(cells);
       if (format === "json") {
         const object = Object.fromEntries(
           headers.map((h, i) => [h, row[i] ?? ""]),

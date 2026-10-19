@@ -87,6 +87,46 @@ test("batches: receipt form records unique serials and shows expiry and history"
     page.getByRole("dialog", { name: "Движения партии", exact: true }),
   ).toContainText("UI-BATCH");
 });
+test("a store with goods on the way cannot be switched off; after receipt it can", async () => {
+  const { store, tea } = await shop();
+  const target = await call<Store>("storeSave", {
+    name: "Филиал",
+    address: "",
+    contact: "",
+    active: true,
+  });
+  const transfer = await call<{ id: string }>("post", {
+    id: crypto.randomUUID(),
+    kind: "transfer",
+    store: store.id,
+    target: target.id,
+    lines: [{ product: tea.id, qty: 3000 }],
+  });
+  const card = () =>
+    page.locator("article.entity").filter({
+      has: page.getByRole("heading", { name: "Филиал", exact: true }),
+    });
+  const switchOff = async () => {
+    await nav("Магазины");
+    await card().getByRole("button", { name: "Изменить" }).click();
+    const form = page.getByRole("dialog", { name: "Изменить", exact: true });
+    await form.getByLabel("Активен", { exact: true }).uncheck();
+    await form.getByRole("button", { name: "Сохранить", exact: true }).click();
+    return form;
+  };
+  const form = await switchOff();
+  await expect(form.getByRole("alert")).toContainText("Нельзя отключить «Филиал»");
+  await expect(form.getByRole("alert")).toContainText("подтвердите получение");
+  await page.keyboard.press("Escape");
+  await expect(form).not.toBeVisible();
+  // груз по-прежнему на пути и принимается
+  const state = await call<{ stores: Store[] }>("snapshot", {});
+  expect(state.stores.find((s) => s.name === "Филиал")?.active).toBeTruthy();
+  await call("receiveTransfer", { id: transfer.id });
+  const again = await switchOff();
+  await expect(again).not.toBeVisible();
+  await expect(card().getByText("Архивирован", { exact: true })).toBeVisible();
+});
 const call = <T>(action: string, input: unknown) =>
   page.evaluate(([a, i]) => window.storeflow.call<T>(a as never, i), [
     action,
@@ -120,6 +160,117 @@ async function shop() {
   });
   return { store, tea };
 }
+
+test("the search box narrows the stock table", async () => {
+  const { store } = await shop();
+  const coffee = await call<Product>("productSave", {
+    sku: "K-1",
+    name: "Кофе",
+    cost: 1000,
+    price: 2000,
+  });
+  await call("post", {
+    id: crypto.randomUUID(),
+    kind: "receipt",
+    store: store.id,
+    lines: [{ product: coffee.id, qty: 5000 }],
+  });
+  await nav("Склады и остатки");
+  const stock = page.locator("table").first();
+  await expect(stock.getByRole("row", { name: /Чай/ })).toBeVisible();
+  await expect(stock.getByRole("row", { name: /Кофе/ })).toBeVisible();
+  const search = page.getByLabel("Поиск по названию, SKU, штрихкоду", {
+    exact: true,
+  });
+  await search.fill("кофе");
+  await expect(stock.getByRole("row", { name: /Кофе/ })).toBeVisible();
+  await expect(stock.getByRole("row", { name: /Чай/ })).toHaveCount(0);
+  await search.fill("T-1");
+  await expect(stock.getByRole("row", { name: /Чай/ })).toBeVisible();
+  await expect(stock.getByRole("row", { name: /Кофе/ })).toHaveCount(0);
+  await search.fill("");
+  await expect(stock.getByRole("row", { name: /Кофе/ })).toBeVisible();
+});
+
+test("the stock table says so when it shows only the first rows", async () => {
+  const { store } = await shop();
+  await page.evaluate(async (s) => {
+    const ids: string[] = [];
+    for (let i = 0; i < 1000; i++) {
+      const p = (await window.storeflow.call("productSave", {
+        sku: "BULK-" + i,
+        name: "Товар " + String(i).padStart(4, "0"),
+        cost: 100,
+        price: 200,
+      })) as { id: string };
+      ids.push(p.id);
+    }
+    for (let from = 0; from < ids.length; from += 400)
+      await window.storeflow.call("post", {
+        id: crypto.randomUUID(),
+        kind: "receipt",
+        store: s,
+        lines: ids.slice(from, from + 400).map((product) => ({ product, qty: 1000 })),
+      });
+  }, store.id);
+  await nav("Склады и остатки");
+  const note = page.getByRole("status").filter({ hasText: "Показаны первые 1000 строк" });
+  await expect(note).toBeVisible();
+  // поиск сужает выборку, и предупреждение исчезает: последняя строка находится по названию
+  await page
+    .getByLabel("Поиск по названию, SKU, штрихкоду", { exact: true })
+    .fill("Товар 0999");
+  await expect(
+    page.locator("table").first().getByRole("row", { name: /Товар 0999/ }),
+  ).toBeVisible();
+  await expect(note).toHaveCount(0);
+});
+
+test("a transfer in transit stays receivable after hundreds of newer documents", async () => {
+  const { store, tea } = await shop();
+  const target = await call<Store>("storeSave", {
+    name: "Филиал",
+    address: "",
+    contact: "",
+    active: true,
+  });
+  await call("post", {
+    id: crypto.randomUUID(),
+    kind: "transfer",
+    store: store.id,
+    target: target.id,
+    lines: [{ product: tea.id, qty: 2000 }],
+    created: "2026-01-02T09:00:00.000Z",
+  });
+  // 205 более новых документов: раньше перемещение выпадало из последних 200 и его нельзя было получить
+  await page.evaluate(
+    async ([s, p]) => {
+      for (let i = 0; i < 205; i++)
+        await window.storeflow.call("post", {
+          id: crypto.randomUUID(),
+          kind: "receipt",
+          store: s,
+          lines: [{ product: p, qty: 1000 }],
+          created: new Date(Date.UTC(2026, 5, 1, 8, 0, 0) + i * 1000).toISOString(),
+        });
+    },
+    [store.id, tea.id],
+  );
+  await nav("Склады и остатки");
+  const transfers = page.locator("section").filter({
+    has: page.getByRole("heading", { name: "Перемещения", exact: true }),
+  });
+  await expect(transfers.getByRole("cell", { name: "Филиал" })).toBeVisible();
+  await transfers.getByRole("button", { name: "Подтвердить получение" }).click();
+  await confirmDialog();
+  await expect(
+    transfers.getByRole("button", { name: "Подтвердить получение" }),
+  ).toHaveCount(0);
+  // полученное давнее перемещение выходит из списка вместе с остальными старыми документами
+  await expect(transfers.getByRole("cell", { name: "Филиал" })).toHaveCount(0);
+  const state = await call<{ balances: { storeName: string; qty: number }[] }>("snapshot", {});
+  expect(state.balances.find((b) => b.storeName === "Филиал")?.qty).toBe(2000);
+});
 
 test("reservations: reserve, see available stock, block a sale of reserved goods and release", async () => {
   const { store, tea } = await shop();

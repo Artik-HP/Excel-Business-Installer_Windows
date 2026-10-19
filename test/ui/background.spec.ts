@@ -6,7 +6,7 @@ import { randomUUID } from "node:crypto";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { Service } from "../../src/core/service";
-test("background: scheduled reports execute with no visible UI, one instance, then UI can reopen", async () => {
+test("background: scheduled reports execute without a BrowserWindow, one instance, then UI can reopen", async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "sf-bg-ui-"));
   const data = path.join(root, "data");
   const out = path.join(root, "reports");
@@ -37,6 +37,7 @@ test("background: scheduled reports execute with no visible UI, one instance, th
     new Date(Date.now() - 360000).toISOString(),
     job.id,
   );
+  svc.db.run("INSERT OR REPLACE INTO settings VALUES('autoBackup','daily')");
   svc.workflow.dispose();
   svc.db.close();
   const env: Record<string, string> = {
@@ -54,7 +55,9 @@ test("background: scheduled reports execute with no visible UI, one instance, th
     executable ?? (createRequire(import.meta.url)("electron") as string);
   const app = await _electron.launch({
     executablePath: electronExe,
-    args: executable ? ["--verify", "--background"] : [".", "--background"],
+    args: executable
+      ? ["--verify", "--background-worker"]
+      : [".", "--background-worker"],
     env,
   });
   try {
@@ -69,6 +72,20 @@ test("background: scheduled reports execute with no visible UI, one instance, th
         BrowserWindow.getAllWindows().every((w) => !w.isVisible()),
       ),
     ).toBe(true);
+    expect(
+      await app.evaluate(
+        ({ BrowserWindow }) => BrowserWindow.getAllWindows().length,
+      ),
+    ).toBe(0);
+    await expect
+      .poll(
+        () =>
+          fs.existsSync(path.join(data, "backups")) &&
+          fs
+            .readdirSync(path.join(data, "backups"))
+            .some((f) => /^storeflow-\d+\.sqlite$/.test(f)),
+      )
+      .toBe(true);
     const runSecond = async (background: boolean) => {
       const args = [
         ...(executable ? ["--verify"] : ["."]),

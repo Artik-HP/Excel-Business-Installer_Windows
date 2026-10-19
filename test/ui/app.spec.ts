@@ -585,6 +585,62 @@ test("settings: system panel with integrity check and English interface", async 
   ).toBeVisible();
 });
 
+test("Ctrl+F and Ctrl+R work on the Russian and Ukrainian keyboard layouts", async () => {
+  await nav("Товары");
+  const search = page.getByLabel("Поиск по названию, SKU, штрихкоду", { exact: true });
+  const press = (key: string, code: string, ctrl = true) =>
+    page.evaluate(
+      ([k, c, withCtrl]) =>
+        // false — приложение отменило действие по умолчанию, то есть сочетание распознано
+        !window.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: k as string,
+            code: c as string,
+            ctrlKey: withCtrl as boolean,
+            bubbles: true,
+            cancelable: true,
+          }),
+        ),
+      [key, code, ctrl] as const,
+    );
+  // русская раскладка: физическая клавиша F даёт «а», R — «к»; украинская: F — «а», R — «к»
+  await page.locator("h1").click();
+  expect(await press("а", "KeyF")).toBe(true);
+  await expect(search).toBeFocused();
+  expect(await press("к", "KeyR")).toBe(true);
+  // латинская раскладка работает как раньше
+  await page.locator("h1").click();
+  expect(await press("f", "KeyF")).toBe(true);
+  await expect(search).toBeFocused();
+  expect(await press("r", "KeyR")).toBe(true);
+  // посторонние сочетания и клавиши без Ctrl не перехватываются
+  expect(await press("я", "KeyZ")).toBe(false);
+  expect(await press("а", "KeyF", false)).toBe(false);
+  // удержание клавиши (повтор события) обновление не запускает
+  expect(
+    await page.evaluate(
+      () =>
+        !window.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "к", code: "KeyR", ctrlKey: true, repeat: true, bubbles: true, cancelable: true }),
+        ),
+    ),
+  ).toBe(false);
+  // то же настоящими (доверенными) событиями ввода: русская раскладка даёт «а» на клавише F
+  const client = await page.context().newCDPSession(page);
+  const real = async (key: string, code: string, vk: number) => {
+    for (const type of ["keyDown", "keyUp"] as const)
+      await client.send("Input.dispatchKeyEvent", { type, modifiers: 2, key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
+  };
+  await page.locator("h1").click();
+  await real("а", "KeyF", 70);
+  await expect(search).toBeFocused();
+  // смена раздела не ломает обработчик
+  await nav("Склады и остатки");
+  await page.locator("h1").click();
+  await real("а", "KeyF", 70);
+  await expect(search).toBeFocused();
+});
+
 test("opens a windows-1251 CSV, shows format info, re-reads with another encoding and imports", async () => {
   const file = path.join(dir, "прайс.csv");
   // "SKU;Название;Цена" in windows-1251 followed by two products
@@ -648,4 +704,21 @@ test("settings: CSV export options are saved and applied", async () => {
   );
   expect(settings.settings.csvEncoding).toBe("windows-1251");
   expect(settings.settings.csvDelimiter).toBe(",");
+  // десятичный разделитель: по умолчанию «автоматически», выбор сохраняется
+  const decimal = page.getByLabel("Десятичный разделитель чисел в CSV и TSV", { exact: true });
+  await expect(decimal).toHaveValue("auto");
+  await decimal.selectOption("comma");
+  await expect(decimal).toHaveValue("comma");
+  const saved = await page.evaluate(
+    async () =>
+      (await (
+        window as unknown as {
+          storeflow: { call: (a: string, i: unknown) => Promise<unknown> };
+        }
+      ).storeflow.call("snapshot", {})) as { settings: Record<string, string> },
+  );
+  expect(saved.settings.csvDecimal).toBe("comma");
+  // прежние настройки не потеряны при смене десятичного разделителя
+  expect(saved.settings.csvDelimiter).toBe(",");
+  expect(saved.settings.csvEncoding).toBe("windows-1251");
 });

@@ -15,12 +15,14 @@ const tokensSchema = z.object({
 });
 export type Tokens = z.output<typeof tokensSchema>;
 const secretSchema = z.object({
+  uploads: z.record(z.string(), z.object({ url:z.string().max(8000), expires:z.number().finite() })).optional(),
   clientSecret: z.string().max(16000).optional(),
   apiToken: z.string().max(16000).optional(),
   tokens: tokensSchema.optional(),
 });
 type Secret = z.output<typeof secretSchema>;
 const entrySchema = z.object({
+  delta: z.record(z.string(),z.string().max(8000)).optional(),
   config: connectionConfig.safeExtend({ id: z.string().uuid() }),
   sealed: z.string().max(100000).optional(),
   lastError: z.string().max(500).nullable().default(null),
@@ -119,6 +121,7 @@ export class ConnectionStore {
       config,
       sealed: same ? old.sealed : undefined,
       lastError: null,
+      delta: same ? old.delta : undefined,
     };
     this.write(items);
     return this.info(id, items[id]);
@@ -140,6 +143,7 @@ export class ConnectionStore {
     const items = this.read();
     if (!items[id]) throw new Error("Подключение не найдено");
     delete items[id].sealed;
+    delete items[id].delta;
     items[id].lastError = null;
     this.write(items);
   }
@@ -149,5 +153,15 @@ export class ConnectionStore {
       items[id].lastError = message?.slice(0, 500) ?? null;
       this.write(items);
     }
+  }
+  setDelta(id: string, resource: string, cursor: string) {
+    const items=this.read(),entry=items[id]; if(!entry)throw new Error("Подключение не найдено");
+    const keys=Object.keys(entry.delta ?? {});
+    if(keys.length>=20&&!keys.includes(resource))delete entry.delta![keys[0]];
+    (entry.delta ??= {})[resource]=cursor;this.write(items);
+  }
+  clearExchangeState(id: string) {
+    const items=this.read();if(!items[id])return;
+    delete items[id].delta;this.write(items);this.setSecret(id,{uploads:{}});
   }
 }

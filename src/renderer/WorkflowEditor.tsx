@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { exportReports } from "../shared/primitives";
 import { integrationIds } from "../shared/integrations";
 import type { SyncProfile } from "../shared/connections";
@@ -126,20 +126,32 @@ function FolderField({
   onChange: (id: string | null) => void;
 }) {
   const { t, act, busy } = useUI();
-  const pick = () =>
+  const request = useRef(0);
+  useEffect(
+    () => () => {
+      request.current++;
+    },
+    [],
+  );
+  const pick = () => {
+    const current = ++request.current;
     void act<FolderRow | null>("workflowFolderPick", {})
       .then((row) => {
-        if (!row) return;
+        if (!row || request.current !== current) return;
         onPicked(row);
         onChange(row.id);
       })
       .catch(() => {});
+  };
   return (
     <div className="wf-folder">
       <Field label={label}>
         <select
           value={value ?? ""}
-          onChange={(e) => onChange(e.target.value || null)}
+          onChange={(e) => {
+            request.current++;
+            onChange(e.target.value || null);
+          }}
         >
           <option value="">{t("wfNoFolder")}</option>
           {folders.map((f) => (
@@ -260,14 +272,20 @@ export function WorkflowEditor({
           <input
             value={def.name}
             maxLength={120}
-            onChange={(e) => setDef({ ...def, name: e.target.value })}
+            onChange={(e) => {
+              const name = e.target.value;
+              setDef((d) => ({ ...d, name }));
+            }}
           />
         </Field>
         <label className="inline-check">
           <input
             type="checkbox"
             checked={def.enabled}
-            onChange={(e) => setDef({ ...def, enabled: e.target.checked })}
+            onChange={(e) => {
+              const enabled = e.target.checked;
+              setDef((d) => ({ ...d, enabled }));
+            }}
           />
           {t("wfEnabled")}
         </label>
@@ -341,15 +359,26 @@ export function WorkflowEditor({
                 value={trigger.folder}
                 folders={folders}
                 onPicked={addFolder}
-                onChange={(folder) => setTrigger({ ...trigger, folder })}
+                onChange={(folder) =>
+                  setDef((d) =>
+                    d.trigger.kind === "folder"
+                      ? { ...d, trigger: { ...d.trigger, folder } }
+                      : d,
+                  )
+                }
               />
               <Field label={t("wfPattern")}>
                 <input
                   value={trigger.pattern}
                   maxLength={60}
-                  onChange={(e) =>
-                    setTrigger({ ...trigger, pattern: e.target.value })
-                  }
+                  onChange={(e) => {
+                    const pattern = e.target.value;
+                    setDef((d) =>
+                      d.trigger.kind === "folder"
+                        ? { ...d, trigger: { ...d.trigger, pattern } }
+                        : d,
+                    );
+                  }}
                 />
               </Field>
               <p className="footnote">

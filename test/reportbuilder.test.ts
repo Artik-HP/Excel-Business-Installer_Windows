@@ -416,7 +416,8 @@ describe("Saved views and export", () => {
       .split(/\r?\n/)
       .map((l) => l.split(";"));
     expect(lines[0]).toEqual(["Месяц", "Выручка", "Маржа, %", "Количество"]);
-    expect(lines[1]).toEqual(["2026-01", "110", "45.45", "4"]);
+    // CSV с «;» читается русским Excel: дробные числа пишутся с запятой (настройка csvDecimal, «авто»)
+    expect(lines[1]).toEqual(["2026-01", "110", "45,45", "4"]);
     expect(lines.at(-1)).toEqual(["Итого", "200", "45", "7"]);
   });
   it("creates the views table in the latest schema", () => {

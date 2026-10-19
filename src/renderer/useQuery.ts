@@ -18,6 +18,7 @@ export function useQuery<T>(
   const [result, setResult] = useState<T | null>(null);
   useEffect(() => {
     let live = true;
+    setResult(null);
     const timer = setTimeout(() => {
       void act<T>(action, { ...period, ...input })
         .then((r) => live && setResult(r))

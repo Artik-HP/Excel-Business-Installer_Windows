@@ -1,10 +1,11 @@
 import type { ExcelSheet } from "../../shared/contracts.js";
 import { autoMapping } from "./aliases.js";
+import { WORKING_TABLE_COLUMNS } from "../../shared/table-limits.js";
 
 // Пределы обработки в памяти. Потоковый конвейер переноса CSV их не использует.
 export const LIMITS = {
   maxRows: 250_000,
-  maxColumns: 200,
+  maxColumns: WORKING_TABLE_COLUMNS,
   maxCell: 10_000,
   headerScanRows: 30,
   /** XLSX читается загрузчиком ExcelJS целиком, поэтому лимит ниже. */
@@ -44,12 +45,20 @@ export function findHeaderRow(matrix: string[][], width: number): number {
 /** Делает заголовки уникальными: «Цена», «Цена (2)». Пустые → «Колонка N». */
 export function uniqueHeaders(raw: string[], warnings: string[]): string[] {
   const seen = new Map<string, number>();
+  const reserved = new Set(raw.map((cell, index) => cell.trim() || `Колонка ${index + 1}`));
+  const used = new Set<string>();
   return raw.map((cell, index) => {
     const base = cell.trim() || `Колонка ${index + 1}`;
-    const count = (seen.get(base) ?? 0) + 1;
+    let count = (seen.get(base) ?? 0) + 1;
     seen.set(base, count);
-    if (count === 1) return base;
+    if (!used.has(base)) {
+      used.add(base);
+      return base;
+    }
+    while (reserved.has(`${base} (${count})`) || used.has(`${base} (${count})`)) count++;
+    seen.set(base, count);
     const renamed = `${base} (${count})`;
+    used.add(renamed);
     warnings.push(
       `Повторяющийся заголовок «${base}» переименован в «${renamed}»`,
     );

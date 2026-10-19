@@ -20,6 +20,7 @@ import {
 import type { ExcelSheet } from "../shared/contracts.js";
 import type { Ledger } from "./ledger.js";
 import { mulDiv, scaled } from "./numbers.js";
+import { likePattern } from "./search-fold.js";
 import { EXPECTED_SQL, INCOMING_SQL, RESERVED_SQL } from "./availability.js";
 import {
   planReorder,
@@ -41,13 +42,6 @@ const localDay = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
-const likePattern = (search: string) =>
-  "%" +
-  search
-    .normalize("NFKC")
-    .toLowerCase()
-    .replace(/[\\%_]/g, "\\$&") +
-  "%";
 
 type PlanInput = z.output<typeof actions.purchasePlan>;
 type SaveInput = z.output<typeof actions.purchaseSave>;
@@ -283,7 +277,7 @@ export class Purchasing {
   detail(id: string): PurchaseDetail {
     const order = this.order(id);
     const lines = this.db.all<PurchaseLineRow>(
-      `SELECT l.id,l.product,p.sku,p.name,p.unit,COALESCE(ps.code,'') code,l.qty,l.price,l.received,(l.price*l.qty+500)/1000 amount FROM purchase_lines l JOIN products p ON p.id=l.product LEFT JOIN product_suppliers ps ON ps.product=l.product AND ps.supplier=? WHERE l.purchase=? ORDER BY p.name,p.sku`,
+      `SELECT l.id,l.product,p.sku,p.name,p.unit,COALESCE(ps.code,'') code,l.qty,l.price,l.received,(l.price*l.qty+500)/1000 amount FROM purchase_lines l JOIN products p ON p.id=l.product LEFT JOIN product_suppliers ps ON ps.product=l.product AND ps.supplier=? WHERE l.purchase=? ORDER BY storeflow_sortkey(p.name),p.name,storeflow_sortkey(p.sku),p.sku,l.id`,
       order.supplier,
       id,
     );

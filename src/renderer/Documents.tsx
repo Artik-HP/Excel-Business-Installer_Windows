@@ -160,7 +160,7 @@ function CreateTab({
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   // результат
-  const [build, setBuild] = useState<DocBuild | null>(null);
+  const [built, setBuilt] = useState<{ key: string; value: DocBuild } | null>(null);
   const [error, setError] = useState("");
   const fail = (e: unknown) =>
     setError(e instanceof Error ? e.message : String(e));
@@ -170,14 +170,14 @@ function CreateTab({
     void window.storeflow
       .call<DocSourceRow[]>("docSources", { kind: postedKind || undefined })
       .then(setPosted)
-      .catch(() => setPosted([]));
+      .catch(fail);
   }, [kind, postedKind, reload]);
   useEffect(() => {
     if (kind !== "purchaseOrder") return;
     void window.storeflow
       .call<PurchaseOrderRow[]>("purchases", { status: "all" })
       .then(setOrders)
-      .catch(() => setOrders([]));
+      .catch(fail);
   }, [kind]);
 
   const addLine = (setter: typeof setLines, p: Product, qty: string) =>
@@ -295,11 +295,15 @@ function CreateTab({
     to,
   ]);
   const sourceKey = JSON.stringify(source);
+  const buildKey = JSON.stringify([sourceKey, lang]);
+  // A preview/journal ID is valid only for the exact source and language that
+  // produced it. Invalidate during render, before the debounced request starts.
+  const build = built?.key === buildKey ? built.value : null;
 
   // Предпросмотр строится в фоне: без «занято» и без общего баннера ошибки.
   useEffect(() => {
     if (!source) {
-      setBuild(null);
+      setBuilt(null);
       return;
     }
     let live = true;
@@ -308,12 +312,12 @@ function CreateTab({
         .call<DocBuild>("docBuild", { source, lang })
         .then((b) => {
           if (!live) return;
-          setBuild(b);
+          setBuilt({ key: buildKey, value: b });
           setError("");
         })
         .catch((e) => {
           if (!live) return;
-          setBuild(null);
+          setBuilt(null);
           fail(e);
         });
     }, 300);
@@ -327,7 +331,7 @@ function CreateTab({
     if (!source) return;
     void act<DocBuild>("docCreate", { source, lang })
       .then((b) => {
-        setBuild(b);
+        setBuilt({ key: buildKey, value: b });
         setError("");
         onIssued();
       })
@@ -338,8 +342,10 @@ function CreateTab({
   const target = build?.journalId
     ? { kind: "journal" as const, id: build.journalId }
     : source;
-  const save = (action: "docPdf" | "docXlsx") =>
+  const save = (action: "docPdf" | "docXlsx") => {
+    if (!ready || !target) return;
     void act(action, { source: target, lang }).catch(fail);
+  };
   const categories = data.categories;
 
   return (

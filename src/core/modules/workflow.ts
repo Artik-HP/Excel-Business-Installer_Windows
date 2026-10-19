@@ -1,6 +1,8 @@
 import fs from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import type { Handlers } from "./types.js";
+import { workflowFile } from "../../shared/workflow.js";
+import { capabilityOf } from "../../shared/permissions.js";
 
 const MAX_IMPORT_BYTES = 1024 * 1024;
 
@@ -45,7 +47,13 @@ export const workflowHandlers: Handlers = {
     } catch {
       throw new Error("Файл не похож на сценарий StoreFlow");
     }
-    return svc.workflow.importFile(content);
+    // Inspect the exact parsed content that will be imported. Checking the empty
+    // IPC input alone misses cloudSync steps embedded in the selected file.
+    const imported = workflowFile.parse(content);
+    const required = capabilityOf("workflowSave", { workflow: imported.workflow })!;
+    if (ctx.callerCapabilities && !ctx.callerCapabilities.includes(required))
+      throw new Error("Недостаточно прав для этого действия");
+    return svc.workflow.importFile(imported);
   },
   notifications: (svc, input) => svc.workflow.notifications(input),
   notificationsRead: (svc, input) => {

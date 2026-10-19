@@ -35,6 +35,14 @@ export type DialogSpecs = Partial<
 
 // Модули добавляют свои записи через spread (src/shared/<модуль>-dialogs.ts).
 export const dialogSpecs: DialogSpecs = {
+  excelFormulaExport: () => ({ save: { defaultName: "StoreFlow-formula.xlsx", filters: [{ name: "Excel 2007–2021 (XLSX)", extensions: ["xlsx"] }] } }),
+  tradeOpen: () => ({ open: { multi:true, filters:[{name:"Excel / CSV",extensions:["xlsx","xls","xlsb","csv","tsv"]}] } }),
+  tradeExport: (input: {kind:string}) => ({ save: { defaultName:"StoreFlow-trade.xlsx", filters: input.kind === "tables" ? [{name:"Excel",extensions:["xlsx"]},{name:"CSV",extensions:["csv"]}] : [{name:"Excel",extensions:["xlsx"]}] } }),
+  tradeTemplateImport: () => ({open:{filters:[{name:"Правила JSON",extensions:["json"]}]}}),
+  tradeTemplateExport: () => ({save:{defaultName:"StoreFlow-rules.json",filters:[{name:"Правила JSON",extensions:["json"]}]}}),
+  excelExportBook: () => ({ save: { defaultName: "StoreFlow-workbook.xlsx", filters: [
+    { name: "Excel (XLSX)", extensions: ["xlsx"] }, { name: "OpenDocument (ODS)", extensions: ["ods"] },
+  ] } }),
   ...transferDialogs,
   ...purchasingDialogs,
   ...pricelistDialogs,

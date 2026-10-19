@@ -13,6 +13,7 @@ export function ProductPicker({
   const { money } = useUI();
   const [query, setQuery] = useState("");
   const [found, setFound] = useState<Product[]>([]);
+  const [error, setError] = useState("");
   useEffect(() => {
     const text = query.trim();
     if (!text) {
@@ -20,13 +21,15 @@ export function ProductPicker({
       return;
     }
     let live = true;
+    setError("");
+    setFound([]);
     const timer = setTimeout(() => {
       void window.storeflow
         .call<Product[]>("productSearch", { search: text })
         .then(
           (list) => live && setFound(list.filter((p) => p.active).slice(0, 12)),
         )
-        .catch(() => live && setFound([]));
+        .catch(e => { if (live) setError(e instanceof Error ? e.message : String(e)); });
     }, 200);
     return () => {
       live = false;
@@ -35,6 +38,7 @@ export function ProductPicker({
   }, [query]);
   return (
     <div className="picker">
+      {error && <p role="alert" className="error-text">{error}</p>}
       <input
         aria-label={label}
         placeholder={label}

@@ -5,6 +5,11 @@ import type { ExcelSheet, Preview } from "../../shared/contracts.js";
 import { applyClean } from "../table/clean.js";
 import { runChecks } from "../table/validate.js";
 import { fingerprint } from "../ledger.js";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { randomUUID } from "node:crypto";
+import { utils, write } from "xlsx";
+import { nativeRows, rememberCellValues, carryCellValues, sheetFromRows } from "../table/cell-values.js";
 
 // Инструменты данных открытой таблицы: очистка с предпросмотром, проверки, удаление строк, undo/redo.
 // Рабочая копия живёт в памяти; исходный файл не изменяется.
@@ -65,6 +70,64 @@ export type CleanResponse = {
 };
 
 export const tableHandlers: Handlers = {
+  excelEditRange: (svc, input) => {
+    const { entry, sheet } = sheetOf(svc, input.token, input.sheet);
+    if (input.row + input.values.length > sheet.rows.length || input.column + input.values[0].length > sheet.headers.length)
+      throw new Error("Диапазон вне таблицы");
+    const history = historyOf(entry, input.sheet);
+    history.undo.push(snapshot(sheet));
+    if (history.undo.length > MAX_HISTORY) history.undo.shift();
+    history.redo = [];
+    const before = sheet.rows;
+    const rows = before.slice();
+    input.values.forEach((values, r) => {
+      const copy = rows[input.row + r].slice();
+      values.forEach((v, c) => copy[input.column + c] = v);
+      rows[input.row + r] = copy;
+    });
+    const numbers = sheet.rowNumbers ?? before.map((_, i) => i + 2);
+    sheet.rows = carryCellValues({ rows: before, numbers }, { rows, numbers }, sheet.headers.map((_, i) => i));
+    return commit(svc, input.token, entry);
+  },
+  excelSheet: (svc, input) => {
+    const { entry, sheet } = sheetOf(svc, input.token, input.sheet);
+    const index = entry.sheets.indexOf(sheet);
+    if (input.operation === "move") {
+      if (input.position === undefined || input.position >= entry.sheets.length) throw new Error("Позиция листа вне книги");
+      entry.sheets.splice(index, 1);
+      entry.sheets.splice(input.position, 0, sheet);
+    } else {
+      const name = input.name;
+      if (!name || /[\\/:?*\[\]]/.test(name) || name.startsWith("'") || name.endsWith("'") ||
+          entry.sheets.some(s => s !== (input.operation === "rename" ? sheet : null) && s.name.toLowerCase() === name.toLowerCase()))
+        throw new Error("Укажите уникальное допустимое имя листа (до 31 символа)");
+      if (input.operation === "rename") {
+        const history = histories.get(entry)?.get(sheet.name);
+        histories.get(entry)?.delete(sheet.name);
+        sheet.name = name;
+        if (history) histories.get(entry)?.set(name, history);
+      } else {
+        if (entry.sheets.length >= 100) throw new Error("Лимит: 100 листов");
+        const copy = { ...sheet, name, headers: sheet.headers.slice(), rows: sheet.rows.map(r => r.slice()), rowNumbers: sheet.rowNumbers?.slice() };
+        rememberCellValues(copy, new Map(nativeRows(sheet).map((r, i) => [copy.rowNumbers?.[i] ?? i + 2, r])));
+        entry.sheets.splice(index + 1, 0, copy);
+      }
+    }
+    return commit(svc, input.token, entry);
+  },
+  excelExportBook: async (svc, input, ctx) => {
+    if (!ctx.file) return null;
+    const entry = entryOf(svc, input.token);
+    await svc.excel.assertWritable(ctx.file);
+    const extension = path.extname(ctx.file).toLowerCase();
+    if (extension !== ".xlsx" && extension !== ".ods") throw new Error("Для всей книги выберите XLSX или ODS");
+    const book = utils.book_new();
+    for (const sheet of entry.sheets) utils.book_append_sheet(book, sheetFromRows(sheet.headers, nativeRows(sheet)), sheet.name);
+    const temp = `${ctx.file}.${randomUUID()}.tmp`;
+    try { await fs.writeFile(temp, write(book, { type: "buffer", bookType: extension === ".ods" ? "ods" : "xlsx" })); await fs.rename(temp, ctx.file); }
+    finally { await fs.rm(temp, { force: true }); }
+    return { sheets: entry.sheets.length };
+  },
   excelReopen: async (svc, input) => {
     const entry = svc.excel.files.get(input.token);
     if (!entry) throw new Error("Выберите файл повторно");

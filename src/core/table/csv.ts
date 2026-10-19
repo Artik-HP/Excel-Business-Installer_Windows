@@ -237,6 +237,32 @@ export function neutralizeFormula(value: string): string {
   if (/^[+-]?\d+([.,]\d+)?$/.test(value)) return value;
   return "'" + value;
 }
+/** Настройка «Десятичный разделитель в текстовых выгрузках»: автоматически, запятая или точка. */
+export type DecimalSetting = "auto" | "comma" | "dot";
+export const decimalSettings: readonly DecimalSetting[] = [
+  "auto",
+  "comma",
+  "dot",
+];
+/** Значение из настроек; неизвестное или отсутствующее (старые базы) означает «автоматически». */
+export const parseDecimalSetting = (value: unknown): DecimalSetting =>
+  decimalSettings.includes(value as DecimalSetting)
+    ? (value as DecimalSetting)
+    : "auto";
+/**
+ * Какой десятичный разделитель писать в числовые ячейки. Автоматически: запятая при разделителе «;» — так
+ * русскоязычный Excel читает CSV (точка превращала «10.5» в дату или текст), иначе точка, чтобы запятая
+ * не путалась с разделителем столбцов; TSV и другие разделители остаются машиночитаемыми. Явный выбор
+ * пользователя имеет приоритет.
+ */
+export function resolveDecimal(
+  setting: DecimalSetting | undefined,
+  delimiter: string,
+): "." | "," {
+  if (setting === "comma") return ",";
+  if (setting === "dot") return ".";
+  return delimiter === ";" ? "," : ".";
+}
 export type CsvWriteOptions = {
   delimiter?: string;
   encoding?: Encoding;
@@ -244,15 +270,20 @@ export type CsvWriteOptions = {
   eol?: "\r\n" | "\n";
   /** По умолчанию включено. */
   neutralize?: boolean;
+  /** Десятичный разделитель чисел (не строк): запятая — для Excel с русскими настройками. */
+  decimal?: "." | ",";
 };
 export function csvLine(
-  cells: (string | number | null | undefined)[],
+  cells: (string | number | boolean | null | undefined)[],
   delimiter: string,
   neutralize: boolean,
+  decimal: "." | "," = ".",
 ): string {
   return cells
     .map((cell) => {
       let s = cell === null || cell === undefined ? "" : String(cell);
+      // Десятичная запятая нужна числам, а не тексту: артикулы, названия и строки таблиц остаются как есть.
+      if (decimal === "," && typeof cell === "number") s = s.replace(".", ",");
       if (neutralize && typeof cell !== "number") s = neutralizeFormula(s);
       return s.includes(delimiter) ||
         s.includes('"') ||
@@ -272,6 +303,7 @@ export class CsvWriter {
   private size = 0;
   private delimiter: string;
   private neutralize: boolean;
+  private decimal: "." | ",";
   private eol: string;
   private encoding: Encoding;
   private first = true;
@@ -280,12 +312,13 @@ export class CsvWriter {
     this.stream = fs.createWriteStream(file);
     this.delimiter = options.delimiter ?? ";";
     this.neutralize = options.neutralize ?? true;
+    this.decimal = options.decimal ?? ".";
     this.eol = options.eol ?? "\r\n";
     this.encoding = options.encoding ?? "utf-8";
     this.bom = options.bom ?? this.encoding === "utf-8";
   }
-  async write(cells: (string | number | null | undefined)[]) {
-    const line = csvLine(cells, this.delimiter, this.neutralize) + this.eol;
+  async write(cells: (string | number | boolean | null | undefined)[]) {
+    const line = csvLine(cells, this.delimiter, this.neutralize, this.decimal) + this.eol;
     this.block.push(line);
     this.size += line.length;
     if (this.size >= 1 << 20) await this.flush();

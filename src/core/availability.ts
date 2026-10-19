@@ -40,7 +40,7 @@ export function availabilityRows(
     LEFT JOIN ${INCOMING_SQL} i ON i.store=x.store AND i.product=x.product
     LEFT JOIN ${EXPECTED_SQL} e ON e.store=x.store AND e.product=x.product
     WHERE (? IS NULL OR x.store=?) AND (? IS NULL OR x.product=?)
-    ORDER BY p.name,s.name,x.store,x.product`,
+    ORDER BY storeflow_sortkey(p.name),p.name,storeflow_sortkey(s.name),s.name,x.store,x.product`,
     filter.store ?? null,
     filter.store ?? null,
     filter.product ?? null,

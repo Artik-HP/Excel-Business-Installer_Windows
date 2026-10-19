@@ -1,6 +1,6 @@
 {
   "name": "storeflow-desktop",
-  "version": "0.3.0",
+  "version": "0.4.2",
   "private": true,
   "type": "module",
   "description": "Локальный складской и торговый учёт StoreFlow",
@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.main.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage --coverage.include=src/** --coverage.reporter=json --coverage.reporter=text-summary",
     "test:ui": "npm run build && playwright test",
     "test:load": "tsx scripts/load.ts",
     "bench:transfer": "tsx scripts/bench-transfer.ts",
@@ -25,6 +26,7 @@
   "dependencies": {
     "exceljs": "^4.4.0",
     "fast-xml-parser": "^5.11.2",
+    "jszip": "3.10.2",
     "lucide-react": "^0.577.0",
     "parse5": "^8.0.1",
     "qrcode-generator": "2.0.4",
@@ -43,6 +45,7 @@
     "@types/react-dom": "^19.2.0",
     "@types/yauzl": "^3.4.0",
     "@vitejs/plugin-react": "^5.1.0",
+    "@vitest/coverage-v8": "4.1.11",
     "electron": "44.7.0",
     "electron-builder": "26.15.3",
     "esbuild": "^0.28.2",

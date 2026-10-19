@@ -61,6 +61,34 @@ export class Decimal {
       part.length,
     ).normalize();
   }
+  /**
+   * Число из текста с символами валюты и единицами: «125,50 грн», «$12.50», «-5 шт», «(15)» → −15. Число должно
+   * быть одно: «100-120», «12 шт 45,00», «1/2» и «2 x 6» не сводятся к одному значению (раньше цифры склеивались,
+   * «100-120» давало 100120). Знак минус допускается только перед числом; «12-» неоднозначно (в некоторых выгрузках
+   * это отрицательное число) и не принимается.
+   */
+  static parseLoose(text: string): Decimal | null {
+    let t = text.trim();
+    let negative = false;
+    const paren = t.match(/^\(([^()]*)\)$/);
+    if (paren) {
+      negative = true;
+      t = paren[1];
+    }
+    const found = [...t.matchAll(/[.,]?\d(?:[\d.,\s  ]*\d)?/g)];
+    if (found.length !== 1) return null;
+    const token = found[0];
+    const start = token.index ?? 0;
+    const minuses = (s: string) => (s.match(/[-−]/g) ?? []).length;
+    const before = t.slice(0, start);
+    if (minuses(t.slice(start + token[0].length)) > 0 || minuses(before) > 1) return null;
+    if (minuses(before) === 1) {
+      if (negative) return null;
+      negative = true;
+    }
+    const value = Decimal.parse(token[0]);
+    return value && (negative ? value.neg() : value);
+  }
   static zero = new Decimal(0n, 0);
   isZero() {
     return this.n === 0n;
@@ -104,6 +132,15 @@ export class Decimal {
     if (o.n === 0n) return null;
     const [x, y, s] = Decimal.align(this, o);
     return new Decimal(x % y, s).normalize();
+  }
+  /**
+   * Остаток как в Excel и Google Sheets: знак результата совпадает со знаком делителя
+   * (MOD(-7; 3) = 2, MOD(7; -3) = -2). Оператор % и mod() дают усечённый остаток, как в JavaScript.
+   */
+  floorMod(o: Decimal): Decimal | null {
+    const r = this.mod(o);
+    if (!r) return null;
+    return !r.isZero() && r.isNegative() !== o.isNegative() ? r.add(o) : r;
   }
   pow(exponent: number): Decimal | null {
     if (!Number.isInteger(exponent) || Math.abs(exponent) > 64) return null;

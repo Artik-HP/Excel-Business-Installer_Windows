@@ -438,7 +438,7 @@ describe("Writers", () => {
     ).toEqual([]);
   });
   it("refuses unsupported output formats with a clear message", async () => {
-    await expect(createTableWriter(temp("x.ods"), ["a"])).rejects.toThrow(
+    await expect(createTableWriter(temp("x.xlsm"), ["a"])).rejects.toThrow(
       "ODS/XLSM",
     );
     await expect(createTableWriter(temp("x.pdf"), ["a"])).rejects.toThrow(

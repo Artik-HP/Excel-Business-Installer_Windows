@@ -93,8 +93,13 @@ export class UserStore {
     let raw: string;
     try {
       raw = fs.readFileSync(this.file, "utf8");
-    } catch {
-      return { data: { version: 1, users: [], recovery: null }, corrupt: false };
+    } catch (error) {
+      // Только отсутствие файла означает первый запуск. Ошибки доступа и ввода-вывода
+      // должны закрывать вход так же, как повреждённый JSON.
+      return {
+        data: { version: 1, users: [], recovery: null },
+        corrupt: (error as NodeJS.ErrnoException).code !== "ENOENT",
+      };
     }
     try {
       return { data: fileSchema.parse(JSON.parse(raw)), corrupt: false };

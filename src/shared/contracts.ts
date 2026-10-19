@@ -1,7 +1,10 @@
 import { z } from "zod";
+import { WORKING_TABLE_COLUMNS } from "./table-limits.js";
 import { id, text, amount, qty, exportReports } from "./primitives.js";
 import { systemActions } from "./system.js";
 import { tableActions, encodingChoice, delimiterChoice } from "./table.js";
+import { tradingActions } from "./trading.js";
+import { formulaActions } from "./excel-compatibility.js";
 import { transferActions } from "./transfer.js";
 import { stockActions } from "./stock.js";
 import { purchasingActions } from "./purchasing.js";
@@ -300,6 +303,8 @@ const coreActions = {
     // Параметры экспорта CSV (необязательные: прежние клиенты их не передают).
     csvDelimiter: z.enum([";", ",", "	", "|"]).optional(),
     csvEncoding: z.enum(["utf-8-bom", "utf-8", "windows-1251"]).optional(),
+    // Десятичный разделитель чисел в CSV/TSV/TXT: «auto» — запятая при разделителе «;», иначе точка.
+    csvDecimal: z.enum(["auto", "comma", "dot"]).optional(),
   }),
   excelOpen: z.object({
     encoding: encodingChoice.optional(),
@@ -310,7 +315,7 @@ const coreActions = {
     token: id,
     sheet: text,
     row: z.number().int().min(0).max(50000),
-    column: z.number().int().min(0).max(99),
+    column: z.number().int().min(0).max(WORKING_TABLE_COLUMNS - 1),
     value: z.string().max(10000),
   }),
   excelRows: z.object({
@@ -387,6 +392,8 @@ export const actions = {
   ...coreActions,
   ...systemActions,
   ...tableActions,
+  ...tradingActions,
+  ...formulaActions,
   ...transferActions,
   ...stockActions,
   ...purchasingActions,

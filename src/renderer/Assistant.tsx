@@ -43,7 +43,7 @@ export function AssistantPage() {
         const cfg = llm?.config as { baseUrl?: string; model?: string } | undefined;
         setModelReady(Boolean(llm?.enabled && cfg?.baseUrl && cfg?.model));
       })
-      .catch(() => setModelReady(false));
+      .catch(e => setError(message(e)));
   }, []);
 
   const fmt = (value: PlanCell, kind: PlanColumn["kind"] | PlanFact["kind"]) => {

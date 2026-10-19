@@ -15,6 +15,7 @@ import type {
   ProductSupplierRow,
   ReservationRow,
 } from "../shared/stock.js";
+import { BALANCE_ROWS_LIMIT } from "../shared/limits.js";
 import { Database } from "./database.js";
 import { Lots } from "./lots.js";
 import { add, mulDiv } from "./numbers.js";
@@ -172,6 +173,18 @@ export class Ledger {
       const old = input.id
         ? this.db.one<Store>("SELECT * FROM stores WHERE id=?", id)
         : undefined;
+      // Отключённую точку нельзя выбрать получателем, поэтому груз, идущий в её адрес, застрял бы
+      // «в пути»: сначала нужно принять перемещения или оставить точку включённой.
+      if (old && old.active && !input.active) {
+        const incoming = this.db.one<{ n: number }>(
+          "SELECT COUNT(*) n FROM documents WHERE kind='transfer' AND status='transit' AND target=?",
+          id,
+        )!.n;
+        if (incoming)
+          throw new Error(
+            `Нельзя отключить «${old.name}»: в её адрес идут перемещения (${incoming}). Сначала подтвердите получение`,
+          );
+      }
       this.db.run(
         "INSERT INTO stores(id,name,address,contact,active,kind) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,address=excluded.address,contact=excluded.contact,active=excluded.active,kind=excluded.kind",
         id,
@@ -523,7 +536,14 @@ export class Ledger {
       if (doc.kind !== "transfer" || !doc.target)
         throw new Error("Это не перемещение");
       if (doc.status === "received") return doc;
-      this.checkStore(doc.target);
+      const target = this.db.one<{ name: string; active: number }>(
+        "SELECT name,active FROM stores WHERE id=?",
+        doc.target,
+      );
+      if (!target?.active)
+        throw new Error(
+          `Точка-получатель «${target?.name ?? "—"}» отключена. Включите её в разделе «Магазины», чтобы принять перемещение: товар остаётся «в пути» и не потерян`,
+        );
       for (const l of this.lines(id))
         this.move(id, doc.target, l.product, l.qty, l.cost);
       this.lots.receiveTransfer(id, doc.target);
@@ -532,11 +552,18 @@ export class Ledger {
       return this.document(id);
     });
   }
-  balances(store?: string): Balance[] {
+  /**
+   * Остатки по точкам. `pattern` — готовый LIKE-шаблон (`%текст%`) для названия, артикула и штрихкода;
+   * по умолчанию подходит всё. Строк не больше BALANCE_ROWS_LIMIT.
+   */
+  balances(store?: string, pattern = "%"): Balance[] {
     return this.db.all<Balance>(
-      `SELECT b.*,p.name,p.sku,p.unit,p.minimum,s.name storeName,COALESCE(r.qty,0) reserved,b.qty-COALESCE(r.qty,0) available,COALESCE(i.qty,0) incoming FROM balances b JOIN products p ON p.id=b.product JOIN stores s ON s.id=b.store LEFT JOIN ${RESERVED_SQL} r ON r.store=b.store AND r.product=b.product LEFT JOIN ${INCOMING_SQL} i ON i.store=b.store AND i.product=b.product WHERE (? IS NULL OR b.store=?) ORDER BY p.name LIMIT 1000`,
+      `SELECT b.*,p.name,p.sku,p.unit,p.minimum,s.name storeName,COALESCE(r.qty,0) reserved,b.qty-COALESCE(r.qty,0) available,COALESCE(i.qty,0) incoming FROM balances b JOIN products p ON p.id=b.product JOIN stores s ON s.id=b.store LEFT JOIN ${RESERVED_SQL} r ON r.store=b.store AND r.product=b.product LEFT JOIN ${INCOMING_SQL} i ON i.store=b.store AND i.product=b.product WHERE (? IS NULL OR b.store=?) AND (storeflow_fold(p.name) LIKE ? ESCAPE '\\' OR storeflow_fold(p.sku) LIKE ? ESCAPE '\\' OR storeflow_fold(p.barcode) LIKE ? ESCAPE '\\') ORDER BY storeflow_sortkey(p.name),p.name,b.store LIMIT ${BALANCE_ROWS_LIMIT}`,
       store ?? null,
       store ?? null,
+      pattern,
+      pattern,
+      pattern,
     );
   }
   /** Сумма действующих резервов товара в точке. */
@@ -624,7 +651,7 @@ export class Ledger {
   productSuppliers(product: string): ProductSupplierRow[] {
     this.product(product);
     const rows = this.db.all<Omit<ProductSupplierRow, "primary">>(
-      `SELECT ps.product,ps.supplier,s.name supplierName,ps.code,ps.price,ps.moq,ps.pack,ps.leadDays,ps.note FROM product_suppliers ps JOIN suppliers s ON s.id=ps.supplier WHERE ps.product=? ORDER BY s.name`,
+      `SELECT ps.product,ps.supplier,s.name supplierName,ps.code,ps.price,ps.moq,ps.pack,ps.leadDays,ps.note FROM product_suppliers ps JOIN suppliers s ON s.id=ps.supplier WHERE ps.product=? ORDER BY storeflow_sortkey(s.name),s.name,s.id`,
       product,
     );
     const main = this.db.one<{ supplier: string | null; name: string | null }>(

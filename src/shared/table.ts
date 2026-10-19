@@ -15,6 +15,17 @@ export const encodingChoice = z.enum([
 export const delimiterChoice = z.enum(["auto", ";", ",", "\t", "|"]);
 
 export const tableActions = {
+  excelEditRange: z.object({
+    token: id, sheet: z.string().min(1).max(300),
+    row: z.number().int().min(0).max(49999), column: z.number().int().min(0).max(199),
+    values: z.array(z.array(z.string().max(10000)).min(1).max(200)).min(1).max(5000)
+      .refine(rows => rows.every(r => r.length === rows[0].length) && rows.length * rows[0].length <= 10000, "Прямоугольный диапазон до 10 000 ячеек"),
+  }),
+  excelSheet: z.object({
+    token: id, sheet: z.string().min(1).max(300), operation: z.enum(["rename", "duplicate", "move"]),
+    name: z.string().trim().min(1).max(31).optional(), position: z.number().int().min(0).max(99).optional(),
+  }),
+  excelExportBook: z.object({ token: id }),
   /** Перечитать уже открытый файл с другой кодировкой/разделителем (путь хранится в движке, не в renderer). */
   excelReopen: z.object({
     token: id,

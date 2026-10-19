@@ -348,13 +348,12 @@ it("OneDrive browse refuses a next-page link to another host, so the token is ne
 });
 it("OneDrive browse stops after a bounded number of pages", async () => {
   let calls = 0;
-  const names = await graphProvider().inspect(config("oneDrive"), "", async () => {
+  await expect(graphProvider().inspect(config("oneDrive"), "", async () => {
     calls++;
     return json({
       value: [entry(calls)],
       "@odata.nextLink": "https://graph.microsoft.com/v1.0/next?page=" + calls,
     });
-  });
+  })).rejects.toThrow("превышает");
   expect(calls).toBe(GRAPH_MAX_PAGES);
-  expect(names).toHaveLength(GRAPH_MAX_PAGES);
 });

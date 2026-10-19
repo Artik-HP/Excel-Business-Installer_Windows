@@ -1,28 +1,27 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { LotRow, LotMovement } from "../shared/lots";
 import { useQuery } from "./useQuery";
 import { Field, Modal, Table, useUI } from "./ui";
 const PAGE = 500;
-const MAX = 5000;
 const HISTORY_PAGE = 200;
-const HISTORY_MAX = 1000;
 export function LotsPanel() {
-  const { t, quantity } = useUI();
+  const { t, quantity, data, period } = useUI();
   const [expiring, setExpiring] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [search, setSearch] = useState("");
-  // Списки показываются порциями: «Показать ещё» увеличивает предел, пока он не достиг максимума запроса.
-  const [limit, setLimit] = useState(PAGE);
-  const [historyLimit, setHistoryLimit] = useState(HISTORY_PAGE);
+  const [offset, setOffset] = useState(0);
+  const [historyOffset, setHistoryOffset] = useState(0);
+  const [includeEmpty, setIncludeEmpty] = useState(false);
+  useEffect(() => { setOffset(0); setSelected(null); setHistoryOffset(0); }, [period.store, data.demo, expiring, search, includeEmpty]);
   const rows = useQuery<LotRow[]>(
     "lotBalances",
-    { days: 30, expiring, search, limit },
-    [expiring, search, limit],
+    { days: 30, expiring, search, includeEmpty, limit: PAGE, offset },
+    [expiring, search, includeEmpty, offset],
   );
   const history = useQuery<LotMovement[]>(
     "lotMovements",
-    { lot: selected ?? "none", limit: historyLimit },
-    [selected, historyLimit],
+    { lot: selected ?? "none", limit: HISTORY_PAGE, offset: historyOffset },
+    [selected, historyOffset],
   );
   const warnings = rows?.filter((r) => r.expired || r.soon).length ?? 0;
   return (
@@ -41,10 +40,10 @@ export function LotsPanel() {
           maxLength={100}
           onChange={(e) => {
             setSearch(e.target.value);
-            setLimit(PAGE);
           }}
         />
       </Field>
+      <Field label={t("lotIncludeEmpty")}><input type="checkbox" checked={includeEmpty} onChange={e => setIncludeEmpty(e.target.checked)} /></Field>
       <Field label={t("lotAlerts")}>
         <input
           type="checkbox"
@@ -86,17 +85,17 @@ export function LotsPanel() {
           </button>,
         ])}
       />
-      {rows && rows.length >= limit && limit < MAX && (
-        <button onClick={() => setLimit((v) => Math.min(MAX, v + PAGE))}>
-          {t("lotMore")}
-        </button>
-      )}
+      <div className="pagination">
+        <button disabled={!offset || !rows} onClick={() => setOffset(v => Math.max(0,v - PAGE))}>{t("previous")}</button>
+        <span>{t("page")} {Math.floor(offset / PAGE) + 1}</span>
+        <button disabled={!rows || rows.length < PAGE} onClick={() => setOffset(v => v + PAGE)}>{t("next")}</button>
+      </div>
       {selected && (
         <Modal
           title={t("lotHistory")}
           close={() => {
             setSelected(null);
-            setHistoryLimit(HISTORY_PAGE);
+            setHistoryOffset(0);
           }}
         >
           <Table
@@ -115,15 +114,11 @@ export function LotsPanel() {
               r.document ?? "—",
             ])}
           />
-          {history && history.length >= historyLimit && historyLimit < HISTORY_MAX && (
-            <button
-              onClick={() =>
-                setHistoryLimit((v) => Math.min(HISTORY_MAX, v + HISTORY_PAGE))
-              }
-            >
-              {t("lotMore")}
-            </button>
-          )}
+          <div className="pagination">
+            <button disabled={!historyOffset || !history} onClick={() => setHistoryOffset(v => Math.max(0,v - HISTORY_PAGE))}>{t("previous")}</button>
+            <span>{t("page")} {Math.floor(historyOffset / HISTORY_PAGE) + 1}</span>
+            <button disabled={!history || history.length < HISTORY_PAGE} onClick={() => setHistoryOffset(v => v + HISTORY_PAGE)}>{t("next")}</button>
+          </div>
         </Modal>
       )}
     </section>

@@ -9,6 +9,7 @@ import {
   safeStorage,
   net,
   shell,
+  clipboard,
 } from "electron";
 import { Worker } from "node:worker_threads";
 import path from "node:path";
@@ -17,6 +18,7 @@ import os from "node:os";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { actions, type Action, type Progress } from "./shared/contracts.js";
+import { formulaProviders, type FormulaProvider } from "./shared/excel-compatibility.js";
 import { validateDroppedPath } from "./core/table/paths.js";
 import { brand } from "./shared/brand.js";
 import { composePage } from "./core/documents/render.js";
@@ -33,12 +35,13 @@ import {
 import type { z } from "zod";
 import { Integrations } from "./core/integrations/index.js";
 import { IntegrationStore } from "./core/integrations/store.js";
+import { TelegramCommands } from "./core/integrations/telegram-commands.js";
 import { Connections } from "./core/connections/index.js";
 import { ConnectionStore } from "./core/connections/store.js";
 import { assertConnectionFile } from "./core/connections/paths.js";
 import type { ConnectionConfig } from "./shared/connections.js";
 import { BackgroundSettings } from "./core/background.js";
-import { humanizeDbError } from "./core/errors.js";
+import { humanizeDbError, humanizeStartupError } from "./core/errors.js";
 import { SyncProfiles } from "./core/connections/sync.js";
 import { UserStore } from "./core/auth/users.js";
 import type { authEvents, SessionUser } from "./shared/auth.js";
@@ -47,6 +50,8 @@ import {
   capabilityOf,
   internalActions,
   publicActions,
+  roleCapabilities,
+  type Capability,
 } from "./shared/permissions.js";
 import {
   specFor,
@@ -68,12 +73,56 @@ function logError(key: string, message: string) {
 let connections: Connections;
 let backgroundSettings: BackgroundSettings;
 let syncProfiles: SyncProfiles;
-let backgroundMode = process.argv.includes("--background");
+const headlessMode =
+  process.argv.includes("--background-worker") ||
+  process.argv.includes("--headless");
+// --headless is a Chromium switch that would prevent a later normal window from becoming visible.
+// Keep it only as an application alias, and use --background-worker for scheduled launches.
+if (process.argv.includes("--headless"))
+  app.commandLine.removeSwitch("headless");
+let backgroundMode = process.argv.includes("--background") || headlessMode;
+let telegramCommands: TelegramCommands | undefined;
+let workerFailed = false;
 let quitting = false;
 let quitReady = false;
 let drained: (() => void) | undefined;
+function ensureWindow() {
+  if (win && !win.isDestroyed()) return;
+  const url = pathToFileURL(path.join(here, "../renderer/index.html")).href;
+  win = new BrowserWindow({
+    show: !backgroundMode,
+    width: 1440,
+    height: 920,
+    minWidth: 950,
+    minHeight: 650,
+    title: brand.fullName,
+    backgroundColor: "#f5f7f9",
+    icon: path.join(here, "../../", brand.icon),
+    webPreferences: {
+      preload: path.join(here, "preload.cjs"),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      webSecurity: true,
+      devTools: !app.isPackaged,
+    },
+  });
+  win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+  win.webContents.on("will-navigate", (event, target) => {
+    if (target !== url) event.preventDefault();
+  });
+  win.webContents.on("will-attach-webview", (event) => event.preventDefault());
+  win.on("close", (event) => {
+    if (!quitting && backgroundSettings?.enabled && !smoke) {
+      event.preventDefault();
+      win.hide();
+    }
+  });
+}
 async function revealUI() {
+  await app.whenReady();
   backgroundMode = false;
+  ensureWindow();
   if (win && !win.isDestroyed()) {
     if (
       win.webContents.getURL() !==
@@ -95,6 +144,8 @@ async function connectionAction(key: Action, input: unknown) {
     range: string;
   };
   switch (key) {
+    case "connectionChanges":
+      return connections.changes(p.id, p.resource);
     case "connectionSyncList":
       return syncProfiles.list();
     case "connectionSyncRun":
@@ -197,11 +248,24 @@ function callWorker(
   file?: string,
   secondary?: string,
   files?: string[],
+  callerCapabilities?: readonly Capability[],
 ): Promise<unknown> {
+  if (workerFailed)
+    return Promise.reject(
+      new Error("Рабочий процесс остановлен. Перезапустите StoreFlow."),
+    );
   return new Promise((resolve, reject) => {
     const id = ++requestId;
     pending.set(id, { resolve, reject });
-    worker.postMessage({ id, action, input, file, secondary, files });
+    worker.postMessage({
+      id,
+      action,
+      input,
+      file,
+      secondary,
+      files,
+      callerCapabilities,
+    });
   });
 }
 /**
@@ -591,7 +655,12 @@ if (process.argv.includes("--remove-background-task")) {
 } else if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on("second-instance", (_event, args) => {
-    if (args.includes("--background")) return;
+    if (
+      args.includes("--background") ||
+      args.includes("--headless") ||
+      args.includes("--background-worker")
+    )
+      return;
     void revealUI();
     if (win) {
       if (win.isMinimized()) win.restore();
@@ -621,15 +690,16 @@ else {
       const testMode =
         (!app.isPackaged || process.argv.includes("--verify")) &&
         Boolean(process.env.STOREFLOW_TEST_DATA);
+      const integrationStore = new IntegrationStore(
+        path.join(app.getPath("userData"), "integrations.json"),
+        {
+          available: () => safeStorage.isEncryptionAvailable(),
+          encrypt: (text) => safeStorage.encryptString(text),
+          decrypt: (data) => safeStorage.decryptString(data),
+        },
+      );
       integrations = new Integrations(
-        new IntegrationStore(
-          path.join(app.getPath("userData"), "integrations.json"),
-          {
-            available: () => safeStorage.isEncryptionAvailable(),
-            encrypt: (text) => safeStorage.encryptString(text),
-            decrypt: (data) => safeStorage.decryptString(data),
-          },
-        ),
+        integrationStore,
         (target, init) => net.fetch(target, init),
         {
           telegramBase: testMode
@@ -704,41 +774,49 @@ else {
       worker.on("error", (e) => {
         for (const p of pending.values()) p.reject(e);
         pending.clear();
-        dialog.showErrorBox(brand.name, "Ошибка базы данных: " + e.message);
+        logError("worker", e.message);
+        if (!backgroundMode)
+          dialog.showErrorBox(
+            brand.name,
+            humanizeStartupError(e.message, app.getPath("userData")) ??
+              "Ошибка базы данных: " + e.message,
+          );
       });
+      worker.on("exit", (code) => {
+        if (quitting || quitReady) return;
+        workerFailed = true;
+        for (const p of pending.values())
+          p.reject(
+            new Error("Рабочий процесс остановлен. Перезапустите StoreFlow."),
+          );
+        pending.clear();
+        logError("worker.exit", `Unexpected worker exit ${code}`);
+        if (backgroundMode) app.exit(1);
+      });
+      telegramCommands = new TelegramCommands(
+        app.getPath("userData"),
+        integrationStore,
+        (target, init) => net.fetch(target, init),
+        async (command) => String(await callWorker("telegramRead", command)),
+        (message) => logError("telegram.commands", message),
+        testMode ? process.env.STOREFLOW_TELEGRAM_API : undefined,
+      );
+      telegramCommands.start();
+      if (backgroundMode)
+        logError(
+          "background.start",
+          "Background workflows, backups and command polling started without loading the renderer",
+        );
       session.defaultSession.setPermissionRequestHandler(
         (_wc, _permission, callback) => callback(false),
       );
       session.defaultSession.setPermissionCheckHandler(() => false);
-      win = new BrowserWindow({
-        show: !backgroundMode,
-        width: 1440,
-        height: 920,
-        minWidth: 950,
-        minHeight: 650,
-        title: brand.fullName,
-        backgroundColor: "#f5f7f9",
-        icon: path.join(here, "../../", brand.icon),
-        webPreferences: {
-          preload: path.join(here, "preload.cjs"),
-          contextIsolation: true,
-          nodeIntegration: false,
-          sandbox: true,
-          webSecurity: true,
-          devTools: !app.isPackaged,
-        },
-      });
-      win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
-      win.webContents.on("will-navigate", (event, target) => {
-        if (target !== url) event.preventDefault();
-      });
-      win.webContents.on("will-attach-webview", (event) =>
-        event.preventDefault(),
-      );
+      if (!headlessMode) ensureWindow();
       ipcMain.handle(
         "storeflow:call",
         async (event, action: unknown, input: unknown) => {
           if (
+            !win ||
             event.sender !== win.webContents ||
             event.senderFrame !== win.webContents.mainFrame ||
             event.senderFrame.url !== url
@@ -792,6 +870,15 @@ else {
             }
           }
           let file: string | undefined;
+          if (key === "excelFormulaCopy") {
+            await clipboard.writeText((parsed as { prompt: string }).prompt);
+            return { copied: true };
+          }
+          if (key === "excelFormulaProviderOpen") {
+            const provider = (parsed as { provider: FormulaProvider }).provider;
+            await shell.openExternal(formulaProviders[provider].url);
+            return { opened: true, provider };
+          }
           let secondary: string | undefined;
           if (
             key === "excelOpen" ||
@@ -902,7 +989,21 @@ else {
             }
           }
           try {
-            return await callWorker(key, parsed, file, secondary, files);
+            // A dialog is asynchronous: recheck the current session before dispatch.
+            authorize(key, parsed);
+            const callerCapabilities = protectedOn
+              ? current
+                ? roleCapabilities[current.role]
+                : []
+              : undefined;
+            return await callWorker(
+              key,
+              parsed,
+              file,
+              secondary,
+              files,
+              callerCapabilities,
+            );
           } catch (e) {
             const message = e instanceof Error ? e.message : "Ошибка операции";
             logError(key, message);
@@ -910,12 +1011,6 @@ else {
           }
         },
       );
-      win.on("close", (event) => {
-        if (!quitting && backgroundSettings.enabled && !smoke) {
-          event.preventDefault();
-          win.hide();
-        }
-      });
       if (!backgroundMode) await win.loadURL(url);
       if (smoke) {
         await callWorker("snapshot", {});
@@ -955,6 +1050,7 @@ app.on("window-all-closed", () => {
   if (!backgroundMode && !backgroundSettings?.enabled) app.quit();
 });
 app.on("before-quit", (event) => {
+  telegramCommands?.stop();
   if (quitReady || !worker) return;
   event.preventDefault();
   if (quitting) return;

@@ -17,6 +17,9 @@ const sameEverywhere = new Set<string>([
 ]);
 // Слова, которые по-русски и по-украински пишутся одинаково (проверено вручную).
 const sameInUkrainian = new Set<string>([
+  // Торговые таблицы: одинаковое написание проверено в обоих словарях.
+  "tradeReason", "tradeTypeText", "tradeTypeNumber", "tf_sku", "tf_store",
+  "tf_reserve", "c_numberZero", "c_textZero",
   "barcode",
   "sku",
   "brand",

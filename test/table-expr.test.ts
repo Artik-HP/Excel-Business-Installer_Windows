@@ -69,6 +69,22 @@ describe("Exact decimal arithmetic", () => {
     expect(D("7").mod(D("3"))!.toString()).toBe("1");
     expect(D("-7").mod(D("3"))!.toString()).toBe("-1");
   });
+  it("floorMod gives the remainder with the sign of the divisor, like Excel and Google Sheets", () => {
+    const cases: [string, string, string][] = [
+      ["10", "3", "1"],
+      ["-7", "3", "2"],
+      ["7", "-3", "-2"],
+      ["-7", "-3", "-1"],
+      ["-7.5", "2", "0.5"],
+      ["7.5", "-2", "-0.5"],
+      ["6", "3", "0"],
+      ["-6", "3", "0"],
+      ["0", "5", "0"],
+    ];
+    for (const [a, b, expected] of cases)
+      expect(D(a).floorMod(D(b))!.toString()).toBe(expected);
+    expect(D("5").floorMod(D("0"))).toBeNull();
+  });
   it("floor/ceil/pow/compare behave", () => {
     expect(D("-1.5").floor().toString()).toBe("-2");
     expect(D("-1.5").ceil().toString()).toBe("-1");
@@ -178,6 +194,15 @@ describe("Expression language", () => {
     expect(run("2 ^ 3 ^ 2")).toBe("512"); // правоассоциативная степень
     expect(run("7 % 3")).toBe("1");
   });
+  it("MOD follows Excel: the result takes the sign of the divisor; the % operator stays a truncated remainder", () => {
+    expect(run("MOD(10, 3)")).toBe("1");
+    expect(run("MOD(0 - 7, 3)")).toBe("2");
+    expect(run("MOD(7, 0 - 3)")).toBe("-2");
+    expect(run("MOD(0 - 7, 0 - 3)")).toBe("-1");
+    expect(run("MOD(0 - 7.5, 2)")).toBe("0.5");
+    expect(() => run("MOD(5, 0)")).toThrow("Деление на ноль");
+    expect(run("(0 - 7) % 3")).toBe("-1");
+  });
   it("handles text functions, concatenation and identifiers with leading zeros", () => {
     expect(run("TRIM([Название])")).toBe("чай зелёный");
     expect(run("UPPER(TRIM([Название]))")).toBe("ЧАЙ ЗЕЛЁНЫЙ");
@@ -270,6 +295,23 @@ describe("Expression language", () => {
       "Закупка",
       "Кол-во",
     ]);
+  });
+  it("accepts deep nesting like Excel (64 levels) and still rejects recursion bombs cleanly", () => {
+    const ladder = (n: number) => {
+      let s = '"last"';
+      for (let i = n; i >= 1; i--) s = `IF([Кол-во] = ${i}, "v${i}", ${s})`;
+      return s;
+    };
+    // раньше отказывала уже четвёртая вложенная IF («Слишком глубокое выражение»)
+    expect(run(ladder(4))).toBe("last");
+    expect(run(ladder(20), ["", "", "", "7", ""])).toBe("v7");
+    expect(run(ladder(60), ["", "", "", "60", ""])).toBe("v60");
+    expect(run("((((((((((1 + 2) * 3) + 4) * 5) + 6) * 7) + 8) * 9) + 10) * 11)")).toBe("50105");
+    expect(run("ABS(ABS(ABS(ABS(ABS(ABS(0 - 5))))))")).toBe("5");
+    // злонамеренно глубокие выражения отклоняются сообщением, а не переполнением стека
+    expect(() => run("(".repeat(900) + "1" + ")".repeat(900))).toThrow("Слишком глубокое выражение");
+    expect(() => run("-".repeat(1500) + "1")).toThrow("Слишком глубокое выражение");
+    expect(() => run("IF(".repeat(300) + "1" + ")".repeat(300))).toThrow();
   });
   it("guards REGEXMATCH against catastrophic patterns", () => {
     expect(() => run('REGEXMATCH("aaaa", "(a+)+$")')).toThrow(

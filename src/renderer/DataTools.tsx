@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Preview } from "../shared/contracts";
 import type { CheckResult, CheckSpec, CleanOpInput } from "../shared/clean";
 import type { CleanResponse } from "../core/modules/table";
-import { functionNames } from "../core/table/expr";
+import { functionNames } from "../shared/expression-functions";
 import { OpBuilder } from "./OpBuilder";
 import { useUI, Modal, Table } from "./ui";
 

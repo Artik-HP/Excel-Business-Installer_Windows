@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { CsvWriter } from "../src/core/table/csv";
-import { runTransfer } from "../src/core/table/transfer";
+import { runTransfer, MAX_KEYED_ROWS } from "../src/core/table/transfer";
 import {
   transferDefSchema,
   type TransferDefInput,
@@ -78,6 +78,7 @@ async function timed(
   peak = Math.max(before, peak);
 }
 
+try {
 for (const rows of sizes) {
   const src = path.join(dir, `src-${rows}.csv`);
   const started = Date.now();
@@ -132,6 +133,8 @@ for (const rows of sizes) {
       });
       return { inserted: r.plan.inserted };
     });
+  }
+  if (rows <= MAX_KEYED_ROWS) {
     await timed("update by key (target in memory)", rows, async () => {
       const r = await runTransfer({
         def: transferDefSchema.parse({
@@ -150,11 +153,23 @@ for (const rows of sizes) {
       });
       return { updated: r.plan.updated, unchanged: r.plan.unchanged };
     });
+  } else {
+    await timed("keyed target above limit (expected rejection)", rows, async () => {
+      try {
+        await runTransfer({ def: transferDefSchema.parse({ mode: "update", columns: [{ source: "Код", target: "Код" }], key: [{ source: "Код", target: "Код" }] }),
+          sources: [{ id: "s", name: "src.csv", path: src }], target: { name: "target.csv", path: src }, dryRun: true, hooks });
+      } catch (error) {
+        if (error instanceof Error && error.message.includes(`больше ${MAX_KEYED_ROWS}`)) return { status: "EXPECTED_REJECTION", limit: MAX_KEYED_ROWS };
+        throw error;
+      }
+      throw new Error("Keyed limit was not enforced");
+    });
   }
   fs.rmSync(src, { force: true });
   for (const f of fs.readdirSync(dir))
     if (f.startsWith("out-")) fs.rmSync(path.join(dir, f), { force: true });
 }
+} finally {
 clearInterval(timer);
 fs.writeFileSync(
   "bench-results.json",
@@ -171,3 +186,4 @@ fs.writeFileSync(
 );
 fs.rmSync(dir, { recursive: true, force: true });
 console.log("saved bench-results.json");
+}

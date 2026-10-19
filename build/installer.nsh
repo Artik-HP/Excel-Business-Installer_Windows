@@ -18,6 +18,7 @@
 
 !include nsDialogs.nsh
 !include LogicLib.nsh
+!include WinVer.nsh
 
 ; ---- Тексты (LCID: 1033 English, 1049 Русский, 1058 Українська) ----
 
@@ -60,6 +61,10 @@ LangString sfDeleteDataPrompt 1058 "Видалити також дані кор�
   ; Значение по умолчанию: ярлык нужен. Для тихой установки его можно
   ; отключить параметром --no-desktop-shortcut (штатный параметр шаблона).
   !macro customInit
+    ${IfNot} ${AtLeastWin10}
+      MessageBox MB_OK|MB_ICONSTOP "StoreFlow requires Windows 10 or Windows 11 (64-bit)." /SD IDOK
+      Quit
+    ${EndIf}
     StrCpy $sfDesktopWanted "1"
     ${If} ${isNoDesktopShortcut}
       StrCpy $sfDesktopWanted "0"

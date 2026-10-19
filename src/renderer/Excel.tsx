@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Workbook } from "./Workbook";
+import { TradeWorkspace } from "./TradeWorkspace";
+import { FormulaWorkspace } from "./FormulaWorkspace";
 import { DataTools } from "./DataTools";
 import type { Preview, Validation, Mapping } from "../shared/contracts";
 import type { Key } from "./i18n";
@@ -19,6 +21,8 @@ const labels: Record<string, string[]> = {
   date: ["дата", "date"],
 };
 export function ExcelPage({ store }: { store: string }) {
+  const [trading, setTrading] = useState(false);
+  const [formulas, setFormulas] = useState(false);
   const { t, act, data, busy, confirm } = useUI();
   const [preview, setPreview] = useState<Preview | null>(null);
   const [sheetName, setSheet] = useState("");
@@ -115,6 +119,8 @@ export function ExcelPage({ store }: { store: string }) {
           {t("openExcel")}
         </button>
         <button onClick={() => setScratch(true)}>{t("newWorkbook")}</button>
+        <button onClick={() => setTrading(true)}>{t("tradeTitle")}</button>
+        <button onClick={() => setFormulas(true)}>{t("fxTitle")}</button>
       </div>
       <div className="steps">
         {(
@@ -419,13 +425,16 @@ export function ExcelPage({ store }: { store: string }) {
         <Workbook
           preview={preview}
           sheet={sheetName}
-          change={(p) => {
+          change={(p, nextSheet) => {
             setPreview(p);
+            if (nextSheet) chooseSheet(p, nextSheet);
             setValidation(null);
           }}
           close={() => setEditor(false)}
         />
       )}{" "}
+      {trading && <TradeWorkspace close={() => setTrading(false)} />}
+      {formulas && <FormulaWorkspace preview={preview} sheet={sheetName} close={() => setFormulas(false)} />}
       {scratch && (
         <Modal title={t("newWorkbook")} close={() => setScratch(false)}>
           <Field label={t("headers")}>

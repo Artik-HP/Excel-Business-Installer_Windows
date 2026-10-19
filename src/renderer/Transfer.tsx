@@ -1073,7 +1073,7 @@ export function TransferPage() {
                 >
                   {t("tfLog")}
                 </button>
-                {r.status === "done" && (
+                {(r.status === "done" || r.recoveryPending) && (
                   <button
                     disabled={busy}
                     onClick={() =>

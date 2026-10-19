@@ -143,12 +143,12 @@ export class WorkflowEngine {
    * согласия пользователя на этом компьютере. Всё выключается и отменяется; пользователь включает
    * нужное сам (папки при этом подтверждаются выбором в системном диалоге).
    */
-  afterRestore() {
+  afterRestore(previouslyEnabled?: number) {
     for (const r of this.db.all<{ id: string }>(
       "SELECT id FROM workflow_runs WHERE status IN ('queued','awaiting')",
     ))
       this.terminate(r.id, "cancelled", this.text("restore_cancelled"));
-    const had = this.db.one<{ n: number }>(
+    const had = previouslyEnabled ?? this.db.one<{ n: number }>(
       "SELECT COUNT(*) n FROM workflows WHERE enabled=1",
     )!.n;
     this.db.run("UPDATE workflows SET enabled=0,baseline=NULL");
@@ -217,7 +217,7 @@ export class WorkflowEngine {
   }
   list(): WorkflowRow[] {
     return this.db
-      .all<WorkflowDbRow>("SELECT * FROM workflows ORDER BY name,created")
+      .all<WorkflowDbRow>("SELECT * FROM workflows ORDER BY storeflow_sortkey(name),name,created")
       .map((r) => this.toRow(r))
       .filter((r): r is WorkflowRow => r !== null);
   }
@@ -322,7 +322,7 @@ export class WorkflowEngine {
   // ---------- папки ----------
   folders(): FolderRow[] {
     return this.db.all<FolderRow>(
-      "SELECT id,path,label FROM workflow_folders ORDER BY label,path",
+      "SELECT id,path,label FROM workflow_folders ORDER BY storeflow_sortkey(label),label,path",
     );
   }
   /** Регистрирует папку, выбранную в системном диалоге. */

@@ -342,6 +342,32 @@ test("documents: preview a receipt, issue it with a number, save PDF and XLSX", 
   expect(values).toContain(50);
 });
 
+test("documents: changing the source immediately invalidates an issued preview and export target", async () => {
+  const c = await shop();
+  await call("post", { id: crypto.randomUUID(), kind: "receipt", store: c.store.id,
+    lines: [{ product: c.tea.id, qty: 5000 }] });
+  await call("post", { id: crypto.randomUUID(), kind: "receipt", store: c.store.id,
+    lines: [{ product: c.coffee.id, qty: 1000 }] });
+  await nav("Документы");
+  const receipts = page.getByRole("radio", { name: /Поступление/ });
+  await receipts.nth(0).check();
+  const preview = page.getByRole("region", { name: "Предпросмотр" });
+  await expect(preview).toContainText("ЧЕРНОВИК");
+  await page.getByRole("button", { name: "Сформировать документ" }).click();
+  const save = page.getByRole("button", { name: "Сохранить PDF" });
+  await expect(save).toBeEnabled();
+  await page.clock.install();
+  await page.clock.pauseAt(new Date());
+  await receipts.nth(1).check();
+  await expect(save).toBeDisabled();
+  await expect(preview).toContainText("Заполните поля слева");
+  await page.clock.runFor(400);
+  await expect(preview).toContainText("ЧЕРНОВИК");
+  // The changed document is a fresh draft and must be issued before export.
+  await expect(save).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Сформировать документ" })).toBeEnabled();
+});
+
 test("documents: a commercial offer is built with the product search, numbered and kept in the journal", async () => {
   await shop();
   await nav("Документы");

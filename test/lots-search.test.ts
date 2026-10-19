@@ -43,6 +43,22 @@ const search = (svc: Service, text: string, limit = 500) =>
   svc.ledger.lots.balances({ days: 30, expiring: false, search: text, limit });
 
 describe("Search in lot balances", () => {
+  it("paginates deterministically and traces a fully sold serial", async () => {
+    const svc = setup();
+    const all = search(svc, "");
+    const page = (offset: number) => svc.ledger.lots.balances({ days:30,expiring:false,search:"",limit:1,offset });
+    expect([0,1,2,3].flatMap(i => page(i).map(r => r.id))).toEqual(all.map(r => r.id));
+    expect(page(4)).toEqual([]);
+    const serial = search(svc, "SN-100")[0];
+    svc.ledger.post({ id:randomUUID(),kind:"sale",store:serial.store,lines:[{product:serial.product,qty:1000,batch:{serials:["SN-100"]}}] });
+    expect(search(svc,"SN-100")).toEqual([]);
+    const archived = svc.ledger.lots.balances({days:30,expiring:false,search:"SN-100",includeEmpty:true,limit:1});
+    expect(archived[0].qty).toBe(0);
+    const movements = svc.ledger.lots.movements(serial.id,1);
+    expect(movements[0].qty).toBe(-1000);
+    expect(svc.ledger.lots.movements(serial.id,1,1)[0].qty).toBe(1000);
+    expect(svc.ledger.lots.movements(serial.id,1,2)).toEqual([]);
+  });
   it("finds by lot code, serial, SKU and name without regard to case", () => {
     const svc = setup();
     expect(search(svc, "alpha").map((r) => r.sku)).toEqual(["SKU-A"]);

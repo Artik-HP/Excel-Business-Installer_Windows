@@ -33,6 +33,8 @@ export function webhookUrlProblem(raw: string): string | null {
 
 const level = z.enum(notifyLevels);
 export const telegramConfig = z.object({
+  /** Входящие команды явно включаются владельцем для одного числового chat ID. */
+  receiveCommands: z.boolean().optional(),
   /** Числовой идентификатор чата или @канал; пусто — ещё не указан. */
   chatId: z
     .string()
@@ -43,7 +45,7 @@ export const telegramConfig = z.object({
   mirror: z.boolean().default(false),
   /** Какие уведомления дублировать: не ниже этой важности. */
   minLevel: level.default("warn"),
-});
+}).refine(c => !c.receiveCommands || /^-?\d{1,20}$/.test(c.chatId), "Для входящих команд нужен числовой ID разрешённого чата");
 export const webhookConfig = z.object({
   /** Пусто — ещё не указан. */
   url: z
@@ -88,6 +90,7 @@ export const isChannelConfig = (
 ): c is TelegramConfig | WebhookConfig => "mirror" in c;
 
 export const integrationActions = {
+  telegramRead: z.object({ command: z.enum(["help", "report", "stock", "orders", "critical"]), search: z.string().trim().max(100).default("") }),
   /** Список с состоянием; секреты не возвращаются. */
   integrations: z.object({}),
   integrationSave: z.discriminatedUnion("id", [

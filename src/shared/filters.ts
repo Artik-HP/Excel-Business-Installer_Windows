@@ -33,6 +33,7 @@ export const tableOpenFilters: FileFilter[] = [
 ];
 export const tableSaveFilters: FileFilter[] = [
   { name: "Excel (XLSX)", extensions: ["xlsx"] },
+  { name: "OpenDocument (ODS, до 50 000 строк)", extensions: ["ods"] },
   { name: "CSV (разделитель «;»)", extensions: ["csv"] },
   { name: "TSV (табуляция)", extensions: ["tsv"] },
   { name: "JSON", extensions: ["json"] },

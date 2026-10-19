@@ -15,12 +15,15 @@ type Node = unknown;
 const isObject = (v: Node): v is Record<string, Node> =>
   v !== null && typeof v === "object" && !Array.isArray(v);
 
-/** Ищет самый крупный повторяющийся элемент (список записей); при равенстве — ближе к корню. */
+/** Спускается только через контейнеры. Поля записи нельзя отбросить ради списка её детей. */
 function findRecords(
   node: Node,
   depth = 0,
 ): { records: Node[]; depth: number } | undefined {
   if (!isObject(node)) return undefined;
+  // Атрибуты и скалярные поля означают, что это уже запись, а не обёртка списка.
+  if (Object.keys(node).some(k => (depth > 1 && k.startsWith("@_")) || k === "#text") ||
+      Object.entries(node).some(([k,v]) => !k.startsWith("@_") && !isObject(v) && !Array.isArray(v))) return undefined;
   let best: { records: Node[]; depth: number } | undefined;
   for (const value of Object.values(node)) {
     let candidate: { records: Node[]; depth: number } | undefined;
@@ -31,9 +34,8 @@ function findRecords(
     if (
       candidate &&
       (!best ||
-        candidate.records.length > best.records.length ||
-        (candidate.records.length === best.records.length &&
-          candidate.depth < best.depth))
+        candidate.depth < best.depth ||
+        (candidate.depth === best.depth && candidate.records.length > best.records.length))
     )
       best = candidate;
   }
@@ -45,18 +47,26 @@ function flattenXml(
   prefix: string,
   out: Record<string, string>,
   depth = 0,
+  /** Элементы, повторяющиеся хотя бы в одной записи: единственное вхождение в других записях считается «первым из списка». */
+  listed?: Set<string>,
+  /** Сюда собираются пути элементов-объектов, которые встретились списком (первый проход). */
+  found?: Set<string>,
 ) {
   if (Array.isArray(value)) {
     if (value.every((v) => !isObject(v))) {
       out[prefix || "value"] = value.map((v) => String(v ?? "")).join(", ");
       return;
     }
+    found?.add(prefix);
     value.forEach((v, i) =>
-      flattenXml(v, `${prefix}[${i + 1}]`, out, depth + 1),
+      flattenXml(v, `${prefix}[${i + 1}]`, out, depth + 1, listed, found),
     );
     return;
   }
   if (isObject(value)) {
+    // Иначе одно и то же поле называлось бы «param» в одной записи и «param[1]» в другой.
+    if (prefix && listed?.has(prefix))
+      return flattenXml([value], prefix, out, depth, listed, found);
     if (depth >= 6) {
       out[prefix || "value"] = JSON.stringify(value);
       return;
@@ -84,16 +94,20 @@ function flattenXml(
       const name =
         key === "#text" ? "" : key.startsWith("@_") ? key.slice(2) : key;
       const path = !name ? prefix : prefix ? `${prefix}.${name}` : name;
-      flattenXml(inner, path, out, depth + 1);
+      flattenXml(inner, path, out, depth + 1, listed, found);
     }
     return;
   }
   out[prefix || "value"] =
     value === undefined || value === null ? "" : String(value);
 }
-function plain(value: Node): Record<string, string> {
+function plain(
+  value: Node,
+  listed?: Set<string>,
+  found?: Set<string>,
+): Record<string, string> {
   const out: Record<string, string> = {};
-  flattenXml(value, "", out);
+  flattenXml(value, "", out, 0, listed, found);
   return out;
 }
 
@@ -146,8 +160,11 @@ export function readXmlMatrix(text: string): string[][] {
   const records = found ? found.records : [unwrapSingle(root)];
   const headers: string[] = [];
   const index = new Map<string, number>();
+  // Первый проход: какие элементы-объекты хотя бы в одной записи повторяются (тогда у всех записей они нумеруются).
+  const listed = new Set<string>();
+  for (const record of records) plain(record, undefined, listed);
   const flat = records.map((record) => {
-    const f = plain(record);
+    const f = plain(record, listed);
     for (const key of Object.keys(f))
       if (!index.has(key)) {
         index.set(key, headers.length);
@@ -185,7 +202,7 @@ export function xmlHeader(): string {
 export function xmlRow(
   names: string[],
   headers: string[],
-  row: (string | number | null)[],
+  row: (string | number | boolean | null)[],
 ): string {
   // title хранит исходный заголовок, если имя элемента пришлось изменить; читатель вернёт его обратно.
   const cells = names

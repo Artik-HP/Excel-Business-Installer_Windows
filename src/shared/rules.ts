@@ -23,6 +23,7 @@ export const condOps = [
   "inOther",
   "notInOther",
   "changed",
+  "notIn", "missing", "blank", "whitespace", "numberZero", "textZero", "notZero", "duplicate", "unique",
 ] as const;
 export type CondOp = (typeof condOps)[number];
 
@@ -68,17 +69,34 @@ const condSchema: z.ZodType<CondNode> = z.object({
   keyField: short.optional(),
   otherKey: short.optional(),
 });
-export const ruleSchema: z.ZodType<RuleNode> = z.lazy(() =>
+const rawRuleSchema: z.ZodType<RuleNode> = z.lazy(() =>
   z.union([
     condSchema,
     z.object({
       type: z.literal("group"),
       op: z.enum(["and", "or"]),
       not: z.boolean().optional(),
-      rules: z.array(ruleSchema).max(50),
+      rules: z.array(rawRuleSchema).max(50),
     }),
   ]),
 );
+// Check complexity before recursive schema parsing, including imported templates.
+export const ruleSchema: z.ZodType<RuleNode> = z.preprocess((value, ctx) => {
+  const pending: {value:unknown;depth:number}[] = [{value,depth:1}];
+  let count = 0;
+  while (pending.length) {
+    const current = pending.pop()!;
+    if (++count > 100 || current.depth > MAX_DEPTH) {
+      ctx.addIssue({code:"custom",message:"Лимит правила: 100 узлов, 6 уровней"});
+      return z.NEVER;
+    }
+    if (current.value && typeof current.value === "object" && "rules" in current.value && Array.isArray(current.value.rules)) {
+      if (current.value.rules.length > 50) { ctx.addIssue({code:"custom",message:"Лимит группы: 50 условий"}); return z.NEVER; }
+      for (const child of current.value.rules) pending.push({value:child,depth:current.depth+1});
+    }
+  }
+  return value;
+},rawRuleSchema);
 export function countRuleNodes(rule: RuleNode, depth = 1): number {
   if (depth > MAX_DEPTH) throw new Error("Правило слишком глубоко вложено");
   if (rule.type === "cond") return 1;

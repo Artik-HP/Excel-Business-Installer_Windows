@@ -8,6 +8,7 @@ import { SaxesParser } from "saxes";
 import { XMLParser } from "fast-xml-parser";
 import { SSF } from "xlsx";
 import { LIMITS } from "./sheet.js";
+import { nativeDate, type NativeCell } from "./cell-values.js";
 import { assertSafeXml } from "./xml.js";
 
 type Node = {
@@ -208,7 +209,7 @@ export class StreamingWorkbook {
         this.temp = fs.mkdtempSync(path.join(os.tmpdir(), "storeflow-xlsx-"));
         this.strings = new DatabaseSync(path.join(this.temp, "strings.sqlite"));
         this.strings.exec(
-          "PRAGMA journal_mode=OFF; CREATE TABLE strings(id INTEGER PRIMARY KEY,value TEXT NOT NULL)",
+          "PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA cache_size=-32768; CREATE TABLE strings(id INTEGER PRIMARY KEY,value TEXT NOT NULL)",
         );
         insert = this.strings.prepare("INSERT INTO strings VALUES(?,?)");
         this.strings.exec("BEGIN");
@@ -338,14 +339,35 @@ export class StreamingWorkbook {
 
   async *rows(
     sheetName: string,
-  ): AsyncGenerator<{ cells: string[]; number: number; problem?: string }> {
+  ): AsyncGenerator<{ cells: string[]; values: NativeCell[]; number: number; problem?: string }> {
     this.merges = [];
     this.dataStartsAt = 0;
     const sheet = this.sheets.find((s) => s.name === sheetName);
     if (!sheet) throw new Error("Лист не найден: " + sheetName);
-    const lookup = this.strings?.prepare(
-      "SELECT value FROM strings WHERE id=?",
-    );
+    // Один запрос на блок вместо поячеечных чтений диска. Два блока ограничены по
+    // сумме символов, чтобы случайные ссылки и длинные строки не раздували память.
+    const lookup = this.strings?.prepare("SELECT id,value FROM strings WHERE id>=? AND id<? ORDER BY id");
+    const blocks = new Map<number, Map<number, string>>();
+    const sharedString = (index: number): string | undefined => {
+      if (this.sharedMemory) return this.sharedMemory[index];
+      if (!lookup) return undefined;
+      const start = Math.floor(index / 4096) * 4096;
+      let block = blocks.get(start);
+      if (!block) {
+        block = new Map();
+        let chars = 0;
+        for (const row of lookup.iterate(start, start + 4096) as Iterable<{ id: number; value: string }>) {
+          block.set(row.id, row.value);
+          chars += row.value.length;
+          if (chars > 2_000_000) break;
+        }
+        if (blocks.size >= 2) blocks.delete(blocks.keys().next().value!);
+        blocks.set(start, block);
+      }
+      if (block.has(index)) return block.get(index);
+      // Блок с очень длинными строками мог обрезаться по бюджету; точечный запрос остаётся корректным.
+      return (this.strings!.prepare("SELECT value FROM strings WHERE id=?").get(index) as {value:string}|undefined)?.value;
+    };
     let previous = 0;
     for await (const row of this.items(sheet.entry, "row")) {
       const number = Number(row.attrs.r ?? previous + 1);
@@ -357,6 +379,7 @@ export class StreamingWorkbook {
         throw new Error("Некорректный номер строки XLSX");
       previous = number;
       const cells: string[] = [];
+      const values: NativeCell[] = [];
       let problem: string | undefined;
       for (const cell of row.children.filter((n) => n.name === "c")) {
         const ref = cell.attrs.r?.match(/^([A-Z]+)\d+$/)?.[1];
@@ -367,15 +390,15 @@ export class StreamingWorkbook {
         while (cells.length < col) cells.push("");
         const value = child(cell, "v");
         let text = value?.text ?? "";
+        // Настоящая дата ячейки: редактор показывает ISO-текст, а книга при сохранении получает дату.
+        let when: Date | undefined;
         if (child(cell, "f") && (!value || (!text && cell.attrs.t !== "str")))
           problem = "Формула без сохранённого результата";
         if (cell.attrs.t === "s") {
           const index = Number(text);
           const found =
             Number.isSafeInteger(index) && index >= 0
-              ? this.sharedMemory
-                ? this.sharedMemory[index]
-                : (lookup?.get(index) as { value: string } | undefined)?.value
+              ? sharedString(index)
               : undefined;
           if (found === undefined)
             throw new Error("Повреждённый индекс общей строки XLSX");
@@ -390,6 +413,7 @@ export class StreamingWorkbook {
           if (!Number.isFinite(date.getTime()))
             throw new Error("Некорректная дата XLSX");
           text = date.toISOString();
+          when = nativeDate(date, this.styles[Number(cell.attrs.s ?? 0)]);
         } else if (
           text &&
           SSF.is_date(this.styles[Number(cell.attrs.s ?? 0)] ?? "General") &&
@@ -404,12 +428,20 @@ export class StreamingWorkbook {
           if (!Number.isFinite(date.getTime()))
             throw new Error("Дата вне диапазона XLSX");
           text = date.toISOString();
+          when = nativeDate(date, this.styles[Number(cell.attrs.s ?? 0)]);
         }
         if (text.length > LIMITS.maxCell)
           throw new Error("Слишком длинное значение ячейки");
         cells[col - 1] = text;
+        values[col - 1] = when
+          ? when
+          : cell.attrs.t === "b"
+            ? text === "true"
+            : (!cell.attrs.t || cell.attrs.t === "n") && text !== "" && Number.isFinite(Number(text))
+              ? Number(text)
+              : text;
       }
-      yield { cells, number, problem };
+      yield { cells, values, number, problem };
     }
   }
   close() {

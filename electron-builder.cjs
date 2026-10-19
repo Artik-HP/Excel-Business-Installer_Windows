@@ -63,4 +63,6 @@ module.exports = {
     artifactName: "StoreFlow-Setup-${version}.exe",
   },
   portable: { artifactName: "StoreFlow-Portable-${version}.exe" },
+  msiProjectCreated: require("./scripts/msi-project.cjs"),
+  msi: { oneClick: false, runAfterFinish: false },
 };

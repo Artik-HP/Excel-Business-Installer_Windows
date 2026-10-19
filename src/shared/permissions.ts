@@ -67,6 +67,7 @@ export const publicActions = [
 ] as const satisfies readonly Action[];
 /** Только для main: окно вызвать их не может. */
 export const internalActions = [
+  "telegramRead",
   "authAudit",
 ] as const satisfies readonly Action[];
 
@@ -137,6 +138,12 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "pricelistRollback",
   ],
   data: [
+    "excelFormulaCopy",
+    "tradeCompatibility",
+    "excelFormulaCheck", "excelFormulaPrompt", "excelFormulaProviderOpen", "excelFormulaExport",
+    "tradeQuality", "tradeExcludeRows",
+    "tradeOpen", "tradeClose", "tradeConfigure", "tradeColumn", "tradePlan", "tradeApply", "tradeUndo", "tradeExport", "tradeAnalyze", "tradeTemplates", "tradeTemplateSave", "tradeTemplateDelete", "tradeTemplateExport", "tradeTemplateImport",
+    "excelEditRange", "excelSheet", "excelExportBook",
     "excelOpen",
     "excelEdit",
     "excelRows",
@@ -239,6 +246,7 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "connectionAuthorize",
     "connectionDisconnect",
     "connectionInspect",
+    "connectionChanges",
     "connectionDownload",
     "connectionUpload",
     "integrations",

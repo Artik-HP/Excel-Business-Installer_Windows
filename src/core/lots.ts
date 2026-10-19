@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Database } from "./database.js";
+import { likePattern, searchFold } from "./search-fold.js";
 import type { BatchInput, LotMovement, LotRow } from "../shared/lots.js";
 const today = () => {
   const d = new Date();
@@ -231,17 +232,20 @@ export class Lots {
     expiring: boolean;
     search?: string;
     limit: number;
+    offset?: number;
+    includeEmpty?: boolean;
   }): LotRow[] {
     const day = today();
     const until = new Date(day + "T12:00:00Z");
     until.setUTCDate(until.getUTCDate() + f.days);
     const end = until.toISOString().slice(0, 10);
     // Поиск без учёта регистра и без подстановочных знаков: % и _ ищутся как обычные символы.
-    const search = (f.search ?? "").normalize("NFKC").toLowerCase();
-    const like = "%" + search.replace(/[\\%_]/g, "\\$&") + "%";
+    const search = searchFold(f.search ?? "").trim();
+    const like = likePattern(f.search ?? "");
     return this.db
       .all<Omit<LotRow, "expired" | "soon">>(
-        "SELECT l.*,p.sku,p.name,b.store,s.name storeName,b.qty FROM lot_balances b JOIN lots l ON l.id=b.lot JOIN products p ON p.id=l.product JOIN stores s ON s.id=b.store WHERE b.qty>0 AND (? IS NULL OR b.store=?) AND (? IS NULL OR l.product=?) AND (?=0 OR l.expiry<=?) AND (?='' OR storeflow_fold(l.code) LIKE ? ESCAPE '\\' OR storeflow_fold(l.serial) LIKE ? ESCAPE '\\' OR storeflow_fold(p.sku) LIKE ? ESCAPE '\\' OR storeflow_fold(p.name) LIKE ? ESCAPE '\\') ORDER BY (l.expiry IS NULL),l.expiry,p.name LIMIT ?",
+        "SELECT l.*,p.sku,p.name,b.store,s.name storeName,b.qty FROM lot_balances b JOIN lots l ON l.id=b.lot JOIN products p ON p.id=l.product JOIN stores s ON s.id=b.store WHERE (?=1 OR b.qty>0) AND (? IS NULL OR b.store=?) AND (? IS NULL OR l.product=?) AND (?=0 OR l.expiry<=?) AND (?='' OR storeflow_fold(l.code) LIKE ? ESCAPE '\\' OR storeflow_fold(l.serial) LIKE ? ESCAPE '\\' OR storeflow_fold(p.sku) LIKE ? ESCAPE '\\' OR storeflow_fold(p.name) LIKE ? ESCAPE '\\') ORDER BY (l.expiry IS NULL),l.expiry,storeflow_sortkey(p.name),p.name,l.id,b.store LIMIT ? OFFSET ?",
+        Number(f.includeEmpty ?? false),
         f.store ?? null,
         f.store ?? null,
         f.product ?? null,
@@ -254,6 +258,7 @@ export class Lots {
         like,
         like,
         f.limit,
+        f.offset ?? 0,
       )
       .map((r) => ({
         ...r,
@@ -261,11 +266,12 @@ export class Lots {
         soon: !!r.expiry && r.expiry >= day && r.expiry <= end,
       }));
   }
-  movements(lot: string, limit: number): LotMovement[] {
+  movements(lot: string, limit: number, offset = 0): LotMovement[] {
     return this.db.all(
-      "SELECT m.id,m.document,m.lot,l.code,l.serial,m.qty,m.created,s.name storeName,d.kind FROM lot_movements m JOIN lots l ON l.id=m.lot JOIN stores s ON s.id=m.store LEFT JOIN documents d ON d.id=m.document WHERE m.lot=? ORDER BY m.id DESC LIMIT ?",
+      "SELECT m.id,m.document,m.lot,l.code,l.serial,m.qty,m.created,s.name storeName,d.kind FROM lot_movements m JOIN lots l ON l.id=m.lot JOIN stores s ON s.id=m.store LEFT JOIN documents d ON d.id=m.document WHERE m.lot=? ORDER BY m.id DESC LIMIT ? OFFSET ?",
       lot,
       limit,
+      offset,
     );
   }
 }

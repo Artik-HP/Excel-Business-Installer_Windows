@@ -1,9 +1,11 @@
 import type { ConnectionConfig, RemoteInfo } from "../../shared/connections.js";
 import { webhookUrlProblem } from "../../shared/integrations.js";
 import { ConnectionHttp, type ApiError } from "./http.js";
+import { graphChanges, graphUpload, type SessionStore } from "./graph.js";
 export type Requester = (url: string, init?: RequestInit) => Promise<Response>;
 export type RemoteTable = { headers: string[]; rows: string[][] };
 export interface ConnectionProvider {
+  changes?(config: ConnectionConfig, resource: string, request: Requester, cursor?: string): Promise<{items:RemoteInfo[];cursor:string}>;
   id: string;
   idempotentUpload?: boolean;
   inspect(
@@ -125,7 +127,7 @@ function values(data: RemoteTable | Buffer) {
     );
   return result;
 }
-export function createProviders(http: ConnectionHttp): ProviderRegistry {
+export function createProviders(http: ConnectionHttp, sessions?: SessionStore): ProviderRegistry {
   const registry = new ProviderRegistry();
   registry.register({
     id: "googleSheets",
@@ -168,6 +170,7 @@ export function createProviders(http: ConnectionHttp): ProviderRegistry {
   });
   registry.register({
     id: "oneDrive",
+    changes: (_config, resource, request, cursor) => graphChanges(http, request, resource ? `root:/${remotePath(resource)}:` : "root", cursor),
     async inspect(_c, resource, request) {
       const target = resource ? `root:/${remotePath(resource)}:` : "root";
       let url: string | null = `https://graph.microsoft.com/v1.0/me/drive/${target}/children?$top=100&$select=id,name,folder,file`;
@@ -186,6 +189,7 @@ export function createProviders(http: ConnectionHttp): ProviderRegistry {
           });
         url = nextGraphLink(raw["@odata.nextLink"]);
       }
+      if(url)throw new Error(`Каталог Graph превышает ${GRAPH_MAX_PAGES} страниц: сузьте папку`);
       return entries;
     },
     async download(_c, resource, _range, request) {
@@ -214,10 +218,11 @@ export function createProviders(http: ConnectionHttp): ProviderRegistry {
       // Preauthenticated link MUST be fetched without the Graph bearer token.
       return http.bytes(await http.response(url.href), 200 * 1024 * 1024);
     },
-    async upload(_c, resource, _range, data, request) {
+    async upload(config, resource, _range, data, request) {
       if (!Buffer.isBuffer(data)) throw new Error("Для OneDrive нужен файл");
       if (data.length > 200 * 1024 * 1024)
         throw new Error("Загрузка OneDrive: лимит 200 МБ");
+      if(data.length > 4 * 1024 * 1024) return graphUpload(http, request, config, remotePath(resource), data, sessions);
       await http.bytes(
         await request(
           `https://graph.microsoft.com/v1.0/me/drive/root:/${remotePath(resource)}:/content`,

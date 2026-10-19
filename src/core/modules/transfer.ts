@@ -3,6 +3,9 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
+import { recoverFileCommit, saveFileCommit } from "../table/file-transaction.js";
+import { humanizeFileError } from "../errors.js";
 import type { Handlers } from "./types.js";
 import type { Service } from "../service.js";
 import {
@@ -13,6 +16,7 @@ import {
   type TransferFileInfo,
   type TransferOutput,
   type TransferPlan,
+  type TransferResult,
   type TransferRunRecord,
   type TransferSession,
 } from "../../shared/transfer.js";
@@ -28,6 +32,8 @@ import {
 } from "../table/matching.js";
 
 const processStart = new Date().toISOString();
+const recoveryPath = (svc: Service, id: string) => path.join(svc.directory, "transfer-recovery", `${id}.json`);
+const canRecover = (svc: Service, id: string) => svc.localTransfers.has(id) && existsSync(recoveryPath(svc, id));
 const hooksOf = (svc: Service) => ({
   cancelled: () => svc.excel.cancelled,
   progress: (phase: string, done: number, total: number) =>
@@ -189,6 +195,11 @@ export const transferHandlers: Handlers = {
           file: ctx.file,
           backupDir: path.join(svc.directory, "backups", "files"),
           write: svc.excel.writeDefaults,
+          recoveryFile: recoveryPath(svc, id),
+          prepared: (outputs, backup) => svc.db.run(
+            "UPDATE transfer_runs SET outputs=?,backup=? WHERE id=?",
+            JSON.stringify(outputs), backup ? JSON.stringify(backup) : null, id,
+          ),
         },
       });
       const p = result.plan;
@@ -221,7 +232,7 @@ export const transferHandlers: Handlers = {
         "UPDATE transfer_runs SET finished=?,status=?,error=? WHERE id=?",
         new Date().toISOString(),
         /отменена/i.test(message) ? "cancelled" : "failed",
-        message,
+        humanizeFileError(message) ?? message,
         id,
       );
       throw e;
@@ -239,7 +250,7 @@ export const transferHandlers: Handlers = {
         "SELECT * FROM transfer_runs ORDER BY created DESC LIMIT ?",
         input.limit,
       )
-      .map(record);
+      .map(row => ({ ...record(row), recoveryPending: row.status !== "done" && canRecover(svc, row.id) }));
   },
   transferRunLog: (svc, input) => {
     const row = svc.db.one<RunRow>(
@@ -260,17 +271,24 @@ export const transferHandlers: Handlers = {
       input.id,
     );
     if (!row) throw new Error("Запуск не найден");
-    if (row.status !== "done")
-      throw new Error("Откатить можно только завершённый перенос");
     // Журнал из восстановленной базы — данные, а не разрешение копировать и удалять файлы.
     if (!svc.localTransfers.has(row.id))
       throw new Error(
         "Этот перенос выполнен не на этом компьютере: откат недоступен",
       );
+    if (canRecover(svc, row.id)) {
+      const result = await recoverFileCommit(recoveryPath(svc, row.id));
+      svc.db.run("UPDATE transfer_runs SET status='rolledBack',finished=? WHERE id=?", new Date().toISOString(), row.id);
+      svc.ledger.audit("transfer.recover", row.id, result);
+      return result;
+    }
+    if (row.status !== "done")
+      throw new Error("Откатить можно только завершённый перенос или перенос с журналом восстановления");
     const outputs = JSON.parse(row.outputs) as TransferOutput[];
     const backup = row.backup
-      ? (JSON.parse(row.backup) as { original: string; copy: string })
+      ? (JSON.parse(row.backup) as TransferResult["backup"])
       : null;
+    const backups = backup ? [backup, ...(backup.others ?? [])] : [];
     // Сначала проверяем ВСЕ файлы: откат не должен затереть то, что пользователь изменил после переноса.
     for (const o of outputs) {
       const exists = await fs.stat(o.file).then(
@@ -283,31 +301,21 @@ export const transferHandlers: Handlers = {
           `Файл «${path.basename(o.file)}» изменён после переноса: откат остановлен, ничего не удалено и не восстановлено`,
         );
     }
-    if (
-      backup &&
-      !(await fs.stat(backup.copy).then(
+    for (const saved of backups) if (
+      !(await fs.stat(saved.copy).then(
         () => true,
         () => false,
       ))
     )
       throw new Error("Резервная копия оригинала не найдена: откат невозможен");
-    const restored: string[] = [];
-    const removed: string[] = [];
-    for (const o of outputs) {
-      if (
-        backup &&
-        path.resolve(o.file).toLowerCase() ===
-          path.resolve(backup.original).toLowerCase()
-      ) {
-        const temp = `${o.file}.${randomUUID()}.tmp`;
-        await fs.copyFile(backup.copy, temp);
-        await fs.rename(temp, o.file);
-        restored.push(o.file);
-      } else {
-        await fs.rm(o.file, { force: true });
-        removed.push(o.file);
-      }
-    }
+    // Старые локальные переносы ещё не имеют внешнего manifest. Создаём его до первой
+    // компенсации, чтобы сбой второго восстановления допускал безопасную повторную попытку.
+    await saveFileCommit(recoveryPath(svc, row.id), await Promise.all(outputs.map(async o => {
+      const saved = backups.find(item => path.resolve(item.original).toLowerCase() === path.resolve(o.file).toLowerCase());
+      return { file: o.file, hash: o.hash, staged: `${o.file}.${randomUUID()}.rollback-unused`,
+        original: saved ? { copy: saved.copy, hash: await hashOf(saved.copy) } : null };
+    })));
+    const { restored, removed } = await recoverFileCommit(recoveryPath(svc, row.id));
     svc.db.run(
       "UPDATE transfer_runs SET status='rolledBack',finished=? WHERE id=?",
       new Date().toISOString(),
@@ -359,7 +367,7 @@ export const transferHandlers: Handlers = {
   transferTemplates: (svc) =>
     svc.db
       .all<{ name: string; def: string; updated: string }>(
-        "SELECT name,def,updated FROM transfer_templates ORDER BY name",
+        "SELECT name,def,updated FROM transfer_templates ORDER BY storeflow_sortkey(name),name",
       )
       .flatMap((t) => {
         const parsed = transferDefSchema.safeParse(JSON.parse(t.def));

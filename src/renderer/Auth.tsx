@@ -235,7 +235,7 @@ export function UsersPanel() {
     void window.storeflow
       .call<UserRow[]>("userList", {})
       .then(setUsers)
-      .catch(() => setUsers([]));
+      .catch(e => setError(cleanError(e)));
   useEffect(() => {
     if (session.protected && owner) load();
   }, [session.protected, owner]);

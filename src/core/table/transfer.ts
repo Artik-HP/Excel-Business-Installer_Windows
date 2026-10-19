@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import type {
   ColumnMap,
   PlanDiff,
@@ -26,6 +26,7 @@ import {
 import { compileRule, type RowPredicate } from "./rules.js";
 import { normalizeKey, fold } from "./similarity.js";
 import { LIMITS } from "./sheet.js";
+import { fileHash, saveFileCommit, recoverFileCommit, type FileCommit } from "./file-transaction.js";
 
 // Движок переноса. Исходные файлы никогда не изменяются; результат пишется во временный файл и
 // атомарно переименовывается. Режимы copy/move/replace работают потоком (любой размер CSV),
@@ -64,6 +65,9 @@ export type RunOptions = {
     /** Каталог резервных копий перезаписываемых файлов. */
     backupDir: string;
     write?: WriteOptions;
+    /** Локальный журнал публикации для восстановления после аварийного закрытия. */
+    recoveryFile?: string;
+    prepared?: (outputs: TransferOutput[], backup: TransferResult["backup"]) => void;
   };
   hooks: TransferHooks;
 };
@@ -119,7 +123,8 @@ function convert(c: ColumnMap, get: Getter): Getter {
     return (row) => {
       const v = get(row);
       if (blank(v)) return "";
-      const d = Decimal.parse(v.replace(/[^\d.,\-+\s]/g, ""));
+      // Символы валюты и единицы отбрасываются, но число должно быть одно: «100-120», «12 шт 45,00» — не число.
+      const d = Decimal.parseLoose(v);
       if (!d)
         throw new ExprError(`«${c.target}»: «${v.slice(0, 40)}» — не число`);
       return c.decimals === undefined ? d.toString() : d.toFixed(c.decimals);
@@ -332,22 +337,53 @@ export async function runTransfer(
 
   const writers = new Map<
     string,
-    { writer: TableWriter; file: string; rows: number }
+    { writer: TableWriter; file: string; staged: string; rows: number }
   >();
-  const created: string[] = [];
   let backup: TransferResult["backup"] = null;
   let remainderWriter: {
     writer: TableWriter;
     file: string;
+    staged: string;
     rows: number;
   } | null = null;
   const outputsDone: TransferOutput[] = [];
+  const stagePath = (file: string) => path.join(path.dirname(file), `.${randomUUID()}.staged${path.extname(file)}`);
+  // Столбцы типа «число» хранятся текстом («125.50»), но по смыслу числа: десятичный знак настройки применяется и к ним.
+  const numberColumns = def.columns
+    .filter((c) => c.type === "number")
+    .map((c) => outputHeaders.indexOf(c.target))
+    .filter((i) => i >= 0);
+  const writeOptions = (file: string, numeric = true) => ({ ...options.output?.write,
+    ...(numeric && numberColumns.length ? { decimalColumns: numberColumns } : {}),
+    tableName: options.output?.write?.tableName ?? path.basename(file, path.extname(file)) });
+  const recoveryFile = options.output?.recoveryFile ?? (options.output ? path.join(options.output.backupDir, `${randomUUID()}.recovery.json`) : undefined);
+  let commitSaved = false;
   const abortAll = async () => {
     for (const w of writers.values()) await w.writer.abort().catch(() => {});
     await remainderWriter?.writer.abort().catch(() => {});
   };
   const outFile = options.output?.file;
   const outExt = outFile ? path.extname(outFile) : "";
+  const pathKey = (file: string) => path.resolve(file).toLowerCase();
+  const sourcePaths = new Set(options.sources.map((s) => pathKey(s.path)));
+  // Real paths also protect a source opened through a junction or symbolic link.
+  for (const source of options.sources) sourcePaths.add(pathKey(await fsp.realpath(source.path)));
+  const outputPaths = new Set<string>();
+  const protectOutput = async (file: string) => {
+    const actual = await fsp.realpath(file).catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+      return file;
+    });
+    if (sourcePaths.has(pathKey(file)) || sourcePaths.has(pathKey(actual)))
+      throw new Error("Нельзя перезаписать исходную таблицу; выберите другой файл результата");
+    if (fs.existsSync(file)) {
+      await fsp.mkdir(options.output!.backupDir, { recursive: true });
+      const copy = path.join(options.output!.backupDir, `${randomUUID()}-${path.basename(file)}`);
+      await fsp.copyFile(file, copy, fs.constants.COPYFILE_EXCL);
+      if (backup) (backup.others ??= []).push({ original: file, copy });
+      else backup = { original: file, copy };
+    }
+  };
   const writerFor = async (value: string) => {
     const key = splitIndex >= 0 ? value : "";
     let w = writers.get(key);
@@ -356,18 +392,27 @@ export async function runTransfer(
         throw new Error(
           "Слишком много значений для разделения (больше 200 файлов)",
         );
-      const file =
+      let file =
         splitIndex >= 0
           ? path.join(
               path.dirname(outFile!),
               `${path.basename(outFile!, outExt)} - ${safeName(value)}${outExt}`,
             )
           : outFile!;
+      const base = file.slice(0, file.length - outExt.length);
+      let suffix = 2;
+      while (outputPaths.has(pathKey(file))) file = `${base} (${suffix++})${outExt}`;
+      await protectOutput(file);
+      outputPaths.add(pathKey(file));
+      const staged = stagePath(file);
       w = {
+        staged,
         writer: await createTableWriter(
-          file,
+          // Техническое имя сохраняет расширение, чтобы писатель выбрал нужный формат.
+          // Сам файл результата будет опубликован только после подготовки всех писателей.
+          staged,
           outputHeaders,
-          options.output?.write,
+          writeOptions(file),
         ),
         file,
         rows: 0,
@@ -376,17 +421,6 @@ export async function runTransfer(
     }
     return w;
   };
-  // Перезапись существующего файла: сначала резервная копия оригинала.
-  if (!options.dryRun && outFile && fs.existsSync(outFile) && splitIndex < 0) {
-    await fsp.mkdir(options.output!.backupDir, { recursive: true });
-    const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-    const copy = path.join(
-      options.output!.backupDir,
-      `${stamp}-${path.basename(outFile)}`,
-    );
-    await fsp.copyFile(outFile, copy);
-    backup = { original: outFile, copy };
-  }
 
   const appended: { row: string[]; source: string }[] = [];
   const modified = new Map<number, string[]>();
@@ -434,11 +468,15 @@ export async function runTransfer(
           path.dirname(outFile),
           `${path.basename(outFile, outExt)} - остаток${path.extname(source.path) || outExt}`,
         );
+        await protectOutput(remFile);
+        outputPaths.add(pathKey(remFile));
+        const staged = stagePath(remFile);
         remainderWriter = {
+          staged,
           writer: await createTableWriter(
-            remFile,
+            staged,
             stream.headers,
-            options.output?.write,
+            writeOptions(remFile, false),
           ),
           file: remFile,
           rows: 0,
@@ -748,38 +786,45 @@ export async function runTransfer(
         "Режим «Заменить»: прежнее содержимое целевой таблицы в результат не попало.",
       );
     if (!options.dryRun) {
-      for (const w of writers.values()) {
-        await w.writer.close();
-        created.push(w.file);
-        outputsDone.push(
-          await describeOutput(
-            splitIndex >= 0 ? "split" : "output",
-            w.file,
-            w.rows,
-          ),
-        );
-      }
-      if (remainderWriter) {
-        await remainderWriter.writer.close();
-        created.push(remainderWriter.file);
-        outputsDone.push(
-          await describeOutput(
-            "remainder",
-            remainderWriter.file,
-            remainderWriter.rows,
-          ),
-        );
-      }
       if (!writers.size) {
         // нечего записывать: всё равно создаём файл с заголовками, чтобы результат был предсказуем
-        const w = await writerFor("");
-        await w.writer.close();
-        outputsDone.push(await describeOutput("output", w.file, 0));
+        await writerFor("");
       }
+      const all = [...writers.values()].map(w => ({ ...w, role: (splitIndex >= 0 ? "split" : "output") as TransferOutput["role"] }));
+      if (remainderWriter) all.push({ ...remainderWriter, role: "remainder" });
+      const commits: FileCommit[] = [];
+      for (const w of all) {
+        await w.writer.close();
+        const described = await describeOutput(w.role, w.staged, w.rows);
+        outputsDone.push({ ...described, file: w.file });
+        const savedBackup = backup as TransferResult["backup"];
+        const copies = savedBackup ? [savedBackup, ...(savedBackup.others ?? [])] : [];
+        const saved = copies.find(b => pathKey(b.original) === pathKey(w.file));
+        commits.push({ file: w.file, staged: w.staged, hash: described.hash,
+          original: saved ? { copy: saved.copy, hash: await fileHash(saved.copy) } : null });
+      }
+      if (hooks.cancelled()) throw new Error("Операция отменена");
+      await saveFileCommit(recoveryFile!, commits);
+      commitSaved = true;
+      options.output!.prepared?.(outputsDone, backup);
+      for (const entry of commits) {
+        if (hooks.cancelled()) throw new Error("Операция отменена");
+        await fsp.rename(entry.staged, entry.file);
+      }
+      if (!options.output!.recoveryFile) await fsp.rm(recoveryFile!);
+      commitSaved = false;
     }
   } catch (e) {
     await abortAll();
-    // Резервная копия оригинала остаётся на месте, сам оригинал не тронут (запись шла во временный файл).
+    if (commitSaved) {
+      try { await recoverFileCommit(recoveryFile!); }
+      catch (recoveryError) {
+        throw new Error(`${e instanceof Error ? e.message : String(e)}. Требуется восстановление переноса: ${recoveryError instanceof Error ? recoveryError.message : String(recoveryError)}`, { cause: e });
+      }
+    } else {
+      for (const w of writers.values()) await fsp.rm(w.staged, { force: true });
+      if (remainderWriter) await fsp.rm(remainderWriter.staged, { force: true });
+    }
     throw e;
   }
   plan.diffs = rec.diffs;

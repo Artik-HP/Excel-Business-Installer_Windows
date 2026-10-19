@@ -1,6 +1,8 @@
 import type { Handlers } from "./types.js";
 import { systemHandlers } from "./system.js";
 import { tableHandlers } from "./table.js";
+import { tradingHandlers } from "./trading.js";
+import { formulaHandlers } from "./formulas.js";
 import { transferHandlers } from "./transfer.js";
 import { stockHandlers } from "./stock.js";
 import { purchasingHandlers } from "./purchasing.js";
@@ -15,6 +17,8 @@ import { authHandlers } from "./auth.js";
 export const moduleHandlers: Handlers = {
   ...systemHandlers,
   ...tableHandlers,
+  ...tradingHandlers,
+  ...formulaHandlers,
   ...transferHandlers,
   ...stockHandlers,
   ...purchasingHandlers,

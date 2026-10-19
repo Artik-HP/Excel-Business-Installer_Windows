@@ -43,7 +43,7 @@ describe("Types of cells written to XLSX", () => {
     dirs.push(dir);
     const file = path.join(dir, "out.xlsx");
     await writeTableFile(file, ["SKU", "Price", "Enabled", "Qty", "Note"], [
-      ["007", "12.5", "true", 5, null],
+      ["007", 12.5, true, 5, null],
     ]);
     const book = new ExcelJS.Workbook();
     await book.xlsx.readFile(file);

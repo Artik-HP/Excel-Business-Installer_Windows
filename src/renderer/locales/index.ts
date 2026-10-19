@@ -1,5 +1,7 @@
 import { system } from "./system";
 import { table } from "./table";
+import { trading } from "./trading";
+import { formulas } from "./formulas";
 import { transfer } from "./transfer";
 import { stock } from "./stock";
 import { purchasing } from "./purchasing";
@@ -15,6 +17,9 @@ import { connections } from "./connections";
 
 // Новые модули добавляют свои словари сюда: по одному файлу на модуль (ru/uk/en).
 export const modulesRu = {
+  ...formulas.ru,
+  ...trading.ru,
+  ...remediation.ru,
   ...system.ru,
   ...table.ru,
   ...transfer.ru,
@@ -31,6 +36,9 @@ export const modulesRu = {
   ...connections.ru,
 };
 export const modulesUk = {
+  ...formulas.uk,
+  ...trading.uk,
+  ...remediation.uk,
   ...system.uk,
   ...table.uk,
   ...transfer.uk,
@@ -47,6 +55,9 @@ export const modulesUk = {
   ...connections.uk,
 };
 export const modulesEn = {
+  ...formulas.en,
+  ...trading.en,
+  ...remediation.en,
   ...system.en,
   ...table.en,
   ...transfer.en,
@@ -63,3 +74,4 @@ export const modulesEn = {
   ...connections.en,
 };
 export { baseEn } from "./base-en";
+import { remediation } from "./remediation";

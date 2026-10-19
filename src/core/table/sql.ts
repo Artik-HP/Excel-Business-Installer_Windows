@@ -213,7 +213,7 @@ export function readSqlTables(text: string): {
 
 // ---------- запись ----------
 const ident = (s: string) => '"' + s.replaceAll('"', '""') + '"';
-const literal = (v: string | number | null | undefined) =>
+const literal = (v: string | number | boolean | null | undefined) =>
   v === null || v === undefined || v === ""
     ? "NULL"
     : typeof v === "number" && Number.isFinite(v)
@@ -225,7 +225,7 @@ export function sqlHeader(table: string, headers: string[]): string {
 export function sqlRows(
   table: string,
   headers: string[],
-  rows: (string | number | null)[][],
+  rows: (string | number | boolean | null)[][],
 ): string {
   let out = "";
   for (let i = 0; i < rows.length; i += 500) {

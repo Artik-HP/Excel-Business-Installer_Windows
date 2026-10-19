@@ -18,31 +18,66 @@ import type { AddressInfo } from "node:net";
 const TOKEN = "123456789:AAH-secret_token_value_0123456789abc";
 const SECRET = "super-secret-123";
 
-type Seen = { method?: string; url?: string; headers: http.IncomingHttpHeaders; body: string };
+type Seen = {
+  method?: string;
+  url?: string;
+  headers: http.IncomingHttpHeaders;
+  body: string;
+};
 let app: ElectronApplication;
 let page: Page;
 let dir: string;
 let server: http.Server;
 let seen: Seen[];
 let base: string;
+let inbound: {
+  update_id: number;
+  message?: { chat: { id: number }; text: string };
+  callback_query?: {
+    id: string;
+    message: { chat: { id: number } };
+    data: string;
+  };
+}[] = [];
 /** Что отвечает «модель» на запрос помощника и с каким статусом. */
 let modelReply = "{}";
 let modelStatus = 200;
 test.beforeEach(async () => {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), "storeflow-ig-"));
   seen = [];
+  inbound = [];
   modelReply = "{}";
   modelStatus = 200;
   server = http.createServer((req, res) => {
     let body = "";
     req.on("data", (c) => (body += c));
     req.on("end", () => {
-      seen.push({ method: req.method, url: req.url, headers: req.headers, body });
+      seen.push({
+        method: req.method,
+        url: req.url,
+        headers: req.headers,
+        body,
+      });
       if (req.url?.endsWith("/chat/completions")) {
         res.writeHead(modelStatus, { "content-type": "application/json" });
         res.end(
-          JSON.stringify({ choices: [{ message: { role: "assistant", content: modelReply } }] }),
+          JSON.stringify({
+            choices: [{ message: { role: "assistant", content: modelReply } }],
+          }),
         );
+      } else if (req.url?.endsWith("/getUpdates")) {
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(
+          JSON.stringify({
+            ok: true,
+            result: inbound.filter(
+              (u) => u.update_id >= (JSON.parse(body).offset ?? 0),
+            ),
+          }),
+        );
+      } else if (req.url?.endsWith("/answerCallbackQuery")) {
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify({ ok: true, result: true }));
       } else if (req.url?.includes("/sendMessage")) {
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify({ ok: true, result: {} }));
@@ -77,7 +112,10 @@ test.beforeEach(async () => {
   const encryption = await app.evaluate(({ safeStorage }) =>
     safeStorage.isEncryptionAvailable(),
   );
-  test.skip(!encryption, "На этом компьютере нет шифрования Windows (safeStorage)");
+  test.skip(
+    !encryption,
+    "На этом компьютере нет шифрования Windows (safeStorage)",
+  );
 });
 test.afterEach(async () => {
   await app?.close();
@@ -105,15 +143,23 @@ test("webhook: the token is encrypted and never comes back, the test reaches the
   await hook.getByLabel("Адрес (URL)").fill(`${base}/hook`);
   await hook.getByLabel("Заголовок с токеном").fill("X-Token");
   await hook.getByLabel("Токен (значение заголовка)").fill(SECRET);
-  await hook.getByRole("button", { name: "Сохранить токен: Веб-хук (REST)" }).click();
-  await expect(hook.getByText("Токен сохранён", { exact: false }).first()).toBeVisible();
+  await hook
+    .getByRole("button", { name: "Сохранить токен: Веб-хук (REST)" })
+    .click();
+  await expect(
+    hook.getByText("Токен сохранён", { exact: false }).first(),
+  ).toBeVisible();
   // поле токена снова пустое
   await expect(hook.getByLabel("Токен (значение заголовка)")).toHaveValue("");
   await hook.getByLabel("Включить").check();
-  await hook.getByRole("button", { name: "Сохранить настройки: Веб-хук (REST)" }).click();
+  await hook
+    .getByRole("button", { name: "Сохранить настройки: Веб-хук (REST)" })
+    .click();
   await expect(hook.getByText("Настройки сохранены")).toBeVisible();
 
-  await hook.getByRole("button", { name: "Отправить тест: Веб-хук (REST)" }).click();
+  await hook
+    .getByRole("button", { name: "Отправить тест: Веб-хук (REST)" })
+    .click();
   await expect(hook.getByText("Сервер принял сообщение (204)")).toBeVisible();
   expect(seen).toHaveLength(1);
   expect(seen[0].method).toBe("POST");
@@ -127,9 +173,9 @@ test("webhook: the token is encrypted and never comes back, the test reaches the
   // последняя проверка запомнена и видна после возвращения в раздел
   await nav("Автоматизация");
   await nav("Интеграции");
-  await expect(card("Веб-хук (REST)").getByText("Последняя проверка", { exact: false })).toContainText(
-    "Сервер принял сообщение",
-  );
+  await expect(
+    card("Веб-хук (REST)").getByText("Последняя проверка", { exact: false }),
+  ).toContainText("Сервер принял сообщение");
 
   // на диске токена нет, окно его получить не может
   const raw = fs.readFileSync(file(), "utf8");
@@ -142,7 +188,9 @@ test("webhook: the token is encrypted and never comes back, the test reaches the
   expect(JSON.stringify(list)).not.toContain(SECRET);
   expect(list.items.find((i) => i.id === "webhook")?.secret).toBe(true);
 
-  await hook.getByRole("button", { name: "Удалить токен: Веб-хук (REST)" }).click();
+  await hook
+    .getByRole("button", { name: "Удалить токен: Веб-хук (REST)" })
+    .click();
   await expect(hook.getByText("Токен не задан").first()).toBeVisible();
 });
 
@@ -150,7 +198,9 @@ test("webhook: an insecure address is refused with a clear message", async () =>
   await nav("Интеграции");
   const hook = card("Веб-хук (REST)");
   await hook.getByLabel("Адрес (URL)").fill("http://example.com/hook");
-  await hook.getByRole("button", { name: "Сохранить настройки: Веб-хук (REST)" }).click();
+  await hook
+    .getByRole("button", { name: "Сохранить настройки: Веб-хук (REST)" })
+    .click();
   await expect(hook.getByRole("alert")).toContainText("https://");
   // пока настройки не сохранены, проверку связи запустить нельзя
   await expect(
@@ -163,16 +213,26 @@ test("telegram: wrong token format is explained, the message goes to the right c
   await nav("Интеграции");
   const tg = card("Telegram-уведомления");
   await tg.getByLabel("Токен бота").fill("не токен");
-  await tg.getByRole("button", { name: "Сохранить токен: Telegram-уведомления" }).click();
+  await tg
+    .getByRole("button", { name: "Сохранить токен: Telegram-уведомления" })
+    .click();
   await expect(tg.getByRole("alert")).toContainText("BotFather");
   await tg.getByLabel("Токен бота").fill(TOKEN);
-  await tg.getByRole("button", { name: "Сохранить токен: Telegram-уведомления" }).click();
-  await expect(tg.getByText("Токен сохранён", { exact: false }).first()).toBeVisible();
+  await tg
+    .getByRole("button", { name: "Сохранить токен: Telegram-уведомления" })
+    .click();
+  await expect(
+    tg.getByText("Токен сохранён", { exact: false }).first(),
+  ).toBeVisible();
   await tg.getByLabel("Идентификатор чата").fill("42");
-  await tg.getByRole("button", { name: "Сохранить настройки: Telegram-уведомления" }).click();
+  await tg
+    .getByRole("button", { name: "Сохранить настройки: Telegram-уведомления" })
+    .click();
   await expect(tg.getByText("Настройки сохранены")).toBeVisible();
 
-  await tg.getByRole("button", { name: "Отправить тест: Telegram-уведомления" }).click();
+  await tg
+    .getByRole("button", { name: "Отправить тест: Telegram-уведомления" })
+    .click();
   await expect(tg.getByText("Сообщение отправлено в Telegram")).toBeVisible();
   expect(seen).toHaveLength(1);
   expect(seen[0].url).toBe(`/bot${TOKEN}/sendMessage`);
@@ -191,7 +251,12 @@ test("a workflow step sends a message and important notifications are mirrored t
   await call("integrationSave", {
     id: "webhook",
     enabled: true,
-    config: { url: `${base}/hook`, headerName: "Authorization", mirror: false, minLevel: "warn" },
+    config: {
+      url: `${base}/hook`,
+      headerName: "Authorization",
+      mirror: false,
+      minLevel: "warn",
+    },
   });
 
   await nav("Автоматизация");
@@ -199,21 +264,30 @@ test("a workflow step sends a message and important notifications are mirrored t
   const editor = page.getByRole("dialog", { name: "Новый сценарий" });
   await editor.getByLabel("Название", { exact: true }).fill("Отправка");
   await editor.getByLabel("Добавить шаг").selectOption("send");
-  const step = editor.getByRole("group", { name: "1. Отправить во внешний сервис" });
+  const step = editor.getByRole("group", {
+    name: "1. Отправить во внешний сервис",
+  });
   await step.getByLabel("Куда отправить").selectOption("webhook");
-  await step.getByLabel("Текст уведомления").fill("Привет из сценария {workflow}");
+  await step
+    .getByLabel("Текст уведомления")
+    .fill("Привет из сценария {workflow}");
   await editor.getByLabel("Добавить шаг").selectOption("notify");
   const note = editor.getByRole("group", { name: "2. Уведомление" });
   await note.getByLabel("Текст уведомления").fill("Важное событие");
   await note.getByLabel("Важность").selectOption("warn");
   await editor.getByRole("button", { name: "Сохранить сценарий" }).click();
   await page.getByRole("button", { name: "Запустить: Отправка" }).click();
-  await expect(page.getByRole("row", { name: /Отправка/ })).toContainText("выполнен", {
-    timeout: 20_000,
-  });
+  await expect(page.getByRole("row", { name: /Отправка/ })).toContainText(
+    "выполнен",
+    {
+      timeout: 20_000,
+    },
+  );
 
   await expect
-    .poll(() => seen.filter((s) => s.url === "/hook").length, { timeout: 15_000 })
+    .poll(() => seen.filter((s) => s.url === "/hook").length, {
+      timeout: 15_000,
+    })
     .toBe(1);
   const hook = seen.find((s) => s.url === "/hook")!;
   expect(JSON.parse(hook.body)).toMatchObject({
@@ -240,24 +314,37 @@ test("integrations: a failing service is reported in the journal and the program
   await call("integrationSave", {
     id: "webhook",
     enabled: true,
-    config: { url: "http://127.0.0.1:9/hook", headerName: "Authorization", mirror: false, minLevel: "warn" },
+    config: {
+      url: "http://127.0.0.1:9/hook",
+      headerName: "Authorization",
+      mirror: false,
+      minLevel: "warn",
+    },
   });
   await nav("Автоматизация");
   await page.getByRole("button", { name: "Создать сценарий" }).click();
   const editor = page.getByRole("dialog", { name: "Новый сценарий" });
-  await editor.getByLabel("Название", { exact: true }).fill("Недоступный сервис");
+  await editor
+    .getByLabel("Название", { exact: true })
+    .fill("Недоступный сервис");
   await editor.getByLabel("Добавить шаг").selectOption("send");
-  const send = editor.getByRole("group", { name: "1. Отправить во внешний сервис" });
+  const send = editor.getByRole("group", {
+    name: "1. Отправить во внешний сервис",
+  });
   await send.getByLabel("Куда отправить").selectOption("webhook");
   await send.getByLabel("Текст уведомления").fill("Тест");
   await editor.getByRole("button", { name: "Сохранить сценарий" }).click();
-  await page.getByRole("button", { name: "Запустить: Недоступный сервис" }).click();
+  await page
+    .getByRole("button", { name: "Запустить: Недоступный сервис" })
+    .click();
   const row = page.getByRole("row", { name: /Недоступный сервис/ });
   await expect(row).toContainText("ошибка", { timeout: 20_000 });
-  await row.getByRole("button", { name: "Подробнее: Недоступный сервис" }).click();
-  await expect(page.getByRole("dialog", { name: "Недоступный сервис" })).toContainText(
-    "Не удалось связаться с сервером",
-  );
+  await row
+    .getByRole("button", { name: "Подробнее: Недоступный сервис" })
+    .click();
+  await expect(
+    page.getByRole("dialog", { name: "Недоступный сервис" }),
+  ).toContainText("Не удалось связаться с сервером");
 });
 
 test("integrations speak English", async () => {
@@ -274,29 +361,49 @@ test("integrations speak English", async () => {
   ).toBeVisible();
   await expect(card("Telegram notifications")).toBeVisible();
   await expect(card("Webhook (REST)")).toBeVisible();
-  await expect(page.getByText("Other systems: how to connect today")).toBeVisible();
   await expect(
-    card("Webhook (REST)").getByRole("button", { name: "Send a test: Webhook (REST)" }),
+    page.getByText("Other systems: how to connect today"),
+  ).toBeVisible();
+  await expect(
+    card("Webhook (REST)").getByRole("button", {
+      name: "Send a test: Webhook (REST)",
+    }),
   ).toBeVisible();
 });
 
 test("model: a key is stored encrypted, a test reaches the server, the assistant uses it only when asked", async () => {
   const key = "sk-test-key-123456";
   await nav("Интеграции");
-  const card = page.getByRole("region", { name: "Внешняя модель для помощника" });
-  await card.getByLabel("Адрес сервера (до /chat/completions)").fill(`${base}/v1`);
-  await card.getByLabel("Имя модели").fill("test-model");
-  await card.getByLabel("Ключ API (для сервера на этом компьютере не нужен)").fill(key);
+  const card = page.getByRole("region", {
+    name: "Внешняя модель для помощника",
+  });
   await card
-    .getByRole("button", { name: "Сохранить токен: Внешняя модель для помощника" })
+    .getByLabel("Адрес сервера (до /chat/completions)")
+    .fill(`${base}/v1`);
+  await card.getByLabel("Имя модели").fill("test-model");
+  await card
+    .getByLabel("Ключ API (для сервера на этом компьютере не нужен)")
+    .fill(key);
+  await card
+    .getByRole("button", {
+      name: "Сохранить токен: Внешняя модель для помощника",
+    })
     .click();
-  await expect(card.getByText("Токен сохранён", { exact: false }).first()).toBeVisible();
+  await expect(
+    card.getByText("Токен сохранён", { exact: false }).first(),
+  ).toBeVisible();
   await card.getByLabel("Включить").check();
   await card
-    .getByRole("button", { name: "Сохранить настройки: Внешняя модель для помощника" })
+    .getByRole("button", {
+      name: "Сохранить настройки: Внешняя модель для помощника",
+    })
     .click();
   await expect(card.getByText("Настройки сохранены")).toBeVisible();
-  await card.getByRole("button", { name: "Отправить тест: Внешняя модель для помощника" }).click();
+  await card
+    .getByRole("button", {
+      name: "Отправить тест: Внешняя модель для помощника",
+    })
+    .click();
   await expect(card.getByText("Модель ответила")).toBeVisible();
   expect(seen).toHaveLength(1);
   expect(seen[0].url).toBe("/v1/chat/completions");
@@ -304,7 +411,9 @@ test("model: a key is stored encrypted, a test reaches the server, the assistant
   expect(fs.readFileSync(file(), "utf8")).not.toContain(key);
   expect(JSON.stringify(await call("integrations", {}))).not.toContain(key);
   // у модели нет настроек «дублировать уведомления»
-  await expect(card.getByLabel("Дублировать уведомления автоматизации")).toHaveCount(0);
+  await expect(
+    card.getByLabel("Дублировать уведомления автоматизации"),
+  ).toHaveCount(0);
 
   // страница помощника: переключатель появился, без него запрос модели не уходит
   seen.length = 0;
@@ -312,29 +421,97 @@ test("model: a key is stored encrypted, a test reaches the server, the assistant
   await nav("AI-помощник");
   await page.getByLabel("Что нужно сделать").fill("Покажи что-нибудь ненужное");
   await page.getByRole("button", { name: "Составить план" }).click();
-  await expect(page.getByRole("heading", { name: "Запрос не понят" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Запрос не понят" }),
+  ).toBeVisible();
   expect(seen).toHaveLength(0);
   await page.getByLabel("Разобрать запрос внешней моделью").check();
   await page.getByRole("button", { name: "Составить план" }).click();
   const plan = page.getByRole("region", { name: "План", exact: true });
-  await expect(plan.getByRole("heading", { name: "Товары с малым остатком" })).toBeVisible();
+  await expect(
+    plan.getByRole("heading", { name: "Товары с малым остатком" }),
+  ).toBeVisible();
   await expect(plan.getByText("Разобрано внешней моделью")).toBeVisible();
   // на сервер ушёл только текст запроса
   expect(seen).toHaveLength(1);
-  const body = JSON.parse(seen[0].body) as { messages: { role: string; content: string }[] };
-  expect(body.messages[1]).toEqual({ role: "user", content: "Покажи что-нибудь ненужное" });
+  const body = JSON.parse(seen[0].body) as {
+    messages: { role: string; content: string }[];
+  };
+  expect(body.messages[1]).toEqual({
+    role: "user",
+    content: "Покажи что-нибудь ненужное",
+  });
   expect(JSON.stringify(body)).not.toContain(key);
 
   // сервер недоступен: запрос всё равно разобран локальными правилами, причина показана
   modelStatus = 500;
   await page.getByLabel("Что нужно сделать").fill("Остатки меньше пяти");
   await page.getByRole("button", { name: "Составить план" }).click();
-  await expect(plan.getByText("Внешняя модель недоступна", { exact: false })).toBeVisible();
+  await expect(
+    plan.getByText("Внешняя модель недоступна", { exact: false }),
+  ).toBeVisible();
   await expect(plan.getByText("Разобрано локальными правилами")).toBeVisible();
 });
 
 test("model: without a connected model the assistant says where to add one", async () => {
   await nav("AI-помощник");
-  await expect(page.getByText("Внешняя модель не подключена", { exact: false })).toBeVisible();
-  await expect(page.getByLabel("Разобрать запрос внешней моделью")).toHaveCount(0);
+  await expect(
+    page.getByText("Внешняя модель не подключена", { exact: false }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Разобрать запрос внешней моделью")).toHaveCount(
+    0,
+  );
+});
+
+test("Telegram incoming commands reach real core reports and inline buttons through a local API", async () => {
+  await call("integrationSecretSet", { id: "telegram", value: TOKEN });
+  await call("integrationSave", {
+    id: "telegram",
+    enabled: true,
+    config: { chatId: "1234", mirror: false, minLevel: "warn" },
+  });
+  await nav("Интеграции");
+  const telegram = card("Telegram-уведомления");
+  await telegram
+    .getByLabel("Принимать команды Telegram", { exact: true })
+    .check();
+  await telegram
+    .getByRole("button", {
+      name: "Сохранить настройки: Telegram-уведомления",
+      exact: true,
+    })
+    .click();
+  await expect(
+    telegram.getByText("Настройки сохранены", { exact: true }),
+  ).toBeVisible();
+  inbound = [
+    { update_id: 1, message: { chat: { id: 999 }, text: "/report" } },
+    { update_id: 2, message: { chat: { id: 1234 }, text: "/report" } },
+    {
+      update_id: 3,
+      callback_query: {
+        id: "callback-1",
+        message: { chat: { id: 1234 } },
+        data: "sf:orders",
+      },
+    },
+  ];
+  await expect
+    .poll(() => seen.filter((r) => r.url?.endsWith("/sendMessage")).length, {
+      timeout: 15000,
+    })
+    .toBe(2);
+  const messages = seen
+    .filter((r) => r.url?.endsWith("/sendMessage"))
+    .map((r) => JSON.parse(r.body));
+  expect(messages.every((m) => m.chat_id === "1234")).toBe(true);
+  expect(messages[0].text).toContain("Сводка продаж за всё время");
+  expect(messages[1].text).toContain("Открытых заказов нет");
+  expect(messages[0].reply_markup.inline_keyboard[0][0].callback_data).toBe(
+    "sf:report",
+  );
+  await expect
+    .poll(() => seen.some((r) => r.url?.endsWith("/answerCallbackQuery")))
+    .toBe(true);
+  expect(fs.readFileSync(file(), "utf8")).not.toContain(TOKEN);
 });

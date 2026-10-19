@@ -340,10 +340,20 @@ export class Analysis {
       lastSale: string | null;
       lastMovement: string | null;
     }>(
-      `SELECT p.id product,p.sku,p.name,COALESCE(p.category,'') category,b.qty,b.value,
-        (SELECT MAX(d.created) FROM lines l JOIN documents d ON d.id=l.document WHERE l.product=p.id AND d.kind='sale' AND (? IS NULL OR d.store=?)) lastSale,
-        (SELECT MAX(d.created) FROM movements m JOIN documents d ON d.id=m.document WHERE m.product=p.id AND (? IS NULL OR m.store=?)) lastMovement
-       FROM products p JOIN (SELECT product,SUM(qty) qty,SUM(value) value FROM balances WHERE (? IS NULL OR store=?) GROUP BY product) b ON b.product=p.id
+      // Последние даты считаются одним проходом по строкам и движениям, а не подзапросом на каждый товар:
+      // у движений нет индекса по одному товару, и подзапросы на базе в 5 000 товаров и 30 000 продаж
+      // занимали около минуты.
+      `WITH last_sale AS (
+         SELECT l.product product,MAX(d.created) at FROM lines l JOIN documents d ON d.id=l.document
+         WHERE d.kind='sale' AND (? IS NULL OR d.store=?) GROUP BY l.product),
+       last_move AS (
+         SELECT m.product product,MAX(d.created) at FROM movements m JOIN documents d ON d.id=m.document
+         WHERE (? IS NULL OR m.store=?) GROUP BY m.product)
+       SELECT p.id product,p.sku,p.name,COALESCE(p.category,'') category,b.qty,b.value,s.at lastSale,v.at lastMovement
+       FROM products p
+       JOIN (SELECT product,SUM(qty) qty,SUM(value) value FROM balances WHERE (? IS NULL OR store=?) GROUP BY product) b ON b.product=p.id
+       LEFT JOIN last_sale s ON s.product=p.id
+       LEFT JOIN last_move v ON v.product=p.id
        WHERE b.qty>0`,
       store,
       store,
@@ -533,7 +543,7 @@ export class Analysis {
       profitByCategory,
       priceMoves,
       purchases: this.db.all(
-        `SELECT substr(po.created,1,7) month,s.name supplier,SUM((pl.price*pl.qty+500)/1000) ordered,SUM((pl.price*pl.received+500)/1000) received,COUNT(DISTINCT po.id) orders FROM purchase_orders po JOIN purchase_lines pl ON pl.purchase=po.id JOIN suppliers s ON s.id=po.supplier WHERE po.status NOT IN ('draft','cancelled') AND (? IS NULL OR po.store=?) AND po.created>=? AND po.created<=? GROUP BY month,po.supplier ORDER BY month DESC,ordered DESC`,
+        `SELECT strftime('%Y-%m',po.created,'localtime') month,s.name supplier,SUM((pl.price*pl.qty+500)/1000) ordered,SUM((pl.price*pl.received+500)/1000) received,COUNT(DISTINCT po.id) orders FROM purchase_orders po JOIN purchase_lines pl ON pl.purchase=po.id JOIN suppliers s ON s.id=po.supplier WHERE po.status NOT IN ('draft','cancelled') AND (? IS NULL OR po.store=?) AND po.created>=? AND po.created<=? GROUP BY month,po.supplier ORDER BY month DESC,ordered DESC`,
         store,
         store,
         p.from ?? "0000",

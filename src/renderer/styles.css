@@ -310,6 +310,12 @@ main {
   font-size: 11px;
   padding: 7px 10px;
 }
+.period button[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--accent, #205e58);
+  font-weight: 700;
+}
 .period label {
   color: var(--muted);
   font-size: 11px;
@@ -1796,3 +1802,17 @@ details > summary {
   padding: 0;
   border: 0;
 }
+/* Trading workbook workspace: bounded previews and responsive controls. */
+dialog:has(.trade-workspace) { width: min(1280px, 96vw); max-width: 96vw; }
+.trade-workspace { min-width: 0; }
+.trade-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: end; margin: 16px 0; }
+.trade-grid input, .trade-grid select { width: 100%; min-width: 0; }
+.trade-preview { max-height: 380px; overflow: auto; }
+.trade-workspace fieldset .inline-check { display: flex; margin: 8px 0; overflow-wrap: anywhere; }
+.trade-workspace .table-wrap td { max-width: 340px; overflow-wrap: anywhere; }
+.trade-workspace .rule-cond { flex-wrap: wrap; }
+@media (max-width: 600px) { .trade-grid { grid-template-columns: 1fr; } .trade-workspace .toolbar { flex-wrap: wrap; } }
+
+fieldset.trade-workspace { border: 0; padding: 0; margin: 0; min-width: 0; }
+.formula-result { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.formula-fields { border: 0; padding: 0; margin: 0; min-width: 0; }

@@ -61,6 +61,7 @@ import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
 import { LotsPanel } from "./Lots";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
+import { BALANCE_ROWS_LIMIT } from "../shared/limits";
 import { scaled } from "../core/numbers";
 
 const nav = [
@@ -83,6 +84,17 @@ const nav = [
   ["assistant", Sparkles],
   ["settings", Settings],
 ] as const;
+/**
+ * Ctrl+<буква> независимо от раскладки: на русской и украинской раскладке клавиша F выдаёт «а», поэтому при
+ * нелатинском символе берётся положение клавиши (event.code), а на латинских раскладках — сам символ.
+ */
+function shortcut(event: KeyboardEvent, letter: "f" | "r") {
+  if (!event.ctrlKey && !event.metaKey) return false;
+  const pressed = /^[a-z]$/i.test(event.key)
+    ? event.key.toLowerCase()
+    : event.code.replace(/^Key/, "").toLowerCase();
+  return pressed === letter;
+}
 export function App() {
   const [progress, setProgress] = useState<{
     phase: string;
@@ -102,6 +114,9 @@ export function App() {
   const [sort, setSort] = useState("name");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const [selectedPeriod, setSelectedPeriod] = useState<string | number | null>("all");
+  const [sessionError, setSessionError] = useState("");
+  const [sessionRetry, setSessionRetry] = useState(0);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -128,11 +143,12 @@ export function App() {
     user: null,
   });
   useEffect(() => {
+    setSessionError("");
     void window.storeflow
       .call<SessionInfo>("session", {})
       .then((s) => setSession({ ready: true, ...s }))
-      .catch(() => setSession({ ready: true, protected: false, user: null }));
-  }, []);
+      .catch(e => setSessionError(e instanceof Error ? e.message : String(e)));
+  }, [sessionRetry]);
   const locked = session.ready && session.protected && !session.user;
   const [selected, setSelected] = useState<string[]>([]);
   const [notification, setNotification] = useState(false);
@@ -229,15 +245,16 @@ export function App() {
   );
   const demo = data?.demo;
   useEffect(() => {
+    if (locked || !session.ready) return;
     let live = true;
     void window.storeflow
       .call<AutomationStatus>("automationStatus", {})
       .then((status) => live && setAutomation(status))
-      .catch(() => {});
+      .catch(e => { if (live && !locked && session.ready) setError(e instanceof Error ? e.message : String(e)); });
     return () => {
       live = false;
     };
-  }, [automationTick, demo]);
+  }, [automationTick, demo, locked, session.ready]);
   // Фоновые запросы аналитики идут параллельно с действиями пользователя: «занято» держим счётчиком,
   // а ход длительной операции (импорт) не сбрасываем из-за чужого быстрого запроса.
   const pending = useRef(0);
@@ -275,6 +292,7 @@ export function App() {
       autoBackup: data?.settings.autoBackup ?? "off",
       csvDelimiter: data?.settings.csvDelimiter,
       csvEncoding: data?.settings.csvEncoding,
+      csvDecimal: data?.settings.csvDecimal,
       ...patch,
     });
   }
@@ -291,7 +309,25 @@ export function App() {
     setNotification(false);
     safe(() => refresh());
   };
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      // Удержание клавиши (event.repeat) и ввод через IME не должны повторять обновление данных.
+      if (event.repeat || event.isComposing) return;
+      if (locked || !session.ready || modal || confirmation || event.altKey) return;
+      if (shortcut(event, "f")) {
+        const search = document.querySelector<HTMLInputElement>('input[type="search"]');
+        if (search) { event.preventDefault(); search.focus(); search.select(); }
+      }
+      if (shortcut(event, "r")) {
+        event.preventDefault();
+        void refreshLatest().catch(e => setError(String(e)));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [locked, session.ready, modal, confirmation, refreshLatest]);
   function preset(n: number | "month" | "today" | "yesterday" | "all") {
+    setSelectedPeriod(n);
     if (n === "all") {
       setFrom("");
       setTo("");
@@ -311,7 +347,8 @@ export function App() {
     return (
       <div className="boot">
         <h1>StoreFlow</h1>
-        <p>{t("loading")}</p>
+        <p role={sessionError ? "alert" : "status"}>{sessionError || t("loading")}</p>
+        {sessionError && <button onClick={() => setSessionRetry(n => n + 1)}>{t("retryLoad")}</button>}
       </div>
     );
   if (locked)
@@ -585,6 +622,11 @@ export function App() {
               ])}
             />
           </section>
+          {data.balances.length >= BALANCE_ROWS_LIMIT && (
+            <p className="footnote" role="status">
+              {t("stockTruncated").replace("{n}", String(BALANCE_ROWS_LIMIT))}
+            </p>
+          )}
           <section className="panel">
             <h2>{t("transfers")}</h2>
             <Table
@@ -839,6 +881,18 @@ export function App() {
                   <option value="windows-1251">{t("cp1251")}</option>
                 </select>
               </Field>
+              <Field label={t("csvDecimalSetting")}>
+                <select
+                  value={data.settings.csvDecimal ?? "auto"}
+                  onChange={(e) =>
+                    safe(() => changeSettings({ csvDecimal: e.target.value }))
+                  }
+                >
+                  <option value="auto">{t("decimalAuto")}</option>
+                  <option value="comma">{t("comma")}</option>
+                  <option value="dot">{t("decimalDot")}</option>
+                </select>
+              </Field>
             </div>
           </section>
           <section className="panel">
@@ -1064,6 +1118,7 @@ export function App() {
                 <Search size={18} />
                 <input
                   aria-label={t("search")}
+                    type="search"
                   placeholder={t("search")}
                   value={search}
                   onChange={(e) => {
@@ -1095,20 +1150,20 @@ export function App() {
               section,
             ) && (
               <div className="period">
-                <button onClick={() => preset("all")}>{t("allTime")}</button>
-                <button onClick={() => preset("today")}>{t("today")}</button>
-                <button onClick={() => preset("yesterday")}>
+                <button aria-pressed={selectedPeriod === "all"} onClick={() => preset("all")}>{t("allTime")}</button>
+                <button aria-pressed={selectedPeriod === "today"} onClick={() => preset("today")}>{t("periodToday")}</button>
+                <button aria-pressed={selectedPeriod === "yesterday"} onClick={() => preset("yesterday")}>
                   {t("yesterday")}
                 </button>
-                <button onClick={() => preset(7)}>{t("days7")}</button>
-                <button onClick={() => preset(30)}>{t("days30")}</button>
-                <button onClick={() => preset("month")}>{t("month")}</button>
+                <button aria-pressed={selectedPeriod === 7} onClick={() => preset(7)}>{t("days7")}</button>
+                <button aria-pressed={selectedPeriod === 30} onClick={() => preset(30)}>{t("days30")}</button>
+                <button aria-pressed={selectedPeriod === "month"} onClick={() => preset("month")}>{t("month")}</button>
                 <label>
                   {t("from")}{" "}
                   <input
                     type="date"
                     value={from}
-                    onChange={(e) => setFrom(e.target.value)}
+                    onChange={(e) => { setSelectedPeriod(null); setFrom(e.target.value); }}
                   />
                 </label>
                 <label>
@@ -1116,7 +1171,7 @@ export function App() {
                   <input
                     type="date"
                     value={to}
-                    onChange={(e) => setTo(e.target.value)}
+                    onChange={(e) => { setSelectedPeriod(null); setTo(e.target.value); }}
                   />
                 </label>
               </div>

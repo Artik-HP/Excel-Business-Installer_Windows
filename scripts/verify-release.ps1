@@ -27,10 +27,13 @@ param(
   [Parameter(Mandatory = $true)][string]$BuildDir,
   [string]$Msi = '',
   [string]$Baseline = '',
-  [string]$Version = '0.2.0',
+  [string]$Version = '',
   [string]$ShotDir = ''
 )
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($Version)) {
+  $Version = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\package.json') -Raw | ConvertFrom-Json).version
+}
 $gui = Join-Path $PSScriptRoot 'installer-gui-test.ps1'
 $smoke = Join-Path $PSScriptRoot 'smoke.mjs'
 $setup = Join-Path $BuildDir "StoreFlow-Setup-$Version.exe"

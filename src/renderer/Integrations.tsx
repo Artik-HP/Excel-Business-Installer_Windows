@@ -218,6 +218,19 @@ function IntegrationCard({
         </div>
       )}
 
+      {kind === "telegram" && (
+        <>
+          <label className="inline-check">
+            <input
+              type="checkbox"
+              checked={Boolean((config as TelegramConfig).receiveCommands)}
+              onChange={(e) => patch({ receiveCommands: e.target.checked })}
+            />
+            {t("tgCommands")}
+          </label>
+          <p className="footnote">{t("tgCommandsHint")}</p>
+        </>
+      )}
       <div className="ig-secret">
         {field(
           t(
@@ -306,7 +319,13 @@ function IntegrationCard({
         </p>
       )}
       <p className="footnote">
-        {t(kind === "llm" ? "igPrivacyModel" : "igPrivacy")}
+        {t(
+          kind === "llm"
+            ? "igPrivacyModel"
+            : kind === "telegram" && (config as TelegramConfig).receiveCommands
+              ? "tgPrivacy"
+              : "igPrivacy",
+        )}
       </p>
     </section>
   );

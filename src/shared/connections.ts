@@ -54,6 +54,7 @@ export const connectionActions = {
   connectionAuthorize: z.object(ref),
   connectionDisconnect: z.object(ref),
   connectionInspect: z.object(remote),
+  connectionChanges: z.object(remote),
   connectionDownload: z.object(remote),
   connectionUpload: z.object({ ...remote, confirm: z.literal(true) }),
 };

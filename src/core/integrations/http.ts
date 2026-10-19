@@ -43,6 +43,7 @@ export async function httpPost(
   headers: Record<string, string>,
   body: string,
   timeoutMs = TIMEOUT_MS,
+  maxBytes = MAX_BYTES,
 ): Promise<HttpResult> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -54,7 +55,7 @@ export async function httpPost(
       signal: controller.signal,
       redirect: "manual",
     });
-    return { status: res.status, text: await readLimited(res, MAX_BYTES) };
+    return { status: res.status, text: await readLimited(res, maxBytes) };
   } catch (e) {
     throw new HttpError(controller.signal.aborted ? "timeout" : "network", e);
   } finally {

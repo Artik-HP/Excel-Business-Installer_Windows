@@ -5,5 +5,5 @@ export const brand = {
   appId: "com.storeflow.business",
   icon: "assets/icon.ico",
   logo: "SF",
-  version: "0.3.0",
+  version: "0.4.2",
 };

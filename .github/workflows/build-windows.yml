@@ -28,6 +28,20 @@ jobs:
         run: npm run build:win
       - name: Verify packaged files (asar contents, version, bundled documents)
         run: node scripts/verify-package.mjs release
+      - name: Packaged Electron tests
+        shell: pwsh
+        run: |
+          $env:STOREFLOW_PACKAGED_EXE = Join-Path $PWD 'release\win-unpacked\StoreFlow Business Manager.exe'
+          $env:PLAYWRIGHT_JSON_OUTPUT_NAME = 'playwright-report/packaged.json'
+          npx playwright test --reporter=list,json
+      - name: Build MSI with standard WiX validation
+        run: node scripts/audit-msi.cjs "${{ github.workspace }}\release-msi"
+      - name: NSIS and MSI install, upgrade, shortcuts and uninstall (disposable runner)
+        shell: pwsh
+        run: |
+          $msi = Get-ChildItem -LiteralPath release-msi -Filter '*.msi' | Select-Object -First 1
+          if (-not $msi) { throw 'MSI artifact missing' }
+          .\scripts\verify-release.ps1 -BuildDir "$PWD\release" -Msi $msi.FullName -ShotDir "$PWD\installer-evidence"
       - name: SHA-256
         shell: pwsh
         run: Get-FileHash release\*.exe -Algorithm SHA256 | Format-Table -AutoSize
@@ -37,6 +51,7 @@ jobs:
           path: |
             release/*.exe
             release/*.blockmap
+            release-msi/*.msi
           if-no-files-found: error
       # Диагностика сохраняется и при сбое: без неё красный запуск нечем разбирать.
       - name: Upload diagnostics
@@ -49,4 +64,6 @@ jobs:
             playwright-report/
             release/builder-debug.yml
             release/latest.yml
+            release-msi/builder-debug.yml
+            installer-evidence/
           if-no-files-found: ignore

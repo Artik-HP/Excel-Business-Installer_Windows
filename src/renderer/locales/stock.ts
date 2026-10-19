@@ -5,6 +5,8 @@ const ru = {
   stReserved: "В резерве",
   stAvailable: "Доступно",
   stIncoming: "В пути",
+  stockTruncated:
+    "Показаны первые {n} строк. Уточните поиск или выберите точку; полный список даёт кнопка «Экспорт».",
   stReserve: "Зарезервировать",
   stReservationsHint:
     "Резерв откладывает товар для покупателя: он остаётся на складе, но недоступен для продажи, списания и перемещения.",
@@ -77,6 +79,8 @@ const uk: Record<keyof typeof ru, string> = {
   stReserved: "У резерві",
   stAvailable: "Доступно",
   stIncoming: "У дорозі",
+  stockTruncated:
+    "Показано перші {n} рядків. Уточніть пошук або виберіть точку; повний список дає кнопка «Експорт».",
   stReserve: "Зарезервувати",
   stReservationsHint:
     "Резерв відкладає товар для покупця: він залишається на складі, але недоступний для продажу, списання та переміщення.",
@@ -149,6 +153,8 @@ const en: Record<keyof typeof ru, string> = {
   stReserved: "Reserved",
   stAvailable: "Available",
   stIncoming: "In transit",
+  stockTruncated:
+    "Showing the first {n} rows. Narrow the search or pick a store; the Export button gives the full list.",
   stReserve: "Reserve",
   stReservationsHint:
     "A reservation sets goods aside for a customer: they stay in stock but cannot be sold, written off or transferred.",

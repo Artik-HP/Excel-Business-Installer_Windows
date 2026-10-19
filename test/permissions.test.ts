@@ -42,7 +42,7 @@ describe("Every action has exactly one owner", () => {
   });
   it("keeps public actions to the bare minimum", () => {
     expect([...publicActions].sort()).toEqual(["login", "logout", "session", "userRecover"]);
-    expect([...internalActions]).toEqual(["authAudit"]);
+    expect([...internalActions]).toEqual(["telegramRead", "authAudit"]);
   });
 });
 

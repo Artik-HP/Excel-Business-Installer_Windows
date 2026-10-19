@@ -4,6 +4,7 @@ import * as XLSX from "xlsx";
 import type { ExcelSheet } from "../../shared/contracts.js";
 import { LIMITS, buildSheet } from "./sheet.js";
 import { inspectZip } from "./xlsx.js";
+import { nativeDate, rememberCellValues, type NativeCell } from "./cell-values.js";
 
 /** BIFF/XLSB are parsed with SheetJS; cached values only, macros are never executed. */
 export async function readLegacy(
@@ -48,16 +49,32 @@ export async function readLegacy(
       sheet["!fullref"] ?? sheet["!ref"] ?? "A1",
     );
     if (
+      range.s.r < 0 || range.s.c < 0 ||
       range.e.r > LIMITS.maxXlsxRows + 30 ||
       range.e.c >= LIMITS.maxXlsxColumns
     )
       throw new Error(
         "XLS/XLSB: лимит редактора — 50 000 строк и 100 столбцов",
       );
+    // Merge metadata is independent of !ref, including in XLSB. Never expand a
+    // merge into one Map entry per declared row: malformed endpoints can be huge.
+    const merges = [...(sheet["!merges"] ?? [])];
+    for (const merge of merges) {
+      if (cancelled()) throw new Error("Операция отменена");
+      const coordinates = [merge.s.r, merge.s.c, merge.e.r, merge.e.c];
+      if (coordinates.some((n) => !Number.isSafeInteger(n) || n < 0) ||
+          merge.s.r > merge.e.r || merge.s.c > merge.e.c ||
+          merge.e.r > LIMITS.maxXlsxRows + 30 || merge.e.c >= LIMITS.maxXlsxColumns)
+        throw new Error("XLS/XLSB: недопустимый диапазон объединённых ячеек (лимит 50 000 строк и 100 столбцов)");
+    }
+    merges.sort((a, b) => a.s.r - b.s.r);
     const matrix: string[][] = [];
+    const values = new Map<number, NativeCell[]>();
     const problems = new Map<number, string>();
     for (let r = 0; r <= range.e.r; r++) {
+      if (cancelled()) throw new Error("Операция отменена");
       const row: string[] = [];
+      const typed: NativeCell[] = [];
       for (let c = 0; c <= range.e.c; c++) {
         const cell = sheet[XLSX.utils.encode_cell({ r, c })] as
           XLSX.CellObject | undefined;
@@ -72,17 +89,25 @@ export async function readLegacy(
               ? ""
               : String(cell.v),
         );
+        typed.push(
+          cell?.v instanceof Date
+            ? nativeDate(cell.v, typeof cell.z === "string" ? cell.z : undefined)
+            : typeof cell?.v === "number" || typeof cell?.v === "boolean"
+              ? cell.v
+              : row[c],
+        );
       }
       matrix.push(row);
+      values.set(r + 1, typed);
     }
-    for (const merge of sheet["!merges"] ?? [])
-      for (let r = merge.s.r; r <= merge.e.r; r++)
-        problems.set(
-          r,
-          "Объединённые ячейки данных требуют разделения в исходной книге",
-        );
-    return buildSheet(name, matrix, [], (r) => {
+    let mergeIndex = 0;
+    const result = buildSheet(name, matrix, [], (r) => {
       if (problems.has(r)) throw new Error(problems.get(r));
+      while (mergeIndex < merges.length && merges[mergeIndex].e.r < r) mergeIndex++;
+      if (mergeIndex < merges.length && merges[mergeIndex].s.r <= r)
+        throw new Error("Объединённые ячейки данных требуют разделения в исходной книге");
     });
+    rememberCellValues(result, values);
+    return result;
   });
 }

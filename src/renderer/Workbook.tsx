@@ -16,7 +16,7 @@ export function Workbook({
 }: {
   preview: Preview;
   sheet: string;
-  change: (p: Preview) => void;
+  change: (p: Preview, nextSheet?: string) => void;
   close: () => void;
 }) {
   const { t, act, busy } = useUI();
@@ -29,6 +29,17 @@ export function Workbook({
   const [percent, setPercent] = useState("0");
   const [key, setKey] = useState("");
   const [error, setError] = useState("");
+  const [rangeRow, setRangeRow] = useState(1);
+  const [rangeColumn, setRangeColumn] = useState(0);
+  const [rangeText, setRangeText] = useState("");
+  const [sheetName, setSheetName] = useState("");
+  const sheetIndex = preview.sheets.findIndex(s => s.name === sheet);
+  const manageSheet = (operation: "rename" | "duplicate" | "move", position?: number) => run(async () => {
+    const p = await act<Preview>("excelSheet", { token: preview.token, sheet, operation, name: operation === "move" ? undefined : sheetName, position });
+    change(p, operation === "move" ? sheet : sheetName.trim());
+    setSheetName("");
+    setOffset(0);
+  });
   async function load(nextOffset = offset) {
     setGrid(
       await act<Grid>("excelRows", {
@@ -40,6 +51,8 @@ export function Workbook({
   }
   useEffect(() => {
     let valid = true;
+    setGrid(null);
+    setError("");
     void window.storeflow
       .call<Grid>("excelRows", { token: preview.token, sheet, offset })
       .then((value) => {
@@ -64,6 +77,19 @@ export function Workbook({
       )}
       {grid && (
         <>
+          <h2>{t("wbSheets")}</h2>
+          <div className="toolbar">
+            <select aria-label={t("sheet")} value={sheet} onChange={e => { change(preview, e.target.value); setOffset(0); }}>
+              {preview.sheets.map(s => <option key={s.name}>{s.name}</option>)}
+            </select>
+            <input aria-label={t("wbSheetName")} value={sheetName} maxLength={31} onChange={e => setSheetName(e.target.value)} />
+            <button disabled={busy || !sheetName.trim()} onClick={() => manageSheet("rename")}>{t("wbRename")}</button>
+            <button disabled={busy || !sheetName.trim()} onClick={() => manageSheet("duplicate")}>{t("wbDuplicate")}</button>
+            <button disabled={busy || sheetIndex <= 0} onClick={() => manageSheet("move", sheetIndex - 1)}>{t("wbUp")}</button>
+            <button disabled={busy || sheetIndex >= preview.sheets.length - 1} onClick={() => manageSheet("move", sheetIndex + 1)}>{t("wbDown")}</button>
+          </div>
+          <button disabled={busy} onClick={() => run(() => act("excelExportBook", { token: preview.token }))}>{t("wbExport")}</button>
+          <p className="footnote">{t("wbExportHint")}</p>
           <div className="table-wrap workbook">
             <table>
               <thead>
@@ -171,6 +197,18 @@ export function Workbook({
               {t("addColumn")}
             </button>
           </div>
+          <h2>{t("wbRange")}</h2>
+          <p className="footnote">{t("wbRangeHint")}</p>
+          <div className="form-grid">
+            <Field label={t("wbStartRow")}><input type="number" min={1} max={grid.count} value={rangeRow} onChange={e => setRangeRow(Number(e.target.value))} /></Field>
+            <Field label={t("wbStartColumn")}><select value={rangeColumn} onChange={e => setRangeColumn(Number(e.target.value))}>{grid.headers.map((h, i) => <option key={h} value={i}>{h}</option>)}</select></Field>
+            <Field label={t("wbPaste")}><textarea value={rangeText} onChange={e => setRangeText(e.target.value)} /></Field>
+          </div>
+          <button disabled={busy || !rangeText || !Number.isInteger(rangeRow) || rangeRow < 1} onClick={() => run(async () => {
+            const values = rangeText.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n").map(r => r.split("\t"));
+            change(await act<Preview>("excelEditRange", { token: preview.token, sheet, row: rangeRow - 1, column: rangeColumn, values }));
+            setRangeText(""); await load();
+          })}>{t("wbApply")}</button>
           <h2>{t("export")}</h2>
           <div className="form-grid">
             <Field label={t("search")}>

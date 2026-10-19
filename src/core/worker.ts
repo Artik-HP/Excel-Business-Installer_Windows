@@ -3,6 +3,7 @@ import { Service } from "./service.js";
 import { POLL_MS } from "./workflow/timing.js";
 import type { Action } from "../shared/contracts.js";
 import type { SendResult } from "../shared/integrations.js";
+import type { Capability } from "../shared/permissions.js";
 
 const port = parentPort!;
 const service = new Service(workerData.directory);
@@ -64,6 +65,7 @@ type Request = {
   file?: string;
   secondary?: string;
   files?: string[];
+  callerCapabilities?: readonly Capability[];
 };
 port.on(
   "message",
@@ -116,6 +118,7 @@ port.on(
                 message.file,
                 message.secondary,
                 message.files,
+                message.callerCapabilities,
               );
         port.postMessage({ id: message.id, data });
       } catch (e) {

@@ -3,6 +3,9 @@ import type { Action } from "./contracts.js";
 // Действия, которые только читают данные: после них интерфейс не обновляет снимок
 // и не показывает «Операция выполнена». Модули добавляют свои чтения сюда.
 export const quietActions: ReadonlySet<Action> = new Set<Action>([
+  "tradeQuality", "tradeExcludeRows",
+  "tradeOpen", "tradeClose", "tradeConfigure", "tradeColumn", "tradePlan", "tradeAnalyze", "tradeTemplates", "tradeTemplateImport",
+  "excelEditRange", "excelSheet",
   "lotBalances",
   "connectionList",
   "connectionSyncList",
@@ -12,6 +15,7 @@ export const quietActions: ReadonlySet<Action> = new Set<Action>([
   "backgroundSet",
   "backgroundQuit",
   "connectionInspect",
+  "connectionChanges",
   "connectionSave",
   "connectionSecret",
   "connectionAuthorize",

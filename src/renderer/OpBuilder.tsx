@@ -306,6 +306,9 @@ export function OpBuilder({
       if (f.kind === "column" && base[f.name] === undefined)
         base[f.name] = firstColumn;
     if (op === "filter") base.rule = emptyGroup();
+    if (op === "split") base.names = [t("opPart1"), t("opPart2")];
+    if (op === "merge") base.name = t("opMerged");
+    if (op === "compute") base.name = t("opNewColumn");
     return base as unknown as CleanOpInput;
   };
   const set = (i: number, patch: Record<string, unknown>) =>

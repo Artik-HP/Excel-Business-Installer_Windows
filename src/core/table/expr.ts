@@ -1,4 +1,5 @@
 import { Decimal } from "./decimal.js";
+import type { ExpressionFunctionName } from "../../shared/expression-functions.js";
 import {
   dayNumber,
   formatDate,
@@ -40,7 +41,10 @@ type Node =
   | { t: "call"; fn: string; args: Node[] };
 
 const MAX_LENGTH = 2000;
-const MAX_DEPTH = 40;
+// Глубина считается по уровням грамматики: каждая скобка или вызов функции проходит по 9 из них
+// (or → and → cmp → concat → add → mul → unary → power → primary). 600 уровней — около 66 вложенных
+// скобок или функций, как лимит Excel (64); при 40 отказывала уже четвёртая вложенная IF.
+const MAX_DEPTH = 600;
 
 // ---------- лексер ----------
 type Token = { k: "num" | "str" | "col" | "id" | "op" | "end"; v: string };
@@ -271,7 +275,8 @@ const functions: Record<string, Fn> = {
   INT: eager(1, 1, ([x]) => dec(x).floor()),
   ABS: eager(1, 1, ([x]) => dec(x).abs()),
   MOD: eager(2, 2, ([a, b]) => {
-    const r = dec(a).mod(dec(b));
+    // Как в Excel: знак результата совпадает со знаком делителя.
+    const r = dec(a).floorMod(dec(b));
     if (!r) throw new ExprError("Деление на ноль");
     return r;
   }),
@@ -386,8 +391,8 @@ const functions: Record<string, Fn> = {
   FORMATDATE: eager(2, 2, ([d, pattern]) =>
     formatDate(dateOf(d), text(pattern)),
   ),
-};
-export const functionNames = Object.keys(functions);
+} satisfies Record<ExpressionFunctionName, Fn>;
+export { functionNames } from "../../shared/expression-functions.js";
 
 // ---------- парсер ----------
 class Parser {

@@ -15,6 +15,8 @@ import {
 } from "../shared/contracts.js";
 import { normalizeHeader, scaled, mulDiv } from "./numbers.js";
 import { Ledger, fingerprint } from "./ledger.js";
+import { cellText, dateFormatFor, nativeRows, type NativeCell } from "./table/cell-values.js";
+import { parseDecimalSetting, resolveDecimal, type DecimalSetting } from "./table/csv.js";
 import {
   readTableFile,
   writeTableFile,
@@ -56,6 +58,8 @@ export class ExcelEngine {
     () => {};
   /** Параметры записи текстовых форматов (кодировка/разделитель CSV из настроек). */
   writeDefaults: WriteOptions = {};
+  /** Выбор пользователя; для TSV и других разделителей «авто» пересчитывается при записи. */
+  decimalSetting: DecimalSetting = parseDecimalSetting(undefined);
   constructor(public ledger: Ledger) {}
   /** Открывает таблицу любого поддерживаемого формата (XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL). */
   async open(
@@ -411,11 +415,11 @@ export class ExcelEngine {
   }
   transform(p: z.infer<typeof actions.excelExport>) {
     const { sheet } = this.getSheet(p.token, p.sheet);
-    let rows = sheet.rows
+    let rows = nativeRows(sheet)
       .filter(
         (r) =>
           !p.filter ||
-          r.some((v) => normalizeHeader(v).includes(normalizeHeader(p.filter))),
+          r.some((v) => normalizeHeader(cellText(v)).includes(normalizeHeader(p.filter))),
       )
       .map((r) => [...r]);
     if (p.deduplicate) {
@@ -432,7 +436,7 @@ export class ExcelEngine {
       if (col < 0) throw new Error("Выберите колонку цены");
       rows.forEach((r) => {
         r[col] = (
-          mulDiv(scaled(r[col], 2), 100 + p.pricePercent, 100) / 100
+          mulDiv(scaled(String(r[col]), 2), 100 + p.pricePercent, 100) / 100
         ).toFixed(2);
       });
     }
@@ -447,7 +451,7 @@ export class ExcelEngine {
     if (p.mode === "merge") {
       if (sheet.rows.length + second.rows.length > 50000)
         throw new Error("Лимит строк");
-      return { headers: sheet.headers, rows: [...sheet.rows, ...second.rows] };
+      return { headers: sheet.headers, rows: [...nativeRows(sheet), ...nativeRows(second)] };
     }
     const key = sheet.headers.indexOf(p.key);
     if (key < 0) throw new Error("Колонка ключа не найдена");
@@ -491,13 +495,26 @@ export class ExcelEngine {
         "Нельзя перезаписать исходную книгу; сохраните новую копию",
       );
   }
-  async write(file: string, headers: string[], rows: (string | number)[][]) {
+  /**
+   * Параметры записи текстовых форматов по настройкам программы: разделитель, кодировка, BOM и десятичный
+   * знак. Числа получают десятичный разделитель по настройке; текст, артикулы и идентификаторы не меняются.
+   * TSV всегда разделён табуляцией.
+   */
+  textWriteOptions(file: string) {
+    const options = { ...this.writeDefaults };
+    const tsv = path.extname(file).toLowerCase() === ".tsv";
+    if (tsv) delete options.delimiter;
+    options.decimal = resolveDecimal(
+      this.decimalSetting,
+      tsv ? "\t" : (options.delimiter ?? ";"),
+    );
+    return options;
+  }
+  async write(file: string, headers: string[], rows: NativeCell[][]) {
     await this.assertWritable(file);
     // CSV/TSV/TXT/JSON/XML/HTML/SQL: общий писатель (атомарная запись, защита от формул).
     if (path.extname(file).toLowerCase() !== ".xlsx") {
-      const options = { ...this.writeDefaults };
-      if (path.extname(file).toLowerCase() === ".tsv") delete options.delimiter;
-      await writeTableFile(file, headers, rows, options);
+      await writeTableFile(file, headers, rows, this.textWriteOptions(file));
       return;
     }
     const book = new ExcelJS.Workbook();
@@ -505,6 +522,13 @@ export class ExcelEngine {
     const sheet = book.addWorksheet("StoreFlow");
     sheet.addRow(headers);
     sheet.addRows(rows);
+    // Дата пишется датой в исходном формате ячейки, а не текстом.
+    rows.forEach((row, r) =>
+      row.forEach((value, c) => {
+        if (value instanceof Date)
+          sheet.getCell(r + 2, c + 1).numFmt = dateFormatFor(value);
+      }),
+    );
     sheet.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" } };
     sheet.getRow(1).fill = {
       type: "pattern",

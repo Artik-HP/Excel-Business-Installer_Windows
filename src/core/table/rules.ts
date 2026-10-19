@@ -23,16 +23,32 @@ import {
 const MAX_NODES = 100;
 
 export type OtherTable = { headers: string[]; rows: string[][] };
-export type RuleOptions = { others?: Record<string, OtherTable> };
+export type RuleOptions = { others?: Record<string, OtherTable>; rows?: string[][]; native?: (row: string[], column: number) => unknown };
 export type RowPredicate = (row: string[]) => boolean;
 
 const numeric = (s: string) => Decimal.parse(s);
-/** Сравнение: числа → даты → текст (без регистра). null — сравнить нельзя. */
+/**
+ * Запись с ведущим нулём («007», «0123», «00») — это код, а не число: артикулу «007» не равен «7».
+ * Касается только записей из одних цифр с необязательной дробной частью; даты («05.03.2026»),
+ * суммы с разделителями групп и «0,5» разбираются как раньше.
+ */
+const codeLike = (s: string) => /^[+-]?0\d+(?:[.,]\d+)?$/.test(s.replace(/\s/g, ""));
+/**
+ * Сравнение: числа → даты → текст (без регистра). `exact` — проверка равенства (=, ≠, «из списка»,
+ * «изменилось»): коды с ведущим нулём сравниваются как текст, чтобы условие по артикулу 007
+ * не захватывало артикулы 7, 07 и 7.0 и не переносило чужие товары. Для «больше/меньше/между» остаётся числовой порядок.
+ */
 function compareValues(
   left: string,
   right: string,
   matchCase: boolean,
+  exact = false,
 ): number {
+  if (exact && (codeLike(left) || codeLike(right))) {
+    const x = matchCase ? left.trim() : fold(left);
+    const y = matchCase ? right.trim() : fold(right);
+    return x < y ? -1 : x > y ? 1 : 0;
+  }
   const a = numeric(left);
   const b = numeric(right);
   if (a && b) return a.cmp(b);
@@ -103,8 +119,8 @@ export function compileRule(
     const constant = node.value ?? "";
     const matchCase = node.matchCase ?? false;
     const rhs = (row: string[]) => (right >= 0 ? (row[right] ?? "") : constant);
-    const cmp = (row: string[]) =>
-      compareValues(row[field] ?? "", rhs(row), matchCase);
+    const cmp = (row: string[], exact = false) =>
+      compareValues(row[field] ?? "", rhs(row), matchCase, exact);
     const requireValue = () => {
       if (right < 0 && node.value === undefined)
         throw new Error(
@@ -113,13 +129,40 @@ export function compileRule(
     };
     let test: RowPredicate;
     switch (node.op) {
+      case "missing":
+        test = row => field >= row.length || row[field] === undefined;
+        break;
+      case "blank":
+        test = row => row[field] === "" || options.native?.(row, field) === null;
+        break;
+      case "whitespace":
+        test = row => typeof row[field] === "string" && row[field].length > 0 && row[field].trim() === "";
+        break;
+      case "numberZero":
+        test = row => options.native ? options.native(row, field) === 0 : false;
+        break;
+      case "textZero":
+        test = row => options.native ? options.native(row, field) === "0" : row[field] === "0";
+        break;
+      case "notZero":
+        test = row => { const n = numeric(row[field] ?? ""); return n !== null && !n.isZero(); };
+        break;
+      case "duplicate":
+      case "unique": {
+        if (!options.rows) throw new Error("Для поиска дубликатов нужен полный набор строк; используйте торговые таблицы или инструмент поиска дубликатов");
+        const key = (row: string[]) => JSON.stringify([typeof (options.native?.(row, field) ?? row[field]), options.native ? options.native(row, field) : row[field]]);
+        const counts = new Map<string, number>();
+        for (const row of options.rows) { const k = key(row); counts.set(k, (counts.get(k) ?? 0) + 1); }
+        test = row => node.op === "duplicate" ? (counts.get(key(row)) ?? 0) > 1 : counts.get(key(row)) === 1;
+        break;
+      }
       case "eq":
         requireValue();
-        test = (row) => cmp(row) === 0;
+        test = (row) => cmp(row, true) === 0;
         break;
       case "ne":
         requireValue();
-        test = (row) => cmp(row) !== 0;
+        test = (row) => cmp(row, true) !== 0;
         break;
       case "gt":
       case "gte":
@@ -199,12 +242,15 @@ export function compileRule(
         test = (row) => safeTest(re, row[field] ?? "");
         break;
       }
+      case "notIn":
       case "in": {
         const list = words(node.value);
+        if (!list.length) throw new Error("Укажите хотя бы одно значение списка");
         test = (row) =>
           list.some(
-            (item) => compareValues(row[field] ?? "", item, matchCase) === 0,
-          );
+            (item) =>
+              compareValues(row[field] ?? "", item, matchCase, true) === 0,
+          ) !== (node.op === "notIn");
         break;
       }
       case "dateBetween":
@@ -286,6 +332,7 @@ export function compileRule(
               row[field] ?? "",
               match[compared] ?? "",
               matchCase,
+              true,
             ) !== 0
           );
         };
@@ -328,11 +375,13 @@ export function describeRule(rule: RuleNode): string {
     regex: "соответствует",
     in: "из списка",
     dateBetween: "дата между",
-    dateBefore: "дата до",
-    dateAfter: "дата после",
+    // Границы включаются (как в интерфейсе: «дата не позже» / «дата не раньше»), поэтому так и пишем в журнале.
+    dateBefore: "дата не позже",
+    dateAfter: "дата не раньше",
     inOther: "есть во второй таблице",
     notInOther: "нет во второй таблице",
     changed: "изменилось",
+    notIn: "не из списка", missing: "поле отсутствует", blank: "пустая ячейка", whitespace: "только пробелы", numberZero: "число 0", textZero: 'текст "0"', notZero: "ненулевое число", duplicate: "дубликат", unique: "уникально",
   };
   const value =
     rule.valueField !== undefined

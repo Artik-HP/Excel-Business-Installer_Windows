@@ -29,19 +29,14 @@ import { Assistant } from "./assistant/index.js";
 import { ExcelEngine } from "./excel.js";
 import { moduleHandlers } from "./modules/index.js";
 import { TransferSessions } from "./table/session.js";
+import type { Ctx } from "./modules/types.js";
+import type { Capability } from "../shared/permissions.js";
+import { humanizeDbError } from "./errors.js";
+import { likePattern } from "./search-fold.js";
+import { parseDecimalSetting, resolveDecimal } from "./table/csv.js";
 
 const catalogFilter =
   "(storeflow_fold(name) LIKE ? ESCAPE '\\' OR storeflow_fold(sku) LIKE ? ESCAPE '\\' OR storeflow_fold(barcode) LIKE ? ESCAPE '\\') AND (?='' OR category=?)";
-function searchPattern(search: string) {
-  return (
-    "%" +
-    search
-      .normalize("NFKC")
-      .toLowerCase()
-      .replace(/[\\%_]/g, "\\$&") +
-    "%"
-  );
-}
 
 /** Сколько ежедневных автокопий базы хранится. */
 export const AUTO_BACKUPS_KEPT = 30;
@@ -109,7 +104,9 @@ export class Service {
     // Первый запуск с этой защитой: журнал в собственной базе считается выполненным здесь.
     if (!this.localTransfers.exists())
       this.localTransfers.init(
-        this.db.all<{ id: string }>("SELECT id FROM transfer_runs").map((r) => r.id),
+        this.db
+          .all<{ id: string }>("SELECT id FROM transfer_runs")
+          .map((r) => r.id),
       );
   }
   /** Кодировка и разделитель CSV из настроек применяются ко всем текстовым экспортам. */
@@ -120,20 +117,58 @@ export class Service {
         key,
       )?.value;
     const encoding = get("csvEncoding") ?? "utf-8-bom";
+    const delimiter = get("csvDelimiter") ?? ";";
+    this.excel.decimalSetting = parseDecimalSetting(get("csvDecimal"));
     this.excel.writeDefaults = {
-      delimiter: get("csvDelimiter") ?? ";",
+      delimiter,
       encoding: encoding === "windows-1251" ? "windows-1251" : "utf-8",
       bom: encoding === "utf-8-bom",
+      decimal: resolveDecimal(this.excel.decimalSetting, delimiter),
     };
+  }
+  /**
+   * Последние документы выбранного периода (не больше 200) и все перемещения «в пути» независимо от
+   * периода и лимита: получение подтверждается только из этого списка, и перемещение, отправленное
+   * давно, не должно «застрять» после новых продаж.
+   */
+  private recentDocuments(p: {
+    store?: string;
+    from?: string;
+    to?: string;
+  }): Document[] {
+    const store = p.store ?? null;
+    const recent = this.db.all<Document>(
+      "SELECT * FROM documents WHERE (? IS NULL OR store=? OR target=?) AND created>=? AND created<=? ORDER BY created DESC LIMIT 200",
+      store,
+      store,
+      store,
+      p.from ?? "0000",
+      p.to ?? "9999",
+    );
+    const shown = new Set(recent.map((d) => d.id));
+    // Самые давние идут первыми: если открытых перемещений больше предела, подтверждая получение,
+    // пользователь доберётся до всех, а новые видны среди последних документов.
+    const waiting = this.db
+      .all<Document>(
+        "SELECT * FROM documents WHERE kind='transfer' AND status='transit' AND (? IS NULL OR store=? OR target=?) ORDER BY created ASC LIMIT 5000",
+        store,
+        store,
+        store,
+      )
+      .filter((d) => !shown.has(d.id));
+    if (!waiting.length) return recent;
+    return [...recent, ...waiting].sort((a, b) =>
+      a.created < b.created ? 1 : a.created > b.created ? -1 : 0,
+    );
   }
   snapshot(input: unknown): Snapshot {
     const p = actions.snapshot.parse(input);
-    const pattern = searchPattern(p.search);
+    const pattern = likePattern(p.search);
     const filter = catalogFilter;
     const args = [pattern, pattern, pattern, p.category, p.category];
     const products = this.db
       .all<Product>(
-        `SELECT * FROM products WHERE ${filter} ORDER BY ${p.sort},id LIMIT 100 OFFSET ?`,
+        `SELECT * FROM products WHERE ${filter} ORDER BY ${p.sort === "price" ? "price" : `storeflow_sortkey(${p.sort})`},${p.sort},id LIMIT 100 OFFSET ?`,
         ...args,
         p.page * 100,
       )
@@ -149,24 +184,17 @@ export class Service {
       products,
       categories: this.db
         .all<{ category: string }>(
-          "SELECT DISTINCT category FROM products WHERE category IS NOT NULL ORDER BY category",
+          "SELECT DISTINCT category FROM products WHERE category IS NOT NULL ORDER BY storeflow_sortkey(category),category",
         )
         .map((r) => r.category),
       productCount: this.db.one<{ n: number }>(
         `SELECT COUNT(*) n FROM products WHERE ${filter}`,
         ...args,
       )!.n,
-      stores: this.db.all<Store>("SELECT * FROM stores ORDER BY name"),
-      suppliers: this.db.all<Supplier>("SELECT * FROM suppliers ORDER BY name"),
-      balances: this.ledger.balances(p.store),
-      documents: this.db.all<Document>(
-        "SELECT * FROM documents WHERE (? IS NULL OR store=? OR target=?) AND created>=? AND created<=? ORDER BY created DESC LIMIT 200",
-        p.store ?? null,
-        p.store ?? null,
-        p.store ?? null,
-        p.from ?? "0000",
-        p.to ?? "9999",
-      ),
+      stores: this.db.all<Store>("SELECT * FROM stores ORDER BY storeflow_sortkey(name),name,id"),
+      suppliers: this.db.all<Supplier>("SELECT * FROM suppliers ORDER BY storeflow_sortkey(name),name,id"),
+      balances: this.ledger.balances(p.store, pattern),
+      documents: this.recentDocuments(p),
       audit: this.db.all<Audit>(
         "SELECT * FROM audit ORDER BY id DESC LIMIT 200",
       ),
@@ -188,22 +216,47 @@ export class Service {
     file?: string,
     secondary?: string,
     files?: string[],
+    callerCapabilities?: readonly Capability[],
+  ): Promise<unknown> {
+    try {
+      return await this.dispatch(
+        action,
+        input,
+        file,
+        secondary,
+        files,
+        callerCapabilities,
+      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      const friendly = humanizeDbError(message);
+      if (friendly) throw new Error(friendly, { cause: error });
+      throw error;
+    }
+  }
+  private async dispatch(
+    action: Action,
+    input: unknown,
+    file?: string,
+    secondary?: string,
+    files?: string[],
+    callerCapabilities?: readonly Capability[],
   ): Promise<unknown> {
     // Revalidate at the service boundary even when Electron already checked the payload.
     const schema = actions[action];
     if (!schema) throw new Error("Неизвестная операция");
     const parsed = schema.parse(input);
     const handle = moduleHandlers[action] as
-      | ((
-          svc: Service,
-          value: unknown,
-          ctx: { file?: string; secondary?: string; files?: string[] },
-        ) => unknown)
-      | undefined;
+      ((svc: Service, value: unknown, ctx: Ctx) => unknown) | undefined;
     if (handle) {
       // Действия модулей; прежние действия обрабатываются ниже без изменений.
       this.excel.cancelled = false;
-      return handle(this, parsed, { file, secondary, files });
+      return handle(this, parsed, {
+        file,
+        secondary,
+        files,
+        callerCapabilities,
+      });
     }
     switch (action) {
       case "snapshot":
@@ -212,10 +265,10 @@ export class Service {
         return this.ledger.saveProduct(actions.productSave.parse(input));
       case "productSearch": {
         const p = actions.productSearch.parse(input);
-        const pattern = searchPattern(p.search);
+        const pattern = likePattern(p.search);
         return this.db
           .all<Product>(
-            `SELECT * FROM products WHERE active=1 AND ${catalogFilter} ORDER BY name,id LIMIT 100`,
+            `SELECT * FROM products WHERE active=1 AND ${catalogFilter} ORDER BY storeflow_sortkey(name),name,id LIMIT 100`,
             pattern,
             pattern,
             pattern,
@@ -420,36 +473,75 @@ export class Service {
     const staged = target + ".restore-" + randomUUID();
     try {
       await Database.snapshotFile(file, staged);
-      // Только чтение: временная копия не должна мигрировать до подмены рабочей базы.
-      const checked = new DatabaseSync(staged, { readOnly: true });
+      // Не мигрируем источник. До подмены обезвреживаем задания в собственной временной копии:
+      // закрытие процесса сразу после rename не должно активировать импортированную очередь.
+      const checked = new DatabaseSync(staged);
+      let restoredEnabled = 0;
       try {
         const kind = checked
           .prepare("SELECT value FROM settings WHERE key='dataKind'")
           .get() as { value: string } | undefined;
         if (kind?.value !== (this.demo ? "demo" : "real"))
           throw new Error("Демо-копия и рабочая база несовместимы");
+        if (
+          checked
+            .prepare(
+              "SELECT name FROM sqlite_master WHERE type='table' AND name='workflows'",
+            )
+            .get()
+        ) {
+          restoredEnabled = (
+            checked
+              .prepare("SELECT COUNT(*) n FROM workflows WHERE enabled=1")
+              .get() as { n: number }
+          ).n;
+          checked.exec("BEGIN IMMEDIATE");
+          checked.exec(
+            "UPDATE workflows SET enabled=0,baseline=NULL; DELETE FROM workflow_files",
+          );
+          checked
+            .prepare(
+              "UPDATE workflow_runs SET status='cancelled',finished=?,error='Остановлено при восстановлении базы',approval=NULL,run_after=NULL WHERE status IN ('queued','awaiting','running')",
+            )
+            .run(new Date().toISOString());
+          checked.exec("COMMIT");
+        }
       } finally {
         checked.close();
       }
-      this.db.close();
+      // Отзываем полномочия ДО первой подмены: реестр не принадлежит восстанавливаемой БД.
+      const priorTransfers = this.localTransfers.snapshot();
+      this.localTransfers.init([]);
       const previous = target + ".previous-" + randomUUID();
       let replacementOpen = false;
+      let originalMoved = false;
       try {
+        this.db.close();
         fs.renameSync(target, previous);
+        originalMoved = true;
         fs.renameSync(staged, target);
         this.open();
         replacementOpen = true;
         this.ledger.audit("backup.restore", target, { rollback });
         // Сценарии и очередь из копии не получали согласия на этом компьютере.
-        this.workflow.afterRestore();
+        this.workflow.afterRestore(restoredEnabled);
+        // A restored row can reuse a real local run ID while substituting its
+        // output/backup paths. IDs alone no longer authorize file rollback after
+        // a database replacement; only new transfers may grant that authority.
+        this.localTransfers.init([]);
       } catch (e) {
         if (replacementOpen) this.db.close();
+        let originalRestored = !originalMoved;
         if (fs.existsSync(previous)) {
           if (fs.existsSync(target))
             fs.renameSync(target, target + ".failed-" + randomUUID());
           fs.renameSync(previous, target);
+          originalRestored = true;
         }
         this.open();
+        // Штатный отказ restore не должен лишать старую БД права на её собственные откаты.
+        // Возвращаем права только после гарантированного возврата и открытия исходной БД.
+        if (originalRestored) this.localTransfers.init(priorTransfers);
         throw e;
       }
       // Keep both original and online backup; restoration never destroys the recovery path.
@@ -496,7 +588,10 @@ export class Service {
       .map((name) => ({ name, stamp: Number(own.exec(name)?.[1] ?? NaN) }))
       .filter((f) => Number.isFinite(f.stamp))
       .sort((a, b) => a.stamp - b.stamp);
-    for (const f of files.slice(0, Math.max(0, files.length - AUTO_BACKUPS_KEPT)))
+    for (const f of files.slice(
+      0,
+      Math.max(0, files.length - AUTO_BACKUPS_KEPT),
+    ))
       fs.rmSync(path.join(dir, f.name), { force: true });
   }
   seedDemo() {

@@ -111,7 +111,7 @@ export type TransferResult = {
   plan: TransferPlan;
   outputs: TransferOutput[];
   /** Копия перезаписанного файла (резервная копия оригинала). */
-  backup: { original: string; copy: string } | null;
+  backup: { original: string; copy: string; others?: { original: string; copy: string }[] } | null;
   runId: string | null;
   seconds: number;
 };
@@ -140,6 +140,8 @@ export type TransferSession = {
   files: TransferFileInfo[];
 };
 export type TransferRunRecord = {
+  /** Есть локальный журнал незавершённой публикации, который допускает восстановление. */
+  recoveryPending?: boolean;
   id: string;
   created: string;
   mode: TransferMode;

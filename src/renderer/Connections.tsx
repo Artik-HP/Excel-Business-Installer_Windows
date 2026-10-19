@@ -287,6 +287,7 @@ export function ConnectionsPanel() {
             >
               {t("cxInspect")}
             </button>
+            {config.provider === "oneDrive" && <button disabled={disabled} onClick={()=>void run(async()=>setRows(await act<RemoteInfo[]>("connectionChanges",{id:config.id,resource,range})))}>{t("cxChanges")}</button>}
             <button
               disabled={disabled}
               onClick={() =>

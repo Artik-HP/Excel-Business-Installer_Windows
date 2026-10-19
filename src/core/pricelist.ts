@@ -100,7 +100,12 @@ export function aliasKey(code: string, name: string): string {
 /** Цена из текста файла в ×1e6 (допускаются символы валюты и «12,5 грн»). */
 export function parsePrice6(raw: string): number {
   if (/^\s*-/.test(raw)) throw new Error("Отрицательная цена");
-  const cleaned = raw.replace(/[^\d.,\s  ]/g, "").trim();
+  // Цена — одно число (пробелы между разрядами допускаются). «100-120», «12 шт 45,00» и «45,00 за 12 шт» нельзя
+  // свести к одной цене: раньше цифры склеивались («100-120» → 100120) и цена молча искажалась.
+  const numbers = raw.match(/\d(?:[\d.,\s\u00a0\u202f]*\d)?/g) ?? [];
+  if (numbers.length > 1)
+    throw new Error("В ячейке несколько чисел, цена неоднозначна: " + raw.trim().slice(0, 60));
+  const cleaned = raw.replace(/[^\d.,\s\u00a0\u202f]/g, "").trim();
   if (!cleaned) throw new Error("Нет цены");
   const value = scaled(cleaned, 6);
   if (value === 0) throw new Error("Нулевая цена");

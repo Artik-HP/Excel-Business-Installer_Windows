@@ -24,7 +24,16 @@ export class Connections {
   ) {
     this.http = new ConnectionHttp(transport);
     this.oauth = new OAuth(this.http, openBrowser);
-    this.providers = createProviders(this.http);
+    this.providers = createProviders(this.http, {
+      get:(config,key)=>config.id ? this.store.secret(config.id).uploads?.[key] : undefined,
+      set:(config,key,value)=>{
+        if(!config.id)throw new Error("Для сессии загрузки сохраните подключение");
+        const uploads={...this.store.secret(config.id).uploads};
+        if(value)uploads[key]=value;else delete uploads[key];
+        const keys=Object.keys(uploads);while(keys.length>8)delete uploads[keys.shift()!];
+        this.store.setSecret(config.id,{uploads});
+      },
+    });
   }
   list() {
     return {
@@ -78,6 +87,7 @@ export class Connections {
         config,
         this.store.secret(id).clientSecret,
       );
+      this.store.clearExchangeState(id);
       this.store.setSecret(id, { tokens });
       this.store.error(id, null);
       return this.list();
@@ -162,6 +172,13 @@ export class Connections {
     return this.providers
       .get(config.adapter ?? config.provider)
       .inspect(config, resource, this.requester(id));
+  }
+  async changes(id: string, resource: string) {
+    const entry=this.store.entry(id),provider=this.providers.get(entry.config.adapter ?? entry.config.provider);
+    if(!provider.changes)throw new Error("Отслеживание изменений поддерживает OneDrive");
+    const result=await provider.changes(entry.config,resource,this.requester(id),entry.delta?.[resource]);
+    this.store.setDelta(id,resource,result.cursor);
+    return result.items;
   }
   async download(id: string, resource: string, range: string, file: string) {
     const config = this.store.entry(id).config;

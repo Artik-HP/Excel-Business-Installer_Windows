@@ -248,7 +248,7 @@ export class Assistant {
       `SELECT p.sku,p.name,s.name store,COALESCE(b.qty,0) qty,p.minimum minimum
        FROM products p CROSS JOIN stores s LEFT JOIN balances b ON b.product=p.id AND b.store=s.id
        WHERE p.active=1 AND s.active=1 AND (? IS NULL OR s.id=?) AND ${condition}
-       ORDER BY COALESCE(b.qty,0),p.name,s.name LIMIT ${MAX_ROWS}`,
+       ORDER BY COALESCE(b.qty,0),storeflow_sortkey(p.name),p.name,p.sku,storeflow_sortkey(s.name),s.name LIMIT ${MAX_ROWS}`,
       store,
       store,
       ...(limit === null ? [] : [limit]),

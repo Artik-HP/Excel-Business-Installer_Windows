@@ -1,5 +1,6 @@
 import type { CondNode, CondOp, GroupNode, RuleNode } from "../shared/rules";
 import { condOps } from "../shared/rules";
+import { tradeOps } from "../shared/trading";
 import type { Key } from "./i18n";
 import { useUI } from "./ui";
 
@@ -18,6 +19,7 @@ const withValue: CondOp[] = [
   "endsWith",
   "regex",
   "in",
+  "notIn",
   "dateBetween",
   "dateBefore",
   "dateAfter",
@@ -77,12 +79,14 @@ function Select({
 
 function ConditionEditor({
   node,
+  extended,
   headers,
   otherHeaders,
   onChange,
   onRemove,
 }: {
   node: CondNode;
+  extended?: boolean;
   headers: string[];
   otherHeaders?: string[];
   onChange: (node: CondNode) => void;
@@ -114,7 +118,7 @@ function ConditionEditor({
         value={node.op}
         onChange={(v) => setOp(v as CondOp)}
       >
-        {condOps.map((op) => (
+        {condOps.filter(op => extended ? !["changed", "inOther", "notInOther"].includes(op) : !(tradeOps as readonly string[]).includes(op)).map((op) => (
           <option key={op} value={op}>
             {t(`c_${op}` as Key)}
           </option>
@@ -232,6 +236,7 @@ function ConditionEditor({
 
 function GroupEditor({
   node,
+  extended,
   headers,
   otherHeaders,
   depth,
@@ -239,6 +244,7 @@ function GroupEditor({
   onRemove,
 }: {
   node: GroupNode;
+  extended?: boolean;
   headers: string[];
   otherHeaders?: string[];
   depth: number;
@@ -284,6 +290,7 @@ function GroupEditor({
       {node.rules.map((rule, i) =>
         rule.type === "group" ? (
           <GroupEditor
+            extended={extended}
             key={i}
             node={rule}
             headers={headers}
@@ -294,6 +301,7 @@ function GroupEditor({
           />
         ) : (
           <ConditionEditor
+            extended={extended}
             key={i}
             node={rule}
             headers={headers}
@@ -329,11 +337,13 @@ function GroupEditor({
 
 export function RuleEditor({
   rule,
+  extended,
   headers,
   otherHeaders,
   onChange,
 }: {
   rule: RuleNode;
+  extended?: boolean;
   headers: string[];
   otherHeaders?: string[];
   onChange: (rule: GroupNode) => void;
@@ -342,6 +352,7 @@ export function RuleEditor({
     rule.type === "group" ? rule : { ...emptyGroup(), rules: [rule] };
   return (
     <GroupEditor
+      extended={extended}
       node={root}
       headers={headers}
       otherHeaders={otherHeaders}

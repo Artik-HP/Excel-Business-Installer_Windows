@@ -1,7 +1,6 @@
 import vm from "node:vm";
-// Пользовательские регулярные выражения выполняются в рабочем потоке без возможности прерывания,
-// поэтому «катастрофические» шаблоны (экспоненциальный возврат) отвергаются заранее, а длина
-// проверяемой строки ограничена. Проверка эвристическая и намеренно строгая.
+// Эвристика заранее отклоняет известные катастрофические шаблоны; длины ограничены.
+// Сложные допустимые шаблоны дополнительно выполняются с прерыванием по тайм-ауту VM.
 export const MAX_PATTERN_LENGTH = 200;
 export const MAX_INPUT_LENGTH = 2000;
 
@@ -146,6 +145,21 @@ export function unboundedCount(pattern: string): number {
  */
 export const MATCH_TIMEOUT_MS = 250;
 const guarded = new WeakSet<RegExp>();
+/** Доказуемо простой быстрый путь: нет групп/альтернатив и не больше одного повторяемого атома. */
+function simplePattern(pattern: string) {
+  let inClass = false, repetitions = 0;
+  for (let i = 0; i < pattern.length; i++) {
+    const char = pattern[i];
+    if (char === "\\") { i++; continue; }
+    if (inClass) { if (char === "]") inClass = false; continue; }
+    if (char === "[") { inClass = true; continue; }
+    if (char === "(" || char === ")" || char === "|") return false;
+    if ("*+?".includes(char) || (char === "{" && /^\{\d+(,\d*)?\}/.test(pattern.slice(i)))) {
+      if (++repetitions > 1) return false;
+    }
+  }
+  return true;
+}
 let sandbox: vm.Context | undefined;
 const scripts = new Map<string, vm.Script>();
 function runGuarded<T>(code: string, re: RegExp, value: string, extra = ""): T {
@@ -186,7 +200,9 @@ export function compileSafeRegex(pattern: string, flags = "iu"): RegExp {
   } catch {
     throw new Error("Некорректное регулярное выражение");
   }
-  if (unboundedCount(pattern) >= 2) guarded.add(re);
+  // Конечные повторения и цепочки ? также могут давать экспоненциальный перебор.
+  // Эвристика выше улучшает диагностику; сложные шаблоны всегда ограничены таймером.
+  if (!simplePattern(pattern)) guarded.add(re);
   return re;
 }
 export function safeTest(re: RegExp, value: string): boolean {

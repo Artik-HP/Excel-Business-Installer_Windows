@@ -37,12 +37,25 @@ Scope: `https://www.googleapis.com/auth/spreadsheets`. Access token обновл
 4. В StoreFlow укажите Client ID и tenant: `common` для поддерживаемых личных/рабочих аккаунтов
    или конкретный tenant ID. Нажмите «Войти в браузере».
 5. Для просмотра корня оставьте путь пустым; для папки укажите `Reports`. Для обмена файлом укажите,
-   например, `Reports/stock.xlsx`. Поддерживаются файлы до 200 МБ без upload session.
+   например, `Reports/stock.xlsx`. Поддерживаются файлы до 200 МБ. До 4 МиБ используется простой PUT; более крупные файлы
+   передаются через upload session блоками по 5 МиБ.
 
 Используются OAuth authorization code + PKCE, `offline_access` и Graph v1.0 `/me/drive`.
 OneDrive возвращает временную ссылку скачивания: она проверяется и вызывается **без Graph Bearer-токена**.
 Перенаправления с токеном на сторонние серверы запрещены. SharePoint site drives, app-only permissions,
-delta sync и chunked upload более 200 МБ не реализованы.
+диски других пользователей и файлы более 200 МБ не поддерживаются.
+
+Кнопка «Показать изменения OneDrive» обходит Graph delta, включая удаления. Ссылка delta сохраняется
+только после получения всех страниц (до 20 за вызов); при превышении лимита показывается ошибка,
+не выдаётся усечённый успешный результат. Истёкший delta-токен (410) запускает полную сверку.
+Возобновляемая загрузка сохраняет upload session зашифрованно и после перезапуска запрашивает
+nextExpectedRanges. Временная upload URL вызывается без Graph Bearer-токена. Прогресс и delta
+сбрасываются при смене учётной записи. Это односторонний обмен файлами и журнал изменений,
+не автоматическое двустороннее слияние конфликтующих книг.
+
+Протокольные сценарии проверяются локальными автоматическими тестами; настоящая учётная запись
+Microsoft в этой проверке не использовалась. Контракты: [upload session](https://learn.microsoft.com/en-us/graph/api/driveitem-createuploadsession?view=graph-rest-1.0),
+[delta](https://learn.microsoft.com/en-us/graph/api/driveitem-delta?view=graph-rest-1.0).
 
 ## REST / CRM / POS
 

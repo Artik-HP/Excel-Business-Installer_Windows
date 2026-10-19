@@ -5,6 +5,7 @@ import { compile, ExprError } from "./expr.js";
 import { compileRule, describeRule, type OtherTable } from "./rules.js";
 import { compileSafeRegex, safeExec, safeReplace } from "./safe-regex.js";
 import { fold } from "./similarity.js";
+import { carryCellValues } from "./cell-values.js";
 
 // Операции очистки таблиц. Чистые функции: исходная таблица не изменяется, результат — новая.
 // rowNumbers хранит номера строк исходного файла — отчёты об ошибках ссылаются на них.
@@ -255,8 +256,10 @@ export function applyOp(
             negative = true;
             text = paren[1];
           }
-          if (op.stripSymbols) text = text.replace(/[^\d.,\-+\s]/g, "");
-          const d = Decimal.parse(text);
+          // Символы валюты и единицы отбрасываются, но число должно быть одно: «100-120» не становится 100120.
+          const d = op.stripSymbols
+            ? Decimal.parseLoose(text)
+            : Decimal.parse(text);
           if (!d) return op.onError === "blank" ? "" : undefined;
           const value = negative ? d.neg() : d;
           return op.decimals === undefined
@@ -716,6 +719,14 @@ export function applyClean(
   ops.forEach((op, index) => {
     try {
       const result = applyOp(work, op, options, max);
+      const columns = result.work.headers.map((name) => {
+        if (op.op === "compute" && name === op.name) return -1;
+        return work.headers.indexOf(
+          op.op === "renameColumn" && name === op.to ? op.from : name);
+      });
+      result.work.rows = carryCellValues(work, result.work, columns,
+        op.op === "toText" ? resolve(result.work.headers, op.columns) : [],
+        op.op === "toNumber" ? resolve(result.work.headers, op.columns) : []);
       work = result.work;
       reports.push(result.report);
     } catch (e) {

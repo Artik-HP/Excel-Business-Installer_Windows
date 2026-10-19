@@ -110,6 +110,6 @@ export function htmlHeader(title: string, headers: string[]): string {
 </head><body><table><thead><tr>${headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>
 `;
 }
-export const htmlRow = (row: (string | number | null)[]) =>
+export const htmlRow = (row: (string | number | boolean | null)[]) =>
   `<tr>${row.map((c) => `<td>${escapeHtml(String(c ?? ""))}</td>`).join("")}</tr>\n`;
 export const htmlFooter = "</tbody></table></body></html>\n";
