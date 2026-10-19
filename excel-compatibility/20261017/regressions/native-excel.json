@@ -1,0 +1,108 @@
+[
+  {
+    "file": "datetime.xlsx",
+    "opened": true,
+    "applicationName": "Microsoft Excel",
+    "applicationPath": "C:\\Program Files (x86)\\Microsoft Office\\Office12",
+    "excelVersion": "12.0",
+    "readOnly": true,
+    "precisionAsDisplayed": false,
+    "iteration": false,
+    "maxIterations": 100.0,
+    "saved": true,
+    "value": 46312.64635416667,
+    "display": "########"
+  },
+  {
+    "file": "datetime-export.xlsx",
+    "opened": true,
+    "applicationName": "Microsoft Excel",
+    "applicationPath": "C:\\Program Files (x86)\\Microsoft Office\\Office12",
+    "excelVersion": "12.0",
+    "readOnly": true,
+    "precisionAsDisplayed": false,
+    "iteration": false,
+    "maxIterations": 100.0,
+    "saved": true,
+    "value": "2026-10-17",
+    "display": "2026-10-17"
+  },
+  {
+    "file": "grouped-totals-export.xlsx",
+    "opened": true,
+    "applicationName": "Microsoft Excel",
+    "applicationPath": "C:\\Program Files (x86)\\Microsoft Office\\Office12",
+    "excelVersion": "12.0",
+    "readOnly": true,
+    "precisionAsDisplayed": false,
+    "iteration": false,
+    "maxIterations": 100.0,
+    "saved": true,
+    "cells": {
+      "C5": 0.0,
+      "C4": 5.0,
+      "C3": 10.0,
+      "C6": 5.0
+    }
+  },
+  {
+    "file": "calc-settings.xlsx",
+    "opened": true,
+    "applicationName": "Microsoft Excel",
+    "applicationPath": "C:\\Program Files (x86)\\Microsoft Office\\Office12",
+    "excelVersion": "12.0",
+    "readOnly": true,
+    "precisionAsDisplayed": true,
+    "iteration": true,
+    "maxIterations": 500.0,
+    "saved": false
+  },
+  {
+    "file": "calc-settings-export.xlsx",
+    "opened": true,
+    "applicationName": "Microsoft Excel",
+    "applicationPath": "C:\\Program Files (x86)\\Microsoft Office\\Office12",
+    "excelVersion": "12.0",
+    "readOnly": true,
+    "precisionAsDisplayed": true,
+    "iteration": true,
+    "maxIterations": 500.0,
+    "saved": false
+  },
+  {
+    "file": "calc-order.xlsx",
+    "opened": true,
+    "applicationName": "Microsoft Excel",
+    "applicationPath": "C:\\Program Files (x86)\\Microsoft Office\\Office12",
+    "excelVersion": "12.0",
+    "readOnly": true,
+    "precisionAsDisplayed": false,
+    "iteration": false,
+    "maxIterations": 100.0,
+    "saved": true
+  },
+  {
+    "file": "calc-order-export.xlsx",
+    "opened": true,
+    "applicationName": "Microsoft Excel",
+    "applicationPath": "C:\\Program Files (x86)\\Microsoft Office\\Office12",
+    "excelVersion": "12.0",
+    "readOnly": true,
+    "precisionAsDisplayed": false,
+    "iteration": false,
+    "maxIterations": 100.0,
+    "saved": true
+  },
+  {
+    "file": "calc-order-control.xlsx",
+    "opened": true,
+    "applicationName": "Microsoft Excel",
+    "applicationPath": "C:\\Program Files (x86)\\Microsoft Office\\Office12",
+    "excelVersion": "12.0",
+    "readOnly": true,
+    "precisionAsDisplayed": false,
+    "iteration": false,
+    "maxIterations": 100.0,
+    "saved": true
+  }
+]

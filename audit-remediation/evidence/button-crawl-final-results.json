@@ -1,0 +1,3259 @@
+[
+ {
+  "section": "Главная",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot",
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Главная",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Главная",
+  "i": 2,
+  "text": "За всё время",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Главная",
+  "i": 3,
+  "text": "Сегодня",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Главная",
+  "i": 4,
+  "text": "Вчера",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Главная",
+  "i": 5,
+  "text": "7 дней",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Главная",
+  "i": 6,
+  "text": "30 дней",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Главная",
+  "i": 7,
+  "text": "Этот месяц",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Товары",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Товары",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Товары",
+  "i": 2,
+  "text": "Добавить товар",
+  "level": 1,
+  "invalid": 3,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Товары",
+  "i": 2,
+  "text": "Добавить товар › Сохранить",
+  "level": 2,
+  "invalid": 3,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "blocked-by-validation"
+ },
+ {
+  "section": "Товары",
+  "i": 3,
+  "text": "Экспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Товары",
+  "i": 4,
+  "text": "Изменить",
+  "level": 1,
+  "invalid": 2,
+  "ipc": [
+   "productSuppliers",
+   "priceHistory"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Товары",
+  "i": 4,
+  "text": "Изменить › Сохранить",
+  "level": 2,
+  "invalid": 0,
+  "ipc": [
+   "productSave",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "✓ Операция выполнена"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Товары",
+  "i": 4,
+  "text": "Изменить › Убрать",
+  "level": 2,
+  "invalid": 2,
+  "ipc": [
+   "productSupplierDelete",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Товары",
+  "i": 4,
+  "text": "Изменить › Сохранить поставщика товара",
+  "level": 2,
+  "invalid": 2,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "blocked-by-validation"
+ },
+ {
+  "section": "Товары",
+  "i": 5,
+  "text": "Архивировать",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Товары",
+  "i": 5,
+  "text": "Архивировать › Подтверждение",
+  "level": 2,
+  "invalid": 0,
+  "ipc": [
+   "productSave",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "✓ Операция выполнена"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot",
+   "reservations",
+   "stockMovements",
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 2,
+  "text": "За всё время",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 3,
+  "text": "Сегодня",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "reservations",
+   "stockMovements",
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 4,
+  "text": "Вчера",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "reservations",
+   "stockMovements",
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 5,
+  "text": "7 дней",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "reservations",
+   "stockMovements",
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 6,
+  "text": "30 дней",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "reservations",
+   "stockMovements",
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 7,
+  "text": "Этот месяц",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "reservations",
+   "stockMovements",
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 8,
+  "text": "Складская операция",
+  "level": 1,
+  "invalid": 3,
+  "ipc": [
+   "lotBalances",
+   "lotMovements",
+   "productSearch"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 8,
+  "text": "Складская операция › Добавить позицию",
+  "level": 2,
+  "invalid": 4,
+  "ipc": [
+   "productSearch"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 8,
+  "text": "Складская операция › Провести",
+  "level": 2,
+  "invalid": 3,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "blocked-by-validation"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 9,
+  "text": "Экспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot",
+   "reservations",
+   "stockMovements",
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 10,
+  "text": "Зарезервировать",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 10,
+  "text": "Зарезервировать › Зарезервировать",
+  "level": 2,
+  "invalid": 0,
+  "ipc": [
+   "reservationCreate",
+   "snapshot",
+   "reservations",
+   "stockMovements",
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "✓ Операция выполнена"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 11,
+  "text": "Снять резерв",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 11,
+  "text": "Снять резерв › Подтверждение",
+  "level": 2,
+  "invalid": 0,
+  "ipc": [
+   "reservationRelease",
+   "snapshot",
+   "reservations",
+   "stockMovements",
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Склады и остатки",
+  "i": 12,
+  "text": "Показать ещё",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "stockMovements",
+   "lotBalances",
+   "lotMovements"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Продажи",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Продажи",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Продажи",
+  "i": 2,
+  "text": "За всё время",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "no-effect"
+ },
+ {
+  "section": "Продажи",
+  "i": 3,
+  "text": "Сегодня",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Продажи",
+  "i": 4,
+  "text": "Вчера",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Продажи",
+  "i": 5,
+  "text": "7 дней",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Продажи",
+  "i": 6,
+  "text": "30 дней",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Продажи",
+  "i": 7,
+  "text": "Этот месяц",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Продажи",
+  "i": 8,
+  "text": "Новая продажа",
+  "level": 1,
+  "invalid": 3,
+  "ipc": [
+   "productSearch"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Продажи",
+  "i": 8,
+  "text": "Новая продажа › Добавить позицию",
+  "level": 2,
+  "invalid": 4,
+  "ipc": [
+   "productSearch"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Продажи",
+  "i": 8,
+  "text": "Новая продажа › Провести",
+  "level": 2,
+  "invalid": 3,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "blocked-by-validation"
+ },
+ {
+  "section": "Продажи",
+  "i": 9,
+  "text": "Экспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Продажи",
+  "i": 10,
+  "text": "Вернуть товары",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "lines"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Продажи",
+  "i": 10,
+  "text": "Вернуть товары › Провести",
+  "level": 2,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Магазины",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Магазины",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Магазины",
+  "i": 2,
+  "text": "Добавить магазин",
+  "level": 1,
+  "invalid": 2,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Магазины",
+  "i": 2,
+  "text": "Добавить магазин › Сохранить",
+  "level": 2,
+  "invalid": 2,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "blocked-by-validation"
+ },
+ {
+  "section": "Магазины",
+  "i": 3,
+  "text": "Изменить",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Магазины",
+  "i": 3,
+  "text": "Изменить › Сохранить",
+  "level": 2,
+  "invalid": 0,
+  "ipc": [
+   "storeSave",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "✓ Операция выполнена"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Магазины",
+  "i": 4,
+  "text": "Изменить",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Магазины",
+  "i": 4,
+  "text": "Изменить › Сохранить",
+  "level": 2,
+  "invalid": 0,
+  "ipc": [
+   "storeSave",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Магазины",
+  "i": 5,
+  "text": "Изменить",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Магазины",
+  "i": 5,
+  "text": "Изменить › Сохранить",
+  "level": 2,
+  "invalid": 0,
+  "ipc": [
+   "storeSave",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "✓ Операция выполнена"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Поставщики",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Поставщики",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Поставщики",
+  "i": 2,
+  "text": "Добавить поставщика",
+  "level": 1,
+  "invalid": 2,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Поставщики",
+  "i": 2,
+  "text": "Добавить поставщика › Сохранить",
+  "level": 2,
+  "invalid": 2,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "blocked-by-validation"
+ },
+ {
+  "section": "Поставщики",
+  "i": 3,
+  "text": "Изменить",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Поставщики",
+  "i": 3,
+  "text": "Изменить › Сохранить",
+  "level": 2,
+  "invalid": 0,
+  "ipc": [
+   "supplierSave",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "✓ Операция выполнена"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Закупки",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Закупки",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Закупки",
+  "i": 2,
+  "text": "Расчёт закупки",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "no-effect"
+ },
+ {
+  "section": "Закупки",
+  "i": 3,
+  "text": "Заказы поставщикам",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "purchases"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Закупки",
+  "i": 4,
+  "text": "Сравнение цен",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "priceCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Закупки",
+  "i": 5,
+  "text": "Рассчитать",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "purchasePlan"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Прайс-листы",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Прайс-листы",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Прайс-листы",
+  "i": 2,
+  "text": "Импорт прайса",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "no-effect"
+ },
+ {
+  "section": "Прайс-листы",
+  "i": 3,
+  "text": "Курсы валют",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "rates"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Прайс-листы",
+  "i": 4,
+  "text": "Наценки",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "markups"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Прайс-листы",
+  "i": 5,
+  "text": "История импорта",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "pricelistRuns"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Прайс-листы",
+  "i": 6,
+  "text": "Выбрать файл прайса",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "excelOpen"
+  ],
+  "nativeDialogs": [
+   "open"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Excel",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Excel",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Excel",
+  "i": 2,
+  "text": "Открыть таблицу",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "excelOpen"
+  ],
+  "nativeDialogs": [
+   "open"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Excel",
+  "i": 3,
+  "text": "Создать XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Excel",
+  "i": 3,
+  "text": "Создать XLSX › Сохранить",
+  "level": 2,
+  "invalid": 0,
+  "ipc": [
+   "excelSave",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Конструктор переноса",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Конструктор переноса",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Конструктор переноса",
+  "i": 2,
+  "text": "1. Источник",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "no-effect"
+ },
+ {
+  "section": "Конструктор переноса",
+  "i": 3,
+  "text": "2. Режим и цель",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Конструктор переноса",
+  "i": 4,
+  "text": "3. Столбцы",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Конструктор переноса",
+  "i": 5,
+  "text": "4. Условия отбора",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Конструктор переноса",
+  "i": 6,
+  "text": "5. Очистка",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Конструктор переноса",
+  "i": 7,
+  "text": "6. Проверка",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Конструктор переноса",
+  "i": 8,
+  "text": "7. Выполнение",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Конструктор переноса",
+  "i": 9,
+  "text": "История",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Конструктор переноса",
+  "i": 10,
+  "text": "Выбрать файлы-источники",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "transferOpen"
+  ],
+  "nativeDialogs": [
+   "open"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Конструктор переноса",
+  "i": 11,
+  "text": "Вперёд",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Аналитика",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot",
+   "kpiCompare",
+   "heatmap"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Аналитика",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "kpiCompare",
+   "heatmap"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Аналитика",
+  "i": 2,
+  "text": "За всё время",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "kpiCompare",
+   "heatmap"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Аналитика",
+  "i": 3,
+  "text": "Сегодня",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare",
+   "heatmap"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Аналитика",
+  "i": 4,
+  "text": "Вчера",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare",
+   "heatmap"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Аналитика",
+  "i": 5,
+  "text": "7 дней",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare",
+   "heatmap"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Аналитика",
+  "i": 6,
+  "text": "30 дней",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare",
+   "heatmap"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Аналитика",
+  "i": 7,
+  "text": "Этот месяц",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare",
+   "heatmap"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Аналитика",
+  "i": 8,
+  "text": "Обзор",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "kpiCompare",
+   "heatmap"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Аналитика",
+  "i": 9,
+  "text": "ABC / XYZ",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "abcXyz"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Аналитика",
+  "i": 10,
+  "text": "Склад и оборачиваемость",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "turnover",
+   "deadStock",
+   "lowMargin"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Аналитика",
+  "i": 11,
+  "text": "Финансы",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "financial"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Аналитика",
+  "i": 12,
+  "text": "Конструктор отчётов",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "reportCatalog",
+   "reportViews"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Отчёты",
+  "i": 2,
+  "text": "За всё время",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "no-effect"
+ },
+ {
+  "section": "Отчёты",
+  "i": 3,
+  "text": "Сегодня",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 4,
+  "text": "Вчера",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 5,
+  "text": "7 дней",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 6,
+  "text": "30 дней",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 7,
+  "text": "Этот месяц",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 8,
+  "text": "ПродажиЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 9,
+  "text": "Сохранить PDF: Продажи",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 10,
+  "text": "МагазиныЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 11,
+  "text": "Сохранить PDF: Магазины",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 12,
+  "text": "Продажи по категориямЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 13,
+  "text": "Сохранить PDF: Продажи по категориям",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 14,
+  "text": "Валовая прибыльЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 15,
+  "text": "Сохранить PDF: Валовая прибыль",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 16,
+  "text": "Склады и остаткиЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 17,
+  "text": "Сохранить PDF: Склады и остатки",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 18,
+  "text": "Движение товаровЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 19,
+  "text": "Сохранить PDF: Движение товаров",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 20,
+  "text": "ВозвратыЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 21,
+  "text": "Сохранить PDF: Возвраты",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 22,
+  "text": "Низкие остаткиЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 23,
+  "text": "Сохранить PDF: Низкие остатки",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 24,
+  "text": "Товары без продажЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 25,
+  "text": "Сохранить PDF: Товары без продаж",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 26,
+  "text": "История изменения ценЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 27,
+  "text": "Сохранить PDF: История изменения цен",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 28,
+  "text": "ПоступленияЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 29,
+  "text": "Сохранить PDF: Поступления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 30,
+  "text": "ПеремещенияЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 31,
+  "text": "Сохранить PDF: Перемещения",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 32,
+  "text": "ИнвентаризацииЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 33,
+  "text": "Сохранить PDF: Инвентаризации",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 34,
+  "text": "КаталогЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 35,
+  "text": "Сохранить PDF: Каталог",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 36,
+  "text": "Остатки с резервамиЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 37,
+  "text": "Сохранить PDF: Остатки с резервами",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 38,
+  "text": "РезервыЭкспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Отчёты",
+  "i": 39,
+  "text": "Сохранить PDF: Резервы",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docPdf",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Документы",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Документы",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Документы",
+  "i": 2,
+  "text": "Сформировать",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "no-effect"
+ },
+ {
+  "section": "Документы",
+  "i": 3,
+  "text": "Журнал",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "docJournal"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Документы",
+  "i": 4,
+  "text": "Профиль компании",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "companyGet"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Автоматизация",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Автоматизация",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Автоматизация",
+  "i": 2,
+  "text": "Сценарии",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "no-effect"
+ },
+ {
+  "section": "Автоматизация",
+  "i": 3,
+  "text": "Запуски",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "workflowRuns"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Автоматизация",
+  "i": 4,
+  "text": "Подтверждения",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "workflowRuns"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Автоматизация",
+  "i": 5,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "notifications"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Автоматизация",
+  "i": 6,
+  "text": "Создать сценарий",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "workflowFolders"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Автоматизация",
+  "i": 6,
+  "text": "Создать сценарий › Сохранить сценарий",
+  "level": 2,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Проверьте заполнение полей: Название"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Автоматизация",
+  "i": 7,
+  "text": "Импорт",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "workflowImport",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "open"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Интеграции",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 2,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Интеграции",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 2,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Интеграции",
+  "i": 2,
+  "text": "Сохранить",
+  "level": 1,
+  "invalid": 2,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "blocked-by-validation"
+ },
+ {
+  "section": "Интеграции",
+  "i": 3,
+  "text": "Сохранить настройки: Telegram-уведомления",
+  "level": 1,
+  "invalid": 2,
+  "ipc": [
+   "integrationSave",
+   "snapshot",
+   "integrations"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "✓ Операция выполнена",
+   "Настройки сохранены"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Интеграции",
+  "i": 4,
+  "text": "Отправить тест: Telegram-уведомления",
+  "level": 1,
+  "invalid": 2,
+  "ipc": [
+   "integrationTest",
+   "integrations"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "Токен бота не задан"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Интеграции",
+  "i": 5,
+  "text": "Сохранить настройки: Веб-хук (REST)",
+  "level": 1,
+  "invalid": 2,
+  "ipc": [
+   "integrationSave",
+   "snapshot",
+   "integrations"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "Настройки сохранены"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Интеграции",
+  "i": 6,
+  "text": "Отправить тест: Веб-хук (REST)",
+  "level": 1,
+  "invalid": 2,
+  "ipc": [
+   "integrationTest",
+   "integrations"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "Не указан адрес"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Интеграции",
+  "i": 7,
+  "text": "Сохранить настройки: Внешняя модель для помощника",
+  "level": 1,
+  "invalid": 2,
+  "ipc": [
+   "integrationSave",
+   "snapshot",
+   "integrations"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Интеграции",
+  "i": 8,
+  "text": "Отправить тест: Внешняя модель для помощника",
+  "level": 1,
+  "invalid": 2,
+  "ipc": [
+   "integrationTest",
+   "integrations"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "История операций",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "История операций",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "AI-помощник",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "AI-помощник",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "AI-помощник",
+  "i": 2,
+  "text": "Объедини эти пять Excel-файлов",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "assistantPlan"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "AI-помощник",
+  "i": 3,
+  "text": "Покажи товары, которых осталось меньше пяти",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "assistantPlan"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "AI-помощник",
+  "i": 4,
+  "text": "Сравни два прайс-листа",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "assistantPlan"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "AI-помощник",
+  "i": 5,
+  "text": "Найди позиции, у которых выросла закупочная цена",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "assistantPlan"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "AI-помощник",
+  "i": 6,
+  "text": "Рассчитай заказ поставщику на две недели",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "assistantPlan"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "Точка не названа: расчёт для «Центр • ДЕМО»."
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "AI-помощник",
+  "i": 7,
+  "text": "Построй отчёт по продажам за месяц",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "assistantPlan"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "AI-помощник",
+  "i": 8,
+  "text": "Перенеси товары с определённой категорией в другую таблицу",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "assistantPlan"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "AI-помощник",
+  "i": 9,
+  "text": "Создай Excel-файл с товарами, которые не продавались 60 дней",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "assistantPlan"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Настройки",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Настройки",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Настройки",
+  "i": 2,
+  "text": "Создать резервную копию",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "backup",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Настройки",
+  "i": 3,
+  "text": "Восстановить копию",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "restore",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "open"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Настройки",
+  "i": 4,
+  "text": "Автоматические копии",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "backups"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Настройки",
+  "i": 5,
+  "text": "Вернуться к рабочей базе",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "demo",
+   "snapshot",
+   "dbInfo",
+   "automationStatus"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Настройки",
+  "i": 6,
+  "text": "Сбросить демо",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Настройки",
+  "i": 7,
+  "text": "Полностью завершить StoreFlow",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Настройки",
+  "i": 8,
+  "text": "Проверить целостность базы",
+  "level": 1,
+  "status": "drift"
+ }
+]

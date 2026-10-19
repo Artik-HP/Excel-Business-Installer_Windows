@@ -1,0 +1,16 @@
+{
+  "name": "restore-failure-regression",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "test/remediation.test.ts",
+    "test/workflow-restore.test.ts",
+    "test/migrations.test.ts",
+    "test/audit-independent.test.ts",
+    "--reporter=default"
+  ],
+  "started": "2026-10-16T20:05:54.397Z",
+  "finished": "2026-10-16T20:06:00.121Z",
+  "exitCode": 0
+}

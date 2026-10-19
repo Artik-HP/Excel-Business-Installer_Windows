@@ -1,0 +1,12 @@
+{
+  "reason": "Repeated row traversal replaced by one representative per table cell action",
+  "root": 16640,
+  "processIds": [
+    16640,
+    26376,
+    27268,
+    24092,
+    12900,
+    10572
+  ]
+}

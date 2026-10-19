@@ -1,0 +1,38 @@
+ M docs/screenshots/acceptance.png
+ M docs/screenshots/demo-dark.png
+ M docs/screenshots/scaling.png
+ M src/core/auth/users.ts
+ M src/core/excel.ts
+ M src/core/modules/transfer.ts
+ M src/core/table/csv.ts
+ M src/core/table/formats.ts
+ M src/core/table/html.ts
+ M src/core/table/legacy.ts
+ M src/core/table/sheet.ts
+ M src/core/table/sql.ts
+ M src/core/table/transfer.ts
+ M src/core/table/xlsx-stream.ts
+ M src/core/table/xml.ts
+ M src/shared/transfer.ts
+ M test/xlsx-types.test.ts
+ M vitest.config.ts
+?? audit-evidence/20261016-claude-verify/
+?? audit-evidence/20261016-full/
+?? audit-evidence/20261016-independent/IPC_MAP.md
+?? audit-evidence/20261016-independent/UI_MAP.md
+?? audit-evidence/20261016-independent/audit-regressions.json
+?? audit-evidence/20261016-independent/auth-runtime.json
+?? audit-evidence/20261016-independent/auth-runtime.mjs
+?? audit-evidence/20261016-independent/github-latest-jobs.json
+?? audit-evidence/20261016-independent/github-runs.json
+?? audit-evidence/20261016-independent/inventory.json
+?? audit-evidence/20261016-independent/npm-audit.json
+?? audit-evidence/20261016-independent/prior-load-results.json
+?? audit-evidence/20261016-independent/prior-report.md
+?? audit-evidence/20261016-independent/runtime-ui/
+?? audit-evidence/20261016-independent/signatures.json
+?? audit-evidence/20261016-independent/ui-first-run-results/
+?? audit-evidence/20261016-independent/vitest.json
+?? audit-evidence/20261016-session/
+?? src/core/table/cell-values.ts
+?? test/audit-20261016.test.ts

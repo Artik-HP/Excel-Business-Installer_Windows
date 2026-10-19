@@ -1,0 +1,14 @@
+{
+  "name": "build-headless-fix",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm",
+    "run",
+    "build"
+  ],
+  "started": "2026-10-16T19:46:27.526Z",
+  "finished": "2026-10-16T19:46:34.315Z",
+  "exitCode": 0
+}

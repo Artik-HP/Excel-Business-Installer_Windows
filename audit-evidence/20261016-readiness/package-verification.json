@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "version": "0.3.0",
+  "checkedAt": "2026-10-16T18:52:14.088Z",
+  "compiledFilesMatch": 126,
+  "documentsMatch": 19,
+  "sourceDocumentsMatch": 18,
+  "postBuildNote": "COMMERCIAL_PLAN.md contains post-build acceptance results; its packaged snapshot is retained",
+  "readmeMatches": true,
+  "files": [
+    {
+      "file": "StoreFlow-Setup-0.3.0.exe",
+      "absolutePath": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480\\StoreFlow-Setup-0.3.0.exe",
+      "bytes": 121156297,
+      "sha256": "CBC871167E5A5D0735CD2684A9B4B9286AA9B0F62547FADFFEC85BBE225FF228"
+    },
+    {
+      "file": "StoreFlow-Portable-0.3.0.exe",
+      "absolutePath": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480\\StoreFlow-Portable-0.3.0.exe",
+      "bytes": 121018950,
+      "sha256": "83F1D577CD17E7AC3A572BC20B2CC6710EFB096C3892E4072C395F54448EAA42"
+    },
+    {
+      "file": "StoreFlow-Setup-0.3.0.exe.blockmap",
+      "absolutePath": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480\\StoreFlow-Setup-0.3.0.exe.blockmap",
+      "bytes": 126812,
+      "sha256": "E4866D61CE2E43430E941848044C80A6364B4FFEDB29789D80C5826785203776"
+    },
+    {
+      "file": "latest.yml",
+      "absolutePath": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480\\latest.yml",
+      "bytes": 347,
+      "sha256": "BE01011BB6475798BD3A72B802088A958EBCF3B5B29604A80570A4CBB94718EB"
+    },
+    {
+      "file": "win-unpacked/resources/app.asar",
+      "absolutePath": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480\\win-unpacked\\resources\\app.asar",
+      "bytes": 81841318,
+      "sha256": "C76DBB1BB71655F3A72731D8EF6FB633730C3FC171FB0389987CBB869B0372DF"
+    },
+    {
+      "file": "win-unpacked/StoreFlow Business Manager.exe",
+      "absolutePath": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480\\win-unpacked\\StoreFlow Business Manager.exe",
+      "bytes": 246306304,
+      "sha256": "D91D564A82B60A802CBD760DC7F81D4DD24B52B20E9BCBF41799AD4B6F3AFCF5"
+    }
+  ]
+}

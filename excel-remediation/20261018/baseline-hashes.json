@@ -1,0 +1,38 @@
+[
+  {
+    "Path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\src\\core\\trading\\workbook.ts",
+    "Hash": "F5E20B5F686613C509D9A8F37B65250CF929583AC47D63482712CADE40402E2D"
+  },
+  {
+    "Path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\src\\core\\trading\\quality.ts",
+    "Hash": "D3CB4CCEA8CD7EA03D57BF0CF077197CA12C95333B78D8F9FF0DD269332CF200"
+  },
+  {
+    "Path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\src\\core\\trading\\planner.ts",
+    "Hash": "261FB7BAF463539E983103A770B472566C0743754E15A2D1A1DA7F3ED4B354F3"
+  },
+  {
+    "Path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\src\\shared\\contracts.ts",
+    "Hash": "82553FEAFAF95FADA9D2002BC19DF9033396DF1ADA9A21A7CEE0AB3D6C3B2E2D"
+  },
+  {
+    "Path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\src\\renderer\\WorkflowEditor.tsx",
+    "Hash": "5BF889D16AD8D6DF3051A323D5557A8944F57FFDC8AD95B0873053EA1C9F4234"
+  },
+  {
+    "Path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\package.json",
+    "Hash": "6339E14020ECC725C46DB03EED526CA9C331DBC2469506D4662980419999DDE4"
+  },
+  {
+    "Path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\package-lock.json",
+    "Hash": "D3F24B462E730422825DF0123E4FA99A03F11163EF4A67395623D0B3CA7EFB25"
+  },
+  {
+    "Path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\src\\shared\\brand.ts",
+    "Hash": "B99EC65B010B84C138E7A47D0FF4C9D56E84B0B09FE48CF23D3F52A27CB11B2B"
+  },
+  {
+    "Path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\README.md",
+    "Hash": "4AC88D1C5A5EE160D2AFECFF9947C0E31273489BEE88D77B8450F3536C14D04A"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "msi-ice-final",
+  "command": [
+    "C:\\Users\\artik\\AppData\\Local\\electron-builder\\Cache\\wix-4.0.0.5512.2\\wix-4.0.0.5512.2-1xm13\\smoke.exe",
+    "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-msi-final\\StoreFlow Business Manager 0.3.0.msi"
+  ],
+  "started": "2026-10-16T20:13:12.392Z",
+  "finished": "2026-10-16T20:13:16.928Z",
+  "exitCode": 0
+}

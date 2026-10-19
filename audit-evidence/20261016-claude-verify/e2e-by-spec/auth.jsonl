@@ -1,0 +1,262 @@
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userList","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userList","ok":1}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":0,"e":"Требуется вход в программу"}
+{"a":"snapshot","ok":0,"e":"Требуется вход в программу"}
+{"a":"productSave","ok":0,"e":"Требуется вход в программу"}
+{"a":"login","ok":1}
+{"a":"login","ok":1}
+{"a":"login","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userList","ok":1}
+{"a":"login","ok":1}
+{"a":"login","ok":1}
+{"a":"login","ok":1}
+{"a":"login","ok":1}
+{"a":"login","ok":1}
+{"a":"login","ok":1}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userList","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"logout","ok":1}
+{"a":"automationStatus","ok":0,"e":"Требуется вход в программу"}
+{"a":"login","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"dbInfo","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"automationStatus","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"productSave","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"post","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"settings","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"userCreate","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"integrationSave","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"backup","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"workflowList","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"kpiCompare","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"snapshot","ok":1}
+{"a":"post","ok":0,"e":"Выберите активный магазин"}
+{"a":"authAudit","ok":0,"e":"Недопустимая операция"}
+{"a":"preferences","ok":1}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"kpiCompare","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userList","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"logout","ok":1}
+{"a":"automationStatus","ok":0,"e":"Требуется вход в программу"}
+{"a":"login","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"dbInfo","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"automationStatus","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"kpiCompare","ok":1}
+{"a":"assistantPlan","ok":1}
+{"a":"reservationCreate","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"docCreate","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"storeSave","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"assistantApply","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"kpiCompare","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userList","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userSetRole","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userSetActive","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"logout","ok":1}
+{"a":"automationStatus","ok":0,"e":"Требуется вход в программу"}
+{"a":"login","ok":1}
+{"a":"login","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userSetRole","ok":0,"e":"Нельзя лишить прав единственного владельца"}
+{"a":"userSetActive","ok":0,"e":"Нельзя отключить единственного владельца"}
+{"a":"userSetPin","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userSetActive","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"logout","ok":1}
+{"a":"automationStatus","ok":0,"e":"Требуется вход в программу"}
+{"a":"login","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"dbInfo","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"automationStatus","ok":0,"e":"Недостаточно прав для этого действия"}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userList","ok":1}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":0,"e":"Требуется вход в программу"}
+{"a":"userRecover","ok":0,"e":"Код восстановления не подходит"}
+{"a":"userRecover","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":0,"e":"Требуется вход в программу"}
+{"a":"login","ok":1}
+{"a":"login","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userList","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"protectionOff","ok":0,"e":"PIN не подходит"}
+{"a":"protectionOff","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"kpiCompare","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userList","ok":1}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":0,"e":"Требуется вход в программу"}
+{"a":"login","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"kpiCompare","ok":1}
+{"a":"logout","ok":1}
+{"a":"automationStatus","ok":0,"e":"Требуется вход в программу"}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"kpiCompare","ok":1}
+{"a":"settings","ok":1}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"automationStatus","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"backgroundStatus","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userCreate","ok":1}
+{"a":"snapshot","ok":1}
+{"a":"userList","ok":1}
+{"a":"dbInfo","ok":1}
+{"a":"userList","ok":1}
+{"a":"session","ok":1}
+{"a":"automationStatus","ok":0,"e":"Требуется вход в программу"}
+{"a":"login","ok":1}

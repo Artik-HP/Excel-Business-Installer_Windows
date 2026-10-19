@@ -1,0 +1,14 @@
+{
+  "name": "build",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm",
+    "run",
+    "build"
+  ],
+  "started": "2026-10-16T19:33:28.064Z",
+  "finished": "2026-10-16T19:33:34.991Z",
+  "exitCode": 0
+}

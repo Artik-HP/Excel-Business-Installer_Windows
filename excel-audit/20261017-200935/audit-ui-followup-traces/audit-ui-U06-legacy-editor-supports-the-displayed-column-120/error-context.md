@@ -1,0 +1,2528 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: audit-ui.spec.ts >> U06 legacy editor supports the displayed column 120
+- Location: excel-audit\20261017-200935\audit-ui.spec.ts:73:1
+
+# Error details
+
+```
+Error: expect(locator).toHaveCount(expected) failed
+
+Locator:  getByRole('dialog').getByRole('alert')
+Expected: 0
+Received: 1
+Timeout:  2500ms
+
+Call log:
+  - Expect "toHaveCount" getByRole('dialog').getByRole('alert') with timeout 2500ms
+  - waiting for getByRole('dialog').getByRole('alert')
+    9 × locator resolved to 1 element
+      - unexpected value "1"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: SF
+      - generic [ref=e7]:
+        - strong [ref=e8]: StoreFlow
+        - generic [ref=e9]: Business Manager
+    - generic [ref=e10]: Рабочая база
+    - navigation "Выбрать" [ref=e13]:
+      - button "Главная" [ref=e14] [cursor=pointer]
+      - button "Товары" [ref=e21] [cursor=pointer]
+      - button "Склады и остатки" [ref=e27] [cursor=pointer]
+      - button "Продажи" [ref=e32] [cursor=pointer]
+      - button "Магазины" [ref=e37] [cursor=pointer]
+      - button "Поставщики" [ref=e43] [cursor=pointer]
+      - button "Закупки" [ref=e50] [cursor=pointer]
+      - button "Прайс-листы" [ref=e55] [cursor=pointer]
+      - button "Excel" [ref=e61] [cursor=pointer]
+      - button "Конструктор переноса" [ref=e67] [cursor=pointer]
+      - button "Аналитика" [ref=e72] [cursor=pointer]
+      - button "Отчёты" [ref=e76] [cursor=pointer]
+      - button "Документы" [ref=e82] [cursor=pointer]
+      - button "Автоматизация" [ref=e87] [cursor=pointer]
+      - button "Интеграции" [ref=e93] [cursor=pointer]
+      - button "История операций" [ref=e97] [cursor=pointer]
+      - button "AI-помощник" [ref=e103] [cursor=pointer]
+      - button "Настройки" [ref=e108] [cursor=pointer]
+    - generic [ref=e113]:
+      - text: Локальная база • офлайн
+      - generic [ref=e115]: v0.4.0
+  - generic [ref=e116]:
+    - banner [ref=e117]:
+      - generic [ref=e118]:
+        - text: StoreFlow
+        - generic [ref=e121]: Excel
+      - generic [ref=e122]:
+        - combobox "Магазин" [ref=e123]:
+          - option "Вся сеть" [selected]
+        - button "Тема" [ref=e124] [cursor=pointer]
+        - button "Уведомления" [ref=e127] [cursor=pointer]
+    - main [ref=e131]:
+      - generic [ref=e132]:
+        - generic [ref=e133]:
+          - paragraph [ref=e134]: Вся сеть / Рабочая база
+          - heading "Excel" [level=1] [ref=e135]
+        - searchbox "Поиск по названию, SKU, штрихкоду" [ref=e140]
+      - alert [ref=e141]:
+        - generic [ref=e142]: "Ошибка: Error invoking remote method 'storeflow:call': Error: Проверьте заполнение полей: column"
+        - button "Закрыть" [ref=e143] [cursor=pointer]: ×
+      - generic [ref=e144]:
+        - generic [ref=e145]:
+          - button "Открыть таблицу" [ref=e146] [cursor=pointer]
+          - button "Создать XLSX" [ref=e147] [cursor=pointer]
+          - button "Торговые таблицы" [ref=e148] [cursor=pointer]
+        - generic [ref=e149]:
+          - generic [ref=e150]: 1. Предпросмотр
+          - generic [ref=e151]: 2. Сопоставление
+          - generic [ref=e152]: 3. Проверка
+          - generic [ref=e153]: 4. Подтверждение
+          - generic [ref=e154]: 5. Результат
+        - generic [ref=e155]:
+          - generic [ref=e156]:
+            - button "Редактор таблицы" [ref=e157] [cursor=pointer]
+            - button "Инструменты данных" [ref=e158] [cursor=pointer]
+          - generic [ref=e159]:
+            - heading "wide-legacy.csv" [level=2] [ref=e160]
+            - generic [ref=e161]: 1 строк
+          - paragraph [ref=e162]: "Формат: CSV · Кодировка: utf-8 · Разделитель: ;"
+          - generic [ref=e163]:
+            - generic [ref=e164]:
+              - generic [ref=e165]: Кодировка
+              - combobox "Кодировка" [ref=e166]:
+                - option "Определить автоматически" [selected]
+                - option "utf-8"
+                - option "windows-1251"
+                - option "utf-16le"
+                - option "utf-16be"
+                - option "ibm866"
+                - option "koi8-u"
+            - generic [ref=e167]:
+              - generic [ref=e168]: Разделитель
+              - combobox "Разделитель" [ref=e169]:
+                - option "Определить автоматически" [selected]
+                - option "Точка с запятой (;)"
+                - option "Запятая (,)"
+                - option "Табуляция"
+                - option "Вертикальная черта (|)"
+            - button "Перечитать файл" [ref=e170] [cursor=pointer]
+          - generic [ref=e171]:
+            - generic [ref=e172]:
+              - generic [ref=e173]: Лист
+              - combobox "Лист" [ref=e174]:
+                - option "wide-legacy" [selected]
+            - generic [ref=e175]:
+              - generic [ref=e176]: Операция
+              - combobox "Операция" [ref=e177]:
+                - option "Каталог" [selected]
+                - option "Остатки (инвентаризация)"
+                - option "Продажи (строка = документ)"
+            - generic [ref=e178]:
+              - generic [ref=e179]: Статус
+              - combobox "Статус" [ref=e180]:
+                - option "Только новые товары" [selected]
+                - option "Обновить существующие SKU"
+            - generic [ref=e181]:
+              - generic [ref=e182]: Шаблон
+              - combobox "Шаблон" [ref=e183]:
+                - option "—" [selected]
+          - table [ref=e185]:
+            - rowgroup [ref=e186]:
+              - row [ref=e187]:
+                - columnheader "SKU" [ref=e188]
+                - columnheader "Name" [ref=e189]
+                - columnheader "Col0" [ref=e190]
+                - columnheader "Col1" [ref=e191]
+                - columnheader "Col2" [ref=e192]
+                - columnheader "Col3" [ref=e193]
+                - columnheader "Col4" [ref=e194]
+                - columnheader "Col5" [ref=e195]
+                - columnheader "Col6" [ref=e196]
+                - columnheader "Col7" [ref=e197]
+                - columnheader "Col8" [ref=e198]
+                - columnheader "Col9" [ref=e199]
+                - columnheader "Col10" [ref=e200]
+                - columnheader "Col11" [ref=e201]
+                - columnheader "Col12" [ref=e202]
+                - columnheader "Col13" [ref=e203]
+                - columnheader "Col14" [ref=e204]
+                - columnheader "Col15" [ref=e205]
+                - columnheader "Col16" [ref=e206]
+                - columnheader "Col17" [ref=e207]
+                - columnheader "Col18" [ref=e208]
+                - columnheader "Col19" [ref=e209]
+                - columnheader "Col20" [ref=e210]
+                - columnheader "Col21" [ref=e211]
+                - columnheader "Col22" [ref=e212]
+                - columnheader "Col23" [ref=e213]
+                - columnheader "Col24" [ref=e214]
+                - columnheader "Col25" [ref=e215]
+                - columnheader "Col26" [ref=e216]
+                - columnheader "Col27" [ref=e217]
+                - columnheader "Col28" [ref=e218]
+                - columnheader "Col29" [ref=e219]
+                - columnheader "Col30" [ref=e220]
+                - columnheader "Col31" [ref=e221]
+                - columnheader "Col32" [ref=e222]
+                - columnheader "Col33" [ref=e223]
+                - columnheader "Col34" [ref=e224]
+                - columnheader "Col35" [ref=e225]
+                - columnheader "Col36" [ref=e226]
+                - columnheader "Col37" [ref=e227]
+                - columnheader "Col38" [ref=e228]
+                - columnheader "Col39" [ref=e229]
+                - columnheader "Col40" [ref=e230]
+                - columnheader "Col41" [ref=e231]
+                - columnheader "Col42" [ref=e232]
+                - columnheader "Col43" [ref=e233]
+                - columnheader "Col44" [ref=e234]
+                - columnheader "Col45" [ref=e235]
+                - columnheader "Col46" [ref=e236]
+                - columnheader "Col47" [ref=e237]
+                - columnheader "Col48" [ref=e238]
+                - columnheader "Col49" [ref=e239]
+                - columnheader "Col50" [ref=e240]
+                - columnheader "Col51" [ref=e241]
+                - columnheader "Col52" [ref=e242]
+                - columnheader "Col53" [ref=e243]
+                - columnheader "Col54" [ref=e244]
+                - columnheader "Col55" [ref=e245]
+                - columnheader "Col56" [ref=e246]
+                - columnheader "Col57" [ref=e247]
+                - columnheader "Col58" [ref=e248]
+                - columnheader "Col59" [ref=e249]
+                - columnheader "Col60" [ref=e250]
+                - columnheader "Col61" [ref=e251]
+                - columnheader "Col62" [ref=e252]
+                - columnheader "Col63" [ref=e253]
+                - columnheader "Col64" [ref=e254]
+                - columnheader "Col65" [ref=e255]
+                - columnheader "Col66" [ref=e256]
+                - columnheader "Col67" [ref=e257]
+                - columnheader "Col68" [ref=e258]
+                - columnheader "Col69" [ref=e259]
+                - columnheader "Col70" [ref=e260]
+                - columnheader "Col71" [ref=e261]
+                - columnheader "Col72" [ref=e262]
+                - columnheader "Col73" [ref=e263]
+                - columnheader "Col74" [ref=e264]
+                - columnheader "Col75" [ref=e265]
+                - columnheader "Col76" [ref=e266]
+                - columnheader "Col77" [ref=e267]
+                - columnheader "Col78" [ref=e268]
+                - columnheader "Col79" [ref=e269]
+                - columnheader "Col80" [ref=e270]
+                - columnheader "Col81" [ref=e271]
+                - columnheader "Col82" [ref=e272]
+                - columnheader "Col83" [ref=e273]
+                - columnheader "Col84" [ref=e274]
+                - columnheader "Col85" [ref=e275]
+                - columnheader "Col86" [ref=e276]
+                - columnheader "Col87" [ref=e277]
+                - columnheader "Col88" [ref=e278]
+                - columnheader "Col89" [ref=e279]
+                - columnheader "Col90" [ref=e280]
+                - columnheader "Col91" [ref=e281]
+                - columnheader "Col92" [ref=e282]
+                - columnheader "Col93" [ref=e283]
+                - columnheader "Col94" [ref=e284]
+                - columnheader "Col95" [ref=e285]
+                - columnheader "Col96" [ref=e286]
+                - columnheader "Col97" [ref=e287]
+                - columnheader "Col98" [ref=e288]
+                - columnheader "Col99" [ref=e289]
+                - columnheader "Col100" [ref=e290]
+                - columnheader "Col101" [ref=e291]
+                - columnheader "Col102" [ref=e292]
+                - columnheader "Col103" [ref=e293]
+                - columnheader "Col104" [ref=e294]
+                - columnheader "Col105" [ref=e295]
+                - columnheader "Col106" [ref=e296]
+                - columnheader "Col107" [ref=e297]
+                - columnheader "Col108" [ref=e298]
+                - columnheader "Col109" [ref=e299]
+                - columnheader "Col110" [ref=e300]
+                - columnheader "Col111" [ref=e301]
+                - columnheader "Col112" [ref=e302]
+                - columnheader "Col113" [ref=e303]
+                - columnheader "Col114" [ref=e304]
+                - columnheader "Col115" [ref=e305]
+                - columnheader "Col116" [ref=e306]
+                - columnheader "Col117" [ref=e307]
+            - rowgroup [ref=e308]:
+              - row [ref=e309]:
+                - cell "007" [ref=e310]
+                - cell "Tea" [ref=e311]
+                - cell "1" [ref=e312]
+                - cell "1" [ref=e313]
+                - cell "1" [ref=e314]
+                - cell "1" [ref=e315]
+                - cell "1" [ref=e316]
+                - cell "1" [ref=e317]
+                - cell "1" [ref=e318]
+                - cell "1" [ref=e319]
+                - cell "1" [ref=e320]
+                - cell "1" [ref=e321]
+                - cell "1" [ref=e322]
+                - cell "1" [ref=e323]
+                - cell "1" [ref=e324]
+                - cell "1" [ref=e325]
+                - cell "1" [ref=e326]
+                - cell "1" [ref=e327]
+                - cell "1" [ref=e328]
+                - cell "1" [ref=e329]
+                - cell "1" [ref=e330]
+                - cell "1" [ref=e331]
+                - cell "1" [ref=e332]
+                - cell "1" [ref=e333]
+                - cell "1" [ref=e334]
+                - cell "1" [ref=e335]
+                - cell "1" [ref=e336]
+                - cell "1" [ref=e337]
+                - cell "1" [ref=e338]
+                - cell "1" [ref=e339]
+                - cell "1" [ref=e340]
+                - cell "1" [ref=e341]
+                - cell "1" [ref=e342]
+                - cell "1" [ref=e343]
+                - cell "1" [ref=e344]
+                - cell "1" [ref=e345]
+                - cell "1" [ref=e346]
+                - cell "1" [ref=e347]
+                - cell "1" [ref=e348]
+                - cell "1" [ref=e349]
+                - cell "1" [ref=e350]
+                - cell "1" [ref=e351]
+                - cell "1" [ref=e352]
+                - cell "1" [ref=e353]
+                - cell "1" [ref=e354]
+                - cell "1" [ref=e355]
+                - cell "1" [ref=e356]
+                - cell "1" [ref=e357]
+                - cell "1" [ref=e358]
+                - cell "1" [ref=e359]
+                - cell "1" [ref=e360]
+                - cell "1" [ref=e361]
+                - cell "1" [ref=e362]
+                - cell "1" [ref=e363]
+                - cell "1" [ref=e364]
+                - cell "1" [ref=e365]
+                - cell "1" [ref=e366]
+                - cell "1" [ref=e367]
+                - cell "1" [ref=e368]
+                - cell "1" [ref=e369]
+                - cell "1" [ref=e370]
+                - cell "1" [ref=e371]
+                - cell "1" [ref=e372]
+                - cell "1" [ref=e373]
+                - cell "1" [ref=e374]
+                - cell "1" [ref=e375]
+                - cell "1" [ref=e376]
+                - cell "1" [ref=e377]
+                - cell "1" [ref=e378]
+                - cell "1" [ref=e379]
+                - cell "1" [ref=e380]
+                - cell "1" [ref=e381]
+                - cell "1" [ref=e382]
+                - cell "1" [ref=e383]
+                - cell "1" [ref=e384]
+                - cell "1" [ref=e385]
+                - cell "1" [ref=e386]
+                - cell "1" [ref=e387]
+                - cell "1" [ref=e388]
+                - cell "1" [ref=e389]
+                - cell "1" [ref=e390]
+                - cell "1" [ref=e391]
+                - cell "1" [ref=e392]
+                - cell "1" [ref=e393]
+                - cell "1" [ref=e394]
+                - cell "1" [ref=e395]
+                - cell "1" [ref=e396]
+                - cell "1" [ref=e397]
+                - cell "1" [ref=e398]
+                - cell "1" [ref=e399]
+                - cell "1" [ref=e400]
+                - cell "1" [ref=e401]
+                - cell "1" [ref=e402]
+                - cell "1" [ref=e403]
+                - cell "1" [ref=e404]
+                - cell "1" [ref=e405]
+                - cell "1" [ref=e406]
+                - cell "1" [ref=e407]
+                - cell "1" [ref=e408]
+                - cell "1" [ref=e409]
+                - cell "1" [ref=e410]
+                - cell "1" [ref=e411]
+                - cell "1" [ref=e412]
+                - cell "1" [ref=e413]
+                - cell "1" [ref=e414]
+                - cell "1" [ref=e415]
+                - cell "1" [ref=e416]
+                - cell "1" [ref=e417]
+                - cell "1" [ref=e418]
+                - cell "1" [ref=e419]
+                - cell "1" [ref=e420]
+                - cell "1" [ref=e421]
+                - cell "1" [ref=e422]
+                - cell "1" [ref=e423]
+                - cell "1" [ref=e424]
+                - cell "1" [ref=e425]
+                - cell "1" [ref=e426]
+                - cell "1" [ref=e427]
+                - cell "1" [ref=e428]
+                - cell "1" [ref=e429]
+        - generic [ref=e430]:
+          - heading "Сопоставление" [level=2] [ref=e431]
+          - generic [ref=e432]:
+            - generic [ref=e433]:
+              - generic [ref=e434]: Артикул
+              - combobox "Артикул" [ref=e435]:
+                - option "—"
+                - option "SKU" [selected]
+                - option "Name"
+                - option "Col0"
+                - option "Col1"
+                - option "Col2"
+                - option "Col3"
+                - option "Col4"
+                - option "Col5"
+                - option "Col6"
+                - option "Col7"
+                - option "Col8"
+                - option "Col9"
+                - option "Col10"
+                - option "Col11"
+                - option "Col12"
+                - option "Col13"
+                - option "Col14"
+                - option "Col15"
+                - option "Col16"
+                - option "Col17"
+                - option "Col18"
+                - option "Col19"
+                - option "Col20"
+                - option "Col21"
+                - option "Col22"
+                - option "Col23"
+                - option "Col24"
+                - option "Col25"
+                - option "Col26"
+                - option "Col27"
+                - option "Col28"
+                - option "Col29"
+                - option "Col30"
+                - option "Col31"
+                - option "Col32"
+                - option "Col33"
+                - option "Col34"
+                - option "Col35"
+                - option "Col36"
+                - option "Col37"
+                - option "Col38"
+                - option "Col39"
+                - option "Col40"
+                - option "Col41"
+                - option "Col42"
+                - option "Col43"
+                - option "Col44"
+                - option "Col45"
+                - option "Col46"
+                - option "Col47"
+                - option "Col48"
+                - option "Col49"
+                - option "Col50"
+                - option "Col51"
+                - option "Col52"
+                - option "Col53"
+                - option "Col54"
+                - option "Col55"
+                - option "Col56"
+                - option "Col57"
+                - option "Col58"
+                - option "Col59"
+                - option "Col60"
+                - option "Col61"
+                - option "Col62"
+                - option "Col63"
+                - option "Col64"
+                - option "Col65"
+                - option "Col66"
+                - option "Col67"
+                - option "Col68"
+                - option "Col69"
+                - option "Col70"
+                - option "Col71"
+                - option "Col72"
+                - option "Col73"
+                - option "Col74"
+                - option "Col75"
+                - option "Col76"
+                - option "Col77"
+                - option "Col78"
+                - option "Col79"
+                - option "Col80"
+                - option "Col81"
+                - option "Col82"
+                - option "Col83"
+                - option "Col84"
+                - option "Col85"
+                - option "Col86"
+                - option "Col87"
+                - option "Col88"
+                - option "Col89"
+                - option "Col90"
+                - option "Col91"
+                - option "Col92"
+                - option "Col93"
+                - option "Col94"
+                - option "Col95"
+                - option "Col96"
+                - option "Col97"
+                - option "Col98"
+                - option "Col99"
+                - option "Col100"
+                - option "Col101"
+                - option "Col102"
+                - option "Col103"
+                - option "Col104"
+                - option "Col105"
+                - option "Col106"
+                - option "Col107"
+                - option "Col108"
+                - option "Col109"
+                - option "Col110"
+                - option "Col111"
+                - option "Col112"
+                - option "Col113"
+                - option "Col114"
+                - option "Col115"
+                - option "Col116"
+                - option "Col117"
+            - generic [ref=e436]:
+              - generic [ref=e437]: Название
+              - combobox "Название" [ref=e438]:
+                - option "—" [selected]
+                - option "SKU"
+                - option "Name"
+                - option "Col0"
+                - option "Col1"
+                - option "Col2"
+                - option "Col3"
+                - option "Col4"
+                - option "Col5"
+                - option "Col6"
+                - option "Col7"
+                - option "Col8"
+                - option "Col9"
+                - option "Col10"
+                - option "Col11"
+                - option "Col12"
+                - option "Col13"
+                - option "Col14"
+                - option "Col15"
+                - option "Col16"
+                - option "Col17"
+                - option "Col18"
+                - option "Col19"
+                - option "Col20"
+                - option "Col21"
+                - option "Col22"
+                - option "Col23"
+                - option "Col24"
+                - option "Col25"
+                - option "Col26"
+                - option "Col27"
+                - option "Col28"
+                - option "Col29"
+                - option "Col30"
+                - option "Col31"
+                - option "Col32"
+                - option "Col33"
+                - option "Col34"
+                - option "Col35"
+                - option "Col36"
+                - option "Col37"
+                - option "Col38"
+                - option "Col39"
+                - option "Col40"
+                - option "Col41"
+                - option "Col42"
+                - option "Col43"
+                - option "Col44"
+                - option "Col45"
+                - option "Col46"
+                - option "Col47"
+                - option "Col48"
+                - option "Col49"
+                - option "Col50"
+                - option "Col51"
+                - option "Col52"
+                - option "Col53"
+                - option "Col54"
+                - option "Col55"
+                - option "Col56"
+                - option "Col57"
+                - option "Col58"
+                - option "Col59"
+                - option "Col60"
+                - option "Col61"
+                - option "Col62"
+                - option "Col63"
+                - option "Col64"
+                - option "Col65"
+                - option "Col66"
+                - option "Col67"
+                - option "Col68"
+                - option "Col69"
+                - option "Col70"
+                - option "Col71"
+                - option "Col72"
+                - option "Col73"
+                - option "Col74"
+                - option "Col75"
+                - option "Col76"
+                - option "Col77"
+                - option "Col78"
+                - option "Col79"
+                - option "Col80"
+                - option "Col81"
+                - option "Col82"
+                - option "Col83"
+                - option "Col84"
+                - option "Col85"
+                - option "Col86"
+                - option "Col87"
+                - option "Col88"
+                - option "Col89"
+                - option "Col90"
+                - option "Col91"
+                - option "Col92"
+                - option "Col93"
+                - option "Col94"
+                - option "Col95"
+                - option "Col96"
+                - option "Col97"
+                - option "Col98"
+                - option "Col99"
+                - option "Col100"
+                - option "Col101"
+                - option "Col102"
+                - option "Col103"
+                - option "Col104"
+                - option "Col105"
+                - option "Col106"
+                - option "Col107"
+                - option "Col108"
+                - option "Col109"
+                - option "Col110"
+                - option "Col111"
+                - option "Col112"
+                - option "Col113"
+                - option "Col114"
+                - option "Col115"
+                - option "Col116"
+                - option "Col117"
+            - generic [ref=e439]:
+              - generic [ref=e440]: Розничная цена
+              - combobox "Розничная цена" [ref=e441]:
+                - option "—" [selected]
+                - option "SKU"
+                - option "Name"
+                - option "Col0"
+                - option "Col1"
+                - option "Col2"
+                - option "Col3"
+                - option "Col4"
+                - option "Col5"
+                - option "Col6"
+                - option "Col7"
+                - option "Col8"
+                - option "Col9"
+                - option "Col10"
+                - option "Col11"
+                - option "Col12"
+                - option "Col13"
+                - option "Col14"
+                - option "Col15"
+                - option "Col16"
+                - option "Col17"
+                - option "Col18"
+                - option "Col19"
+                - option "Col20"
+                - option "Col21"
+                - option "Col22"
+                - option "Col23"
+                - option "Col24"
+                - option "Col25"
+                - option "Col26"
+                - option "Col27"
+                - option "Col28"
+                - option "Col29"
+                - option "Col30"
+                - option "Col31"
+                - option "Col32"
+                - option "Col33"
+                - option "Col34"
+                - option "Col35"
+                - option "Col36"
+                - option "Col37"
+                - option "Col38"
+                - option "Col39"
+                - option "Col40"
+                - option "Col41"
+                - option "Col42"
+                - option "Col43"
+                - option "Col44"
+                - option "Col45"
+                - option "Col46"
+                - option "Col47"
+                - option "Col48"
+                - option "Col49"
+                - option "Col50"
+                - option "Col51"
+                - option "Col52"
+                - option "Col53"
+                - option "Col54"
+                - option "Col55"
+                - option "Col56"
+                - option "Col57"
+                - option "Col58"
+                - option "Col59"
+                - option "Col60"
+                - option "Col61"
+                - option "Col62"
+                - option "Col63"
+                - option "Col64"
+                - option "Col65"
+                - option "Col66"
+                - option "Col67"
+                - option "Col68"
+                - option "Col69"
+                - option "Col70"
+                - option "Col71"
+                - option "Col72"
+                - option "Col73"
+                - option "Col74"
+                - option "Col75"
+                - option "Col76"
+                - option "Col77"
+                - option "Col78"
+                - option "Col79"
+                - option "Col80"
+                - option "Col81"
+                - option "Col82"
+                - option "Col83"
+                - option "Col84"
+                - option "Col85"
+                - option "Col86"
+                - option "Col87"
+                - option "Col88"
+                - option "Col89"
+                - option "Col90"
+                - option "Col91"
+                - option "Col92"
+                - option "Col93"
+                - option "Col94"
+                - option "Col95"
+                - option "Col96"
+                - option "Col97"
+                - option "Col98"
+                - option "Col99"
+                - option "Col100"
+                - option "Col101"
+                - option "Col102"
+                - option "Col103"
+                - option "Col104"
+                - option "Col105"
+                - option "Col106"
+                - option "Col107"
+                - option "Col108"
+                - option "Col109"
+                - option "Col110"
+                - option "Col111"
+                - option "Col112"
+                - option "Col113"
+                - option "Col114"
+                - option "Col115"
+                - option "Col116"
+                - option "Col117"
+            - generic [ref=e442]:
+              - generic [ref=e443]: Закупочная цена
+              - combobox "Закупочная цена" [ref=e444]:
+                - option "—" [selected]
+                - option "SKU"
+                - option "Name"
+                - option "Col0"
+                - option "Col1"
+                - option "Col2"
+                - option "Col3"
+                - option "Col4"
+                - option "Col5"
+                - option "Col6"
+                - option "Col7"
+                - option "Col8"
+                - option "Col9"
+                - option "Col10"
+                - option "Col11"
+                - option "Col12"
+                - option "Col13"
+                - option "Col14"
+                - option "Col15"
+                - option "Col16"
+                - option "Col17"
+                - option "Col18"
+                - option "Col19"
+                - option "Col20"
+                - option "Col21"
+                - option "Col22"
+                - option "Col23"
+                - option "Col24"
+                - option "Col25"
+                - option "Col26"
+                - option "Col27"
+                - option "Col28"
+                - option "Col29"
+                - option "Col30"
+                - option "Col31"
+                - option "Col32"
+                - option "Col33"
+                - option "Col34"
+                - option "Col35"
+                - option "Col36"
+                - option "Col37"
+                - option "Col38"
+                - option "Col39"
+                - option "Col40"
+                - option "Col41"
+                - option "Col42"
+                - option "Col43"
+                - option "Col44"
+                - option "Col45"
+                - option "Col46"
+                - option "Col47"
+                - option "Col48"
+                - option "Col49"
+                - option "Col50"
+                - option "Col51"
+                - option "Col52"
+                - option "Col53"
+                - option "Col54"
+                - option "Col55"
+                - option "Col56"
+                - option "Col57"
+                - option "Col58"
+                - option "Col59"
+                - option "Col60"
+                - option "Col61"
+                - option "Col62"
+                - option "Col63"
+                - option "Col64"
+                - option "Col65"
+                - option "Col66"
+                - option "Col67"
+                - option "Col68"
+                - option "Col69"
+                - option "Col70"
+                - option "Col71"
+                - option "Col72"
+                - option "Col73"
+                - option "Col74"
+                - option "Col75"
+                - option "Col76"
+                - option "Col77"
+                - option "Col78"
+                - option "Col79"
+                - option "Col80"
+                - option "Col81"
+                - option "Col82"
+                - option "Col83"
+                - option "Col84"
+                - option "Col85"
+                - option "Col86"
+                - option "Col87"
+                - option "Col88"
+                - option "Col89"
+                - option "Col90"
+                - option "Col91"
+                - option "Col92"
+                - option "Col93"
+                - option "Col94"
+                - option "Col95"
+                - option "Col96"
+                - option "Col97"
+                - option "Col98"
+                - option "Col99"
+                - option "Col100"
+                - option "Col101"
+                - option "Col102"
+                - option "Col103"
+                - option "Col104"
+                - option "Col105"
+                - option "Col106"
+                - option "Col107"
+                - option "Col108"
+                - option "Col109"
+                - option "Col110"
+                - option "Col111"
+                - option "Col112"
+                - option "Col113"
+                - option "Col114"
+                - option "Col115"
+                - option "Col116"
+                - option "Col117"
+            - generic [ref=e445]:
+              - generic [ref=e446]: Количество
+              - combobox "Количество" [ref=e447]:
+                - option "—" [selected]
+                - option "SKU"
+                - option "Name"
+                - option "Col0"
+                - option "Col1"
+                - option "Col2"
+                - option "Col3"
+                - option "Col4"
+                - option "Col5"
+                - option "Col6"
+                - option "Col7"
+                - option "Col8"
+                - option "Col9"
+                - option "Col10"
+                - option "Col11"
+                - option "Col12"
+                - option "Col13"
+                - option "Col14"
+                - option "Col15"
+                - option "Col16"
+                - option "Col17"
+                - option "Col18"
+                - option "Col19"
+                - option "Col20"
+                - option "Col21"
+                - option "Col22"
+                - option "Col23"
+                - option "Col24"
+                - option "Col25"
+                - option "Col26"
+                - option "Col27"
+                - option "Col28"
+                - option "Col29"
+                - option "Col30"
+                - option "Col31"
+                - option "Col32"
+                - option "Col33"
+                - option "Col34"
+                - option "Col35"
+                - option "Col36"
+                - option "Col37"
+                - option "Col38"
+                - option "Col39"
+                - option "Col40"
+                - option "Col41"
+                - option "Col42"
+                - option "Col43"
+                - option "Col44"
+                - option "Col45"
+                - option "Col46"
+                - option "Col47"
+                - option "Col48"
+                - option "Col49"
+                - option "Col50"
+                - option "Col51"
+                - option "Col52"
+                - option "Col53"
+                - option "Col54"
+                - option "Col55"
+                - option "Col56"
+                - option "Col57"
+                - option "Col58"
+                - option "Col59"
+                - option "Col60"
+                - option "Col61"
+                - option "Col62"
+                - option "Col63"
+                - option "Col64"
+                - option "Col65"
+                - option "Col66"
+                - option "Col67"
+                - option "Col68"
+                - option "Col69"
+                - option "Col70"
+                - option "Col71"
+                - option "Col72"
+                - option "Col73"
+                - option "Col74"
+                - option "Col75"
+                - option "Col76"
+                - option "Col77"
+                - option "Col78"
+                - option "Col79"
+                - option "Col80"
+                - option "Col81"
+                - option "Col82"
+                - option "Col83"
+                - option "Col84"
+                - option "Col85"
+                - option "Col86"
+                - option "Col87"
+                - option "Col88"
+                - option "Col89"
+                - option "Col90"
+                - option "Col91"
+                - option "Col92"
+                - option "Col93"
+                - option "Col94"
+                - option "Col95"
+                - option "Col96"
+                - option "Col97"
+                - option "Col98"
+                - option "Col99"
+                - option "Col100"
+                - option "Col101"
+                - option "Col102"
+                - option "Col103"
+                - option "Col104"
+                - option "Col105"
+                - option "Col106"
+                - option "Col107"
+                - option "Col108"
+                - option "Col109"
+                - option "Col110"
+                - option "Col111"
+                - option "Col112"
+                - option "Col113"
+                - option "Col114"
+                - option "Col115"
+                - option "Col116"
+                - option "Col117"
+            - generic [ref=e448]:
+              - generic [ref=e449]: Штрихкод
+              - combobox "Штрихкод" [ref=e450]:
+                - option "—" [selected]
+                - option "SKU"
+                - option "Name"
+                - option "Col0"
+                - option "Col1"
+                - option "Col2"
+                - option "Col3"
+                - option "Col4"
+                - option "Col5"
+                - option "Col6"
+                - option "Col7"
+                - option "Col8"
+                - option "Col9"
+                - option "Col10"
+                - option "Col11"
+                - option "Col12"
+                - option "Col13"
+                - option "Col14"
+                - option "Col15"
+                - option "Col16"
+                - option "Col17"
+                - option "Col18"
+                - option "Col19"
+                - option "Col20"
+                - option "Col21"
+                - option "Col22"
+                - option "Col23"
+                - option "Col24"
+                - option "Col25"
+                - option "Col26"
+                - option "Col27"
+                - option "Col28"
+                - option "Col29"
+                - option "Col30"
+                - option "Col31"
+                - option "Col32"
+                - option "Col33"
+                - option "Col34"
+                - option "Col35"
+                - option "Col36"
+                - option "Col37"
+                - option "Col38"
+                - option "Col39"
+                - option "Col40"
+                - option "Col41"
+                - option "Col42"
+                - option "Col43"
+                - option "Col44"
+                - option "Col45"
+                - option "Col46"
+                - option "Col47"
+                - option "Col48"
+                - option "Col49"
+                - option "Col50"
+                - option "Col51"
+                - option "Col52"
+                - option "Col53"
+                - option "Col54"
+                - option "Col55"
+                - option "Col56"
+                - option "Col57"
+                - option "Col58"
+                - option "Col59"
+                - option "Col60"
+                - option "Col61"
+                - option "Col62"
+                - option "Col63"
+                - option "Col64"
+                - option "Col65"
+                - option "Col66"
+                - option "Col67"
+                - option "Col68"
+                - option "Col69"
+                - option "Col70"
+                - option "Col71"
+                - option "Col72"
+                - option "Col73"
+                - option "Col74"
+                - option "Col75"
+                - option "Col76"
+                - option "Col77"
+                - option "Col78"
+                - option "Col79"
+                - option "Col80"
+                - option "Col81"
+                - option "Col82"
+                - option "Col83"
+                - option "Col84"
+                - option "Col85"
+                - option "Col86"
+                - option "Col87"
+                - option "Col88"
+                - option "Col89"
+                - option "Col90"
+                - option "Col91"
+                - option "Col92"
+                - option "Col93"
+                - option "Col94"
+                - option "Col95"
+                - option "Col96"
+                - option "Col97"
+                - option "Col98"
+                - option "Col99"
+                - option "Col100"
+                - option "Col101"
+                - option "Col102"
+                - option "Col103"
+                - option "Col104"
+                - option "Col105"
+                - option "Col106"
+                - option "Col107"
+                - option "Col108"
+                - option "Col109"
+                - option "Col110"
+                - option "Col111"
+                - option "Col112"
+                - option "Col113"
+                - option "Col114"
+                - option "Col115"
+                - option "Col116"
+                - option "Col117"
+            - generic [ref=e451]:
+              - generic [ref=e452]: Категория
+              - combobox "Категория" [ref=e453]:
+                - option "—" [selected]
+                - option "SKU"
+                - option "Name"
+                - option "Col0"
+                - option "Col1"
+                - option "Col2"
+                - option "Col3"
+                - option "Col4"
+                - option "Col5"
+                - option "Col6"
+                - option "Col7"
+                - option "Col8"
+                - option "Col9"
+                - option "Col10"
+                - option "Col11"
+                - option "Col12"
+                - option "Col13"
+                - option "Col14"
+                - option "Col15"
+                - option "Col16"
+                - option "Col17"
+                - option "Col18"
+                - option "Col19"
+                - option "Col20"
+                - option "Col21"
+                - option "Col22"
+                - option "Col23"
+                - option "Col24"
+                - option "Col25"
+                - option "Col26"
+                - option "Col27"
+                - option "Col28"
+                - option "Col29"
+                - option "Col30"
+                - option "Col31"
+                - option "Col32"
+                - option "Col33"
+                - option "Col34"
+                - option "Col35"
+                - option "Col36"
+                - option "Col37"
+                - option "Col38"
+                - option "Col39"
+                - option "Col40"
+                - option "Col41"
+                - option "Col42"
+                - option "Col43"
+                - option "Col44"
+                - option "Col45"
+                - option "Col46"
+                - option "Col47"
+                - option "Col48"
+                - option "Col49"
+                - option "Col50"
+                - option "Col51"
+                - option "Col52"
+                - option "Col53"
+                - option "Col54"
+                - option "Col55"
+                - option "Col56"
+                - option "Col57"
+                - option "Col58"
+                - option "Col59"
+                - option "Col60"
+                - option "Col61"
+                - option "Col62"
+                - option "Col63"
+                - option "Col64"
+                - option "Col65"
+                - option "Col66"
+                - option "Col67"
+                - option "Col68"
+                - option "Col69"
+                - option "Col70"
+                - option "Col71"
+                - option "Col72"
+                - option "Col73"
+                - option "Col74"
+                - option "Col75"
+                - option "Col76"
+                - option "Col77"
+                - option "Col78"
+                - option "Col79"
+                - option "Col80"
+                - option "Col81"
+                - option "Col82"
+                - option "Col83"
+                - option "Col84"
+                - option "Col85"
+                - option "Col86"
+                - option "Col87"
+                - option "Col88"
+                - option "Col89"
+                - option "Col90"
+                - option "Col91"
+                - option "Col92"
+                - option "Col93"
+                - option "Col94"
+                - option "Col95"
+                - option "Col96"
+                - option "Col97"
+                - option "Col98"
+                - option "Col99"
+                - option "Col100"
+                - option "Col101"
+                - option "Col102"
+                - option "Col103"
+                - option "Col104"
+                - option "Col105"
+                - option "Col106"
+                - option "Col107"
+                - option "Col108"
+                - option "Col109"
+                - option "Col110"
+                - option "Col111"
+                - option "Col112"
+                - option "Col113"
+                - option "Col114"
+                - option "Col115"
+                - option "Col116"
+                - option "Col117"
+            - generic [ref=e454]:
+              - generic [ref=e455]: Единица
+              - combobox "Единица" [ref=e456]:
+                - option "—" [selected]
+                - option "SKU"
+                - option "Name"
+                - option "Col0"
+                - option "Col1"
+                - option "Col2"
+                - option "Col3"
+                - option "Col4"
+                - option "Col5"
+                - option "Col6"
+                - option "Col7"
+                - option "Col8"
+                - option "Col9"
+                - option "Col10"
+                - option "Col11"
+                - option "Col12"
+                - option "Col13"
+                - option "Col14"
+                - option "Col15"
+                - option "Col16"
+                - option "Col17"
+                - option "Col18"
+                - option "Col19"
+                - option "Col20"
+                - option "Col21"
+                - option "Col22"
+                - option "Col23"
+                - option "Col24"
+                - option "Col25"
+                - option "Col26"
+                - option "Col27"
+                - option "Col28"
+                - option "Col29"
+                - option "Col30"
+                - option "Col31"
+                - option "Col32"
+                - option "Col33"
+                - option "Col34"
+                - option "Col35"
+                - option "Col36"
+                - option "Col37"
+                - option "Col38"
+                - option "Col39"
+                - option "Col40"
+                - option "Col41"
+                - option "Col42"
+                - option "Col43"
+                - option "Col44"
+                - option "Col45"
+                - option "Col46"
+                - option "Col47"
+                - option "Col48"
+                - option "Col49"
+                - option "Col50"
+                - option "Col51"
+                - option "Col52"
+                - option "Col53"
+                - option "Col54"
+                - option "Col55"
+                - option "Col56"
+                - option "Col57"
+                - option "Col58"
+                - option "Col59"
+                - option "Col60"
+                - option "Col61"
+                - option "Col62"
+                - option "Col63"
+                - option "Col64"
+                - option "Col65"
+                - option "Col66"
+                - option "Col67"
+                - option "Col68"
+                - option "Col69"
+                - option "Col70"
+                - option "Col71"
+                - option "Col72"
+                - option "Col73"
+                - option "Col74"
+                - option "Col75"
+                - option "Col76"
+                - option "Col77"
+                - option "Col78"
+                - option "Col79"
+                - option "Col80"
+                - option "Col81"
+                - option "Col82"
+                - option "Col83"
+                - option "Col84"
+                - option "Col85"
+                - option "Col86"
+                - option "Col87"
+                - option "Col88"
+                - option "Col89"
+                - option "Col90"
+                - option "Col91"
+                - option "Col92"
+                - option "Col93"
+                - option "Col94"
+                - option "Col95"
+                - option "Col96"
+                - option "Col97"
+                - option "Col98"
+                - option "Col99"
+                - option "Col100"
+                - option "Col101"
+                - option "Col102"
+                - option "Col103"
+                - option "Col104"
+                - option "Col105"
+                - option "Col106"
+                - option "Col107"
+                - option "Col108"
+                - option "Col109"
+                - option "Col110"
+                - option "Col111"
+                - option "Col112"
+                - option "Col113"
+                - option "Col114"
+                - option "Col115"
+                - option "Col116"
+                - option "Col117"
+            - generic [ref=e457]:
+              - generic [ref=e458]: Поставщик
+              - combobox "Поставщик" [ref=e459]:
+                - option "—" [selected]
+                - option "SKU"
+                - option "Name"
+                - option "Col0"
+                - option "Col1"
+                - option "Col2"
+                - option "Col3"
+                - option "Col4"
+                - option "Col5"
+                - option "Col6"
+                - option "Col7"
+                - option "Col8"
+                - option "Col9"
+                - option "Col10"
+                - option "Col11"
+                - option "Col12"
+                - option "Col13"
+                - option "Col14"
+                - option "Col15"
+                - option "Col16"
+                - option "Col17"
+                - option "Col18"
+                - option "Col19"
+                - option "Col20"
+                - option "Col21"
+                - option "Col22"
+                - option "Col23"
+                - option "Col24"
+                - option "Col25"
+                - option "Col26"
+                - option "Col27"
+                - option "Col28"
+                - option "Col29"
+                - option "Col30"
+                - option "Col31"
+                - option "Col32"
+                - option "Col33"
+                - option "Col34"
+                - option "Col35"
+                - option "Col36"
+                - option "Col37"
+                - option "Col38"
+                - option "Col39"
+                - option "Col40"
+                - option "Col41"
+                - option "Col42"
+                - option "Col43"
+                - option "Col44"
+                - option "Col45"
+                - option "Col46"
+                - option "Col47"
+                - option "Col48"
+                - option "Col49"
+                - option "Col50"
+                - option "Col51"
+                - option "Col52"
+                - option "Col53"
+                - option "Col54"
+                - option "Col55"
+                - option "Col56"
+                - option "Col57"
+                - option "Col58"
+                - option "Col59"
+                - option "Col60"
+                - option "Col61"
+                - option "Col62"
+                - option "Col63"
+                - option "Col64"
+                - option "Col65"
+                - option "Col66"
+                - option "Col67"
+                - option "Col68"
+                - option "Col69"
+                - option "Col70"
+                - option "Col71"
+                - option "Col72"
+                - option "Col73"
+                - option "Col74"
+                - option "Col75"
+                - option "Col76"
+                - option "Col77"
+                - option "Col78"
+                - option "Col79"
+                - option "Col80"
+                - option "Col81"
+                - option "Col82"
+                - option "Col83"
+                - option "Col84"
+                - option "Col85"
+                - option "Col86"
+                - option "Col87"
+                - option "Col88"
+                - option "Col89"
+                - option "Col90"
+                - option "Col91"
+                - option "Col92"
+                - option "Col93"
+                - option "Col94"
+                - option "Col95"
+                - option "Col96"
+                - option "Col97"
+                - option "Col98"
+                - option "Col99"
+                - option "Col100"
+                - option "Col101"
+                - option "Col102"
+                - option "Col103"
+                - option "Col104"
+                - option "Col105"
+                - option "Col106"
+                - option "Col107"
+                - option "Col108"
+                - option "Col109"
+                - option "Col110"
+                - option "Col111"
+                - option "Col112"
+                - option "Col113"
+                - option "Col114"
+                - option "Col115"
+                - option "Col116"
+                - option "Col117"
+            - generic [ref=e460]:
+              - generic [ref=e461]: Дата
+              - combobox "Дата" [ref=e462]:
+                - option "—" [selected]
+                - option "SKU"
+                - option "Name"
+                - option "Col0"
+                - option "Col1"
+                - option "Col2"
+                - option "Col3"
+                - option "Col4"
+                - option "Col5"
+                - option "Col6"
+                - option "Col7"
+                - option "Col8"
+                - option "Col9"
+                - option "Col10"
+                - option "Col11"
+                - option "Col12"
+                - option "Col13"
+                - option "Col14"
+                - option "Col15"
+                - option "Col16"
+                - option "Col17"
+                - option "Col18"
+                - option "Col19"
+                - option "Col20"
+                - option "Col21"
+                - option "Col22"
+                - option "Col23"
+                - option "Col24"
+                - option "Col25"
+                - option "Col26"
+                - option "Col27"
+                - option "Col28"
+                - option "Col29"
+                - option "Col30"
+                - option "Col31"
+                - option "Col32"
+                - option "Col33"
+                - option "Col34"
+                - option "Col35"
+                - option "Col36"
+                - option "Col37"
+                - option "Col38"
+                - option "Col39"
+                - option "Col40"
+                - option "Col41"
+                - option "Col42"
+                - option "Col43"
+                - option "Col44"
+                - option "Col45"
+                - option "Col46"
+                - option "Col47"
+                - option "Col48"
+                - option "Col49"
+                - option "Col50"
+                - option "Col51"
+                - option "Col52"
+                - option "Col53"
+                - option "Col54"
+                - option "Col55"
+                - option "Col56"
+                - option "Col57"
+                - option "Col58"
+                - option "Col59"
+                - option "Col60"
+                - option "Col61"
+                - option "Col62"
+                - option "Col63"
+                - option "Col64"
+                - option "Col65"
+                - option "Col66"
+                - option "Col67"
+                - option "Col68"
+                - option "Col69"
+                - option "Col70"
+                - option "Col71"
+                - option "Col72"
+                - option "Col73"
+                - option "Col74"
+                - option "Col75"
+                - option "Col76"
+                - option "Col77"
+                - option "Col78"
+                - option "Col79"
+                - option "Col80"
+                - option "Col81"
+                - option "Col82"
+                - option "Col83"
+                - option "Col84"
+                - option "Col85"
+                - option "Col86"
+                - option "Col87"
+                - option "Col88"
+                - option "Col89"
+                - option "Col90"
+                - option "Col91"
+                - option "Col92"
+                - option "Col93"
+                - option "Col94"
+                - option "Col95"
+                - option "Col96"
+                - option "Col97"
+                - option "Col98"
+                - option "Col99"
+                - option "Col100"
+                - option "Col101"
+                - option "Col102"
+                - option "Col103"
+                - option "Col104"
+                - option "Col105"
+                - option "Col106"
+                - option "Col107"
+                - option "Col108"
+                - option "Col109"
+                - option "Col110"
+                - option "Col111"
+                - option "Col112"
+                - option "Col113"
+                - option "Col114"
+                - option "Col115"
+                - option "Col116"
+                - option "Col117"
+          - generic [ref=e463]:
+            - textbox "Шаблон" [ref=e464]
+            - button "Сохранить шаблон" [disabled] [ref=e465]
+            - button "Проверить без записи" [ref=e466] [cursor=pointer]
+        - generic [ref=e467]:
+          - heading "История операций" [level=2] [ref=e468]
+          - generic [ref=e469]:
+            - table [ref=e470]:
+              - rowgroup [ref=e471]:
+                - row [ref=e472]:
+                  - columnheader "Дата" [ref=e473]
+                  - columnheader "Операция" [ref=e474]
+                  - columnheader "Количество" [ref=e475]
+              - rowgroup
+            - generic [ref=e476]:
+              - generic [ref=e477]: ↗
+              - heading "Пока нет данных" [level=3] [ref=e478]
+              - paragraph [ref=e479]: Создайте магазин и добавьте товары вручную или импортируйте каталог из Excel.
+        - dialog "Редактор таблицы" [ref=e480]:
+          - generic [ref=e481]:
+            - heading "Редактор таблицы" [level=2] [ref=e482]
+            - button "×" [ref=e483] [cursor=pointer]
+          - alert [ref=e484]: "Error: Error invoking remote method 'storeflow:call': Error: Проверьте заполнение полей: column"
+          - heading "Управление листами" [level=2] [ref=e485]
+          - generic [ref=e486]:
+            - combobox "Лист" [ref=e487]:
+              - option "wide-legacy" [selected]
+            - textbox "Новое имя листа" [ref=e488]
+            - button "Переименовать лист" [disabled] [ref=e489]
+            - button "Дублировать лист" [disabled] [ref=e490]
+            - button "Лист раньше" [disabled] [ref=e491]
+            - button "Лист позже" [disabled] [ref=e492]
+          - button "Сохранить всю книгу" [ref=e493] [cursor=pointer]
+          - paragraph [ref=e494]: Новая книга XLSX/ODS сохраняет листы, порядок и значения. Оформление, формулы и макросы исходника не переносятся.
+          - table [ref=e496]:
+            - rowgroup [ref=e497]:
+              - row [ref=e498]:
+                - columnheader "#" [ref=e499]
+                - columnheader "SKU" [ref=e500]
+                - columnheader "Name" [ref=e501]
+                - columnheader "Col0" [ref=e502]
+                - columnheader "Col1" [ref=e503]
+                - columnheader "Col2" [ref=e504]
+                - columnheader "Col3" [ref=e505]
+                - columnheader "Col4" [ref=e506]
+                - columnheader "Col5" [ref=e507]
+                - columnheader "Col6" [ref=e508]
+                - columnheader "Col7" [ref=e509]
+                - columnheader "Col8" [ref=e510]
+                - columnheader "Col9" [ref=e511]
+                - columnheader "Col10" [ref=e512]
+                - columnheader "Col11" [ref=e513]
+                - columnheader "Col12" [ref=e514]
+                - columnheader "Col13" [ref=e515]
+                - columnheader "Col14" [ref=e516]
+                - columnheader "Col15" [ref=e517]
+                - columnheader "Col16" [ref=e518]
+                - columnheader "Col17" [ref=e519]
+                - columnheader "Col18" [ref=e520]
+                - columnheader "Col19" [ref=e521]
+                - columnheader "Col20" [ref=e522]
+                - columnheader "Col21" [ref=e523]
+                - columnheader "Col22" [ref=e524]
+                - columnheader "Col23" [ref=e525]
+                - columnheader "Col24" [ref=e526]
+                - columnheader "Col25" [ref=e527]
+                - columnheader "Col26" [ref=e528]
+                - columnheader "Col27" [ref=e529]
+                - columnheader "Col28" [ref=e530]
+                - columnheader "Col29" [ref=e531]
+                - columnheader "Col30" [ref=e532]
+                - columnheader "Col31" [ref=e533]
+                - columnheader "Col32" [ref=e534]
+                - columnheader "Col33" [ref=e535]
+                - columnheader "Col34" [ref=e536]
+                - columnheader "Col35" [ref=e537]
+                - columnheader "Col36" [ref=e538]
+                - columnheader "Col37" [ref=e539]
+                - columnheader "Col38" [ref=e540]
+                - columnheader "Col39" [ref=e541]
+                - columnheader "Col40" [ref=e542]
+                - columnheader "Col41" [ref=e543]
+                - columnheader "Col42" [ref=e544]
+                - columnheader "Col43" [ref=e545]
+                - columnheader "Col44" [ref=e546]
+                - columnheader "Col45" [ref=e547]
+                - columnheader "Col46" [ref=e548]
+                - columnheader "Col47" [ref=e549]
+                - columnheader "Col48" [ref=e550]
+                - columnheader "Col49" [ref=e551]
+                - columnheader "Col50" [ref=e552]
+                - columnheader "Col51" [ref=e553]
+                - columnheader "Col52" [ref=e554]
+                - columnheader "Col53" [ref=e555]
+                - columnheader "Col54" [ref=e556]
+                - columnheader "Col55" [ref=e557]
+                - columnheader "Col56" [ref=e558]
+                - columnheader "Col57" [ref=e559]
+                - columnheader "Col58" [ref=e560]
+                - columnheader "Col59" [ref=e561]
+                - columnheader "Col60" [ref=e562]
+                - columnheader "Col61" [ref=e563]
+                - columnheader "Col62" [ref=e564]
+                - columnheader "Col63" [ref=e565]
+                - columnheader "Col64" [ref=e566]
+                - columnheader "Col65" [ref=e567]
+                - columnheader "Col66" [ref=e568]
+                - columnheader "Col67" [ref=e569]
+                - columnheader "Col68" [ref=e570]
+                - columnheader "Col69" [ref=e571]
+                - columnheader "Col70" [ref=e572]
+                - columnheader "Col71" [ref=e573]
+                - columnheader "Col72" [ref=e574]
+                - columnheader "Col73" [ref=e575]
+                - columnheader "Col74" [ref=e576]
+                - columnheader "Col75" [ref=e577]
+                - columnheader "Col76" [ref=e578]
+                - columnheader "Col77" [ref=e579]
+                - columnheader "Col78" [ref=e580]
+                - columnheader "Col79" [ref=e581]
+                - columnheader "Col80" [ref=e582]
+                - columnheader "Col81" [ref=e583]
+                - columnheader "Col82" [ref=e584]
+                - columnheader "Col83" [ref=e585]
+                - columnheader "Col84" [ref=e586]
+                - columnheader "Col85" [ref=e587]
+                - columnheader "Col86" [ref=e588]
+                - columnheader "Col87" [ref=e589]
+                - columnheader "Col88" [ref=e590]
+                - columnheader "Col89" [ref=e591]
+                - columnheader "Col90" [ref=e592]
+                - columnheader "Col91" [ref=e593]
+                - columnheader "Col92" [ref=e594]
+                - columnheader "Col93" [ref=e595]
+                - columnheader "Col94" [ref=e596]
+                - columnheader "Col95" [ref=e597]
+                - columnheader "Col96" [ref=e598]
+                - columnheader "Col97" [ref=e599]
+                - columnheader "Col98" [ref=e600]
+                - columnheader "Col99" [ref=e601]
+                - columnheader "Col100" [ref=e602]
+                - columnheader "Col101" [ref=e603]
+                - columnheader "Col102" [ref=e604]
+                - columnheader "Col103" [ref=e605]
+                - columnheader "Col104" [ref=e606]
+                - columnheader "Col105" [ref=e607]
+                - columnheader "Col106" [ref=e608]
+                - columnheader "Col107" [ref=e609]
+                - columnheader "Col108" [ref=e610]
+                - columnheader "Col109" [ref=e611]
+                - columnheader "Col110" [ref=e612]
+                - columnheader "Col111" [ref=e613]
+                - columnheader "Col112" [ref=e614]
+                - columnheader "Col113" [ref=e615]
+                - columnheader "Col114" [ref=e616]
+                - columnheader "Col115" [ref=e617]
+                - columnheader "Col116" [ref=e618]
+                - columnheader "Col117" [ref=e619]
+            - rowgroup [ref=e620]:
+              - row [ref=e621]:
+                - cell "2" [ref=e622]
+                - cell [ref=e623]:
+                  - textbox "2 · SKU" [ref=e624]: "007"
+                - cell [ref=e625]:
+                  - textbox "2 · Name" [ref=e626]: Tea
+                - cell [ref=e627]:
+                  - textbox "2 · Col0" [ref=e628]: "1"
+                - cell [ref=e629]:
+                  - textbox "2 · Col1" [ref=e630]: "1"
+                - cell [ref=e631]:
+                  - textbox "2 · Col2" [ref=e632]: "1"
+                - cell [ref=e633]:
+                  - textbox "2 · Col3" [ref=e634]: "1"
+                - cell [ref=e635]:
+                  - textbox "2 · Col4" [ref=e636]: "1"
+                - cell [ref=e637]:
+                  - textbox "2 · Col5" [ref=e638]: "1"
+                - cell [ref=e639]:
+                  - textbox "2 · Col6" [ref=e640]: "1"
+                - cell [ref=e641]:
+                  - textbox "2 · Col7" [ref=e642]: "1"
+                - cell [ref=e643]:
+                  - textbox "2 · Col8" [ref=e644]: "1"
+                - cell [ref=e645]:
+                  - textbox "2 · Col9" [ref=e646]: "1"
+                - cell [ref=e647]:
+                  - textbox "2 · Col10" [ref=e648]: "1"
+                - cell [ref=e649]:
+                  - textbox "2 · Col11" [ref=e650]: "1"
+                - cell [ref=e651]:
+                  - textbox "2 · Col12" [ref=e652]: "1"
+                - cell [ref=e653]:
+                  - textbox "2 · Col13" [ref=e654]: "1"
+                - cell [ref=e655]:
+                  - textbox "2 · Col14" [ref=e656]: "1"
+                - cell [ref=e657]:
+                  - textbox "2 · Col15" [ref=e658]: "1"
+                - cell [ref=e659]:
+                  - textbox "2 · Col16" [ref=e660]: "1"
+                - cell [ref=e661]:
+                  - textbox "2 · Col17" [ref=e662]: "1"
+                - cell [ref=e663]:
+                  - textbox "2 · Col18" [ref=e664]: "1"
+                - cell [ref=e665]:
+                  - textbox "2 · Col19" [ref=e666]: "1"
+                - cell [ref=e667]:
+                  - textbox "2 · Col20" [ref=e668]: "1"
+                - cell [ref=e669]:
+                  - textbox "2 · Col21" [ref=e670]: "1"
+                - cell [ref=e671]:
+                  - textbox "2 · Col22" [ref=e672]: "1"
+                - cell [ref=e673]:
+                  - textbox "2 · Col23" [ref=e674]: "1"
+                - cell [ref=e675]:
+                  - textbox "2 · Col24" [ref=e676]: "1"
+                - cell [ref=e677]:
+                  - textbox "2 · Col25" [ref=e678]: "1"
+                - cell [ref=e679]:
+                  - textbox "2 · Col26" [ref=e680]: "1"
+                - cell [ref=e681]:
+                  - textbox "2 · Col27" [ref=e682]: "1"
+                - cell [ref=e683]:
+                  - textbox "2 · Col28" [ref=e684]: "1"
+                - cell [ref=e685]:
+                  - textbox "2 · Col29" [ref=e686]: "1"
+                - cell [ref=e687]:
+                  - textbox "2 · Col30" [ref=e688]: "1"
+                - cell [ref=e689]:
+                  - textbox "2 · Col31" [ref=e690]: "1"
+                - cell [ref=e691]:
+                  - textbox "2 · Col32" [ref=e692]: "1"
+                - cell [ref=e693]:
+                  - textbox "2 · Col33" [ref=e694]: "1"
+                - cell [ref=e695]:
+                  - textbox "2 · Col34" [ref=e696]: "1"
+                - cell [ref=e697]:
+                  - textbox "2 · Col35" [ref=e698]: "1"
+                - cell [ref=e699]:
+                  - textbox "2 · Col36" [ref=e700]: "1"
+                - cell [ref=e701]:
+                  - textbox "2 · Col37" [ref=e702]: "1"
+                - cell [ref=e703]:
+                  - textbox "2 · Col38" [ref=e704]: "1"
+                - cell [ref=e705]:
+                  - textbox "2 · Col39" [ref=e706]: "1"
+                - cell [ref=e707]:
+                  - textbox "2 · Col40" [ref=e708]: "1"
+                - cell [ref=e709]:
+                  - textbox "2 · Col41" [ref=e710]: "1"
+                - cell [ref=e711]:
+                  - textbox "2 · Col42" [ref=e712]: "1"
+                - cell [ref=e713]:
+                  - textbox "2 · Col43" [ref=e714]: "1"
+                - cell [ref=e715]:
+                  - textbox "2 · Col44" [ref=e716]: "1"
+                - cell [ref=e717]:
+                  - textbox "2 · Col45" [ref=e718]: "1"
+                - cell [ref=e719]:
+                  - textbox "2 · Col46" [ref=e720]: "1"
+                - cell [ref=e721]:
+                  - textbox "2 · Col47" [ref=e722]: "1"
+                - cell [ref=e723]:
+                  - textbox "2 · Col48" [ref=e724]: "1"
+                - cell [ref=e725]:
+                  - textbox "2 · Col49" [ref=e726]: "1"
+                - cell [ref=e727]:
+                  - textbox "2 · Col50" [ref=e728]: "1"
+                - cell [ref=e729]:
+                  - textbox "2 · Col51" [ref=e730]: "1"
+                - cell [ref=e731]:
+                  - textbox "2 · Col52" [ref=e732]: "1"
+                - cell [ref=e733]:
+                  - textbox "2 · Col53" [ref=e734]: "1"
+                - cell [ref=e735]:
+                  - textbox "2 · Col54" [ref=e736]: "1"
+                - cell [ref=e737]:
+                  - textbox "2 · Col55" [ref=e738]: "1"
+                - cell [ref=e739]:
+                  - textbox "2 · Col56" [ref=e740]: "1"
+                - cell [ref=e741]:
+                  - textbox "2 · Col57" [ref=e742]: "1"
+                - cell [ref=e743]:
+                  - textbox "2 · Col58" [ref=e744]: "1"
+                - cell [ref=e745]:
+                  - textbox "2 · Col59" [ref=e746]: "1"
+                - cell [ref=e747]:
+                  - textbox "2 · Col60" [ref=e748]: "1"
+                - cell [ref=e749]:
+                  - textbox "2 · Col61" [ref=e750]: "1"
+                - cell [ref=e751]:
+                  - textbox "2 · Col62" [ref=e752]: "1"
+                - cell [ref=e753]:
+                  - textbox "2 · Col63" [ref=e754]: "1"
+                - cell [ref=e755]:
+                  - textbox "2 · Col64" [ref=e756]: "1"
+                - cell [ref=e757]:
+                  - textbox "2 · Col65" [ref=e758]: "1"
+                - cell [ref=e759]:
+                  - textbox "2 · Col66" [ref=e760]: "1"
+                - cell [ref=e761]:
+                  - textbox "2 · Col67" [ref=e762]: "1"
+                - cell [ref=e763]:
+                  - textbox "2 · Col68" [ref=e764]: "1"
+                - cell [ref=e765]:
+                  - textbox "2 · Col69" [ref=e766]: "1"
+                - cell [ref=e767]:
+                  - textbox "2 · Col70" [ref=e768]: "1"
+                - cell [ref=e769]:
+                  - textbox "2 · Col71" [ref=e770]: "1"
+                - cell [ref=e771]:
+                  - textbox "2 · Col72" [ref=e772]: "1"
+                - cell [ref=e773]:
+                  - textbox "2 · Col73" [ref=e774]: "1"
+                - cell [ref=e775]:
+                  - textbox "2 · Col74" [ref=e776]: "1"
+                - cell [ref=e777]:
+                  - textbox "2 · Col75" [ref=e778]: "1"
+                - cell [ref=e779]:
+                  - textbox "2 · Col76" [ref=e780]: "1"
+                - cell [ref=e781]:
+                  - textbox "2 · Col77" [ref=e782]: "1"
+                - cell [ref=e783]:
+                  - textbox "2 · Col78" [ref=e784]: "1"
+                - cell [ref=e785]:
+                  - textbox "2 · Col79" [ref=e786]: "1"
+                - cell [ref=e787]:
+                  - textbox "2 · Col80" [ref=e788]: "1"
+                - cell [ref=e789]:
+                  - textbox "2 · Col81" [ref=e790]: "1"
+                - cell [ref=e791]:
+                  - textbox "2 · Col82" [ref=e792]: "1"
+                - cell [ref=e793]:
+                  - textbox "2 · Col83" [ref=e794]: "1"
+                - cell [ref=e795]:
+                  - textbox "2 · Col84" [ref=e796]: "1"
+                - cell [ref=e797]:
+                  - textbox "2 · Col85" [ref=e798]: "1"
+                - cell [ref=e799]:
+                  - textbox "2 · Col86" [ref=e800]: "1"
+                - cell [ref=e801]:
+                  - textbox "2 · Col87" [ref=e802]: "1"
+                - cell [ref=e803]:
+                  - textbox "2 · Col88" [ref=e804]: "1"
+                - cell [ref=e805]:
+                  - textbox "2 · Col89" [ref=e806]: "1"
+                - cell [ref=e807]:
+                  - textbox "2 · Col90" [ref=e808]: "1"
+                - cell [ref=e809]:
+                  - textbox "2 · Col91" [ref=e810]: "1"
+                - cell [ref=e811]:
+                  - textbox "2 · Col92" [ref=e812]: "1"
+                - cell [ref=e813]:
+                  - textbox "2 · Col93" [ref=e814]: "1"
+                - cell [ref=e815]:
+                  - textbox "2 · Col94" [ref=e816]: "1"
+                - cell [ref=e817]:
+                  - textbox "2 · Col95" [ref=e818]: "1"
+                - cell [ref=e819]:
+                  - textbox "2 · Col96" [ref=e820]: "1"
+                - cell [ref=e821]:
+                  - textbox "2 · Col97" [ref=e822]: "1"
+                - cell [ref=e823]:
+                  - textbox "2 · Col98" [ref=e824]: "1"
+                - cell [ref=e825]:
+                  - textbox "2 · Col99" [ref=e826]: "1"
+                - cell [ref=e827]:
+                  - textbox "2 · Col100" [ref=e828]: "1"
+                - cell [ref=e829]:
+                  - textbox "2 · Col101" [ref=e830]: "1"
+                - cell [ref=e831]:
+                  - textbox "2 · Col102" [ref=e832]: "1"
+                - cell [ref=e833]:
+                  - textbox "2 · Col103" [ref=e834]: "1"
+                - cell [ref=e835]:
+                  - textbox "2 · Col104" [ref=e836]: "1"
+                - cell [ref=e837]:
+                  - textbox "2 · Col105" [ref=e838]: "1"
+                - cell [ref=e839]:
+                  - textbox "2 · Col106" [ref=e840]: "1"
+                - cell [ref=e841]:
+                  - textbox "2 · Col107" [ref=e842]: "1"
+                - cell [ref=e843]:
+                  - textbox "2 · Col108" [ref=e844]: "1"
+                - cell [ref=e845]:
+                  - textbox "2 · Col109" [ref=e846]: "1"
+                - cell [ref=e847]:
+                  - textbox "2 · Col110" [ref=e848]: "1"
+                - cell [ref=e849]:
+                  - textbox "2 · Col111" [ref=e850]: "1"
+                - cell [ref=e851]:
+                  - textbox "2 · Col112" [ref=e852]: "1"
+                - cell [ref=e853]:
+                  - textbox "2 · Col113" [ref=e854]: "1"
+                - cell [ref=e855]:
+                  - textbox "2 · Col114" [ref=e856]: "1"
+                - cell [ref=e857]:
+                  - textbox "2 · Col115" [ref=e858]: "1"
+                - cell [ref=e859]:
+                  - textbox "2 · Col116" [ref=e860]: "1"
+                - cell [ref=e861]:
+                  - textbox "2 · Col117" [ref=e862]: Changed
+          - generic [ref=e863]:
+            - generic [ref=e864]: 1 строк
+            - button "Назад" [disabled] [ref=e865]
+            - button "Вперёд" [disabled] [ref=e866]
+          - generic [ref=e867]:
+            - button "Добавить строку" [ref=e868] [cursor=pointer]
+            - textbox "Добавить столбец" [ref=e869]
+            - button "Добавить столбец" [disabled] [ref=e870]
+          - heading "Изменить диапазон" [level=2] [ref=e871]
+          - paragraph [ref=e872]: Номер строки данных с 1; столбцы — через табуляцию, строки — с новой строки. До 10 000 ячеек; диапазон должен помещаться в таблицу.
+          - generic [ref=e873]:
+            - generic [ref=e874]:
+              - generic [ref=e875]: Первая строка данных
+              - spinbutton "Первая строка данных" [ref=e876]: "1"
+            - generic [ref=e877]:
+              - generic [ref=e878]: Первый столбец
+              - combobox "Первый столбец" [ref=e879]:
+                - option "SKU" [selected]
+                - option "Name"
+                - option "Col0"
+                - option "Col1"
+                - option "Col2"
+                - option "Col3"
+                - option "Col4"
+                - option "Col5"
+                - option "Col6"
+                - option "Col7"
+                - option "Col8"
+                - option "Col9"
+                - option "Col10"
+                - option "Col11"
+                - option "Col12"
+                - option "Col13"
+                - option "Col14"
+                - option "Col15"
+                - option "Col16"
+                - option "Col17"
+                - option "Col18"
+                - option "Col19"
+                - option "Col20"
+                - option "Col21"
+                - option "Col22"
+                - option "Col23"
+                - option "Col24"
+                - option "Col25"
+                - option "Col26"
+                - option "Col27"
+                - option "Col28"
+                - option "Col29"
+                - option "Col30"
+                - option "Col31"
+                - option "Col32"
+                - option "Col33"
+                - option "Col34"
+                - option "Col35"
+                - option "Col36"
+                - option "Col37"
+                - option "Col38"
+                - option "Col39"
+                - option "Col40"
+                - option "Col41"
+                - option "Col42"
+                - option "Col43"
+                - option "Col44"
+                - option "Col45"
+                - option "Col46"
+                - option "Col47"
+                - option "Col48"
+                - option "Col49"
+                - option "Col50"
+                - option "Col51"
+                - option "Col52"
+                - option "Col53"
+                - option "Col54"
+                - option "Col55"
+                - option "Col56"
+                - option "Col57"
+                - option "Col58"
+                - option "Col59"
+                - option "Col60"
+                - option "Col61"
+                - option "Col62"
+                - option "Col63"
+                - option "Col64"
+                - option "Col65"
+                - option "Col66"
+                - option "Col67"
+                - option "Col68"
+                - option "Col69"
+                - option "Col70"
+                - option "Col71"
+                - option "Col72"
+                - option "Col73"
+                - option "Col74"
+                - option "Col75"
+                - option "Col76"
+                - option "Col77"
+                - option "Col78"
+                - option "Col79"
+                - option "Col80"
+                - option "Col81"
+                - option "Col82"
+                - option "Col83"
+                - option "Col84"
+                - option "Col85"
+                - option "Col86"
+                - option "Col87"
+                - option "Col88"
+                - option "Col89"
+                - option "Col90"
+                - option "Col91"
+                - option "Col92"
+                - option "Col93"
+                - option "Col94"
+                - option "Col95"
+                - option "Col96"
+                - option "Col97"
+                - option "Col98"
+                - option "Col99"
+                - option "Col100"
+                - option "Col101"
+                - option "Col102"
+                - option "Col103"
+                - option "Col104"
+                - option "Col105"
+                - option "Col106"
+                - option "Col107"
+                - option "Col108"
+                - option "Col109"
+                - option "Col110"
+                - option "Col111"
+                - option "Col112"
+                - option "Col113"
+                - option "Col114"
+                - option "Col115"
+                - option "Col116"
+                - option "Col117"
+            - generic [ref=e880]:
+              - generic [ref=e881]: Данные диапазона
+              - textbox "Данные диапазона" [ref=e882]
+          - button "Применить диапазон" [disabled] [ref=e883]
+          - heading "Экспорт XLSX" [level=2] [ref=e884]
+          - generic [ref=e885]:
+            - generic [ref=e886]:
+              - generic [ref=e887]: Поиск по названию, SKU, штрихкоду
+              - textbox "Поиск по названию, SKU, штрихкоду" [ref=e888]
+            - generic [ref=e889]:
+              - generic [ref=e890]: Удалить точные дубликаты в копии
+              - checkbox "Удалить точные дубликаты в копии" [ref=e891]
+            - generic [ref=e892]:
+              - generic [ref=e893]: Розничная цена
+              - combobox "Розничная цена" [ref=e894]:
+                - option "—" [selected]
+                - option "SKU"
+                - option "Name"
+                - option "Col0"
+                - option "Col1"
+                - option "Col2"
+                - option "Col3"
+                - option "Col4"
+                - option "Col5"
+                - option "Col6"
+                - option "Col7"
+                - option "Col8"
+                - option "Col9"
+                - option "Col10"
+                - option "Col11"
+                - option "Col12"
+                - option "Col13"
+                - option "Col14"
+                - option "Col15"
+                - option "Col16"
+                - option "Col17"
+                - option "Col18"
+                - option "Col19"
+                - option "Col20"
+                - option "Col21"
+                - option "Col22"
+                - option "Col23"
+                - option "Col24"
+                - option "Col25"
+                - option "Col26"
+                - option "Col27"
+                - option "Col28"
+                - option "Col29"
+                - option "Col30"
+                - option "Col31"
+                - option "Col32"
+                - option "Col33"
+                - option "Col34"
+                - option "Col35"
+                - option "Col36"
+                - option "Col37"
+                - option "Col38"
+                - option "Col39"
+                - option "Col40"
+                - option "Col41"
+                - option "Col42"
+                - option "Col43"
+                - option "Col44"
+                - option "Col45"
+                - option "Col46"
+                - option "Col47"
+                - option "Col48"
+                - option "Col49"
+                - option "Col50"
+                - option "Col51"
+                - option "Col52"
+                - option "Col53"
+                - option "Col54"
+                - option "Col55"
+                - option "Col56"
+                - option "Col57"
+                - option "Col58"
+                - option "Col59"
+                - option "Col60"
+                - option "Col61"
+                - option "Col62"
+                - option "Col63"
+                - option "Col64"
+                - option "Col65"
+                - option "Col66"
+                - option "Col67"
+                - option "Col68"
+                - option "Col69"
+                - option "Col70"
+                - option "Col71"
+                - option "Col72"
+                - option "Col73"
+                - option "Col74"
+                - option "Col75"
+                - option "Col76"
+                - option "Col77"
+                - option "Col78"
+                - option "Col79"
+                - option "Col80"
+                - option "Col81"
+                - option "Col82"
+                - option "Col83"
+                - option "Col84"
+                - option "Col85"
+                - option "Col86"
+                - option "Col87"
+                - option "Col88"
+                - option "Col89"
+                - option "Col90"
+                - option "Col91"
+                - option "Col92"
+                - option "Col93"
+                - option "Col94"
+                - option "Col95"
+                - option "Col96"
+                - option "Col97"
+                - option "Col98"
+                - option "Col99"
+                - option "Col100"
+                - option "Col101"
+                - option "Col102"
+                - option "Col103"
+                - option "Col104"
+                - option "Col105"
+                - option "Col106"
+                - option "Col107"
+                - option "Col108"
+                - option "Col109"
+                - option "Col110"
+                - option "Col111"
+                - option "Col112"
+                - option "Col113"
+                - option "Col114"
+                - option "Col115"
+                - option "Col116"
+                - option "Col117"
+            - generic [ref=e895]:
+              - generic [ref=e896]: Изменение цены, %
+              - textbox "Изменение цены, %" [ref=e897]: "0"
+          - paragraph [ref=e898]: Операции применяются к новой копии выбранного листа. Исходный файл сохраняется.
+          - button "Экспорт XLSX" [ref=e899] [cursor=pointer]
+          - heading "Сравнение и объединение" [level=2] [ref=e900]
+          - generic [ref=e901]:
+            - generic [ref=e902]: Колонка уникального ключа
+            - combobox "Колонка уникального ключа" [ref=e903]:
+              - option "—" [selected]
+              - option "SKU"
+              - option "Name"
+              - option "Col0"
+              - option "Col1"
+              - option "Col2"
+              - option "Col3"
+              - option "Col4"
+              - option "Col5"
+              - option "Col6"
+              - option "Col7"
+              - option "Col8"
+              - option "Col9"
+              - option "Col10"
+              - option "Col11"
+              - option "Col12"
+              - option "Col13"
+              - option "Col14"
+              - option "Col15"
+              - option "Col16"
+              - option "Col17"
+              - option "Col18"
+              - option "Col19"
+              - option "Col20"
+              - option "Col21"
+              - option "Col22"
+              - option "Col23"
+              - option "Col24"
+              - option "Col25"
+              - option "Col26"
+              - option "Col27"
+              - option "Col28"
+              - option "Col29"
+              - option "Col30"
+              - option "Col31"
+              - option "Col32"
+              - option "Col33"
+              - option "Col34"
+              - option "Col35"
+              - option "Col36"
+              - option "Col37"
+              - option "Col38"
+              - option "Col39"
+              - option "Col40"
+              - option "Col41"
+              - option "Col42"
+              - option "Col43"
+              - option "Col44"
+              - option "Col45"
+              - option "Col46"
+              - option "Col47"
+              - option "Col48"
+              - option "Col49"
+              - option "Col50"
+              - option "Col51"
+              - option "Col52"
+              - option "Col53"
+              - option "Col54"
+              - option "Col55"
+              - option "Col56"
+              - option "Col57"
+              - option "Col58"
+              - option "Col59"
+              - option "Col60"
+              - option "Col61"
+              - option "Col62"
+              - option "Col63"
+              - option "Col64"
+              - option "Col65"
+              - option "Col66"
+              - option "Col67"
+              - option "Col68"
+              - option "Col69"
+              - option "Col70"
+              - option "Col71"
+              - option "Col72"
+              - option "Col73"
+              - option "Col74"
+              - option "Col75"
+              - option "Col76"
+              - option "Col77"
+              - option "Col78"
+              - option "Col79"
+              - option "Col80"
+              - option "Col81"
+              - option "Col82"
+              - option "Col83"
+              - option "Col84"
+              - option "Col85"
+              - option "Col86"
+              - option "Col87"
+              - option "Col88"
+              - option "Col89"
+              - option "Col90"
+              - option "Col91"
+              - option "Col92"
+              - option "Col93"
+              - option "Col94"
+              - option "Col95"
+              - option "Col96"
+              - option "Col97"
+              - option "Col98"
+              - option "Col99"
+              - option "Col100"
+              - option "Col101"
+              - option "Col102"
+              - option "Col103"
+              - option "Col104"
+              - option "Col105"
+              - option "Col106"
+              - option "Col107"
+              - option "Col108"
+              - option "Col109"
+              - option "Col110"
+              - option "Col111"
+              - option "Col112"
+              - option "Col113"
+              - option "Col114"
+              - option "Col115"
+              - option "Col116"
+              - option "Col117"
+          - paragraph [ref=e904]: Выберите второй XLSX и место результата. Используется его первый лист; заголовки должны совпадать.
+          - generic [ref=e905]:
+            - button "Сравнить таблицы" [disabled] [ref=e906]
+            - button "Объединить таблицы" [disabled] [ref=e907]
+```
+
+# Test source
+
+```ts
+  1  | import {test,expect,_electron,type ElectronApplication,type Page} from "@playwright/test";
+  2  | import fs from "node:fs";
+  3  | import path from "node:path";
+  4  | import os from "node:os";
+  5  | let app:ElectronApplication,page:Page,root:string;
+  6  | const evidence=process.env.STOREFLOW_EXCEL_AUDIT_DIR!;
+  7  | test.beforeEach(async()=>{
+  8  |   root=fs.mkdtempSync(path.join(os.tmpdir(),"sf-excel-independent-ui-"));
+  9  |   const env={...process.env,STOREFLOW_TEST_DATA:path.join(root,"data")};delete env.ELECTRON_RUN_AS_NODE;
+  10 |   app=await _electron.launch({executablePath:process.env.STOREFLOW_PACKAGED_EXE,args:["--verify"],env});
+  11 |   page=await app.firstWindow();await expect(page.getByRole("heading",{name:"Главная",exact:true})).toBeVisible();
+  12 | });
+  13 | test.afterEach(async()=>{await app?.close();const real=fs.realpathSync(root),temp=fs.realpathSync(os.tmpdir());if(!real.startsWith(temp+path.sep)||!path.basename(real).startsWith("sf-excel-independent-ui-"))throw new Error("Unexpected cleanup path");fs.rmSync(real,{recursive:true,force:true});});
+  14 | async function open(name:string){
+  15 |   const source=path.join(root,name);fs.copyFileSync(path.join(evidence,"fixtures",name),source);
+  16 |   await app.evaluate(({dialog},file)=>{dialog.showOpenDialog=async()=>({canceled:false,filePaths:[file]});},source);
+  17 |   await page.locator("nav").getByRole("button",{name:"Excel",exact:true}).click();
+  18 |   await page.getByRole("button",{name:"Торговые таблицы",exact:true}).click();
+  19 |   const modal=page.getByRole("dialog",{name:"Торговые таблицы",exact:true});
+  20 |   await modal.getByRole("button",{name:"Открыть торговые файлы",exact:true}).click();
+  21 |   return modal;
+  22 | }
+  23 | test("U01 date/time survives the actual trading import screen",async()=>{
+  24 |   const modal=await open("datetime.xlsx");
+  25 |   await expect(modal.locator("table")).toContainText("2026-10-17");
+  26 |   await page.screenshot({path:path.join(evidence,"U01-datetime.png"),fullPage:true});
+  27 |   await expect(modal.locator("table")).toContainText("15:30:45");
+  28 | });
+  29 | test("U02 incomplete grouped product rows reach diagnostics",async()=>{
+  30 |   const modal=await open("grouped-incomplete.xlsx");
+  31 |   await modal.getByRole("tab",{name:"Проверка данных",exact:true}).click();
+  32 |   await modal.getByRole("button",{name:"Проверить данные",exact:true}).click();
+  33 |   await expect(modal.getByTestId("trade-quality")).toBeVisible();
+  34 |   await page.screenshot({path:path.join(evidence,"U02-grouped.png"),fullPage:true});
+  35 |   await expect(modal.getByTestId("trade-quality")).toContainText("Проверено строк: 3");
+  36 | });
+  37 | test("U03 computed numeric column keeps a numeric native type",async()=>{
+  38 |   const modal=await open("computed.xlsx");
+  39 |   await modal.getByLabel("Операция со столбцом",{exact:true}).selectOption("calculate");
+  40 |   await modal.getByLabel("Новое имя",{exact:true}).fill("Computed");
+  41 |   await modal.getByLabel("Выражение",{exact:true}).fill("[Stock] * 0");
+  42 |   await modal.getByRole("button",{name:"Изменить рабочую копию",exact:true}).click();
+  43 |   await expect(modal.locator("table")).toContainText("Computed");
+  44 |   await page.screenshot({path:path.join(evidence,"U03-computed.png"),fullPage:true});
+  45 |   await expect(modal.locator("thead")).toContainText("Computed · number");
+  46 | });
+  47 | test("U04 renaming a hidden column keeps it hidden",async()=>{
+  48 |   const modal=await open("hidden.xlsx");
+  49 |   await modal.getByLabel("Столбец",{exact:true}).selectOption("Stock");
+  50 |   await modal.getByLabel("Операция со столбцом",{exact:true}).selectOption("hide");
+  51 |   await modal.getByRole("button",{name:"Изменить рабочую копию",exact:true}).click();
+  52 |   await expect(modal.locator("thead")).not.toContainText("Stock");
+  53 |   await modal.getByLabel("Операция со столбцом",{exact:true}).selectOption("rename");
+  54 |   await modal.getByLabel("Новое имя",{exact:true}).fill("Qty");
+  55 |   await modal.getByRole("button",{name:"Изменить рабочую копию",exact:true}).click();
+  56 |   await page.screenshot({path:path.join(evidence,"U04-hidden.png"),fullPage:true});
+  57 |   await expect(modal.locator("thead")).not.toContainText("Qty");
+  58 | });
+  59 | 
+  60 | test("U05 folder selection preserves a concurrently edited file pattern",async()=>{
+  61 |   const inbox=path.join(root,"inbox");fs.mkdirSync(inbox);
+  62 |   await page.locator("nav").getByRole("button",{name:"Автоматизация",exact:true}).click();
+  63 |   await page.getByLabel("Из шаблона",{exact:true}).selectOption({label:"Прайс поставщика из папки"});
+  64 |   const editor=page.getByRole("dialog",{name:"Новый сценарий",exact:true}),when=editor.getByRole("group",{name:"Когда",exact:true});
+  65 |   await app.evaluate(({dialog},folder)=>{dialog.showOpenDialog=async()=>{await new Promise(r=>setTimeout(r,700));return{canceled:false,filePaths:[folder]};};},inbox);
+  66 |   await when.getByRole("button",{name:"Выбрать папку: Папка",exact:true}).click();
+  67 |   await when.getByLabel("Маска файла",{exact:true}).fill("*.csv");
+  68 |   await expect(when.getByLabel("Папка",{exact:true})).not.toHaveValue("");
+  69 |   await page.screenshot({path:path.join(evidence,"U05-workflow-pattern.png"),fullPage:true});
+  70 |   await expect(when.getByLabel("Маска файла",{exact:true})).toHaveValue("*.csv");
+  71 | });
+  72 | 
+  73 | test("U06 legacy editor supports the displayed column 120",async()=>{
+  74 |   const source=path.join(root,"wide-legacy.csv");fs.copyFileSync(path.join(evidence,"fixtures","wide-legacy.csv"),source);
+  75 |   await app.evaluate(({dialog},file)=>{dialog.showOpenDialog=async()=>({canceled:false,filePaths:[file]});},source);
+  76 |   await page.locator("nav").getByRole("button",{name:"Excel",exact:true}).click();
+  77 |   await page.getByRole("button",{name:"Открыть таблицу",exact:true}).click();
+  78 |   await page.getByRole("button",{name:"Редактор таблицы",exact:true}).click();
+  79 |   const editor=page.getByRole("dialog"),cell=editor.getByRole("textbox",{name:"2 · Col117",exact:true});
+  80 |   await cell.fill("Changed");await cell.press("Tab");
+  81 |   await expect(editor.getByRole("button",{name:"Сохранить всю книгу",exact:true})).toBeEnabled();
+  82 |   await page.screenshot({path:path.join(evidence,"U06-wide-editor.png"),fullPage:true});
+> 83 |   await expect(editor.getByRole("alert")).toHaveCount(0);
+     |                                           ^ Error: expect(locator).toHaveCount(expected) failed
+  84 | });
+  85 | 
+```

@@ -1,0 +1,50 @@
+[
+  {
+    "file": "src/core/trading/ooxml.ts",
+    "sha256": "20454E803DD588577C89219DB6AA17F385D9DA6BD279E9FDC6B76E647BBA7AE6"
+  },
+  {
+    "file": "src/core/trading/workbook.ts",
+    "sha256": "3B2C8447A8026A42B6D7EC63272F6AA278F95DAB45DA779A4F0E10E342C1DFD1"
+  },
+  {
+    "file": "src/core/modules/trading.ts",
+    "sha256": "BB22E333DC7AFE56A57CEDF83B275A16E450392FAD0DB383B86FC4DC5C896C8C"
+  },
+  {
+    "file": "src/shared/trading.ts",
+    "sha256": "F380CACF5A41D1C5EEE93D407FAB61280389C002DB997112E4BC0576B910A1FE"
+  },
+  {
+    "file": "src/shared/contracts.ts",
+    "sha256": "B2CC9678F81E6B72E2FF0C0536A74B562E0541014528F9F7480B4D66DCEC510A"
+  },
+  {
+    "file": "src/shared/dialogs.ts",
+    "sha256": "14CE8CAD452A028513208021AC63D8C22A5395A246E3DCA2980F0BFA62133273"
+  },
+  {
+    "file": "src/shared/permissions.ts",
+    "sha256": "4260B319F34106045531E0221F03CB23F08D8CF9537572FF0B89B290C4C8CCF3"
+  },
+  {
+    "file": "src/core/modules/index.ts",
+    "sha256": "03581C9B114A60D770FFCA524C782A30DD35EFB26B8DBAB60F4F584A6D4C08F9"
+  },
+  {
+    "file": "src/main.ts",
+    "sha256": "E9BF5DABB499913B0C880F35D7FCD6DAD95C864E3D7F00580DFB383EC39ACE57"
+  },
+  {
+    "file": "src/renderer/Excel.tsx",
+    "sha256": "B2DDEDAADEF67FC6E5E9113EC68C957002EC14CD36809A216669C742B9A680CB"
+  },
+  {
+    "file": "src/renderer/TradeWorkspace.tsx",
+    "sha256": "9F92EAB791D10227735041CD0F89B1FD71BFB0859FAA89EA58BE247FB847F917"
+  },
+  {
+    "file": "src/renderer/locales/index.ts",
+    "sha256": "DAD5AC174008AADB27255754368F9E899E6CE5FF41516ED4D37CFC3E031DC7A4"
+  }
+]

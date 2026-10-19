@@ -1,0 +1,198 @@
+ M .github/workflows/build-windows.yml
+ M README.md
+ M build/installer.nsh
+ M docs/BACKGROUND.md
+ M docs/COMMERCIAL_RELEASE.md
+ M docs/CONNECTIONS.md
+ M docs/REQUIREMENTS_MATRIX.md
+ M docs/screenshots/acceptance.png
+ M docs/screenshots/demo-dark.png
+ M docs/screenshots/packaged-installed.png
+ M docs/screenshots/packaged-portable.png
+ M docs/screenshots/scaling.png
+ M electron-builder.cjs
+ M eslint.config.mjs
+ M package-lock.json
+ M package.json
+ M scripts/audit-msi.cjs
+ M scripts/bench-transfer.ts
+ M scripts/verify-release.ps1
+ M src/core/auth/users.ts
+ M src/core/background.ts
+ M src/core/connections/index.ts
+ M src/core/connections/providers.ts
+ M src/core/connections/store.ts
+ M src/core/excel.ts
+ M src/core/integrations/http.ts
+ M src/core/local-registry.ts
+ M src/core/lots.ts
+ M src/core/modules/index.ts
+ M src/core/modules/stock.ts
+ M src/core/modules/system.ts
+ M src/core/modules/table.ts
+ M src/core/modules/transfer.ts
+ M src/core/modules/types.ts
+ M src/core/modules/workflow.ts
+ M src/core/service.ts
+ M src/core/table/clean.ts
+ M src/core/table/csv.ts
+ M src/core/table/expr.ts
+ M src/core/table/formats.ts
+ M src/core/table/html.ts
+ M src/core/table/legacy.ts
+ M src/core/table/rules.ts
+ M src/core/table/safe-regex.ts
+ M src/core/table/sheet.ts
+ M src/core/table/sql.ts
+ M src/core/table/transfer.ts
+ M src/core/table/xlsx-stream.ts
+ M src/core/table/xml.ts
+ M src/core/worker.ts
+ M src/core/workflow/engine.ts
+ M src/main.ts
+ M src/renderer/App.tsx
+ M src/renderer/Assistant.tsx
+ M src/renderer/Auth.tsx
+ M src/renderer/Connections.tsx
+ M src/renderer/DataTools.tsx
+ M src/renderer/Documents.tsx
+ M src/renderer/Excel.tsx
+ M src/renderer/Integrations.tsx
+ M src/renderer/Lots.tsx
+ M src/renderer/OpBuilder.tsx
+ M src/renderer/ProductPicker.tsx
+ M src/renderer/RuleEditor.tsx
+ M src/renderer/Transfer.tsx
+ M src/renderer/Workbook.tsx
+ M src/renderer/WorkflowEditor.tsx
+ M src/renderer/locales/index.ts
+ M src/renderer/styles.css
+ M src/renderer/useQuery.ts
+ M src/shared/brand.ts
+ M src/shared/connections.ts
+ M src/shared/contracts.ts
+ M src/shared/dialogs.ts
+ M src/shared/filters.ts
+ M src/shared/integrations.ts
+ M src/shared/lots.ts
+ M src/shared/permissions.ts
+ M src/shared/quiet.ts
+ M src/shared/rules.ts
+ M src/shared/table.ts
+ M src/shared/transfer.ts
+ M test/connections.test.ts
+ M test/locales.test.ts
+ M test/lots-search.test.ts
+ M test/permissions.test.ts
+ M test/table-formats.test.ts
+ M test/ui/background.spec.ts
+ M test/ui/documents.spec.ts
+ M test/ui/integrations.spec.ts
+ M test/xlsx-types.test.ts
+ M vitest.config.ts
+?? .tmp-excel-audit-path.txt
+?? AUDIT_READINESS_REPORT.md
+?? FINAL_QA_REPORT.md
+?? FULL_AUDIT_REPORT.md
+?? FUNCTION_TEST_MATRIX.md
+?? audit-evidence/20261016-claude-verify/action-by-spec.json
+?? audit-evidence/20261016-claude-verify/action-coverage.json
+?? audit-evidence/20261016-claude-verify/action-trace-summary.json
+?? audit-evidence/20261016-claude-verify/action-trace.jsonl
+?? audit-evidence/20261016-claude-verify/actions-registry.json
+?? audit-evidence/20261016-claude-verify/analyze-coverage.cjs
+?? audit-evidence/20261016-claude-verify/dbg-trace.jsonl
+?? audit-evidence/20261016-claude-verify/e2e-by-spec/
+?? audit-evidence/20261016-claude-verify/e2e-trace-hook.cjs
+?? audit-evidence/20261016-claude-verify/e2e-trace.jsonl
+?? audit-evidence/20261016-claude-verify/e2e-trace.jsonl.hookerr
+?? audit-evidence/20261016-claude-verify/electron-probe.err
+?? audit-evidence/20261016-claude-verify/electron-probe.json
+?? audit-evidence/20261016-claude-verify/electron-probe.mjs
+?? audit-evidence/20261016-claude-verify/explore.mts
+?? audit-evidence/20261016-claude-verify/formula-probe.err
+?? audit-evidence/20261016-claude-verify/formula-probe.json
+?? audit-evidence/20261016-claude-verify/formula-probe.mts
+?? audit-evidence/20261016-claude-verify/function-probe.err
+?? audit-evidence/20261016-claude-verify/function-probe.json
+?? audit-evidence/20261016-claude-verify/function-probe.mts
+?? audit-evidence/20261016-claude-verify/gap-probe.err
+?? audit-evidence/20261016-claude-verify/gap-probe.json
+?? audit-evidence/20261016-claude-verify/gap-probe.mts
+?? audit-evidence/20261016-claude-verify/list-actions.err
+?? audit-evidence/20261016-claude-verify/list-actions.mts
+?? audit-evidence/20261016-claude-verify/probe.test.ts
+?? audit-evidence/20261016-claude-verify/scheduler-probe.err
+?? audit-evidence/20261016-claude-verify/scheduler-probe.json
+?? audit-evidence/20261016-claude-verify/scheduler-probe.mts
+?? audit-evidence/20261016-claude-verify/scheduler-xml.mts
+?? audit-evidence/20261016-claude-verify/show-unexecuted.cjs
+?? audit-evidence/20261016-claude-verify/trace-setup.ts
+?? audit-evidence/20261016-claude-verify/unexecuted-core-functions.json
+?? audit-evidence/20261016-claude-verify/vitest.coverage.config.ts
+?? audit-evidence/20261016-claude-verify/vitest.trace.config.ts
+?? audit-evidence/20261016-full/
+?? audit-evidence/20261016-independent/IPC_MAP.md
+?? audit-evidence/20261016-independent/UI_MAP.md
+?? audit-evidence/20261016-independent/audit-regressions.json
+?? audit-evidence/20261016-independent/auth-runtime.json
+?? audit-evidence/20261016-independent/auth-runtime.mjs
+?? audit-evidence/20261016-independent/github-latest-jobs.json
+?? audit-evidence/20261016-independent/github-runs.json
+?? audit-evidence/20261016-independent/inventory.json
+?? audit-evidence/20261016-independent/npm-audit.json
+?? audit-evidence/20261016-independent/prior-load-results.json
+?? audit-evidence/20261016-independent/prior-report.md
+?? audit-evidence/20261016-independent/runtime-ui/
+?? audit-evidence/20261016-independent/signatures.json
+?? audit-evidence/20261016-independent/ui-first-run-results/
+?? audit-evidence/20261016-independent/vitest.json
+?? audit-evidence/20261016-readiness/
+?? audit-evidence/20261016-session/
+?? audit-remediation/
+?? docs/EXCEL_AUDIT_FIXES.md
+?? docs/EXCEL_COMPATIBILITY.md
+?? docs/TELEGRAM.md
+?? docs/TRADING.md
+?? excel-audit/
+?? excel-compatibility/
+?? excel-remediation/
+?? modernization/
+?? scripts/analyze-excel-inputs.py
+?? scripts/audit-runtime.mjs
+?? scripts/bench-trading.ts
+?? scripts/full-audit-report.mjs
+?? scripts/msi-project.cjs
+?? scripts/verify-msi-payload.ps1
+?? scripts/verify-trading-inputs.ts
+?? scripts/verify-trading-ui.ps1
+?? src/core/connections/graph.ts
+?? src/core/integrations/telegram-commands.ts
+?? src/core/modules/formulas.ts
+?? src/core/modules/trading.ts
+?? src/core/table/cell-values.ts
+?? src/core/table/file-transaction.ts
+?? src/core/trading/
+?? src/renderer/FormulaWorkspace.tsx
+?? src/renderer/TradeWorkspace.tsx
+?? src/renderer/locales/formulas.ts
+?? src/renderer/locales/remediation.ts
+?? src/renderer/locales/trading.ts
+?? src/shared/excel-compatibility.ts
+?? src/shared/expression-functions.ts
+?? src/shared/table-limits.ts
+?? src/shared/trade-mapping.ts
+?? src/shared/trading.ts
+?? test/audit-20261016.test.ts
+?? test/audit-session.test.ts
+?? test/excel-audit-regressions.test.ts
+?? test/excel-compatibility.test.ts
+?? test/graph-sync.test.ts
+?? test/remediation.test.ts
+?? test/telegram-commands.test.ts
+?? test/trading.test.ts
+?? test/ui/audit-permissions.spec.ts
+?? test/ui/excel-audit-regressions.spec.ts
+?? test/ui/excel-formulas.spec.ts
+?? test/ui/remediation.spec.ts
+?? test/ui/trading.spec.ts

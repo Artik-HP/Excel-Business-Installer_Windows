@@ -1,0 +1,514 @@
+{
+  "date": "2026-10-16T20:22:05.903Z",
+  "scope": "working tree, no commit/push",
+  "fixed": [
+    {
+      "id": "R01",
+      "priority": "HIGH",
+      "source": "AUD-01; readiness:F075/F076",
+      "problem": "Поздний отказ split-переноса оставлял уже опубликованный файл вместо оригинала.",
+      "fix": "Писатели закрываются в staging; оригиналы копируются и хешируются; локальный fsync-журнал записывается до первого rename. При отказе выполняется компенсация всех файлов.",
+      "files": [
+        "src/core/table/transfer.ts",
+        "src/core/table/file-transaction.ts",
+        "src/core/modules/transfer.ts"
+      ],
+      "verification": "test/remediation.test.ts: second rename failure; independent-probes R03–R05/R11",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R02",
+      "priority": "HIGH",
+      "source": "независимый review кандидата",
+      "problem": "Обычный откат успешного split не возобновлялся после частичного отказа.",
+      "fix": "Manifest сохраняется после успеха. Все назначения/копии проверяются до первой компенсации; уже восстановленные оригиналы допустимы при повторе. Legacy-откат сначала создаёт локальный manifest.",
+      "files": [
+        "src/core/modules/transfer.ts",
+        "src/core/table/file-transaction.ts"
+      ],
+      "verification": "test/remediation.test.ts: can retry rollback; независимый повтор после пересоздания Service",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R03",
+      "priority": "HIGH",
+      "source": "AUD-S01; AUDIT-RESTORE-01/02; independent:F087/F118",
+      "problem": "Авария после замены SQLite, но до отзыва локального доверия позволяла импортированной записи использовать старый transfer ID; очередь также могла стартовать.",
+      "fix": "Локальное право отзывается и fsync-сохраняется ДО замены. В staging выключаются workflow, отменяются queued/awaiting/running и очищаются workflow_files. Подмена ID не даёт доступа к файлам.",
+      "files": [
+        "src/core/service.ts",
+        "src/core/local-registry.ts",
+        "src/core/workflow/engine.ts"
+      ],
+      "verification": "test/remediation.test.ts: child exit(17) immediately after rename; независимое воспроизведение с KEEP и queued backup",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R04",
+      "priority": "MEDIUM",
+      "source": "регрессия, найденная при независимой перепроверке",
+      "problem": "Штатный отказ restore сохранял старую БД, но отнимал её право отката.",
+      "fix": "До отзыва сохраняется snapshot разрешений; он возвращается только после подтверждённого возврата/сохранения исходной БД и успешного open. Аварийная ветка остаётся закрытой по умолчанию.",
+      "files": [
+        "src/core/service.ts",
+        "src/core/local-registry.ts"
+      ],
+      "verification": "test/remediation.test.ts: first/second rename failure + real rollback; независимая проверка обоих checkpoint",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R05",
+      "priority": "HIGH",
+      "source": "AUD-02; readiness:F074",
+      "problem": "XML с одним родителем и повторяющимися детьми терял ID родителя.",
+      "fix": "Выбор записей останавливается на ближайшей таблице с собственными полями; вложенные повторения расплющиваются внутри записи, атрибуты вложенного родителя сохраняются.",
+      "files": [
+        "src/core/table/xml.ts"
+      ],
+      "verification": "test/remediation.test.ts XML parent fields; independent-probes R01/R02",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R06",
+      "priority": "HIGH",
+      "source": "AUDIT-REGEX-01; independent:F080",
+      "problem": "Ограниченный повтор (a|aa){1000}$ обходил эвристику и зависал в test/exec/replace.",
+      "fix": "Сложные пользовательские regex исполняются с VM timeout; быстрый путь допускает только простую ограниченную синтаксическую форму. Длины строки и шаблона ограничены.",
+      "files": [
+        "src/core/table/safe-regex.ts"
+      ],
+      "verification": "test/remediation.test.ts: все три операции, bounded captures; test/safe-regex.test.ts: watchdog и 20k fast-path",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R07",
+      "priority": "MEDIUM",
+      "source": "claude-verify §4.1",
+      "problem": "Большое число уникальных sharedStrings XLSX вызывало по одному обращению к SQLite на ячейку.",
+      "fix": "Дисковый временный индекс получает блочный кеш, ограниченный по блокам/символам; synchronous=OFF применяется только к удаляемому индексу, не к бизнес-БД.",
+      "files": [
+        "src/core/table/xlsx-stream.ts"
+      ],
+      "verification": "test/xlsx-shared-strings.test.ts; benchmark-xlsx.mts: 300k уникальных записей, проверена каждая пара SKU/name",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R08",
+      "priority": "MEDIUM",
+      "source": "AUD-03; readiness:F131",
+      "problem": "Обычный lint/build:win падал на исторических скриптах аудита.",
+      "fix": "Исключены audit-evidence и каталог новых результатов; src, test, scripts и рабочие утилиты исправлений продолжают проверяться.",
+      "files": [
+        "eslint.config.mjs"
+      ],
+      "verification": "npm run build:win: typecheck + lint + 984 tests + build + licenses + упаковка",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R09",
+      "priority": "MEDIUM",
+      "source": "AUD-04; readiness:F132",
+      "problem": "Benchmark не доходил до JSON из-за keyed target 1M при лимите 500k.",
+      "fix": "Положительный keyed benchmark ограничен поддерживаемым размером; 1M является явным отрицательным тестом. Результаты сохраняются и при завершении с ошибкой.",
+      "files": [
+        "scripts/bench-transfer.ts"
+      ],
+      "verification": "bench-default: 16 результатов, 10k/100k/500k/1M; ожидаемый отказ 1M keyed",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R10",
+      "priority": "MEDIUM",
+      "source": "T4; readiness:F077",
+      "problem": "Не было записи ODS.",
+      "fix": "Добавлена настоящая запись ODS с числовыми/boolean значениями и текстовыми ID; предел 50k, атомарная публикация. XLSM не выдаётся за формат записи с макросами.",
+      "files": [
+        "src/core/table/formats.ts",
+        "src/shared/dialogs.ts"
+      ],
+      "verification": "test/remediation.test.ts: read-back ODS и overflow сохраняет старый файл; Electron ODS export",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R11",
+      "priority": "MEDIUM",
+      "source": "T9; readiness:F078",
+      "problem": "Не было правки прямоугольного диапазона.",
+      "fix": "Схема IPC и проверки границ/размера до изменения; до 10k ячеек; undo/redo восстанавливает значения и provenance типов.",
+      "files": [
+        "src/shared/table.ts",
+        "src/core/modules/table.ts",
+        "src/renderer/Workbook.tsx"
+      ],
+      "verification": "test/remediation.test.ts: atomic rectangle/undo/redo; test/ui/remediation.spec.ts",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R12",
+      "priority": "MEDIUM",
+      "source": "T10; readiness:F079",
+      "problem": "Не было переименования, дублирования и перестановки листов.",
+      "fix": "Операции над рабочей копией, проверка имён и коллизий; экспорт всех листов/порядка в новую XLSX/ODS с защитой исходника.",
+      "files": [
+        "src/core/modules/table.ts",
+        "src/renderer/Workbook.tsx",
+        "src/shared/table.ts"
+      ],
+      "verification": "test/remediation.test.ts: xlsx+ods read-back, native values, independent copy; Electron IPC",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R13",
+      "priority": "MEDIUM",
+      "source": "independent:F025/F027",
+      "problem": "Большие списки партий/движений имели общий предел; полностью проданная серия исчезала.",
+      "fix": "LIMIT/OFFSET со стабильным порядком; страницы 500/200; фильтр партий без остатка и поиск до пагинации.",
+      "files": [
+        "src/core/lots.ts",
+        "src/shared/lots.ts",
+        "src/renderer/Lots.tsx"
+      ],
+      "verification": "test/lots-search.test.ts: страницы и проданный SN; test/ui/stock.spec.ts: история/серии",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R14",
+      "priority": "MEDIUM",
+      "source": "claude-verify §4.7г",
+      "problem": "Прямой вызов Service отдавал сырой SQLite error.",
+      "fix": "Service.execute await-обёртка переводит синхронный и асинхронный отказ на границе сервиса, сохраняя cause.",
+      "files": [
+        "src/core/service.ts"
+      ],
+      "verification": "test/remediation.test.ts: duplicate SKU -> понятное сообщение; errors/read-errors suites",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R15",
+      "priority": "MEDIUM",
+      "source": "N6; independent:F135",
+      "problem": "Некоторые ошибки чтения выглядели пустым успешным списком; сбой session мог открыть интерфейс.",
+      "fix": "Ошибки показаны в Documents/ProductPicker/Auth/Assistant/запросах; session остаётся на закрытом экране с повтором; useQuery очищает устаревшие результаты.",
+      "files": [
+        "src/renderer/App.tsx",
+        "src/renderer/Documents.tsx",
+        "src/renderer/useQuery.ts",
+        "src/renderer/ProductPicker.tsx"
+      ],
+      "verification": "test/ui/remediation.spec.ts: read failure/session retry; read-errors/auth suites",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R16",
+      "priority": "LOW",
+      "source": "U1; readiness:F119; claude-verify §4.7а/д",
+      "problem": "Не видно выбранный период; отсутствовали основные hotkeys; русские default значения в английском конструкторе.",
+      "fix": "aria-pressed + видимое состояние; отдельный Today; Ctrl+F/Ctrl+R вне модальных окон; default строки RU/UK/EN.",
+      "files": [
+        "src/renderer/App.tsx",
+        "src/renderer/OpBuilder.tsx",
+        "src/renderer/locales/remediation.ts",
+        "src/renderer/styles.css"
+      ],
+      "verification": "test/ui/remediation.spec.ts; locales и English UI сценарии",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R17",
+      "priority": "MEDIUM",
+      "source": "Telegram: уточнение пользователя; independent:F106",
+      "problem": "Имелись исходящие уведомления, отсутствовали входящие команды и кнопки.",
+      "fix": "Отдельный opt-in; exact numeric chat, read-only report/stock/orders/critical/help; inline buttons, rate limit, persistent offset, backoff 409/429, отключение in-flight, internal-only core action. Переключатель вынесен из сжимающей flex-строки; передача данных объяснена.",
+      "files": [
+        "src/core/integrations/telegram-commands.ts",
+        "src/main.ts",
+        "src/core/modules/system.ts",
+        "src/renderer/Integrations.tsx"
+      ],
+      "verification": "11 telegram-commands unit; реальный main/worker/renderer -> локальный HTTP в integrations.spec.ts; live API не использовался",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R18",
+      "priority": "MEDIUM",
+      "source": "independent:F091/F092",
+      "problem": "Graph не поддерживал delta и возобновляемую загрузку, мог обрывать пагинацию как успешную.",
+      "fix": "Delta с deleted, checkpoint только после полного обхода и 410 reset; upload session по 5MiB с persistent encrypted resume; временная upload URL без Graph Bearer; лимиты и ошибки видны.",
+      "files": [
+        "src/core/connections/graph.ts",
+        "src/core/connections/index.ts",
+        "src/core/connections/store.ts",
+        "src/renderer/Connections.tsx"
+      ],
+      "verification": "5 graph-sync unit + connections 12; live tenant не использовался",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R19",
+      "priority": "MEDIUM",
+      "source": "W1; фон: уточнение пользователя",
+      "problem": "Фоновый режим создавал служебный BrowserWindow; не был проверен старт без GUI.",
+      "fix": "--background-worker не создаёт BrowserWindow, запускает тот же worker/backups/pollers; нормальный второй запуск создаёт UI. Worker crash завершает фон с кодом ошибки для RestartOnFailure.",
+      "files": [
+        "src/main.ts",
+        "src/core/background.ts"
+      ],
+      "verification": "test/ui/background.spec.ts: zero BrowserWindows, CSV job, backup, single instance, reopen UI; service/logoff не реализованы",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R20",
+      "priority": "LOW",
+      "source": "claude-verify §4.7б",
+      "problem": "NSIS/MSI допускали неподдерживаемые старые Windows.",
+      "fix": "NSIS AtLeastWin10; MSI проверяет VersionNT64 и реальный CurrentBuildNumber >=10240, учитывая MSI VersionNT=603 в Windows10.",
+      "files": [
+        "build/installer.nsh",
+        "scripts/msi-project.cjs",
+        "electron-builder.cjs"
+      ],
+      "verification": "реальная сборка NSIS/MSI, чтение LaunchCondition/RegLocator из нового MSI; старые ОС не запускались",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R21",
+      "priority": "MEDIUM",
+      "source": "I8; independent:F145; claude-verify §4.7в",
+      "problem": "MSI был диагностическим -sval без мастера.",
+      "fix": "-sval убран, стандартная ICE validation включена; msi.oneClick=false добавляет мастер. Остались английский язык и обязательные ярлыки.",
+      "files": [
+        "scripts/audit-msi.cjs",
+        "electron-builder.cjs"
+      ],
+      "verification": "стандартная сборка exit0; smoke.exe ICE exit0; MSI Dialog table; установка не запускалась",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R22",
+      "priority": "MEDIUM",
+      "source": "I9; independent:F153/F154",
+      "problem": "CI не проверял packaged GUI/MSI/установку.",
+      "fix": "Добавлены packaged Playwright, стандартный MSI, installer acceptance на одноразовом runner, MSI артефакт и always diagnostics.",
+      "files": [
+        ".github/workflows/build-windows.yml"
+      ],
+      "verification": "js-yaml parse 16 steps; локальный эквивалент gates PASS; удалённый pipeline не запускался",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "R23",
+      "priority": "LOW",
+      "source": "AUD-05; readiness:F133",
+      "problem": "Актуальные документы противоречили форматам и возможностям.",
+      "fix": "README/матрица обновлены; отдельные актуальные инструкции Telegram, Graph, фон; исторические результаты явно помечены и отделены от проверки новых пакетов.",
+      "files": [
+        "README.md",
+        "docs/REQUIREMENTS_MATRIX.md",
+        "docs/CONNECTIONS.md",
+        "docs/BACKGROUND.md",
+        "docs/TELEGRAM.md",
+        "docs/COMMERCIAL_RELEASE.md"
+      ],
+      "verification": "verify-package: 129 compiled files, 20 bundled docs и README совпадают с проверенным деревом",
+      "status": "PASS_LOCAL"
+    }
+  ],
+  "revalidated": [
+    {
+      "id": "AUD16-AUTH-READ/AUTH-DIRECTORY",
+      "behavior": "UserStore считает первым запуском только ENOENT; EACCES/EBUSY/EIO/EPERM не выключают защиту.",
+      "evidence": "test/audit-session.test.ts; users.test.ts; UI auth"
+    },
+    {
+      "id": "AUD-S02",
+      "behavior": "Импорт cloudSync проверяет доверенные capabilities роли на main/worker/core и повторно после диалога.",
+      "evidence": "test/audit-20261016.test.ts; test/ui/audit-permissions.spec.ts; независимый boundary review"
+    },
+    {
+      "id": "AUD-S03",
+      "behavior": "XLS/XLSB merge координаты проверяются без разворачивания гигантского массива.",
+      "evidence": "test/audit-20261016.test.ts; independent boundary review (2M rows rejected)"
+    },
+    {
+      "id": "AUD16-TYPES-UI/TYPES-TEXT; AUDIT-XLSX-01/02",
+      "behavior": "Строковая модель preview сохранена; native number/boolean provenance и Excel dates 1900/1904 работают в writer.",
+      "evidence": "test/xlsx-types.test.ts; excel-dates/excel-commercial/audit-session"
+    },
+    {
+      "id": "AUD16-HEADERS/SPLIT-COLLISION/SPLIT-SOURCE/SPLIT-BACKUP",
+      "behavior": "Детерминированные заголовки, коллизии имён split, защита источника/остатка move, копии всех оригиналов.",
+      "evidence": "test/audit-session.test.ts; table-paths/table-transfer/remediation"
+    },
+    {
+      "id": "AUDIT-DATA-01; independent:F088/F094",
+      "behavior": "Google/REST не отрезают хвостовые колонки; общий адаптер и профили обмена остаются доступными.",
+      "evidence": "test/connections.test.ts; audit-independent; test/ui/connections.spec.ts"
+    },
+    {
+      "id": "AUDIT-RACE-01; AUDIT-DB-01",
+      "behavior": "Смена DB не даёт callback старого workflow менять новую DB; диагностика сверяет lot balances.",
+      "evidence": "test/audit-independent.test.ts; lots-integrity; 9000 fuzz operations"
+    }
+  ],
+  "remaining": [
+    {
+      "id": "M01",
+      "status": "NOT_IMPLEMENTED",
+      "priority": "P2",
+      "source": "T11; independent:F069/F070/F071; readiness:F080",
+      "problem": "Полная модель Excel: пересчёт формул, сохранение формул/стилей/макросов, validation и conditional formatting.",
+      "boundary": "Редактор хранит значения; XLSX/XLSM читают cached values и отказывают при отсутствующем кэше. Поддержка полной книги требует отдельного движка и roundtrip-тестов; исходник защищён, ограничение видно в UI."
+    },
+    {
+      "id": "M02",
+      "status": "NOT_IMPLEMENTED",
+      "priority": "P1",
+      "source": "independent:F123/F124",
+      "problem": "Windows SCM service, работа до входа и после выхода пользователя.",
+      "boundary": "Реализован процесс без GUI в интерактивном сеансе через Task Scheduler. Для SCM нужен отдельный service host, установка/обновление службы, identity/DPAPI policy и чистая Windows-проверка. Текущее приложение этого не обещает."
+    },
+    {
+      "id": "M03",
+      "status": "NOT_IMPLEMENTED",
+      "priority": "P3",
+      "source": "independent:F147",
+      "problem": "MSI: отдельный desktop checkbox и выбор RU/UK/EN.",
+      "boundary": "Мастер MSI теперь есть, но ProductLanguage=1033, ярлыки обязательны. Эти возможности предоставляет NSIS. Для MSI нужны дополнительные WiX диалоги/локализации и установочная приёмка."
+    },
+    {
+      "id": "M04",
+      "status": "PARTIAL",
+      "priority": "P2",
+      "source": "G7",
+      "problem": "Адресные ячейки хранения и отдельные остатки по каждой ячейке.",
+      "boundary": "Магазин/склад есть; место хранения — текст в карточке. Это не адресный складской учёт. Нужны модель bin, движения и миграция."
+    },
+    {
+      "id": "M05",
+      "status": "LIMITATION",
+      "priority": "P2",
+      "source": "independent:F065/F086/F110",
+      "problem": "Объём и семантика: editor50k, keyed500k, OneDrive200MB/20pages; внешняя доставка at-least-once.",
+      "boundary": "Пределы проверяются явным отказом. Сортировки/ключевые операции используют память; замер полного mixed benchmark доходил до 2389 MiB. После неопределённого сетевого исхода возможен повтор ответа/уведомления; универсальная exactly-once доставка не гарантирована."
+    },
+    {
+      "id": "M06",
+      "status": "NOT_TESTED",
+      "priority": "P1",
+      "source": "readiness:F095/F096/F097; independent:F090/F093/F108/F109",
+      "problem": "Живые Google/Microsoft/Telegram, реальные CRM/POS и внешняя платная AI-модель.",
+      "boundary": "Учётные данные/тестовые ресурсы не предоставлены и платные запросы не делались. Локальные API fixtures проверяют настоящий транспорт и ошибки, но не consent, tenant policy и внешнюю доставку. Пользователь может настроить ключи; vendor-specific адаптеры не обязательны по его уточнению."
+    },
+    {
+      "id": "M07",
+      "status": "NOT_TESTED",
+      "priority": "P1",
+      "source": "readiness:F120–F125; independent:F142/F143/F144/F146/F150/F151",
+      "problem": "Установка, upgrade старой версии, desktop on/off, три языка NSIS, удаление на чистой Windows10/11.",
+      "boundary": "На текущем хосте есть пользовательская установка и ярлыки. Они сохранены. Одноразовой VM/Windows Sandbox нет; новый мастер не устанавливался поверх пользователя. Подготовлен CI сценарий и verify-release.ps1, но текущая install acceptance не выполнена."
+    },
+    {
+      "id": "M08",
+      "status": "BLOCKED_EXTERNAL",
+      "priority": "P1",
+      "source": "readiness:F126; independent:F149",
+      "problem": "Подпись Authenticode, timestamp, доверие/SmartScreen/SAC.",
+      "boundary": "Все новые артефакты NotSigned. Настоящая подпись требует сертификат/подписывающую identity. Конфигурация required не допускает фиктивной подписи; сертификат не подменялся. Локальный запуск не доказывает запуск на другом SAC-хосте."
+    },
+    {
+      "id": "M09",
+      "status": "NOT_TESTED",
+      "priority": "P1",
+      "source": "readiness:F124/F128",
+      "problem": "Реальные reboot/logoff/sleep, длительный непрерывный прогон, отключение питания/отказ диска.",
+      "boundary": "Процессные аварии и I/O-инъекции выполнены; они не заменяют аппаратный отказ. ScheduledTask restart описан/сконфигурирован, реальная авария Планировщика в установленной версии не проверялась."
+    },
+    {
+      "id": "M10",
+      "status": "NOT_TESTED",
+      "priority": "P2",
+      "source": "readiness:F127",
+      "problem": "Физические принтеры, сканеры и экранный диктор.",
+      "boundary": "PDF и клавиатурный ввод/виртуализация проверены. Реального оборудования/assistive tech в прогоне не было."
+    },
+    {
+      "id": "M11",
+      "status": "NOT_TESTED",
+      "priority": "P1",
+      "source": "readiness:F129; independent:F152/F153/F154",
+      "problem": "Зелёный GitHub Actions для окончательного дерева.",
+      "boundary": "Workflow разобран и локальные gates выполнены. Commit/push/запуск удалённого pipeline не выполнялись; незакоммиченные пользовательские изменения сохранены."
+    },
+    {
+      "id": "M12",
+      "status": "NOT_TESTED",
+      "priority": "P2",
+      "source": "readiness:F130",
+      "problem": "Завершённый специализированный Codex Security repository scan.",
+      "boundary": "Выполнено точечное исследование/исправление и независимая проверка найденных границ, fuzz и npm audit. Это не полный managed Security scan и не доказательство отсутствия всех уязвимостей."
+    },
+    {
+      "id": "M13",
+      "status": "UNRESOLVED_EXTERNAL_STATE",
+      "priority": "P2",
+      "source": "claude-verify §4.3",
+      "problem": "Старая пользовательская установка имеет несогласованный uninstall registry state.",
+      "boundary": "Папка D:/Program Files (x86)/StoreFlow Business Manager и оба ярлыка есть. Причина старого состояния не установлена; реестр/ярлыки/EXE намеренно не ремонтировались в рамках проверки новой сборки. Требуется отдельная безопасная установочная диагностика с резервной копией."
+    },
+    {
+      "id": "M14",
+      "status": "NOT_IMPLEMENTED",
+      "priority": "P2",
+      "source": "исходный широкий список API",
+      "problem": "Публичный входящий REST server для удалённой записи в StoreFlow.",
+      "boundary": "Есть универсальный исходящий REST provider GET/POST и исходящий webhook, импорт/экспорт JSON/CSV/Excel. Публичный сервер с отдельной авторизацией не добавлен; loopback OAuth callback не является таким API."
+    }
+  ],
+  "score": {
+    "total": 85,
+    "categories": [
+      [
+        "Работоспособность функций",
+        30,
+        27,
+        "Покрыты локальный учёт и новые пользовательские сценарии; остаются M01/M02/M03/M04/M14 и live-приёмка."
+      ],
+      [
+        "Надёжность и отсутствие ошибок",
+        20,
+        18,
+        "984 tests, I/O/crash recovery, fuzz и нагрузка; нет power-loss/длительного soak/реального reboot."
+      ],
+      [
+        "Качество кода и архитектуры",
+        10,
+        8,
+        "Typecheck/lint, ограниченный IPC, локальные durable manifests, provider registry; крупный main и дополнительные feature-гaps остаются."
+      ],
+      [
+        "Интерфейс и удобство использования",
+        10,
+        9,
+        "88 Electron сценариев, доступное состояние, hotkeys, range/sheets/error states; реальный screen reader не запускался."
+      ],
+      [
+        "Безопасность и сохранность данных",
+        10,
+        9,
+        "Role checks, fail-closed auth, restore crash fix, source protection, regex timeout, неизменность пользовательских хешей; полного security scan нет."
+      ],
+      [
+        "Установка и совместимость",
+        10,
+        5,
+        "Свежие EXE/Portable/MSI, ICE, реальный локальный запуск и пакетная проверка; без подписи, чистых Win10/11 и install/upgrade/uninstall."
+      ],
+      [
+        "Автоматические тесты и покрытие сценариев",
+        10,
+        9,
+        "984 unit, 88 packaged E2E, 11 independent probes, четыре fuzz-прогона, load/benchmark; remote CI/live/hardware не выполнены."
+      ]
+    ]
+  }
+}

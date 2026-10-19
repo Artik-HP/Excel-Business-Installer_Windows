@@ -1,0 +1,10 @@
+[06:20:43] typecheck exit=0 seconds=15
+[06:20:50] lint exit=0 seconds=7
+[06:21:30] unit exit=0 seconds=40
+[06:21:41] build exit=0 seconds=11
+[06:27:10] e2e-dev exit=0 seconds=329
+[06:34:39] electron-builder exit=0 seconds=449
+[06:34:40] verify-package exit=0 seconds=1
+[06:34:45] smoke exit=0 seconds=5
+[06:38:50] e2e-packaged exit=0 seconds=245
+ALL DONE

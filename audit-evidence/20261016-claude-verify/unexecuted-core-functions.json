@@ -1,0 +1,890 @@
+[
+ {
+  "file": "src/core/analysis.ts",
+  "name": "(anonymous_13)",
+  "line": 161,
+  "calls": 0
+ },
+ {
+  "file": "src/core/analysis.ts",
+  "name": "(anonymous_38)",
+  "line": 438,
+  "calls": 0
+ },
+ {
+  "file": "src/core/background.ts",
+  "name": "(anonymous_0)",
+  "line": 10,
+  "calls": 0
+ },
+ {
+  "file": "src/core/background.ts",
+  "name": "(anonymous_5)",
+  "line": 35,
+  "calls": 0
+ },
+ {
+  "file": "src/core/excel.ts",
+  "name": "(anonymous_29)",
+  "line": 424,
+  "calls": 0
+ },
+ {
+  "file": "src/core/lots.ts",
+  "name": "(anonymous_5)",
+  "line": 152,
+  "calls": 0
+ },
+ {
+  "file": "src/core/pricelist.ts",
+  "name": "(anonymous_8)",
+  "line": 120,
+  "calls": 0
+ },
+ {
+  "file": "src/core/pricelist.ts",
+  "name": "(anonymous_36)",
+  "line": 519,
+  "calls": 0
+ },
+ {
+  "file": "src/core/pricelist.ts",
+  "name": "(anonymous_37)",
+  "line": 527,
+  "calls": 0
+ },
+ {
+  "file": "src/core/purchasing.ts",
+  "name": "(anonymous_0)",
+  "line": 40,
+  "calls": 0
+ },
+ {
+  "file": "src/core/purchasing.ts",
+  "name": "(anonymous_9)",
+  "line": 195,
+  "calls": 0
+ },
+ {
+  "file": "src/core/purchasing.ts",
+  "name": "(anonymous_51)",
+  "line": 790,
+  "calls": 0
+ },
+ {
+  "file": "src/core/service.ts",
+  "name": "(anonymous_3)",
+  "line": 114,
+  "calls": 0
+ },
+ {
+  "file": "src/core/service.ts",
+  "name": "(anonymous_15)",
+  "line": 412,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_0)",
+  "line": 11,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "exec",
+  "line": 15,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_2)",
+  "line": 19,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_3)",
+  "line": 20,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_4)",
+  "line": 32,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_5)",
+  "line": 32,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_6)",
+  "line": 41,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_7)",
+  "line": 43,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_8)",
+  "line": 44,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_9)",
+  "line": 46,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_10)",
+  "line": 49,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_11)",
+  "line": 53,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_12)",
+  "line": 77,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_13)",
+  "line": 84,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_14)",
+  "line": 85,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_15)",
+  "line": 89,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_16)",
+  "line": 108,
+  "calls": 0
+ },
+ {
+  "file": "src/core/worker.ts",
+  "name": "(anonymous_17)",
+  "line": 111,
+  "calls": 0
+ },
+ {
+  "file": "src/core/assistant/index.ts",
+  "name": "(anonymous_51)",
+  "line": 745,
+  "calls": 0
+ },
+ {
+  "file": "src/core/auth/users.ts",
+  "name": "find",
+  "line": 131,
+  "calls": 0
+ },
+ {
+  "file": "src/core/auth/users.ts",
+  "name": "(anonymous_15)",
+  "line": 132,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/http.ts",
+  "name": "(anonymous_4)",
+  "line": 83,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/index.ts",
+  "name": "disconnect",
+  "line": 48,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/index.ts",
+  "name": "authorize",
+  "line": 68,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/index.ts",
+  "name": "inspect",
+  "line": 160,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/index.ts",
+  "name": "upload",
+  "line": 193,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/index.ts",
+  "name": "(anonymous_16)",
+  "line": 201,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/index.ts",
+  "name": "(anonymous_17)",
+  "line": 202,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/oauth.ts",
+  "name": "(anonymous_9)",
+  "line": 130,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/oauth.ts",
+  "name": "(anonymous_11)",
+  "line": 170,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/providers.ts",
+  "name": "values",
+  "line": 118,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/providers.ts",
+  "name": "inspect",
+  "line": 132,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/providers.ts",
+  "name": "(anonymous_19)",
+  "line": 138,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/providers.ts",
+  "name": "upload",
+  "line": 152,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/providers.ts",
+  "name": "upload_2",
+  "line": 217,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/providers.ts",
+  "name": "inspect_3",
+  "line": 235,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/providers.ts",
+  "name": "(anonymous_28)",
+  "line": 257,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/providers.ts",
+  "name": "(anonymous_29)",
+  "line": 259,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/providers.ts",
+  "name": "(anonymous_30)",
+  "line": 265,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/providers.ts",
+  "name": "(anonymous_31)",
+  "line": 265,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/providers.ts",
+  "name": "upload_3",
+  "line": 278,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/store.ts",
+  "name": "disconnect",
+  "line": 139,
+  "calls": 0
+ },
+ {
+  "file": "src/core/connections/store.ts",
+  "name": "error",
+  "line": 146,
+  "calls": 0
+ },
+ {
+  "file": "src/core/documents/format.ts",
+  "name": "(anonymous_7)",
+  "line": 64,
+  "calls": 0
+ },
+ {
+  "file": "src/core/documents/format.ts",
+  "name": "(anonymous_8)",
+  "line": 66,
+  "calls": 0
+ },
+ {
+  "file": "src/core/documents/format.ts",
+  "name": "(anonymous_12)",
+  "line": 70,
+  "calls": 0
+ },
+ {
+  "file": "src/core/documents/render.ts",
+  "name": "(anonymous_25)",
+  "line": 215,
+  "calls": 0
+ },
+ {
+  "file": "src/core/integrations/http.ts",
+  "name": "(anonymous_1)",
+  "line": 31,
+  "calls": 0
+ },
+ {
+  "file": "src/core/modules/auth.ts",
+  "name": "(anonymous_0)",
+  "line": 5,
+  "calls": 0
+ },
+ {
+  "file": "src/core/modules/table.ts",
+  "name": "(anonymous_15)",
+  "line": 149,
+  "calls": 0
+ },
+ {
+  "file": "src/core/modules/transfer.ts",
+  "name": "(anonymous_21)",
+  "line": 280,
+  "calls": 0
+ },
+ {
+  "file": "src/core/modules/transfer.ts",
+  "name": "(anonymous_23)",
+  "line": 291,
+  "calls": 0
+ },
+ {
+  "file": "src/core/modules/transfer.ts",
+  "name": "(anonymous_30)",
+  "line": 347,
+  "calls": 0
+ },
+ {
+  "file": "src/core/modules/workflow.ts",
+  "name": "(anonymous_7)",
+  "line": 21,
+  "calls": 0
+ },
+ {
+  "file": "src/core/modules/workflow.ts",
+  "name": "(anonymous_8)",
+  "line": 22,
+  "calls": 0
+ },
+ {
+  "file": "src/core/modules/workflow.ts",
+  "name": "(anonymous_10)",
+  "line": 25,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/decimal.ts",
+  "name": "isZero",
+  "line": 65,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/decimal.ts",
+  "name": "abs",
+  "line": 74,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/decimal.ts",
+  "name": "equals",
+  "line": 141,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_13)",
+  "line": 171,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_17)",
+  "line": 185,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_18)",
+  "line": 186,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_23)",
+  "line": 217,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_24)",
+  "line": 218,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_27)",
+  "line": 232,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_28)",
+  "line": 238,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_29)",
+  "line": 241,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_30)",
+  "line": 244,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_40)",
+  "line": 270,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_41)",
+  "line": 271,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_42)",
+  "line": 272,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_43)",
+  "line": 273,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_44)",
+  "line": 274,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_45)",
+  "line": 279,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_46)",
+  "line": 285,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_47)",
+  "line": 285,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_48)",
+  "line": 285,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_49)",
+  "line": 288,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_50)",
+  "line": 288,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_51)",
+  "line": 288,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_52)",
+  "line": 291,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_53)",
+  "line": 291,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_54)",
+  "line": 291,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_55)",
+  "line": 293,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_56)",
+  "line": 294,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_57)",
+  "line": 294,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_63)",
+  "line": 351,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_67)",
+  "line": 366,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_69)",
+  "line": 377,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_71)",
+  "line": 379,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_72)",
+  "line": 380,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "valueToText",
+  "line": 676,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/expr.ts",
+  "name": "(anonymous_101)",
+  "line": 698,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/formats.ts",
+  "name": "(anonymous_14)",
+  "line": 288,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/formats.ts",
+  "name": "(anonymous_23)",
+  "line": 355,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/formats.ts",
+  "name": "(anonymous_30)",
+  "line": 500,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/json.ts",
+  "name": "(anonymous_4)",
+  "line": 30,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/json.ts",
+  "name": "toJsonText",
+  "line": 131,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/json.ts",
+  "name": "(anonymous_20)",
+  "line": 133,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/json.ts",
+  "name": "(anonymous_21)",
+  "line": 133,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/legacy.ts",
+  "name": "(anonymous_3)",
+  "line": 70,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/matching.ts",
+  "name": "(anonymous_21)",
+  "line": 516,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/ods.ts",
+  "name": "(anonymous_11)",
+  "line": 72,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/rules.ts",
+  "name": "(anonymous_20)",
+  "line": 122,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/session.ts",
+  "name": "(anonymous_2)",
+  "line": 99,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/session.ts",
+  "name": "(anonymous_3)",
+  "line": 100,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/session.ts",
+  "name": "(anonymous_6)",
+  "line": 133,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/transfer.ts",
+  "name": "(anonymous_4)",
+  "line": 96,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/transfer.ts",
+  "name": "(anonymous_34)",
+  "line": 346,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/transfer.ts",
+  "name": "(anonymous_35)",
+  "line": 347,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/xlsx-stream.ts",
+  "name": "(anonymous_26)",
+  "line": 251,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/xlsx.ts",
+  "name": "assertWorkbookBytes",
+  "line": 36,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/xlsx.ts",
+  "name": "readXlsxSheets",
+  "line": 46,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/xlsx.ts",
+  "name": "(anonymous_6)",
+  "line": 94,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/xml.ts",
+  "name": "(anonymous_4)",
+  "line": 50,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/xml.ts",
+  "name": "(anonymous_5)",
+  "line": 51,
+  "calls": 0
+ },
+ {
+  "file": "src/core/table/xml.ts",
+  "name": "(anonymous_6)",
+  "line": 55,
+  "calls": 0
+ },
+ {
+  "file": "src/core/workflow/engine.ts",
+  "name": "(anonymous_5)",
+  "line": 121,
+  "calls": 0
+ },
+ {
+  "file": "src/core/workflow/engine.ts",
+  "name": "(anonymous_66)",
+  "line": 919,
+  "calls": 0
+ },
+ {
+  "file": "src/core/workflow/engine.ts",
+  "name": "saveVars",
+  "line": 953,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/assistant-dialogs.ts",
+  "name": "(anonymous_0)",
+  "line": 6,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/dialogs.ts",
+  "name": "specFor",
+  "line": 51,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/documents-dialogs.ts",
+  "name": "(anonymous_0)",
+  "line": 6,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/documents-dialogs.ts",
+  "name": "(anonymous_1)",
+  "line": 17,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/purchasing-dialogs.ts",
+  "name": "(anonymous_0)",
+  "line": 6,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/purchasing-dialogs.ts",
+  "name": "(anonymous_1)",
+  "line": 14,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/purchasing-dialogs.ts",
+  "name": "(anonymous_2)",
+  "line": 27,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/purchasing-dialogs.ts",
+  "name": "(anonymous_3)",
+  "line": 38,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/transfer-dialogs.ts",
+  "name": "(anonymous_0)",
+  "line": 6,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/transfer-dialogs.ts",
+  "name": "(anonymous_1)",
+  "line": 16,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/transfer-dialogs.ts",
+  "name": "(anonymous_2)",
+  "line": 33,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/workflow-dialogs.ts",
+  "name": "(anonymous_0)",
+  "line": 6,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/workflow-dialogs.ts",
+  "name": "(anonymous_1)",
+  "line": 9,
+  "calls": 0
+ },
+ {
+  "file": "src/shared/workflow-dialogs.ts",
+  "name": "(anonymous_2)",
+  "line": 16,
+  "calls": 0
+ }
+]

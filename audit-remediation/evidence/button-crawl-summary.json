@@ -1,0 +1,13 @@
+{
+  "sections": 18,
+  "clicks": 193,
+  "level1": 173,
+  "level2": 20,
+  "byStatus": {
+    "ipc": 142,
+    "ui-only": 34,
+    "blocked-by-validation": 7,
+    "no-effect": 7,
+    "drift": 3
+  }
+}

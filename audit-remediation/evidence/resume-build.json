@@ -1,0 +1,14 @@
+{
+  "name": "resume-build",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm",
+    "run",
+    "build"
+  ],
+  "started": "2026-10-16T19:55:55.023Z",
+  "finished": "2026-10-16T19:56:01.760Z",
+  "exitCode": 0
+}

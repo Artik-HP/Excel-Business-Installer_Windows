@@ -1,0 +1,549 @@
+{
+ "snapshot": [
+  "analytics",
+  "app",
+  "assistant",
+  "audit-permissions",
+  "auth",
+  "automation",
+  "bigtable",
+  "connections",
+  "documents",
+  "integrations",
+  "legacy",
+  "pricelist",
+  "purchasing",
+  "stock",
+  "transfer"
+ ],
+ "automationStatus": [
+  "analytics",
+  "app",
+  "assistant",
+  "audit-permissions",
+  "auth",
+  "automation",
+  "bigtable",
+  "connections",
+  "documents",
+  "integrations",
+  "legacy",
+  "pricelist",
+  "purchasing",
+  "stock",
+  "transfer"
+ ],
+ "storeSave": [
+  "analytics",
+  "app",
+  "assistant",
+  "bigtable",
+  "documents",
+  "purchasing",
+  "stock"
+ ],
+ "productSave": [
+  "analytics",
+  "app",
+  "assistant",
+  "automation",
+  "bigtable",
+  "documents",
+  "pricelist",
+  "purchasing",
+  "stock"
+ ],
+ "post": [
+  "analytics",
+  "app",
+  "assistant",
+  "bigtable",
+  "documents",
+  "purchasing",
+  "stock"
+ ],
+ "kpiCompare": [
+  "analytics",
+  "app",
+  "assistant",
+  "audit-permissions",
+  "auth",
+  "bigtable",
+  "documents"
+ ],
+ "heatmap": [
+  "analytics"
+ ],
+ "abcXyz": [
+  "analytics"
+ ],
+ "session": [
+  "analytics",
+  "app",
+  "assistant",
+  "auth",
+  "automation",
+  "documents",
+  "integrations",
+  "pricelist",
+  "purchasing",
+  "stock",
+  "transfer"
+ ],
+ "turnover": [
+  "analytics"
+ ],
+ "deadStock": [
+  "analytics"
+ ],
+ "lowMargin": [
+  "analytics"
+ ],
+ "financial": [
+  "analytics"
+ ],
+ "reportCatalog": [
+  "analytics",
+  "documents"
+ ],
+ "reportViews": [
+  "analytics",
+  "documents"
+ ],
+ "reportRun": [
+  "analytics"
+ ],
+ "reportExport": [
+  "analytics"
+ ],
+ "reportViewSave": [
+  "analytics"
+ ],
+ "reportViewDelete": [
+  "analytics"
+ ],
+ "settings": [
+  "analytics",
+  "app",
+  "assistant",
+  "auth",
+  "automation",
+  "documents",
+  "integrations",
+  "pricelist",
+  "purchasing",
+  "stock",
+  "transfer"
+ ],
+ "reservations": [
+  "app",
+  "bigtable",
+  "stock"
+ ],
+ "stockMovements": [
+  "app",
+  "bigtable",
+  "stock"
+ ],
+ "integrations": [
+  "app",
+  "assistant",
+  "connections",
+  "integrations"
+ ],
+ "backgroundStatus": [
+  "app",
+  "auth",
+  "pricelist",
+  "purchasing",
+  "stock",
+  "transfer"
+ ],
+ "dbInfo": [
+  "app",
+  "auth",
+  "pricelist",
+  "purchasing",
+  "stock",
+  "transfer"
+ ],
+ "demo": [
+  "app",
+  "automation"
+ ],
+ "excelOpen": [
+  "app",
+  "automation",
+  "legacy",
+  "pricelist",
+  "purchasing",
+  "transfer"
+ ],
+ "excelValidate": [
+  "app"
+ ],
+ "excelCommit": [
+  "app"
+ ],
+ "lines": [
+  "app"
+ ],
+ "returnSale": [
+  "app"
+ ],
+ "export": [
+  "app",
+  "assistant"
+ ],
+ "backup": [
+  "app"
+ ],
+ "restore": [
+  "app"
+ ],
+ "receiveTransfer": [
+  "app"
+ ],
+ "excelRows": [
+  "app"
+ ],
+ "excelEdit": [
+  "app"
+ ],
+ "excelAppend": [
+  "app"
+ ],
+ "excelExport": [
+  "app"
+ ],
+ "productSearch": [
+  "app",
+  "documents",
+  "purchasing",
+  "stock"
+ ],
+ "lotBalances": [
+  "app",
+  "bigtable",
+  "stock"
+ ],
+ "lotMovements": [
+  "app",
+  "bigtable",
+  "stock"
+ ],
+ "integrityCheck": [
+  "app"
+ ],
+ "excelReopen": [
+  "app"
+ ],
+ "supplierSave": [
+  "assistant",
+  "automation",
+  "documents",
+  "pricelist",
+  "purchasing",
+  "stock"
+ ],
+ "assistantPlan": [
+  "assistant",
+  "auth",
+  "integrations"
+ ],
+ "assistantExport": [
+  "assistant"
+ ],
+ "transferRuns": [
+  "assistant",
+  "transfer"
+ ],
+ "transferTemplates": [
+  "assistant",
+  "transfer"
+ ],
+ "purchases": [
+  "assistant",
+  "documents",
+  "purchasing"
+ ],
+ "assistantApply": [
+  "assistant"
+ ],
+ "userCreate": [
+  "audit-permissions",
+  "auth"
+ ],
+ "logout": [
+  "audit-permissions",
+  "auth"
+ ],
+ "login": [
+  "audit-permissions",
+  "auth"
+ ],
+ "workflowList": [
+  "audit-permissions",
+  "automation",
+  "integrations"
+ ],
+ "workflowImport": [
+  "audit-permissions",
+  "automation"
+ ],
+ "userList": [
+  "auth"
+ ],
+ "preferences": [
+  "auth"
+ ],
+ "userSetRole": [
+  "auth"
+ ],
+ "userSetActive": [
+  "auth"
+ ],
+ "userSetPin": [
+  "auth"
+ ],
+ "userRecover": [
+  "auth"
+ ],
+ "protectionOff": [
+  "auth"
+ ],
+ "workflowFolders": [
+  "automation",
+  "integrations"
+ ],
+ "workflowSave": [
+  "automation",
+  "integrations"
+ ],
+ "workflowRun": [
+  "automation",
+  "integrations"
+ ],
+ "workflowRuns": [
+  "automation",
+  "integrations"
+ ],
+ "workflowRunDetail": [
+  "automation",
+  "integrations"
+ ],
+ "notifications": [
+  "automation"
+ ],
+ "notificationsRead": [
+  "automation"
+ ],
+ "workflowFolderPick": [
+  "automation"
+ ],
+ "productSupplierSave": [
+  "automation",
+  "pricelist",
+  "purchasing",
+  "stock"
+ ],
+ "pricelistProfile": [
+  "automation",
+  "pricelist"
+ ],
+ "pricelistAnalyze": [
+  "automation",
+  "pricelist"
+ ],
+ "pricelistRows": [
+  "automation",
+  "pricelist"
+ ],
+ "pricelistApply": [
+  "automation",
+  "pricelist"
+ ],
+ "productSuppliers": [
+  "automation",
+  "pricelist",
+  "stock"
+ ],
+ "workflowApprove": [
+  "automation"
+ ],
+ "workflowReject": [
+  "automation"
+ ],
+ "workflowExport": [
+  "automation"
+ ],
+ "workflowDelete": [
+  "automation"
+ ],
+ "connectionList": [
+  "connections",
+  "integrations"
+ ],
+ "connectionSyncList": [
+  "connections",
+  "integrations"
+ ],
+ "connectionSave": [
+  "connections"
+ ],
+ "connectionSecret": [
+  "connections"
+ ],
+ "connectionInspect": [
+  "connections"
+ ],
+ "connectionDownload": [
+  "connections"
+ ],
+ "connectionUpload": [
+  "connections"
+ ],
+ "connectionSyncSave": [
+  "connections"
+ ],
+ "connectionSyncRun": [
+  "connections"
+ ],
+ "companySave": [
+  "documents"
+ ],
+ "purchaseSave": [
+  "documents",
+  "purchasing"
+ ],
+ "docPdf": [
+  "documents"
+ ],
+ "docCreate": [
+  "documents"
+ ],
+ "docSources": [
+  "documents"
+ ],
+ "docBuild": [
+  "documents"
+ ],
+ "docXlsx": [
+  "documents"
+ ],
+ "docJournal": [
+  "documents"
+ ],
+ "docCancel": [
+  "documents"
+ ],
+ "companyGet": [
+  "documents"
+ ],
+ "companyLogo": [
+  "documents"
+ ],
+ "companyLogoClear": [
+  "documents"
+ ],
+ "purchase": [
+  "documents",
+  "purchasing"
+ ],
+ "integrationSecretSet": [
+  "integrations"
+ ],
+ "integrationSave": [
+  "integrations"
+ ],
+ "integrationTest": [
+  "integrations"
+ ],
+ "integrationSecretClear": [
+  "integrations"
+ ],
+ "pricelistDecide": [
+  "pricelist"
+ ],
+ "pricelistRuns": [
+  "pricelist"
+ ],
+ "pricelistRollback": [
+  "pricelist"
+ ],
+ "rates": [
+  "pricelist"
+ ],
+ "rateSave": [
+  "pricelist"
+ ],
+ "markups": [
+  "pricelist"
+ ],
+ "markupSave": [
+  "pricelist"
+ ],
+ "markupDelete": [
+  "pricelist"
+ ],
+ "purchasePlan": [
+  "purchasing"
+ ],
+ "purchaseApprove": [
+  "purchasing"
+ ],
+ "purchaseSend": [
+  "purchasing"
+ ],
+ "purchaseReceive": [
+  "purchasing"
+ ],
+ "purchaseClose": [
+  "purchasing"
+ ],
+ "purchaseExport": [
+  "purchasing"
+ ],
+ "purchaseReconcile": [
+  "purchasing"
+ ],
+ "priceCompare": [
+  "purchasing"
+ ],
+ "reservationCreate": [
+  "stock"
+ ],
+ "reservationRelease": [
+  "stock"
+ ],
+ "priceHistory": [
+  "stock"
+ ],
+ "excelClean": [
+  "transfer"
+ ],
+ "excelUndo": [
+  "transfer"
+ ],
+ "excelCheck": [
+  "transfer"
+ ],
+ "transferOpen": [
+  "transfer"
+ ],
+ "transferPlan": [
+  "transfer"
+ ],
+ "transferTemplateSave": [
+  "transfer"
+ ],
+ "transferRun": [
+  "transfer"
+ ],
+ "transferRollback": [
+  "transfer"
+ ],
+ "transferSuggest": [
+  "transfer"
+ ]
+}

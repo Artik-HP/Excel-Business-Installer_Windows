@@ -1,0 +1,526 @@
+{
+  "at": "2026-10-16T18:55:15.257Z",
+  "summary": {
+    "total": 72,
+    "pass": 72,
+    "fail": 0
+  },
+  "results": [
+    {
+      "kind": "expression",
+      "name": "UPPER",
+      "expression": "UPPER(\"чай\")",
+      "expected": "ЧАЙ",
+      "actual": "ЧАЙ",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "LOWER",
+      "expression": "LOWER(\"ЧАЙ\")",
+      "expected": "чай",
+      "actual": "чай",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "PROPER",
+      "expression": "PROPER(\"чАЙ мИР\")",
+      "expected": "Чай Мир",
+      "actual": "Чай Мир",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "TRIM",
+      "expression": "TRIM(\"  a   b \")",
+      "expected": "a b",
+      "actual": "a b",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "CLEAN",
+      "expression": "CLEAN(\"A\" & [control] & \"B\")",
+      "expected": "AB",
+      "actual": "AB",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "LEN",
+      "expression": "LEN(\"чай\")",
+      "expected": "3",
+      "actual": "3",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "LEFT",
+      "expression": "LEFT(\"00123\",2)",
+      "expected": "00",
+      "actual": "00",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "RIGHT",
+      "expression": "RIGHT(\"00123\",2)",
+      "expected": "23",
+      "actual": "23",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "MID",
+      "expression": "MID(\"00123\",3,2)",
+      "expected": "12",
+      "actual": "12",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "SUBSTITUTE",
+      "expression": "SUBSTITUTE(\"a-b\",\"-\",\"+\")",
+      "expected": "a+b",
+      "actual": "a+b",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "CONCAT",
+      "expression": "CONCAT(\"00\",\"7\")",
+      "expected": "007",
+      "actual": "007",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "REPT",
+      "expression": "REPT(\"a\",3)",
+      "expected": "aaa",
+      "actual": "aaa",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "PAD",
+      "expression": "PAD(\"7\",3)",
+      "expected": "007",
+      "actual": "007",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "DIGITS",
+      "expression": "DIGITS(\"A-12 B3\")",
+      "expected": "123",
+      "actual": "123",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "NORMALIZE",
+      "expression": "NORMALIZE(\"  Ａ  \")",
+      "expected": "A",
+      "actual": "A",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "CONTAINS",
+      "expression": "CONTAINS(\"ЧАЙ\",\"чай\")",
+      "expected": "TRUE",
+      "actual": "TRUE",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "STARTSWITH",
+      "expression": "STARTSWITH(\"ЧАЙ\",\"ч\")",
+      "expected": "TRUE",
+      "actual": "TRUE",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "ENDSWITH",
+      "expression": "ENDSWITH(\"ЧАЙ\",\"й\")",
+      "expected": "TRUE",
+      "actual": "TRUE",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "REGEXMATCH",
+      "expression": "REGEXMATCH(\"AB12\",\"[0-9]+\")",
+      "expected": "TRUE",
+      "actual": "TRUE",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "REGEXEXTRACT",
+      "expression": "REGEXEXTRACT(\"AB12\",\"([0-9]+)\")",
+      "expected": "12",
+      "actual": "12",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "REGEXREPLACE",
+      "expression": "REGEXREPLACE(\"a1b2\",\"[0-9]\",\"#\")",
+      "expected": "a#b#",
+      "actual": "a#b#",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "SPLIT",
+      "expression": "SPLIT(\"a;b;c\",\";\",2)",
+      "expected": "b",
+      "actual": "b",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "TEXT",
+      "expression": "TEXT(7,2)",
+      "expected": "7.00",
+      "actual": "7.00",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "ROUND",
+      "expression": "ROUND(1.005,2)",
+      "expected": "1.01",
+      "actual": "1.01",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "FLOOR",
+      "expression": "FLOOR(-1.5)",
+      "expected": "-2",
+      "actual": "-2",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "CEIL",
+      "expression": "CEIL(-1.5)",
+      "expected": "-1",
+      "actual": "-1",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "INT",
+      "expression": "INT(-1.5)",
+      "expected": "-2",
+      "actual": "-2",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "ABS",
+      "expression": "ABS(-5)",
+      "expected": "5",
+      "actual": "5",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "MOD",
+      "expression": "MOD(7,3)",
+      "expected": "1",
+      "actual": "1",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "POWER",
+      "expression": "POWER(2,3)",
+      "expected": "8",
+      "actual": "8",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "MIN",
+      "expression": "MIN(3,1,2)",
+      "expected": "1",
+      "actual": "1",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "MAX",
+      "expression": "MAX(3,1,2)",
+      "expected": "3",
+      "actual": "3",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "SUM",
+      "expression": "SUM(0.1,0.2)",
+      "expected": "0.3",
+      "actual": "0.3",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "AVG",
+      "expression": "AVG(1,2,3)",
+      "expected": "2",
+      "actual": "2",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "NUM",
+      "expression": "NUM(\"12,5\")",
+      "expected": "12.5",
+      "actual": "12.5",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "IF",
+      "expression": "IF(TRUE,\"yes\",1/0)",
+      "expected": "yes",
+      "actual": "yes",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "IFERROR",
+      "expression": "IFERROR(1/0,7)",
+      "expected": "7",
+      "actual": "7",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "COALESCE",
+      "expression": "COALESCE(\"\",0,3)",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "AND",
+      "expression": "AND(TRUE,1>0)",
+      "expected": "TRUE",
+      "actual": "TRUE",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "OR",
+      "expression": "OR(FALSE,TRUE)",
+      "expected": "TRUE",
+      "actual": "TRUE",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "NOT",
+      "expression": "NOT(FALSE)",
+      "expected": "TRUE",
+      "actual": "TRUE",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "ISBLANK",
+      "expression": "ISBLANK(\"\")",
+      "expected": "TRUE",
+      "actual": "TRUE",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "ISNUMBER",
+      "expression": "ISNUMBER(\"12,5\")",
+      "expected": "TRUE",
+      "actual": "TRUE",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "TODAY",
+      "expression": "TODAY()",
+      "expected": "2026-10-16",
+      "actual": "2026-10-16",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "DATE",
+      "expression": "DATE(2024,2,29)",
+      "expected": "2024-02-29",
+      "actual": "2024-02-29",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "PARSEDATE",
+      "expression": "PARSEDATE(\"29.02.2024\")",
+      "expected": "2024-02-29",
+      "actual": "2024-02-29",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "YEAR",
+      "expression": "YEAR(\"2024-02-29\")",
+      "expected": "2024",
+      "actual": "2024",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "MONTH",
+      "expression": "MONTH(\"2024-02-29\")",
+      "expected": "2",
+      "actual": "2",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "DAY",
+      "expression": "DAY(\"2024-02-29\")",
+      "expected": "29",
+      "actual": "29",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "ADDDAYS",
+      "expression": "ADDDAYS(\"2024-02-28\",1)",
+      "expected": "2024-02-29",
+      "actual": "2024-02-29",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "DATEDIFF",
+      "expression": "DATEDIFF(\"2024-03-01\",\"2024-02-28\")",
+      "expected": "2",
+      "actual": "2",
+      "status": "PASS"
+    },
+    {
+      "kind": "expression",
+      "name": "FORMATDATE",
+      "expression": "FORMATDATE(\"2024-02-29\",\"DD.MM.YYYY\")",
+      "expected": "29.02.2024",
+      "actual": "29.02.2024",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "trim",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "case",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "stripChars",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "removeEmptyRows",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "removeEmptyColumns",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "dedupe",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "toNumber",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "toDate",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "toText",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "padLeft",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "split",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "merge",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "compute",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "fill",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "renameColumn",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "deleteColumns",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "moveColumn",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "replace",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "filter",
+      "status": "PASS"
+    },
+    {
+      "kind": "clean",
+      "name": "sort",
+      "status": "PASS"
+    }
+  ]
+}

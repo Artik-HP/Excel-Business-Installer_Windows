@@ -1,0 +1,217 @@
+{
+  "checkedAt": "2026-10-17T17:34:17.125Z",
+  "originals": [
+    {
+      "file": "C:\\Users\\artik\\Downloads\\sales-order-t1-20261014-051329-6516903e-d385-49a3-8f73-a0870aa611e0.xlsx",
+      "before": "720b8b77923e69eb35de2b1b72fefd65b9dccd11f0178f445c25547df6561d21",
+      "after": "720b8b77923e69eb35de2b1b72fefd65b9dccd11f0178f445c25547df6561d21",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\artik\\Downloads\\1 ujl dct vfufpbyb.xlsx",
+      "before": "9a69444ad3bf987d8a0fde2affce2dc64ba367e7fc59cdc92ee622c6f2001a02",
+      "after": "9a69444ad3bf987d8a0fde2affce2dc64ba367e7fc59cdc92ee622c6f2001a02",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\artik\\Downloads\\peremeshchenie-iz-nachala-20261001-124714.xlsx",
+      "before": "da2c346c9c0923e996a3194a1c937dc4f142ab51a82fa1d5d14b0905d7a7b739",
+      "after": "da2c346c9c0923e996a3194a1c937dc4f142ab51a82fa1d5d14b0905d7a7b739",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\artik\\Downloads\\peremeshchenie-po-prodazham-20261001-095909.xlsx",
+      "before": "a3846f21a192cb5b3e21f04ee7a9b8565ebbbf4dca7f6b69576047dc785f86ca",
+      "after": "a3846f21a192cb5b3e21f04ee7a9b8565ebbbf4dca7f6b69576047dc785f86ca",
+      "unchanged": true
+    }
+  ],
+  "fixtures": [
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\types.xlsx",
+      "before": "f37005c6ff92711e7d07e2e398c7f923023838ba7887d66b4d33139c1dbda933",
+      "after": "f37005c6ff92711e7d07e2e398c7f923023838ba7887d66b4d33139c1dbda933",
+      "current": "f37005c6ff92711e7d07e2e398c7f923023838ba7887d66b4d33139c1dbda933",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\datetime.xlsx",
+      "before": "a7ba8b39b409e03a43ee02d5d515ba69d125157ab4f8db85f90698c4b624bd1a",
+      "after": "a7ba8b39b409e03a43ee02d5d515ba69d125157ab4f8db85f90698c4b624bd1a",
+      "current": "a7ba8b39b409e03a43ee02d5d515ba69d125157ab4f8db85f90698c4b624bd1a",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\grouped-incomplete.xlsx",
+      "before": "d553a242115719881f9969ce6f07941197871c4191aed8236eb5fc2d8a9df867",
+      "after": "d553a242115719881f9969ce6f07941197871c4191aed8236eb5fc2d8a9df867",
+      "current": "d553a242115719881f9969ce6f07941197871c4191aed8236eb5fc2d8a9df867",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\grouped-totals.xlsx",
+      "before": "6b764e36a3e1449008b45275f807117daa5f37b6befee8f398090473310c1062",
+      "after": "6b764e36a3e1449008b45275f807117daa5f37b6befee8f398090473310c1062",
+      "current": "6b764e36a3e1449008b45275f807117daa5f37b6befee8f398090473310c1062",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\calc-settings.xlsx",
+      "before": "255c92bb11b06c7b487bee969e254b25027adf000cb4dcdc7112449fe9e9734f",
+      "after": "255c92bb11b06c7b487bee969e254b25027adf000cb4dcdc7112449fe9e9734f",
+      "current": "255c92bb11b06c7b487bee969e254b25027adf000cb4dcdc7112449fe9e9734f",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\calc-order.xlsx",
+      "before": "978048fc0bec583603a0aace62bebde25d99c0ad3c5ea4652afd848261300965",
+      "after": "978048fc0bec583603a0aace62bebde25d99c0ad3c5ea4652afd848261300965",
+      "current": "978048fc0bec583603a0aace62bebde25d99c0ad3c5ea4652afd848261300965",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\hidden.xlsx",
+      "before": "8460115a1572f307067611c99b09a309e11e9f3c3b655df0f0a2233c8e38a9cc",
+      "after": "8460115a1572f307067611c99b09a309e11e9f3c3b655df0f0a2233c8e38a9cc",
+      "current": "8460115a1572f307067611c99b09a309e11e9f3c3b655df0f0a2233c8e38a9cc",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\computed.xlsx",
+      "before": "a56a44a8b93a41bc83b03e167858f42b0a16ee36f8ec7c7bcd775678461a7c95",
+      "after": "a56a44a8b93a41bc83b03e167858f42b0a16ee36f8ec7c7bcd775678461a7c95",
+      "current": "a56a44a8b93a41bc83b03e167858f42b0a16ee36f8ec7c7bcd775678461a7c95",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\missing.csv",
+      "before": "6fcb2efcad49a7d9a9807c6c15315b61ad7b011e18785b3d417ca5ae77cc8314",
+      "after": "6fcb2efcad49a7d9a9807c6c15315b61ad7b011e18785b3d417ca5ae77cc8314",
+      "current": "6fcb2efcad49a7d9a9807c6c15315b61ad7b011e18785b3d417ca5ae77cc8314",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\undo.xlsx",
+      "before": "5c8ee0e28de7c0d3cbbef82715e0432f8c097dd0e3547312fb2e6b514e328fb4",
+      "after": "5c8ee0e28de7c0d3cbbef82715e0432f8c097dd0e3547312fb2e6b514e328fb4",
+      "current": "5c8ee0e28de7c0d3cbbef82715e0432f8c097dd0e3547312fb2e6b514e328fb4",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\protected.xlsx",
+      "before": "8460115a1572f307067611c99b09a309e11e9f3c3b655df0f0a2233c8e38a9cc",
+      "after": "8460115a1572f307067611c99b09a309e11e9f3c3b655df0f0a2233c8e38a9cc",
+      "current": "8460115a1572f307067611c99b09a309e11e9f3c3b655df0f0a2233c8e38a9cc",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\biff8.xls",
+      "before": "983c0e7796a0fcbb04204cb2fb5626e9a72dcb729fc6db11f2204286e4f791c5",
+      "after": "983c0e7796a0fcbb04204cb2fb5626e9a72dcb729fc6db11f2204286e4f791c5",
+      "current": "983c0e7796a0fcbb04204cb2fb5626e9a72dcb729fc6db11f2204286e4f791c5",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\xlsb.xlsb",
+      "before": "06a594f597272227d583706f09f7d0a83a86667e75ce2966acc9d39dc3f6b086",
+      "after": "06a594f597272227d583706f09f7d0a83a86667e75ce2966acc9d39dc3f6b086",
+      "current": "06a594f597272227d583706f09f7d0a83a86667e75ce2966acc9d39dc3f6b086",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\formula-stock.xlsx",
+      "before": "062058c59ee3f64175fe4b14edc745f23024223b045d9fc8c3db581f8f304f31",
+      "after": "062058c59ee3f64175fe4b14edc745f23024223b045d9fc8c3db581f8f304f31",
+      "current": "062058c59ee3f64175fe4b14edc745f23024223b045d9fc8c3db581f8f304f31",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\analytics.xlsx",
+      "before": "f453b968c0016e02790a1d7159fa3e6209afa9ec6ef01aa7a3212b4fa961feef",
+      "after": "f453b968c0016e02790a1d7159fa3e6209afa9ec6ef01aa7a3212b4fa961feef",
+      "current": "f453b968c0016e02790a1d7159fa3e6209afa9ec6ef01aa7a3212b4fa961feef",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\wide-legacy.csv",
+      "before": "e266a9937519d7154bb828140e0047cd406301776d42505fdd8913420f9edede",
+      "after": "e266a9937519d7154bb828140e0047cd406301776d42505fdd8913420f9edede",
+      "current": "e266a9937519d7154bb828140e0047cd406301776d42505fdd8913420f9edede",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\merge\\A.csv",
+      "before": "77c2a82ffb6081dfbbd3f1000788b283b44d3412308ccf7e6e527ce25727836b",
+      "after": "77c2a82ffb6081dfbbd3f1000788b283b44d3412308ccf7e6e527ce25727836b",
+      "current": "77c2a82ffb6081dfbbd3f1000788b283b44d3412308ccf7e6e527ce25727836b",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\merge\\B.csv",
+      "before": "f5212f609ede3156647cd2c872f931a5272ba4e8ace767821e281138af31e9e5",
+      "after": "f5212f609ede3156647cd2c872f931a5272ba4e8ace767821e281138af31e9e5",
+      "current": "f5212f609ede3156647cd2c872f931a5272ba4e8ace767821e281138af31e9e5",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\fixtures\\merge\\C.csv",
+      "before": "a566cd5f3a353316e914432edef67702653ca27b2781566fd4584eb3cdb0d8fc",
+      "after": "a566cd5f3a353316e914432edef67702653ca27b2781566fd4584eb3cdb0d8fc",
+      "current": "a566cd5f3a353316e914432edef67702653ca27b2781566fd4584eb3cdb0d8fc",
+      "unchanged": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\screenshots\\acceptance.png",
+      "before": "CF70BEE5CEF335F551DF582C051AAAD28C0D0139A58096612E220E822F151A09",
+      "after": "cf70bee5cef335f551df582c051aaad28c0d0139a58096612e220e822f151a09",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\screenshots\\demo-dark.png",
+      "before": "483DB65DE7D42E1024B6E53C930E770D36398B8D4B83336D96C7434B3638FB4A",
+      "after": "483db65de7d42e1024b6e53c930e770d36398b8d4b83336d96c7434b3638fb4a",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\screenshots\\installer-shortcuts-page.png",
+      "before": "E323B2DCD4640EBBE3781DDECCFADA366904897927FA513804636DF91DF7A6DE",
+      "after": "e323b2dcd4640ebbe3781ddeccfada366904897927fa513804636df91df7a6de",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\screenshots\\packaged-installed.png",
+      "before": "CF29FC68C74133C7AD0FEB2178F374A1AFA59E4C3B862030392B69F5DCE408D5",
+      "after": "cf29fc68c74133c7ad0feb2178f374a1afa59e4c3b862030392b69f5dce408d5",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\screenshots\\packaged-portable.png",
+      "before": "266DE585470EF1F74073355127AF69CFB31E0BD03935FE0253D3AEBBB97388E9",
+      "after": "266de585470ef1f74073355127af69cfb31e0bd03935fe0253d3aebbb97388e9",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\screenshots\\scaling.png",
+      "before": "0C650EB025A9A1BBAC300091E24D28268EBD6929428A4ACFDA381F5A87398BC2",
+      "after": "0c650eb025a9a1bbac300091e24d28268ebd6929428a4acfda381f5a87398bc2",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-remediation\\evidence\\screenshots\\workbook.png",
+      "before": "7C4972265E224BE3F9F1AEB9647760B15B153CA54244E1B0F0DDC9CF7CCF9E84",
+      "after": "7c4972265e224be3f9f1aeb9647760b15b153ca54244e1b0f0ddc9cf7ccf9e84",
+      "unchanged": true
+    }
+  ],
+  "statusChanges": {
+    "added": [
+      "?? excel-audit/"
+    ],
+    "removed": []
+  },
+  "allOriginalsUnchanged": true,
+  "allSyntheticSourcesUnchanged": true,
+  "allDocumentationScreenshotsRestored": true
+}

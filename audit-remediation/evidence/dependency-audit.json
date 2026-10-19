@@ -1,0 +1,14 @@
+{
+  "name": "dependency-audit",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm",
+    "audit",
+    "--json"
+  ],
+  "started": "2026-10-16T20:00:43.205Z",
+  "finished": "2026-10-16T20:00:54.282Z",
+  "exitCode": 0
+}

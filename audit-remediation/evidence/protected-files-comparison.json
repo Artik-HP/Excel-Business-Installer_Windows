@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "C:\\Users\\artik\\AppData\\Roaming\\storeflow-desktop\\storeflow.sqlite",
+      "before": "C6EFA571673D35579603F400883112513C5AFB5C839397819DD6B0A11C11BD71",
+      "after": "C6EFA571673D35579603F400883112513C5AFB5C839397819DD6B0A11C11BD71",
+      "same": true
+    },
+    {
+      "path": "D:/Program Files (x86)/StoreFlow Business Manager/StoreFlow Business Manager.exe",
+      "before": "9807C717C3CA086A09044888810BE83204CB4285A3B46C7BB54CA8C7653778F8",
+      "after": "9807C717C3CA086A09044888810BE83204CB4285A3B46C7BB54CA8C7653778F8",
+      "same": true
+    },
+    {
+      "path": "C:\\Users\\artik\\Desktop\\StoreFlow Business Manager.lnk",
+      "before": "400FA167627B8519AFEED3D46A5CD1BBBBCF5A57A04178C018747D55DD98F401",
+      "after": "400FA167627B8519AFEED3D46A5CD1BBBBCF5A57A04178C018747D55DD98F401",
+      "same": true
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\StoreFlow Business Manager.lnk",
+      "before": "5EC591CEA54598FB0C99B5B2F71730D533B2F6976C30A8CBD5153ECB4579F2B7",
+      "after": "5EC591CEA54598FB0C99B5B2F71730D533B2F6976C30A8CBD5153ECB4579F2B7",
+      "same": true
+    }
+  ],
+  "unchanged": true
+}

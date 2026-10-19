@@ -1,0 +1,14 @@
+{
+  "name": "dependency-tree",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm",
+    "ls",
+    "--depth=0"
+  ],
+  "started": "2026-10-16T20:00:54.351Z",
+  "finished": "2026-10-16T20:00:55.358Z",
+  "exitCode": 0
+}

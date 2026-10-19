@@ -1,0 +1,14 @@
+{
+  "name": "telegram-typecheck",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm",
+    "run",
+    "typecheck"
+  ],
+  "started": "2026-10-16T19:41:50.853Z",
+  "finished": "2026-10-16T19:41:59.199Z",
+  "exitCode": 0
+}

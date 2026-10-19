@@ -1,0 +1,26 @@
+[
+  {
+    "file": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\StoreFlow-Setup-0.3.0.exe",
+    "bytes": 121173949,
+    "sha256": "97604CBDF8B39CEDD9E98707B9E74461285947EE098DF54496495466EF5041CC",
+    "signature": "NotSigned"
+  },
+  {
+    "file": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\StoreFlow-Portable-0.3.0.exe",
+    "bytes": 121036529,
+    "sha256": "C638951014F0A548C99B931FD9602D3D5F12ACD0D67B6D1181E98FD741D6E38E",
+    "signature": "NotSigned"
+  },
+  {
+    "file": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\win-unpacked\\StoreFlow Business Manager.exe",
+    "bytes": 246306304,
+    "sha256": "2397F002BAFEEFE9504EFA01104EE8985073B4A056C6512A9826E8DF3B1449F8",
+    "signature": "NotSigned"
+  },
+  {
+    "file": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-msi-final\\StoreFlow Business Manager 0.3.0.msi",
+    "bytes": 135475200,
+    "sha256": "60D66A633D69B9A3CC46A14D4DC4572198C95B2C0D6AEC3FA3F49534754A3F27",
+    "signature": "NotSigned"
+  }
+]

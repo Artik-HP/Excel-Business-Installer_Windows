@@ -1,0 +1,408 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\playwright.config.ts"
+    ],
+    "configFile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\playwright.config.ts",
+    "rootDir": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/excel-audit/20261017-200935",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/excel-audit/20261017-200935/audit-ui-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/excel-audit/20261017-200935",
+        "testIgnore": [],
+        "testMatch": [
+          "audit-ui.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935",
+        "snapshotDir": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935",
+        "testIgnore": [],
+        "testMatch": "audit-ui.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "audit-ui-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "audit-ui.spec.ts",
+      "file": "audit-ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "U01 date/time survives the actual trading import screen",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5850,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('table')\nExpected substring: \u001b[32m\"15:30:45\"\u001b[39m\nReceived string:    \u001b[31m\"#SKU · textStore · textStock · numberTimestamp · text2007A12026-10-17\"\u001b[39m\nTimeout: 2500ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('table') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('table')\u001b[22m\n\u001b[2m    9 × locator resolved to <table>…</table>\u001b[22m\n\u001b[2m      - unexpected value \"#SKU · textStore · textStock · numberTimestamp · text2007A12026-10-17\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('table')\nExpected substring: \u001b[32m\"15:30:45\"\u001b[39m\nReceived string:    \u001b[31m\"#SKU · textStore · textStock · numberTimestamp · text2007A12026-10-17\"\u001b[39m\nTimeout: 2500ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('table') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('table')\u001b[22m\n\u001b[2m    9 × locator resolved to <table>…</table>\u001b[22m\n\u001b[2m      - unexpected value \"#SKU · textStore · textStock · numberTimestamp · text2007A12026-10-17\"\u001b[22m\n\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts:27:40",
+                    "location": {
+                      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                      "column": 40,
+                      "line": 27
+                    },
+                    "snippet": "  25 |   await expect(modal.locator(\"table\")).toContainText(\"2026-10-17\");\n  26 |   await page.screenshot({path:path.join(evidence,\"U01-datetime.png\"),fullPage:true});\n> 27 |   await expect(modal.locator(\"table\")).toContainText(\"15:30:45\");\n     |                                        ^\n  28 | });\n  29 | test(\"U02 incomplete grouped product rows reach diagnostics\",async()=>{\n  30 |   const modal=await open(\"grouped-incomplete.xlsx\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                        "column": 40,
+                        "line": 27
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('table')\nExpected substring: \u001b[32m\"15:30:45\"\u001b[39m\nReceived string:    \u001b[31m\"#SKU · textStore · textStock · numberTimestamp · text2007A12026-10-17\"\u001b[39m\nTimeout: 2500ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('table') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('table')\u001b[22m\n\u001b[2m    9 × locator resolved to <table>…</table>\u001b[22m\n\u001b[2m      - unexpected value \"#SKU · textStore · textStock · numberTimestamp · text2007A12026-10-17\"\u001b[22m\n\n\n  25 |   await expect(modal.locator(\"table\")).toContainText(\"2026-10-17\");\n  26 |   await page.screenshot({path:path.join(evidence,\"U01-datetime.png\"),fullPage:true});\n> 27 |   await expect(modal.locator(\"table\")).toContainText(\"15:30:45\");\n     |                                        ^\n  28 | });\n  29 | test(\"U02 incomplete grouped product rows reach diagnostics\",async()=>{\n  30 |   const modal=await open(\"grouped-incomplete.xlsx\");\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts:27:40"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-17T17:19:14.311Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U01-date-time-sur-0e3a3-ctual-trading-import-screen\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U01-date-time-sur-0e3a3-ctual-trading-import-screen\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U01-date-time-sur-0e3a3-ctual-trading-import-screen\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                    "column": 40,
+                    "line": 27
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "96d60447a04d17a267b4-d703d734c5fe49c72bcc",
+          "file": "audit-ui.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "U02 incomplete grouped product rows reach diagnostics",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4649,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Торговые таблицы', exact: true }).getByTestId('trade-quality')\nExpected substring: \u001b[32m\"Проверено строк: \u001b[7m3\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"Проверено строк: \u001b[7m1 · Замечаний: 0Повторный снимок: 0 · Отрицательное значение: 0 · Ошибка значения: 0 · Нет идентификатора: 0Выбрать строки этой страницыСнять выборВыбратьФайлСтрока исходникаАртикул / SKUМагазин / складСтолбецЗначениеПричинаНазад1 / 1ВперёдИсключить выбранные строки (0)\u001b[27m\"\u001b[39m\nTimeout: 2500ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: 'Торговые таблицы', exact: true }).getByTestId('trade-quality') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).getByTestId('trade-quality')\u001b[22m\n\u001b[2m    9 × locator resolved to <section data-testid=\"trade-quality\">…</section>\u001b[22m\n\u001b[2m      - unexpected value \"Проверено строк: 1 · Замечаний: 0Повторный снимок: 0 · Отрицательное значение: 0 · Ошибка значения: 0 · Нет идентификатора: 0Выбрать строки этой страницыСнять выборВыбратьФайлСтрока исходникаАртикул / SKUМагазин / складСтолбецЗначениеПричинаНазад1 / 1ВперёдИсключить выбранные строки (0)\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Торговые таблицы', exact: true }).getByTestId('trade-quality')\nExpected substring: \u001b[32m\"Проверено строк: \u001b[7m3\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"Проверено строк: \u001b[7m1 · Замечаний: 0Повторный снимок: 0 · Отрицательное значение: 0 · Ошибка значения: 0 · Нет идентификатора: 0Выбрать строки этой страницыСнять выборВыбратьФайлСтрока исходникаАртикул / SKUМагазин / складСтолбецЗначениеПричинаНазад1 / 1ВперёдИсключить выбранные строки (0)\u001b[27m\"\u001b[39m\nTimeout: 2500ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: 'Торговые таблицы', exact: true }).getByTestId('trade-quality') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).getByTestId('trade-quality')\u001b[22m\n\u001b[2m    9 × locator resolved to <section data-testid=\"trade-quality\">…</section>\u001b[22m\n\u001b[2m      - unexpected value \"Проверено строк: 1 · Замечаний: 0Повторный снимок: 0 · Отрицательное значение: 0 · Ошибка значения: 0 · Нет идентификатора: 0Выбрать строки этой страницыСнять выборВыбратьФайлСтрока исходникаАртикул / SKUМагазин / складСтолбецЗначениеПричинаНазад1 / 1ВперёдИсключить выбранные строки (0)\"\u001b[22m\n\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts:35:52",
+                    "location": {
+                      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                      "column": 52,
+                      "line": 35
+                    },
+                    "snippet": "  33 |   await expect(modal.getByTestId(\"trade-quality\")).toBeVisible();\n  34 |   await page.screenshot({path:path.join(evidence,\"U02-grouped.png\"),fullPage:true});\n> 35 |   await expect(modal.getByTestId(\"trade-quality\")).toContainText(\"Проверено строк: 3\");\n     |                                                    ^\n  36 | });\n  37 | test(\"U03 computed numeric column keeps a numeric native type\",async()=>{\n  38 |   const modal=await open(\"computed.xlsx\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                        "column": 52,
+                        "line": 35
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Торговые таблицы', exact: true }).getByTestId('trade-quality')\nExpected substring: \u001b[32m\"Проверено строк: \u001b[7m3\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"Проверено строк: \u001b[7m1 · Замечаний: 0Повторный снимок: 0 · Отрицательное значение: 0 · Ошибка значения: 0 · Нет идентификатора: 0Выбрать строки этой страницыСнять выборВыбратьФайлСтрока исходникаАртикул / SKUМагазин / складСтолбецЗначениеПричинаНазад1 / 1ВперёдИсключить выбранные строки (0)\u001b[27m\"\u001b[39m\nTimeout: 2500ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: 'Торговые таблицы', exact: true }).getByTestId('trade-quality') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).getByTestId('trade-quality')\u001b[22m\n\u001b[2m    9 × locator resolved to <section data-testid=\"trade-quality\">…</section>\u001b[22m\n\u001b[2m      - unexpected value \"Проверено строк: 1 · Замечаний: 0Повторный снимок: 0 · Отрицательное значение: 0 · Ошибка значения: 0 · Нет идентификатора: 0Выбрать строки этой страницыСнять выборВыбратьФайлСтрока исходникаАртикул / SKUМагазин / складСтолбецЗначениеПричинаНазад1 / 1ВперёдИсключить выбранные строки (0)\"\u001b[22m\n\n\n  33 |   await expect(modal.getByTestId(\"trade-quality\")).toBeVisible();\n  34 |   await page.screenshot({path:path.join(evidence,\"U02-grouped.png\"),fullPage:true});\n> 35 |   await expect(modal.getByTestId(\"trade-quality\")).toContainText(\"Проверено строк: 3\");\n     |                                                    ^\n  36 | });\n  37 | test(\"U03 computed numeric column keeps a numeric native type\",async()=>{\n  38 |   const modal=await open(\"computed.xlsx\");\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts:35:52"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-17T17:19:20.712Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U02-incomplete-gr-62f9c-duct-rows-reach-diagnostics\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U02-incomplete-gr-62f9c-duct-rows-reach-diagnostics\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U02-incomplete-gr-62f9c-duct-rows-reach-diagnostics\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                    "column": 52,
+                    "line": 35
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "96d60447a04d17a267b4-fd4911dd23202bba5ccb",
+          "file": "audit-ui.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "U03 computed numeric column keeps a numeric native type",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4256,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead')\nExpected substring: \u001b[32m\"Computed · \u001b[7mnumber\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7m#SKU · textStock · number\u001b[27mComputed · \u001b[7mtext\u001b[27m\"\u001b[39m\nTimeout: 2500ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead')\u001b[22m\n\u001b[2m    9 × locator resolved to <thead>…</thead>\u001b[22m\n\u001b[2m      - unexpected value \"#SKU · textStock · numberComputed · text\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead')\nExpected substring: \u001b[32m\"Computed · \u001b[7mnumber\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7m#SKU · textStock · number\u001b[27mComputed · \u001b[7mtext\u001b[27m\"\u001b[39m\nTimeout: 2500ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead')\u001b[22m\n\u001b[2m    9 × locator resolved to <thead>…</thead>\u001b[22m\n\u001b[2m      - unexpected value \"#SKU · textStock · numberComputed · text\"\u001b[22m\n\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts:45:40",
+                    "location": {
+                      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                      "column": 40,
+                      "line": 45
+                    },
+                    "snippet": "  43 |   await expect(modal.locator(\"table\")).toContainText(\"Computed\");\n  44 |   await page.screenshot({path:path.join(evidence,\"U03-computed.png\"),fullPage:true});\n> 45 |   await expect(modal.locator(\"thead\")).toContainText(\"Computed · number\");\n     |                                        ^\n  46 | });\n  47 | test(\"U04 renaming a hidden column keeps it hidden\",async()=>{\n  48 |   const modal=await open(\"hidden.xlsx\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                        "column": 40,
+                        "line": 45
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead')\nExpected substring: \u001b[32m\"Computed · \u001b[7mnumber\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7m#SKU · textStock · number\u001b[27mComputed · \u001b[7mtext\u001b[27m\"\u001b[39m\nTimeout: 2500ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead')\u001b[22m\n\u001b[2m    9 × locator resolved to <thead>…</thead>\u001b[22m\n\u001b[2m      - unexpected value \"#SKU · textStock · numberComputed · text\"\u001b[22m\n\n\n  43 |   await expect(modal.locator(\"table\")).toContainText(\"Computed\");\n  44 |   await page.screenshot({path:path.join(evidence,\"U03-computed.png\"),fullPage:true});\n> 45 |   await expect(modal.locator(\"thead\")).toContainText(\"Computed · number\");\n     |                                        ^\n  46 | });\n  47 | test(\"U04 renaming a hidden column keeps it hidden\",async()=>{\n  48 |   const modal=await open(\"hidden.xlsx\");\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts:45:40"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-17T17:19:25.722Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U03-computed-nume-ec5d2-keeps-a-numeric-native-type\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U03-computed-nume-ec5d2-keeps-a-numeric-native-type\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U03-computed-nume-ec5d2-keeps-a-numeric-native-type\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                    "column": 40,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "96d60447a04d17a267b4-54509c8ebf4cab01dcb6",
+          "file": "audit-ui.spec.ts",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "U04 renaming a hidden column keeps it hidden",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4340,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead')\nExpected substring: not \u001b[32m\"Qty\"\u001b[39m\nReceived string: \u001b[31m\"#SKU · text\u001b[7mQty\u001b[27m · number\"\u001b[39m\nTimeout: 2500ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead')\u001b[22m\n\u001b[2m    9 × locator resolved to <thead>…</thead>\u001b[22m\n\u001b[2m      - unexpected value \"#SKU · textQty · number\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead')\nExpected substring: not \u001b[32m\"Qty\"\u001b[39m\nReceived string: \u001b[31m\"#SKU · text\u001b[7mQty\u001b[27m · number\"\u001b[39m\nTimeout: 2500ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead')\u001b[22m\n\u001b[2m    9 × locator resolved to <thead>…</thead>\u001b[22m\n\u001b[2m      - unexpected value \"#SKU · textQty · number\"\u001b[22m\n\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts:57:44",
+                    "location": {
+                      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                      "column": 44,
+                      "line": 57
+                    },
+                    "snippet": "  55 |   await modal.getByRole(\"button\",{name:\"Изменить рабочую копию\",exact:true}).click();\n  56 |   await page.screenshot({path:path.join(evidence,\"U04-hidden.png\"),fullPage:true});\n> 57 |   await expect(modal.locator(\"thead\")).not.toContainText(\"Qty\");\n     |                                            ^\n  58 | });\n  59 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                        "column": 44,
+                        "line": 57
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead')\nExpected substring: not \u001b[32m\"Qty\"\u001b[39m\nReceived string: \u001b[31m\"#SKU · text\u001b[7mQty\u001b[27m · number\"\u001b[39m\nTimeout: 2500ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).locator('thead')\u001b[22m\n\u001b[2m    9 × locator resolved to <thead>…</thead>\u001b[22m\n\u001b[2m      - unexpected value \"#SKU · textQty · number\"\u001b[22m\n\n\n  55 |   await modal.getByRole(\"button\",{name:\"Изменить рабочую копию\",exact:true}).click();\n  56 |   await page.screenshot({path:path.join(evidence,\"U04-hidden.png\"),fullPage:true});\n> 57 |   await expect(modal.locator(\"thead\")).not.toContainText(\"Qty\");\n     |                                            ^\n  58 | });\n  59 |\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts:57:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-17T17:19:30.351Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U04-renaming-a-hidden-column-keeps-it-hidden\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U04-renaming-a-hidden-column-keeps-it-hidden\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U04-renaming-a-hidden-column-keeps-it-hidden\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                    "column": 44,
+                    "line": 57
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "96d60447a04d17a267b4-454864a778b82b423ae1",
+          "file": "audit-ui.spec.ts",
+          "line": 47,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-17T17:19:13.823Z",
+    "duration": 20942.859,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

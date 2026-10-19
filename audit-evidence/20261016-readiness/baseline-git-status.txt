@@ -1,0 +1,94 @@
+ M docs/screenshots/acceptance.png
+ M docs/screenshots/demo-dark.png
+ M docs/screenshots/scaling.png
+ M package-lock.json
+ M package.json
+ M scripts/verify-release.ps1
+ M src/core/auth/users.ts
+ M src/core/excel.ts
+ M src/core/modules/transfer.ts
+ M src/core/modules/types.ts
+ M src/core/modules/workflow.ts
+ M src/core/service.ts
+ M src/core/table/clean.ts
+ M src/core/table/csv.ts
+ M src/core/table/expr.ts
+ M src/core/table/formats.ts
+ M src/core/table/html.ts
+ M src/core/table/legacy.ts
+ M src/core/table/sheet.ts
+ M src/core/table/sql.ts
+ M src/core/table/transfer.ts
+ M src/core/table/xlsx-stream.ts
+ M src/core/table/xml.ts
+ M src/core/worker.ts
+ M src/main.ts
+ M src/renderer/DataTools.tsx
+ M src/renderer/Documents.tsx
+ M src/shared/transfer.ts
+ M test/ui/documents.spec.ts
+ M test/xlsx-types.test.ts
+ M vitest.config.ts
+?? FINAL_QA_REPORT.md
+?? FULL_AUDIT_REPORT.md
+?? FUNCTION_TEST_MATRIX.md
+?? audit-evidence/20261016-claude-verify/action-by-spec.json
+?? audit-evidence/20261016-claude-verify/action-coverage.json
+?? audit-evidence/20261016-claude-verify/action-trace-summary.json
+?? audit-evidence/20261016-claude-verify/action-trace.jsonl
+?? audit-evidence/20261016-claude-verify/actions-registry.json
+?? audit-evidence/20261016-claude-verify/analyze-coverage.cjs
+?? audit-evidence/20261016-claude-verify/dbg-trace.jsonl
+?? audit-evidence/20261016-claude-verify/e2e-by-spec/
+?? audit-evidence/20261016-claude-verify/e2e-trace-hook.cjs
+?? audit-evidence/20261016-claude-verify/e2e-trace.jsonl
+?? audit-evidence/20261016-claude-verify/e2e-trace.jsonl.hookerr
+?? audit-evidence/20261016-claude-verify/electron-probe.err
+?? audit-evidence/20261016-claude-verify/electron-probe.json
+?? audit-evidence/20261016-claude-verify/electron-probe.mjs
+?? audit-evidence/20261016-claude-verify/explore.mts
+?? audit-evidence/20261016-claude-verify/formula-probe.err
+?? audit-evidence/20261016-claude-verify/formula-probe.json
+?? audit-evidence/20261016-claude-verify/formula-probe.mts
+?? audit-evidence/20261016-claude-verify/function-probe.err
+?? audit-evidence/20261016-claude-verify/function-probe.json
+?? audit-evidence/20261016-claude-verify/function-probe.mts
+?? audit-evidence/20261016-claude-verify/gap-probe.err
+?? audit-evidence/20261016-claude-verify/gap-probe.json
+?? audit-evidence/20261016-claude-verify/gap-probe.mts
+?? audit-evidence/20261016-claude-verify/list-actions.err
+?? audit-evidence/20261016-claude-verify/list-actions.mts
+?? audit-evidence/20261016-claude-verify/probe.test.ts
+?? audit-evidence/20261016-claude-verify/scheduler-probe.err
+?? audit-evidence/20261016-claude-verify/scheduler-probe.json
+?? audit-evidence/20261016-claude-verify/scheduler-probe.mts
+?? audit-evidence/20261016-claude-verify/scheduler-xml.mts
+?? audit-evidence/20261016-claude-verify/show-unexecuted.cjs
+?? audit-evidence/20261016-claude-verify/trace-setup.ts
+?? audit-evidence/20261016-claude-verify/unexecuted-core-functions.json
+?? audit-evidence/20261016-claude-verify/vitest.coverage.config.ts
+?? audit-evidence/20261016-claude-verify/vitest.trace.config.ts
+?? audit-evidence/20261016-full/
+?? audit-evidence/20261016-independent/IPC_MAP.md
+?? audit-evidence/20261016-independent/UI_MAP.md
+?? audit-evidence/20261016-independent/audit-regressions.json
+?? audit-evidence/20261016-independent/auth-runtime.json
+?? audit-evidence/20261016-independent/auth-runtime.mjs
+?? audit-evidence/20261016-independent/github-latest-jobs.json
+?? audit-evidence/20261016-independent/github-runs.json
+?? audit-evidence/20261016-independent/inventory.json
+?? audit-evidence/20261016-independent/npm-audit.json
+?? audit-evidence/20261016-independent/prior-load-results.json
+?? audit-evidence/20261016-independent/prior-report.md
+?? audit-evidence/20261016-independent/runtime-ui/
+?? audit-evidence/20261016-independent/signatures.json
+?? audit-evidence/20261016-independent/ui-first-run-results/
+?? audit-evidence/20261016-independent/vitest.json
+?? audit-evidence/20261016-session/
+?? scripts/audit-runtime.mjs
+?? scripts/full-audit-report.mjs
+?? src/core/table/cell-values.ts
+?? src/shared/expression-functions.ts
+?? test/audit-20261016.test.ts
+?? test/audit-session.test.ts
+?? test/ui/audit-permissions.spec.ts

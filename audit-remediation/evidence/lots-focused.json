@@ -1,0 +1,17 @@
+{
+  "name": "lots-focused",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "test/lots-search.test.ts",
+    "test/lots.test.ts",
+    "test/permissions.test.ts",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=audit-remediation/evidence/lots-focused-results.json"
+  ],
+  "started": "2026-10-16T19:37:45.818Z",
+  "finished": "2026-10-16T19:37:47.570Z",
+  "exitCode": 0
+}

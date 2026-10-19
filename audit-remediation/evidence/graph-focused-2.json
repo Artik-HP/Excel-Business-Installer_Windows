@@ -1,0 +1,17 @@
+{
+  "name": "graph-focused-2",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "test/graph-sync.test.ts",
+    "test/connections.test.ts",
+    "test/background.test.ts",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=audit-remediation/evidence/graph-focused-2-results.json"
+  ],
+  "started": "2026-10-16T19:51:40.891Z",
+  "finished": "2026-10-16T19:51:42.795Z",
+  "exitCode": 0
+}
