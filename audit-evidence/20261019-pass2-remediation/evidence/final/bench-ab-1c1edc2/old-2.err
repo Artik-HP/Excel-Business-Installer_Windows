@@ -1,0 +1,13 @@
+C:\Users\artik\AppData\Local\Temp\sf-bench-old-1c1edc2\src\core\table\transfer.ts:185
+      throw new Error(
+            ^
+
+Error: Целевая таблица больше 500000 строк: сопоставление по ключу в этом режиме недоступно
+    at loadTarget (C:\Users\artik\AppData\Local\Temp\sf-bench-old-1c1edc2\src\core\table\transfer.ts:185:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async runTransfer (C:\Users\artik\AppData\Local\Temp\sf-bench-old-1c1edc2\src\core\table\transfer.ts:305:7)
+    at async <anonymous> (C:\Users\artik\AppData\Local\Temp\sf-bench-old-1c1edc2\scripts\bench-transfer.ts:136:17)
+    at async timed (C:\Users\artik\AppData\Local\Temp\sf-bench-old-1c1edc2\scripts\bench-transfer.ts:66:18)
+    at async <anonymous> (C:\Users\artik\AppData\Local\Temp\sf-bench-old-1c1edc2\scripts\bench-transfer.ts:135:5)
+
+Node.js v24.21.0

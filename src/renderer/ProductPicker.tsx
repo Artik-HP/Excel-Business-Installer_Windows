@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Product } from "../shared/contracts";
-import { useUI } from "./ui";
+import { useUI, errorText } from "./ui";
 
 /** Поиск товара по названию, артикулу или штрихкоду: найденный товар передаётся наверх по нажатию. */
 export function ProductPicker({
@@ -29,7 +29,7 @@ export function ProductPicker({
         .then(
           (list) => live && setFound(list.filter((p) => p.active).slice(0, 12)),
         )
-        .catch(e => { if (live) setError(e instanceof Error ? e.message : String(e)); });
+        .catch(e => { if (live) setError(errorText(e)); });
     }, 200);
     return () => {
       live = false;

@@ -7,9 +7,10 @@ import type {
   ReorderPlan,
 } from "../shared/purchasing";
 import { mulDiv, scaled } from "../core/numbers";
+import { HISTORY_LIST } from "../shared/limits";
 import type { Key } from "./i18n";
 import { OrdersTab } from "./PurchaseOrders";
-import { Field, Table, useUI } from "./ui";
+import { Field, MoreRows, Table, useUI, errorText } from "./ui";
 
 // Раздел «Закупки»: расчёт заказа, заказы поставщикам, сравнение цен.
 const swallow = () => {};
@@ -75,7 +76,7 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
     if (!store && stores[0]) setStore(stores[0].id);
   }, [stores.length]);
   const fail = (e: unknown) =>
-    setError(e instanceof Error ? e.message : String(e));
+    setError(errorText(e));
   async function calculate() {
     setError("");
     setPlan(
@@ -341,7 +342,10 @@ function CompareTab() {
   const [rows, setRows] = useState<PriceCompareRow[]>([]);
   useEffect(() => {
     const timer = setTimeout(() => {
-      void act<PriceCompareRow[]>("priceCompare", { search })
+      void act<PriceCompareRow[]>("priceCompare", {
+        search,
+        limit: HISTORY_LIST.priceCompare.page,
+      })
         .then(setRows)
         .catch(swallow);
     }, 250);
@@ -389,6 +393,10 @@ function CompareTab() {
           ])}
         />
       )}
+      <MoreRows
+        shown={rows.length}
+        limit={HISTORY_LIST.priceCompare.page}
+      />
     </section>
   );
 }

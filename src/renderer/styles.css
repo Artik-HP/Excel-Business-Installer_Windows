@@ -6,9 +6,12 @@
   --bg: #f5f7f9;
   --panel: #fff;
   --text: #25333b;
-  --muted: #748087;
+  /* контраст по WCAG AA (axe-core, проход 3): приглушённый текст ≥ 4,5:1 на белом и на фоне (#748087 давал 4,05:1) */
+  --muted: #636f76;
   --line: #e7ecee;
   --accent: #206e62;
+  /* акцент как цвет ТЕКСТА; в тёмной теме он светлее акцента-фона, иначе одно из двух не проходит по контрасту */
+  --accent-text: #206e62;
   --soft: #eaf5f1;
   --sidebar: #fff;
   --shadow: 0 5px 22px #25333b05;
@@ -188,11 +191,11 @@ nav button {
 }
 nav button.active {
   background: var(--soft);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 650;
 }
 nav button:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--soft);
 }
 .nav-dot {
@@ -366,9 +369,10 @@ main {
   color: #fff;
   border-color: var(--accent);
 }
+/* подписи на акценте: ≥ 4,5:1 в обеих темах (#c1e3d8 давал 4,4:1 в светлой и 3,1:1 в тёмной) */
 .kpi-0 p,
 .kpi-0 span {
-  color: #c1e3d8;
+  color: #e6f5f0;
 }
 .panel {
   background: var(--panel);
@@ -543,7 +547,7 @@ code {
 }
 .empty-icon {
   font-size: 32px;
-  color: var(--accent);
+  color: var(--accent-text);
   width: 60px;
   height: 60px;
   display: grid;
@@ -582,7 +586,7 @@ code {
   display: grid;
   place-items: center;
   background: var(--soft);
-  color: var(--accent);
+  color: var(--accent-text);
   width: 42px;
   height: 42px;
   border-radius: 10px;
@@ -604,7 +608,7 @@ code {
   gap: 18px;
   text-align: left;
   margin: 0;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .report-card strong {
   color: var(--text);
@@ -725,7 +729,7 @@ dialog::backdrop {
 }
 .steps span.done {
   background: var(--soft);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent);
 }
 .settings-panel {
@@ -757,7 +761,7 @@ dialog::backdrop {
   border-radius: 8px;
   margin-bottom: 18px;
   font-size: 12px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .demo-banner {
   background: #fff3d8;
@@ -797,7 +801,7 @@ dialog::backdrop {
   position: fixed;
   top: 80px;
   right: 20px;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 11px;
   z-index: 40;
 }
@@ -805,7 +809,7 @@ dialog::backdrop {
   display: grid;
   place-content: center;
   height: 100vh;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 details pre {
   white-space: pre-wrap;
@@ -819,9 +823,10 @@ details pre {
   --panel: #202d31;
   --sidebar: #1c282c;
   --text: #e6edef;
-  --muted: #9aacb2;
+  --muted: #a3b5ba; /* ≥ 4,5:1 и на подсветке --soft (#9aacb2 давал 4,32:1) */
   --line: #344348;
-  --accent: #348879;
+  --accent: #2b7a6c;
+  --accent-text: #7fd6c3;
   --soft: #28473f;
   --shadow: none;
   color-scheme: dark;
@@ -904,7 +909,7 @@ details pre {
   background: var(--soft);
 }
 .tabs button.active {
-  color: var(--accent);
+  color: var(--accent-text);
   border-bottom-color: var(--accent);
   font-weight: 600;
 }
@@ -1531,7 +1536,7 @@ details > summary {
 .link-button {
   border: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: underline;
   padding: 0 0 0 8px;
   font-size: 12px;
@@ -1746,7 +1751,7 @@ details > summary {
 }
 .login-card h1 {
   margin: 0 0 4px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .login-card h2 {
   margin: 0 0 18px;

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { id, text, qty, amount, dayString } from "./primitives.js";
+import { LIST_LIMIT_MAX } from "./limits.js";
 
 // Закупки: расчёт заказа, заказы поставщикам, приёмка, сверка с накладной, сравнение цен.
 export const purchaseStatuses = [
@@ -50,7 +51,7 @@ export const purchasingActions = {
     status: z.enum([...purchaseStatuses, "open", "all"]).default("all"),
     supplier: id.optional(),
     store: id.optional(),
-    limit: z.number().int().min(1).max(500).default(200),
+    limit: z.number().int().min(1).max(LIST_LIMIT_MAX).default(200),
   }),
   purchase: z.object({ id }),
   /** Создание и правка черновика. Повтор с тем же id — правка того же черновика. */

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Preview } from "../shared/contracts";
-import { useUI, Field, Modal } from "./ui";
+import { useUI, Field, Modal, errorText } from "./ui";
 type Grid = {
   headers: string[];
   rows: string[][];
@@ -59,14 +59,14 @@ export function Workbook({
         if (valid) setGrid(value);
       })
       .catch((e) => {
-        if (valid) setError(String(e));
+        if (valid) setError(errorText(e));
       });
     return () => {
       valid = false;
     };
   }, [preview.token, sheet, offset]);
   const run = (fn: () => Promise<unknown>) => {
-    void fn().catch((e) => setError(String(e)));
+    void fn().catch((e) => setError(errorText(e)));
   };
   return (
     <Modal title={t("editWorkbook")} close={close}>

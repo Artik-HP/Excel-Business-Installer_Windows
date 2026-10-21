@@ -1,0 +1,8 @@
+[23:23:06] latest.yml before: False; .git present: False
+[23:23:06] empty repository created with origin https://github.com/Artik-HP/Excel-Business-Installer_Windows.git (no commit, no fetch)
+[23:24:13] electron-builder exit=0 seconds=66
+[23:24:13] latest.yml after: True
+[23:24:13] verify-package exit=0 seconds=1
+FOLLOW-UP DONE
+followup exit=0
+23:24:14 followup end

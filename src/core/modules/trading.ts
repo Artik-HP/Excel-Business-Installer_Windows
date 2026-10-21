@@ -22,6 +22,7 @@ import {
 } from "../trading/workbook.js";
 import { simulate, analyze } from "../trading/planner.js";
 import { inspectTradeData } from "../trading/quality.js";
+import { removeStaleSiblingTemps } from "../table/stale-temps.js";
 
 const sessions = new WeakMap<object, Map<string, TradeSession>>();
 function all(svc: Service) {
@@ -285,6 +286,8 @@ export const tradingHandlers: Handlers = {
       throw new Error("Для правил выберите JSON");
     for (const s of all(svc).values()) await assertTradeOutput(s, ctx.file);
     await svc.excel.assertWritable(ctx.file);
+    // Старые «…<uuid>.tmp» от прерванной записи этого же файла (src/core/table/stale-temps.ts).
+    await removeStaleSiblingTemps(ctx.file);
     const temp = `${ctx.file}.${randomUUID()}.tmp`;
     try {
       await fs.writeFile(temp, JSON.stringify(input.recipe, null, 2), "utf8");

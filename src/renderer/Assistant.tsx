@@ -9,11 +9,11 @@ import type {
 } from "../shared/assistant";
 import type { IntegrationList } from "../shared/integrations";
 import type { Key } from "./i18n";
-import { Table, useUI } from "./ui";
+import { Table, useUI, errorText } from "./ui";
 
 // Страница «AI-помощник»: запрос → план из действий программы → предпросмотр → шаги. План только
 // читает данные; меняющий шаг идёт отдельной кнопкой и после подтверждения.
-const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
+const message = (e: unknown) => (errorText(e));
 const examples: Key[] = [
   "asEx1",
   "asEx2",

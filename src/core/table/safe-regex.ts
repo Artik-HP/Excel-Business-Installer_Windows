@@ -1,8 +1,14 @@
 import vm from "node:vm";
-// Эвристика заранее отклоняет известные катастрофические шаблоны; длины ограничены.
+// Эвристика заранее отклоняет известные катастрофические шаблоны; длина шаблона ограничена.
 // Сложные допустимые шаблоны дополнительно выполняются с прерыванием по тайм-ауту VM.
 export const MAX_PATTERN_LENGTH = 200;
-export const MAX_INPUT_LENGTH = 2000;
+/**
+ * Значение длиннее этого предела выполняется под таймером даже для «простых» шаблонов: на длинной строке перебор у них
+ * тоже становится квадратичным. Само значение НЕ обрезается: до 19.10.2026 проверялись только первые 2 000 символов,
+ * и совпадение дальше них не находилось (ячейка вмещает до 10 000), причём молча: условие «НЕ совпадает» включало строки,
+ * которые на самом деле совпадают. Теперь дорогой разбор останавливается ошибкой «слишком долго», а не теряет текст.
+ */
+export const GUARDED_INPUT_LENGTH = 2000;
 
 type Group = {
   /** Внутри есть повторение (+, *, {n,m}). */
@@ -179,8 +185,9 @@ function runGuarded<T>(code: string, re: RegExp, value: string, extra = ""): T {
     Object.assign(sandbox, { re: null, s: "", r: "" });
   }
 }
-const clip = (value: string) =>
-  value.length > MAX_INPUT_LENGTH ? value.slice(0, MAX_INPUT_LENGTH) : value;
+/** Нужен ли таймер: сложный шаблон или длинное значение. Короткие значения простых шаблонов идут обычным путём. */
+const needsGuard = (re: RegExp, value: string) =>
+  guarded.has(re) || value.length > GUARDED_INPUT_LENGTH;
 
 export function compileSafeRegex(pattern: string, flags = "iu"): RegExp {
   if (!pattern) throw new Error("Пустое регулярное выражение");
@@ -207,25 +214,24 @@ export function compileSafeRegex(pattern: string, flags = "iu"): RegExp {
 }
 export function safeTest(re: RegExp, value: string): boolean {
   re.lastIndex = 0;
-  return guarded.has(re)
-    ? runGuarded<boolean>("re.test(s)", re, clip(value))
-    : re.test(clip(value));
+  return needsGuard(re, value)
+    ? runGuarded<boolean>("re.test(s)", re, value)
+    : re.test(value);
 }
 export function safeExec(re: RegExp, value: string): RegExpExecArray | null {
   re.lastIndex = 0;
-  return guarded.has(re)
-    ? runGuarded<RegExpExecArray | null>("re.exec(s)", re, clip(value))
-    : re.exec(clip(value));
+  return needsGuard(re, value)
+    ? runGuarded<RegExpExecArray | null>("re.exec(s)", re, value)
+    : re.exec(value);
 }
-/** Замена по шаблону; слишком длинная строка остаётся как есть (как и при проверке совпадения). */
+/** Замена по шаблону во всём значении (длинная ячейка тоже обрабатывается под таймером, а не пропускается молча). */
 export function safeReplace(
   re: RegExp,
   value: string,
   replacement: string,
 ): string {
-  if (value.length > MAX_INPUT_LENGTH) return value;
   re.lastIndex = 0;
-  return guarded.has(re)
+  return needsGuard(re, value)
     ? runGuarded<string>("s.replace(re, r)", re, value, replacement)
     : value.replace(re, replacement);
 }

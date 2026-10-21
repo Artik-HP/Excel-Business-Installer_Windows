@@ -133,7 +133,7 @@ export function Dashboard({ extended = false }: { extended?: boolean }) {
         <section className="panel">
           <h2>{t("top")}</h2>
           {m.top.length ? (
-            <div className="rank-list">
+            <div className="rank-list" tabIndex={0} role="region" aria-label={t("top")}>
               {m.top.map((r, i) => (
                 <div className="rank-row" key={r.name}>
                   <span className="rank">{i + 1}</span>

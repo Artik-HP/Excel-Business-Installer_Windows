@@ -1,0 +1,15 @@
+﻿{
+    "exe":  "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\node_modules\\electron\\dist\\electron.exe",
+    "data":  "C:\\Users\\artik\\AppData\\Local\\Temp\\sf-o15-packaged-d17c3203",
+    "dialogSeenAfterMs":  1717,
+    "dialogText":  "TITLE: Error\nОК",
+    "dialogTextUiAutomation":  "MainInstructionIcon\nStoreFlow\nНе удаётся открыть базу данных: файл повреждён или это не база StoreFlow. Файл не изменён и не удалён.\n\nВозможные причины: сбой диска или питания во время записи, копирование файла при запущенной программе, антивирус или синхронизация папки данных.\n\nРезервных копий в папке «backups» не найдено. Если копия базы есть на флешке или в облаке, закройте StoreFlow и положите её на место файла «storeflow.sqlite», а повреждённый файл сохраните: из него можно достать данные.\n\nПапка данных: C:\\Users\\artik\\AppData\\Local\\Temp\\sf-o15-packaged-d17c3203\nПодробности: file is not a database\nОК",
+    "exited":  true,
+    "exitCode":  1,
+    "exitedAfterCloseMs":  218,
+    "dbUntouched":  true,
+    "removedFiles":  [
+
+                     ],
+    "leftoverProcesses":  0
+}

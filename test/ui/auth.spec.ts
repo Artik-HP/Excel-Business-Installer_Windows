@@ -210,6 +210,8 @@ test("roles: a seller sees only what the role allows and the program itself refu
   expect(sale).not.toContain("Недостаточно прав");
   // служебное действие окну недоступно никому
   expect(await attempt("authAudit", { event: "login", name: "Ложь" })).toContain("Недопустимая операция");
+  // параметры записи CSV отдаются только main (загрузка из облака, D-9): окну — никому, ни по какой роли
+  expect(await attempt("textWriteOptions", { extension: ".csv" })).toContain("Недопустимая операция");
   // тема — личная настройка, доступна и продавцу
   expect(await attempt("preferences", { theme: "dark" })).toBe("ok");
 });

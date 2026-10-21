@@ -11,7 +11,7 @@ import {
 } from "../shared/analysis";
 import { BarChart, LineChart, PieChart, type Point } from "./Charts";
 import type { Key } from "./i18n";
-import { Field, Table, useUI } from "./ui";
+import { Field, Table, useUI, errorText } from "./ui";
 
 // Конструктор отчётов: данные → группировки → показатели → отбор → таблица или диаграмма.
 const swallow = () => {};
@@ -67,7 +67,7 @@ export function ReportBuilderPage() {
   const [viewName, setViewName] = useState("");
   const [error, setError] = useState("");
   const fail = (e: unknown) =>
-    setError(e instanceof Error ? e.message : String(e));
+    setError(errorText(e));
   useEffect(() => {
     void act<ReportCatalog>("reportCatalog", {})
       .then(setCatalog)
@@ -224,7 +224,7 @@ export function ReportBuilderPage() {
           </fieldset>
         </div>
       )}
-      <h3>{t("rbFilters")}</h3>
+      <h2>{t("rbFilters")}</h2>
       <div className="form-grid three">
         <Field label={t("rbFltStore")}>
           <select

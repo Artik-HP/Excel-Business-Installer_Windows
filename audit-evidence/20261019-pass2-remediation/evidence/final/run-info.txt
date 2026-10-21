@@ -1,0 +1,5 @@
+HEAD: 43c7e91  branch: feature/storeflow-expansion  started: 2026-10-19 22:23:29
+source fingerprint at start: files=380 newest=\test\ui\stock.spec.ts at 2026-10-19 22:19:28 sha256=A38144607A861A64CD2525C52298F9FEB4E519C2555EFC6C5DE0D2FE42876711
+changed paths (git status --porcelain): 85
+source fingerprint at end:   files=380 newest=\docs\PERFORMANCE.md at 2026-10-19 22:27:28 sha256=9460C0A43AA20FD274D6A6171DA364180CDEF8DE348645552AF2598B421BDA10
+sources unchanged during the run: False

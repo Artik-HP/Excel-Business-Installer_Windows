@@ -1,0 +1,5 @@
+generated 1000000 rows in 2.5s (109 MB)
+{"label":"csv→csv copy+map+convert+compute","rows":1000000,"seconds":11.18,"rowsPerSec":89421,"peakRssMB":482,"inserted":1000000,"errors":0}
+{"label":"csv→csv with nested filter (dry run)","rows":1000000,"seconds":8.81,"rowsPerSec":113546,"peakRssMB":472,"selected":390000}
+{"label":"csv→xlsx (streaming writer)","rows":1000000,"seconds":33.37,"rowsPerSec":29969,"peakRssMB":814,"inserted":1000000}
+exit=1

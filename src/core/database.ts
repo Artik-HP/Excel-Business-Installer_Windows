@@ -1,7 +1,9 @@
 import { DatabaseSync, backup, type StatementSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
 import { migrations, LATEST_VERSION, numericColumnsAt } from "./migrations.js";
+import { removeStaleSiblingTemps } from "./table/stale-temps.js";
 import { sortKey } from "./text-order.js";
 import { searchFold } from "./search-fold.js";
 
@@ -168,25 +170,64 @@ export class Database {
       throw e;
     }
   }
+  /**
+   * Открытая `transactionAsync`, которая сейчас ждёт (`await`). Соединение одно: всё, что в это время запишет
+   * другой код worker (автоматизация по таймеру), попадёт в эту транзакцию и откатится вместе с ней.
+   */
+  private waiting: Promise<unknown> | null = null;
+  get pending(): boolean {
+    return this.waiting !== null;
+  }
+  /** Выполняется, когда открытая `transactionAsync` завершится (успехом или откатом); сразу, если её нет. */
+  idle(): Promise<void> {
+    return this.waiting
+      ? this.waiting.then(
+          () => undefined,
+          () => undefined,
+        )
+      : Promise.resolve();
+  }
   async transactionAsync<T>(fn: () => Promise<T>): Promise<T> {
     this.db.exec("BEGIN IMMEDIATE");
+    const run = (async () => {
+      try {
+        const value = await fn();
+        this.db.exec("COMMIT");
+        return value;
+      } catch (e) {
+        this.db.exec("ROLLBACK");
+        throw e;
+      }
+    })();
+    this.waiting = run;
     try {
-      const value = await fn();
-      this.db.exec("COMMIT");
-      return value;
-    } catch (e) {
-      this.db.exec("ROLLBACK");
-      throw e;
+      return await run;
+    } finally {
+      if (this.waiting === run) this.waiting = null;
     }
   }
+  /**
+   * Копия пишется во временный файл рядом, переводится в один файл, проверяется и только потом заменяет `file`.
+   * Если запись сорвётся (диск заполнен, носитель извлечён), прежняя копия с тем же именем остаётся целой, а битого
+   * файла с именем копии не появляется. Имя временного файла — `<file>.<uuid>.tmp`: его остатки после аварии убирает
+   * следующая запись в ту же папку (table/stale-temps.ts).
+   */
   async backupTo(file: string) {
     if (
       path.resolve(file).toLowerCase() === path.resolve(this.file).toLowerCase()
     )
       throw new Error("Нельзя перезаписать рабочую базу");
-    await backup(this.db, file);
-    Database.standalone(file);
-    Database.verify(file);
+    await removeStaleSiblingTemps(file);
+    const temp = `${file}.${randomUUID()}.tmp`;
+    try {
+      await backup(this.db, temp);
+      Database.standalone(temp);
+      Database.verify(temp);
+      fs.renameSync(temp, file);
+    } finally {
+      for (const suffix of ["", "-wal", "-shm", "-journal"])
+        fs.rmSync(temp + suffix, { force: true });
+    }
   }
   static async snapshotFile(source: string, target: string) {
     const db = new DatabaseSync(source, { readOnly: true });

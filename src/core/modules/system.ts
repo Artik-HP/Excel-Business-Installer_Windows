@@ -4,6 +4,7 @@ import { LATEST_VERSION } from "../migrations.js";
 import path from "node:path";
 import type { DbInfo, IntegrityReport } from "../../shared/system.js";
 import type { Handlers } from "./types.js";
+import { label, type DocKey } from "../documents/strings.js";
 
 export const systemHandlers: Handlers = {
   telegramRead: (svc, input) => {
@@ -16,7 +17,8 @@ export const systemHandlers: Handlers = {
     }
     if (input.command === "orders") {
       const rows = svc.purchasing.list({status:"open",limit:20});
-      return "Открытые заказы (до 20):\n" + (rows.map(r => `${r.number} · ${r.status} · ${(r.total / 100).toFixed(2)}`).join("\n") || "Открытых заказов нет");
+      // статус — подписью, как в печатных документах (ответы бота по-русски), а не внутренним кодом «sent»
+      return "Открытые заказы (до 20):\n" + (rows.map(r => `${r.number} · ${label("ru", `po_${r.status}` as DocKey)} · ${(r.total / 100).toFixed(2)}`).join("\n") || "Открытых заказов нет");
     }
     const m = svc.analytics.metrics({});
     if (input.command === "critical") {
@@ -57,6 +59,12 @@ export const systemHandlers: Handlers = {
       lastMigrationBackup: backup ? path.basename(backup) : null,
       tables,
     };
+  },
+  // Только для main (см. internalActions). Настройки перечитываются из базы в момент вызова, а не берутся из памяти:
+  // после смены базы (демо, восстановление) или настроек файл всегда пишется по тем, что действуют сейчас.
+  textWriteOptions: (svc, input) => {
+    svc.applyWriteSettings();
+    return svc.excel.textWriteOptionsFor(input.extension);
   },
   preferences: (svc, input) => {
     for (const [key, value] of Object.entries(input))

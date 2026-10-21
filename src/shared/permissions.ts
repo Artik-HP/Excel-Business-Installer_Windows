@@ -69,6 +69,8 @@ export const publicActions = [
 export const internalActions = [
   "telegramRead",
   "authAudit",
+  // параметры записи CSV для загрузки из облака, которую выполняет main (D-9, проход 2 от 19.10.2026)
+  "textWriteOptions",
 ] as const satisfies readonly Action[];
 
 export const actionGroups: Record<Capability, readonly Action[]> = {

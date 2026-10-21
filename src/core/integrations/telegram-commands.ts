@@ -8,7 +8,7 @@ import {
 } from "../../shared/integrations.js";
 import type { IntegrationStore } from "./store.js";
 import { httpPost, type FetchLike } from "./http.js";
-import { TELEGRAM_API, telegramTokenOk } from "./providers.js";
+import { TELEGRAM_API, fitTelegramText, telegramTokenOk } from "./providers.js";
 
 type Command = z.output<typeof integrationActions.telegramRead>;
 const chat = z.object({ id: z.number().int().safe() });
@@ -35,6 +35,12 @@ const keyboard = {
     ],
   ],
 };
+/** Telegram answered and refused the request (4xx other than 409/429): repeating the same request will not help. */
+class TelegramRefused extends Error {
+  constructor(readonly status: number) {
+    super("Telegram не принял запрос команды");
+  }
+}
 
 /** One opt-in reader per app instance; offsets and secrets are local, never restored from SQLite. */
 export class TelegramCommands {
@@ -115,6 +121,8 @@ export class TelegramCommands {
         this.nextPoll = Date.now() + 60000;
         throw new Error("Лимит Telegram; опрос приостановлен на минуту");
       }
+      if (result.status >= 400 && result.status < 500)
+        throw new TelegramRefused(result.status);
       const parsed = JSON.parse(result.text) as {
         ok?: boolean;
         result?: unknown;
@@ -184,18 +192,31 @@ export class TelegramCommands {
                 this.log("Сбой чтения данных для команды Telegram");
               }
               if (!current()) return;
-              await api("sendMessage", {
-                chat_id: config.chatId,
-                text: reply.slice(0, 4000),
-                reply_markup: keyboard,
-                disable_web_page_preview: true,
-              });
+              try {
+                await api("sendMessage", {
+                  chat_id: config.chatId,
+                  text: fitTelegramText(reply),
+                  reply_markup: keyboard,
+                  disable_web_page_preview: true,
+                });
+              } catch (error) {
+                // A refused reply (bot blocked, chat gone) stays refused: the command is confirmed and skipped, otherwise
+                // it would be read and refused again on every poll and hold back every later command. Network and
+                // server errors still propagate, so the update stays unconfirmed and the reply is retried.
+                if (!(error instanceof TelegramRefused)) throw error;
+                this.log(
+                  `Telegram отклонил ответ на команду (код ${error.status}); команда пропущена`,
+                );
+              }
             }
           }
+          // Only stops the spinner on the pressed button, so a failure is ignored: Telegram refuses it for a press older
+          // than about 15 minutes (pressed while StoreFlow was closed), and an exception here would leave the update
+          // unconfirmed - the reply above would then be sent again on every poll for as long as Telegram keeps the update.
           if (callback && current())
             await api("answerCallbackQuery", {
               callback_query_id: callback.id,
-            });
+            }).catch(() => undefined);
         }
         offset = update.update_id + 1;
         fs.mkdirSync(this.directory, { recursive: true });

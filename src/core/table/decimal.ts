@@ -4,6 +4,8 @@
 const TEN = 10n;
 const pow10 = (k: number) => TEN ** BigInt(k);
 const MAX_SCALE = 30;
+/** Сколько знаков минус (дефис или «−») в тексте. */
+const minuses = (s: string) => (s.match(/[-−]/g) ?? []).length;
 
 export class Decimal {
   private constructor(
@@ -68,7 +70,17 @@ export class Decimal {
    * это отрицательное число) и не принимается.
    */
   static parseLoose(text: string): Decimal | null {
-    let t = text.trim();
+    // Быстрый путь: обычное число («125,50», «-5», «1 234,56») — как правило, так выглядят все ячейки столбца.
+    // Если текст начинается с числа (после необязательного знака и разделителя) и строгий разбор его принял, в нём нет
+    // ничего, кроме цифр, разделителей и пробелов, а разбор ниже взял бы всё число целиком — значение то же самое
+    // (сверяется с прежней реализацией тестом на 200 000 случайных строк). Без проверки начала «. 7» дало бы 0,7 вместо 7.
+    // Перенос миллиона строк тратил на поиск ниже около 15 % времени.
+    const trimmed = text.trim();
+    if (/^[+-]?[.,]?\d/.test(trimmed)) {
+      const plain = Decimal.parse(trimmed);
+      if (plain) return plain;
+    }
+    let t = trimmed;
     let negative = false;
     const paren = t.match(/^\(([^()]*)\)$/);
     if (paren) {
@@ -79,7 +91,6 @@ export class Decimal {
     if (found.length !== 1) return null;
     const token = found[0];
     const start = token.index ?? 0;
-    const minuses = (s: string) => (s.match(/[-−]/g) ?? []).length;
     const before = t.slice(0, start);
     if (minuses(t.slice(start + token[0].length)) > 0 || minuses(before) > 1) return null;
     if (minuses(before) === 1) {

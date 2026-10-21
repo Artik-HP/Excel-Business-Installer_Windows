@@ -1005,6 +1005,29 @@ describe("Folder trigger", () => {
     ]);
   });
 
+  it("does not lose a new file while the run queue is full: it starts once there is room", async () => {
+    const c = setup();
+    const { dir, wf } = watch(c);
+    await tick(c, SECOND);
+    // очередь забита (200 запусков ждут своего времени): новый файл некуда поставить
+    for (let i = 0; i < 200; i++) insertRun(c, wf, "queued");
+    c.svc.db.run(
+      "UPDATE workflow_runs SET run_after=? WHERE status='queued'",
+      at(30, 10).toISOString(),
+    );
+    drop(dir, "ждёт.csv");
+    await tick(c, SECOND);
+    await tick(c, SECOND);
+    expect(c.engine.runs({ limit: 500 }).filter((r) => r.file === "ждёт.csv")).toHaveLength(0);
+    // место освободилось: файл должен запуститься, а не считаться уже обработанным
+    c.svc.db.run("DELETE FROM workflow_runs WHERE status='queued'");
+    await tick(c, SECOND);
+    const runs = c.engine.runs({ limit: 10 }).filter((r) => r.file === "ждёт.csv");
+    expect(runs).toHaveLength(1);
+    expect(runs[0].status).toBe("done");
+    await tick(c, SECOND);
+    expect(c.engine.runs({ limit: 10 }).filter((r) => r.file === "ждёт.csv")).toHaveLength(1);
+  });
   it("starts again when a file is replaced by a different one with the same name", async () => {
     const c = setup();
     const { dir } = watch(c);

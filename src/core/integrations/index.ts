@@ -149,14 +149,16 @@ export class Integrations {
   async mirror(message: ExternalMessage): Promise<void> {
     await Promise.all(
       notificationChannels.map(async (id) => {
-        const info = this.store.get(id);
-        if (!info.enabled || !isChannelConfig(info.config)) return;
-        if (!info.config.mirror) return;
-        if (RANK[message.level] < RANK[info.config.minLevel]) return;
+        // Чтение настроек тоже внутри: main вызывает mirror без ожидания (`void`), и отказ здесь стал бы
+        // необработанным отклонением обещания в основном процессе.
         try {
+          const info = this.store.get(id);
+          if (!info.enabled || !isChannelConfig(info.config)) return;
+          if (!info.config.mirror) return;
+          if (RANK[message.level] < RANK[info.config.minLevel]) return;
           await this.deliver(id, message, false);
         } catch {
-          /* сбой внешнего сервиса не должен мешать работе программы */
+          /* сбой внешнего сервиса или файла настроек не должен мешать работе программы */
         }
       }),
     );

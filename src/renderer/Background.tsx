@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Field, useUI } from "./ui";
+import { Field, useUI, errorText } from "./ui";
 type Status = { enabled: boolean; available: boolean; taskName: string };
 export function BackgroundPanel() {
   const { t, act, busy, confirm } = useUI();
@@ -13,7 +13,7 @@ export function BackgroundPanel() {
         if (live) setStatus(s);
       })
       .catch((e) => {
-        if (live) setError(String(e));
+        if (live) setError(errorText(e));
       });
     return () => {
       live = false;
@@ -38,7 +38,7 @@ export function BackgroundPanel() {
               onChange={(e) =>
                 void act<Status>("backgroundSet", { enabled: e.target.checked })
                   .then(setStatus)
-                  .catch((e) => setError(String(e)))
+                  .catch((e) => setError(errorText(e)))
               }
             />
           </Field>
@@ -50,7 +50,7 @@ export function BackgroundPanel() {
         onClick={() =>
           void confirm(t("bgQuitConfirm"))
             .then((ok) => (ok ? act("backgroundQuit") : undefined))
-            .catch((e) => setError(String(e)))
+            .catch((e) => setError(errorText(e)))
         }
       >
         {t("bgQuit")}

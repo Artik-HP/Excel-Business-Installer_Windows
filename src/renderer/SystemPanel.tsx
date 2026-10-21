@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { DbInfo, IntegrityReport } from "../shared/system";
-import { useUI, Modal } from "./ui";
+import { useUI, Modal, errorText } from "./ui";
 import { BackgroundPanel } from "./Background";
 
 // Версия схемы, сведения о миграциях и проверка целостности базы (read-only).
@@ -17,7 +17,7 @@ export function SystemPanel() {
         if (valid) setInfo(value);
       })
       .catch((e) => {
-        if (valid) setError(String(e));
+        if (valid) setError(errorText(e));
       });
     return () => {
       valid = false;
@@ -42,7 +42,7 @@ export function SystemPanel() {
             onClick={() => {
               void act<IntegrityReport>("integrityCheck")
                 .then(setReport)
-                .catch((e) => setError(String(e)));
+                .catch((e) => setError(errorText(e)));
             }}
           >
             {t("integrityCheck")}

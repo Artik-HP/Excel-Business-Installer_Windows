@@ -79,6 +79,8 @@ const ru = {
   filterStore: "Точка",
   allCategories: "все категории",
   allStores: "вся сеть",
+  rowsCut:
+    "Показаны первые {n} строк: остальные в документ не вошли. Сузьте период, категорию или точку, чтобы получить их.",
   onlyInStock: "только товары в наличии",
   period: "Период",
   generated: "Сформирован",
@@ -222,6 +224,8 @@ const uk: Record<DocKey, string> = {
   filterStore: "Точка",
   allCategories: "усі категорії",
   allStores: "уся мережа",
+  rowsCut:
+    "Показано перші {n} рядків: решта до документа не потрапила. Звузьте період, категорію або точку, щоб отримати їх.",
   onlyInStock: "лише товари в наявності",
   period: "Період",
   generated: "Сформовано",
@@ -364,6 +368,8 @@ const en: Record<DocKey, string> = {
   filterStore: "Store",
   allCategories: "all categories",
   allStores: "all stores",
+  rowsCut:
+    "Showing the first {n} rows: the rest are not in this document. Narrow the period, category or store to get them.",
   onlyInStock: "in-stock items only",
   period: "Period",
   generated: "Generated",

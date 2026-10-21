@@ -4,7 +4,7 @@ import type { CheckResult, CheckSpec, CleanOpInput } from "../shared/clean";
 import type { CleanResponse } from "../core/modules/table";
 import { functionNames } from "../shared/expression-functions";
 import { OpBuilder } from "./OpBuilder";
-import { useUI, Modal, Table } from "./ui";
+import { useUI, Modal, Table, errorText } from "./ui";
 
 // Окно «Инструменты данных»: очистка открытой таблицы (с предпросмотром и отменой) и проверки качества.
 export function DataTools({
@@ -49,7 +49,7 @@ export function DataTools({
   };
   const guard = (fn: () => Promise<unknown>) => {
     void fn().catch((e) =>
-      setError(e instanceof Error ? e.message : String(e)),
+      setError(errorText(e)),
     );
   };
 
@@ -289,7 +289,7 @@ function Checks({
             })
               .then(setResults)
               .catch((e) =>
-                onError(e instanceof Error ? e.message : String(e)),
+                onError(errorText(e)),
               );
           }}
         >

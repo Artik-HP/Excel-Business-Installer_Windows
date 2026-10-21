@@ -36,18 +36,21 @@ function setup() {
   const calls: { method: string; body: Record<string, unknown> }[] = [],
     logs: string[] = [];
   let updates: unknown[] = [],
-    status = 200;
+    status = 200,
+    statusFor: Record<string, number> = {};
   const fetcher: FetchLike = async (url, init) => {
     expect(init.redirect).toBe("manual");
     const method = url.split("/").at(-1)!;
     const body = JSON.parse(init.body ?? "{}");
     calls.push({ method, body });
+    const code = statusFor[method] ?? status;
     return new Response(
       JSON.stringify({
-        ok: status === 200,
+        ok: code === 200,
         result: method === "getUpdates" ? updates : true,
+        ...(code === 200 ? {} : { error_code: code, description: "Bad Request" }),
       }),
-      { status },
+      { status: code },
     );
   };
   const read = vi.fn(
@@ -66,6 +69,7 @@ function setup() {
     bot,
     setUpdates: (next: unknown[]) => (updates = next),
     setStatus: (next: number) => (status = next),
+    setStatusFor: (next: Record<string, number>) => (statusFor = next),
     fetcher,
   };
 }
@@ -148,6 +152,61 @@ describe("Telegram command receiver", () => {
       { method: "answerCallbackQuery", body: { callback_query_id: "a" } },
     ]);
   });
+  // Telegram keeps an unconfirmed update for a day and returns it on every getUpdates until the offset moves past it.
+  const later = () => vi.setSystemTime(Date.now() + 61_000);
+  it("answers a button pressed while the program was closed once, although Telegram refuses the stale callback", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    const c = setup();
+    c.setUpdates([
+      {
+        update_id: 5,
+        callback_query: { id: "old", message: { chat: { id: 1234 } }, data: "sf:report" },
+      },
+    ]);
+    // «query is too old and response timeout expired or query ID is invalid»
+    c.setStatusFor({ answerCallbackQuery: 400 });
+    await c.bot.poll();
+    later();
+    await c.bot.poll();
+    later();
+    await c.bot.poll();
+    expect(c.calls.filter((x) => x.method === "sendMessage")).toHaveLength(1);
+    expect(c.read).toHaveBeenCalledTimes(1);
+    expect(c.calls.filter((x) => x.method === "getUpdates").at(-1)!.body.offset).toBe(6);
+  });
+  it("does not let a reply Telegram refuses for good (bot blocked) hold back every later command", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    const c = setup();
+    c.setUpdates([{ update_id: 1, message: { chat: { id: 1234 }, text: "/report" } }]);
+    c.setStatusFor({ sendMessage: 403 });
+    await c.bot.poll();
+    c.setStatusFor({});
+    c.setUpdates([
+      { update_id: 1, message: { chat: { id: 1234 }, text: "/report" } },
+      { update_id: 2, message: { chat: { id: 1234 }, text: "/stock" } },
+    ]);
+    later();
+    await c.bot.poll();
+    expect(c.read.mock.calls.map((x) => x[0].command)).toEqual(["report", "stock"]);
+    expect(c.logs.join(" ")).toContain("403");
+    expect(c.logs.join(" ")).not.toContain("AAAA");
+  });
+  it("still retries a reply after a temporary failure (server error) instead of dropping the command", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    const c = setup();
+    c.setUpdates([{ update_id: 1, message: { chat: { id: 1234 }, text: "/report" } }]);
+    c.setStatusFor({ sendMessage: 502 });
+    await c.bot.poll();
+    c.setStatusFor({});
+    later();
+    await c.bot.poll();
+    expect(c.read).toHaveBeenCalledTimes(2);
+    expect(c.calls.filter((x) => x.method === "sendMessage")).toHaveLength(2);
+    expect(c.calls.filter((x) => x.method === "getUpdates").at(-1)!.body.offset).toBe(0);
+    later();
+    await c.bot.poll();
+    expect(c.read).toHaveBeenCalledTimes(2);
+  });
   it("backs off on competing polling without resetting or deleting a webhook", async () => {
     const c = setup();
     c.setStatus(409);
@@ -225,6 +284,17 @@ describe("Telegram command receiver", () => {
     expect(await s.execute("telegramRead", { command: "critical" })).toContain(
       "Низких остатков",
     );
+    const supplier = s.ledger.saveSupplier({ name: "Альфа", contact: "", leadDays: 3 });
+    s.purchasing.save({
+      supplier: supplier.id,
+      store: store.id,
+      note: "",
+      lines: [{ product: product.id, qty: 5000, price: 1000 }],
+    });
+    const orders = String(await s.execute("telegramRead", { command: "orders" }));
+    // статус подписью, а не внутренним кодом
+    expect(orders).toMatch(/ · Черновик · 50\.00$/m);
+    expect(orders).not.toContain("draft");
     expect(s.db.one<{ n: number }>("SELECT COUNT(*) n FROM documents")!.n).toBe(
       count,
     );

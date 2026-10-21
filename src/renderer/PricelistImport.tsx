@@ -14,7 +14,7 @@ import {
 import { scaled } from "../core/numbers";
 import { autoMapping } from "../core/table/aliases";
 import type { Key } from "./i18n";
-import { Field, Modal, Table, useUI } from "./ui";
+import { Field, Modal, Table, useUI, errorText, localizedMessage } from "./ui";
 
 // Импорт прайс-листа: файл → сопоставление столбцов → анализ → проверка → применение.
 const swallow = () => {};
@@ -76,7 +76,7 @@ export function ImportTab({
     if (!supplier && suppliers[0]) setSupplier(suppliers[0].id);
   }, [suppliers.length]);
   const fail = (e: unknown) =>
-    setError(e instanceof Error ? e.message : String(e));
+    setError(errorText(e));
   const headers = preview?.sheets.find((s) => s.name === sheet)?.headers ?? [];
 
   /** Сопоставление: сохранённое у поставщика (если столбцы на месте), иначе по заголовкам. */
@@ -287,7 +287,7 @@ export function ImportTab({
         priceCell(r),
         candidates(r),
         <span key="n">
-          {status(r)} {r.message}
+          {status(r)} {r.message && localizedMessage(r.message)}
         </span>,
       ],
     },

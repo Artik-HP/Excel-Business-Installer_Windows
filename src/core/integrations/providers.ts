@@ -7,6 +7,7 @@ import {
   type TelegramConfig,
   type WebhookConfig,
 } from "../../shared/integrations.js";
+import { fitText } from "../../shared/text-fit.js";
 import { httpPost, networkMessage, type FetchLike } from "./http.js";
 
 // Отправка во внешние сервисы. Каждая функция получает уже расшифрованный секрет и возвращает
@@ -25,9 +26,16 @@ export const telegramTokenOk = (token: string) =>
 export const headerValueOk = (value: string) =>
   /^[\x20-\x7e]{1,500}$/.test(value);
 
+/** Telegram принимает до 4096 знаков в сообщении; берём с запасом. */
+export const TELEGRAM_TEXT_LIMIT = 4000;
+const CUT_NOTE = "\n…(сообщение сокращено)";
+/** Текст не длиннее предела Telegram; более длинный заканчивается пометкой «сообщение сокращено», а не обрезается молча. */
+export const fitTelegramText = (text: string): string =>
+  fitText(text, TELEGRAM_TEXT_LIMIT, CUT_NOTE);
+
 export function formatText(message: ExternalMessage): string {
   const head = `${MARK[message.level]} ${message.title}`.trim();
-  return (message.body ? `${head}\n${message.body}` : head).slice(0, 4000);
+  return fitTelegramText(message.body ? `${head}\n${message.body}` : head);
 }
 
 export async function sendTelegram(

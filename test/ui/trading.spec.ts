@@ -9,6 +9,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import ExcelJS from "exceljs";
+import { docScreenshot } from "./doc-screenshot";
 let root: string, app: ElectronApplication, page: Page;
 test.beforeEach(async () => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), "sf-trading-ui-"));
@@ -160,9 +161,8 @@ test("trade planning through UI previews, exports, confirms, undoes and persists
     await modal.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
   ).toBe(true);
   expect(fs.readFileSync(source)).toEqual(before);
-  fs.mkdirSync("modernization/evidence/screenshots", { recursive: true });
   await page.screenshot({
-    path: "modernization/evidence/screenshots/trading-analytics.png",
+    path: docScreenshot("modernization/evidence/screenshots/trading-analytics.png"),
     fullPage: true,
   });
   await page.setViewportSize({ width: 800, height: 700 });

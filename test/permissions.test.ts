@@ -42,7 +42,14 @@ describe("Every action has exactly one owner", () => {
   });
   it("keeps public actions to the bare minimum", () => {
     expect([...publicActions].sort()).toEqual(["login", "logout", "session", "userRecover"]);
-    expect([...internalActions]).toEqual(["telegramRead", "authAudit"]);
+    // Служебные действия — только для main. `textWriteOptions` добавлен 19.10.2026 (D-9): main запрашивает у
+    // рабочего потока параметры записи CSV, чтобы писать файл загрузки из облака по настройкам программы.
+    // Окну он недоступен, а ответ содержит четыре параметра записи, а не настройки целиком (см. test/connections-write-options.test.ts).
+    expect([...internalActions]).toEqual([
+      "telegramRead",
+      "authAudit",
+      "textWriteOptions",
+    ]);
   });
 });
 

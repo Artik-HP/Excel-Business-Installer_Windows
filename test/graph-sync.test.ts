@@ -8,7 +8,7 @@ import {
   type Requester,
 } from "../src/core/connections/providers";
 import { ConnectionStore } from "../src/core/connections/store";
-import { Connections } from "../src/core/connections";
+import { Connections, libraryWriteOptions } from "../src/core/connections";
 import { connectionConfig } from "../src/shared/connections";
 const dirs: string[] = [];
 afterEach(() => {
@@ -100,7 +100,12 @@ describe("Graph upload sessions", () => {
       }
       return json({ id: "done" }, 201);
     };
-    const first = new Connections(store, transport, async () => {});
+    const first = new Connections(
+      store,
+      transport,
+      async () => {},
+      libraryWriteOptions,
+    );
     await expect(
       first.upload(info.id, "report.xlsx", "", file),
     ).rejects.toThrow("соединения");
@@ -115,6 +120,7 @@ describe("Graph upload sessions", () => {
       }),
       transport,
       async () => {},
+      libraryWriteOptions,
     );
     await next.upload(info.id, "report.xlsx", "", file);
     expect(created).toBe(1);
@@ -174,6 +180,7 @@ describe("Graph delta", () => {
         });
       },
       async () => {},
+      libraryWriteOptions,
     );
     expect(await cx.changes(info.id, "")).toEqual([
       { id: "A", name: "a.xlsx", type: "file" },
@@ -186,6 +193,7 @@ describe("Graph delta", () => {
       async () =>
         json({ value: [], "@odata.nextLink": "https://attacker.example/next" }),
       async () => {},
+      libraryWriteOptions,
     );
     await expect(bad.changes(info.id, "")).rejects.toThrow("недоверенную");
     expect(store.entry(info.id).delta?.[""]).toBe(cursor);

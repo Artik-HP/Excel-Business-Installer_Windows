@@ -34,6 +34,7 @@ import { readXmlMatrix, xmlFooter, xmlHeader, xmlName, xmlRow } from "./xml.js";
 import { readHtmlTables, htmlFooter, htmlHeader, htmlRow } from "./html.js";
 import { readOdsTables } from "./ods.js";
 import { readSqlTables, sqlHeader, sqlRows } from "./sql.js";
+import { removeStaleSiblingTemps } from "./stale-temps.js";
 
 export type TableFormat =
   | "xlsx"
@@ -531,6 +532,10 @@ export async function createTableWriter(
         ? "Запись в ODS/XLSM не поддерживается: выберите XLSX или CSV."
         : `Запись в формат ${ext || "без расширения"} не поддерживается.`,
     );
+  // Старые «…<uuid>.tmp» от прерванной записи этого же файла и старые «.<uuid>.staged…» прерванных переносов в этой
+  // папке (src/core/table/stale-temps.ts). Перенос пишет каждый результат через этот писатель — пустой результат тоже,
+  // поэтому отдельная уборка в самом переносе не нужна; пробный прогон писателей не создаёт и ничего не убирает.
+  await removeStaleSiblingTemps(file);
   const temp = `${file}.${randomUUID()}.tmp`;
   const finish = async () => {
     await fsp.rename(temp, file);

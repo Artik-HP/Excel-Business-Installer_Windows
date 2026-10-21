@@ -70,8 +70,14 @@ export class IntegrationStore {
     let raw: string;
     try {
       raw = fs.readFileSync(this.file, "utf8");
-    } catch {
-      return {};
+    } catch (e) {
+      // Файла нет — ещё ничего не настроено. Любой другой отказ чтения (файл держит антивирус или синхронизация,
+      // нет прав) — ошибка: пустой набор здесь означал бы, что следующее сохранение молча сотрёт настройки
+      // и токены остальных сервисов.
+      if ((e as NodeJS.ErrnoException).code === "ENOENT") return {};
+      throw new Error(
+        "Не удалось прочитать настройки интеграций: файл занят другой программой или нет доступа. Повторите действие",
+      );
     }
     try {
       return fileSchema.parse(JSON.parse(raw)).items;

@@ -18,6 +18,7 @@ import {
   type WorkbookCompatibility,
 } from "../../shared/excel-compatibility.js";
 import type { RuleNode } from "../../shared/rules.js";
+import { removeStaleSiblingTemps } from "../table/stale-temps.js";
 import type {
   TradeCell,
   TradeTable,
@@ -625,6 +626,8 @@ export async function assertTradeOutput(s: TradeSession, output: string) {
   }
 }
 export async function saveBook(output: string, book: ExcelJS.Workbook) {
+  // Старые «…<uuid>.tmp» от прерванной записи этого же файла (src/core/table/stale-temps.ts).
+  await removeStaleSiblingTemps(output);
   const temp = `${output}.${randomUUID()}.tmp`;
   try {
     await book.xlsx.writeFile(temp);
@@ -764,6 +767,8 @@ export async function exportOriginal(
       "Книга содержит формулы массива: экспорт исходной XLSX с изменением значений пока запрещён; сохраните неизменную копию или торговую таблицу",
     );
   const outputBytes = await patchWorkbook(raw.source.buffer, edits);
+  // Старые «…<uuid>.tmp» от прерванной записи этого же файла (src/core/table/stale-temps.ts).
+  await removeStaleSiblingTemps(output);
   const temp = `${output}.${randomUUID()}.tmp`;
   try {
     await fs.writeFile(temp, outputBytes);
@@ -844,6 +849,8 @@ export async function exportFormulaCopy(
   const bytes = await patchWorkbook(raw.source.buffer, [
     { sheet: raw.sheet, row: cell.r + 1, column: cell.c, value: null, formula },
   ]);
+  // Старые «…<uuid>.tmp» от прерванной записи этого же файла (src/core/table/stale-temps.ts).
+  await removeStaleSiblingTemps(output);
   const temp = `${output}.${randomUUID()}.tmp`;
   try {
     await fs.writeFile(temp, bytes);

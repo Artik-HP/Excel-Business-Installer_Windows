@@ -14,7 +14,7 @@ import {
   type WorkflowDef,
 } from "../shared/workflow";
 import type { Key } from "./i18n";
-import { Field, Modal, useUI } from "./ui";
+import { Field, Modal, useUI, errorText } from "./ui";
 
 // Редактор сценария: название, когда запускать и список шагов из фиксированного набора.
 const weekdayOrder = [1, 2, 3, 4, 5, 6, 0];
@@ -36,7 +36,7 @@ function SyncProfileField({
         if (live) setRows(r);
       })
       .catch((e) => {
-        if (live) setError(String(e));
+        if (live) setError(errorText(e));
       });
     return () => {
       live = false;
@@ -199,7 +199,7 @@ export function WorkflowEditor({
       .catch((e) => {
         // Пустой список папок и сбой чтения — разные вещи: причину показываем в редакторе.
         setFolders([]);
-        setError(e instanceof Error ? e.message : String(e));
+        setError(errorText(e));
       });
   }, []);
   const patchStep = (index: number, patch: Partial<Step>) =>
@@ -253,7 +253,7 @@ export function WorkflowEditor({
         onSaved();
         close();
       })
-      .catch((e) => setError(e instanceof Error ? e.message : String(e)));
+      .catch((e) => setError(errorText(e)));
   };
 
   const trigger = def.trigger;

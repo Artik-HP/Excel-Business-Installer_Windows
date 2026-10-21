@@ -2,7 +2,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import type { ConnectionConfig } from "../../shared/connections.js";
-import { readTableFile, writeTableFile } from "../table/formats.js";
+import { readTableFile, writeTableFile, type WriteOptions } from "../table/formats.js";
+import { humanizeFileError } from "../errors.js";
+import { removeStaleSiblingTemps } from "../table/stale-temps.js";
 import { ConnectionStore } from "./store.js";
 import { OAuth } from "./oauth.js";
 import { ConnectionHttp, type Transport } from "./http.js";
@@ -11,6 +13,15 @@ import {
   type ProviderRegistry,
   type Requester,
 } from "./providers.js";
+/**
+ * Откуда загрузка таблицы берёт параметры записи текстового файла (разделитель, кодировка, BOM) для расширения
+ * «.csv», «.tsv» и т. п. В программе это настройки из базы рабочего потока (main спрашивает их действием
+ * `textWriteOptions`), поэтому источник обязателен: «забыть» его значило бы снова писать файл с параметрами по умолчанию.
+ * Вызывается один раз на операцию, до первой записи на диск; ошибка источника останавливает загрузку.
+ */
+export type WriteOptionsSource = (extension: string) => Promise<WriteOptions>;
+/** Без настроек: параметры библиотеки записи по умолчанию. Для тестов и проб; в программе не используется. */
+export const libraryWriteOptions: WriteOptionsSource = async () => ({});
 export class Connections {
   readonly providers: ProviderRegistry;
   readonly http: ConnectionHttp;
@@ -21,6 +32,7 @@ export class Connections {
     readonly store: ConnectionStore,
     transport: Transport,
     openBrowser: (url: string) => Promise<void>,
+    private writeOptions: WriteOptionsSource,
   ) {
     this.http = new ConnectionHttp(transport);
     this.oauth = new OAuth(this.http, openBrowser);
@@ -185,23 +197,40 @@ export class Connections {
     const result = await this.providers
       .get(config.adapter ?? config.provider)
       .download(config, resource, range, this.requester(id));
+    // Таблица пишется по настройкам программы (разделитель, кодировка, BOM), как любой другой текстовый экспорт.
+    // Настройки читаются один раз и ДО первой записи на диск: если их получить не удалось, не остаётся ни копии,
+    // ни частичного файла, а пользователь видит ошибку, а не файл с «произвольными» параметрами. XLSX и бинарные
+    // файлы настроек CSV не используют и их не запрашивают.
+    const extension = path.extname(file).toLowerCase();
+    const options =
+      Buffer.isBuffer(result) || extension === ".xlsx"
+        ? undefined
+        : await this.writeOptions(extension);
+    // Старые «…<uuid>.tmp» от прерванной записи этого же файла (src/core/table/stale-temps.ts).
+    await removeStaleSiblingTemps(file);
     const temp = file + "." + randomUUID() + ".tmp";
-    // Keep an existing destination before replacing it; incoming data never overwrites a source silently.
-    const existed = await fs.stat(file).catch(() => null);
-    if (existed)
-      await fs.copyFile(
-        file,
-        file + ".before-sync-" + Date.now() + ".bak",
-        fs.constants.COPYFILE_EXCL,
-      );
-    if (Buffer.isBuffer(result)) {
-      try {
-        await fs.writeFile(temp, result, { flag: "wx" });
-        await fs.rename(temp, file);
-      } finally {
-        await fs.rm(temp, { force: true });
-      }
-    } else await writeTableFile(file, result.headers, result.rows);
+    try {
+      // Keep an existing destination before replacing it; incoming data never overwrites a source silently.
+      const existed = await fs.stat(file).catch(() => null);
+      if (existed)
+        await fs.copyFile(
+          file,
+          file + ".before-sync-" + Date.now() + ".bak",
+          fs.constants.COPYFILE_EXCL,
+        );
+      if (Buffer.isBuffer(result)) {
+        try {
+          await fs.writeFile(temp, result, { flag: "wx" });
+          await fs.rename(temp, file);
+        } finally {
+          await fs.rm(temp, { force: true });
+        }
+      } else await writeTableFile(file, result.headers, result.rows, options);
+    } catch (e) {
+      // Занятый другой программой, отсутствующий или недоступный файл: понятный текст вместо «EBUSY: …» с путями.
+      const message = e instanceof Error ? e.message : String(e);
+      throw new Error(humanizeFileError(message) ?? message);
+    }
     return {
       fileName: path.basename(file),
       rows: Buffer.isBuffer(result) ? null : result.rows.length,

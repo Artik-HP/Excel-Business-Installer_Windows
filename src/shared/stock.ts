@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { id, qty, amount, dayString } from "./primitives.js";
+import { RESERVATIONS_LIST_MAX, RESERVATIONS_PAGE } from "./limits.js";
 
 // Остатки с резервами, движения, дополнительные поставщики товара и история цен.
 const movementKinds = [
@@ -21,6 +22,13 @@ export const stockActions = {
     status: z
       .enum(["active", "released", "fulfilled", "all"])
       .default("active"),
+    /** Самые новые резервы; список растёт кнопкой «Показать ещё» до RESERVATIONS_LIST_MAX. */
+    limit: z
+      .number()
+      .int()
+      .min(1)
+      .max(RESERVATIONS_LIST_MAX)
+      .default(RESERVATIONS_PAGE),
   }),
   /** Идемпотентно: повтор с тем же id и теми же данными возвращает уже созданный резерв. */
   reservationCreate: z.object({

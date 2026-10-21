@@ -7,7 +7,7 @@ import type {
 } from "../shared/auth";
 import { roles, type Role } from "../shared/permissions";
 import type { Key } from "./i18n";
-import { Field, Modal, Table, useUI } from "./ui";
+import { Field, Modal, Table, useUI, errorText, localizedMessage } from "./ui";
 
 // Вход по PIN, управление пользователями и автоблокировка. Экран входа показывается вместо программы,
 // поэтому он не использует контекст интерфейса (данных до входа нет).
@@ -17,7 +17,7 @@ const fill = (text: string, params: Record<string, string | number>) =>
   );
 /** Ошибка из main приходит с технической приставкой Electron: оставляем только текст. */
 export const cleanError = (e: unknown) =>
-  (e instanceof Error ? e.message : String(e)).replace(
+  (errorText(e)).replace(
     /^Error invoking remote method '[^']+': (Error: )?/,
     "",
   );
@@ -56,7 +56,7 @@ export function LoginScreen({
               ? fill(t("auWait"), { n: r.waitSeconds })
               : r.message === "Неверное имя или PIN"
                 ? t("auWrong")
-                : r.message,
+                : localizedMessage(r.message),
           );
         }
       } else {

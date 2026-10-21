@@ -48,7 +48,15 @@ export class ConnectionHttp {
       return response;
     }
   }
-  async bytes(response: Response, max = 8 * 1024 * 1024): Promise<Buffer> {
+  /**
+   * Тело ответа целиком в памяти, но не больше `max` байт. Превышение — ошибка с понятным текстом (`tooLarge` называет
+   * предел и что делать), а не молчаливая обрезка: тело при этом не дочитывается до конца.
+   */
+  async bytes(
+    response: Response,
+    max = 8 * 1024 * 1024,
+    tooLarge = "Ответ сервиса превышает допустимый размер",
+  ): Promise<Buffer> {
     if (!response.ok) {
       await response.body?.cancel();
       throw new ApiError(
@@ -64,7 +72,7 @@ export class ConnectionHttp {
     }
     if (Number(response.headers.get("content-length")) > max) {
       await response.body?.cancel();
-      throw new Error("Ответ сервиса превышает допустимый размер");
+      throw new Error(tooLarge);
     }
     const reader = response.body?.getReader();
     if (!reader) return Buffer.alloc(0);
@@ -75,8 +83,7 @@ export class ConnectionHttp {
         const { done, value } = await reader.read();
         if (done) break;
         total += value.length;
-        if (total > max)
-          throw new Error("Ответ сервиса превышает допустимый размер");
+        if (total > max) throw new Error(tooLarge);
         chunks.push(Buffer.from(value));
       }
     } finally {

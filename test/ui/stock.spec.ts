@@ -3,6 +3,7 @@ import {
   expect,
   _electron,
   type ElectronApplication,
+  type Locator,
   type Page,
 } from "@playwright/test";
 import fs from "node:fs";
@@ -65,7 +66,7 @@ test("batches: receipt form records unique serials and shows expiry and history"
     .getByLabel("Серийные номера (через запятую)", { exact: true })
     .fill("UI-001,UI-002");
   await form.getByLabel("Годен до", { exact: true }).fill("2099-12-31");
-  await form.getByRole("button", { name: "Провести", exact: true }).click();
+  await clickAfterScroll(form.getByRole("button", { name: "Провести", exact: true }));
   await confirmDialog();
   await expect(form).not.toBeVisible();
   const panel = page
@@ -132,6 +133,20 @@ const call = <T>(action: string, input: unknown) =>
     action,
     input,
   ] as const);
+/**
+ * Нажатие кнопки в окне, которое после раскрытия «Партии и серийные номера» выше экрана: сначала прокрутка к кнопке и два кадра покоя,
+ * потом нажатие. Если нажатие совпадает с прокруткой, которую Playwright делает сам, события мыши иногда не доходят до страницы
+ * (проход 2, 19.10.2026: около 3 % запусков, страница не получала ни mousedown, ни click; 400 запусков с предварительной
+ * прокруткой — без сбоев; разбор — audit-evidence/20261019-pass2-remediation/PROGRESS.md).
+ */
+async function clickAfterScroll(button: Locator) {
+  await button.scrollIntoViewIfNeeded();
+  await expect(button).toBeInViewport();
+  await page.evaluate(
+    () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
+  );
+  await button.click();
+}
 const confirmDialog = () =>
   page
     .getByRole("dialog", { name: "Подтверждение" })

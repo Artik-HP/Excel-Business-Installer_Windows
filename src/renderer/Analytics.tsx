@@ -174,7 +174,7 @@ function AbcTab() {
         <>
           <div className="dashboard-grid equal">
             <section className="panel" aria-label={t("anPareto")}>
-              <h3>{t("anPareto")}</h3>
+              <h2>{t("anPareto")}</h2>
               <ParetoChart
                 label={t("anPareto")}
                 aShare={a}
@@ -187,7 +187,7 @@ function AbcTab() {
               />
             </section>
             <section className="panel" aria-label={t("anMatrix")}>
-              <h3>{t("anMatrix")}</h3>
+              <h2>{t("anMatrix")}</h2>
               <Table
                 headers={["", "X", "Y", "Z", "—"]}
                 rows={(["A", "B", "C"] as const).map((c) => [
@@ -423,7 +423,7 @@ function FinanceTab() {
     <>
       <div className="dashboard-grid equal">
         <section className="panel" aria-label={t("anStockByCategory")}>
-          <h3>{t("anStockByCategory")}</h3>
+          <h2>{t("anStockByCategory")}</h2>
           {f.stockByCategory.length ? (
             <PieChart
               label={t("anStockByCategory")}
@@ -439,7 +439,7 @@ function FinanceTab() {
           )}
         </section>
         <section className="panel" aria-label={t("anStockByStore")}>
-          <h3>{t("anStockByStore")}</h3>
+          <h2>{t("anStockByStore")}</h2>
           {f.stockByStore.length ? (
             <BarChart
               horizontal
@@ -456,7 +456,7 @@ function FinanceTab() {
         </section>
       </div>
       <section className="panel no-padding">
-        <h3 className="pad">{t("anProfitByCategory")}</h3>
+        <h2 className="pad">{t("anProfitByCategory")}</h2>
         {f.profitByCategory.length ? (
           <Table
             headers={[
@@ -479,7 +479,7 @@ function FinanceTab() {
         )}
       </section>
       <section className="panel no-padding">
-        <h3 className="pad">{t("anPriceMoves")}</h3>
+        <h2 className="pad">{t("anPriceMoves")}</h2>
         {f.priceMoves.length ? (
           <Table
             headers={[
@@ -504,7 +504,7 @@ function FinanceTab() {
         )}
       </section>
       <section className="panel no-padding">
-        <h3 className="pad">{t("anPurchasesPlan")}</h3>
+        <h2 className="pad">{t("anPurchasesPlan")}</h2>
         {f.purchases.length ? (
           <Table
             headers={[

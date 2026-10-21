@@ -3,7 +3,7 @@ import {
   compileSafeRegex,
   hasNestedQuantifier,
   MATCH_TIMEOUT_MS,
-  MAX_INPUT_LENGTH,
+  GUARDED_INPUT_LENGTH,
   safeExec,
   safeReplace,
   safeTest,
@@ -88,9 +88,44 @@ describe("Time-bounded execution of risky patterns", () => {
     expect(Date.now() - started).toBeLessThan(500);
   });
 
-  it("replacement leaves a cell longer than the match limit untouched", () => {
-    const long = "a".repeat(MAX_INPUT_LENGTH + 1);
-    expect(safeReplace(compileSafeRegex("a", "giu"), long, "b")).toBe(long);
+  // Проход 2, 19.10.2026: раньше значение обрезалось до 2 000 символов, и совпадение дальше не находилось (а замена
+  // пропускала ячейку), при том что ячейка вмещает до 10 000. Теперь проверяется всё значение, а дорогой разбор
+  // длинной ячейки останавливается таймером (ошибка «слишком долго»), а не теряет текст.
+  it("replacement works on a cell of any length, not only on its first 2000 characters", () => {
+    const long = "a".repeat(GUARDED_INPUT_LENGTH + 1);
+    expect(safeReplace(compileSafeRegex("a", "giu"), long, "b")).toBe("b".repeat(GUARDED_INPUT_LENGTH + 1));
+    const tail = "слово ".repeat(1500) + "гарантия";
+    expect(safeReplace(compileSafeRegex("гарантия$", "giu"), tail, "ГАРАНТИЯ").endsWith("ГАРАНТИЯ")).toBe(true);
+  });
+
+  it.each([1500, 2000, 2001, 3000, 10000])("finds a match at the very end of a %i-character cell", (length) => {
+    const tail = " гарантия";
+    const cell = "слово ".repeat(Math.ceil(length / 6)).slice(0, length - tail.length) + tail;
+    expect(cell.length).toBe(length);
+    // (граница слова \b в JavaScript знает только латиницу, поэтому для кириллицы — просмотр назад/вперёд по \p{L})
+    for (const pattern of ["гарантия$", "гарантия", "(?<!\\p{L})гарантия(?!\\p{L})"]) {
+      const re = compileSafeRegex(pattern);
+      expect(safeTest(re, cell), pattern).toBe(true);
+      expect(safeExec(re, cell)?.[0], pattern).toBe("гарантия");
+    }
+    // отсутствие совпадения тоже определяется по всему значению
+    expect(safeTest(compileSafeRegex("отсутствует$"), cell)).toBe(false);
+  });
+
+  it("an expensive pattern on a long cell stops with the 'too long' error instead of hanging or cutting the text", () => {
+    const cell = "a".repeat(10000);
+    const started = Date.now();
+    expect(() => safeTest(compileSafeRegex("a*a*a*b"), cell)).toThrow("слишком долго");
+    // даже «простой» шаблон без групп на длинной строке идёт под таймером: .*x — квадратичный перебор
+    let outcome = "";
+    try {
+      safeTest(compileSafeRegex(".*x"), cell);
+      outcome = "finished";
+    } catch (e) {
+      outcome = (e as Error).message;
+    }
+    expect(["finished", "Регулярное выражение выполняется слишком долго: упростите шаблон"]).toContain(outcome);
+    expect(Date.now() - started).toBeLessThan(MATCH_TIMEOUT_MS * 4 + 1500);
   });
 });
 

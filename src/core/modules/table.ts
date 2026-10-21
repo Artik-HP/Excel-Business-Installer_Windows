@@ -10,6 +10,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { utils, write } from "xlsx";
 import { nativeRows, rememberCellValues, carryCellValues, sheetFromRows } from "../table/cell-values.js";
+import { removeStaleSiblingTemps } from "../table/stale-temps.js";
 
 // Инструменты данных открытой таблицы: очистка с предпросмотром, проверки, удаление строк, undo/redo.
 // Рабочая копия живёт в памяти; исходный файл не изменяется.
@@ -123,6 +124,8 @@ export const tableHandlers: Handlers = {
     if (extension !== ".xlsx" && extension !== ".ods") throw new Error("Для всей книги выберите XLSX или ODS");
     const book = utils.book_new();
     for (const sheet of entry.sheets) utils.book_append_sheet(book, sheetFromRows(sheet.headers, nativeRows(sheet)), sheet.name);
+    // Старые «…<uuid>.tmp» от прерванной записи этого же файла (src/core/table/stale-temps.ts).
+    await removeStaleSiblingTemps(ctx.file);
     const temp = `${ctx.file}.${randomUUID()}.tmp`;
     try { await fs.writeFile(temp, write(book, { type: "buffer", bookType: extension === ".ods" ? "ods" : "xlsx" })); await fs.rename(temp, ctx.file); }
     finally { await fs.rm(temp, { force: true }); }

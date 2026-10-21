@@ -11,12 +11,12 @@ import {
   type WebhookConfig,
 } from "../shared/integrations";
 import type { Key } from "./i18n";
-import { Field, Table, useUI } from "./ui";
+import { Field, Table, useUI, errorText, localizedMessage } from "./ui";
 import { ConnectionsPanel } from "./Connections";
 
 // Раздел «Интеграции»: необязательные внешние сервисы. Токен принимается один раз и сразу
 // шифруется в main; обратно в окно он не приходит, поэтому поле всегда пустое.
-const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
+const message = (e: unknown) => (errorText(e));
 const levels: NotifyLevel[] = ["info", "warn", "error"];
 
 export function IntegrationsPage() {
@@ -295,7 +295,7 @@ function IntegrationCard({
           onClick={() =>
             void act<SendResult>("integrationTest", { id: info.id })
               .then((r) => {
-                setStatus({ ok: r.ok, text: r.message });
+                setStatus({ ok: r.ok, text: localizedMessage(r.message) });
                 reload();
               })
               .catch(fail)
@@ -315,7 +315,7 @@ function IntegrationCard({
       {info.lastTest && !status && (
         <p className="footnote">
           {t("igLastTest")}: {new Date(info.lastTest.at).toLocaleString()} —{" "}
-          {info.lastTest.message}
+          {localizedMessage(info.lastTest.message)}
         </p>
       )}
       <p className="footnote">

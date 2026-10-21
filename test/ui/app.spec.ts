@@ -11,6 +11,7 @@ import path from "node:path";
 import ExcelJS from "exceljs";
 import { randomUUID } from "node:crypto";
 import type { Snapshot } from "../../src/shared/contracts";
+import { docScreenshot } from "./doc-screenshot";
 let app: ElectronApplication;
 let page: Page;
 let dir: string;
@@ -121,7 +122,7 @@ test("navigation, empty states, themes, Ukrainian and independent demo", async (
   ).toBeVisible();
   await expect(page.locator(".busy")).not.toBeVisible();
   await page.screenshot({
-    path: "docs/screenshots/demo-dark.png",
+    path: docScreenshot("docs/screenshots/demo-dark.png"),
     fullPage: false,
   });
   await nav("Настройки");
@@ -246,7 +247,7 @@ test("shop acceptance: preview 500 products, receipt, sale, return, export and r
     .toBe(1);
   await nav("Главная");
   await page.screenshot({
-    path: "docs/screenshots/acceptance.png",
+    path: docScreenshot("docs/screenshots/acceptance.png"),
     fullPage: true,
   });
 });
@@ -326,6 +327,9 @@ test("network transfer, error feedback and IPC boundary", async () => {
   await expect(dlg).toBeVisible();
   await dlg.getByRole("button", { name: "Отмена" }).click();
   await expect(page.getByRole("alert")).toContainText("уже существует");
+  // текст ошибки приходит без технической приставки Electron («Error invoking remote method …»)
+  await expect(page.getByRole("alert")).toContainText("Ошибка: Артикул (SKU) уже существует");
+  await expect(page.getByRole("alert")).not.toContainText("Error invoking");
 });
 test("persistence after relaunch and 125% rendering at 1024px", async () => {
   await entity("Магазины", "Сохранённая точка");
@@ -358,7 +362,7 @@ test("persistence after relaunch and 125% rendering at 1024px", async () => {
     w.setSize(1024, 768);
     w.webContents.setZoomFactor(1.25);
   });
-  await page.screenshot({ path: "docs/screenshots/scaling.png" });
+  await page.screenshot({ path: docScreenshot("docs/screenshots/scaling.png") });
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -639,6 +643,54 @@ test("Ctrl+F and Ctrl+R work on the Russian and Ukrainian keyboard layouts", asy
   await page.locator("h1").click();
   await real("а", "KeyF", 70);
   await expect(search).toBeFocused();
+});
+
+// Проход 3, 20.10.2026 (F119/U1): горячие клавиши разделов и F5 — настоящими (доверенными) событиями ввода.
+test("Ctrl+1…Ctrl+9 open sections in menu order on any layout, F5 refreshes, modal windows are not interrupted", async () => {
+  const client = await page.context().newCDPSession(page);
+  const key = async (key: string, code: string, vk: number, modifiers = 2) => {
+    for (const type of ["keyDown", "keyUp"] as const)
+      await client.send("Input.dispatchKeyEvent", { type, modifiers, key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
+  };
+  const menu = await page.locator("nav button").evaluateAll((els) => els.map((e) => (e.textContent ?? "").trim()).filter(Boolean));
+  expect(menu.slice(0, 3)).toEqual(["Главная", "Товары", "Склады и остатки"]);
+  await page.locator("h1").click();
+  await key("2", "Digit2", 50);
+  await expect(page.getByRole("heading", { name: "Товары", exact: true }).first()).toBeVisible();
+  await key("3", "Digit3", 51);
+  await expect(page.getByRole("heading", { name: "Склады и остатки", exact: true }).first()).toBeVisible();
+  // цифровая клавиатура и девятый раздел
+  await key("9", "Numpad9", 105);
+  await expect(page.getByRole("heading", { name: menu[8], exact: true }).first()).toBeVisible();
+  await key("1", "Digit1", 49);
+  await expect(page.getByRole("heading", { name: "Главная", exact: true }).first()).toBeVisible();
+  // с Shift сочетание не срабатывает (Ctrl+Shift — другие действия)
+  await key("@", "Digit2", 50, 2 | 8);
+  await expect(page.getByRole("heading", { name: "Главная", exact: true }).first()).toBeVisible();
+  // F5 перечитывает данные: снимок запрашивается заново, а окно не перезагружается
+  const before = await page.evaluate(() => performance.getEntriesByType("navigation").length);
+  await app.evaluate(({ ipcMain }) => {
+    const original = (ipcMain as unknown as { _invokeHandlers: Map<string, (...a: unknown[]) => unknown> })._invokeHandlers.get("storeflow:call")!;
+    (globalThis as unknown as { __snapshots: number }).__snapshots = 0;
+    ipcMain.removeHandler("storeflow:call");
+    ipcMain.handle("storeflow:call", (event, action: string, input: unknown) => {
+      if (action === "snapshot") (globalThis as unknown as { __snapshots: number }).__snapshots++;
+      return original(event, action, input);
+    });
+  });
+  await key("F5", "F5", 116, 0);
+  await expect.poll(() => app.evaluate(() => (globalThis as unknown as { __snapshots: number }).__snapshots)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => performance.getEntriesByType("navigation").length)).toBe(before);
+  // в открытом окне (форма товара) сочетания не переключают раздел
+  await key("2", "Digit2", 50);
+  await page.getByRole("button", { name: "Добавить товар" }).click();
+  await key("3", "Digit3", 51);
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Товары", exact: true }).first()).toBeVisible();
+  await page.getByRole("dialog").getByRole("button", { name: "Отмена" }).click();
+  // подсказка о сочетаниях — в «Настройках»
+  await nav("Настройки");
+  await expect(page.getByText(/Горячие клавиши: Ctrl\+1…Ctrl\+9/)).toBeVisible();
 });
 
 test("opens a windows-1251 CSV, shows format info, re-reads with another encoding and imports", async () => {

@@ -66,6 +66,10 @@ function remotePath(value: string) {
 }
 /** Сколько страниц каталога OneDrive читается за один просмотр (по 100 записей). */
 export const GRAPH_MAX_PAGES = 20;
+/** Самый большой файл OneDrive, который программа скачивает и загружает: он читается в память целиком. */
+export const ONEDRIVE_MAX_BYTES = 200 * 1024 * 1024;
+const ONEDRIVE_TOO_LARGE =
+  "Файл на OneDrive больше 200 МБ: такие файлы программа не скачивает. Скачайте его вручную или уменьшите размер";
 /** Ссылка на следующую страницу несёт токен доступа, поэтому ведёт только на graph.microsoft.com по https. */
 function nextGraphLink(value: unknown): string | null {
   if (value === undefined || value === null || value === "") return null;
@@ -196,7 +200,8 @@ export function createProviders(http: ConnectionHttp, sessions?: SessionStore): 
       const res = await request(
         `https://graph.microsoft.com/v1.0/me/drive/root:/${remotePath(resource)}:/content`,
       );
-      if (res.status !== 302) return http.bytes(res, 200 * 1024 * 1024);
+      if (res.status !== 302)
+        return http.bytes(res, ONEDRIVE_MAX_BYTES, ONEDRIVE_TOO_LARGE);
       const location = res.headers.get("location");
       await res.body?.cancel();
       if (!location) throw new Error("OneDrive не вернул ссылку загрузки");
@@ -216,11 +221,15 @@ export function createProviders(http: ConnectionHttp, sessions?: SessionStore): 
       )
         throw new Error("OneDrive вернул недоверенный адрес загрузки");
       // Preauthenticated link MUST be fetched without the Graph bearer token.
-      return http.bytes(await http.response(url.href), 200 * 1024 * 1024);
+      return http.bytes(
+        await http.response(url.href),
+        ONEDRIVE_MAX_BYTES,
+        ONEDRIVE_TOO_LARGE,
+      );
     },
     async upload(config, resource, _range, data, request) {
       if (!Buffer.isBuffer(data)) throw new Error("Для OneDrive нужен файл");
-      if (data.length > 200 * 1024 * 1024)
+      if (data.length > ONEDRIVE_MAX_BYTES)
         throw new Error("Загрузка OneDrive: лимит 200 МБ");
       if(data.length > 4 * 1024 * 1024) return graphUpload(http, request, config, remotePath(resource), data, sessions);
       await http.bytes(

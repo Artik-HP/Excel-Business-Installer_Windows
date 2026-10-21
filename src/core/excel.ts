@@ -17,6 +17,7 @@ import { normalizeHeader, scaled, mulDiv } from "./numbers.js";
 import { Ledger, fingerprint } from "./ledger.js";
 import { cellText, dateFormatFor, nativeRows, type NativeCell } from "./table/cell-values.js";
 import { parseDecimalSetting, resolveDecimal, type DecimalSetting } from "./table/csv.js";
+import { removeStaleSiblingTemps } from "./table/stale-temps.js";
 import {
   readTableFile,
   writeTableFile,
@@ -501,8 +502,15 @@ export class ExcelEngine {
    * TSV всегда разделён табуляцией.
    */
   textWriteOptions(file: string) {
+    return this.textWriteOptionsFor(path.extname(file));
+  }
+  /**
+   * То же по одному расширению («.csv», «.tsv»): так main просит параметры для файла, который пишет сам
+   * (загрузка из облака). Правило для TSV и десятичного знака — одно и то же для всех текстовых выгрузок.
+   */
+  textWriteOptionsFor(extension: string) {
     const options = { ...this.writeDefaults };
-    const tsv = path.extname(file).toLowerCase() === ".tsv";
+    const tsv = extension.toLowerCase() === ".tsv";
     if (tsv) delete options.delimiter;
     options.decimal = resolveDecimal(
       this.decimalSetting,
@@ -541,6 +549,8 @@ export class ExcelEngine {
       c.width = 24;
     });
     // Strings stay strings in XLSX; no untrusted cell is converted to a formula.
+    // Старые «…<uuid>.tmp» от прерванной записи этого же файла (src/core/table/stale-temps.ts).
+    await removeStaleSiblingTemps(file);
     const temp = file + "." + randomUUID() + ".tmp";
     try {
       await book.xlsx.writeFile(temp);

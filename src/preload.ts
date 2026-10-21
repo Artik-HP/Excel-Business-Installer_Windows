@@ -1,11 +1,20 @@
 import { contextBridge, ipcRenderer, webUtils } from "electron";
 import type { Action, Progress } from "./shared/contracts.js";
 import type { AutomationEvent } from "./shared/workflow.js";
+import { stripIpcErrorPrefix } from "./shared/ipc-error.js";
 contextBridge.exposeInMainWorld(
   "storeflow",
   Object.freeze({
-    call: (action: Action, input: unknown = {}) =>
-      ipcRenderer.invoke("storeflow:call", action, input),
+    // Ошибка действия приходит с технической приставкой Electron; окно получает только текст ошибки.
+    call: async (action: Action, input: unknown = {}) => {
+      try {
+        return await ipcRenderer.invoke("storeflow:call", action, input);
+      } catch (e) {
+        throw new Error(
+          stripIpcErrorPrefix(e instanceof Error ? e.message : String(e)),
+        );
+      }
+    },
     // Путь перетащенного файла (Electron не отдаёт File.path). Main проверяет его перед чтением.
     pathForFile: (file: File) => webUtils.getPathForFile(file),
     onProgress: (callback: (progress: Progress) => void) => {

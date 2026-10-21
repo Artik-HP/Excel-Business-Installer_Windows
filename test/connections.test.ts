@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { Connections } from "../src/core/connections";
+import { Connections, libraryWriteOptions } from "../src/core/connections";
 import { ConnectionStore } from "../src/core/connections/store";
 import { ConnectionHttp } from "../src/core/connections/http";
 import { OAuth } from "../src/core/connections/oauth";
@@ -26,6 +26,7 @@ it("loads a registered CRM adapter without changing the connection schema or ren
       return json({ items: [{ item_no: "008", label: "Coffee" }] });
     },
     async () => {},
+    libraryWriteOptions,
   );
   cx.providers.register({
     id: "crm-stock",
@@ -156,6 +157,7 @@ it("coalesces OAuth refreshes and downloads actual Sheets values through the pro
       });
     },
     async () => {},
+    libraryWriteOptions,
   );
   await Promise.all([
     connections.download(
@@ -202,6 +204,7 @@ it("does not send Graph bearer tokens to preauthenticated OneDrive download link
       return new Response("file-content");
     },
     async () => {},
+    libraryWriteOptions,
   );
   const target = path.join(dir, "download.xlsx");
   await connections.download(id, "Folder/file.xlsx", "", target);

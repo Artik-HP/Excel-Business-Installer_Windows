@@ -194,6 +194,43 @@ describe("Secret storage", () => {
       true,
     );
   });
+  it("does not wipe the other services when the settings file cannot be read for a moment", () => {
+    const { store } = setup();
+    store.save("telegram", true, telegram("42"));
+    store.setSecret("telegram", TOKEN);
+    store.save("webhook", true, webhook("https://example.com/h"));
+    store.setSecret("webhook", "Bearer abc");
+    // антивирус или синхронизация держат файл: чтение отказывает, хотя файл цел
+    const busy = Object.assign(new Error("EBUSY: resource busy or locked"), { code: "EBUSY" });
+    const spy = vi.spyOn(fs, "readFileSync").mockImplementationOnce(() => {
+      throw busy;
+    });
+    try {
+      expect(() =>
+        store.save("llm", true, { baseUrl: "https://api.example.com/v1", model: "m" }),
+      ).toThrow(/настройки интеграций/);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(store.get("telegram")).toMatchObject({ enabled: true, secret: true });
+    expect(store.secret("telegram")).toBe(TOKEN);
+    expect(store.secret("webhook")).toBe("Bearer abc");
+    expect(store.get("llm").enabled).toBe(false);
+  });
+  it("mirroring never rejects, even when the settings file cannot be read (main calls it without awaiting)", async () => {
+    const { store, integrations } = setup();
+    store.save("telegram", true, telegram("42", true, "info"));
+    const spy = vi.spyOn(fs, "readFileSync").mockImplementation(() => {
+      throw Object.assign(new Error("EPERM"), { code: "EPERM" });
+    });
+    try {
+      await expect(
+        integrations.mirror({ level: "error", title: "t", body: "b" }),
+      ).resolves.toBeUndefined();
+    } finally {
+      spy.mockRestore();
+    }
+  });
   it("writes atomically without leaving temporary files", () => {
     const { file, integrations } = setup();
     integrations.save("telegram", true, telegram("5"));

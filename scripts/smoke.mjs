@@ -25,6 +25,7 @@ const code = await new Promise((resolve, reject) => {
 });
 if (code !== 0) throw new Error("EXE exit " + code + " " + output);
 let result;
+let resultDir;
 for (let i = 0; i < 100; i++) {
   const dirs = fs
     .readdirSync(os.tmpdir())
@@ -33,18 +34,40 @@ for (let i = 0; i < 100; i++) {
     const file = path.join(os.tmpdir(), dir, "smoke.json");
     if (fs.existsSync(file)) {
       const candidate = JSON.parse(fs.readFileSync(file, "utf8"));
-      if (candidate.runId === runId) result = candidate;
+      if (candidate.runId === runId) {
+        result = candidate;
+        resultDir = path.join(os.tmpdir(), dir);
+      }
     }
   }
   if (result) break;
   await new Promise((resolve) => setTimeout(resolve, 200));
 }
 if (!result?.ok) throw new Error("Нет подтверждения запуска: " + output);
-console.log(JSON.stringify({ exe, ...result }, null, 2));
-fs.mkdirSync("docs/screenshots", { recursive: true });
-fs.copyFileSync(
-  result.screenshot,
-  "docs/screenshots/packaged-" +
+// Снимок — иллюстрация документации (отслеживаемый файл): он обновляется только по запросу
+// (STOREFLOW_UPDATE_SCREENSHOTS=1), иначе кладётся в test-results/screenshots, чтобы проверка не меняла рабочее дерево.
+const shotDir =
+  process.env.STOREFLOW_UPDATE_SCREENSHOTS === "1"
+    ? "docs/screenshots"
+    : path.join("test-results", "screenshots");
+fs.mkdirSync(shotDir, { recursive: true });
+const shot = path.join(
+  shotDir,
+  "packaged-" +
     (path.basename(exe).includes("Portable") ? "portable" : "installed") +
     ".png",
 );
+fs.copyFileSync(result.screenshot, shot);
+console.log(JSON.stringify({ exe, ...result, screenshot: shot }, null, 2));
+removeSmokeProfile(resultDir);
+
+// Временный профиль запуска (`--smoke` создаёт его сам: база, кэш Chromium, снимок) после копирования снимка не нужен;
+// без уборки каждый запуск оставлял в %TEMP% папку storeflow-smoke-* в ~8 МБ. Удаляется только папка, чей smoke.json
+// несёт runId этого запуска. Неудачная уборка проверку не валит: дочерние процессы Chromium могут ещё держать файлы.
+function removeSmokeProfile(dir) {
+  try {
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+  } catch (error) {
+    console.warn("Не удалось убрать временную папку " + dir + ": " + error.message);
+  }
+}

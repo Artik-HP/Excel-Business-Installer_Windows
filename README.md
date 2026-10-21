@@ -112,6 +112,10 @@ npm run test:load
 npm run build:win
 ```
 
+Снимки экрана из UI-тестов и `scripts/smoke.mjs` по умолчанию сохраняются в `test-results/screenshots/` и не меняют
+рабочее дерево. Чтобы обновить иллюстрации документации (`docs/screenshots/` и др.), задайте
+`$env:STOREFLOW_UPDATE_SCREENSHOTS = "1"` перед `npm run test:ui`.
+
 Проверка собранных установщиков одной командой — `scripts/verify-release.ps1` (см.
 [BUILD_WINDOWS.md](docs/BUILD_WINDOWS.md)). На Windows 11 с «Управлением приложениями» собирайте и
 запускайте файлы из каталога на системном диске, а не из папки проекта на другом диске.

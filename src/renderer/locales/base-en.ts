@@ -142,6 +142,7 @@ export const baseEn = {
   next: "Next",
   previous: "Back",
   language: "Language",
+  hotkeysHint: "Shortcuts: Ctrl+1…Ctrl+9 — sections in menu order, Ctrl+F — search in the section, Ctrl+R or F5 — refresh data.",
   theme: "Theme",
   light: "Light",
   dark: "Dark",

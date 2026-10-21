@@ -9,8 +9,9 @@ import type {
   WorkflowDef,
   WorkflowRow,
 } from "../shared/workflow";
+import { HISTORY_LIST } from "../shared/limits";
 import type { Key } from "./i18n";
-import { Modal, Table, useUI } from "./ui";
+import { Modal, MoreRows, Table, useUI, errorText, localizedMessage } from "./ui";
 import { WorkflowEditor } from "./WorkflowEditor";
 
 // Раздел «Автоматизация»: сценарии, очередь и история запусков, подтверждения и уведомления.
@@ -21,7 +22,7 @@ const fill = (text: string, params: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (whole, key: string) =>
     Object.hasOwn(params, key) ? String(params[key]) : whole,
   );
-const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
+const message = (e: unknown) => (errorText(e));
 /** Куда вкладки сообщают, что список не загрузился: пустой список и сбой чтения — разные вещи. */
 const LoadErrorContext = createContext<(error: string) => void>(() => {});
 
@@ -418,10 +419,12 @@ const duration = (run: RunSummary, seconds: string) => {
 function Runs() {
   const { t, act, busy, automationChanged } = useUI();
   const [filter, setFilter] = useState<"" | "active" | "failed">("");
+  // История отдаёт самые новые запуски не больше `limit`; «ровно столько, сколько запрошено» значит «возможно, есть ещё».
+  const [limit, setLimit] = useState<number>(HISTORY_LIST.workflowRuns.page);
   const runs = useLive<RunSummary[]>(
     "workflowRuns",
-    { status: filter || undefined, limit: 100 },
-    [filter],
+    { status: filter || undefined, limit },
+    [filter, limit],
   );
   const [detail, setDetail] = useState<RunDetail | null>(null);
   const [error, setError] = useState("");
@@ -439,7 +442,10 @@ function Runs() {
           <select
             aria-label={t("wfFilter")}
             value={filter}
-            onChange={(e) => setFilter(e.target.value as typeof filter)}
+            onChange={(e) => {
+              setFilter(e.target.value as typeof filter);
+              setLimit(HISTORY_LIST.workflowRuns.page);
+            }}
           >
             <option value="">{t("wfFilterAll")}</option>
             <option value="active">{t("wfFilterActive")}</option>
@@ -496,6 +502,19 @@ function Runs() {
           ])}
         />
       )}
+      <MoreRows
+        shown={runs?.length ?? 0}
+        limit={limit}
+        max={HISTORY_LIST.workflowRuns.max}
+        onMore={() =>
+          setLimit((n) =>
+            Math.min(
+              n + HISTORY_LIST.workflowRuns.page,
+              HISTORY_LIST.workflowRuns.max,
+            ),
+          )
+        }
+      />
       {detail && (
         <Modal title={detail.name} close={() => setDetail(null)}>
           <p>
@@ -506,7 +525,7 @@ function Runs() {
           </p>
           {detail.error && (
             <p className="error-text" role="alert">
-              {detail.error}
+              {localizedMessage(detail.error)}
             </p>
           )}
           <Table
@@ -547,7 +566,7 @@ function Approvals() {
   const { t, act, busy, confirm, automationChanged } = useUI();
   const runs = useLive<RunSummary[]>("workflowRuns", {
     status: "awaiting",
-    limit: 100,
+    limit: HISTORY_LIST.workflowRuns.page,
   });
   const [error, setError] = useState("");
   const fail = (e: unknown) => setError(message(e));
@@ -613,6 +632,7 @@ function Approvals() {
           </div>
         </article>
       ))}
+      <MoreRows shown={runs.length} limit={HISTORY_LIST.workflowRuns.page} />
     </section>
   );
 }

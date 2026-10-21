@@ -7,8 +7,14 @@ import type {
   ReservationRow,
 } from "../shared/stock";
 import { scaled } from "../core/numbers";
+import {
+  HISTORY_LIST,
+  MOVEMENT_ROWS_LIMIT,
+  RESERVATIONS_LIST_MAX,
+  RESERVATIONS_PAGE,
+} from "../shared/limits";
 import type { Key } from "./i18n";
-import { Field, Modal, Table, useUI } from "./ui";
+import { Field, Modal, MoreRows, Table, useUI, errorText } from "./ui";
 
 // Резервы, история движений, поставщики товара и история цен (этап 4).
 // Ошибки действий показывает общий баннер приложения; здесь их только гасим.
@@ -91,14 +97,18 @@ export function ReservationsPanel() {
   const { t, act, busy, confirm, data, quantity } = useUI();
   const [rows, setRows] = useState<ReservationRow[]>([]);
   const [all, setAll] = useState(false);
+  // Список отдаёт самые новые резервы не больше `limit`: старые действующие резервы не должны пропадать молча,
+  // иначе их нельзя снять. Итога у списка нет — «ровно столько, сколько запрошено» значит «возможно, есть ещё».
+  const [limit, setLimit] = useState(RESERVATIONS_PAGE);
   useEffect(() => {
     void act<ReservationRow[]>("reservations", {
       status: all ? "all" : "active",
+      limit,
     })
       .then(setRows)
       .catch(swallow);
     // act пересоздаётся при каждом рендере приложения, поэтому следим за данными, а не за ним.
-  }, [data, all]);
+  }, [data, all, limit]);
   return (
     <section className="panel" aria-label={t("reservations")}>
       <div className="panel-heading">
@@ -107,7 +117,10 @@ export function ReservationsPanel() {
           <input
             type="checkbox"
             checked={all}
-            onChange={(e) => setAll(e.target.checked)}
+            onChange={(e) => {
+              setAll(e.target.checked);
+              setLimit(RESERVATIONS_PAGE);
+            }}
           />
           {t("stShowReleased")}
         </label>
@@ -170,6 +183,14 @@ export function ReservationsPanel() {
           ])}
         />
       )}
+      <MoreRows
+        shown={rows.length}
+        limit={limit}
+        max={RESERVATIONS_LIST_MAX}
+        onMore={() =>
+          setLimit((n) => Math.min(n + RESERVATIONS_PAGE, RESERVATIONS_LIST_MAX))
+        }
+      />
     </section>
   );
 }
@@ -309,11 +330,21 @@ export function MovementsPanel() {
           {page.rows.length} / {page.total} {t("stRecords")}
         </span>
         <button
-          disabled={page.rows.length >= page.total}
-          onClick={() => setLimit((n) => Math.min(n + 50, 1000))}
+          disabled={
+            page.rows.length >= page.total || limit >= MOVEMENT_ROWS_LIMIT
+          }
+          onClick={() =>
+            setLimit((n) => Math.min(n + 50, MOVEMENT_ROWS_LIMIT))
+          }
         >
           {t("stMore")}
         </button>
+        {/* Предел окна: кнопка выше на нём не работает, поэтому он назван явно, а не молчаливо отключает показ. */}
+        {limit >= MOVEMENT_ROWS_LIMIT && page.rows.length < page.total && (
+          <span className="footnote" role="status">
+            {t("stMovementsMax").replace("{n}", String(MOVEMENT_ROWS_LIMIT))}
+          </span>
+        )}
       </div>
     </section>
   );
@@ -327,14 +358,14 @@ export function ProductExtras({ product }: { product: Product }) {
   const [error, setError] = useState("");
   // Карточка товара открыта в модальном окне: общий баннер ошибок под ним не виден.
   const fail = (e: unknown) =>
-    setError(e instanceof Error ? e.message : String(e));
+    setError(errorText(e));
   const load = () => {
     void act<ProductSupplierRow[]>("productSuppliers", { product: product.id })
       .then(setRows)
       .catch(fail);
     void act<PriceHistoryRow[]>("priceHistory", {
       product: product.id,
-      limit: 50,
+      limit: HISTORY_LIST.priceHistory.page,
     })
       .then(setHistory)
       .catch(fail);
@@ -494,6 +525,10 @@ export function ProductExtras({ product }: { product: Product }) {
             ])}
           />
         )}
+        <MoreRows
+          shown={history.length}
+          limit={HISTORY_LIST.priceHistory.page}
+        />
       </details>
     </>
   );

@@ -21,16 +21,23 @@ try {
 } finally { clearTimeout(timer); }
 if (exitCode !== 0) throw new Error(`Packaged smoke failed (${exitCode}): ${log}`);
 let result;
+let resultDir;
 for (const dir of fs.readdirSync(os.tmpdir()).filter((name) => name.startsWith("storeflow-smoke-"))) {
   const file = path.join(os.tmpdir(), dir, "smoke.json");
   if (!fs.existsSync(file)) continue;
   const candidate = JSON.parse(fs.readFileSync(file, "utf8"));
-  if (candidate.runId === runId) { result = candidate; break; }
+  if (candidate.runId === runId) { result = candidate; resultDir = path.join(os.tmpdir(), dir); break; }
 }
 if (!result?.ok) throw new Error("No matching smoke confirmation");
 fs.mkdirSync(output, { recursive: true });
 const name = path.basename(executable).includes("Portable") ? "portable" : "unpacked";
-fs.copyFileSync(result.screenshot, path.join(output, `${name}.png`));
+const shot = path.join(output, `${name}.png`);
+fs.copyFileSync(result.screenshot, shot);
 fs.writeFileSync(path.join(output, `${name}.json`), JSON.stringify({ executable, exitCode,
-  developerRuntimesOnPath: false, limitation: "Current host with system-only PATH, not a clean OS", ...result }, null, 2));
+  developerRuntimesOnPath: false, limitation: "Current host with system-only PATH, not a clean OS", ...result, screenshot: shot }, null, 2));
+// The temporary --smoke profile (database, Chromium cache, screenshot) is not needed once the screenshot is copied; without this
+// every run left a ~8 MB storeflow-smoke-* folder in %TEMP%. Only the folder whose smoke.json carries this run's id is removed,
+// and a failed cleanup does not fail the check (Chromium child processes may still hold files).
+try { fs.rmSync(resultDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); }
+catch (error) { console.warn(`Could not remove ${resultDir}: ${error.message}`); }
 console.log(JSON.stringify({ executable, exitCode, ok: result.ok, developerRuntimesOnPath: false }));

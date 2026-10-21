@@ -9,6 +9,7 @@ import type {
   DocTable,
 } from "../../shared/documents.js";
 import { label } from "./strings.js";
+import { removeStaleSiblingTemps } from "../table/stale-temps.js";
 
 // Документ → книга XLSX: шапка, стороны, таблицы с настоящими числами (а не строками), итоги.
 const GREEN = "FF205E58";
@@ -187,6 +188,8 @@ export async function writeModelXlsx(
   // Длинные одиночные строки (примечания, оговорка) не должны растягивать первый столбец.
   sheet.getColumn(1).width = Math.min(sheet.getColumn(1).width ?? 10, 40);
 
+  // Старые «…<uuid>.tmp» от прерванной записи этого же файла (src/core/table/stale-temps.ts).
+  await removeStaleSiblingTemps(file);
   const temp = file + "." + randomUUID() + ".tmp";
   try {
     await book.xlsx.writeFile(temp);

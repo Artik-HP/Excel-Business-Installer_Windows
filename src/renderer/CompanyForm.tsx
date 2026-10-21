@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { CompanyFields, CompanyProfile } from "../shared/documents";
-import { Field, useUI } from "./ui";
+import { Field, useUI, errorText } from "./ui";
 
 const fields = [
   ["name", "docCompanyName"],
@@ -52,7 +52,7 @@ export function CompanyForm() {
         // Несохранённые правки полей не теряются, когда выбирают или убирают логотип.
         if (p) load(p, action === "companySave");
       })
-      .catch((e) => setError(e instanceof Error ? e.message : String(e)));
+      .catch((e) => setError(errorText(e)));
   if (!profile || !form) return null;
   return (
     <section className="panel">

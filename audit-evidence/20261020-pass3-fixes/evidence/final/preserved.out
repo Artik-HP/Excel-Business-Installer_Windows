@@ -1,0 +1,16 @@
+PASS rules-leading-zero (0 с) — ведущие нули в артикулах (D-1)
+PASS float-noise-probe (0 с) — двоичный «шум» чисел из формул Excel (D-2)
+PASS date-rules-probe (0 с) — даты в условиях отбора
+PASS excel-dates-probe (1 с) — даты Excel и их круговой обмен
+PASS price-parse-probe (0 с) — цены из прайс-листа не склеиваются (D-6)
+PASS scaled-strict-probe (0 с) — строгий разбор чисел
+PASS edge-inputs-probe (1 с) — граничные значения ввода
+PASS ledger-transfers-probe (1 с) — перемещения: атомарность, повтор, резерв, стоимость (D-3)
+PASS locked-file-probe (3 с) — занятый файл: понятная ошибка, ничего не повреждено
+PASS service-friendly-errors (1 с) — понятные тексты ошибок ядра
+PASS trading-filters-fuzz (2 с) — фазз условий «Торговых таблиц»
+PASS trading-scale-probe (2 с) — «Торговые таблицы» на большом объёме
+PASS fuzz-ledger (30 с) — 9 000 случайных операций учёта с проверкой инвариантов
+
+ИТОГ: все 13 проб завершились с кодом 0
+preserved exit=0

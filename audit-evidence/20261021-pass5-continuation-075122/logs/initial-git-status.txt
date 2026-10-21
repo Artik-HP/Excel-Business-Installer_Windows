@@ -1,0 +1,427 @@
+ M .github/workflows/build-windows.yml
+ M AUDIT_REPORT.md
+ M CHANGELOG.md
+ M README.md
+ M audit-evidence/20261019-pass2-remediation/00-STATE-AND-SAFETY.md
+ M docs/CONNECTIONS.md
+ M docs/PERFORMANCE.md
+ M docs/USER_GUIDE_RU.md
+ D "ness-excel-desktopExcel-Business-Installer_Windows\357\200\276"
+ M package-lock.json
+ M package.json
+ M scripts/audit-runtime.mjs
+ M scripts/smoke.mjs
+ M scripts/verify-trading-ui.ps1
+ M src/core/analytics.ts
+ M src/core/connections/http.ts
+ M src/core/connections/index.ts
+ M src/core/connections/providers.ts
+ M src/core/database.ts
+ M src/core/documents/builders.ts
+ M src/core/documents/strings.ts
+ M src/core/documents/xlsx.ts
+ M src/core/excel.ts
+ M src/core/integrations/index.ts
+ M src/core/integrations/providers.ts
+ M src/core/integrations/store.ts
+ M src/core/integrations/telegram-commands.ts
+ M src/core/local-registry.ts
+ M src/core/modules/stock.ts
+ M src/core/modules/system.ts
+ M src/core/modules/table.ts
+ M src/core/modules/trading.ts
+ M src/core/service.ts
+ M src/core/table/aliases.ts
+ M src/core/table/clean.ts
+ M src/core/table/dates.ts
+ M src/core/table/decimal.ts
+ M src/core/table/formats.ts
+ M src/core/table/json.ts
+ M src/core/table/safe-regex.ts
+ M src/core/table/xlsx.ts
+ M src/core/trading/workbook.ts
+ M src/core/workflow/engine.ts
+ M src/main.ts
+ M src/preload.ts
+ M src/renderer/Analytics.tsx
+ M src/renderer/App.tsx
+ M src/renderer/Assistant.tsx
+ M src/renderer/Auth.tsx
+ M src/renderer/Automation.tsx
+ M src/renderer/Background.tsx
+ M src/renderer/CompanyForm.tsx
+ M src/renderer/Connections.tsx
+ M src/renderer/Dashboard.tsx
+ M src/renderer/DataTools.tsx
+ M src/renderer/DocJournal.tsx
+ M src/renderer/Documents.tsx
+ M src/renderer/Forms.tsx
+ M src/renderer/FormulaWorkspace.tsx
+ M src/renderer/Integrations.tsx
+ M src/renderer/PricelistImport.tsx
+ M src/renderer/Pricelists.tsx
+ M src/renderer/ProductPicker.tsx
+ M src/renderer/PurchaseOrders.tsx
+ M src/renderer/Purchasing.tsx
+ M src/renderer/ReportBuilderUI.tsx
+ M src/renderer/Stock.tsx
+ M src/renderer/SystemPanel.tsx
+ M src/renderer/TradeWorkspace.tsx
+ M src/renderer/Transfer.tsx
+ M src/renderer/Workbook.tsx
+ M src/renderer/WorkflowEditor.tsx
+ M src/renderer/i18n.ts
+ M src/renderer/locales/base-en.ts
+ M src/renderer/locales/stock.ts
+ M src/renderer/styles.css
+ M src/renderer/ui.tsx
+ M src/shared/contracts.ts
+ M src/shared/documents.ts
+ M src/shared/limits.ts
+ M src/shared/permissions.ts
+ M src/shared/purchasing.ts
+ M src/shared/stock.ts
+ M src/shared/system.ts
+ M test/background.test.ts
+ M test/connections.test.ts
+ M test/graph-sync.test.ts
+ M test/integrations.test.ts
+ M test/metrics-cache.test.ts
+ M test/permissions.test.ts
+ M test/safe-regex.test.ts
+ M test/table-rules.test.ts
+ M test/telegram-commands.test.ts
+ M test/ui/app.spec.ts
+ M test/ui/auth.spec.ts
+ M test/ui/connections.spec.ts
+ M test/ui/integrations.spec.ts
+ M test/ui/remediation.spec.ts
+ M test/ui/stock.spec.ts
+ M test/ui/trading.spec.ts
+ M test/workflow.test.ts
+?? .vscode/extensions.json
+?? .vscode/launch.json
+?? .vscode/settings.json
+?? .vscode/tasks.json
+?? HANDOFF.md
+?? audit-evidence/20261019-pass2-remediation/01-MATRIX.md
+?? audit-evidence/20261019-pass2-remediation/02-FIXES.md
+?? audit-evidence/20261019-pass2-remediation/03-VERIFICATION.md
+?? audit-evidence/20261019-pass2-remediation/04-OWNER-DECISIONS.md
+?? audit-evidence/20261019-pass2-remediation/05-BLOCKERS-AND-MISSING-FEATURES.md
+?? audit-evidence/20261019-pass2-remediation/06-READINESS.md
+?? audit-evidence/20261019-pass2-remediation/PROGRESS.md
+?? audit-evidence/20261019-pass2-remediation/evidence/bench-ab.sh
+?? audit-evidence/20261019-pass2-remediation/evidence/ci-followup.err
+?? audit-evidence/20261019-pass2-remediation/evidence/ci-followup.out
+?? audit-evidence/20261019-pass2-remediation/evidence/ci-followup.started
+?? audit-evidence/20261019-pass2-remediation/evidence/ci-head-full.err
+?? audit-evidence/20261019-pass2-remediation/evidence/ci-head-full.out
+?? audit-evidence/20261019-pass2-remediation/evidence/ci-head-full.started
+?? audit-evidence/20261019-pass2-remediation/evidence/ci-head.err
+?? audit-evidence/20261019-pass2-remediation/evidence/ci-head.out
+?? audit-evidence/20261019-pass2-remediation/evidence/ci-head.started
+?? audit-evidence/20261019-pass2-remediation/evidence/ci-worktree.err
+?? audit-evidence/20261019-pass2-remediation/evidence/ci-worktree.out
+?? audit-evidence/20261019-pass2-remediation/evidence/ci-worktree.started
+?? audit-evidence/20261019-pass2-remediation/evidence/clean-export-ci.ps1
+?? audit-evidence/20261019-pass2-remediation/evidence/clean-export-followup.ps1
+?? audit-evidence/20261019-pass2-remediation/evidence/clean-export-head-quick-gates/export-info.txt
+?? audit-evidence/20261019-pass2-remediation/evidence/clean-export-head-quick-gates/summary.json
+?? audit-evidence/20261019-pass2-remediation/evidence/clean-export-head/export-info.txt
+?? audit-evidence/20261019-pass2-remediation/evidence/clean-export-head/summary.json
+?? audit-evidence/20261019-pass2-remediation/evidence/clean-export-worktree/export-info.txt
+?? audit-evidence/20261019-pass2-remediation/evidence/clean-export-worktree/followup-summary.json
+?? audit-evidence/20261019-pass2-remediation/evidence/clean-export-worktree/summary.json
+?? audit-evidence/20261019-pass2-remediation/evidence/cleanup-own-temp.ps1
+?? audit-evidence/20261019-pass2-remediation/evidence/compare-manifests.cjs
+?? audit-evidence/20261019-pass2-remediation/evidence/dist-manifest.cjs
+?? audit-evidence/20261019-pass2-remediation/evidence/final-boundary-check.ps1
+?? audit-evidence/20261019-pass2-remediation/evidence/final-run.ps1
+?? audit-evidence/20261019-pass2-remediation/evidence/final/artifact-hashes.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/new-1.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/new-1.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/new-1.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/new-2.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/new-2.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/new-2.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/old-1.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/old-1.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/old-2.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/old-2.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/run.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/new-1.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/new-1.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/new-1.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/new-2.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/new-2.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/new-2.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/old-1.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/old-1.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/old-1.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/old-2.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/old-2.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/old-2.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/new-1.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/new-1.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/new-1.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/new-2.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/new-2.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/new-2.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/old-1.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/old-1.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/old-2.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/old-2.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/run.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/new-1.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/new-1.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/new-1.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/new-2.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/new-2.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/new-2.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/old-1.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/old-1.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/old-2.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/old-2.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/run.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-summary.txt
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab.started
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab2.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab2.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab2.started
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab3.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab3.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab3.started
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab4.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab4.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab4.started
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-final.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-final.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-final.started
+?? audit-evidence/20261019-pass2-remediation/evidence/final/bench-results-FINAL.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/cleanup-own-temp-2.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/cleanup-own-temp.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/cleanup-own-temp.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/dist-compare.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/dist-manifest-AFTER-rebuild.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/dist-manifest-BEFORE-rebuild.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/final-boundary-check-last.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/final-boundary-check.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/final-boundary-check.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/final-run-summary.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/final-run.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/final-run.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/final-run.started
+?? audit-evidence/20261019-pass2-remediation/evidence/final/packaged-smoke.png
+?? audit-evidence/20261019-pass2-remediation/evidence/final/portable-smoke.json
+?? audit-evidence/20261019-pass2-remediation/evidence/final/portable-smoke.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/portable-smoke.png
+?? audit-evidence/20261019-pass2-remediation/evidence/final/probes-final-2.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/probes-final-2.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/probes-final-2.started
+?? audit-evidence/20261019-pass2-remediation/evidence/final/probes-final.err
+?? audit-evidence/20261019-pass2-remediation/evidence/final/probes-final.out
+?? audit-evidence/20261019-pass2-remediation/evidence/final/probes-final.started
+?? audit-evidence/20261019-pass2-remediation/evidence/final/run-info.txt
+?? audit-evidence/20261019-pass2-remediation/evidence/final/unpacked-exe-hash.json
+?? audit-evidence/20261019-pass2-remediation/evidence/install/electron-builder.install-test-msi.cjs
+?? audit-evidence/20261019-pass2-remediation/evidence/install/electron-builder.install-test.cjs
+?? audit-evidence/20261019-pass2-remediation/evidence/install/install-test-default.json
+?? audit-evidence/20261019-pass2-remediation/evidence/install/install-test-msi.json
+?? audit-evidence/20261019-pass2-remediation/evidence/install/install-test-msi.ps1
+?? audit-evidence/20261019-pass2-remediation/evidence/install/install-test-nodesktop.json
+?? audit-evidence/20261019-pass2-remediation/evidence/install/install-test.ps1
+?? audit-evidence/20261019-pass2-remediation/evidence/install/msi-inspect-final.json
+?? audit-evidence/20261019-pass2-remediation/evidence/install/msi-inspect.ps1
+?? audit-evidence/20261019-pass2-remediation/evidence/install/msi-test-run.err
+?? audit-evidence/20261019-pass2-remediation/evidence/install/msi-test-run.out
+?? audit-evidence/20261019-pass2-remediation/evidence/install/msi-test-run.ps1
+?? audit-evidence/20261019-pass2-remediation/evidence/install/msi-test.started
+?? audit-evidence/20261019-pass2-remediation/evidence/install/post-run-summary.json
+?? audit-evidence/20261019-pass2-remediation/evidence/install/post-run.err
+?? audit-evidence/20261019-pass2-remediation/evidence/install/post-run.out
+?? audit-evidence/20261019-pass2-remediation/evidence/install/post-run.ps1
+?? audit-evidence/20261019-pass2-remediation/evidence/install/post-run.started
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/bench-transfer-1M/bench-results-OLD-16.10.json
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/bench-transfer-1M/bench.err
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/bench-transfer-1M/bench.out
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/bench-transfer-1M/bench.time
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/final-probes-first-attempt/summary.json
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/final-probes/summary.json
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/o13-batch.time
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/o15-native-dialog-DEV-trial.json
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/o15-native-dialog-PACKAGED.json
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/preserved-probes/summary.json
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-final.err
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-final.out
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-final.started
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-long-1.err
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-long-1.out
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-long-1.time
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-long-2.err
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-long-2.out
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-sales-1.err
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-sales-1.out
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-sales-2.err
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-sales-2.out
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-sales-3.err
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-sales-3.out
+?? audit-evidence/20261019-pass2-remediation/evidence/logs/ui-affected-limits2.time
+?? audit-evidence/20261019-pass2-remediation/evidence/o15-packaged-native-dialog.ps1
+?? audit-evidence/20261019-pass2-remediation/evidence/portable-smoke-runid.mjs
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/core-message-inventory.mjs
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/crash-ledger-probe.mjs
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/crash-transfer-child.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/crash-transfer-probe.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/d9-cloud-csv-repro.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/d9-locked-destination-probe.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/decision-probes.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/error-prefix-probe.mjs
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/list-limits-probe.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/metrics-after-probe.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/metrics-query-variants.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/metrics-scale-probe.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/o15-after-dialog-probe.mjs
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/o15-dialog-stub.cjs
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/o15-startup-dialog-probe.mjs
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/o15-startup-dialog-result.json
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/regex-guard-child.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/regex-guard-probe.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/regex-long-cell-probe.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl-long-1.json
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl-long-2.json
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl-sales-1.json
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl-sales-2.json
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl-sales-3.json
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl-sales-final.json
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl.mjs
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/snapshot-cost-probe.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/probes/table-read-limits-probe.mts
+?? audit-evidence/20261019-pass2-remediation/evidence/run-pass2-probes.mjs
+?? audit-evidence/20261019-pass2-remediation/evidence/run-preserved-probes.mjs
+?? audit-evidence/20261020-pass3-fixes/PROGRESS.md
+?? audit-evidence/20261020-pass3-fixes/REPORT.md
+?? audit-evidence/20261020-pass3-fixes/evidence/callers-cpuprofile.cjs
+?? audit-evidence/20261020-pass3-fixes/evidence/ci-worktree.err
+?? audit-evidence/20261020-pass3-fixes/evidence/ci-worktree.out
+?? audit-evidence/20261020-pass3-fixes/evidence/ci-worktree.started
+?? audit-evidence/20261020-pass3-fixes/evidence/clean-export-ci.ps1
+?? audit-evidence/20261020-pass3-fixes/evidence/clean-export-worktree/export-info.txt
+?? audit-evidence/20261020-pass3-fixes/evidence/clean-export-worktree/summary.json
+?? audit-evidence/20261020-pass3-fixes/evidence/final-boundary-check.ps1
+?? audit-evidence/20261020-pass3-fixes/evidence/final-run.ps1
+?? audit-evidence/20261020-pass3-fixes/evidence/final/artifact-hashes.json
+?? audit-evidence/20261020-pass3-fixes/evidence/final/bench.out
+?? audit-evidence/20261020-pass3-fixes/evidence/final/final-boundary-check.json
+?? audit-evidence/20261020-pass3-fixes/evidence/final/final-run-summary.json
+?? audit-evidence/20261020-pass3-fixes/evidence/final/final-run.err
+?? audit-evidence/20261020-pass3-fixes/evidence/final/final-run.out
+?? audit-evidence/20261020-pass3-fixes/evidence/final/final-run.started
+?? audit-evidence/20261020-pass3-fixes/evidence/final/packaged-smoke.png
+?? audit-evidence/20261020-pass3-fixes/evidence/final/portable-smoke.json
+?? audit-evidence/20261020-pass3-fixes/evidence/final/portable-smoke.png
+?? audit-evidence/20261020-pass3-fixes/evidence/final/preserved.out
+?? audit-evidence/20261020-pass3-fixes/evidence/final/probes.out
+?? audit-evidence/20261020-pass3-fixes/evidence/final/probes.started
+?? audit-evidence/20261020-pass3-fixes/evidence/final/run-info.txt
+?? audit-evidence/20261020-pass3-fixes/evidence/final/unpacked-exe-hash.json
+?? audit-evidence/20261020-pass3-fixes/evidence/i18n/build-catalog.cjs
+?? audit-evidence/20261020-pass3-fixes/evidence/i18n/tr-1.tsv
+?? audit-evidence/20261020-pass3-fixes/evidence/i18n/tr-2.tsv
+?? audit-evidence/20261020-pass3-fixes/evidence/i18n/tr-3.tsv
+?? audit-evidence/20261020-pass3-fixes/evidence/i18n/tr-4.tsv
+?? audit-evidence/20261020-pass3-fixes/evidence/install/electron-builder.install-test-msi.cjs
+?? audit-evidence/20261020-pass3-fixes/evidence/install/electron-builder.install-test.cjs
+?? audit-evidence/20261020-pass3-fixes/evidence/install/install-test-default.json
+?? audit-evidence/20261020-pass3-fixes/evidence/install/install-test-msi.json
+?? audit-evidence/20261020-pass3-fixes/evidence/install/install-test-msi.ps1
+?? audit-evidence/20261020-pass3-fixes/evidence/install/install-test-nodesktop.json
+?? audit-evidence/20261020-pass3-fixes/evidence/install/install-test.ps1
+?? audit-evidence/20261020-pass3-fixes/evidence/install/install.started
+?? audit-evidence/20261020-pass3-fixes/evidence/install/msi-inspect-final.json
+?? audit-evidence/20261020-pass3-fixes/evidence/install/msi-inspect.ps1
+?? audit-evidence/20261020-pass3-fixes/evidence/install/msi-test-run.err
+?? audit-evidence/20261020-pass3-fixes/evidence/install/msi-test-run.out
+?? audit-evidence/20261020-pass3-fixes/evidence/install/msi-test-run.ps1
+?? audit-evidence/20261020-pass3-fixes/evidence/install/post-run-summary.json
+?? audit-evidence/20261020-pass3-fixes/evidence/install/post-run.err
+?? audit-evidence/20261020-pass3-fixes/evidence/install/post-run.out
+?? audit-evidence/20261020-pass3-fixes/evidence/install/post-run.ps1
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/axe-final.json
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/axe-first.json
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/axe-second.json
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/axe-tabs.json
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/axe-third.json
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/error-inventory.json
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/error-messages-list.tsv
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/error-messages-missing-2.json
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/error-messages-missing.json
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/final-probes/summary.json
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/preserved-probes/summary.json
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/profile-new-copy.txt
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/profile-new-filter.txt
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/profile-old-copy.txt
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/profile-old-filter.txt
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/profiles/new-copy/CPU.20261020.024959.34880.0.001.cpuprofile
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/profiles/new-filter/CPU.20261020.025202.35664.0.001.cpuprofile
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/profiles/old-copy/CPU.20261020.025021.26384.0.001.cpuprofile
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/profiles/old-filter/CPU.20261020.025209.23844.0.001.cpuprofile
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/screenshots-after.sha
+?? audit-evidence/20261020-pass3-fixes/evidence/logs/screenshots-before.sha
+?? audit-evidence/20261020-pass3-fixes/evidence/probes/crash-transfer-child.mts
+?? audit-evidence/20261020-pass3-fixes/evidence/probes/crash-transfer-cleanup-probe.mts
+?? audit-evidence/20261020-pass3-fixes/evidence/probes/error-message-inventory.cjs
+?? audit-evidence/20261020-pass3-fixes/evidence/probes/parse-loose-equivalence.mts
+?? audit-evidence/20261020-pass3-fixes/evidence/probes/profile-transfer.mts
+?? audit-evidence/20261020-pass3-fixes/evidence/run-preserved-probes.mjs
+?? audit-evidence/20261020-pass3-fixes/evidence/run-probes.mjs
+?? audit-evidence/20261020-pass3-fixes/evidence/summarize-cpuprofile.cjs
+?? audit-evidence/20261020-pass4-audit/REPORT.md
+?? audit-evidence/20261020-pass4-audit/logs/final-boundary-check.json
+?? audit-evidence/20261020-pass4-audit/logs/final/artifact-hashes.json
+?? audit-evidence/20261020-pass4-audit/logs/final/final-run-summary.json
+?? audit-evidence/20261020-pass4-audit/logs/final/packaged-smoke.png
+?? audit-evidence/20261020-pass4-audit/logs/final/run-info.txt
+?? audit-evidence/20261020-pass4-audit/logs/final/unpacked-exe-hash.json
+?? audit-evidence/20261020-pass4-audit/logs/package-run.out
+?? audit-evidence/20261020-pass4-audit/probes/final-boundary-check.ps1
+?? audit-evidence/20261020-pass4-audit/probes/final-snapshot.sh
+?? audit-evidence/20261020-pass4-audit/probes/mutate-ui.cjs
+?? audit-evidence/20261020-pass4-audit/probes/mutate.cjs
+?? audit-evidence/20261020-pass4-audit/probes/mutations.json
+?? audit-evidence/20261020-pass4-audit/probes/package-run.ps1
+?? audit-evidence/20261020-pass4-audit/probes/store-wipe-probe.mts
+?? scripts/error-messages.cjs
+?? src/core/table/stale-temps.ts
+?? src/shared/error-catalog.ts
+?? src/shared/error-i18n.ts
+?? src/shared/ipc-error.ts
+?? src/shared/text-fit.ts
+?? test/backup-atomic.test.ts
+?? test/connections-write-options.test.ts
+?? test/document-row-cut.test.ts
+?? test/error-i18n.test.ts
+?? test/formula-not-verified.test.ts
+?? test/helpers/csv-oracle.ts
+?? test/helpers/dialog-stub.cjs
+?? test/ipc-error.test.ts
+?? test/list-limits-journals.test.ts
+?? test/list-limits.test.ts
+?? test/local-registry.test.ts
+?? test/metrics-top-categories.test.ts
+?? test/onedrive-size-limits.test.ts
+?? test/perf-equivalence.test.ts
+?? test/stale-temps.test.ts
+?? test/table-aliases.test.ts
+?? test/telegram-text-limit.test.ts
+?? test/text-fit.test.ts
+?? test/ui/a11y-axe.spec.ts
+?? test/ui/a11y-structure.spec.ts
+?? test/ui/doc-screenshot.ts
+?? test/ui/error-text.spec.ts
+?? test/ui/list-limits.spec.ts
+?? test/ui/settings-buttons.spec.ts
+?? test/ui/startup-failure.spec.ts
+?? test/workflow-isolation.test.ts

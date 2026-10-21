@@ -14,12 +14,24 @@ export class LocalRegistry {
     return fs.existsSync(this.file);
   }
   private read(): string[] {
+    let raw: string;
     try {
-      const value: unknown = JSON.parse(fs.readFileSync(this.file, "utf8"));
+      raw = fs.readFileSync(this.file, "utf8");
+    } catch (e) {
+      // Нет файла — список пуст. Другой отказ чтения (файл держит антивирус, нет прав) — ошибка, а не пустой
+      // список: иначе следующее add() переписало бы файл одной новой записью и молча забыло бы остальные.
+      if ((e as NodeJS.ErrnoException).code === "ENOENT") return [];
+      throw new Error(
+        "Не удалось прочитать список папок и файлов этого компьютера: файл занят другой программой или нет доступа. Повторите действие",
+      );
+    }
+    try {
+      const value: unknown = JSON.parse(raw);
       return Array.isArray(value)
         ? value.filter((v): v is string => typeof v === "string")
         : [];
     } catch {
+      // Повреждённый список ничему не доверяет: папки и файлы подтверждаются выбором заново.
       return [];
     }
   }

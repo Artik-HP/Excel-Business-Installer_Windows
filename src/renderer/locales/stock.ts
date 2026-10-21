@@ -32,6 +32,14 @@ const ru = {
   stFindProduct: "Найти товар",
   stRecords: "записей",
   stMore: "Показать ещё",
+  listShown: "Показаны последние {shown} из {total}",
+  listMax: "Больше {n} показать нельзя: сузьте период или выберите точку",
+  moreMayBe: "Показаны {n} самых новых записей: более давние могут быть скрыты",
+  moreMax: "Больше {n} показать нельзя: уточните список или выгрузите его отчётом",
+  transitTruncated:
+    "Показаны {n} самых давних из {total} перемещений в пути: подтвердите получение, чтобы увидеть остальные",
+  stMovementsMax:
+    "Показаны последние {n} записей истории: уточните товар, точку или вид операции",
   stKindLabel: "Тип точки",
   stKindStore: "Магазин",
   stKindWarehouse: "Склад",
@@ -106,6 +114,14 @@ const uk: Record<keyof typeof ru, string> = {
   stFindProduct: "Знайти товар",
   stRecords: "записів",
   stMore: "Показати ще",
+  listShown: "Показано останні {shown} з {total}",
+  listMax: "Більше {n} показати не можна: звузьте період або виберіть точку",
+  moreMayBe: "Показано {n} найновіших записів: давніші можуть бути приховані",
+  moreMax: "Більше {n} показати не можна: уточніть список або вивантажте його звітом",
+  transitTruncated:
+    "Показано {n} найдавніших із {total} переміщень у дорозі: підтвердьте отримання, щоб побачити решту",
+  stMovementsMax:
+    "Показано останні {n} записів історії: уточніть товар, точку або вид операції",
   stKindLabel: "Тип точки",
   stKindStore: "Магазин",
   stKindWarehouse: "Склад",
@@ -181,6 +197,14 @@ const en: Record<keyof typeof ru, string> = {
   stFindProduct: "Find product",
   stRecords: "records",
   stMore: "Show more",
+  listShown: "Showing the latest {shown} of {total}",
+  listMax: "Cannot show more than {n}: narrow the period or pick a store",
+  moreMayBe: "Showing the {n} newest entries: older ones may be hidden",
+  moreMax: "Cannot show more than {n}: narrow the list or export it as a report",
+  transitTruncated:
+    "Showing the {n} oldest of {total} transfers in transit: confirm receipt to see the rest",
+  stMovementsMax:
+    "Showing the latest {n} history records: narrow by product, store or operation",
   stKindLabel: "Point type",
   stKindStore: "Shop",
   stKindWarehouse: "Warehouse",

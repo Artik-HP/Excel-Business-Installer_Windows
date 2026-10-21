@@ -62,6 +62,8 @@ const pageFor = (columns: number): DocPage =>
 
 /** Ограничение на число строк в одном документе: больше — это уже выгрузка, а не печатная форма. */
 export const maxRows = 20_000;
+/** Подпись под документом, обрезанным по `maxRows`: без неё нехватка строк выглядела бы как их отсутствие в учёте. */
+const rowsCutNote = (ctx: Ctx) => t(ctx, "rowsCut").replace("{n}", String(maxRows));
 export const maxTags = 5_000;
 
 function companyBlock(ctx: Ctx): DocModel["company"] {
@@ -547,6 +549,7 @@ export function priceList(
       )
     : undefined;
   return base(ctx, "priceList", {
+    notes: cut ? rowsCutNote(ctx) : "",
     meta: [
       {
         label: t(ctx, "priceType"),
@@ -665,6 +668,7 @@ export function reportTable(
   src: Extract<DocSource, { kind: "report" }>,
 ): DocModel {
   const result = ctx.analytics.report(src.report, src);
+  const cutRows = result.rows.length > maxRows;
   const rows = result.rows.slice(0, maxRows);
   const columnDecimals = result.headers.map((_, c) => {
     const values = rows.map((r) => r[c]);
@@ -701,6 +705,7 @@ export function reportTable(
   );
   return base(ctx, "report", {
     title: t(ctx, `report_${src.report}` as DocKey),
+    notes: cutRows ? rowsCutNote(ctx) : "",
     meta: periodMeta(ctx, src.from, src.to, src.store),
     blocks: [{ type: "table", table: table(columns, cells) }],
     page: pageFor(columns.length),
@@ -748,6 +753,7 @@ export function builderReport(
     const text = name(c.kind, c.key, c.label);
     return c.kind === "dim" ? left(text) : right(text);
   });
+  const cutRows = result.rows.length > maxRows;
   const rows = result.rows
     .slice(0, maxRows)
     .map((r) => r.map((v, i) => cell(result.columns[i], v)));
@@ -787,6 +793,7 @@ export function builderReport(
     meta.push({ label: t(ctx, "filterCategory"), value: f.category });
   return base(ctx, "builder", {
     title: t(ctx, "kind_report"),
+    notes: cutRows ? rowsCutNote(ctx) : "",
     meta,
     blocks: [{ type: "table", table: table(columns, rows, totals) }],
     page: pageFor(columns.length),

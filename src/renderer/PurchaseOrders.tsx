@@ -9,8 +9,9 @@ import type {
 import { purchaseStatuses } from "../shared/purchasing";
 import { scaled } from "../core/numbers";
 import { autoMapping } from "../core/table/aliases";
+import { LIST_LIMIT_MAX, LIST_PAGE } from "../shared/limits";
 import type { Key } from "./i18n";
-import { Field, Modal, Table, useUI } from "./ui";
+import { Field, Modal, MoreRows, Table, useUI, errorText } from "./ui";
 
 // Заказы поставщикам: список, редактор черновика, карточка с действиями, приёмка, сверка.
 const swallow = () => {};
@@ -32,16 +33,19 @@ export function OrdersTab({
   const { t, act, data, money } = useUI();
   const [status, setStatus] = useState("all");
   const [supplier, setSupplier] = useState("");
+  // Список отдаёт самые новые заказы не больше `limit`: «ровно столько, сколько запрошено» значит «возможно, есть ещё».
+  const [limit, setLimit] = useState(LIST_PAGE);
   const [rows, setRows] = useState<PurchaseOrderRow[]>([]);
   const [view, setView] = useState<View>(null);
   useEffect(() => {
     void act<PurchaseOrderRow[]>("purchases", {
       status,
       supplier: supplier || undefined,
+      limit,
     })
       .then(setRows)
       .catch(swallow);
-  }, [data, status, supplier]);
+  }, [data, status, supplier, limit]);
   useEffect(() => {
     if (openId) {
       setView({ kind: "detail", id: openId });
@@ -57,7 +61,10 @@ export function OrdersTab({
         <select
           aria-label={t("status")}
           value={status}
-          onChange={(e) => setStatus(e.target.value)}
+          onChange={(e) => {
+            setStatus(e.target.value);
+            setLimit(LIST_PAGE);
+          }}
         >
           <option value="all">{t("poStatusAll")}</option>
           <option value="open">{t("poStatusOpen")}</option>
@@ -70,7 +77,10 @@ export function OrdersTab({
         <select
           aria-label={t("supplier")}
           value={supplier}
-          onChange={(e) => setSupplier(e.target.value)}
+          onChange={(e) => {
+            setSupplier(e.target.value);
+            setLimit(LIST_PAGE);
+          }}
         >
           <option value="">{t("poAllSuppliers")}</option>
           {data.suppliers.map((s) => (
@@ -120,6 +130,12 @@ export function OrdersTab({
             ])}
           />
         )}
+        <MoreRows
+          shown={rows.length}
+          limit={limit}
+          max={LIST_LIMIT_MAX}
+          onMore={() => setLimit((n) => Math.min(n + LIST_PAGE, LIST_LIMIT_MAX))}
+        />
       </section>
       {view?.kind === "detail" && (
         <PurchaseDetailModal
@@ -351,7 +367,7 @@ function PurchaseEditor({
           disabled={busy}
           onClick={() =>
             void save().catch((e) =>
-              setError(e instanceof Error ? e.message : String(e)),
+              setError(errorText(e)),
             )
           }
         >
@@ -376,7 +392,7 @@ function PurchaseDetailModal({
   const [error, setError] = useState("");
   const [sub, setSub] = useState<"receive" | "reconcile" | null>(null);
   const fail = (e: unknown) =>
-    setError(e instanceof Error ? e.message : String(e));
+    setError(errorText(e));
   useEffect(() => {
     void act<PurchaseDetail>("purchase", { id }).then(setD).catch(fail);
   }, [id, data]);
@@ -681,7 +697,7 @@ function ReceiveForm({
           disabled={busy}
           onClick={() =>
             void submit().catch((e) =>
-              setError(e instanceof Error ? e.message : String(e)),
+              setError(errorText(e)),
             )
           }
         >
@@ -706,7 +722,7 @@ function ReconcileForm({
   const [result, setResult] = useState<Reconciliation | null>(null);
   const [error, setError] = useState("");
   const fail = (e: unknown) =>
-    setError(e instanceof Error ? e.message : String(e));
+    setError(errorText(e));
   const headers = preview?.sheets.find((s) => s.name === sheet)?.headers ?? [];
   function guess(sheetHeaders: string[]) {
     const auto = autoMapping(sheetHeaders);

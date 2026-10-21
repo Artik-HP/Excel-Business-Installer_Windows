@@ -18,6 +18,10 @@ $qaEvidence = Join-Path $qaRoot "modernization/evidence"
 $qaExit = 1
 $qaOldJsonOutput = $env:PLAYWRIGHT_JSON_OUTPUT_FILE
 $qaOldPackaged = $env:STOREFLOW_PACKAGED_EXE
+# This script captures the regenerated documentation screenshots and restores the originals afterwards,
+# so it asks the UI tests to write them to the tracked paths (by default they go to test-results/screenshots).
+$qaOldUpdate = $env:STOREFLOW_UPDATE_SCREENSHOTS
+$env:STOREFLOW_UPDATE_SCREENSHOTS = "1"
 try {
   Set-Location -LiteralPath $qaRoot
   $env:PLAYWRIGHT_JSON_OUTPUT_FILE = Join-Path $qaEvidence ("ui-" + $qaSuffix + "-results.json")
@@ -42,6 +46,7 @@ try {
   $qaManifest | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $qaEvidence ("screenshots-preserved-" + $qaSuffix + ".json")) -Encoding utf8
   $env:PLAYWRIGHT_JSON_OUTPUT_FILE = $qaOldJsonOutput
   $env:STOREFLOW_PACKAGED_EXE = $qaOldPackaged
+  $env:STOREFLOW_UPDATE_SCREENSHOTS = $qaOldUpdate
 }
 if (@($qaManifest | Where-Object { $_.before -ne $_.after }).Count) { throw "Screenshot preservation failed" }
 Write-Output ("UI " + $qaSuffix + " exit " + $qaExit + "; prior screenshots restored byte for byte")

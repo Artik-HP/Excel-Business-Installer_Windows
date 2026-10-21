@@ -1,0 +1,7 @@
+00:01:20 new-1 done
+00:02:20 old-1 done
+00:03:21 new-2 done
+00:04:20 old-2 done
+AB DONE
+ab exit=0
+00:04:20 ab3 end

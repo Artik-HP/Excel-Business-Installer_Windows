@@ -12,10 +12,11 @@ import {
   type TransferSession,
 } from "../shared/transfer";
 import { catalogFields, type Suggestion } from "../core/table/matching";
+import { HISTORY_LIST } from "../shared/limits";
 import type { Key } from "./i18n";
 import { OpBuilder } from "./OpBuilder";
 import { RuleEditor, emptyGroup } from "./RuleEditor";
-import { Modal, Table, useUI, Field } from "./ui";
+import { Modal, MoreRows, Table, useUI, Field, localizedMessage } from "./ui";
 
 // Конструктор переноса данных: мастер из шагов + история + шаблоны. Все пути к файлам выбирает
 // только системный диалог; здесь работают с идентификаторами открытых файлов.
@@ -120,6 +121,8 @@ export function TransferPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [runs, setRuns] = useState<TransferRunRecord[]>([]);
+  // Журнал отдаёт самые новые запуски не больше `runsLimit`; «ровно столько, сколько запрошено» значит «возможно, есть ещё».
+  const [runsLimit, setRunsLimit] = useState<number>(HISTORY_LIST.transferRuns.page);
   const [log, setLog] = useState<RunLog | null>(null);
   const [templates, setTemplates] = useState<
     { name: string; def: TransferDefInput }[]
@@ -150,7 +153,9 @@ export function TransferPage() {
     void fn().catch(() => {});
   };
   const refreshRuns = async () =>
-    setRuns(await act<TransferRunRecord[]>("transferRuns", { limit: 50 }));
+    setRuns(
+      await act<TransferRunRecord[]>("transferRuns", { limit: runsLimit }),
+    );
   const refreshTemplates = async () =>
     setTemplates(
       await act<{ name: string; def: TransferDefInput }[]>(
@@ -161,7 +166,7 @@ export function TransferPage() {
   useEffect(() => {
     void refreshRuns().catch(() => {});
     void refreshTemplates().catch(() => {});
-  }, [data.demo]);
+  }, [data.demo, runsLimit]);
 
   const invalidate = () => {
     setPlan(null);
@@ -905,7 +910,7 @@ export function TransferPage() {
 
       {step === 3 && (
         <section className="panel">
-          <h3>{t("tfFilterTitle")}</h3>
+          <h2>{t("tfFilterTitle")}</h2>
           <RuleEditor
             rule={filter}
             headers={sourceHeaders}
@@ -920,7 +925,7 @@ export function TransferPage() {
 
       {step === 4 && (
         <section className="panel">
-          <h3>{t("tfCleanTitle")}</h3>
+          <h2>{t("tfCleanTitle")}</h2>
           <OpBuilder
             headers={headersOf(sources[0])}
             ops={preClean}
@@ -946,7 +951,7 @@ export function TransferPage() {
           {!plan && <p className="footnote">{t("tfPlanHint")}</p>}
           {plan && (
             <>
-              <h3>{t("tfPlanTitle")}</h3>
+              <h2>{t("tfPlanTitle")}</h2>
               <Chips counts={counts} label={t("tfPlanTitle")} />
               {!!plan.warnings.length && (
                 <details open className="notice">
@@ -1031,7 +1036,7 @@ export function TransferPage() {
       )}
       {step === 7 && (
         <section className="panel no-padding">
-          <h3 className="pad">{t("tfHistoryTitle")}</h3>
+          <h2 className="pad">{t("tfHistoryTitle")}</h2>
           <Table
             headers={[
               t("date"),
@@ -1092,6 +1097,19 @@ export function TransferPage() {
               </div>,
             ])}
           />
+          <MoreRows
+            shown={runs.length}
+            limit={runsLimit}
+            max={HISTORY_LIST.transferRuns.max}
+            onMore={() =>
+              setRunsLimit((n) =>
+                Math.min(
+                  n + HISTORY_LIST.transferRuns.page,
+                  HISTORY_LIST.transferRuns.max,
+                ),
+              )
+            }
+          />
         </section>
       )}
       {step < 7 && (
@@ -1115,7 +1133,7 @@ export function TransferPage() {
             {t(`tfStatus_${log.record.status}` as Key)} ·{" "}
             {new Date(log.record.created).toLocaleString()}
           </p>
-          {log.error && <p className="error-text">{log.error}</p>}
+          {log.error && <p className="error-text">{localizedMessage(log.error)}</p>}
           {log.backup && (
             <p className="footnote">
               {t("tfBackup")}: {log.backup.copy}

@@ -123,14 +123,3 @@ export function readJsonTables(text: string): JsonTable[] {
   }
   throw new Error("JSON должен содержать массив записей или объект");
 }
-
-// ---------- запись ----------
-export function toJsonText(
-  headers: string[],
-  rows: (string | number | null)[][],
-): string {
-  const objects = rows.map((row) =>
-    Object.fromEntries(headers.map((h, i) => [h, row[i] ?? ""])),
-  );
-  return JSON.stringify(objects, null, 2);
-}

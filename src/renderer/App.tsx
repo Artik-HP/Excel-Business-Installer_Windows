@@ -44,7 +44,7 @@ import type { AutomationStatus } from "../shared/workflow";
 import type { SessionInfo } from "../shared/auth";
 import { can, sectionCapability } from "../shared/permissions";
 import { dictionaries, intlLocale, type Key, type Lang } from "./i18n";
-import { Context, Field, Modal, Table } from "./ui";
+import { Context, Field, Modal, Table, errorText, setErrorLanguage } from "./ui";
 import { ProductForm, EntityForm, DocumentForm, ReturnForm } from "./Forms";
 import { Dashboard } from "./Dashboard";
 import { ExcelPage } from "./Excel";
@@ -61,7 +61,12 @@ import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
 import { LotsPanel } from "./Lots";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
-import { BALANCE_ROWS_LIMIT } from "../shared/limits";
+import {
+  BALANCE_ROWS_LIMIT,
+  LIST_LIMIT_MAX,
+  LIST_PAGE,
+  TRANSIT_LIST_LIMIT,
+} from "../shared/limits";
 import { scaled } from "../core/numbers";
 
 const nav = [
@@ -95,6 +100,15 @@ function shortcut(event: KeyboardEvent, letter: "f" | "r") {
     : event.code.replace(/^Key/, "").toLowerCase();
   return pressed === letter;
 }
+/**
+ * Ctrl+1…Ctrl+9 — раздел меню с этим номером (по видимому порядку). Цифра берётся по положению клавиши (event.code):
+ * на любой раскладке и с цифровой клавиатуры; с Shift или Alt сочетание не срабатывает.
+ */
+function sectionNumber(event: KeyboardEvent): number | null {
+  if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey) return null;
+  const m = /^(?:Digit|Numpad)([1-9])$/.exec(event.code);
+  return m ? Number(m[1]) : null;
+}
 export function App() {
   const [progress, setProgress] = useState<{
     phase: string;
@@ -114,6 +128,9 @@ export function App() {
   const [sort, setSort] = useState("name");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  // Сколько последних документов периода и записей журнала запрошено у ядра («Показать ещё» увеличивает).
+  const [documentLimit, setDocumentLimit] = useState(LIST_PAGE);
+  const [auditLimit, setAuditLimit] = useState(LIST_PAGE);
   const [selectedPeriod, setSelectedPeriod] = useState<string | number | null>("all");
   const [sessionError, setSessionError] = useState("");
   const [sessionRetry, setSessionRetry] = useState(0);
@@ -147,7 +164,7 @@ export function App() {
     void window.storeflow
       .call<SessionInfo>("session", {})
       .then((s) => setSession({ ready: true, ...s }))
-      .catch(e => setSessionError(e instanceof Error ? e.message : String(e)));
+      .catch(e => setSessionError(errorText(e)));
   }, [sessionRetry]);
   const locked = session.ready && session.protected && !session.user;
   const [selected, setSelected] = useState<string[]>([]);
@@ -181,6 +198,8 @@ export function App() {
       store: store || undefined,
       from: from ? new Date(from + "T00:00:00").toISOString() : undefined,
       to: to ? new Date(to + "T23:59:59.999").toISOString() : undefined,
+      documentLimit,
+      auditLimit,
     });
     setData(result);
     setLang(
@@ -189,7 +208,9 @@ export function App() {
         : "ru",
     );
     setTheme(result.settings.theme ?? "light");
-  }, [search, page, category, sort, store, from, to]);
+  }, [search, page, category, sort, store, from, to, documentLimit, auditLimit]);
+  // Новый период или точка — список документов снова начинается с последних 200.
+  useEffect(() => setDocumentLimit(LIST_PAGE), [store, from, to]);
   // Обработчики кнопок держат «старую» версию refresh (до setCategory("") и т. п.). После действия
   // обновление данных должно использовать актуальные фильтры, иначе устаревший снимок
   // перезапишет правильный (гонка при переключении демо).
@@ -200,7 +221,7 @@ export function App() {
     if (!session.ready || locked) return;
     let valid = true;
     const timer = setTimeout(() => {
-      if (valid) void refresh().catch((e) => setError(String(e)));
+      if (valid) void refresh().catch((e) => setError(errorText(e)));
     }, 150);
     return () => {
       valid = false;
@@ -210,6 +231,7 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = lang;
+    setErrorLanguage(lang);
     try {
       localStorage.setItem("storeflow.theme", theme);
       localStorage.setItem("storeflow.lang", lang);
@@ -250,7 +272,7 @@ export function App() {
     void window.storeflow
       .call<AutomationStatus>("automationStatus", {})
       .then((status) => live && setAutomation(status))
-      .catch(e => { if (live && !locked && session.ready) setError(e instanceof Error ? e.message : String(e)); });
+      .catch(e => { if (live && !locked && session.ready) setError(errorText(e)); });
     return () => {
       live = false;
     };
@@ -271,7 +293,7 @@ export function App() {
       }
       return value;
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(errorText(e));
       throw e;
     } finally {
       pending.current--;
@@ -298,7 +320,7 @@ export function App() {
   }
   const safe = (fn: () => Promise<unknown>) => {
     void fn().catch((e) =>
-      setError(e instanceof Error ? e.message : String(e)),
+      setError(errorText(e)),
     );
   };
   /** Переход в раздел из меню, колокольчика и шагов помощника. */
@@ -309,6 +331,9 @@ export function App() {
     setNotification(false);
     safe(() => refresh());
   };
+  // Последняя версия openSection: обработчик клавиш живёт дольше одного рендера (иначе он обновлял бы данные со старыми фильтрами).
+  const openSectionRef = useRef(openSection);
+  openSectionRef.current = openSection;
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       // Удержание клавиши (event.repeat) и ввод через IME не должны повторять обновление данных.
@@ -318,14 +343,27 @@ export function App() {
         const search = document.querySelector<HTMLInputElement>('input[type="search"]');
         if (search) { event.preventDefault(); search.focus(); search.select(); }
       }
-      if (shortcut(event, "r")) {
+      // F5 — как Ctrl+R: перечитать данные (меню приложения отключено, поэтому перезагрузки окна по F5 нет)
+      if (shortcut(event, "r") || (event.key === "F5" && !event.ctrlKey && !event.metaKey && !event.shiftKey)) {
         event.preventDefault();
-        void refreshLatest().catch(e => setError(String(e)));
+        void refreshLatest().catch(e => setError(errorText(e)));
+      }
+      const number = sectionNumber(event);
+      if (number !== null) {
+        // тот же отбор разделов по правам роли, что и у меню
+        const keys = nav
+          .map(([key]) => key)
+          .filter((key) => !session.protected || (session.user !== null && can(session.user.role, sectionCapability[key] ?? "admin")));
+        const target = keys[number - 1];
+        if (target) {
+          event.preventDefault();
+          openSectionRef.current(target);
+        }
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [locked, session.ready, modal, confirmation, refreshLatest]);
+  }, [locked, session.ready, session.protected, session.user, modal, confirmation, refreshLatest]);
   function preset(n: number | "month" | "today" | "yesterday" | "all") {
     setSelectedPeriod(n);
     if (n === "all") {
@@ -371,6 +409,33 @@ export function App() {
   const documents = data.documents.filter((d) =>
     section === "sales" ? d.kind === "sale" || d.kind === "return" : true,
   );
+  /**
+   * Подпись под списком, обрезанным пределом выдачи: сколько показано из скольких, «Показать ещё» и предел, выше
+   * которого окно не показывает. Без неё обрезанный список выглядел полным: старые продажи и возвраты были недоступны.
+   */
+  const moreFooter = (
+    total: number,
+    shown: number,
+    limit: number,
+    more: () => void,
+  ) =>
+    total > shown ? (
+      <div className="pagination">
+        <span role="status">
+          {t("listShown")
+            .replace("{shown}", String(shown))
+            .replace("{total}", String(total))}
+        </span>
+        <button disabled={limit >= LIST_LIMIT_MAX} onClick={more}>
+          {t("stMore")}
+        </button>
+        {limit >= LIST_LIMIT_MAX && (
+          <span className="footnote" role="status">
+            {t("listMax").replace("{n}", String(LIST_LIMIT_MAX))}
+          </span>
+        )}
+      </div>
+    ) : null;
   // Разделы меню по правам роли; без защиты видны все.
   const visibleNav = nav.filter(
     ([key]) =>
@@ -661,6 +726,13 @@ export function App() {
                   ),
                 ])}
             />
+            {data.transitTotal > TRANSIT_LIST_LIMIT && (
+              <p className="footnote" role="status">
+                {t("transitTruncated")
+                  .replace("{n}", String(TRANSIT_LIST_LIMIT))
+                  .replace("{total}", String(data.transitTotal))}
+              </p>
+            )}
           </section>
           <ReservationsPanel />
           <LotsPanel />
@@ -719,6 +791,9 @@ export function App() {
                 ),
               ])}
             />
+            {moreFooter(data.salesTotal, documents.length, documentLimit, () =>
+              setDocumentLimit((n) => Math.min(n + LIST_PAGE, LIST_LIMIT_MAX)),
+            )}
           </section>
         </>
       );
@@ -798,6 +873,9 @@ export function App() {
               </details>,
             ])}
           />
+          {moreFooter(data.auditTotal, data.audit.length, auditLimit, () =>
+            setAuditLimit((n) => Math.min(n + LIST_PAGE, LIST_LIMIT_MAX)),
+          )}
         </section>
       );
       break;
@@ -894,6 +972,7 @@ export function App() {
                 </select>
               </Field>
             </div>
+            <p className="footnote">{t("hotkeysHint")}</p>
           </section>
           <section className="panel">
             <h2>{t("backup")}</h2>
@@ -1286,7 +1365,7 @@ function PriceInner({
             void (async () => {
               await act("bulkPrice", { ids, price: scaled(price, 2) });
               close();
-            })().catch((e) => setError(String(e)));
+            })().catch((e) => setError(errorText(e)));
           }}
         >
           {t("save")}

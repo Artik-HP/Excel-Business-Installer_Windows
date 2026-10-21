@@ -1,0 +1,3250 @@
+[
+ {
+  "message": "У этого плана нет таблицы для файла",
+  "places": [
+   "src/core/assistant/index.ts:719"
+  ]
+ },
+ {
+  "message": "Для этого плана нечего применять",
+  "places": [
+   "src/core/assistant/index.ts:743"
+  ]
+ },
+ {
+  "message": "Пользователь с таким именем уже есть",
+  "places": [
+   "src/core/auth/users.ts:206"
+  ]
+ },
+ {
+  "message": "Пользователь не найден",
+  "places": [
+   "src/core/auth/users.ts:231",
+   "src/core/auth/users.ts:270"
+  ]
+ },
+ {
+  "message": "Нельзя лишить прав единственного владельца",
+  "places": [
+   "src/core/auth/users.ts:250"
+  ]
+ },
+ {
+  "message": "Нельзя отключить единственного владельца",
+  "places": [
+   "src/core/auth/users.ts:262"
+  ]
+ },
+ {
+  "message": "Нельзя удалить единственного владельца: выключите защиту, если она больше не нужна",
+  "places": [
+   "src/core/auth/users.ts:276"
+  ]
+ },
+ {
+  "message": "Код восстановления не подходит",
+  "places": [
+   "src/core/auth/users.ts:291"
+  ]
+ },
+ {
+  "message": "Владелец не найден",
+  "places": [
+   "src/core/auth/users.ts:294"
+  ]
+ },
+ {
+  "message": "Фоновый автозапуск доступен в установленной Windows-версии; Portable и dev-режим не регистрируют задания",
+  "places": [
+   "src/core/background.ts:83"
+  ]
+ },
+ {
+  "message": "Не удалось определить пользователя Windows",
+  "places": [
+   "src/core/background.ts:89"
+  ]
+ },
+ {
+  "message": "Graph вернул недоверенную ссылку страницы или курсора",
+  "places": [
+   "src/core/connections/graph.ts:26"
+  ]
+ },
+ {
+  "message": "OneDrive вернул недоверенную ссылку сессии загрузки",
+  "places": [
+   "src/core/connections/graph.ts:45"
+  ]
+ },
+ {
+  "message": "Graph вернул некорректный список изменений",
+  "places": [
+   "src/core/connections/graph.ts:74"
+  ]
+ },
+ {
+  "message": "Graph вернул изменение без ID",
+  "places": [
+   "src/core/connections/graph.ts:77"
+  ]
+ },
+ {
+  "message": "Graph не вернул курсор полного набора изменений",
+  "places": [
+   "src/core/connections/graph.ts:88"
+  ]
+ },
+ {
+  "message": "Изменения Graph превышают 20 страниц: курсор не продвинут",
+  "places": [
+   "src/core/connections/graph.ts:92"
+  ]
+ },
+ {
+  "message": "OneDrive вернул некорректный диапазон загрузки",
+  "places": [
+   "src/core/connections/graph.ts:119"
+  ]
+ },
+ {
+  "message": "OneDrive вернул просроченную сессию загрузки",
+  "places": [
+   "src/core/connections/graph.ts:146"
+  ]
+ },
+ {
+  "message": "OneDrive завершил загрузку до последнего фрагмента",
+  "places": [
+   "src/core/connections/graph.ts:173"
+  ]
+ },
+ {
+  "message": "OneDrive не подтвердил фрагмент загрузки",
+  "places": [
+   "src/core/connections/graph.ts:178"
+  ]
+ },
+ {
+  "message": "OneDrive не подтвердил точный диапазон загрузки",
+  "places": [
+   "src/core/connections/graph.ts:181"
+  ]
+ },
+ {
+  "message": "Не удалось завершить сессию загрузки OneDrive",
+  "places": [
+   "src/core/connections/graph.ts:184"
+  ]
+ },
+ {
+  "message": "Нет соединения с сервисом или превышено время ожидания. Проверьте интернет и прокси.",
+  "places": [
+   "src/core/connections/http.ts:27"
+  ]
+ },
+ {
+  "message": "Авторизация истекла: подключите учётную запись заново",
+  "places": [
+   "src/core/connections/http.ts:62"
+  ]
+ },
+ {
+  "message": "Нет разрешения на ресурс: проверьте доступ и scopes",
+  "places": [
+   "src/core/connections/http.ts:62"
+  ]
+ },
+ {
+  "message": "Превышен лимит API; повторите позже",
+  "places": [
+   "src/core/connections/http.ts:62"
+  ]
+ },
+ {
+  "message": "Ошибка внешнего сервиса HTTP {0}",
+  "places": [
+   "src/core/connections/http.ts:62"
+  ]
+ },
+ {
+  "message": "Сервис вернул некорректный JSON",
+  "places": [
+   "src/core/connections/http.ts:99"
+  ]
+ },
+ {
+  "message": "Для сессии загрузки сохраните подключение",
+  "places": [
+   "src/core/connections/index.ts:42"
+  ]
+ },
+ {
+  "message": "CRM/POS-адаптер выбирается для REST-подключения",
+  "places": [
+   "src/core/connections/index.ts:60"
+  ]
+ },
+ {
+  "message": "Дождитесь завершения авторизации или обновления токена",
+  "places": [
+   "src/core/connections/index.ts:66",
+   "src/core/connections/index.ts:71",
+   "src/core/connections/index.ts:77"
+  ]
+ },
+ {
+  "message": "Секрет не должен содержать переводов строки",
+  "places": [
+   "src/core/connections/index.ts:79"
+  ]
+ },
+ {
+  "message": "Вход уже выполняется",
+  "places": [
+   "src/core/connections/index.ts:90"
+  ]
+ },
+ {
+  "message": "Шифрование Windows недоступно",
+  "places": [
+   "src/core/connections/index.ts:92"
+  ]
+ },
+ {
+  "message": "REST использует Bearer API-токен",
+  "places": [
+   "src/core/connections/index.ts:95"
+  ]
+ },
+ {
+  "message": "Сначала подключите учётную запись",
+  "places": [
+   "src/core/connections/index.ts:120"
+  ]
+ },
+ {
+  "message": "Запрос с токеном к постороннему серверу запрещён",
+  "places": [
+   "src/core/connections/index.ts:147"
+  ]
+ },
+ {
+  "message": "Отслеживание изменений поддерживает OneDrive",
+  "places": [
+   "src/core/connections/index.ts:190"
+  ]
+ },
+ {
+  "message": "Максимальный размер загрузки — 200 МБ",
+  "places": [
+   "src/core/connections/index.ts:243"
+  ]
+ },
+ {
+  "message": "В файле нет таблицы",
+  "places": [
+   "src/core/connections/index.ts:249",
+   "src/core/workflow/steps.ts:218"
+  ]
+ },
+ {
+  "message": "OAuth HTTP {0}: проверьте регистрацию приложения, Client ID, consent и срок refresh-токена",
+  "places": [
+   "src/core/connections/oauth.ts:49"
+  ]
+ },
+ {
+  "message": "Некорректный ответ OAuth",
+  "places": [
+   "src/core/connections/oauth.ts:63"
+  ]
+ },
+ {
+  "message": "Нет refresh-токена; выполните вход заново",
+  "places": [
+   "src/core/connections/oauth.ts:78"
+  ]
+ },
+ {
+  "message": "Сначала укажите Client ID зарегистрированного desktop-приложения",
+  "places": [
+   "src/core/connections/oauth.ts:95"
+  ]
+ },
+ {
+  "message": "Время входа истекло (3 минуты)",
+  "places": [
+   "src/core/connections/oauth.ts:130"
+  ]
+ },
+ {
+  "message": "Пользователь или провайдер отклонил авторизацию",
+  "places": [
+   "src/core/connections/oauth.ts:152"
+  ]
+ },
+ {
+  "message": "Нужен обычный локальный файл",
+  "places": [
+   "src/core/connections/paths.ts:11"
+  ]
+ },
+ {
+  "message": "Каталог данных StoreFlow защищён: выберите отдельную папку для обмена",
+  "places": [
+   "src/core/connections/paths.ts:27"
+  ]
+ },
+ {
+  "message": "Провайдер уже зарегистрирован",
+  "places": [
+   "src/core/connections/providers.ts:37"
+  ]
+ },
+ {
+  "message": "Провайдер не установлен: {0}",
+  "places": [
+   "src/core/connections/providers.ts:42"
+  ]
+ },
+ {
+  "message": "Укажите Spreadsheet ID из URL Google Sheets",
+  "places": [
+   "src/core/connections/providers.ts:49"
+  ]
+ },
+ {
+  "message": "Укажите безопасный путь файла в OneDrive",
+  "places": [
+   "src/core/connections/providers.ts:59"
+  ]
+ },
+ {
+  "message": "Graph вернул некорректную ссылку на следующую страницу",
+  "places": [
+   "src/core/connections/providers.ts:80"
+  ]
+ },
+ {
+  "message": "Graph вернул недоверенную ссылку на следующую страницу",
+  "places": [
+   "src/core/connections/providers.ts:88"
+  ]
+ },
+ {
+  "message": "Ожидается таблица до 50 000 строк и 200 столбцов",
+  "places": [
+   "src/core/connections/providers.ts:106"
+  ]
+ },
+ {
+  "message": "Таблица не содержит заголовков",
+  "places": [
+   "src/core/connections/providers.ts:111"
+  ]
+ },
+ {
+  "message": "Нужна таблица, а не бинарный файл",
+  "places": [
+   "src/core/connections/providers.ts:126"
+  ]
+ },
+ {
+  "message": "Для одного API-запроса таблица должна быть не больше 4 МБ",
+  "places": [
+   "src/core/connections/providers.ts:129"
+  ]
+ },
+ {
+  "message": "Каталог Graph превышает {0} страниц: сузьте папку",
+  "places": [
+   "src/core/connections/providers.ts:196"
+  ]
+ },
+ {
+  "message": "OneDrive не вернул ссылку загрузки",
+  "places": [
+   "src/core/connections/providers.ts:207"
+  ]
+ },
+ {
+  "message": "OneDrive вернул недоверенный адрес загрузки",
+  "places": [
+   "src/core/connections/providers.ts:222"
+  ]
+ },
+ {
+  "message": "Для OneDrive нужен файл",
+  "places": [
+   "src/core/connections/providers.ts:231"
+  ]
+ },
+ {
+  "message": "Загрузка OneDrive: лимит 200 МБ",
+  "places": [
+   "src/core/connections/providers.ts:233"
+  ]
+ },
+ {
+  "message": "REST вернул неоднородные записи",
+  "places": [
+   "src/core/connections/providers.ts:272"
+  ]
+ },
+ {
+  "message": "Слишком большая таблица REST",
+  "places": [
+   "src/core/connections/providers.ts:275"
+  ]
+ },
+ {
+  "message": "Недопустимый URL REST",
+  "places": [
+   "src/core/connections/providers.ts:308"
+  ]
+ },
+ {
+  "message": "REST-запрос не может менять сервер подключения",
+  "places": [
+   "src/core/connections/providers.ts:311"
+  ]
+ },
+ {
+  "message": "Файл подключений повреждён; сохранение остановлено, исходный файл сохранён",
+  "places": [
+   "src/core/connections/store.ts:49"
+  ]
+ },
+ {
+  "message": "Подключение не найдено",
+  "places": [
+   "src/core/connections/store.ts:70",
+   "src/core/connections/store.ts:134",
+   "src/core/connections/store.ts:144",
+   "src/core/connections/store.ts:158"
+  ]
+ },
+ {
+  "message": "Windows не смогла расшифровать подключение. Выполните вход заново в этой учётной записи.",
+  "places": [
+   "src/core/connections/store.ts:81"
+  ]
+ },
+ {
+  "message": "Шифрование Windows недоступно: секреты не сохраняются",
+  "places": [
+   "src/core/connections/store.ts:131"
+  ]
+ },
+ {
+  "message": "Файл профилей синхронизации повреждён; исходный файл сохранён",
+  "places": [
+   "src/core/connections/sync.ts:37"
+  ]
+ },
+ {
+  "message": "Автоматический REST POST требует специализированного идемпотентного CRM/POS-адаптера; ручная загрузка доступна",
+  "places": [
+   "src/core/connections/sync.ts:79"
+  ]
+ },
+ {
+  "message": "Максимум 100 профилей синхронизации",
+  "places": [
+   "src/core/connections/sync.ts:85"
+  ]
+ },
+ {
+  "message": "Профиль синхронизации не найден",
+  "places": [
+   "src/core/connections/sync.ts:100"
+  ]
+ },
+ {
+  "message": "Синхронизация уже выполняется для этого файла",
+  "places": [
+   "src/core/connections/sync.ts:103"
+  ]
+ },
+ {
+  "message": "Версия базы несовместима с приложением: она создана более новой версией",
+  "places": [
+   "src/core/database.ts:83"
+  ]
+ },
+ {
+  "message": "Версия базы несовместима с приложением",
+  "places": [
+   "src/core/database.ts:98"
+  ]
+ },
+ {
+  "message": "Миграция {0} нарушила внешние ключи",
+  "places": [
+   "src/core/database.ts:126"
+  ]
+ },
+ {
+  "message": "Нельзя перезаписать рабочую базу",
+  "places": [
+   "src/core/database.ts:186",
+   "src/main.ts:947"
+  ]
+ },
+ {
+  "message": "Для расчёта контрольной цифры нужно 7 или 12 цифр",
+  "places": [
+   "src/core/documents/barcode.ts:43"
+  ]
+ },
+ {
+  "message": "Для этого документа нет печатной формы",
+  "places": [
+   "src/core/documents/builders.ts:233"
+  ]
+ },
+ {
+  "message": "Слишком много ценников: не более {0} за раз",
+  "places": [
+   "src/core/documents/builders.ts:610"
+  ]
+ },
+ {
+  "message": "Выберите файл с картинкой",
+  "places": [
+   "src/core/documents/index.ts:115"
+  ]
+ },
+ {
+  "message": "Логотип больше 512 КБ: уменьшите картинку",
+  "places": [
+   "src/core/documents/index.ts:117"
+  ]
+ },
+ {
+  "message": "Логотип должен быть картинкой PNG, JPEG, GIF или WebP",
+  "places": [
+   "src/core/documents/index.ts:121"
+  ]
+ },
+ {
+  "message": "Документ не найден в журнале",
+  "places": [
+   "src/core/documents/index.ts:162"
+  ]
+ },
+ {
+  "message": "Сначала сформируйте документ: нужен номер",
+  "places": [
+   "src/core/documents/index.ts:238"
+  ]
+ },
+ {
+  "message": "Этот вид документа не получает номера",
+  "places": [
+   "src/core/documents/index.ts:295"
+  ]
+ },
+ {
+  "message": "Документ уже отменён",
+  "places": [
+   "src/core/documents/index.ts:359"
+  ]
+ },
+ {
+  "message": "Операция отменена",
+  "places": [
+   "src/core/excel.ts:78",
+   "src/core/table/formats.ts:211",
+   "src/core/table/formats.ts:364",
+   "src/core/table/formats.ts:433",
+   "src/core/table/legacy.ts:44",
+   "src/core/table/legacy.ts:63",
+   "src/core/table/legacy.ts:75",
+   "src/core/table/transfer.ts:491",
+   "src/core/table/transfer.ts:775",
+   "src/core/table/transfer.ts:782",
+   "src/core/table/transfer.ts:806",
+   "src/core/table/transfer.ts:811",
+   "src/core/table/xlsx-stream.ts:124"
+  ]
+ },
+ {
+  "message": "В книге нет строк данных",
+  "places": [
+   "src/core/excel.ts:80"
+  ]
+ },
+ {
+  "message": "Выберите файл повторно",
+  "places": [
+   "src/core/excel.ts:105",
+   "src/core/modules/table.ts:25",
+   "src/core/modules/table.ts:136"
+  ]
+ },
+ {
+  "message": "Лист не найден",
+  "places": [
+   "src/core/excel.ts:107",
+   "src/core/trading/workbook.ts:430",
+   "src/core/trading/workbook.ts:462",
+   "src/core/trading/workbook.ts:503",
+   "src/core/trading/workbook.ts:794"
+  ]
+ },
+ {
+  "message": "Выберите магазин",
+  "places": [
+   "src/core/excel.ts:140"
+  ]
+ },
+ {
+  "message": "Не сопоставлено обязательное поле: {0}",
+  "places": [
+   "src/core/excel.ts:151"
+  ]
+ },
+ {
+  "message": "Пустой SKU",
+  "places": [
+   "src/core/excel.ts:160"
+  ]
+ },
+ {
+  "message": "Повторный SKU",
+  "places": [
+   "src/core/excel.ts:162"
+  ]
+ },
+ {
+  "message": "Товар отсутствует в каталоге",
+  "places": [
+   "src/core/excel.ts:170"
+  ]
+ },
+ {
+  "message": "Товар архивирован: {0}",
+  "places": [
+   "src/core/excel.ts:172",
+   "src/core/ledger.ts:328",
+   "src/core/ledger.ts:610",
+   "src/core/purchasing.ts:355"
+  ]
+ },
+ {
+  "message": "SKU уже существует; выберите подтверждённое обновление",
+  "places": [
+   "src/core/excel.ts:174"
+  ]
+ },
+ {
+  "message": "Конфликт штрихкода",
+  "places": [
+   "src/core/excel.ts:188"
+  ]
+ },
+ {
+  "message": "Неизвестная единица измерения",
+  "places": [
+   "src/core/excel.ts:203"
+  ]
+ },
+ {
+  "message": "Единица измерения не совпадает с каталогом",
+  "places": [
+   "src/core/excel.ts:205"
+  ]
+ },
+ {
+  "message": "Поставщик не найден: {0}",
+  "places": [
+   "src/core/excel.ts:222"
+  ]
+ },
+ {
+  "message": "Нельзя менять единицу измерения товара с историей",
+  "places": [
+   "src/core/excel.ts:234",
+   "src/core/ledger.ts:79"
+  ]
+ },
+ {
+  "message": "Укажите количество; нулевой остаток вводится числом 0",
+  "places": [
+   "src/core/excel.ts:236"
+  ]
+ },
+ {
+  "message": "Слишком большое количество",
+  "places": [
+   "src/core/excel.ts:240"
+  ]
+ },
+ {
+  "message": "Штучный товар требует целого количества",
+  "places": [
+   "src/core/excel.ts:242",
+   "src/core/ledger.ts:330",
+   "src/core/ledger.ts:476",
+   "src/core/ledger.ts:612"
+  ]
+ },
+ {
+  "message": "Количество продажи должно быть положительным",
+  "places": [
+   "src/core/excel.ts:244"
+  ]
+ },
+ {
+  "message": "Некорректная дата",
+  "places": [
+   "src/core/excel.ts:261"
+  ]
+ },
+ {
+  "message": "Дата: ДД.ММ.ГГГГ, ГГГГ-ММ-ДД или ISO с часовым поясом",
+  "places": [
+   "src/core/excel.ts:268"
+  ]
+ },
+ {
+  "message": "Недостаточно товара: {0}",
+  "places": [
+   "src/core/excel.ts:277",
+   "src/core/ledger.ts:340"
+  ]
+ },
+ {
+  "message": "Этот импорт уже проведён",
+  "places": [
+   "src/core/excel.ts:294",
+   "src/core/excel.ts:308"
+  ]
+ },
+ {
+  "message": "Исправьте ошибки перед импортом",
+  "places": [
+   "src/core/excel.ts:296",
+   "src/core/excel.ts:310"
+  ]
+ },
+ {
+  "message": "Операция отменена; изменения откачены",
+  "places": [
+   "src/core/excel.ts:314",
+   "src/core/excel.ts:323"
+  ]
+ },
+ {
+  "message": "Выберите файл и лист повторно",
+  "places": [
+   "src/core/excel.ts:369",
+   "src/core/modules/table.ts:31"
+  ]
+ },
+ {
+  "message": "Ячейка вне таблицы",
+  "places": [
+   "src/core/excel.ts:391"
+  ]
+ },
+ {
+  "message": "Лимит строк",
+  "places": [
+   "src/core/excel.ts:399",
+   "src/core/excel.ts:454"
+  ]
+ },
+ {
+  "message": "Укажите уникальное название столбца",
+  "places": [
+   "src/core/excel.ts:410"
+  ]
+ },
+ {
+  "message": "Выберите колонку цены",
+  "places": [
+   "src/core/excel.ts:437"
+  ]
+ },
+ {
+  "message": "Для объединения заголовки и порядок столбцов должны совпадать",
+  "places": [
+   "src/core/excel.ts:449"
+  ]
+ },
+ {
+  "message": "Колонка ключа не найдена",
+  "places": [
+   "src/core/excel.ts:458"
+  ]
+ },
+ {
+  "message": "Пустой или повторный ключ сравнения",
+  "places": [
+   "src/core/excel.ts:463"
+  ]
+ },
+ {
+  "message": "Нельзя перезаписать исходную книгу; сохраните новую копию",
+  "places": [
+   "src/core/excel.ts:495"
+  ]
+ },
+ {
+  "message": "Токен бота выглядит так: 123456789:AAH… — его выдаёт @BotFather",
+  "places": [
+   "src/core/integrations/index.ts:64"
+  ]
+ },
+ {
+  "message": "Токен может содержать только печатные латинские символы без переводов строки",
+  "places": [
+   "src/core/integrations/index.ts:68"
+  ]
+ },
+ {
+  "message": "Шифрование Windows недоступно на этом компьютере: токен не сохранён",
+  "places": [
+   "src/core/integrations/store.ts:136"
+  ]
+ },
+ {
+  "message": "Другой процесс или webhook уже получает обновления этого бота",
+  "places": [
+   "src/core/integrations/telegram-commands.ts:110"
+  ]
+ },
+ {
+  "message": "Лимит Telegram; опрос приостановлен на минуту",
+  "places": [
+   "src/core/integrations/telegram-commands.ts:116"
+  ]
+ },
+ {
+  "message": "Telegram не принял запрос команды",
+  "places": [
+   "src/core/integrations/telegram-commands.ts:123"
+  ]
+ },
+ {
+  "message": "Повреждён локальный журнал команд Telegram",
+  "places": [
+   "src/core/integrations/telegram-commands.ts:137"
+  ]
+ },
+ {
+  "message": "Ссылка на изображение содержит управляющие символы",
+  "places": [
+   "src/core/ledger.ts:28"
+  ]
+ },
+ {
+  "message": "Изображение: укажите имя файла или ссылку http(s)",
+  "places": [
+   "src/core/ledger.ts:32"
+  ]
+ },
+ {
+  "message": "Товар не найден",
+  "places": [
+   "src/core/ledger.ts:58",
+   "src/core/pricelist.ts:225",
+   "src/core/pricelist.ts:778"
+  ]
+ },
+ {
+  "message": "Максимальный запас не может быть меньше минимального",
+  "places": [
+   "src/core/ledger.ts:92"
+  ]
+ },
+ {
+  "message": "Поставщик не найден",
+  "places": [
+   "src/core/ledger.ts:98",
+   "src/core/ledger.ts:691",
+   "src/core/pricelist.ts:220",
+   "src/core/pricelist.ts:319",
+   "src/core/purchasing.ts:309"
+  ]
+ },
+ {
+  "message": "Нельзя отключить «{0}»: в её адрес идут перемещения ({1}). Сначала подтвердите получение",
+  "places": [
+   "src/core/ledger.ts:184"
+  ]
+ },
+ {
+  "message": "Выберите активный магазин",
+  "places": [
+   "src/core/ledger.ts:246"
+  ]
+ },
+ {
+  "message": "Недостаточно товара или некорректная стоимость остатка",
+  "places": [
+   "src/core/ledger.ts:268"
+  ]
+ },
+ {
+  "message": "Документ не найден",
+  "places": [
+   "src/core/ledger.ts:287"
+  ]
+ },
+ {
+  "message": "Идентификатор операции уже использован с другими данными",
+  "places": [
+   "src/core/ledger.ts:308"
+  ]
+ },
+ {
+  "message": "Магазины перемещения должны отличаться",
+  "places": [
+   "src/core/ledger.ts:316"
+  ]
+ },
+ {
+  "message": "Объедините повторяющиеся товары в одну позицию",
+  "places": [
+   "src/core/ledger.ts:320",
+   "src/core/purchasing.ts:316",
+   "src/core/purchasing.ts:501"
+  ]
+ },
+ {
+  "message": "Скидки доступны только для продажи",
+  "places": [
+   "src/core/ledger.ts:322"
+  ]
+ },
+ {
+  "message": "Для инвентаризации нужна причина корректировки",
+  "places": [
+   "src/core/ledger.ts:324"
+  ]
+ },
+ {
+  "message": "Количество должно быть положительным",
+  "places": [
+   "src/core/ledger.ts:334"
+  ]
+ },
+ {
+  "message": "Товар в резерве: {0}. Свободно {1}, нужно {2}",
+  "places": [
+   "src/core/ledger.ts:346"
+  ]
+ },
+ {
+  "message": "Скидка превышает сумму позиции",
+  "places": [
+   "src/core/ledger.ts:364"
+  ]
+ },
+ {
+  "message": "Скидка превышает сумму документа",
+  "places": [
+   "src/core/ledger.ts:376"
+  ]
+ },
+ {
+  "message": "Серийные номера доступны только для штучного товара",
+  "places": [
+   "src/core/ledger.ts:427"
+  ]
+ },
+ {
+  "message": "Идентификатор возврата занят",
+  "places": [
+   "src/core/ledger.ts:462"
+  ]
+ },
+ {
+  "message": "Возврат должен ссылаться на продажу",
+  "places": [
+   "src/core/ledger.ts:467"
+  ]
+ },
+ {
+  "message": "Повторная позиция возврата",
+  "places": [
+   "src/core/ledger.ts:469"
+  ]
+ },
+ {
+  "message": "Количество возврата превышает проданное",
+  "places": [
+   "src/core/ledger.ts:474"
+  ]
+ },
+ {
+  "message": "Это не перемещение",
+  "places": [
+   "src/core/ledger.ts:537"
+  ]
+ },
+ {
+  "message": "Точка-получатель «{0}» отключена. Включите её в разделе «Магазины», чтобы принять перемещение: товар остаётся «в пути» и не потерян",
+  "places": [
+   "src/core/ledger.ts:544"
+  ]
+ },
+ {
+  "message": "Резерв не найден",
+  "places": [
+   "src/core/ledger.ts:586"
+  ]
+ },
+ {
+  "message": "Идентификатор резерва уже использован с другими данными",
+  "places": [
+   "src/core/ledger.ts:602"
+  ]
+ },
+ {
+  "message": "Срок резерва уже прошёл",
+  "places": [
+   "src/core/ledger.ts:614"
+  ]
+ },
+ {
+  "message": "Недостаточно свободного товара: {0} (доступно {1})",
+  "places": [
+   "src/core/ledger.ts:617"
+  ]
+ },
+ {
+  "message": "Исполненный резерв нельзя снять",
+  "places": [
+   "src/core/ledger.ts:641"
+  ]
+ },
+ {
+  "message": "Недостаточный остаток партии",
+  "places": [
+   "src/core/lots.ts:44"
+  ]
+ },
+ {
+  "message": "Серийный номер соответствует одной штуке",
+  "places": [
+   "src/core/lots.ts:50"
+  ]
+ },
+ {
+  "message": "Этот серийный номер уже есть в наличии",
+  "places": [
+   "src/core/lots.ts:59"
+  ]
+ },
+ {
+  "message": "Число уникальных серийных номеров должно совпадать с количеством штук",
+  "places": [
+   "src/core/lots.ts:90"
+  ]
+ },
+ {
+  "message": "Серийный номер уже зарегистрирован; используйте возврат исходной продажи",
+  "places": [
+   "src/core/lots.ts:109"
+  ]
+ },
+ {
+  "message": "У существующей партии другой срок годности",
+  "places": [
+   "src/core/lots.ts:113"
+  ]
+ },
+ {
+  "message": "Срок годности задаётся при поступлении",
+  "places": [
+   "src/core/lots.ts:140"
+  ]
+ },
+ {
+  "message": "Проверьте количество и уникальность серийных номеров",
+  "places": [
+   "src/core/lots.ts:159"
+  ]
+ },
+ {
+  "message": "Недостаточно подходящих партий: проверьте срок годности, партию и серийные номера",
+  "places": [
+   "src/core/lots.ts:171"
+  ]
+ },
+ {
+  "message": "Возврат превышает исходные партии продажи",
+  "places": [
+   "src/core/lots.ts:207"
+  ]
+ },
+ {
+  "message": "Для формулы выберите XLSX / Choose XLSX for a formula",
+  "places": [
+   "src/core/modules/formulas.ts:31"
+  ]
+ },
+ {
+  "message": "Лимит экспорта: 100 000 строк, 200 столбцов / Export limit: 100,000 rows, 200 columns",
+  "places": [
+   "src/core/modules/formulas.ts:37"
+  ]
+ },
+ {
+  "message": "Выберите файл повторно / Reopen the file",
+  "places": [
+   "src/core/modules/formulas.ts:42"
+  ]
+ },
+ {
+  "message": "Выберите лист / Select a worksheet",
+  "places": [
+   "src/core/modules/formulas.ts:44"
+  ]
+ },
+ {
+  "message": "Лист переименован в редакторе; откройте исходник повторно / Reopen the source after renaming sheets",
+  "places": [
+   "src/core/modules/formulas.ts:49"
+  ]
+ },
+ {
+  "message": "Диапазон вне таблицы",
+  "places": [
+   "src/core/modules/table.ts:77"
+  ]
+ },
+ {
+  "message": "Позиция листа вне книги",
+  "places": [
+   "src/core/modules/table.ts:97"
+  ]
+ },
+ {
+  "message": "Укажите уникальное допустимое имя листа (до 31 символа)",
+  "places": [
+   "src/core/modules/table.ts:104"
+  ]
+ },
+ {
+  "message": "Лимит: 100 листов",
+  "places": [
+   "src/core/modules/table.ts:111",
+   "src/core/trading/preflight.ts:33"
+  ]
+ },
+ {
+  "message": "Для всей книги выберите XLSX или ODS",
+  "places": [
+   "src/core/modules/table.ts:124"
+  ]
+ },
+ {
+  "message": "Строка вне таблицы",
+  "places": [
+   "src/core/modules/table.ts:206"
+  ]
+ },
+ {
+  "message": "Нечего отменять",
+  "places": [
+   "src/core/modules/table.ts:234"
+  ]
+ },
+ {
+  "message": "Нечего повторять",
+  "places": [
+   "src/core/modules/table.ts:247"
+  ]
+ },
+ {
+  "message": "Сеанс закрыт: откройте торговые файлы заново",
+  "places": [
+   "src/core/modules/trading.ts:35"
+  ]
+ },
+ {
+  "message": "Один лист выбран дважды",
+  "places": [
+   "src/core/modules/trading.ts:40"
+  ]
+ },
+ {
+  "message": "Выбранный лист не найден",
+  "places": [
+   "src/core/modules/trading.ts:43"
+  ]
+ },
+ {
+  "message": "Этот план уже применён; повторное списание запрещено",
+  "places": [
+   "src/core/modules/trading.ts:96"
+  ]
+ },
+ {
+  "message": "План устарел: рассчитайте заново",
+  "places": [
+   "src/core/modules/trading.ts:103"
+  ]
+ },
+ {
+  "message": "План не содержит перемещений",
+  "places": [
+   "src/core/modules/trading.ts:104"
+  ]
+ },
+ {
+  "message": "Выберите исходную книгу",
+  "places": [
+   "src/core/modules/trading.ts:160"
+  ]
+ },
+ {
+  "message": "Для отчёта выберите XLSX",
+  "places": [
+   "src/core/modules/trading.ts:166"
+  ]
+ },
+ {
+  "message": "Сначала рассчитайте актуальный план",
+  "places": [
+   "src/core/modules/trading.ts:170"
+  ]
+ },
+ {
+  "message": "Сначала рассчитайте аналитику",
+  "places": [
+   "src/core/modules/trading.ts:209"
+  ]
+ },
+ {
+  "message": "Для правил выберите JSON",
+  "places": [
+   "src/core/modules/trading.ts:286"
+  ]
+ },
+ {
+  "message": "Файл правил превышает 100 КБ",
+  "places": [
+   "src/core/modules/trading.ts:304"
+  ]
+ },
+ {
+  "message": "Режим «Заменить» необратимо подменяет данные результата: введите слово {0} (или REPLACE) для подтверждения",
+  "places": [
+   "src/core/modules/transfer.ts:172"
+  ]
+ },
+ {
+  "message": "Запуск не найден",
+  "places": [
+   "src/core/modules/transfer.ts:260",
+   "src/core/modules/transfer.ts:273",
+   "src/core/modules/transfer.ts:336",
+   "src/core/workflow/engine.ts:483"
+  ]
+ },
+ {
+  "message": "Этот перенос выполнен не на этом компьютере: откат недоступен",
+  "places": [
+   "src/core/modules/transfer.ts:276"
+  ]
+ },
+ {
+  "message": "Откатить можно только завершённый перенос или перенос с журналом восстановления",
+  "places": [
+   "src/core/modules/transfer.ts:286"
+  ]
+ },
+ {
+  "message": "Файл «{0}» изменён после переноса: откат остановлен, ничего не удалено и не восстановлено",
+  "places": [
+   "src/core/modules/transfer.ts:300"
+  ]
+ },
+ {
+  "message": "Резервная копия оригинала не найдена: откат невозможен",
+  "places": [
+   "src/core/modules/transfer.ts:310"
+  ]
+ },
+ {
+  "message": "Файл сценария слишком большой",
+  "places": [
+   "src/core/modules/workflow.ts:43"
+  ]
+ },
+ {
+  "message": "Файл не похож на сценарий StoreFlow",
+  "places": [
+   "src/core/modules/workflow.ts:48"
+  ]
+ },
+ {
+  "message": "Недостаточно прав для этого действия",
+  "places": [
+   "src/core/modules/workflow.ts:55",
+   "src/main.ts:520"
+  ]
+ },
+ {
+  "message": "Некорректные разделители числа: {0}",
+  "places": [
+   "src/core/numbers.ts:19",
+   "src/core/numbers.ts:26"
+  ]
+ },
+ {
+  "message": "Некорректное неотрицательное число: {0}",
+  "places": [
+   "src/core/numbers.ts:33"
+  ]
+ },
+ {
+  "message": "Допускается {0} знаков после запятой",
+  "places": [
+   "src/core/numbers.ts:36"
+  ]
+ },
+ {
+  "message": "Слишком большое значение",
+  "places": [
+   "src/core/numbers.ts:47"
+  ]
+ },
+ {
+  "message": "Некорректные параметры расчёта",
+  "places": [
+   "src/core/numbers.ts:52"
+  ]
+ },
+ {
+  "message": "Отрицательная цена",
+  "places": [
+   "src/core/pricelist.ts:102"
+  ]
+ },
+ {
+  "message": "В ячейке несколько чисел, цена неоднозначна: {0}",
+  "places": [
+   "src/core/pricelist.ts:107"
+  ]
+ },
+ {
+  "message": "Нет цены",
+  "places": [
+   "src/core/pricelist.ts:109"
+  ]
+ },
+ {
+  "message": "Нулевая цена",
+  "places": [
+   "src/core/pricelist.ts:111"
+  ]
+ },
+ {
+  "message": "Курс базовой валюты равен 1 и не задаётся",
+  "places": [
+   "src/core/pricelist.ts:151"
+  ]
+ },
+ {
+  "message": "Нет курса {0} на {1} или раньше: добавьте его во вкладке «Курсы валют»",
+  "places": [
+   "src/core/pricelist.ts:184"
+  ]
+ },
+ {
+  "message": "Укажите, к чему относится наценка",
+  "places": [
+   "src/core/pricelist.ts:215"
+  ]
+ },
+ {
+  "message": "Анализ закрыт или устарел: загрузите прайс и проанализируйте снова",
+  "places": [
+   "src/core/pricelist.ts:299"
+  ]
+ },
+ {
+  "message": "Укажите столбец цены",
+  "places": [
+   "src/core/pricelist.ts:322"
+  ]
+ },
+ {
+  "message": "Столбец не найден: {0}",
+  "places": [
+   "src/core/pricelist.ts:326",
+   "src/core/purchasing.ts:639"
+  ]
+ },
+ {
+  "message": "Укажите хотя бы один из столбцов: код, штрихкод, название",
+  "places": [
+   "src/core/pricelist.ts:340"
+  ]
+ },
+ {
+  "message": "Неизвестная валюта: {0}",
+  "places": [
+   "src/core/pricelist.ts:462"
+  ]
+ },
+ {
+  "message": "Нет ни кода, ни штрихкода, ни названия",
+  "places": [
+   "src/core/pricelist.ts:466"
+  ]
+ },
+ {
+  "message": "Цена после пересчёта равна нулю",
+  "places": [
+   "src/core/pricelist.ts:472"
+  ]
+ },
+ {
+  "message": "Строка не найдена: {0}",
+  "places": [
+   "src/core/pricelist.ts:792"
+  ]
+ },
+ {
+  "message": "Строка {0}: цена не разобрана, сопоставить нельзя",
+  "places": [
+   "src/core/pricelist.ts:795"
+  ]
+ },
+ {
+  "message": "Строка {0}: сначала выберите товар",
+  "places": [
+   "src/core/pricelist.ts:821"
+  ]
+ },
+ {
+  "message": "Создание товаров выключено в параметрах импорта",
+  "places": [
+   "src/core/pricelist.ts:824"
+  ]
+ },
+ {
+  "message": "Строка {0}: товар создаётся только из строки с названием и кодом или штрихкодом, которой нет в каталоге",
+  "places": [
+   "src/core/pricelist.ts:826"
+  ]
+ },
+ {
+  "message": "Каталог изменился после анализа: загрузите прайс и проанализируйте его снова",
+  "places": [
+   "src/core/pricelist.ts:836"
+  ]
+ },
+ {
+  "message": "Импорт не найден",
+  "places": [
+   "src/core/pricelist.ts:1071"
+  ]
+ },
+ {
+  "message": "Этот импорт уже откачен",
+  "places": [
+   "src/core/pricelist.ts:1084"
+  ]
+ },
+ {
+  "message": "Точка не найдена",
+  "places": [
+   "src/core/purchasing.ts:126"
+  ]
+ },
+ {
+  "message": "Заказ не найден",
+  "places": [
+   "src/core/purchasing.ts:274"
+  ]
+ },
+ {
+  "message": "Поставщик неактивен: {0}",
+  "places": [
+   "src/core/purchasing.ts:311"
+  ]
+ },
+ {
+  "message": "Редактировать можно только черновик заказа",
+  "places": [
+   "src/core/purchasing.ts:326"
+  ]
+ },
+ {
+  "message": "Штучный товар требует целого количества: {0}",
+  "places": [
+   "src/core/purchasing.ts:357"
+  ]
+ },
+ {
+  "message": "Действие недоступно для заказа в статусе «{0}»",
+  "places": [
+   "src/core/purchasing.ts:394"
+  ]
+ },
+ {
+  "message": "В заказе нет позиций",
+  "places": [
+   "src/core/purchasing.ts:413"
+  ]
+ },
+ {
+  "message": "По заказу уже есть приёмка: закройте его вместо отмены",
+  "places": [
+   "src/core/purchasing.ts:431"
+  ]
+ },
+ {
+  "message": "Удалить можно только черновик заказа",
+  "places": [
+   "src/core/purchasing.ts:468"
+  ]
+ },
+ {
+  "message": "Товар отсутствует в заказе",
+  "places": [
+   "src/core/purchasing.ts:504"
+  ]
+ },
+ {
+  "message": "Идентификатор приёмки уже использован",
+  "places": [
+   "src/core/purchasing.ts:526"
+  ]
+ },
+ {
+  "message": "Утвердите заказ перед приёмкой",
+  "places": [
+   "src/core/purchasing.ts:531"
+  ]
+ },
+ {
+  "message": "Заказ закрыт: приёмка невозможна",
+  "places": [
+   "src/core/purchasing.ts:531"
+  ]
+ },
+ {
+  "message": "Принимается больше заказанного: {0} (заказано {1}, уже принято {2}, сейчас {3})",
+  "places": [
+   "src/core/purchasing.ts:539"
+  ]
+ },
+ {
+  "message": "Укажите столбцы артикула и количества",
+  "places": [
+   "src/core/purchasing.ts:635"
+  ]
+ },
+ {
+  "message": "Пустой артикул",
+  "places": [
+   "src/core/purchasing.ts:654"
+  ]
+ },
+ {
+  "message": "Недопустимая группировка отчёта: {0}",
+  "places": [
+   "src/core/reportbuilder.ts:281"
+  ]
+ },
+ {
+  "message": "Группировки не должны повторяться",
+  "places": [
+   "src/core/reportbuilder.ts:283"
+  ]
+ },
+ {
+  "message": "Недопустимая величина отчёта: {0}",
+  "places": [
+   "src/core/reportbuilder.ts:286"
+  ]
+ },
+ {
+  "message": "Величины не должны повторяться",
+  "places": [
+   "src/core/reportbuilder.ts:288"
+  ]
+ },
+ {
+  "message": "Сортировка возможна только по выбранным полям",
+  "places": [
+   "src/core/reportbuilder.ts:294"
+  ]
+ },
+ {
+  "message": "Неизвестная операция",
+  "places": [
+   "src/core/service.ts:299",
+   "src/core/table/expr.ts:663",
+   "src/main.ts:837"
+  ]
+ },
+ {
+  "message": "Валюту учёта нельзя менять после проведения документов",
+  "places": [
+   "src/core/service.ts:366"
+  ]
+ },
+ {
+  "message": "Нельзя перезаписать базу приложения",
+  "places": [
+   "src/core/service.ts:469"
+  ]
+ },
+ {
+  "message": "Можно очистить только демо-базу",
+  "places": [
+   "src/core/service.ts:498"
+  ]
+ },
+ {
+  "message": "Демо-копия и рабочая база несовместимы",
+  "places": [
+   "src/core/service.ts:537"
+  ]
+ },
+ {
+  "message": "Название столбца «{0}» неоднозначно",
+  "places": [
+   "src/core/table/clean.ts:38",
+   "src/core/table/expr.ts:531"
+  ]
+ },
+ {
+  "message": "Нет столбца «{0}»",
+  "places": [
+   "src/core/table/clean.ts:38",
+   "src/core/table/expr.ts:533",
+   "src/core/table/validate.ts:34"
+  ]
+ },
+ {
+  "message": "Не задан разделитель",
+  "places": [
+   "src/core/table/clean.ts:329"
+  ]
+ },
+ {
+  "message": "Не задан шаблон",
+  "places": [
+   "src/core/table/clean.ts:331"
+  ]
+ },
+ {
+  "message": "Не заданы ширины",
+  "places": [
+   "src/core/table/clean.ts:333"
+  ]
+ },
+ {
+  "message": "Столбец «{0}» уже существует: включите замену или выберите другое имя",
+  "places": [
+   "src/core/table/clean.ts:421"
+  ]
+ },
+ {
+  "message": "Строка {0}: {1}",
+  "places": [
+   "src/core/table/clean.ts:433",
+   "src/core/table/formats.ts:366"
+  ]
+ },
+ {
+  "message": "Столбец «{0}» уже существует",
+  "places": [
+   "src/core/table/clean.ts:517"
+  ]
+ },
+ {
+  "message": "Шаг {0} («{1}»): {2}",
+  "places": [
+   "src/core/table/clean.ts:734"
+  ]
+ },
+ {
+  "message": "Разделитель — один символ",
+  "places": [
+   "src/core/table/csv.ts:88"
+  ]
+ },
+ {
+  "message": "Не закрыта строка в выражении",
+  "places": [
+   "src/core/table/expr.ts:71"
+  ]
+ },
+ {
+  "message": "Не закрыто имя столбца в выражении",
+  "places": [
+   "src/core/table/expr.ts:89"
+  ]
+ },
+ {
+  "message": "Недопустимый символ в выражении: «{0}»",
+  "places": [
+   "src/core/table/expr.ts:111"
+  ]
+ },
+ {
+  "message": "Не {0}: «{1}»",
+  "places": [
+   "src/core/table/expr.ts:133"
+  ]
+ },
+ {
+  "message": "Пустое значение вместо числа",
+  "places": [
+   "src/core/table/expr.ts:137"
+  ]
+ },
+ {
+  "message": "Логическое значение вместо числа",
+  "places": [
+   "src/core/table/expr.ts:138"
+  ]
+ },
+ {
+  "message": "Ожидалось логическое значение (ИСТИНА/ЛОЖЬ)",
+  "places": [
+   "src/core/table/expr.ts:149"
+  ]
+ },
+ {
+  "message": "Ожидалось целое число",
+  "places": [
+   "src/core/table/expr.ts:155"
+  ]
+ },
+ {
+  "message": "Не дата: «{0}»",
+  "places": [
+   "src/core/table/expr.ts:162"
+  ]
+ },
+ {
+  "message": "Слишком длинный повтор",
+  "places": [
+   "src/core/table/expr.ts:224"
+  ]
+ },
+ {
+  "message": "Деление на ноль",
+  "places": [
+   "src/core/table/expr.ts:280",
+   "src/core/table/expr.ts:649",
+   "src/core/table/expr.ts:654"
+  ]
+ },
+ {
+  "message": "Недопустимая степень",
+  "places": [
+   "src/core/table/expr.ts:285",
+   "src/core/table/expr.ts:659"
+  ]
+ },
+ {
+  "message": "Несуществующая дата",
+  "places": [
+   "src/core/table/expr.ts:378"
+  ]
+ },
+ {
+  "message": "Неожиданный фрагмент выражения: «{0}»",
+  "places": [
+   "src/core/table/expr.ts:428"
+  ]
+ },
+ {
+  "message": "Слишком глубокое выражение",
+  "places": [
+   "src/core/table/expr.ts:432"
+  ]
+ },
+ {
+  "message": "Не закрыта скобка в выражении",
+  "places": [
+   "src/core/table/expr.ts:538"
+  ]
+ },
+ {
+  "message": "Не закрыта скобка вызова функции",
+  "places": [
+   "src/core/table/expr.ts:555"
+  ]
+ },
+ {
+  "message": "Неизвестная функция «{0}»",
+  "places": [
+   "src/core/table/expr.ts:558"
+  ]
+ },
+ {
+  "message": "Функция {0}: неверное число аргументов ({1})",
+  "places": [
+   "src/core/table/expr.ts:560"
+  ]
+ },
+ {
+  "message": "Неизвестное слово «{0}»: названия столбцов пишутся в [квадратных скобках]",
+  "places": [
+   "src/core/table/expr.ts:567"
+  ]
+ },
+ {
+  "message": "Выражение оборвано",
+  "places": [
+   "src/core/table/expr.ts:571"
+  ]
+ },
+ {
+  "message": "Неожиданный символ «{0}»",
+  "places": [
+   "src/core/table/expr.ts:571"
+  ]
+ },
+ {
+  "message": "Пустое выражение",
+  "places": [
+   "src/core/table/expr.ts:693"
+  ]
+ },
+ {
+  "message": "Выражение длиннее {0} символов",
+  "places": [
+   "src/core/table/expr.ts:695"
+  ]
+ },
+ {
+  "message": "Файл «{0}» изменён после переноса: восстановление остановлено",
+  "places": [
+   "src/core/table/file-transaction.ts:71"
+  ]
+ },
+ {
+  "message": "Резервная копия оригинала отсутствует или повреждена: восстановление остановлено",
+  "places": [
+   "src/core/table/file-transaction.ts:78"
+  ]
+ },
+ {
+  "message": "Неподдерживаемый формат файла: {0}. Поддерживаются: XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL.",
+  "places": [
+   "src/core/table/formats.ts:85"
+  ]
+ },
+ {
+  "message": "Лимит редактора: 50 000 строк; откройте большой XLSX в конструкторе переноса (потоковый режим)",
+  "places": [
+   "src/core/table/formats.ts:163"
+  ]
+ },
+ {
+  "message": "Файл больше 200 МБ: для таких объёмов используйте конструктор переноса (потоковая обработка CSV).",
+  "places": [
+   "src/core/table/formats.ts:188"
+  ]
+ },
+ {
+  "message": "В таблице больше {0} строк: для таких объёмов используйте конструктор переноса (потоковая обработка CSV).",
+  "places": [
+   "src/core/table/formats.ts:208"
+  ]
+ },
+ {
+  "message": "Повреждённый ODS",
+  "places": [
+   "src/core/table/formats.ts:228",
+   "src/core/table/ods.ts:13",
+   "src/core/table/ods.ts:33"
+  ]
+ },
+ {
+  "message": "Лист не найден или книга пуста",
+  "places": [
+   "src/core/table/formats.ts:340"
+  ]
+ },
+ {
+  "message": "Лист пуст",
+  "places": [
+   "src/core/table/formats.ts:348"
+  ]
+ },
+ {
+  "message": "Строка шире заголовка: проверьте структуру XLSX",
+  "places": [
+   "src/core/table/formats.ts:368"
+  ]
+ },
+ {
+  "message": "Файл пуст",
+  "places": [
+   "src/core/table/formats.ts:420"
+  ]
+ },
+ {
+  "message": "В файле нет таблицы с данными",
+  "places": [
+   "src/core/table/formats.ts:452"
+  ]
+ },
+ {
+  "message": "Запись в ODS/XLSM не поддерживается: выберите XLSX или CSV.",
+  "places": [
+   "src/core/table/formats.ts:530"
+  ]
+ },
+ {
+  "message": "Запись в формат {0} не поддерживается.",
+  "places": [
+   "src/core/table/formats.ts:530"
+  ]
+ },
+ {
+  "message": "Запись ODS: лимит {0} строк; выберите потоковый XLSX или CSV",
+  "places": [
+   "src/core/table/formats.ts:550"
+  ]
+ },
+ {
+  "message": "Максимальный размер HTML — 100 МБ",
+  "places": [
+   "src/core/table/html.ts:43"
+  ]
+ },
+ {
+  "message": "Лимит: {0} строк данных",
+  "places": [
+   "src/core/table/html.ts:84",
+   "src/core/table/ods.ts:158",
+   "src/core/table/sheet.ts:101",
+   "src/core/table/sql.ts:193"
+  ]
+ },
+ {
+  "message": "В HTML не найдено таблиц",
+  "places": [
+   "src/core/table/html.ts:95"
+  ]
+ },
+ {
+  "message": "Лимит: {0} столбцов",
+  "places": [
+   "src/core/table/json.ts:80",
+   "src/core/table/sheet.ts:82",
+   "src/core/table/xml.ts:177"
+  ]
+ },
+ {
+  "message": "Максимальный размер JSON — 100 МБ",
+  "places": [
+   "src/core/table/json.ts:94"
+  ]
+ },
+ {
+  "message": "Некорректный JSON: {0}",
+  "places": [
+   "src/core/table/json.ts:99"
+  ]
+ },
+ {
+  "message": "JSON должен содержать массив записей или объект",
+  "places": [
+   "src/core/table/json.ts:124"
+  ]
+ },
+ {
+  "message": "XLS/XLSB: максимальный размер — 30 МБ; сохраните большую книгу как XLSX для потокового переноса",
+  "places": [
+   "src/core/table/legacy.ts:18"
+  ]
+ },
+ {
+  "message": "Повреждённая книга XLS/XLSB: неверная сигнатура",
+  "places": [
+   "src/core/table/legacy.ts:27"
+  ]
+ },
+ {
+  "message": "Не удалось прочитать XLS/XLSB: файл повреждён или зашифрован",
+  "places": [
+   "src/core/table/legacy.ts:40"
+  ]
+ },
+ {
+  "message": "Повреждённая книга XLS/XLSB: лист «{0}» не читается",
+  "places": [
+   "src/core/table/legacy.ts:47"
+  ]
+ },
+ {
+  "message": "XLS/XLSB: лимит редактора — 50 000 строк и 100 столбцов",
+  "places": [
+   "src/core/table/legacy.ts:56"
+  ]
+ },
+ {
+  "message": "XLS/XLSB: недопустимый диапазон объединённых ячеек (лимит 50 000 строк и 100 столбцов)",
+  "places": [
+   "src/core/table/legacy.ts:68"
+  ]
+ },
+ {
+  "message": "Объединённые ячейки данных требуют разделения в исходной книге",
+  "places": [
+   "src/core/table/legacy.ts:108",
+   "src/core/table/xlsx-stream.ts:68",
+   "src/core/table/xlsx-stream.ts:282"
+  ]
+ },
+ {
+  "message": "В ODS нет content.xml",
+  "places": [
+   "src/core/table/ods.ts:17"
+  ]
+ },
+ {
+  "message": "Превышен безопасный размер распакованной книги",
+  "places": [
+   "src/core/table/ods.ts:24",
+   "src/core/table/xlsx.ts:23"
+  ]
+ },
+ {
+  "message": "Слишком большой content.xml",
+  "places": [
+   "src/core/table/ods.ts:30",
+   "src/core/table/ods.ts:41"
+  ]
+ },
+ {
+  "message": "В ODS нет листов",
+  "places": [
+   "src/core/table/ods.ts:120"
+  ]
+ },
+ {
+  "message": "Недопустимый путь",
+  "places": [
+   "src/core/table/paths.ts:14"
+  ]
+ },
+ {
+  "message": "Сетевые пути (UNC) и пути устройств не поддерживаются",
+  "places": [
+   "src/core/table/paths.ts:17"
+  ]
+ },
+ {
+  "message": "Нужен полный локальный путь к файлу",
+  "places": [
+   "src/core/table/paths.ts:19"
+  ]
+ },
+ {
+  "message": "Этот тип файла не поддерживается",
+  "places": [
+   "src/core/table/paths.ts:22"
+  ]
+ },
+ {
+  "message": "Файл не найден",
+  "places": [
+   "src/core/table/paths.ts:24"
+  ]
+ },
+ {
+  "message": "Не удалось прочитать {0}: файл повреждён или не соответствует своему формату. Техническая причина: {1}",
+  "places": [
+   "src/core/table/read-errors.ts:20"
+  ]
+ },
+ {
+  "message": "Правило длиннее {0} условий",
+  "places": [
+   "src/core/table/rules.ts:79"
+  ]
+ },
+ {
+  "message": "Для условия «{0}» по столбцу «{1}» не задано значение",
+  "places": [
+   "src/core/table/rules.ts:126"
+  ]
+ },
+ {
+  "message": "Для поиска дубликатов нужен полный набор строк; используйте торговые таблицы или инструмент поиска дубликатов",
+  "places": [
+   "src/core/table/rules.ts:152"
+  ]
+ },
+ {
+  "message": "Для условия «между» по столбцу «{0}» нужны два значения",
+  "places": [
+   "src/core/table/rules.ts:193"
+  ]
+ },
+ {
+  "message": "Для условия по столбцу «{0}» не заданы слова",
+  "places": [
+   "src/core/table/rules.ts:222"
+  ]
+ },
+ {
+  "message": "Укажите хотя бы одно значение списка",
+  "places": [
+   "src/core/table/rules.ts:248"
+  ]
+ },
+ {
+  "message": "Некорректная дата «{0}»",
+  "places": [
+   "src/core/table/rules.ts:270",
+   "src/core/table/rules.ts:272"
+  ]
+ },
+ {
+  "message": "Не выбрана вторая таблица для условия по столбцу «{0}»",
+  "places": [
+   "src/core/table/rules.ts:293"
+  ]
+ },
+ {
+  "message": "Не выбрана вторая таблица для сравнения «{0}»",
+  "places": [
+   "src/core/table/rules.ts:312"
+  ]
+ },
+ {
+  "message": "Регулярное выражение выполняется слишком долго: упростите шаблон",
+  "places": [
+   "src/core/table/safe-regex.ts:180"
+  ]
+ },
+ {
+  "message": "Пустое регулярное выражение",
+  "places": [
+   "src/core/table/safe-regex.ts:193"
+  ]
+ },
+ {
+  "message": "Регулярное выражение длиннее {0} символов",
+  "places": [
+   "src/core/table/safe-regex.ts:195"
+  ]
+ },
+ {
+  "message": "Обратные ссылки в регулярных выражениях запрещены",
+  "places": [
+   "src/core/table/safe-regex.ts:199"
+  ]
+ },
+ {
+  "message": "Регулярное выражение отвергнуто: вложенные повторения могут «зависнуть» программу",
+  "places": [
+   "src/core/table/safe-regex.ts:201"
+  ]
+ },
+ {
+  "message": "Некорректное регулярное выражение",
+  "places": [
+   "src/core/table/safe-regex.ts:208"
+  ]
+ },
+ {
+  "message": "В файле «{0}» нет таблицы с данными",
+  "places": [
+   "src/core/table/session.ts:107"
+  ]
+ },
+ {
+  "message": "Сеанс переноса закрыт: выберите файлы заново",
+  "places": [
+   "src/core/table/session.ts:148"
+  ]
+ },
+ {
+  "message": "Файл не найден в сеансе: выберите его заново",
+  "places": [
+   "src/core/table/session.ts:154"
+  ]
+ },
+ {
+  "message": "Слишком длинное значение ячейки",
+  "places": [
+   "src/core/table/sheet.ts:94",
+   "src/core/table/xlsx-stream.ts:224",
+   "src/core/table/xlsx-stream.ts:298",
+   "src/core/table/xlsx-stream.ts:434"
+  ]
+ },
+ {
+  "message": "Функции в значениях SQL не поддерживаются",
+  "places": [
+   "src/core/table/sql.ts:126"
+  ]
+ },
+ {
+  "message": "Некорректный оператор INSERT",
+  "places": [
+   "src/core/table/sql.ts:140"
+  ]
+ },
+ {
+  "message": "Максимальный размер SQL — 100 МБ",
+  "places": [
+   "src/core/table/sql.ts:148"
+  ]
+ },
+ {
+  "message": "В SQL не найдено операторов INSERT",
+  "places": [
+   "src/core/table/sql.ts:210"
+  ]
+ },
+ {
+  "message": "В источнике нет столбцов: {0}",
+  "places": [
+   "src/core/table/transfer.ts:115"
+  ]
+ },
+ {
+  "message": "«{0}»: «{1}» — не число",
+  "places": [
+   "src/core/table/transfer.ts:129"
+  ]
+ },
+ {
+  "message": "«{0}»: «{1}» — не дата",
+  "places": [
+   "src/core/table/transfer.ts:138"
+  ]
+ },
+ {
+  "message": "Целевая таблица больше {0} строк: сопоставление по ключу в этом режиме недоступно",
+  "places": [
+   "src/core/table/transfer.ts:190"
+  ]
+ },
+ {
+  "message": "В целевой таблице нет ключевого столбца «{0}»",
+  "places": [
+   "src/core/table/transfer.ts:197"
+  ]
+ },
+ {
+  "message": "Для этого режима нужна целевая таблица: выберите файл, который нужно дополнить или обновить",
+  "places": [
+   "src/core/table/transfer.ts:257"
+  ]
+ },
+ {
+  "message": "Укажите ключевые столбцы: по ним строки источника сопоставляются со строками целевой таблицы",
+  "places": [
+   "src/core/table/transfer.ts:261"
+  ]
+ },
+ {
+  "message": "Режим «Переместить» работает с одним файлом-источником",
+  "places": [
+   "src/core/table/transfer.ts:265"
+  ]
+ },
+ {
+  "message": "Разделение по значениям доступно в режимах «Копировать» и «Заменить»",
+  "places": [
+   "src/core/table/transfer.ts:267"
+  ]
+ },
+ {
+  "message": "Не выбран файл результата",
+  "places": [
+   "src/core/table/transfer.ts:271"
+  ]
+ },
+ {
+  "message": "Столбец «{0}» для разделения не входит в результат",
+  "places": [
+   "src/core/table/transfer.ts:273"
+  ]
+ },
+ {
+  "message": "Файл результата совпадает с источником: сохраните в новый файл, исходные данные не изменяются",
+  "places": [
+   "src/core/table/transfer.ts:282"
+  ]
+ },
+ {
+  "message": "Нельзя перезаписать исходную таблицу; выберите другой файл результата",
+  "places": [
+   "src/core/table/transfer.ts:378"
+  ]
+ },
+ {
+  "message": "Слишком много значений для разделения (больше 200 файлов)",
+  "places": [
+   "src/core/table/transfer.ts:392"
+  ]
+ },
+ {
+  "message": "В источнике нет ключевого столбца «{0}»",
+  "places": [
+   "src/core/table/transfer.ts:510"
+  ]
+ },
+ {
+  "message": "Строка {0} («{1}»): {2}",
+  "places": [
+   "src/core/table/transfer.ts:531"
+  ]
+ },
+ {
+  "message": "Конфликт в строке {0}: «{1}» = «{2}» в цели и «{3}» в источнике",
+  "places": [
+   "src/core/table/transfer.ts:690"
+  ]
+ },
+ {
+  "message": "{0}. Требуется восстановление переноса: {1}",
+  "places": [
+   "src/core/table/transfer.ts:822"
+  ]
+ },
+ {
+  "message": "Для этой очистки файл не должен превышать {0} строк: уберите «дубликаты/сортировку/заполнение» или разделите файл",
+  "places": [
+   "src/core/table/transfer.ts:852"
+  ]
+ },
+ {
+  "message": "Дата 29.02.1900 в Excel не существует",
+  "places": [
+   "src/core/table/xlsx-stream.ts:49"
+  ]
+ },
+ {
+  "message": "Потоковый XLSX: максимальный размер архива — 512 МБ",
+  "places": [
+   "src/core/table/xlsx-stream.ts:82"
+  ]
+ },
+ {
+  "message": "Повреждённый XLSX или зашифрованная книга",
+  "places": [
+   "src/core/table/xlsx-stream.ts:89"
+  ]
+ },
+ {
+  "message": "Небезопасный или слишком большой архив XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:106"
+  ]
+ },
+ {
+  "message": "Повреждённый XLSX: отсутствует {0}",
+  "places": [
+   "src/core/table/xlsx-stream.ts:129"
+  ]
+ },
+ {
+  "message": "Не удалось распаковать XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:133"
+  ]
+ },
+ {
+  "message": "Повреждённые или слишком большие метаданные XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:141"
+  ]
+ },
+ {
+  "message": "Некорректная ссылка листа XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:177"
+  ]
+ },
+ {
+  "message": "Некорректный путь листа XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:184"
+  ]
+ },
+ {
+  "message": "DOCTYPE запрещён в XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:252"
+  ]
+ },
+ {
+  "message": "Слишком глубокий XML в XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:255"
+  ]
+ },
+ {
+  "message": "Слишком сложная строка XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:258"
+  ]
+ },
+ {
+  "message": "Слишком много объединённых диапазонов XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:274"
+  ]
+ },
+ {
+  "message": "Слишком длинная строка XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:295"
+  ]
+ },
+ {
+  "message": "Лист не найден: {0}",
+  "places": [
+   "src/core/table/xlsx-stream.ts:346"
+  ]
+ },
+ {
+  "message": "Некорректный номер строки XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:379"
+  ]
+ },
+ {
+  "message": "Лимит: 200 столбцов",
+  "places": [
+   "src/core/table/xlsx-stream.ts:389"
+  ]
+ },
+ {
+  "message": "Повреждённый индекс общей строки XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:404"
+  ]
+ },
+ {
+  "message": "Некорректная дата XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:414",
+   "src/core/table/xlsx-stream.ts:424"
+  ]
+ },
+ {
+  "message": "Дата вне диапазона XLSX",
+  "places": [
+   "src/core/table/xlsx-stream.ts:429"
+  ]
+ },
+ {
+  "message": "Повреждённый XLSX",
+  "places": [
+   "src/core/table/xlsx.ts:12"
+  ]
+ },
+ {
+  "message": "Максимальный размер XML — 100 МБ",
+  "places": [
+   "src/core/table/xml.ts:8"
+  ]
+ },
+ {
+  "message": "XML с объявлением DOCTYPE/ENTITY не поддерживается из соображений безопасности",
+  "places": [
+   "src/core/table/xml.ts:10"
+  ]
+ },
+ {
+  "message": "Некорректный XML: {0} (строка {1})",
+  "places": [
+   "src/core/table/xml.ts:137"
+  ]
+ },
+ {
+  "message": "Некорректный XML: {0}",
+  "places": [
+   "src/core/table/xml.ts:155"
+  ]
+ },
+ {
+  "message": "В XML не найдено табличных данных",
+  "places": [
+   "src/core/table/xml.ts:175"
+  ]
+ },
+ {
+  "message": "Недопустимая формула XML",
+  "places": [
+   "src/core/trading/ooxml.ts:48"
+  ]
+ },
+ {
+  "message": "Неконечное число в ячейке",
+  "places": [
+   "src/core/trading/ooxml.ts:50"
+  ]
+ },
+ {
+  "message": "Недопустимый символ XML в ячейке",
+  "places": [
+   "src/core/trading/ooxml.ts:55"
+  ]
+ },
+ {
+  "message": "Не найдена структура XLSX",
+  "places": [
+   "src/core/trading/ooxml.ts:60"
+  ]
+ },
+ {
+  "message": "Не поддерживается XML-пространство имён книги; экспортируйте торговые таблицы",
+  "places": [
+   "src/core/trading/ooxml.ts:64"
+  ]
+ },
+ {
+  "message": "Недопустимая ссылка листа",
+  "places": [
+   "src/core/trading/ooxml.ts:82"
+  ]
+ },
+ {
+  "message": "Не найден XML листа",
+  "places": [
+   "src/core/trading/ooxml.ts:88"
+  ]
+ },
+ {
+  "message": "Отсутствует XML листа",
+  "places": [
+   "src/core/trading/ooxml.ts:95"
+  ]
+ },
+ {
+  "message": "Правка namespace-prefixed строк пока не поддерживается; экспортируйте торговую таблицу",
+  "places": [
+   "src/core/trading/ooxml.ts:111"
+  ]
+ },
+ {
+  "message": "Правка namespace-prefixed ячеек пока не поддерживается; экспортируйте торговую таблицу",
+  "places": [
+   "src/core/trading/ooxml.ts:117"
+  ]
+ },
+ {
+  "message": "Запись поверх формулы запрещена",
+  "places": [
+   "src/core/trading/ooxml.ts:132"
+  ]
+ },
+ {
+  "message": "Не найдена исходная строка для безопасной правки",
+  "places": [
+   "src/core/trading/ooxml.ts:173"
+  ]
+ },
+ {
+  "message": "Недопустимая ссылка цепочки вычислений",
+  "places": [
+   "src/core/trading/ooxml.ts:248"
+  ]
+ },
+ {
+  "message": "Пустое количество «{0}». Исправьте данные или явно разрешите пустое как 0",
+  "places": [
+   "src/core/trading/planner.ts:31"
+  ]
+ },
+ {
+  "message": "Некорректное количество «{0}»",
+  "places": [
+   "src/core/trading/planner.ts:39"
+  ]
+ },
+ {
+  "message": "«{0}»: требуется {1}число до 3 десятичных знаков; формулы сначала пересчитайте в Excel",
+  "places": [
+   "src/core/trading/planner.ts:43"
+  ]
+ },
+ {
+  "message": "«{0}»: количество слишком большое",
+  "places": [
+   "src/core/trading/planner.ts:48"
+  ]
+ },
+ {
+  "message": "Лист «{0}»: нет столбца «{1}». Сопоставьте имена во всех выбранных таблицах",
+  "places": [
+   "src/core/trading/planner.ts:82"
+  ]
+ },
+ {
+  "message": "{0}, строка {1}: пустой артикул или магазин",
+  "places": [
+   "src/core/trading/planner.ts:92"
+  ]
+ },
+ {
+  "message": "Повторный остаток: «{0}» / «{1}». Выберите один снимок или устраните дубликаты; остатки не суммируются автоматически",
+  "places": [
+   "src/core/trading/planner.ts:97"
+  ]
+ },
+ {
+  "message": "Резерв превышает остаток: {0}/{1}",
+  "places": [
+   "src/core/trading/planner.ts:116"
+  ]
+ },
+ {
+  "message": "Кратность упаковки должна быть положительной: {0}/{1}",
+  "places": [
+   "src/core/trading/planner.ts:118"
+  ]
+ },
+ {
+  "message": "Максимум меньше минимума: {0}/{1}",
+  "places": [
+   "src/core/trading/planner.ts:122"
+  ]
+ },
+ {
+  "message": "Некорректные параметры распределения",
+  "places": [
+   "src/core/trading/planner.ts:158"
+  ]
+ },
+ {
+  "message": "Суммарное количество превышает точность отчёта",
+  "places": [
+   "src/core/trading/planner.ts:199"
+  ]
+ },
+ {
+  "message": "Для распределения по продажам/покрытию сопоставьте продажи",
+  "places": [
+   "src/core/trading/planner.ts:227"
+  ]
+ },
+ {
+  "message": "Для процентного распределения сопоставьте вес/процент",
+  "places": [
+   "src/core/trading/planner.ts:231"
+  ]
+ },
+ {
+  "message": "Для приоритета сопоставьте столбец приоритета",
+  "places": [
+   "src/core/trading/planner.ts:233"
+  ]
+ },
+ {
+  "message": "Разная кратность упаковки у артикула {0}",
+  "places": [
+   "src/core/trading/planner.ts:245"
+  ]
+ },
+ {
+  "message": "Нарушен доступный остаток",
+  "places": [
+   "src/core/trading/planner.ts:336"
+  ]
+ },
+ {
+  "message": "План превышает 100 000 маршрутов; сузьте условия",
+  "places": [
+   "src/core/trading/planner.ts:351"
+  ]
+ },
+ {
+  "message": "Нарушен баланс перемещения",
+  "places": [
+   "src/core/trading/planner.ts:357"
+  ]
+ },
+ {
+  "message": "Сумма маршрутов слишком велика",
+  "places": [
+   "src/core/trading/planner.ts:374"
+  ]
+ },
+ {
+  "message": "Сумма аналитики превышает точность",
+  "places": [
+   "src/core/trading/planner.ts:407"
+  ]
+ },
+ {
+  "message": "Прогноз превышает точность",
+  "places": [
+   "src/core/trading/planner.ts:464"
+  ]
+ },
+ {
+  "message": "Повреждённая книга",
+  "places": [
+   "src/core/trading/preflight.ts:10"
+  ]
+ },
+ {
+  "message": "Не читается лист",
+  "places": [
+   "src/core/trading/preflight.ts:38"
+  ]
+ },
+ {
+  "message": "Лист или объединение превышает допустимые координаты",
+  "places": [
+   "src/core/trading/preflight.ts:55"
+  ]
+ },
+ {
+  "message": "Лимит сеанса: 2 000 000 ячеек",
+  "places": [
+   "src/core/trading/preflight.ts:61",
+   "src/core/trading/workbook.ts:228",
+   "src/core/trading/workbook.ts:303",
+   "src/core/trading/workbook.ts:345"
+  ]
+ },
+ {
+  "message": "DTD в книге не допускается",
+  "places": [
+   "src/core/trading/preflight.ts:64"
+  ]
+ },
+ {
+  "message": "Лист «{0}»: нет столбца «{1}»",
+  "places": [
+   "src/core/trading/quality.ts:33"
+  ]
+ },
+ {
+  "message": "Число нельзя сохранить без потери точности; округлите выражение явно",
+  "places": [
+   "src/core/trading/workbook.ts:98"
+  ]
+ },
+ {
+  "message": "Строка заголовков вне листа",
+  "places": [
+   "src/core/trading/workbook.ts:107"
+  ]
+ },
+ {
+  "message": "Не найдены объединённые строки магазинов; выберите обычную таблицу",
+  "places": [
+   "src/core/trading/workbook.ts:116"
+  ]
+ },
+ {
+  "message": "Строка {0}: товар до первого магазина",
+  "places": [
+   "src/core/trading/workbook.ts:142"
+  ]
+ },
+ {
+  "message": "Выберите от 1 до 10 файлов",
+  "places": [
+   "src/core/trading/workbook.ts:181"
+  ]
+ },
+ {
+  "message": "Один исходный файл выбран дважды",
+  "places": [
+   "src/core/trading/workbook.ts:197"
+  ]
+ },
+ {
+  "message": "Лимит: 30 МБ на файл и 90 МБ на сеанс",
+  "places": [
+   "src/core/trading/workbook.ts:202"
+  ]
+ },
+ {
+  "message": "Лимит: 100 000 строк и 16 384 столбца",
+  "places": [
+   "src/core/trading/workbook.ts:225"
+  ]
+ },
+ {
+  "message": "Слишком длинная ячейка",
+  "places": [
+   "src/core/trading/workbook.ts:247"
+  ]
+ },
+ {
+  "message": "Превышен размер листа",
+  "places": [
+   "src/core/trading/workbook.ts:300"
+  ]
+ },
+ {
+  "message": "В файлах нет таблиц",
+  "places": [
+   "src/core/trading/workbook.ts:365"
+  ]
+ },
+ {
+  "message": "После правок структуру можно перечитать только в новом сеансе, чтобы не потерять изменения",
+  "places": [
+   "src/core/trading/workbook.ts:432"
+  ]
+ },
+ {
+  "message": "Нет изменений для отмены",
+  "places": [
+   "src/core/trading/workbook.ts:445"
+  ]
+ },
+ {
+  "message": "Строка уже исключена; обновите проверку данных",
+  "places": [
+   "src/core/trading/workbook.ts:466"
+  ]
+ },
+ {
+  "message": "Выберите столбец",
+  "places": [
+   "src/core/trading/workbook.ts:510"
+  ]
+ },
+ {
+  "message": "Укажите новое уникальное имя столбца",
+  "places": [
+   "src/core/trading/workbook.ts:516"
+  ]
+ },
+ {
+  "message": "Превышен лимит ячеек/столбцов",
+  "places": [
+   "src/core/trading/workbook.ts:524"
+  ]
+ },
+ {
+  "message": "Перестановка/удаление столбцов с Excel-формулами требует пересчёта ссылок; используйте скрытие или копирование",
+  "places": [
+   "src/core/trading/workbook.ts:526"
+  ]
+ },
+ {
+  "message": "Нельзя удалить последний столбец",
+  "places": [
+   "src/core/trading/workbook.ts:530"
+  ]
+ },
+ {
+  "message": "Позиция вне таблицы",
+  "places": [
+   "src/core/trading/workbook.ts:547"
+  ]
+ },
+ {
+  "message": "Вычисляемые столбцы не используют непересчитанные Excel-формулы; откройте таблицу без формул",
+  "places": [
+   "src/core/trading/workbook.ts:561"
+  ]
+ },
+ {
+  "message": "Нельзя заменить исходную Excel-формулу массовым заполнением",
+  "places": [
+   "src/core/trading/workbook.ts:575"
+  ]
+ },
+ {
+  "message": "Исходный файл защищён: выберите новый файл",
+  "places": [
+   "src/core/trading/workbook.ts:625"
+  ]
+ },
+ {
+  "message": "Магазин «{0}», строка {1}, «{2}»: статический итог нельзя согласовать автоматически. Проверьте исходные итоги в Excel либо экспортируйте торговые таблицы",
+  "places": [
+   "src/core/trading/workbook.ts:667"
+  ]
+ },
+ {
+  "message": "Для сохранения формул выберите XLSX",
+  "places": [
+   "src/core/trading/workbook.ts:712"
+  ]
+ },
+ {
+  "message": "Копия исходной книги доступна для XLSX",
+  "places": [
+   "src/core/trading/workbook.ts:715"
+  ]
+ },
+ {
+  "message": "{0}!{1}: {2} требует Excel {3}+, выбран Excel {4}",
+  "places": [
+   "src/core/trading/workbook.ts:719"
+  ]
+ },
+ {
+  "message": "Структура изменена: экспортируйте торговые таблицы либо отмените изменения столбцов для копии исходной книги",
+  "places": [
+   "src/core/trading/workbook.ts:737"
+  ]
+ },
+ {
+  "message": "Нельзя перезаписать формулу или вычисленный столбец группировки",
+  "places": [
+   "src/core/trading/workbook.ts:752"
+  ]
+ },
+ {
+  "message": "Книга содержит формулы массива: экспорт исходной XLSX с изменением значений пока запрещён; сохраните неизменную копию или торговую таблицу",
+  "places": [
+   "src/core/trading/workbook.ts:766"
+  ]
+ },
+ {
+  "message": "Нужна исходная XLSX / An XLSX source is required",
+  "places": [
+   "src/core/trading/workbook.ts:834"
+  ]
+ },
+ {
+  "message": "Книга содержит формулы массива: вставьте формулу в Excel / Insert in Excel when array formulas exist",
+  "places": [
+   "src/core/trading/workbook.ts:836"
+  ]
+ },
+ {
+  "message": "Исходная книга содержит функции новее выбранной версии Excel / Source contains newer functions",
+  "places": [
+   "src/core/trading/workbook.ts:841"
+  ]
+ },
+ {
+  "message": "Выберите существующую строку исходника / Choose an existing source row",
+  "places": [
+   "src/core/trading/workbook.ts:846"
+  ]
+ },
+ {
+  "message": "Нет таблиц для экспорта",
+  "places": [
+   "src/core/trading/workbook.ts:871"
+  ]
+ },
+ {
+  "message": "Для CSV выберите один лист",
+  "places": [
+   "src/core/trading/workbook.ts:873"
+  ]
+ },
+ {
+  "message": "Сценарий не найден",
+  "places": [
+   "src/core/workflow/engine.ts:216"
+  ]
+ },
+ {
+  "message": "Сценарий повреждён: создайте его заново",
+  "places": [
+   "src/core/workflow/engine.ts:227",
+   "src/core/workflow/engine.ts:305"
+  ]
+ },
+ {
+  "message": "В шаге «Черновики заказов» выберите действующую точку",
+  "places": [
+   "src/core/workflow/engine.ts:241"
+  ]
+ },
+ {
+  "message": "В шаге «Прайс-лист» выберите существующего поставщика",
+  "places": [
+   "src/core/workflow/engine.ts:248"
+  ]
+ },
+ {
+  "message": "Выбранная папка не найдена: выберите её заново",
+  "places": [
+   "src/core/workflow/engine.ts:257"
+  ]
+ },
+ {
+  "message": "Выберите папку",
+  "places": [
+   "src/core/workflow/engine.ts:332"
+  ]
+ },
+ {
+  "message": "Папка не выбрана",
+  "places": [
+   "src/core/workflow/engine.ts:355"
+  ]
+ },
+ {
+  "message": "Выбранная папка не найдена",
+  "places": [
+   "src/core/workflow/engine.ts:360"
+  ]
+ },
+ {
+  "message": "Папка недоступна: {0}",
+  "places": [
+   "src/core/workflow/engine.ts:363"
+  ]
+ },
+ {
+  "message": "В файле указана точка, которой нет в этой базе: создайте сценарий вручную",
+  "places": [
+   "src/core/workflow/engine.ts:425"
+  ]
+ },
+ {
+  "message": "В файле указан поставщик, которого нет в этой базе: создайте сценарий вручную",
+  "places": [
+   "src/core/workflow/engine.ts:432"
+  ]
+ },
+ {
+  "message": "Очередь запусков переполнена",
+  "places": [
+   "src/core/workflow/engine.ts:448"
+  ]
+ },
+ {
+  "message": "Сценарий уже выполняется или ждёт подтверждения",
+  "places": [
+   "src/core/workflow/engine.ts:473"
+  ]
+ },
+ {
+  "message": "Запись запуска повреждена",
+  "places": [
+   "src/core/workflow/engine.ts:525",
+   "src/core/workflow/engine.ts:598"
+  ]
+ },
+ {
+  "message": "Этот запуск не ждёт подтверждения",
+  "places": [
+   "src/core/workflow/engine.ts:596",
+   "src/core/workflow/engine.ts:613"
+  ]
+ },
+ {
+  "message": "Сценарий выполняется: дождитесь окончания",
+  "places": [
+   "src/core/workflow/engine.ts:628"
+  ]
+ },
+ {
+  "message": "Запуск уже завершён",
+  "places": [
+   "src/core/workflow/engine.ts:630"
+  ]
+ },
+ {
+  "message": "Не удалось подобрать свободное имя файла",
+  "places": [
+   "src/core/workflow/schedule.ts:102"
+  ]
+ },
+ {
+  "message": "Печать в PDF сейчас недоступна",
+  "places": [
+   "src/core/workflow/steps.ts:123"
+  ]
+ },
+ {
+  "message": "Нет файла: сценарий должен запускаться по файлу из папки",
+  "places": [
+   "src/core/workflow/steps.ts:210"
+  ]
+ },
+ {
+  "message": "У поставщика нет сохранённого сопоставления столбцов: один раз выполните импорт его прайса вручную",
+  "places": [
+   "src/core/workflow/steps.ts:213"
+  ]
+ },
+ {
+  "message": "Нет разобранного прайс-листа для применения",
+  "places": [
+   "src/core/workflow/steps.ts:257"
+  ]
+ },
+ {
+  "message": "Синхронизация недоступна в этом процессе",
+  "places": [
+   "src/core/workflow/steps.ts:309"
+  ]
+ },
+ {
+  "message": "Не закрыты кавычки / Unterminated quote",
+  "places": [
+   "src/shared/excel-compatibility.ts:334"
+  ]
+ },
+ {
+  "message": "Недопустимый символ / Unsupported character: {0}",
+  "places": [
+   "src/shared/excel-compatibility.ts:360"
+  ]
+ },
+ {
+  "message": "Для английского синтаксиса используйте запятые / Use commas in English syntax",
+  "places": [
+   "src/shared/excel-compatibility.ts:364"
+  ]
+ },
+ {
+  "message": "Нужна одна формула с =, до 8192 символов / One formula starting with =, up to 8192 characters",
+  "places": [
+   "src/shared/excel-compatibility.ts:396"
+  ]
+ },
+ {
+  "message": "Ожидается / Expected: {0}",
+  "places": [
+   "src/shared/excel-compatibility.ts:431"
+  ]
+ },
+ {
+  "message": "Слишком глубокая формула / Formula nesting exceeds 64",
+  "places": [
+   "src/shared/excel-compatibility.ts:435"
+  ]
+ },
+ {
+  "message": "Неполная формула / Incomplete formula",
+  "places": [
+   "src/shared/excel-compatibility.ts:439"
+  ]
+ },
+ {
+  "message": "Число аргументов / Argument count: {0}",
+  "places": [
+   "src/shared/excel-compatibility.ts:477"
+  ]
+ },
+ {
+  "message": "Внешние ссылки запрещены / External references are not allowed",
+  "places": [
+   "src/shared/excel-compatibility.ts:483"
+  ]
+ },
+ {
+  "message": "После имени листа нужна ссылка A1 / Sheet reference needs A1 address",
+  "places": [
+   "src/shared/excel-compatibility.ts:499"
+  ]
+ },
+ {
+  "message": "Ожидается значение / Expected a value: {0}",
+  "places": [
+   "src/shared/excel-compatibility.ts:503"
+  ]
+ },
+ {
+  "message": "Лишний фрагмент формулы / Unexpected formula fragment: {0}",
+  "places": [
+   "src/shared/excel-compatibility.ts:519"
+  ]
+ },
+ {
+  "message": "Правило слишком глубоко вложено",
+  "places": [
+   "src/shared/rules.ts:101"
+  ]
+ },
+ {
+  "message": "Настройки записи CSV недоступны или повреждены: файл не записан. Проверьте «Настройки» и повторите",
+  "places": [
+   "src/shared/system.ts:51"
+  ]
+ },
+ {
+  "message": "Неизвестное действие подключения",
+  "places": [
+   "src/main.ts:219"
+  ]
+ },
+ {
+  "message": "Рабочий процесс остановлен. Перезапустите StoreFlow.",
+  "places": [
+   "src/main.ts:256",
+   "src/main.ts:801"
+  ]
+ },
+ {
+  "message": "Печать в PDF заняла слишком много времени: сократите документ",
+  "places": [
+   "src/main.ts:321"
+  ]
+ },
+ {
+  "message": "Недопустимый запрос печати",
+  "places": [
+   "src/main.ts:379"
+  ]
+ },
+ {
+  "message": "Некорректный профиль синхронизации",
+  "places": [
+   "src/main.ts:412"
+  ]
+ },
+ {
+  "message": "Недопустимый запрос отправки",
+  "places": [
+   "src/main.ts:439"
+  ]
+ },
+ {
+  "message": "Недопустимая операция",
+  "places": [
+   "src/main.ts:514"
+  ]
+ },
+ {
+  "message": "Требуется вход в программу",
+  "places": [
+   "src/main.ts:517"
+  ]
+ },
+ {
+  "message": "PIN не подходит",
+  "places": [
+   "src/main.ts:600"
+  ]
+ },
+ {
+  "message": "Недопустимый источник запроса",
+  "places": [
+   "src/main.ts:835"
+  ]
+ },
+ {
+  "message": "Проверьте заполнение полей: {0}",
+  "places": [
+   "src/main.ts:844"
+  ]
+ },
+ {
+  "message": "Ошибка операции",
+  "places": [
+   "src/main.ts:878"
+  ]
+ }
+]

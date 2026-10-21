@@ -33,6 +33,7 @@ import type { Ctx } from "./modules/types.js";
 import type { Capability } from "../shared/permissions.js";
 import { humanizeDbError } from "./errors.js";
 import { likePattern } from "./search-fold.js";
+import { TRANSIT_LIST_LIMIT } from "../shared/limits.js";
 import { parseDecimalSetting, resolveDecimal } from "./table/csv.js";
 
 const catalogFilter =
@@ -127,39 +128,80 @@ export class Service {
     };
   }
   /**
-   * Последние документы выбранного периода (не больше 200) и все перемещения «в пути» независимо от
-   * периода и лимита: получение подтверждается только из этого списка, и перемещение, отправленное
-   * давно, не должно «застрять» после новых продаж.
+   * Последние документы выбранного периода (не больше `limit`, по умолчанию 200) и все перемещения «в пути»
+   * независимо от периода и лимита (не больше TRANSIT_LIST_LIMIT): получение подтверждается только из этого
+   * списка, и перемещение, отправленное давно, не должно «застрять» после новых продаж. Вместе с списком отдаются
+   * итоги — сколько всего документов периода и сколько перемещений в пути, — чтобы окно не выдавало обрезанный
+   * список за полный, а предлагало показать больше.
    */
   private recentDocuments(p: {
     store?: string;
     from?: string;
     to?: string;
-  }): Document[] {
+    documentLimit: number;
+  }): { documents: Document[]; total: number; salesTotal: number; transitTotal: number } {
     const store = p.store ?? null;
+    const from = p.from ?? "0000";
+    const to = p.to ?? "9999";
     const recent = this.db.all<Document>(
-      "SELECT * FROM documents WHERE (? IS NULL OR store=? OR target=?) AND created>=? AND created<=? ORDER BY created DESC LIMIT 200",
+      "SELECT * FROM documents WHERE (? IS NULL OR store=? OR target=?) AND created>=? AND created<=? ORDER BY created DESC LIMIT ?",
       store,
       store,
       store,
-      p.from ?? "0000",
-      p.to ?? "9999",
+      from,
+      to,
+      p.documentLimit,
     );
+    // Итоги нужны, только когда выдача упёрлась в предел: короче предела — это и есть все документы. Подсчёт по точке
+    // читает строки документов (индекс начинается с даты), поэтому в частом случае короткого периода его не выполняем.
+    const full = recent.length >= p.documentLimit;
+    const count = (kinds: string) =>
+      store === null
+        ? this.db.one<{ n: number }>(
+            `SELECT COUNT(*) n FROM documents WHERE created>=? AND created<=? ${kinds}`,
+            from,
+            to,
+          )!.n
+        : this.db.one<{ n: number }>(
+            `SELECT COUNT(*) n FROM documents WHERE (store=? OR target=?) AND created>=? AND created<=? ${kinds}`,
+            store,
+            store,
+            from,
+            to,
+          )!.n;
+    const total = full ? count("") : recent.length;
+    // Раздел «Продажи» показывает продажи и возвраты среди последних документов любого вида: считаем их отдельно,
+    // иначе подпись «из N» включала бы приходы и перемещения, которых в этом списке нет.
+    const salesTotal = full
+      ? count("AND kind IN ('sale','return')")
+      : recent.filter((d) => d.kind === "sale" || d.kind === "return").length;
+    const transitTotal = this.db.one<{ n: number }>(
+      "SELECT COUNT(*) n FROM documents WHERE kind='transfer' AND status='transit' AND (? IS NULL OR store=? OR target=?)",
+      store,
+      store,
+      store,
+    )!.n;
     const shown = new Set(recent.map((d) => d.id));
     // Самые давние идут первыми: если открытых перемещений больше предела, подтверждая получение,
     // пользователь доберётся до всех, а новые видны среди последних документов.
     const waiting = this.db
       .all<Document>(
-        "SELECT * FROM documents WHERE kind='transfer' AND status='transit' AND (? IS NULL OR store=? OR target=?) ORDER BY created ASC LIMIT 5000",
+        `SELECT * FROM documents WHERE kind='transfer' AND status='transit' AND (? IS NULL OR store=? OR target=?) ORDER BY created ASC LIMIT ${TRANSIT_LIST_LIMIT}`,
         store,
         store,
         store,
       )
       .filter((d) => !shown.has(d.id));
-    if (!waiting.length) return recent;
-    return [...recent, ...waiting].sort((a, b) =>
-      a.created < b.created ? 1 : a.created > b.created ? -1 : 0,
-    );
+    if (!waiting.length)
+      return { documents: recent, total, salesTotal, transitTotal };
+    return {
+      documents: [...recent, ...waiting].sort((a, b) =>
+        a.created < b.created ? 1 : a.created > b.created ? -1 : 0,
+      ),
+      total,
+      salesTotal,
+      transitTotal,
+    };
   }
   snapshot(input: unknown): Snapshot {
     const p = actions.snapshot.parse(input);
@@ -178,6 +220,11 @@ export class Service {
         category: p.category ?? "",
         active: Boolean(p.active),
       }));
+    const recent = this.recentDocuments(p);
+    const audit = this.db.all<Audit>(
+      "SELECT * FROM audit ORDER BY id DESC LIMIT ?",
+      p.auditLimit,
+    );
     return {
       brand,
       demo: this.demo,
@@ -194,10 +241,15 @@ export class Service {
       stores: this.db.all<Store>("SELECT * FROM stores ORDER BY storeflow_sortkey(name),name,id"),
       suppliers: this.db.all<Supplier>("SELECT * FROM suppliers ORDER BY storeflow_sortkey(name),name,id"),
       balances: this.ledger.balances(p.store, pattern),
-      documents: this.recentDocuments(p),
-      audit: this.db.all<Audit>(
-        "SELECT * FROM audit ORDER BY id DESC LIMIT 200",
-      ),
+      documents: recent.documents,
+      documentTotal: recent.total,
+      salesTotal: recent.salesTotal,
+      transitTotal: recent.transitTotal,
+      audit,
+      auditTotal:
+        audit.length < p.auditLimit
+          ? audit.length
+          : this.db.one<{ n: number }>("SELECT COUNT(*) n FROM audit")!.n,
       metrics: this.analytics.metrics(p),
       settings: Object.fromEntries(
         this.db

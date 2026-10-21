@@ -9,7 +9,7 @@ import type {
 } from "../shared/contracts";
 import type { Key } from "./i18n";
 import { scaled, mulDiv } from "../core/numbers";
-import { useUI, Field, Modal } from "./ui";
+import { useUI, Field, Modal, errorText } from "./ui";
 import { ProductExtras } from "./Stock";
 
 export function ProductForm({
@@ -58,7 +58,7 @@ export function ProductForm({
       <form
         onSubmit={(e) => {
           void save(e).catch((e) =>
-            setError(e instanceof Error ? e.message : String(e)),
+            setError(errorText(e)),
           );
         }}
       >
@@ -254,7 +254,7 @@ export function EntityForm({
       <form
         onSubmit={(e) => {
           void save(e).catch((e) =>
-            setError(e instanceof Error ? e.message : String(e)),
+            setError(errorText(e)),
           );
         }}
       >
@@ -414,7 +414,7 @@ export function DocumentForm({
           ]);
         })
         .catch((e) => {
-          if (valid) setError(String(e));
+          if (valid) setError(errorText(e));
         });
     }, 150);
     return () => {
@@ -482,7 +482,7 @@ export function DocumentForm({
       <form
         onSubmit={(e) => {
           void save(e).catch((e) =>
-            setError(e instanceof Error ? e.message : String(e)),
+            setError(errorText(e)),
           );
         }}
       >
@@ -710,7 +710,7 @@ export function ReturnForm({
       <form
         onSubmit={(e) => {
           void save(e).catch((e) =>
-            setError(e instanceof Error ? e.message : String(e)),
+            setError(errorText(e)),
           );
         }}
       >

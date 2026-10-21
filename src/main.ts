@@ -42,6 +42,7 @@ import { assertConnectionFile } from "./core/connections/paths.js";
 import type { ConnectionConfig } from "./shared/connections.js";
 import { BackgroundSettings } from "./core/background.js";
 import { humanizeDbError, humanizeStartupError } from "./core/errors.js";
+import { parseTextWriteOptions } from "./shared/system.js";
 import { SyncProfiles } from "./core/connections/sync.js";
 import { UserStore } from "./core/auth/users.js";
 import type { authEvents, SessionUser } from "./shared/auth.js";
@@ -721,6 +722,12 @@ else {
         async (url) => {
           await shell.openExternal(url);
         },
+        // Настройки CSV (разделитель, кодировка, BOM) лежат в базе рабочего потока, а таблицу из облака на диск пишет
+        // main: параметры запрашиваются служебным действием (окну оно недоступно) один раз на загрузку и проверяются.
+        async (extension) =>
+          parseTextWriteOptions(
+            await callWorker("textWriteOptions", { extension }),
+          ),
       );
       syncProfiles = new SyncProfiles(app.getPath("userData"), connections);
       protectedOn = users.protected;
@@ -775,12 +782,16 @@ else {
         for (const p of pending.values()) p.reject(e);
         pending.clear();
         logError("worker", e.message);
-        if (!backgroundMode)
+        if (!backgroundMode) {
           dialog.showErrorBox(
             brand.name,
             humanizeStartupError(e.message, app.getPath("userData")) ??
               "Ошибка базы данных: " + e.message,
           );
+          // Без рабочего потока программа ничего не может: после окна ошибки она закрывается, а не остаётся окном
+          // с технической надписью, которое ещё полминуты держит процесс и мешает запустить программу снова.
+          app.exit(1);
+        }
       });
       worker.on("exit", (code) => {
         if (quitting || quitReady) return;
@@ -1042,7 +1053,8 @@ else {
       }
     })
     .catch((e) => {
-      dialog.showErrorBox(brand.name, String(e));
+      // Текст ошибки без «Error: » от String(e): окно ОС читает пользователь, а не журнал.
+      dialog.showErrorBox(brand.name, e instanceof Error ? e.message : String(e));
       app.exit(1);
     });
 }
@@ -1051,7 +1063,8 @@ app.on("window-all-closed", () => {
 });
 app.on("before-quit", (event) => {
   telegramCommands?.stop();
-  if (quitReady || !worker) return;
+  // Остановившийся рабочий поток не ответит на «shutdown»: ждать его 30 секунд незачем.
+  if (quitReady || !worker || workerFailed) return;
   event.preventDefault();
   if (quitting) return;
   quitting = true;

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { id, dayString, exportReports } from "./primitives.js";
 import { reportDefinition } from "./analysis.js";
+import { LIST_LIMIT_MAX } from "./limits.js";
 
 // Печатные документы: накладные, акты, заказ поставщику, КП, счёт, прайс-лист, ценники, отчёты.
 // Один документ — одна модель (DocModel): из неё строятся превью, PDF и XLSX.
@@ -213,13 +214,13 @@ export const documentActions = {
   docCreate: z.object(target),
   docJournal: z.object({
     kind: z.enum(numberedKinds).optional(),
-    limit: z.number().int().min(1).max(500).default(200),
+    limit: z.number().int().min(1).max(LIST_LIMIT_MAX).default(200),
   }),
   docCancel: z.object({ id }),
   /** Недавние складские документы, из которых можно напечатать накладную или акт. */
   docSources: z.object({
     kind: z.enum(postedKinds).optional(),
-    limit: z.number().int().min(1).max(500).default(200),
+    limit: z.number().int().min(1).max(LIST_LIMIT_MAX).default(200),
   }),
   /** Готовый документ для печати: нумерованный вид должен быть уже сформирован. */
   docHtml: z.object(target),

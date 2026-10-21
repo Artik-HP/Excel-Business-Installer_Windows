@@ -1,0 +1,8 @@
+﻿[18:51:11] build exit=0 seconds=11
+[18:51:12] licenses exit=0 seconds=1
+[18:57:59] electron-builder exit=0 seconds=407
+[18:58:00] verify-package exit=0 seconds=1
+[18:58:03] smoke exit=0 seconds=3
+[19:04:02] e2e-packaged exit=0 seconds=359
+ALL DONE 19:04:04  sources unchanged: True
+package-run exit=0

@@ -9,7 +9,7 @@ import {
   type FormulaCheck,
 } from "../shared/excel-compatibility";
 import type { Preview } from "../shared/contracts";
-import { Field, Modal, useUI } from "./ui";
+import { Field, Modal, useUI, errorText } from "./ui";
 
 export function FormulaWorkspace({
   preview,
@@ -35,7 +35,7 @@ export function FormulaWorkspace({
   const run = (fn: () => Promise<unknown>) => {
     setError("");
     setMessage("");
-    void fn().catch((e) => setError(String(e)));
+    void fn().catch((e) => setError(errorText(e)));
   };
   return (
     <Modal title={t("fxTitle")} close={close}>

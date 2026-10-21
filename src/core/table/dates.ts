@@ -86,27 +86,52 @@ function tokenKind(token: string): DateToken {
  * («hh:mm», «mm:ss»), иначе месяц. Прочий текст в шаблоне выводится как есть.
  */
 export function formatDate(date: ParsedDate, pattern: string): string {
+  const { literals, parts } = compileDatePattern(pattern);
+  let out = literals[0];
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (part === "year4") out += pad(date.year, 4);
+    else if (part === "year2") out += pad(date.year % 100);
+    else if (part === "month") out += pad(date.month);
+    else if (part === "minute") out += pad(date.minute ?? 0);
+    else if (part === "day") out += pad(date.day);
+    else if (part === "hour") out += pad(date.hour ?? 0);
+    else out += pad(date.second ?? 0);
+    out += literals[i + 1];
+  }
+  return out;
+}
+type DatePart = Exclude<DateToken, "monthOrMinute"> | "minute";
+/**
+ * Разобранный шаблон: текст между полями и поля с уже решённым «mm» (минуты или месяц зависят только от соседей в шаблоне).
+ * Шаблон столбца один на миллион строк, поэтому разбор запоминается (не больше 256 разных шаблонов).
+ */
+const compiledPatterns = new Map<string, { literals: string[]; parts: DatePart[] }>();
+function compileDatePattern(pattern: string) {
+  const cached = compiledPatterns.get(pattern);
+  if (cached) return cached;
   const matches = [...pattern.matchAll(DATE_TOKEN)];
   const kinds = matches.map((m) => tokenKind(m[0]));
-  let out = "";
+  const literals: string[] = [];
+  const parts: DatePart[] = [];
   let last = 0;
   matches.forEach((m, i) => {
-    out += pattern.slice(last, m.index);
+    literals.push(pattern.slice(last, m.index));
     last = (m.index ?? 0) + m[0].length;
     const kind = kinds[i];
-    if (kind === "year4") out += pad(date.year, 4);
-    else if (kind === "year2") out += pad(date.year % 100);
-    else if (kind === "month") out += pad(date.month);
-    else if (kind === "monthOrMinute")
-      out +=
-        kinds[i - 1] === "hour" || kinds[i + 1] === "second"
-          ? pad(date.minute ?? 0)
-          : pad(date.month);
-    else if (kind === "day") out += pad(date.day);
-    else if (kind === "hour") out += pad(date.hour ?? 0);
-    else out += pad(date.second ?? 0);
+    parts.push(
+      kind === "monthOrMinute"
+        ? kinds[i - 1] === "hour" || kinds[i + 1] === "second"
+          ? "minute"
+          : "month"
+        : kind,
+    );
   });
-  return out + pattern.slice(last);
+  literals.push(pattern.slice(last));
+  const compiled = { literals, parts };
+  if (compiledPatterns.size >= 256) compiledPatterns.clear();
+  compiledPatterns.set(pattern, compiled);
+  return compiled;
 }
 /** Число дней с 1970-01-01 (UTC, без времени): для сравнения и арифметики. */
 export function dayNumber(date: ParsedDate): number {

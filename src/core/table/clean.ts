@@ -552,7 +552,8 @@ export function applyOp(
         ? op.replaceWith
         : op.replaceWith.replaceAll("$", "$$$$");
       return {
-        // Регулярное выражение не применяется к слишком длинной ячейке (как и в safeTest): она остаётся как есть.
+        // Регулярное выражение применяется ко всей ячейке; длинная ячейка и сложный шаблон выполняются под таймером
+        // (слишком долгий разбор — ошибка с пояснением, а не молчаливый пропуск ячейки).
         work: mapCells(w, cols, c, (v) =>
           op.regex ? safeReplace(re, v, replacement) : v.replace(re, replacement),
         ),

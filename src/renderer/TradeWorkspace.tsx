@@ -13,7 +13,7 @@ import {
 import { suggestTradeMapping } from "../shared/trade-mapping";
 import { RuleEditor, emptyGroup } from "./RuleEditor";
 import { BarChart } from "./Charts";
-import { Field, Modal, useUI } from "./ui";
+import { Field, Modal, useUI, errorText } from "./ui";
 import type { Key } from "./i18n";
 import { excelVersions, excelProfiles, type ExcelVersion, type WorkbookCompatibility } from "../shared/excel-compatibility";
 import { matchesSearch } from "../shared/search-fold";
@@ -95,7 +95,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   };
   const run = (fn: () => Promise<unknown>) => {
     setError("");
-    void fn().catch((e) => setError(String(e)));
+    void fn().catch((e) => setError(errorText(e)));
   };
   const updateView = (next: TradeView) => {
     setView(next);
@@ -129,7 +129,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
     void window.storeflow
       .call<Template[]>("tradeTemplates")
       .then(setTemplates)
-      .catch((e) => setError(String(e)));
+      .catch((e) => setError(errorText(e)));
   }, []);
   const loadRecipe = (r: TradeRecipe) => {
     setMapping(r.mapping);

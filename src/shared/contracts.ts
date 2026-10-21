@@ -175,8 +175,17 @@ export type Snapshot = {
   stores: Store[];
   suppliers: Supplier[];
   balances: Balance[];
+  /** Последние документы периода (не больше `documentLimit`) и перемещения «в пути» (не больше `TRANSIT_LIST_LIMIT`). */
   documents: Document[];
+  /** Всего документов за период и точку: если больше `documentLimit`, окно показывает, что часть не показана. */
+  documentTotal: number;
+  /** Из них продаж и возвратов: список раздела «Продажи» — это они, а не все виды документов. */
+  salesTotal: number;
+  /** Всего перемещений «в пути» по точке (независимо от периода): список получения ограничен `TRANSIT_LIST_LIMIT`. */
+  transitTotal: number;
   audit: Audit[];
+  /** Всего записей журнала изменений (показаны последние `auditLimit`). */
+  auditTotal: number;
   metrics: Metrics;
   settings: Record<string, string>;
   imports: { id: string; created: string; count: number }[];
@@ -222,6 +231,9 @@ const coreActions = {
     store: id.optional(),
     from: z.string().datetime().optional(),
     to: z.string().datetime().optional(),
+    // Сколько последних документов периода и записей журнала вернуть (окно просит больше кнопкой «Показать ещё»).
+    documentLimit: z.number().int().min(50).max(2000).default(200),
+    auditLimit: z.number().int().min(50).max(2000).default(200),
   }),
   productSave: productSchema,
   productSearch: z.object({ search: z.string().max(300).default("") }),

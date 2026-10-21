@@ -240,6 +240,28 @@ test("telegram: wrong token format is explained, the message goes to the right c
   expect(fs.readFileSync(file(), "utf8")).not.toContain("AAH-secret");
 });
 
+test("the result of «Send a test» is shown in the interface language, not in Russian", async () => {
+  await call("integrationSecretSet", { id: "telegram", value: TOKEN });
+  await call("integrationSave", {
+    id: "telegram",
+    enabled: true,
+    config: { chatId: "42", mirror: false, minLevel: "warn" },
+  });
+  await nav("Настройки");
+  await page.getByLabel(/^(Язык|Language|Мова)$/).first().selectOption("en");
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.lang))
+    .toBe("en");
+  await page.locator("nav").getByRole("button", { name: /^Integrations$/ }).click();
+  const tg = card("Telegram notifications");
+  await tg
+    .getByRole("button", { name: "Send a test: Telegram notifications" })
+    .click();
+  await expect(tg.getByText("The message was sent to Telegram")).toBeVisible();
+  await expect(tg.getByText("Сообщение отправлено в Telegram")).toHaveCount(0);
+  expect(seen.filter((s) => s.url?.endsWith("/sendMessage"))).toHaveLength(1);
+});
+
 test("a workflow step sends a message and important notifications are mirrored to Telegram", async () => {
   // Telegram: включён, дублирует важные уведомления; веб-хук: принимает сообщение шага.
   await call("integrationSecretSet", { id: "telegram", value: TOKEN });

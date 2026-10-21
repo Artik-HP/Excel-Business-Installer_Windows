@@ -14,9 +14,10 @@ import {
 } from "../shared/pricelist";
 import { applyMarkup } from "../core/markup";
 import { scaled } from "../core/numbers";
+import { HISTORY_LIST } from "../shared/limits";
 import type { Key } from "./i18n";
 import { ImportTab, fmtRate } from "./PricelistImport";
-import { Field, Table, useUI } from "./ui";
+import { Field, MoreRows, Table, useUI, errorText } from "./ui";
 
 // Раздел «Прайс-листы»: импорт, курсы валют, правила наценки, история импорта.
 const swallow = () => {};
@@ -98,7 +99,7 @@ function RatesTab() {
     void act<ExchangeRateRow[]>("rates", {}).then(setRows).catch(swallow);
   }, [data]);
   const fail = (e: unknown) =>
-    setError(e instanceof Error ? e.message : String(e));
+    setError(errorText(e));
   return (
     <section className="panel">
       <p className="footnote">
@@ -241,7 +242,7 @@ function MarkupTab() {
     return () => clearTimeout(timer);
   }, [scope, query]);
   const fail = (e: unknown) =>
-    setError(e instanceof Error ? e.message : String(e));
+    setError(errorText(e));
   let example = "—";
   try {
     example = money(applyMarkup(10000, basisPoints(percent), rounding));
@@ -398,11 +399,15 @@ function MarkupTab() {
 function RunsTab() {
   const { t, act, busy, confirm, data } = useUI();
   const [runs, setRuns] = useState<PricelistRun[]>([]);
+  // Журнал отдаёт самые новые импорты не больше `limit`; «ровно столько, сколько запрошено» значит «возможно, есть ещё».
+  const [limit, setLimit] = useState<number>(HISTORY_LIST.pricelistRuns.page);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const load = () =>
-    void act<PricelistRun[]>("pricelistRuns", {}).then(setRuns).catch(swallow);
-  useEffect(load, [data]);
+    void act<PricelistRun[]>("pricelistRuns", { limit })
+      .then(setRuns)
+      .catch(swallow);
+  useEffect(load, [data, limit]);
   return (
     <section className="panel no-padding">
       {message && (
@@ -458,7 +463,7 @@ function RunsTab() {
                     );
                     load();
                   })().catch((e) =>
-                    setError(e instanceof Error ? e.message : String(e)),
+                    setError(errorText(e)),
                   )
                 }
               >
@@ -470,6 +475,19 @@ function RunsTab() {
           ])}
         />
       )}
+      <MoreRows
+        shown={runs.length}
+        limit={limit}
+        max={HISTORY_LIST.pricelistRuns.max}
+        onMore={() =>
+          setLimit((n) =>
+            Math.min(
+              n + HISTORY_LIST.pricelistRuns.page,
+              HISTORY_LIST.pricelistRuns.max,
+            ),
+          )
+        }
+      />
     </section>
   );
 }

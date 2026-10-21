@@ -1,0 +1,154 @@
+Правка namespace-prefixed строк пока не поддерживается; экспортируйте торговую таблицу	Редагування рядків із префіксом простору імен поки не підтримується; експортуйте торгову таблицю	Editing namespace-prefixed rows is not supported yet; export the trading table
+Правка namespace-prefixed ячеек пока не поддерживается; экспортируйте торговую таблицу	Редагування клітинок із префіксом простору імен поки не підтримується; експортуйте торгову таблицю	Editing namespace-prefixed cells is not supported yet; export the trading table
+Запись поверх формулы запрещена	Запис поверх формули заборонено	Writing over a formula is not allowed
+Не найдена исходная строка для безопасной правки	Не знайдено вихідний рядок для безпечного редагування	The source row for a safe edit was not found
+Недопустимая ссылка цепочки вычислений	Неприпустиме посилання ланцюжка обчислень	Invalid calculation chain reference
+Недопустимая формула XML	Неприпустима формула XML	Invalid XML formula
+Неконечное число в ячейке	Нескінченне число в клітинці	A non-finite number in a cell
+Недопустимый символ XML в ячейке	Неприпустимий символ XML у клітинці	An invalid XML character in a cell
+Не найдена структура XLSX	Не знайдено структуру XLSX	The XLSX structure was not found
+Не поддерживается XML-пространство имён книги; экспортируйте торговые таблицы	Простір імен XML книги не підтримується; експортуйте торгові таблиці	The workbook XML namespace is not supported; export the trading tables
+Недопустимая ссылка листа	Неприпустиме посилання аркуша	Invalid worksheet reference
+Не найден XML листа	Не знайдено XML аркуша	The worksheet XML was not found
+Отсутствует XML листа	Відсутній XML аркуша	The worksheet XML is missing
+Резерв превышает остаток: {0}/{1}	Резерв перевищує залишок: {0}/{1}	The reservation exceeds the stock: {0}/{1}
+Кратность упаковки должна быть положительной: {0}/{1}	Кратність упаковки має бути додатною: {0}/{1}	The pack multiple must be positive: {0}/{1}
+Максимум меньше минимума: {0}/{1}	Максимум менший за мінімум: {0}/{1}	The maximum is less than the minimum: {0}/{1}
+Некорректные параметры распределения	Некоректні параметри розподілу	Invalid distribution parameters
+Суммарное количество превышает точность отчёта	Сумарна кількість перевищує точність звіту	The total quantity exceeds the report precision
+Для распределения по продажам/покрытию сопоставьте продажи	Для розподілу за продажами/покриттям зіставте продажі	Map the sales to distribute by sales/coverage
+Для процентного распределения сопоставьте вес/процент	Для відсоткового розподілу зіставте вагу/відсоток	Map the weight/percentage for a percentage distribution
+Для приоритета сопоставьте столбец приоритета	Для пріоритету зіставте стовпець пріоритету	Map the priority column to use priorities
+Разная кратность упаковки у артикула {0}	Різна кратність упаковки в артикула {0}	Different pack multiples for the SKU {0}
+Пустое количество «{0}». Исправьте данные или явно разрешите пустое как 0	Порожня кількість «{0}». Виправте дані або явно дозвольте порожнє як 0	Empty quantity «{0}». Fix the data or explicitly allow empty as 0
+Нарушен доступный остаток	Порушено доступний залишок	The available stock was violated
+План превышает 100 000 маршрутов; сузьте условия	План перевищує 100 000 маршрутів; звузьте умови	The plan exceeds 100,000 routes; narrow the conditions
+Нарушен баланс перемещения	Порушено баланс переміщення	The transfer balance was violated
+Сумма маршрутов слишком велика	Сума маршрутів завелика	The route total is too large
+Некорректное количество «{0}»	Некоректна кількість «{0}»	Invalid quantity «{0}»
+Сумма аналитики превышает точность	Сума аналітики перевищує точність	The analytics total exceeds the precision
+«{0}»: требуется {1}число до 3 десятичных знаков; формулы сначала пересчитайте в Excel	«{0}»: потрібне {1}число до 3 десяткових знаків; формули спочатку перерахуйте в Excel	«{0}»: a {1}number with up to 3 decimal places is required; recalculate formulas in Excel first
+«{0}»: требуется число до 3 десятичных знаков; формулы сначала пересчитайте в Excel	«{0}»: потрібне число до 3 десяткових знаків; формули спочатку перерахуйте в Excel	«{0}»: a number with up to 3 decimal places is required; recalculate formulas in Excel first
+«{0}»: требуется неотрицательное число до 3 десятичных знаков; формулы сначала пересчитайте в Excel	«{0}»: потрібне невід'ємне число до 3 десяткових знаків; формули спочатку перерахуйте в Excel	«{0}»: a non-negative number with up to 3 decimal places is required; recalculate formulas in Excel first
+Прогноз превышает точность	Прогноз перевищує точність	The forecast exceeds the precision
+«{0}»: количество слишком большое	«{0}»: кількість завелика	«{0}»: the quantity is too large
+Лист «{0}»: нет столбца «{1}». Сопоставьте имена во всех выбранных таблицах	Аркуш «{0}»: немає стовпця «{1}». Зіставте назви в усіх вибраних таблицях	Worksheet «{0}»: no column «{1}». Map the names in all selected tables
+{0}, строка {1}: пустой артикул или магазин	{0}, рядок {1}: порожній артикул або магазин	{0}, row {1}: empty SKU or store
+Повторный остаток: «{0}» / «{1}». Выберите один снимок или устраните дубликаты; остатки не суммируются автоматически	Повторний залишок: «{0}» / «{1}». Виберіть один знімок або усуньте дублікати; залишки не підсумовуються автоматично	Duplicate stock: «{0}» / «{1}». Choose one snapshot or remove the duplicates; stock is not summed automatically
+Повреждённая книга	Пошкоджена книга	Damaged workbook
+Не читается лист	Аркуш не читається	A worksheet cannot be read
+Лист или объединение превышает допустимые координаты	Аркуш або об'єднання перевищує допустимі координати	A worksheet or merge exceeds the allowed coordinates
+Лимит сеанса: 2 000 000 ячеек	Ліміт сеансу: 2 000 000 клітинок	Session limit: 2,000,000 cells
+DTD в книге не допускается	DTD у книзі не допускається	DTD is not allowed in a workbook
+Лист «{0}»: нет столбца «{1}»	Аркуш «{0}»: немає стовпця «{1}»	Worksheet «{0}»: no column «{1}»
+Строка заголовков вне листа	Рядок заголовків поза аркушем	The header row is outside the worksheet
+Не найдены объединённые строки магазинов; выберите обычную таблицу	Не знайдено об'єднаних рядків магазинів; виберіть звичайну таблицю	Merged store rows were not found; choose a regular table
+Строка {0}: товар до первого магазина	Рядок {0}: товар до першого магазину	Row {0}: a product before the first store
+Выберите от 1 до 10 файлов	Виберіть від 1 до 10 файлів	Choose 1 to 10 files
+Один исходный файл выбран дважды	Один вихідний файл вибрано двічі	The same source file is selected twice
+Лимит: 30 МБ на файл и 90 МБ на сеанс	Ліміт: 30 МБ на файл і 90 МБ на сеанс	Limit: 30 MB per file and 90 MB per session
+Лимит: 100 000 строк и 16 384 столбца	Ліміт: 100 000 рядків і 16 384 стовпці	Limit: 100,000 rows and 16,384 columns
+Слишком длинная ячейка	Задовга клітинка	The cell is too long
+Превышен размер листа	Перевищено розмір аркуша	The worksheet size was exceeded
+В файлах нет таблиц	У файлах немає таблиць	The files contain no tables
+После правок структуру можно перечитать только в новом сеансе, чтобы не потерять изменения	Після редагувань структуру можна перечитати лише в новому сеансі, щоб не втратити зміни	After edits the structure can be reread only in a new session, so that changes are not lost
+Нет изменений для отмены	Немає змін для скасування	There are no changes to undo
+Строка уже исключена; обновите проверку данных	Рядок уже виключено; оновіть перевірку даних	The row is already excluded; refresh the data check
+Выберите столбец	Виберіть стовпець	Choose a column
+Укажите новое уникальное имя столбца	Вкажіть нове унікальне ім'я стовпця	Enter a new unique column name
+Превышен лимит ячеек/столбцов	Перевищено ліміт клітинок/стовпців	The cell/column limit was exceeded
+Перестановка/удаление столбцов с Excel-формулами требует пересчёта ссылок; используйте скрытие или копирование	Перестановка/видалення стовпців з формулами Excel потребує перерахунку посилань; використовуйте приховування або копіювання	Moving/deleting columns with Excel formulas requires recalculating references; hide or copy them instead
+Нельзя удалить последний столбец	Не можна видалити останній стовпець	The last column cannot be deleted
+Позиция вне таблицы	Позиція поза таблицею	The position is outside the table
+Вычисляемые столбцы не используют непересчитанные Excel-формулы; откройте таблицу без формул	Обчислювані стовпці не використовують неперераховані формули Excel; відкрийте таблицю без формул	Calculated columns do not use unrecalculated Excel formulas; open the table without formulas
+Нельзя заменить исходную Excel-формулу массовым заполнением	Не можна замінити вихідну формулу Excel масовим заповненням	An original Excel formula cannot be replaced by a bulk fill
+Исходный файл защищён: выберите новый файл	Вихідний файл захищено: виберіть новий файл	The source file is protected: choose a new file
+Магазин «{0}», строка {1}, «{2}»: статический итог нельзя согласовать автоматически. Проверьте исходные итоги в Excel либо экспортируйте торговые таблицы	Магазин «{0}», рядок {1}, «{2}»: статичний підсумок не можна узгодити автоматично. Перевірте вихідні підсумки в Excel або експортуйте торгові таблиці	Store «{0}», row {1}, «{2}»: a static total cannot be reconciled automatically. Check the original totals in Excel or export the trading tables
+Для сохранения формул выберите XLSX	Для збереження формул виберіть XLSX	Choose XLSX to keep formulas
+Копия исходной книги доступна для XLSX	Копія вихідної книги доступна для XLSX	A copy of the original workbook is available for XLSX
+{0}!{1}: {2} требует Excel {3}+, выбран Excel {4}	{0}!{1}: {2} потребує Excel {3}+, вибрано Excel {4}	{0}!{1}: {2} requires Excel {3}+, Excel {4} is selected
+Структура изменена: экспортируйте торговые таблицы либо отмените изменения столбцов для копии исходной книги	Структуру змінено: експортуйте торгові таблиці або скасуйте зміни стовпців для копії вихідної книги	The structure changed: export the trading tables or undo the column changes to copy the original workbook
+Нельзя перезаписать формулу или вычисленный столбец группировки	Не можна перезаписати формулу або обчислений стовпець групування	A formula or a calculated grouping column cannot be overwritten
+Книга содержит формулы массива: экспорт исходной XLSX с изменением значений пока запрещён; сохраните неизменную копию или торговую таблицу	Книга містить формули масиву: експорт вихідного XLSX зі зміною значень поки заборонено; збережіть незмінну копію або торгову таблицю	The workbook contains array formulas: exporting the original XLSX with changed values is not allowed yet; save an unchanged copy or a trading table
+Нужна исходная XLSX / An XLSX source is required	Потрібен вихідний XLSX / An XLSX source is required	An XLSX source is required
+Книга содержит формулы массива: вставьте формулу в Excel / Insert in Excel when array formulas exist	Книга містить формули масиву: вставте формулу в Excel / Insert in Excel when array formulas exist	Insert in Excel when array formulas exist
+Исходная книга содержит функции новее выбранной версии Excel / Source contains newer functions	Вихідна книга містить функції, новіші за вибрану версію Excel / Source contains newer functions	Source contains newer functions
+Выберите существующую строку исходника / Choose an existing source row	Виберіть наявний рядок вихідного файлу / Choose an existing source row	Choose an existing source row
+Нет таблиц для экспорта	Немає таблиць для експорту	There are no tables to export
+Для CSV выберите один лист	Для CSV виберіть один аркуш	Choose one worksheet for CSV
+Число нельзя сохранить без потери точности; округлите выражение явно	Число не можна зберегти без втрати точності; округліть вираз явно	The number cannot be saved without losing precision; round the expression explicitly
+Сценарий не найден	Сценарій не знайдено	Workflow not found
+Сценарий повреждён: создайте его заново	Сценарій пошкоджено: створіть його знову	The workflow is damaged: create it again
+В шаге «Черновики заказов» выберите действующую точку	У кроці «Чернетки замовлень» виберіть чинну точку	In the Order drafts step, choose an active point
+В шаге «Прайс-лист» выберите существующего поставщика	У кроці «Прайс-лист» виберіть наявного постачальника	In the Price list step, choose an existing supplier
+Выбранная папка не найдена: выберите её заново	Вибрану папку не знайдено: виберіть її знову	The selected folder was not found: choose it again
+Выберите папку	Виберіть папку	Choose a folder
+Папка не выбрана	Папку не вибрано	No folder is selected
+Выбранная папка не найдена	Вибрану папку не знайдено	The selected folder was not found
+Папка недоступна: {0}	Папка недоступна: {0}	The folder is not available: {0}
+В файле указана точка, которой нет в этой базе: создайте сценарий вручную	У файлі вказано точку, якої немає в цій базі: створіть сценарій вручну	The file refers to a point that is not in this database: create the workflow manually
+В файле указан поставщик, которого нет в этой базе: создайте сценарий вручную	У файлі вказано постачальника, якого немає в цій базі: створіть сценарій вручну	The file refers to a supplier that is not in this database: create the workflow manually
+Очередь запусков переполнена	Черга запусків переповнена	The run queue is full
+Сценарий уже выполняется или ждёт подтверждения	Сценарій уже виконується або чекає підтвердження	The workflow is already running or waiting for confirmation
+Запись запуска повреждена	Запис запуску пошкоджено	The run record is damaged
+Этот запуск не ждёт подтверждения	Цей запуск не чекає підтвердження	This run is not waiting for confirmation
+Сценарий выполняется: дождитесь окончания	Сценарій виконується: дочекайтеся завершення	The workflow is running: wait until it finishes
+Запуск уже завершён	Запуск уже завершено	The run has already finished
+Не удалось подобрать свободное имя файла	Не вдалося підібрати вільне ім'я файлу	Could not find a free file name
+Печать в PDF сейчас недоступна	Друк у PDF зараз недоступний	Printing to PDF is not available now
+Нет файла: сценарий должен запускаться по файлу из папки	Немає файлу: сценарій має запускатися за файлом із папки	No file: the workflow must be started by a file from the folder
+У поставщика нет сохранённого сопоставления столбцов: один раз выполните импорт его прайса вручную	У постачальника немає збереженого зіставлення стовпців: один раз виконайте імпорт його прайсу вручну	The supplier has no saved column mapping: import their price list manually once
+Нет разобранного прайс-листа для применения	Немає розібраного прайс-листа для застосування	There is no parsed price list to apply
+Синхронизация недоступна в этом процессе	Синхронізація недоступна в цьому процесі	Sync is not available in this process
+Неизвестное действие подключения	Невідома дія підключення	Unknown connection action
+Рабочий процесс остановлен. Перезапустите StoreFlow.	Робочий процес зупинено. Перезапустіть StoreFlow.	The worker process has stopped. Restart StoreFlow.
+Печать в PDF заняла слишком много времени: сократите документ	Друк у PDF тривав занадто довго: скоротіть документ	Printing to PDF took too long: shorten the document
+Недопустимый запрос печати	Неприпустимий запит друку	Invalid print request
+Некорректный профиль синхронизации	Некоректний профіль синхронізації	Invalid sync profile
+Недопустимый запрос отправки	Неприпустимий запит надсилання	Invalid send request
+Недопустимая операция	Неприпустима операція	Invalid operation
+Требуется вход в программу	Потрібен вхід у програму	Sign-in to the program is required
+PIN не подходит	PIN не підходить	The PIN does not match
+Недопустимый источник запроса	Неприпустиме джерело запиту	Invalid request source
+Проверьте заполнение полей: {0}	Перевірте заповнення полів: {0}	Check the fields: {0}
+Ошибка операции	Помилка операції	Operation error
+Не закрыты кавычки / Unterminated quote	Не закрито лапки / Unterminated quote	Unterminated quote
+Недопустимый символ / Unsupported character: {0}	Неприпустимий символ / Unsupported character: {0}	Unsupported character: {0}
+Для английского синтаксиса используйте запятые / Use commas in English syntax	Для англійського синтаксису використовуйте коми / Use commas in English syntax	Use commas in English syntax
+Нужна одна формула с =, до 8192 символов / One formula starting with =, up to 8192 characters	Потрібна одна формула з =, до 8192 символів / One formula starting with =, up to 8192 characters	One formula starting with =, up to 8192 characters
+Ожидается / Expected: {0}	Очікується / Expected: {0}	Expected: {0}
+Слишком глубокая формула / Formula nesting exceeds 64	Занадто глибока формула / Formula nesting exceeds 64	Formula nesting exceeds 64
+Неполная формула / Incomplete formula	Неповна формула / Incomplete formula	Incomplete formula
+Число аргументов / Argument count: {0}	Кількість аргументів / Argument count: {0}	Argument count: {0}
+Внешние ссылки запрещены / External references are not allowed	Зовнішні посилання заборонено / External references are not allowed	External references are not allowed
+После имени листа нужна ссылка A1 / Sheet reference needs A1 address	Після імені аркуша потрібне посилання A1 / Sheet reference needs A1 address	Sheet reference needs A1 address
+Ожидается значение / Expected a value: {0}	Очікується значення / Expected a value: {0}	Expected a value: {0}
+Лишний фрагмент формулы / Unexpected formula fragment: {0}	Зайвий фрагмент формули / Unexpected formula fragment: {0}	Unexpected formula fragment: {0}
+Правило слишком глубоко вложено	Правило занадто глибоко вкладене	The rule is nested too deeply
+Настройки записи CSV недоступны или повреждены: файл не записан. Проверьте «Настройки» и повторите	Налаштування запису CSV недоступні або пошкоджені: файл не записано. Перевірте «Налаштування» й повторіть	CSV write settings are unavailable or damaged: the file was not written. Check Settings and try again
+Авторизация истекла: подключите учётную запись заново	Авторизація минула: підключіть обліковий запис знову	The authorization expired: connect the account again
+Нет разрешения на ресурс: проверьте доступ и scopes	Немає дозволу на ресурс: перевірте доступ і scopes	No permission for the resource: check the access and scopes
+Превышен лимит API; повторите позже	Перевищено ліміт API; повторіть пізніше	The API limit was exceeded; try again later
+Ошибка внешнего сервиса HTTP {0}	Помилка зовнішнього сервісу HTTP {0}	External service error HTTP {0}
+Ответ сервиса превышает допустимый размер	Відповідь сервісу перевищує допустимий розмір	The service response exceeds the allowed size
+Файл на OneDrive больше 200 МБ: такие файлы программа не скачивает. Скачайте его вручную или уменьшите размер	Файл в OneDrive більший за 200 МБ: такі файли програма не завантажує. Завантажте його вручну або зменште розмір	The OneDrive file is larger than 200 MB: the program does not download such files. Download it manually or make it smaller
+Сервер не ответил за 10 секунд	Сервер не відповів за 10 секунд	The server did not respond within 10 seconds
+Не удалось связаться с сервером: проверьте интернет и адрес	Не вдалося зв'язатися із сервером: перевірте інтернет і адресу	Could not reach the server: check the internet connection and the address
+Артикул (SKU) уже существует	Артикул (SKU) уже існує	The SKU already exists
+Штрихкод уже существует	Штрихкод уже існує	The barcode already exists
+Такая запись уже существует (поле: {0})	Такий запис уже існує (поле: {0})	Such a record already exists (field: {0})
+Связанная запись не найдена или используется другими данными	Пов'язаний запис не знайдено або він використовується іншими даними	The related record was not found or is used by other data
+Не заполнено обязательное поле «{0}»	Не заповнено обов'язкове поле «{0}»	The required field «{0}» is empty
+Значение вне допустимого диапазона	Значення поза допустимим діапазоном	The value is outside the allowed range
+База данных занята другой операцией: повторите через несколько секунд	База даних зайнята іншою операцією: повторіть за кілька секунд	The database is busy with another operation: try again in a few seconds
+Файл «{0}» занят другой программой (например, открыт в Excel). Закройте его там и повторите — данные не изменены	Файл «{0}» зайнятий іншою програмою (наприклад, відкритий в Excel). Закрийте його там і повторіть — дані не змінено	The file «{0}» is in use by another program (for example, open in Excel). Close it there and try again — the data was not changed
+Файл или папка «{0}» не найдены: возможно, их переместили или удалили. Выберите файл заново	Файл або папку «{0}» не знайдено: можливо, їх перемістили або видалили. Виберіть файл знову	The file or folder «{0}» was not found: it may have been moved or deleted. Choose the file again
+Путь «{0}» указывает не на папку	Шлях «{0}» вказує не на папку	The path «{0}» does not point to a folder
+«{0}» — папка, а не файл	«{0}» — папка, а не файл	«{0}» is a folder, not a file
+Недостаточно места на диске для записи «{0}». Освободите место и повторите	Недостатньо місця на диску для запису «{0}». Звільніть місце й повторіть	Not enough disk space to write «{0}». Free up space and try again
+Слишком много одновременно открытых файлов. Закройте лишние программы и повторите	Забагато одночасно відкритих файлів. Закрийте зайві програми й повторіть	Too many files are open at the same time. Close unneeded programs and try again
+Слишком длинный путь к файлу «{0}». Выберите более короткое имя или папку ближе к корню диска	Задовгий шлях до файлу «{0}». Виберіть коротше ім'я або папку ближче до кореня диска	The path to the file «{0}» is too long. Choose a shorter name or a folder closer to the drive root
+Диск только для чтения: запись «{0}» невозможна	Диск лише для читання: запис «{0}» неможливий	The drive is read-only: «{0}» cannot be written
+«{0}» уже существует	«{0}» уже існує	«{0}» already exists
+Ошибка чтения или записи диска при работе с «{0}». Проверьте диск и повторите	Помилка читання або запису диска під час роботи з «{0}». Перевірте диск і повторіть	A disk read or write error while working with «{0}». Check the drive and try again
+Нет доступа к файлу «{0}»: он открыт в другой программе, защищён от записи или нет прав. Закройте файл в других программах или выберите другое место и повторите	Немає доступу до файлу «{0}»: він відкритий в іншій програмі, захищений від запису або немає прав. Закрийте файл в інших програмах або виберіть інше місце й повторіть	No access to the file «{0}»: it is open in another program, write-protected, or you lack permissions. Close the file in other programs or choose another location and try again

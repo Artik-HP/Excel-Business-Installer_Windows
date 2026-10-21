@@ -6,7 +6,7 @@ import { randomUUID } from "node:crypto";
 import { taskXml, BackgroundSettings } from "../src/core/background";
 import { Service } from "../src/core/service";
 import { ConnectionStore } from "../src/core/connections/store";
-import { Connections } from "../src/core/connections";
+import { Connections, libraryWriteOptions } from "../src/core/connections";
 import { SyncProfiles } from "../src/core/connections/sync";
 const dirs: string[] = [];
 const services: Service[] = [];
@@ -141,6 +141,7 @@ it("serializes synchronization and keeps a backup of an existing local file", as
       );
     },
     async () => {},
+    libraryWriteOptions,
   );
   const profiles = new SyncProfiles(data, connections);
   const file = path.join(root, "table.csv");

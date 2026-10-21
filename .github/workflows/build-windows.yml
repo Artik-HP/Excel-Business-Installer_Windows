@@ -6,6 +6,15 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Токену запуска достаточно читать репозиторий: workflow ничего не публикует (артефакты загружаются действием upload-artifact).
+permissions:
+  contents: read
+
+# Новый push в ту же ветку отменяет ещё идущую проверку прежнего коммита: результат нужен по последнему коду.
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: windows-latest

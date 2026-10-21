@@ -1,0 +1,23 @@
+generated 10000 rows in 0.0s (1 MB)
+{"label":"csv→csv copy+map+convert+compute","rows":10000,"seconds":0.18,"rowsPerSec":56818,"peakRssMB":169,"inserted":10000,"errors":0}
+{"label":"csv→csv with nested filter (dry run)","rows":10000,"seconds":0.11,"rowsPerSec":92593,"peakRssMB":236,"selected":3900}
+{"label":"csv→xlsx (streaming writer)","rows":10000,"seconds":0.37,"rowsPerSec":27174,"peakRssMB":280,"inserted":10000}
+{"label":"update by key (target in memory)","rows":10000,"seconds":0.08,"rowsPerSec":120482,"peakRssMB":288,"updated":0,"unchanged":10000}
+generated 100000 rows in 0.3s (11 MB)
+{"label":"csv→csv copy+map+convert+compute","rows":100000,"seconds":1.05,"rowsPerSec":95238,"peakRssMB":378,"inserted":100000,"errors":0}
+{"label":"csv→csv with nested filter (dry run)","rows":100000,"seconds":0.87,"rowsPerSec":114679,"peakRssMB":418,"selected":39000}
+{"label":"csv→xlsx (streaming writer)","rows":100000,"seconds":3.02,"rowsPerSec":33113,"peakRssMB":495,"inserted":100000}
+{"label":"update by key (target in memory)","rows":100000,"seconds":1.01,"rowsPerSec":99206,"peakRssMB":573,"updated":0,"unchanged":100000}
+generated 500000 rows in 1.2s (54 MB)
+{"label":"csv→csv copy+map+convert+compute","rows":500000,"seconds":5.5,"rowsPerSec":90975,"peakRssMB":924,"inserted":500000,"errors":0}
+{"label":"csv→csv with nested filter (dry run)","rows":500000,"seconds":4.18,"rowsPerSec":119617,"peakRssMB":898,"selected":195000}
+{"label":"csv→xlsx (streaming writer)","rows":500000,"seconds":14.83,"rowsPerSec":33718,"peakRssMB":1050,"inserted":500000}
+{"label":"update by key (target in memory)","rows":500000,"seconds":5.43,"rowsPerSec":92081,"peakRssMB":1525,"updated":0,"unchanged":500000}
+generated 1000000 rows in 2.6s (109 MB)
+{"label":"csv→csv copy+map+convert+compute","rows":1000000,"seconds":10.91,"rowsPerSec":91617,"peakRssMB":1836,"inserted":1000000,"errors":0}
+{"label":"csv→csv with nested filter (dry run)","rows":1000000,"seconds":8.46,"rowsPerSec":118147,"peakRssMB":1755,"selected":390000}
+{"label":"csv→xlsx (streaming writer)","rows":1000000,"seconds":30.09,"rowsPerSec":33233,"peakRssMB":2113,"inserted":1000000}
+{"label":"keyed target above limit (expected rejection)","rows":1000000,"seconds":2,"rowsPerSec":499002,"peakRssMB":1764,"status":"EXPECTED_REJECTION","limit":500000}
+saved bench-results.json
+bench exit=0
+04:21:44 checks end

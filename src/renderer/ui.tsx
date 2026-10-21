@@ -14,6 +14,21 @@ import type { Snapshot, Action } from "../shared/contracts";
 import type { AutomationStatus } from "../shared/workflow";
 import type { SessionInfo } from "../shared/auth";
 import type { Key } from "./i18n";
+import { stripIpcErrorPrefix } from "../shared/ipc-error";
+import { localizeError, type ErrorLanguage } from "../shared/error-i18n";
+/** Язык, на котором окно показывает сообщения ядра (их создаёт ядро по-русски). Задаёт App при смене языка интерфейса. */
+let errorLanguage: ErrorLanguage = "ru";
+export const setErrorLanguage = (lang: ErrorLanguage) => {
+  errorLanguage = lang;
+};
+/** Сообщение ядра, сохранённое в данных (журнал запусков, итог синхронизации), — на языке интерфейса. */
+export const localizedMessage = (text: string): string => localizeError(text, errorLanguage);
+/**
+ * Текст ошибки для показа пользователю: без приставки Electron и без названия вида ошибки («Error: …»), которое
+ * добавляет String(e), и на языке интерфейса (src/shared/error-catalog.ts).
+ */
+export const errorText = (e: unknown): string =>
+  localizedMessage(stripIpcErrorPrefix(e instanceof Error ? e.message : String(e)));
 export type UIContext = {
   data: Snapshot;
   t: (key: Key) => string;
@@ -106,6 +121,43 @@ export function Empty() {
       <div className="empty-icon">↗</div>
       <h3>{t("empty")}</h3>
       <p>{t("emptyHint")}</p>
+    </div>
+  );
+}
+/**
+ * Подпись под списком, выданным по пределу `limit`. Если строк ровно столько, сколько запрошено, остальные могут быть
+ * скрыты, и список не должен выдавать себя за полный. `onMore` увеличивает предел («Показать ещё»); на `max` кнопка
+ * отключена и назван предел, за которым список не растёт. Без `onMore` остаётся только подпись (журналы последних запусков).
+ */
+export function MoreRows({
+  shown,
+  limit,
+  max,
+  onMore,
+}: {
+  shown: number;
+  limit: number;
+  max?: number;
+  onMore?: () => void;
+}) {
+  const { t } = useUI();
+  if (shown < limit) return null;
+  const atMax = max !== undefined && limit >= max;
+  return (
+    <div className="pagination">
+      <span role="status">
+        {t("moreMayBe").replace("{n}", String(shown))}
+      </span>
+      {onMore && (
+        <button disabled={atMax} onClick={onMore}>
+          {t("stMore")}
+        </button>
+      )}
+      {atMax && (
+        <span className="footnote" role="status">
+          {t("moreMax").replace("{n}", String(max))}
+        </span>
+      )}
     </div>
   );
 }

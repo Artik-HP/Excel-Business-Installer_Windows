@@ -5,9 +5,10 @@ import {
   type JournalRow,
   type NumberedKind,
 } from "../shared/documents";
+import { LIST_LIMIT_MAX, LIST_PAGE } from "../shared/limits";
 import { DocPreview } from "./DocPreview";
 import type { Key } from "./i18n";
-import { Modal, Table, useUI } from "./ui";
+import { Modal, MoreRows, Table, useUI, errorText } from "./ui";
 
 /** Подпись вида нумерованного документа в списках. */
 export const numberedLabel = (kind: NumberedKind): Key =>
@@ -21,17 +22,19 @@ export const numberedLabel = (kind: NumberedKind): Key =>
 export function DocJournal({ reload }: { reload: number }) {
   const { t, act, busy, confirm } = useUI();
   const [kind, setKind] = useState<NumberedKind | "">("");
+  // Журнал отдаёт самые новые документы не больше `limit`; «ровно столько, сколько запрошено» значит «возможно, есть ещё».
+  const [limit, setLimit] = useState(LIST_PAGE);
   const [rows, setRows] = useState<JournalRow[]>([]);
   const [open, setOpen] = useState<DocBuild | null>(null);
   const [tick, setTick] = useState(0);
   const [error, setError] = useState("");
   const fail = (e: unknown) =>
-    setError(e instanceof Error ? e.message : String(e));
+    setError(errorText(e));
   useEffect(() => {
-    void act<JournalRow[]>("docJournal", { kind: kind || undefined })
+    void act<JournalRow[]>("docJournal", { kind: kind || undefined, limit })
       .then(setRows)
       .catch(fail);
-  }, [kind, reload, tick]);
+  }, [kind, reload, tick, limit]);
   const show = (row: JournalRow) =>
     void act<DocBuild>("docBuild", {
       source: { kind: "journal", id: row.id },
@@ -58,7 +61,10 @@ export function DocJournal({ reload }: { reload: number }) {
           <select
             aria-label={t("docJournalFilter")}
             value={kind}
-            onChange={(e) => setKind(e.target.value as NumberedKind | "")}
+            onChange={(e) => {
+              setKind(e.target.value as NumberedKind | "");
+              setLimit(LIST_PAGE);
+            }}
           >
             <option value="">{t("docAllKinds")}</option>
             {numberedKinds.map((k) => (
@@ -128,6 +134,12 @@ export function DocJournal({ reload }: { reload: number }) {
           ])}
         />
       )}
+      <MoreRows
+        shown={rows.length}
+        limit={limit}
+        max={LIST_LIMIT_MAX}
+        onMore={() => setLimit((n) => Math.min(n + LIST_PAGE, LIST_LIMIT_MAX))}
+      />
       {open && (
         <Modal title={open.title} close={() => setOpen(null)}>
           <DocPreview build={open} />

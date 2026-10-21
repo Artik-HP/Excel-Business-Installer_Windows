@@ -1,0 +1,10 @@
+{
+ "exe": "C:\\Users\\artik\\AppData\\Local/Temp/storeflow-pass3-final-20261020/StoreFlow-Portable-0.4.2.exe",
+ "exitCode": 0,
+ "ok": true,
+ "seconds": 11.2,
+ "platform": "win32",
+ "electron": "44.7.0",
+ "node": "24.21.0",
+ "screenshot": "audit-evidence/20261020-pass3-fixes/evidence/final/portable-smoke.png"
+}

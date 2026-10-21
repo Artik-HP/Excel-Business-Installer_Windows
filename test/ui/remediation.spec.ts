@@ -3,6 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import * as XLSX from "xlsx";
+import { docScreenshot } from "./doc-screenshot";
 let root: string, app: ElectronApplication, page: Page;
 test.beforeEach(async () => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), "sf-remediation-ui-"));
@@ -56,8 +57,7 @@ test("range editing, sheet operations and full ODS export work through Electron 
   expect(result.SheetNames).toEqual(["Copy","Renamed"]);
   expect(result.Sheets.Copy.A2.v).toBe("009"); expect(result.Sheets.Copy.C2.v).toBe(12.5);
   expect(fs.readFileSync(source)).toEqual(before);
-  fs.mkdirSync("audit-remediation/evidence/screenshots",{recursive:true});
-  await page.screenshot({path:"audit-remediation/evidence/screenshots/workbook.png",fullPage:true});
+  await page.screenshot({path:docScreenshot("audit-remediation/evidence/screenshots/workbook.png"),fullPage:true});
 });
 
 test("document read failures are shown instead of a successful empty list", async () => {

@@ -336,3 +336,28 @@ describe("Similarity helpers", () => {
     expect(tokenSimilarity(["чай"], ["кофе"])).toBe(0);
   });
 });
+
+describe("Regex conditions look at the whole cell (pass 2, 19.10.2026)", () => {
+  // Раньше значение обрезалось до 2 000 символов: совпадение дальше не находилось, и условие «НЕ совпадает» молча
+  // включало строки, которые на самом деле совпадают (ячейка вмещает до 10 000 символов).
+  const longName = (tail: string) => "слово ".repeat(500) + tail; // 3 000 символов до хвоста
+  const data = [
+    ["L-1", longName("гарантия 3 года")],
+    ["L-2", longName("без гарантии")],
+    ["L-3", "короткое название"],
+    ["L-4", "гарантия в начале " + "слово ".repeat(500)],
+  ];
+  const names = ["Артикул", "Название"];
+  const pick = (rule: RuleNode) => data.filter(compileRule(rule, names)).map((r) => r[0]);
+  const regex = (value: string, extra: Record<string, unknown> = {}) =>
+    ({ type: "cond", field: "Название", op: "regex", value, ...extra }) as RuleNode;
+  it("finds a match located after the first 2000 characters", () => {
+    expect(pick(regex("гарантия 3"))).toEqual(["L-1"]);
+    expect(pick(regex("гарантия"))).toEqual(["L-1", "L-4"]); // «гарантии» в L-2 — другая форма слова
+    expect(pick(regex("гарантии$"))).toEqual(["L-2"]);
+  });
+  it("NOT does not include rows whose long text really matches", () => {
+    expect(pick({ type: "group", op: "and", rules: [regex("гарантия 3", { not: true })] } as RuleNode)).toEqual(["L-2", "L-3", "L-4"]);
+    expect(pick(regex("гарантия 3", { not: true }))).toEqual(["L-2", "L-3", "L-4"]);
+  });
+});

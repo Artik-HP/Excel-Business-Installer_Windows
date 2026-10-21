@@ -11,13 +11,14 @@ import {
   type DocSourceRow,
   type LabelLayoutId,
 } from "../shared/documents";
+import { LIST_LIMIT_MAX, LIST_PAGE } from "../shared/limits";
 import type { PurchaseOrderRow } from "../shared/purchasing";
 import { CompanyForm } from "./CompanyForm";
 import { DocJournal } from "./DocJournal";
 import { DocPreview } from "./DocPreview";
 import type { Key } from "./i18n";
 import { ProductPicker } from "./ProductPicker";
-import { Field, Table, useUI } from "./ui";
+import { Field, MoreRows, Table, useUI, errorText } from "./ui";
 
 // Раздел «Документы»: выбор вида, параметры, предпросмотр, формирование с номером, PDF и XLSX.
 type Tab = "create" | "journal" | "company";
@@ -135,8 +136,11 @@ function CreateTab({
   const [postedKind, setPostedKind] = useState("");
   const [postedId, setPostedId] = useState("");
   const [posted, setPosted] = useState<DocSourceRow[]>([]);
+  // Списки источников отдают самые новые документы не больше предела; «ровно столько, сколько запрошено» значит «возможно, есть ещё».
+  const [postedLimit, setPostedLimit] = useState(LIST_PAGE);
   // заказ поставщику
   const [orders, setOrders] = useState<PurchaseOrderRow[]>([]);
+  const [ordersLimit, setOrdersLimit] = useState(LIST_PAGE);
   const [orderId, setOrderId] = useState("");
   // КП и счёт
   const [customer, setCustomer] = useState("");
@@ -163,22 +167,28 @@ function CreateTab({
   const [built, setBuilt] = useState<{ key: string; value: DocBuild } | null>(null);
   const [error, setError] = useState("");
   const fail = (e: unknown) =>
-    setError(e instanceof Error ? e.message : String(e));
+    setError(errorText(e));
 
   useEffect(() => {
     if (kind !== "posted") return;
     void window.storeflow
-      .call<DocSourceRow[]>("docSources", { kind: postedKind || undefined })
+      .call<DocSourceRow[]>("docSources", {
+        kind: postedKind || undefined,
+        limit: postedLimit,
+      })
       .then(setPosted)
       .catch(fail);
-  }, [kind, postedKind, reload]);
+  }, [kind, postedKind, postedLimit, reload]);
   useEffect(() => {
     if (kind !== "purchaseOrder") return;
     void window.storeflow
-      .call<PurchaseOrderRow[]>("purchases", { status: "all" })
+      .call<PurchaseOrderRow[]>("purchases", {
+        status: "all",
+        limit: ordersLimit,
+      })
       .then(setOrders)
       .catch(fail);
-  }, [kind]);
+  }, [kind, ordersLimit]);
 
   const addLine = (setter: typeof setLines, p: Product, qty: string) =>
     setter((list) =>
@@ -383,6 +393,7 @@ function CreateTab({
                 value={postedKind}
                 onChange={(e) => {
                   setPostedKind(e.target.value);
+                  setPostedLimit(LIST_PAGE);
                   setPostedId("");
                 }}
               >
@@ -439,6 +450,14 @@ function CreateTab({
                 })}
               </ul>
             )}
+            <MoreRows
+              shown={posted.length}
+              limit={postedLimit}
+              max={LIST_LIMIT_MAX}
+              onMore={() =>
+                setPostedLimit((n) => Math.min(n + LIST_PAGE, LIST_LIMIT_MAX))
+              }
+            />
           </>
         )}
 
@@ -446,19 +465,31 @@ function CreateTab({
           (orders.length === 0 ? (
             <p>{t("docNoOrders")}</p>
           ) : (
-            <Field label={t("docPickOrder")}>
-              <select
-                value={orderId}
-                onChange={(e) => setOrderId(e.target.value)}
-              >
-                <option value="">—</option>
-                {orders.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.number} · {o.supplierName} · {money(o.total)}
-                  </option>
-                ))}
-              </select>
-            </Field>
+            <>
+              <Field label={t("docPickOrder")}>
+                <select
+                  value={orderId}
+                  onChange={(e) => setOrderId(e.target.value)}
+                >
+                  <option value="">—</option>
+                  {orders.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.number} · {o.supplierName} · {money(o.total)}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <MoreRows
+                shown={orders.length}
+                limit={ordersLimit}
+                max={LIST_LIMIT_MAX}
+                onMore={() =>
+                  setOrdersLimit((n) =>
+                    Math.min(n + LIST_PAGE, LIST_LIMIT_MAX),
+                  )
+                }
+              />
+            </>
           ))}
 
         {(kind === "offer" || kind === "invoice") && (

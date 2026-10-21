@@ -91,4 +91,35 @@ describe("кэш показателей главного экрана", () => {
     expect(a.metrics({}).sales).toBe(0);
     expect(a.metrics({}).inventory).toBe(200_000);
   });
+
+  // Проход 2, 19.10.2026: «топ-10» и «категории» берут названия и категории товаров при расчёте — правка карточки
+  // и смена суток должны обновлять показатели без какой-либо продажи.
+  it("правка названия и категории товара сразу видна в «топ-10» и «категориях»", () => {
+    const { l, a, store, p } = setup();
+    sale(l, store.id, p.id, 3_000);
+    expect(a.metrics({}).top).toEqual([{ name: "Чай", qty: 3_000, revenue: 6_000 }]);
+    expect(a.metrics({}).categories).toEqual([{ name: "—", revenue: 6_000 }]);
+    l.saveProduct({ id: p.id, sku: "Ч-1", name: "Чай чёрный", category: "Чай", cost: 1000, price: 2000 });
+    expect(a.metrics({}).top).toEqual([{ name: "Чай чёрный", qty: 3_000, revenue: 6_000 }]);
+    expect(a.metrics({}).categories).toEqual([{ name: "Чай", revenue: 6_000 }]);
+  });
+
+  it("смена суток сбрасывает кэш: «выручка сегодня» не остаётся вчерашней, хотя записей не было", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date(2026, 2, 1, 12, 0, 0));
+      const { db, a, store } = setup();
+      const created = new Date(2026, 2, 1, 10, 0, 0).toISOString();
+      const id = randomUUID();
+      db.run("INSERT INTO documents(id,kind,store,target,status,created,total,cost,discount,note,reference,fingerprint) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", id, "sale", store.id, null, "posted", created, 7_000, 0, 0, "", null, id);
+      expect(a.metrics({}).today).toBe(7_000);
+      vi.setSystemTime(new Date(2026, 2, 1, 23, 59, 0));
+      expect(a.metrics({}).today).toBe(7_000);
+      vi.setSystemTime(new Date(2026, 2, 2, 0, 1, 0));
+      expect(a.metrics({}).today).toBe(0);
+      expect(a.metrics({}).revenue).toBe(7_000);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

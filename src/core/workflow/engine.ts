@@ -26,6 +26,7 @@ import { wfText, type WfKey, type WfLang } from "./strings.js";
 import { STABLE_MS } from "./timing.js";
 import { FolderTrust } from "./trust.js";
 import { humanizeDbError } from "../errors.js";
+import { fitText } from "../../shared/text-fit.js";
 
 // Движок автоматизации: расписание, наблюдение за папками, очередь запусков (по одному), повторы,
 // подтверждения опасных шагов, журнал и уведомления. Состояние хранится в базе, поэтому очередь и
@@ -643,8 +644,8 @@ export class WorkflowEngine {
       randomUUID(),
       iso(this.clock()),
       level,
-      title.slice(0, 200),
-      body.slice(0, 1000),
+      fitText(title, 200),
+      fitText(body, 1000),
       run,
     );
     this.svc.host.event({ type: "notify", level, title, body });
@@ -700,9 +701,14 @@ export class WorkflowEngine {
   }
 
   // ---------- такт: расписание, папки, очередь ----------
-  /** Один такт. Вызывается по таймеру; в демонстрационной базе автоматизация не работает. */
+  /**
+   * Один такт. Вызывается по таймеру; в демонстрационной базе автоматизация не работает. Таймер worker идёт мимо
+   * общей очереди действий, поэтому такт может прийтись на паузу импорта из Excel, который держит открытую
+   * транзакцию: тогда он пропускается целиком (следующий — через 15 секунд), иначе его записи откатились бы
+   * вместе с отменённым импортом, а уже отправленные копии уведомлений ушли бы повторно.
+   */
   tick(now: Date = this.clock()): void {
-    if (this.disposed || this.svc.demo) return;
+    if (this.disposed || this.svc.demo || this.db.pending) return;
     this.expire(now);
     this.fireSchedules(now);
     this.pollFolders(now);
@@ -796,17 +802,21 @@ export class WorkflowEngine {
           );
           break;
         }
-        this.markSeen(row.id, f.key, now);
-        this.firstSeen.delete(id);
+        // Отметка «уже обработан» ставится вместе с постановкой в очередь: при переполненной очереди файл
+        // остаётся новым и запустится на одном из следующих тактов, а не пропадает молча.
         try {
-          this.enqueue(wf, "folder", {
-            file: path.join(dir, f.name),
-            fileName: f.name,
+          this.db.transaction(() => {
+            this.enqueue(wf, "folder", {
+              file: path.join(dir, f.name),
+              fileName: f.name,
+            });
+            this.markSeen(row.id, f.key, now);
           });
-          started++;
         } catch {
-          /* очередь переполнена: файл останется необработанным и не будет повторён */
+          break; // очередь переполнена: остальные новые файлы этой папки — тоже на следующих тактах
         }
+        this.firstSeen.delete(id);
+        started++;
       }
       // Забываем наблюдения за исчезнувшими или изменившимися файлами.
       const live = new Set(files.map((f) => `${row.id}|${f.key}`));
@@ -909,14 +919,16 @@ export class WorkflowEngine {
   // ---------- выполнение ----------
   /** Берёт следующий запуск, которому пора; одновременно идёт только один. */
   pump(now: Date = this.clock()) {
-    if (this.active || this.disposed || this.svc.demo) return;
+    // при открытой транзакции импорта очередь продолжит ближайший такт (см. tick)
+    if (this.active || this.disposed || this.svc.demo || this.db.pending) return;
     const next = this.db.one<{ id: string }>(
       "SELECT id FROM workflow_runs WHERE status='queued' AND (run_after IS NULL OR run_after<=?) ORDER BY created,rowid LIMIT 1",
       iso(now),
     );
     if (!next) return;
     this.active = this.execute(next.id)
-      .catch((e) => {
+      .catch(async (e) => {
+        while (this.db.pending) await this.db.idle();
         // Сбой самого движка (а не шага): запуск закрывается с ошибкой, очередь не стоит.
         try {
           this.terminate(next.id, "failed", messageOf(e));
@@ -981,11 +993,18 @@ export class WorkflowEngine {
         return;
       }
       let result;
+      let failure: { error: unknown } | null = null;
       try {
         result = await runStep(step, this.env(run));
       } catch (e) {
+        failure = { error: e };
+      }
+      // Пока шаг ждал, мог начаться импорт с открытой транзакцией: журнал запуска пишется только после неё.
+      // Проверка стоит прямо перед записями (без промежуточного await), чтобы между ней и записью ничего не началось.
+      while (this.db.pending) await this.db.idle();
+      if (failure) {
         if (this.disposed) return;
-        const error = messageOf(e);
+        const error = messageOf(failure.error);
         if (run.row.attempt < step.retries) {
           const attempt = run.row.attempt + 1;
           const delay = step.retryDelaySec;
@@ -1028,7 +1047,7 @@ export class WorkflowEngine {
         );
         return;
       }
-      if (this.disposed) return;
+      if (this.disposed || !result) return;
       Object.assign(run.vars, result.vars ?? {});
       this.entry(run, result.stop ? "skipped" : "ok", result.message, i);
       run.row.attempt = 0;

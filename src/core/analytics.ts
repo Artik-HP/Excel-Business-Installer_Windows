@@ -54,6 +54,36 @@ export class Analytics {
     )!.n;
     const today = new Date();
     today.setHours(0, 0, 0, 0);
+    // Свёртка позиций по товарам — самый дорогой запрос расчёта (все позиции × документы периода: на 100 000 продаж
+    // около 1,4 с). Раньше то же соединение выполнялось дважды, для «топ-10» и для «категорий», и ещё соединялось с
+    // товарами на каждую позицию. Теперь свёртка одна, а имена и категории берутся у уже свёрнутых товаров.
+    const perProduct = this.db.all<{ product: string; qty: number; revenue: number }>(
+      `SELECT l.product product,SUM(CASE WHEN d.kind='sale' THEN l.qty ELSE -l.qty END) qty,SUM(CASE WHEN d.kind='sale' THEN l.amount ELSE -l.amount END) revenue FROM lines l JOIN documents d ON d.id=l.document WHERE ${where} GROUP BY l.product`,
+      ...params,
+    );
+    const catalog = new Map(
+      this.db
+        .all<{ id: string; name: string; category: string | null }>(
+          "SELECT id,name,category FROM products",
+        )
+        .map((p) => [p.id, p]),
+    );
+    // Равная выручка упорядочивается по названию: порядок строк не зависит от плана запроса.
+    const byName = (a: { name: string }, b: { name: string }) =>
+      a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+    const top = perProduct
+      .map((r) => ({ name: catalog.get(r.product)!.name, qty: r.qty, revenue: r.revenue }))
+      .sort((a, b) => b.revenue - a.revenue || byName(a, b))
+      .slice(0, 10);
+    // Категория NULL и пустая категория — разные группы (как при группировке в SQL); NULL показывается как «—».
+    const categoryRevenue = new Map<string | null, number>();
+    for (const r of perProduct) {
+      const category = catalog.get(r.product)!.category;
+      categoryRevenue.set(category, (categoryRevenue.get(category) ?? 0) + r.revenue);
+    }
+    const categories = [...categoryRevenue]
+      .map(([category, revenue]) => ({ name: category ?? "—", revenue }))
+      .sort((a, b) => b.revenue - a.revenue || byName(a, b));
     return {
       inventoryByUnit: this.db.all(
         `SELECT p.unit,SUM(b.qty) qty FROM balances b JOIN products p ON p.id=b.product WHERE (? IS NULL OR b.store=?) GROUP BY p.unit`,
@@ -85,14 +115,8 @@ export class Analytics {
         `SELECT s.name,SUM(CASE WHEN d.kind='sale' THEN d.total ELSE -d.total END) revenue,SUM(CASE WHEN d.kind='sale' THEN d.total-d.cost ELSE d.cost-d.total END) profit FROM documents d JOIN stores s ON s.id=d.store WHERE ${where} GROUP BY s.id ORDER BY revenue DESC`,
         ...params,
       ),
-      top: this.db.all(
-        `SELECT p.name,SUM(CASE WHEN d.kind='sale' THEN l.qty ELSE -l.qty END) qty,SUM(CASE WHEN d.kind='sale' THEN l.amount ELSE -l.amount END) revenue FROM lines l JOIN documents d ON d.id=l.document JOIN products p ON p.id=l.product WHERE ${where} GROUP BY p.id ORDER BY revenue DESC LIMIT 10`,
-        ...params,
-      ),
-      categories: this.db.all(
-        `SELECT COALESCE(p.category,'—') name,SUM(CASE WHEN d.kind='sale' THEN l.amount ELSE -l.amount END) revenue FROM lines l JOIN documents d ON d.id=l.document JOIN products p ON p.id=l.product WHERE ${where} GROUP BY p.category ORDER BY revenue DESC`,
-        ...params,
-      ),
+      top,
+      categories,
     };
   }
   report(

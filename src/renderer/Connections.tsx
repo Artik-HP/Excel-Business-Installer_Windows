@@ -4,7 +4,7 @@ import type {
   RemoteInfo,
   SyncProfile,
 } from "../shared/connections";
-import { Field, Table, useUI } from "./ui";
+import { Field, Table, useUI, errorText, localizedMessage } from "./ui";
 const empty = {
   name: "",
   provider: "googleSheets" as const,
@@ -55,7 +55,7 @@ export function ConnectionsPanel() {
         }
       })
       .catch((e) => {
-        if (live) setError(String(e));
+        if (live) setError(errorText(e));
       });
     return () => {
       live = false;
@@ -69,7 +69,7 @@ export function ConnectionsPanel() {
         if (live) setProfiles(rows);
       })
       .catch((e) => {
-        if (live) setError(String(e));
+        if (live) setError(errorText(e));
       });
     return () => {
       live = false;
@@ -84,7 +84,7 @@ export function ConnectionsPanel() {
       await reload();
       setMessage(t("cxDone"));
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(errorText(e));
     } finally {
       setWorking(false);
     }
@@ -363,7 +363,7 @@ export function ConnectionsPanel() {
                 p.name,
                 p.fileName,
                 p.direction === "download" ? t("cxDownload") : t("cxUpload"),
-                p.lastRun ? (p.lastRun.ok ? "OK" : p.lastRun.message) : "—",
+                p.lastRun ? (p.lastRun.ok ? "OK" : localizedMessage(p.lastRun.message)) : "—",
                 <button
                   key="run"
                   disabled={disabled}
