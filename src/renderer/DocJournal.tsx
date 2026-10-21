@@ -31,9 +31,13 @@ export function DocJournal({ reload }: { reload: number }) {
   const fail = (e: unknown) =>
     setError(errorText(e));
   useEffect(() => {
+    let live = true;
+    setRows([]);
+    setError("");
     void act<JournalRow[]>("docJournal", { kind: kind || undefined, limit })
-      .then(setRows)
-      .catch(fail);
+      .then((result) => { if (live) setRows(result); })
+      .catch((e) => { if (live) fail(e); });
+    return () => { live = false; };
   }, [kind, reload, tick, limit]);
   const show = (row: JournalRow) =>
     void act<DocBuild>("docBuild", {

@@ -307,8 +307,9 @@ export async function runStep(step: Step, env: StepEnv): Promise<StepResult> {
   if (step.kind === "cloudSync") {
     if (!env.svc.host.sync)
       throw new Error("Синхронизация недоступна в этом процессе");
-    await env.svc.host.sync(step.profile);
-    return { message: step.profile };
+    const result = await env.svc.host.sync(step.profile);
+    const warning = result && typeof result === "object" && "warning" in result && typeof result.warning === "string" ? result.warning : undefined;
+    return { message: warning ?? step.profile };
   }
   switch (step.kind) {
     case "export":

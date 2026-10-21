@@ -171,23 +171,29 @@ function CreateTab({
 
   useEffect(() => {
     if (kind !== "posted") return;
+    let live = true;
+    setPosted([]);
     void window.storeflow
       .call<DocSourceRow[]>("docSources", {
         kind: postedKind || undefined,
         limit: postedLimit,
       })
-      .then(setPosted)
-      .catch(fail);
+      .then((result) => { if (live) setPosted(result); })
+      .catch((e) => { if (live) fail(e); });
+    return () => { live = false; };
   }, [kind, postedKind, postedLimit, reload]);
   useEffect(() => {
     if (kind !== "purchaseOrder") return;
+    let live = true;
+    setOrders([]);
     void window.storeflow
       .call<PurchaseOrderRow[]>("purchases", {
         status: "all",
         limit: ordersLimit,
       })
-      .then(setOrders)
-      .catch(fail);
+      .then((result) => { if (live) setOrders(result); })
+      .catch((e) => { if (live) fail(e); });
+    return () => { live = false; };
   }, [kind, ordersLimit]);
 
   const addLine = (setter: typeof setLines, p: Product, qty: string) =>

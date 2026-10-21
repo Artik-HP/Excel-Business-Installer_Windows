@@ -4,6 +4,7 @@
 // Полноту проверяет test/error-i18n.test.ts: русское сообщение в new Error(...) без строки здесь — красный тест
 // (список недостающих печатает `node scripts/error-messages.cjs`).
 export const ERROR_CATALOG: readonly (readonly [ru: string, uk: string, en: string])[] = [
+  ["Синхронизация выполнена, но журнал не сохранён. Повторять передачу не требуется; проверьте файл профилей синхронизации.", "Синхронізацію виконано, але журнал не збережено. Повторювати передачу не потрібно; перевірте файл профілів синхронізації.", "Synchronization completed, but its history could not be saved. Do not repeat the transfer; check the sync profiles file."],
   ["У этого плана нет таблицы для файла", "У цього плану немає таблиці для файлу", "This plan has no table for a file"],
   ["Для этого плана нечего применять", "Для цього плану нічого застосовувати", "There is nothing to apply for this plan"],
   ["Пользователь с таким именем уже есть", "Користувач із таким іменем уже існує", "A user with this name already exists"],

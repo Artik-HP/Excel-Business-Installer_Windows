@@ -38,13 +38,16 @@ export function OrdersTab({
   const [rows, setRows] = useState<PurchaseOrderRow[]>([]);
   const [view, setView] = useState<View>(null);
   useEffect(() => {
+    let live = true;
+    setRows([]);
     void act<PurchaseOrderRow[]>("purchases", {
       status,
       supplier: supplier || undefined,
       limit,
     })
-      .then(setRows)
+      .then((result) => { if (live) setRows(result); })
       .catch(swallow);
+    return () => { live = false; };
   }, [data, status, supplier, limit]);
   useEffect(() => {
     if (openId) {

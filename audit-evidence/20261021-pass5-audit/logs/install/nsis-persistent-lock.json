@@ -1,0 +1,49 @@
+{
+    "allOk":  true,
+    "steps":  {
+                  "installed":  {
+                                    "detail":  "",
+                                    "ok":  true
+                                },
+                  "busy-child-reports-sharing-violation":  {
+                                                               "detail":  "[{\"exit\":0,\"pid\":12584},{\"exit\":32,\"pid\":22652}]",
+                                                               "ok":  true
+                                                           },
+                  "busy-keeps-registration":  {
+                                                  "detail":  "",
+                                                  "ok":  true
+                                              },
+                  "busy-keeps-executable":  {
+                                                "detail":  "",
+                                                "ok":  true
+                                            },
+                  "busy-keeps-uninstaller":  {
+                                                 "detail":  "",
+                                                 "ok":  true
+                                             },
+                  "busy-keeps-user-data":  {
+                                               "detail":  "",
+                                               "ok":  true
+                                           },
+                  "busy-keeps-shortcut":  {
+                                              "detail":  "",
+                                              "ok":  true
+                                          },
+                  "retry-removes-files":  {
+                                              "detail":  "",
+                                              "ok":  true
+                                          },
+                  "retry-removes-registration":  {
+                                                     "detail":  "",
+                                                     "ok":  true
+                                                 },
+                  "retry-keeps-user-data":  {
+                                                "detail":  "",
+                                                "ok":  true
+                                            },
+                  "working-database-unchanged":  {
+                                                     "detail":  "",
+                                                     "ok":  true
+                                                 }
+              }
+}

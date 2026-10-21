@@ -189,26 +189,38 @@ export function App() {
     from: from ? new Date(from + "T00:00:00").toISOString() : undefined,
     to: to ? new Date(to + "T23:59:59.999").toISOString() : undefined,
   };
+  // Invalidate a reply as soon as filters/session change, including the debounce gap before the next request.
+  const snapshotKey = JSON.stringify([search, page, category, sort, store, from, to, documentLimit, auditLimit, session.ready, locked, session.user?.id]);
+  const currentSnapshotKey = useRef(snapshotKey);
+  currentSnapshotKey.current = snapshotKey;
+  const snapshotRequest = useRef(0);
   const refresh = useCallback(async () => {
-    const result = await window.storeflow.call<Snapshot>("snapshot", {
-      search,
-      page,
-      category,
-      sort,
-      store: store || undefined,
-      from: from ? new Date(from + "T00:00:00").toISOString() : undefined,
-      to: to ? new Date(to + "T23:59:59.999").toISOString() : undefined,
-      documentLimit,
-      auditLimit,
-    });
-    setData(result);
-    setLang(
-      result.settings.language === "uk" || result.settings.language === "en"
-        ? result.settings.language
-        : "ru",
-    );
-    setTheme(result.settings.theme ?? "light");
-  }, [search, page, category, sort, store, from, to, documentLimit, auditLimit]);
+    const request = ++snapshotRequest.current;
+    const current = () => request === snapshotRequest.current && snapshotKey === currentSnapshotKey.current;
+    try {
+      const result = await window.storeflow.call<Snapshot>("snapshot", {
+        search,
+        page,
+        category,
+        sort,
+        store: store || undefined,
+        from: from ? new Date(from + "T00:00:00").toISOString() : undefined,
+        to: to ? new Date(to + "T23:59:59.999").toISOString() : undefined,
+        documentLimit,
+        auditLimit,
+      });
+      if (!current()) return;
+      setData(result);
+      setLang(
+        result.settings.language === "uk" || result.settings.language === "en"
+          ? result.settings.language
+          : "ru",
+      );
+      setTheme(result.settings.theme ?? "light");
+    } catch (e) {
+      if (current()) throw e;
+    }
+  }, [search, page, category, sort, store, from, to, documentLimit, auditLimit, snapshotKey]);
   // Новый период или точка — список документов снова начинается с последних 200.
   useEffect(() => setDocumentLimit(LIST_PAGE), [store, from, to]);
   // Обработчики кнопок держат «старую» версию refresh (до setCategory("") и т. п.). После действия

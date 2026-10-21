@@ -3,6 +3,7 @@ import type {
   ConnectionInfo,
   RemoteInfo,
   SyncProfile,
+  SyncRunResult,
 } from "../shared/connections";
 import { Field, Table, useUI, errorText, localizedMessage } from "./ui";
 const empty = {
@@ -80,7 +81,14 @@ export function ConnectionsPanel() {
     setMessage("");
     setWorking(true);
     try {
-      await fn();
+      const result = await fn();
+      const warning = (result as SyncRunResult | undefined)?.warning;
+      if (warning) {
+        // A successful transfer with failed history is not a failed transfer. Reload may fail for the same reason.
+        try { await reload(); } catch { /* Keep the more precise completed-transfer warning. */ }
+        setMessage(localizedMessage(warning));
+        return;
+      }
       await reload();
       setMessage(t("cxDone"));
     } catch (e) {
@@ -370,7 +378,7 @@ export function ConnectionsPanel() {
                   onClick={() =>
                     void run(async () => {
                       if (await confirm(t("cxSyncConsent")))
-                        await act("connectionSyncRun", {
+                        return act<SyncRunResult>("connectionSyncRun", {
                           profile: p.id,
                           confirm: true,
                         });

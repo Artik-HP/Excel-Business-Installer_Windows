@@ -1,0 +1,35 @@
+{
+  "results": [
+    {
+      "scenario": "known valid update with an unknown optional field",
+      "responseBytes": 111,
+      "reads": 1,
+      "sends": 1,
+      "offsets": [
+        2
+      ],
+      "logs": []
+    },
+    {
+      "scenario": "malformed update before a valid command",
+      "responseBytes": 156,
+      "reads": 0,
+      "sends": 0,
+      "offsets": [],
+      "logs": [
+        "Не удалось получить или обработать команды Telegram"
+      ]
+    },
+    {
+      "scenario": "synthetic oversized ignored metadata",
+      "responseBytes": 270108,
+      "reads": 0,
+      "sends": 0,
+      "offsets": [],
+      "logs": [
+        "Не удалось получить или обработать команды Telegram"
+      ]
+    }
+  ],
+  "scope": "Local synthetic transport only. Malformed input and synthetic oversized metadata do not establish that Telegram generates these payloads. No real accounts or messages used."
+}

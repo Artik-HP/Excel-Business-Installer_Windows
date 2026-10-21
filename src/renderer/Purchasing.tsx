@@ -341,15 +341,17 @@ function CompareTab() {
   const [search, setSearch] = useState("");
   const [rows, setRows] = useState<PriceCompareRow[]>([]);
   useEffect(() => {
+    let live = true;
+    setRows([]);
     const timer = setTimeout(() => {
       void act<PriceCompareRow[]>("priceCompare", {
         search,
         limit: HISTORY_LIST.priceCompare.page,
       })
-        .then(setRows)
+        .then((result) => { if (live) setRows(result); })
         .catch(swallow);
     }, 250);
-    return () => clearTimeout(timer);
+    return () => { live = false; clearTimeout(timer); };
   }, [search, data]);
   return (
     <section className="panel no-padding">

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import type { SyncProfile } from "../../shared/connections.js";
+import type { SyncProfile, SyncRunResult } from "../../shared/connections.js";
 import type { Connections } from "./index.js";
 import { assertConnectionFile } from "./paths.js";
 const profile = z.object({
@@ -95,44 +95,40 @@ export class SyncProfiles {
     this.write(rows);
     return this.list();
   }
-  async run(id: string) {
+  async run(id: string): Promise<SyncRunResult> {
     const p = this.read().find((v) => v.id === id);
     if (!p) throw new Error("Профиль синхронизации не найден");
     const key = path.resolve(p.file).toLowerCase();
     if (this.active.has(key))
       throw new Error("Синхронизация уже выполняется для этого файла");
     this.active.add(key);
-    let message = "OK";
-    let ok = false;
-    try {
-      await assertConnectionFile(p.file, this.userData);
-      const result =
-        p.direction === "download"
-          ? await this.connections.download(
-              p.connection,
-              p.resource,
-              p.range,
-              p.file,
-            )
-          : await this.connections.upload(
-              p.connection,
-              p.resource,
-              p.range,
-              p.file,
-            );
-      ok = true;
-      return result;
-    } catch (e) {
-      message = e instanceof Error ? e.message : "Ошибка синхронизации";
-      throw e;
-    } finally {
-      this.active.delete(key);
+    const record = (ok: boolean, message: string) => {
       const rows = this.read();
       const stored = rows.find((v) => v.id === id);
       if (stored) {
         stored.lastRun = { at: new Date().toISOString(), ok, message };
         this.write(rows);
       }
+    };
+    try {
+      let result: SyncRunResult;
+      try {
+        await assertConnectionFile(p.file, this.userData);
+        result = p.direction === "download"
+          ? await this.connections.download(p.connection, p.resource, p.range, p.file)
+          : await this.connections.upload(p.connection, p.resource, p.range, p.file);
+      } catch (e) {
+        try { record(false, e instanceof Error ? e.message : "Ошибка синхронизации"); }
+        catch { /* History must not replace the primary transfer failure. */ }
+        throw e;
+      }
+      try { record(true, "OK"); }
+      catch {
+        return { ...result, warning: "Синхронизация выполнена, но журнал не сохранён. Повторять передачу не требуется; проверьте файл профилей синхронизации." };
+      }
+      return result;
+    } finally {
+      this.active.delete(key);
     }
   }
 }

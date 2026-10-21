@@ -6,6 +6,7 @@ export const DOC_CSS = `
 .sfd *{box-sizing:border-box}
 .sfd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;padding-bottom:4mm;margin-bottom:5mm;border-bottom:.5mm solid #205e58}
 .sfd-company{display:flex;gap:4mm;align-items:flex-start;min-width:0}
+.sfd-company>div,.sfd-party{min-width:0;overflow-wrap:anywhere}
 .sfd-logo{max-width:32mm;max-height:18mm;object-fit:contain}
 .sfd-company strong{font-size:12pt}
 .sfd-muted{color:#555;font-size:8.5pt}
@@ -24,7 +25,7 @@ export const DOC_CSS = `
 .sfd table{width:100%;border-collapse:collapse;margin:0 0 4mm;font-size:9pt}
 .sfd th{padding:1.4mm 2mm;border:.2mm solid #b7c6c3;background:#e8f0ee;color:#173f3b;font-weight:600;text-align:left}
 .sfd td{padding:1.2mm 2mm;border:.2mm solid #cdd6d4;vertical-align:top}
-.sfd .l{text-align:left}
+.sfd .l{text-align:left;overflow-wrap:anywhere}
 .sfd .r{text-align:right;font-variant-numeric:tabular-nums}
 .sfd .c{text-align:center}
 .sfd thead{display:table-header-group}

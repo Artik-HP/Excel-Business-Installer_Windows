@@ -68,3 +68,5 @@ export type SyncProfile = {
   fileName: string;
   lastRun: { at: string; ok: boolean; message: string } | null;
 };
+/** The file transfer can complete even if its local history cannot be saved. */
+export type SyncRunResult = { fileName: string; rows?: number | null; warning?: string };
