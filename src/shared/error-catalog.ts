@@ -4,6 +4,16 @@
 // Полноту проверяет test/error-i18n.test.ts: русское сообщение в new Error(...) без строки здесь — красный тест
 // (список недостающих печатает `node scripts/error-messages.cjs`).
 export const ERROR_CATALOG: readonly (readonly [ru: string, uk: string, en: string])[] = [
+  ["Сначала выполните актуальную проверку данных", "Спочатку виконайте актуальну перевірку даних", "Run a current data quality check first"],
+  ["Выберите разные столбцы ключа", "Виберіть різні стовпці ключа", "Select distinct key columns"],
+  ["Для сравнения сопоставьте названия столбцов обоих листов; порядок может отличаться", "Для порівняння зіставте назви стовпців обох аркушів; порядок може відрізнятися", "Map column names between both sheets before comparing; the column order may differ"],
+  ["Колонка ключа не найдена: {0}", "Стовпець ключа не знайдено: {0}", "Key column not found: {0}"],
+  ["Пустой ключ сравнения", "Порожній ключ порівняння", "Empty comparison key"],
+  ["Закупка превышает точность", "Закупівля перевищує точність", "Purchase quantity exceeds supported precision"],
+  ["«{0}»: нет столбца «{1}». Проверьте сопоставление перед применением шаблона.", "«{0}»: немає стовпця «{1}». Перевірте зіставлення перед застосуванням шаблону.", "«{0}»: column «{1}» is missing. Check column mapping before applying the recipe."],
+  ["«{0}»: изменился тип «{1}» ({2} → {3}). Проверьте сопоставление.", "«{0}»: змінився тип «{1}» ({2} → {3}). Перевірте зіставлення.", "«{0}»: the type of «{1}» changed ({2} → {3}). Check column mapping."],
+  ["Сравнивайте варианты одного снимка данных", "Порівнюйте варіанти одного знімка даних", "Compare variants from the same data snapshot"],
+  ["Сумма перемещений превышает точность", "Сума переміщень перевищує точність", "Transfer total exceeds supported precision"],
   ["Синхронизация выполнена, но журнал не сохранён. Повторять передачу не требуется; проверьте файл профилей синхронизации.", "Синхронізацію виконано, але журнал не збережено. Повторювати передачу не потрібно; перевірте файл профілів синхронізації.", "Synchronization completed, but its history could not be saved. Do not repeat the transfer; check the sync profiles file."],
   ["У этого плана нет таблицы для файла", "У цього плану немає таблиці для файлу", "This plan has no table for a file"],
   ["Для этого плана нечего применять", "Для цього плану нічого застосовувати", "There is nothing to apply for this plan"],

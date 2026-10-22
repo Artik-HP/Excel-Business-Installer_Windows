@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import type { Preview } from "../shared/contracts";
 import { useUI, Field, Modal, errorText } from "./ui";
 type Grid = {
@@ -8,6 +8,7 @@ type Grid = {
   offset: number;
   rowNumbers: number[];
 };
+type Comparison = { headers: string[]; rows: string[][]; secondToken: string; sheets: string[]; rightHeaders: string[] };
 export function Workbook({
   preview,
   sheet,
@@ -28,6 +29,18 @@ export function Workbook({
   const [priceColumn, setPriceColumn] = useState("");
   const [percent, setPercent] = useState("0");
   const [key, setKey] = useState("");
+  const [extraKeys, setExtraKeys] = useState<string[]>([]);
+  const [comparison, setComparison] = useState<Comparison | null>(null);
+  const [secondToken, setSecondToken] = useState<string | undefined>();
+  const [secondSheet, setSecondSheet] = useState<string | undefined>();
+  const [secondSheets, setSecondSheets] = useState<string[]>([]);
+  const [rightHeaders, setRightHeaders] = useState<string[]>([]);
+  const [columnMapping, setColumnMapping] = useState<Record<string, string>>({});
+  const [mappingColumn, setMappingColumn] = useState("");
+  const [mappingTarget, setMappingTarget] = useState("");
+  const [comparisonFilter, setComparisonFilter] = useState("");
+  const operationInFlight = useRef(false);
+  useEffect(() => { setComparison(null); }, [preview, sheet]);
   const [error, setError] = useState("");
   const [rangeRow, setRangeRow] = useState(1);
   const [rangeColumn, setRangeColumn] = useState(0);
@@ -66,7 +79,10 @@ export function Workbook({
     };
   }, [preview.token, sheet, offset]);
   const run = (fn: () => Promise<unknown>) => {
-    void fn().catch((e) => setError(errorText(e)));
+    if (operationInFlight.current) return;
+    operationInFlight.current = true;
+    setError("");
+    void Promise.resolve().then(fn).catch((e) => setError(errorText(e))).finally(() => { operationInFlight.current = false; });
   };
   return (
     <Modal title={t("editWorkbook")} close={close}>
@@ -263,7 +279,7 @@ export function Workbook({
           </button>
           <h2 className="workbook-subtitle">{t("combineTables")}</h2>
           <Field label={t("compareKey")}>
-            <select value={key} onChange={(e) => setKey(e.target.value)}>
+            <select disabled={busy} value={key} onChange={(e) => { setKey(e.target.value); setComparison(null); }}>
               <option value="">—</option>
               {grid.headers.map((h) => (
                 <option key={h}>{h}</option>
@@ -271,18 +287,50 @@ export function Workbook({
             </select>
           </Field>
           <p className="footnote">{t("combineHint")}</p>
+          <Field label={t("compareExtraKeys")}>
+            <select multiple disabled={busy} value={extraKeys} onChange={(e) => {
+              setExtraKeys(Array.from(e.target.selectedOptions, (o) => o.value)); setComparison(null);
+            }}>
+              {grid.headers.filter((h) => h !== key).map((h) => <option key={h}>{h}</option>)}
+            </select>
+          </Field>
+          {secondSheets.length > 0 && <Field label={t("compareSecondSheet")}>
+            <select disabled={busy} value={secondSheet} onChange={(e) => { setSecondSheet(e.target.value); setComparison(null); }}>
+              {secondSheets.map((s) => <option key={s}>{s}</option>)}
+            </select>
+          </Field>}
+          {rightHeaders.length > 0 && <details><summary>{t("compareMapColumns")}</summary>
+            <Field label={t("compareLeftColumn")}><select value={mappingColumn} disabled={busy} onChange={(e) => setMappingColumn(e.target.value)}>
+              <option value="">—</option>{grid.headers.map((h) => <option key={h}>{h}</option>)}
+            </select></Field>
+            <Field label={t("compareRightColumn")}><select value={mappingTarget} disabled={busy} onChange={(e) => setMappingTarget(e.target.value)}>
+              <option value="">—</option>{rightHeaders.map((h) => <option key={h}>{h}</option>)}
+            </select></Field>
+            <button disabled={busy || !mappingColumn || !mappingTarget} onClick={() => { setColumnMapping({ ...columnMapping, [mappingColumn]: mappingTarget }); setComparison(null); }}>{t("compareMapAdd")}</button>
+            <ul>{Object.entries(columnMapping).map(([from, to]) => <li key={from}>{from} → {to} <button aria-label={`${t("compareMapRemove")}: ${from}`} disabled={busy} onClick={() => { setColumnMapping(Object.fromEntries(Object.entries(columnMapping).filter(([key]) => key !== from))); setComparison(null); }}>×</button></li>)}</ul>
+          </details>}
           <div className="toolbar">
             <button
               disabled={!key || busy}
               onClick={() =>
-                run(() =>
-                  act("excelCombine", {
+                run(async () => {
+                  setComparison(null);
+                  const meta = await act<Comparison | null>("excelCombine", {
                     token: preview.token,
                     sheet,
                     mode: "compare",
                     key,
-                  }),
-                )
+                    keys: [...new Set([key, ...extraKeys])],
+                    preview: true, describe: true, secondToken, secondSheet,
+                  });
+                  if (!meta) return;
+                  setSecondToken(meta.secondToken); setSecondSheets(meta.sheets); setRightHeaders(meta.rightHeaders);
+                  setSecondSheet(secondSheet ?? meta.sheets[0]);
+                  if (grid.headers.some((h) => !meta.rightHeaders.includes(Object.hasOwn(columnMapping, h) ? columnMapping[h] : h))) { setError(t("compareMapHint")); return; }
+                  const result = await act<Comparison>("excelCombine", { token: preview.token, sheet, mode: "compare", key,
+                    keys: [...new Set([key, ...extraKeys])], preview: true, secondToken: meta.secondToken, secondSheet, columnMapping });
+                  setComparison(result); setComparisonFilter("");
+                })
               }
             >
               {t("compareTables")}
@@ -303,6 +351,22 @@ export function Workbook({
               {t("mergeTables")}
             </button>
           </div>
+          {secondToken && <button disabled={busy} onClick={() => { setSecondToken(undefined); setSecondSheet(undefined); setSecondSheets([]); setComparison(null); setRightHeaders([]); setColumnMapping({}); }}>
+            {t("compareOtherFile")}
+          </button>}
+          {comparison && <section data-testid="comparison-preview">
+            <h3>{t("comparePreview")} ({comparison.rows.length})</h3>
+            <Field label={t("search")}><input value={comparisonFilter} onChange={(e) => setComparisonFilter(e.target.value)} /></Field>
+            <div className="table-wrap"><table>
+              <thead><tr>{comparison.headers.map((h) => <th key={h}>{h}</th>)}</tr></thead>
+              <tbody>{comparison.rows.filter((r) => r.join(" ").toLocaleLowerCase().includes(comparisonFilter.toLocaleLowerCase())).slice(0, 100).map((row, i) =>
+                <tr key={i}>{row.map((value, j) => <td key={j}>{value}</td>)}</tr>)}</tbody>
+            </table></div>
+            <p className="footnote">{t("comparePreviewLimit")}</p>
+            <button disabled={busy || comparison.rows.length > 50000} onClick={() => run(() => act("excelSave", { headers: comparison.headers, rows: comparison.rows }))}>
+              {t("export")}
+            </button>
+          </section>}
         </>
       )}
     </Modal>

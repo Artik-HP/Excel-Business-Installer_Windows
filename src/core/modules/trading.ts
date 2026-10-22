@@ -22,6 +22,7 @@ import {
 } from "../trading/workbook.js";
 import { simulate, analyze } from "../trading/planner.js";
 import { inspectTradeData } from "../trading/quality.js";
+import { assertRecipeColumns } from "../../shared/trade-mapping.js";
 import { removeStaleSiblingTemps } from "../table/stale-temps.js";
 
 const sessions = new WeakMap<object, Map<string, TradeSession>>();
@@ -79,6 +80,7 @@ export const tradingHandlers: Handlers = {
     const s = get(svc, input.session);
     s.plan = undefined;
     s.proposed = undefined;
+    assertRecipeColumns(input.recipe, tradeView(s).tables.filter((t) => input.tables.includes(t.id)));
     const result = simulate(
       selected(s, input.tables),
       input.recipe,
@@ -135,12 +137,17 @@ export const tradingHandlers: Handlers = {
     );
     return s.analysis;
   },
-  tradeQuality: (svc, input) =>
-    inspectTradeData(
-      selected(get(svc, input.session), input.tables),
+  tradeQuality: (svc, input) => {
+    const s = get(svc, input.session);
+    s.quality = undefined;
+    const result = inspectTradeData(
+      selected(s, input.tables),
       input.mapping,
       input.blankNumbers,
-    ),
+    );
+    s.quality = { revision: s.revision, result };
+    return result;
+  },
   tradeExcludeRows: (svc, input) => {
     const s = get(svc, input.session);
     excludeTradeRows(s, input.rows);
@@ -165,7 +172,16 @@ export const tradingHandlers: Handlers = {
       if (path.extname(ctx.file).toLowerCase() !== ".xlsx")
         throw new Error("Для отчёта выберите XLSX");
       const book = new ExcelJS.Workbook();
-      if (input.kind === "plan") {
+      if (input.kind === "quality") {
+        if (!s.quality || s.quality.revision !== s.revision) throw new Error("Сначала выполните актуальную проверку данных");
+        const report = s.quality.result;
+        const ws = book.addWorksheet("Проверка данных");
+        ws.addRow(["Файл", "Лист", "Строка", "Артикул", "Магазин", "Столбец", "Значение", "Проблема", "Описание"]);
+        for (const issue of report.issues) ws.addRow([issue.file, issue.sheet, issue.row, issue.sku, issue.store, issue.field, issue.value, issue.kind, issue.detail]);
+        const summary = book.addWorksheet("Контроль");
+        summary.addRows([["Проверено строк", report.records], ["Всего замечаний", report.issueCount], ["Выгружено замечаний", report.issues.length],
+          ["Отчёт ограничен", report.truncated ? "Да; повторите проверку после исправлений" : "Нет"], ["Исходные данные", "Не изменялись"]]);
+      } else if (input.kind === "plan") {
         if (!s.plan || s.plan.revision !== s.revision)
           throw new Error("Сначала рассчитайте актуальный план");
         const ws = book.addWorksheet("План перемещений");
@@ -217,6 +233,7 @@ export const tradingHandlers: Handlers = {
           "Дней запаса",
           "Спрос",
           "Рекомендация закупки",
+          "Резерв", "Доступно", "Расчёт рекомендации",
         ]);
         for (const p of s.analysis.products)
           ws.addRow([
@@ -228,6 +245,7 @@ export const tradingHandlers: Handlers = {
             p.days,
             p.demand,
             p.purchase,
+            p.reserve, p.available, p.explanation,
           ]);
         const stores = book.addWorksheet("Магазины");
         stores.addRow(["Магазин", "Остаток", "Продажи"]);

@@ -5,6 +5,9 @@ import { createRequire } from "node:module";
 const { extractFile } = createRequire(import.meta.url)("@electron/asar");
 const build = path.resolve(process.argv[2] || "release");
 const destination = process.argv[3];
+// Local builds with --publish never do not emit updater metadata. Keep the
+// default release check strict; this explicit mode still checks every payload.
+const localNoUpdate = process.argv.includes("--local-no-update");
 const version = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
 const unpacked = path.join(build, "win-unpacked");
 const archive = path.join(unpacked, "resources", "app.asar");
@@ -50,7 +53,7 @@ const names = [
   `StoreFlow-Setup-${version}.exe`,
   `StoreFlow-Portable-${version}.exe`,
   `StoreFlow-Setup-${version}.exe.blockmap`,
-  "latest.yml",
+  ...(!localNoUpdate || fs.existsSync(path.join(build, "latest.yml")) ? ["latest.yml"] : []),
   "win-unpacked/resources/app.asar",
   "win-unpacked/StoreFlow Business Manager.exe",
 ];
@@ -72,6 +75,7 @@ const result = {
   postBuildNote:
     "COMMERCIAL_PLAN.md contains post-build acceptance results; its packaged snapshot is retained",
   readmeMatches: true,
+  updaterMetadata: fs.existsSync(path.join(build, "latest.yml")) ? "CHECKED" : "NOT GENERATED: local --publish never build",
   files,
 };
 if (destination)

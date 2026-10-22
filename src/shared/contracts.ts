@@ -354,6 +354,12 @@ const coreActions = {
     sheet: text,
     mode: z.enum(["merge", "compare"]),
     key: text,
+    keys: z.array(text).min(1).max(10).optional(),
+    preview: z.boolean().optional(),
+    secondToken: id.optional(),
+    secondSheet: text.optional(),
+    describe: z.boolean().optional(),
+    columnMapping: z.record(z.string().max(300), z.string().max(300)).optional(),
   }),
   excelValidate: z.object({
     token: id,
@@ -384,7 +390,7 @@ const coreActions = {
   }),
   excelSave: z.object({
     headers: z.array(z.string().max(300)).min(1).max(100),
-    rows: z.array(z.array(z.string().max(10000))).max(50000),
+    rows: z.array(z.array(z.union([z.string().max(10000), z.number().finite(), z.boolean()]))).max(50000),
   }),
   backup: z.object({}),
   restore: z.object({}),

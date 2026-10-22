@@ -412,7 +412,15 @@ export function analyze(
     { store: string; stock: number; sales: number | null }
   >();
   const products = new Map<string, TradeAnalysis["products"][number]>();
+  const constraints = new Map<string, { reserve: number; minimum: number; maximum: number | null; packs: Set<number> }>();
   for (const i of items) {
+    const limits = constraints.get(i.sku) ?? { reserve: 0, minimum: 0, maximum: 0, packs: new Set<number>() };
+    limits.reserve = add(limits.reserve, i.reserve);
+    limits.minimum = add(limits.minimum, i.minimum);
+    limits.maximum = limits.maximum === null || i.maximum === null ? null : add(limits.maximum, i.maximum);
+    if (i.pack !== null) limits.packs.add(i.pack);
+    if (limits.packs.size > 1 || i.reserve > i.stock) anomalous.add(i.sku);
+    constraints.set(i.sku, limits);
     const store = stores.get(i.store) ?? {
       store: i.store,
       stock: 0,
@@ -441,7 +449,13 @@ export function analyze(
   const total = rows.reduce((n, p) => add(n, Math.max(0, p.sales ?? 0)), 0);
   let cumulative = 0;
   for (const p of rows) {
+    const limits = constraints.get(p.sku)!;
+    const available = p.stock - limits.reserve;
+    p.reserve = limits.reserve / 1000;
+    p.available = available / 1000;
+    p.explanation = "Нет сопоставленных продаж: спрос и закупка не рассчитываются.";
     if (p.sales !== null) {
+      p.explanation = "Прогноз не рассчитан: проверьте отрицательные значения, резервы и упаковки.";
       p.abc =
         total && p.sales >= 0
           ? cumulative / total < 0.8
@@ -454,7 +468,7 @@ export function analyze(
       if (!anomalous.has(p.sku)) {
         p.days =
           p.sales > 0
-            ? Math.round((p.stock / p.sales) * periodDays * 10) / 10
+            ? Math.round((available / p.sales) * periodDays * 10) / 10
             : null;
         const demand = Number(
           (BigInt(p.sales) * BigInt(coverDays) + BigInt(periodDays - 1)) /
@@ -463,7 +477,18 @@ export function analyze(
         if (!Number.isSafeInteger(demand))
           throw new Error("Прогноз превышает точность");
         p.demand = demand / 1000;
-        p.purchase = Math.max(0, demand - p.stock) / 1000;
+        const target = Math.max(demand, limits.minimum);
+        const pack = limits.packs.values().next().value ?? 1;
+        const need = BigInt(Math.max(0, target - available));
+        let purchase = ((need + BigInt(pack) - 1n) / BigInt(pack)) * BigInt(pack);
+        if (limits.maximum !== null) {
+          const room = BigInt(Math.max(0, limits.maximum - p.stock));
+          const cap = (room / BigInt(pack)) * BigInt(pack);
+          if (purchase > cap) purchase = cap;
+        }
+        if (!Number.isSafeInteger(Number(purchase))) throw new Error("Закупка превышает точность");
+        p.purchase = Number(purchase) / 1000;
+        p.explanation = `Продажи ${p.sales / 1000} / ${periodDays} × ${coverDays}; спрос ${p.demand}; остаток ${p.stock / 1000} − резерв ${p.reserve} = доступно ${p.available}; цель ${target / 1000}; упаковка ${pack / 1000}; закупка ${p.purchase}${limits.maximum === null ? "" : `; максимум остатка ${limits.maximum / 1000}`}.`;
       }
       p.sales /= 1000;
     }
@@ -477,9 +502,11 @@ export function analyze(
       sales: s.sales === null ? null : s.sales / 1000,
     })),
     products: rows,
-    model: `Средние продажи за ${periodDays} дней × ${coverDays} дней покрытия; без сезонности. ABC по неотрицательным итогам продаж (80/95%).`,
+    model: `Средние продажи за ${periodDays} дней × ${coverDays} дней покрытия; доступный запас = остаток − резерв. Закупка учитывает минимум, упаковку и максимум физического остатка при их сопоставлении. Без сезонности. ABC по неотрицательным итогам продаж (80/95%).`,
     warnings: [
       ...tables.flatMap((t) => t.warnings),
+      "Ожидаемые поступления не сопоставлены и не вычитаются из рекомендации. Перед заказом сверяйте незавершённые закупки.",
+      ...(anomalous.size > 0 ? ["Для конфликтных упаковок и резерва сверх остатка рекомендации не рассчитываются."] : []),
       "Годовые итоги не содержат месячных наблюдений: XYZ, сезонность и месячная динамика не рассчитаны.",
       "Прибыль, маржа и выручка требуют отдельного сопоставления денежных показателей и здесь не вычисляются.",
       ...(negativeRows

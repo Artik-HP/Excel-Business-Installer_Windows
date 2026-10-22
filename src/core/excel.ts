@@ -18,6 +18,7 @@ import { Ledger, fingerprint } from "./ledger.js";
 import { cellText, dateFormatFor, nativeRows, type NativeCell } from "./table/cell-values.js";
 import { parseDecimalSetting, resolveDecimal, type DecimalSetting } from "./table/csv.js";
 import { removeStaleSiblingTemps } from "./table/stale-temps.js";
+import { compareSheets } from "./table/compare.js";
 import {
   readTableFile,
   writeTableFile,
@@ -445,44 +446,13 @@ export class ExcelEngine {
   }
   combine(p: z.infer<typeof actions.excelCombine>, second: ExcelSheet) {
     const { sheet } = this.getSheet(p.token, p.sheet);
+    if (p.mode === "compare") return compareSheets(sheet, second, p.keys ?? [p.key], p.preview === true, p.columnMapping);
     if (JSON.stringify(sheet.headers) !== JSON.stringify(second.headers))
       throw new Error(
         "Для объединения заголовки и порядок столбцов должны совпадать",
       );
-    if (p.mode === "merge") {
-      if (sheet.rows.length + second.rows.length > 50000)
-        throw new Error("Лимит строк");
-      return { headers: sheet.headers, rows: [...nativeRows(sheet), ...nativeRows(second)] };
-    }
-    const key = sheet.headers.indexOf(p.key);
-    if (key < 0) throw new Error("Колонка ключа не найдена");
-    const map = (rows: string[][]) => {
-      const m = new Map<string, string[]>();
-      for (const row of rows) {
-        if (!row[key] || m.has(row[key]))
-          throw new Error("Пустой или повторный ключ сравнения");
-        m.set(row[key], row);
-      }
-      return m;
-    };
-    const a = map(sheet.rows),
-      b = map(second.rows);
-    const rows: string[][] = [];
-    for (const id of new Set([...a.keys(), ...b.keys()])) {
-      const left = a.get(id),
-        right = b.get(id);
-      if (JSON.stringify(left) !== JSON.stringify(right))
-        rows.push([
-          id,
-          left ? "Изменён / удалён" : "Добавлен",
-          JSON.stringify(left ?? []),
-          JSON.stringify(right ?? []),
-        ]);
-    }
-    return {
-      headers: [p.key, "Изменение", "Первая таблица", "Вторая таблица"],
-      rows,
-    };
+    if (sheet.rows.length + second.rows.length > 50000) throw new Error("Лимит строк");
+    return { headers: sheet.headers, rows: [...nativeRows(sheet), ...nativeRows(second)] };
   }
   /** Файл нельзя записывать поверх открытой исходной книги. */
   async assertWritable(file: string) {

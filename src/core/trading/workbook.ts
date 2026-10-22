@@ -26,6 +26,7 @@ import type {
   TradePreview,
   TradePlan,
   TradeAnalysis,
+  TradeQuality,
   TradeRowRef,
 } from "../../shared/trading.js";
 
@@ -64,6 +65,7 @@ export type TradeSession = {
   plan?: TradePlan;
   proposed?: TradeTable[];
   analysis?: TradeAnalysis;
+  quality?: { revision: number; result: TradeQuality };
   used: Set<string>;
 };
 const hash = (buffer: Buffer) =>

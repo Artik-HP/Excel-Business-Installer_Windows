@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import {
   allocationModes,
   allocationRuleSchema,
@@ -10,13 +10,14 @@ import {
   type AllocationRule,
   type TradeQuality,
 } from "../shared/trading";
-import { suggestTradeMapping } from "../shared/trade-mapping";
+import { suggestTradeMapping, assertRecipeColumns } from "../shared/trade-mapping";
 import { RuleEditor, emptyGroup } from "./RuleEditor";
 import { BarChart } from "./Charts";
 import { Field, Modal, useUI, errorText } from "./ui";
 import type { Key } from "./i18n";
 import { excelVersions, excelProfiles, type ExcelVersion, type WorkbookCompatibility } from "../shared/excel-compatibility";
 import { matchesSearch } from "../shared/search-fold";
+import { compareTradePlans } from "../shared/trade-variants";
 
 const fields = [
   "sku",
@@ -59,6 +60,11 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [plan, setPlan] = useState<TradePlan | null>(null);
+  const [previousPlan, setPreviousPlan] = useState<TradePlan | null>(null);
+  const lastPlan = useRef<TradePlan | null>(null);
+  const operationInFlight = useRef(false);
+  const generation = useRef(0);
+  const variantRows = useMemo(() => previousPlan && plan && previousPlan.revision === plan.revision ? compareTradePlans(previousPlan, plan) : [], [previousPlan, plan]);
   const [analysis, setAnalysis] = useState<TradeAnalysis | null>(null);
   const [tab, setTab] = useState<
     "structure" | "quality" | "planning" | "analysis"
@@ -85,6 +91,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   const rule = rules[ruleIndex] ?? rules[0];
   const headers = table?.headers ?? [];
   const invalidate = () => {
+    generation.current++;
     setCompatibility(null);
     setPlan(null);
     setAnalysis(null);
@@ -94,10 +101,14 @@ export function TradeWorkspace({ close }: { close: () => void }) {
     setPage(0);
   };
   const run = (fn: () => Promise<unknown>) => {
+    if (operationInFlight.current) return;
+    operationInFlight.current = true;
     setError("");
-    void fn().catch((e) => setError(errorText(e)));
+    void Promise.resolve().then(fn).catch((e) => setError(errorText(e))).finally(() => { operationInFlight.current = false; });
   };
   const updateView = (next: TradeView) => {
+    lastPlan.current = null;
+    setPreviousPlan(null);
     setView(next);
     setColumnPage(0);
     invalidate();
@@ -117,6 +128,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
     version: 1,
     mapping: mapping as TradeMapping,
     blankNumbers: blank ? "zero" : "reject",
+    sourceColumns: table?.columns.filter((c) => Object.values(mapping).includes(c.name)).map((c) => ({ name: c.name, type: c.type })),
     rules: rules.map((r) => ({
       ...r,
       sources: r.sources.map((v) => v.trim()).filter(Boolean),
@@ -132,6 +144,8 @@ export function TradeWorkspace({ close }: { close: () => void }) {
       .catch((e) => setError(errorText(e)));
   }, []);
   const loadRecipe = (r: TradeRecipe) => {
+    try { if (view) assertRecipeColumns(r, view.tables.filter((t) => selected.includes(t.id))); }
+    catch (e) { setError(errorText(e)); return; }
     setMapping(r.mapping);
     setRules(r.rules);
     setRuleIndex(0);
@@ -152,11 +166,28 @@ export function TradeWorkspace({ close }: { close: () => void }) {
     setGrouped(next.tables[0].grouped);
   }
   async function exportFile(
-    kind: "tables" | "plan" | "analysis" | "original",
+    kind: "tables" | "plan" | "analysis" | "original" | "quality",
     id?: string,
   ) {
     if (view)
       await act("tradeExport", { session: view.session, kind, table: id, version: excelVersion });
+  }
+  async function calculatePlan(checkQuality = false) {
+    if (!view) return;
+    const captured = generation.current, prepared = recipe();
+    assertRecipeColumns(prepared, view.tables.filter((t) => selected.includes(t.id)));
+    setPlan(null);
+    if (checkQuality) {
+      const result = await act<TradeQuality>("tradeQuality", { session: view.session, tables: selected, mapping: prepared.mapping, blankNumbers: prepared.blankNumbers });
+      if (captured !== generation.current) return;
+      setQuality(result);
+      if (result.issueCount) { setTab("quality"); return; }
+    }
+    const result = await act<TradePlan>("tradePlan", { session: view.session, tables: selected, recipe: prepared });
+    if (captured !== generation.current) return;
+    setPreviousPlan(lastPlan.current);
+    lastPlan.current = result;
+    setPlan(result); setPage(0); setTab("planning");
   }
   const selectTable = (id: string) => {
     setCompatibility(null);
@@ -712,23 +743,20 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   className="primary"
                   disabled={busy || !selected.length}
                   onClick={() =>
-                    run(async () => {
-                      setPlan(null);
-                      setPage(0);
-                      setPlan(
-                        await act<TradePlan>("tradePlan", {
-                          session: view.session,
-                          tables: selected,
-                          recipe: recipe(),
-                        }),
-                      );
-                    })
+                    run(() => calculatePlan())
                   }
                 >
                   {t("tradeCalculate")}
                 </button>
                 {plan && (
                   <section className="panel" data-testid="trade-plan">
+                    {previousPlan?.revision === plan.revision && <details data-testid="trade-variants">
+                      <summary>{t("tradeVariantComparison")} ({variantRows.length})</summary>
+                      <div className="table-wrap"><table><thead><tr><th>{t("tf_sku")}</th><th>{t("tradeSources")}</th><th>{t("tradeTargets")}</th><th>{t("tradeVariantBefore")}</th><th>{t("tradeVariantAfter")}</th></tr></thead>
+                        <tbody>{variantRows.slice(0, 100).map((r) => <tr key={JSON.stringify([r.sku, r.from, r.to])}><td>{r.sku}</td><td>{r.from}</td><td>{r.to}</td><td>{r.before}</td><td>{r.after}</td></tr>)}</tbody></table></div>
+                      <p className="footnote">{t("tradeVariantHint")}</p>
+                      <button disabled={busy || variantRows.length > 50000} onClick={() => run(() => act("excelSave", { headers: ["SKU", "Источник", "Получатель", "Предыдущий вариант", "Текущий вариант"], rows: variantRows.map((r) => [r.sku, r.from, r.to, r.before, r.after]) }))}>{t("export")}</button>
+                    </details>}
                     <p>
                       {t("tradeBefore")}: <strong>{plan.before}</strong> ·{" "}
                       {t("tradeAfter")}: <strong>{plan.after}</strong> ·{" "}
@@ -831,6 +859,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                 <details>
                   <summary>{t("tradeTemplate")}</summary>
                   <div className="trade-grid">
+                    <button disabled={busy || !selected.length} onClick={() => run(() => calculatePlan(true))}>{t("tradeReviewAndPlan")}</button>
                     <Field label={t("tradeTemplate")}>
                       <input
                         value={templateName}
@@ -974,6 +1003,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       <button onClick={() => setExcluded([])}>
                         {t("tradeQualityClear")}
                       </button>
+                      <button disabled={busy} onClick={() => run(() => exportFile("quality"))}>{t("tradeQualityExport")}</button>
                     </div>
                     <div className="table-wrap">
                       <table>
@@ -1160,6 +1190,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                               "tradeSales",
                               "ABC",
                               "tradePurchase",
+                              "tradeCalculation",
                             ].map((k) => (
                               <th key={k}>{k === "ABC" ? k : t(k as Key)}</th>
                             ))}
@@ -1176,6 +1207,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                                 <td>{p.sales ?? "—"}</td>
                                 <td>{p.abc ?? "—"}</td>
                                 <td>{p.purchase ?? "—"}</td>
+                                <td>{p.explanation ?? "—"}</td>
                               </tr>
                             ))}
                         </tbody>

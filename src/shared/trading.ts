@@ -106,6 +106,7 @@ export const tradeRecipeSchema = z.object({
   mapping: tradeMappingSchema,
   rules: z.array(allocationRuleSchema).min(1).max(30),
   blankNumbers: z.enum(["reject", "zero"]).default("reject"),
+  sourceColumns: z.array(z.object({ name: column, type: z.enum(["text", "number", "boolean", "mixed", "empty"]) })).max(16384).optional(),
 });
 export type TradeRecipe = z.infer<typeof tradeRecipeSchema>;
 export type AllocationRule = z.infer<typeof allocationRuleSchema>;
@@ -144,6 +145,9 @@ export type TradeAnalysis = {
     days: number | null;
     demand: number | null;
     purchase: number | null;
+    reserve?: number;
+    available?: number;
+    explanation?: string;
   }[];
   warnings: string[];
   model: string;
@@ -214,7 +218,7 @@ export const tradingActions = {
   tradeExport: z.object({
     session,
     version: z.enum(excelVersions).default("2007"),
-    kind: z.enum(["tables", "plan", "analysis", "original"]),
+    kind: z.enum(["tables", "plan", "analysis", "original", "quality"]),
     table: session.optional(),
   }),
   tradeAnalyze: z.object({

@@ -13,7 +13,7 @@ export const baseEn = {
   combineTables: "Compare and merge",
   compareKey: "Unique key column",
   combineHint:
-    "Choose a second XLSX and the result location. Its first sheet is used; headers must match.",
+    "Compare: choose the second workbook, sheet and column mapping. Review differences, then export. Merge uses the first sheet and requires identical header order.",
   compareTables: "Compare tables",
   mergeTables: "Merge tables",
   home: "Dashboard",

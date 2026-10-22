@@ -424,15 +424,18 @@ export class Service {
         return file;
       }
       case "excelCombine": {
-        if (!file || !secondary) return null;
         const p = actions.excelCombine.parse(input);
-        const second = await this.excel.open(secondary, p.token);
+        if ((!file && !p.preview) || (!secondary && !p.secondToken)) return null;
+        const second = p.secondToken ? this.excel.preview(p.secondToken) : await this.excel.open(secondary!, p.token);
         const sheet = this.excel.getSheet(
           second.token,
-          second.sheets[0].name,
+          p.secondSheet ?? second.sheets[0].name,
         ).sheet;
+        const metadata = { secondToken: second.token, sheets: second.sheets.map((s) => s.name), rightHeaders: sheet.headers };
+        if (p.preview && p.describe) return { headers: [], rows: [], ...metadata };
         const r = this.excel.combine(p, sheet);
-        await this.excel.write(file, r.headers, r.rows);
+        if (p.preview) return { ...r, ...metadata };
+        await this.excel.write(file!, r.headers, r.rows);
         return file;
       }
       case "templateSave": {

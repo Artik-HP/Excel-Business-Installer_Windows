@@ -277,3 +277,86 @@ test("data checks show original rows and confirmed exclusion can be undone", asy
   await expect(report).toContainText("Повторный снимок: 2");
   expect(fs.readFileSync(source)).toEqual(before);
 });
+
+test("quality report exports original row numbers and preserves the source workbook", async () => {
+  const source = path.join(root, "quality.xlsx"), output = path.join(root, "quality-report.xlsx");
+  const book = new ExcelJS.Workbook(); book.addWorksheet("Data").addRows([["SKU", "Store", "Stock"], ["001", "A", -1]]);
+  await book.xlsx.writeFile(source); const before = fs.readFileSync(source);
+  await dialogs(source, output); const modal = await open();
+  await modal.getByRole("tab", { name: "Проверка данных", exact: true }).click();
+  await modal.getByRole("button", { name: "Проверить данные", exact: true }).click();
+  await modal.getByRole("button", { name: "Экспорт отчёта о проверке", exact: true }).click();
+  await expect.poll(() => fs.existsSync(output)).toBe(true);
+  const result = new ExcelJS.Workbook(); await result.xlsx.readFile(output);
+  expect(result.worksheets[0].getCell("C2").value).toBe(2);
+  expect(fs.readFileSync(source)).toEqual(before);
+});
+
+test("purchase recommendation shows reserves, package rounding and its calculation", async () => {
+  const source = path.join(root, "purchase.xlsx"), output = path.join(root, "purchase-report.xlsx");
+  const book = new ExcelJS.Workbook(); book.addWorksheet("Data").addRows([["SKU", "Store", "Stock", "Sales", "Reserve", "Pack"], ["001", "A", 8, 10, 7, 5]]);
+  await book.xlsx.writeFile(source); await dialogs(source, output); const modal = await open();
+  await modal.getByRole("tab", { name: "Анализ запасов и продаж", exact: true }).click();
+  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("10");
+  await modal.getByLabel("Дней покрытия", { exact: true }).fill("10");
+  await modal.getByRole("button", { name: "Рассчитать аналитику", exact: true }).click();
+  await expect(modal).toContainText("остаток 8 − резерв 7 = доступно 1");
+  await expect(modal).toContainText("закупка 10");
+});
+
+test("recipe validation blocks conflicts and later compares two transfer variants", async () => {
+  const source = path.join(root, "variants.xlsx"), output = path.join(root, "variants-report.xlsx");
+  const book = new ExcelJS.Workbook(); book.addWorksheet("Data").addRows([["SKU", "Store", "Stock"], ["001", "A", 10], ["001", "B", 0]]);
+  await book.xlsx.writeFile(source); await dialogs(source, output); const modal = await open();
+  await modal.getByRole("tab", { name: "Планирование перемещений", exact: true }).click();
+  await modal.getByLabel("Магазины-источники (через |; пусто — все)", { exact: true }).fill("A");
+  await modal.getByLabel("Магазины-получатели (через |; пусто — все)", { exact: true }).fill("B");
+  await modal.getByLabel("Целевой остаток получателя", { exact: true }).fill("3");
+  await modal.locator("summary").filter({ hasText: "Имя шаблона" }).click();
+  await modal.getByRole("button", { name: "Проверить данные и рассчитать по шаблону", exact: true }).click();
+  await expect(modal.getByTestId("trade-plan")).toContainText("К перемещению: 3");
+  await modal.getByLabel("Целевой остаток получателя", { exact: true }).fill("5");
+  await modal.getByRole("button", { name: "Рассчитать перемещения", exact: true }).click();
+  const variants = modal.getByTestId("trade-variants"); await variants.locator("summary").click();
+  await expect(variants).toContainText("Предыдущий вариант");
+  await expect(variants.locator("tbody tr")).toHaveText(["001AB35"]);
+  await variants.getByRole("button", { name: "Экспорт XLSX", exact: true }).click();
+  await expect.poll(() => fs.existsSync(output)).toBe(true);
+});
+
+test("comparison previews a selected sheet, shows price changes and exports the reviewed result", async () => {
+  const source = path.join(root, "prices-before.xlsx"), second = path.join(root, "prices-after.xlsx"), output = path.join(root, "price-diff.xlsx");
+  const a = new ExcelJS.Workbook(); a.addWorksheet("Data").addRows([["SKU", "Price"], ["001", 0]]); await a.xlsx.writeFile(source);
+  const b = new ExcelJS.Workbook(); b.addWorksheet("Empty").addRow(["SKU", "Price"]); b.addWorksheet("Prices").addRows([["Price", "SKU"], [4, "001"]]); await b.xlsx.writeFile(second);
+  const original = fs.readFileSync(source), originalSecond = fs.readFileSync(second);
+  await dialogs(source, output);
+  await page.locator("nav").getByRole("button", { name: "Excel", exact: true }).click();
+  await page.getByRole("button", { name: "Открыть таблицу", exact: true }).click();
+  await page.getByRole("button", { name: "Редактор таблицы", exact: true }).click();
+  const editor = page.getByRole("dialog", { name: "Редактор таблицы", exact: true });
+  await editor.getByLabel("Колонка уникального ключа", { exact: true }).selectOption("SKU");
+  await dialogs(second, output);
+  await editor.getByRole("button", { name: "Сравнить таблицы", exact: true }).click();
+  await editor.getByLabel("Лист второй книги", { exact: true }).selectOption("Prices");
+  await editor.getByRole("button", { name: "Сравнить таблицы", exact: true }).click();
+  const report = editor.getByTestId("comparison-preview");
+  await expect(report).toContainText("Price: 0 → 4");
+  await expect(report).toContainText("% не определён");
+  await report.getByRole("button", { name: "Экспорт XLSX", exact: true }).click();
+  await expect.poll(() => fs.existsSync(output)).toBe(true);
+  const result = new ExcelJS.Workbook(); await result.xlsx.readFile(output);
+  expect(result.worksheets[0].getCell("A2").value).toBe("001");
+  expect(fs.readFileSync(source)).toEqual(original); expect(fs.readFileSync(second)).toEqual(originalSecond);
+});
+
+test("the recipe shortcut opens conflicts instead of calculating an invalid plan", async () => {
+  const source = path.join(root, "invalid-recipe.xlsx"), book = new ExcelJS.Workbook();
+  book.addWorksheet("Data").addRows([["SKU", "Store", "Stock"], ["001", "A", -1]]); await book.xlsx.writeFile(source);
+  await dialogs(source, path.join(root, "unused.xlsx")); const modal = await open();
+  await modal.getByRole("tab", { name: "Планирование перемещений", exact: true }).click();
+  await modal.locator("summary").filter({ hasText: "Имя шаблона" }).click();
+  await modal.getByRole("button", { name: "Проверить данные и рассчитать по шаблону", exact: true }).dblclick();
+  await expect(modal.getByRole("tab", { name: "Проверка данных", exact: true })).toHaveAttribute("aria-selected", "true");
+  await expect(modal.getByTestId("trade-quality")).toContainText("Отрицательное значение: 1");
+  await expect(modal.getByTestId("trade-plan")).toHaveCount(0);
+});

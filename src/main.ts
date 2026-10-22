@@ -894,7 +894,7 @@ else {
           if (
             key === "excelOpen" ||
             key === "restore" ||
-            key === "excelCombine"
+            (key === "excelCombine" && !(parsed as { secondToken?: string }).secondToken)
           ) {
             const result = await dialog.showOpenDialog(win, {
               properties: ["openFile"],
@@ -924,7 +924,7 @@ else {
             key === "export" ||
             key === "excelSave" ||
             key === "excelExport" ||
-            key === "excelCombine"
+            (key === "excelCombine" && !(parsed as { preview?: boolean }).preview)
           ) {
             const result = await dialog.showSaveDialog(win, {
               defaultPath:

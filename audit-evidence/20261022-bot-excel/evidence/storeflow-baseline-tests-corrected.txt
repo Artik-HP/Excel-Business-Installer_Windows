@@ -1,0 +1,13 @@
+
+> storeflow-desktop@0.4.2 test
+> vitest run
+
+
+ RUN  v4.1.11 D:/Проекты/AI_BOT/repair-20261022/storeflow-work
+
+
+ Test Files  103 passed (103)
+      Tests  1552 passed (1552)
+   Start at  01:35:09
+   Duration  43.72s (transform 6.28s, setup 0ms, import 55.88s, tests 99.70s, environment 10ms)
+
