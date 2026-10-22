@@ -360,3 +360,95 @@ test("the recipe shortcut opens conflicts instead of calculating an invalid plan
   await expect(modal.getByTestId("trade-quality")).toContainText("Отрицательное значение: 1");
   await expect(modal.getByTestId("trade-plan")).toHaveCount(0);
 });
+
+test("store purchase scope reveals a local shortage and exports all rows despite the window filter", async () => {
+  const source = path.join(root, "store-purchases.xlsx"), output = path.join(root, "store-purchases-report.xlsx");
+  const book = new ExcelJS.Workbook();
+  book.addWorksheet("Data").addRows([
+    ["SKU", "Store", "Stock", "Sales", "Reserve", "Pack", "Incoming"],
+    ["001", "A", 20, 0, 0, 1, 0], ["001", "B", 0, 10, 0, 1, 0], ["002", "C", 8, 0, 9, 1, 0],
+  ]);
+  await book.xlsx.writeFile(source); const before = fs.readFileSync(source);
+  await dialogs(source, output); const modal = await open();
+  await modal.getByRole("tab", { name: "Анализ запасов и продаж", exact: true }).click();
+  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("10");
+  await modal.getByLabel("Дней покрытия", { exact: true }).fill("10");
+  await modal.getByRole("button", { name: "Рассчитать аналитику", exact: true }).click();
+  await expect(modal.getByTestId("trade-analysis")).toContainText("Расчёт по сети");
+  await modal.getByLabel("Только к закупке или с дефицитом", { exact: true }).check();
+  await expect(modal.getByTestId("trade-analysis").locator("tbody tr")).toHaveCount(0);
+  await expect(modal).toContainText("По выбранному фильтру строк нет");
+  await modal.getByLabel("Режим расчёта закупки", { exact: true }).selectOption("store");
+  await expect(modal.getByTestId("trade-analysis")).toHaveCount(0);
+  await modal.getByRole("button", { name: "Рассчитать аналитику", exact: true }).click();
+  const report = modal.getByTestId("trade-analysis");
+  await expect(report.locator("tbody tr")).toHaveCount(1);
+  await expect(report.locator("tbody tr")).toContainText("закупка 10");
+  await report.getByRole("searchbox").fill("B");
+  await expect(report.locator("tbody tr")).toHaveCount(1);
+  await report.getByRole("button", { name: "Экспорт аналитики", exact: true }).click();
+  await expect.poll(() => fs.existsSync(output)).toBe(true);
+  const result = new ExcelJS.Workbook(); await result.xlsx.readFile(output);
+  expect(result.getWorksheet("Товары")!.rowCount).toBe(4);
+  expect(result.getWorksheet("К закупке")!.getCell("H2").value).toBe(10);
+  expect(result.getWorksheet("К закупке")!.getCell("L2").value).toBe("B");
+  expect(result.getWorksheet("Товары")!.getCell("H4").value).toBeNull();
+  expect(fs.readFileSync(source)).toEqual(before);
+  if (process.env.STOREFLOW_STAGE_SCREENSHOTS) await page.screenshot({ path: path.join(process.env.STOREFLOW_STAGE_SCREENSHOTS, "store-purchase-analysis.png"), fullPage: true });
+});
+
+test("manual receipt mapping shows maximum-constrained shortage and numeric report fields", async () => {
+  const source = path.join(root, "incoming.xlsx"), output = path.join(root, "shortage.xlsx");
+  const book = new ExcelJS.Workbook();
+  book.addWorksheet("Data").addRows([["SKU", "Store", "Stock", "Sales", "Reserve", "Pack", "Delivery", "Maximum"], ["001", "A", 8, 10, 7, 5, 5, 12]]);
+  await book.xlsx.writeFile(source); const before = fs.readFileSync(source);
+  await dialogs(source, output); const modal = await open();
+  await modal.getByRole("tab", { name: "Анализ запасов и продаж", exact: true }).click();
+  await modal.getByLabel("Ожидаемые поступления", { exact: true }).selectOption("Delivery");
+  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("10");
+  await modal.getByLabel("Дней покрытия", { exact: true }).fill("10");
+  await modal.getByRole("button", { name: "Рассчитать аналитику", exact: true }).click();
+  const report = modal.getByTestId("trade-analysis");
+  await expect(report).toContainText("поступления 5, ожидается доступно 6");
+  await expect(report).toContainText("непокрытый дефицит 4");
+  await expect(report).toContainText("закупка ограничена максимумом");
+  const row = report.locator("tbody tr");
+  expect((await row.boundingBox())!.height).toBeLessThan(200);
+  await row.getByText("Расчёт рекомендации", { exact: true }).click();
+  await expect(row.getByText(/поступления 5, ожидается доступно 6/)).toBeVisible();
+  await report.getByLabel("Только к закупке или с дефицитом", { exact: true }).check();
+  await expect(report.locator("tbody tr")).toHaveCount(1);
+  await report.getByRole("button", { name: "Экспорт аналитики", exact: true }).click();
+  await expect.poll(() => fs.existsSync(output)).toBe(true);
+  const result = new ExcelJS.Workbook(); await result.xlsx.readFile(output);
+  expect(result.getWorksheet("К закупке")!.rowCount).toBe(1);
+  expect(result.getWorksheet("Дефицит")!.getCell("O2").value).toBe(4);
+  expect(fs.readFileSync(source)).toEqual(before);
+  await row.getByText("Расчёт рекомендации", { exact: true }).click();
+  await page.setViewportSize({ width: 1024, height: 768 });
+  const exportButton = report.getByRole("button", { name: "Экспорт аналитики", exact: true });
+  await exportButton.scrollIntoViewIfNeeded();
+  await expect(exportButton).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  if (process.env.STOREFLOW_STAGE_SCREENSHOTS) await page.screenshot({ path: path.join(process.env.STOREFLOW_STAGE_SCREENSHOTS, "incoming-shortage.png"), fullPage: true });
+});
+
+test("invalid incoming values are diagnosed at their source row and cannot produce an analysis", async () => {
+  const source = path.join(root, "bad-incoming.xlsx"), output = path.join(root, "quality-incoming.xlsx");
+  const book = new ExcelJS.Workbook();
+  book.addWorksheet("Data").addRows([["SKU", "Store", "Stock", "Sales", "Incoming"], ["001", "A", 1, 10, -2]]);
+  await book.xlsx.writeFile(source); await dialogs(source, output); const modal = await open();
+  await modal.getByRole("tab", { name: "Проверка данных", exact: true }).click();
+  await modal.getByRole("button", { name: "Проверить данные", exact: true }).click();
+  await expect(modal.getByTestId("trade-quality")).toContainText("Отрицательное значение: 1");
+  await expect(modal.getByTestId("trade-quality")).toContainText("Incoming");
+  await modal.getByRole("button", { name: "Экспорт отчёта о проверке", exact: true }).click();
+  await expect.poll(() => fs.existsSync(output)).toBe(true);
+  const result = new ExcelJS.Workbook(); await result.xlsx.readFile(output);
+  expect(result.worksheets[0].getCell("C2").value).toBe(2);
+  expect(result.worksheets[0].getCell("G2").value).toBe(-2);
+  await modal.getByRole("tab", { name: "Анализ запасов и продаж", exact: true }).click();
+  await modal.getByRole("button", { name: "Рассчитать аналитику", exact: true }).click();
+  await expect(modal.getByTestId("trade-analysis")).toHaveCount(0);
+  await expect(modal.getByRole("alert")).toBeVisible();
+});

@@ -134,6 +134,7 @@ export const tradingHandlers: Handlers = {
       input.periodDays,
       input.coverDays,
       input.blankNumbers,
+      input.scope,
     );
     return s.analysis;
   },
@@ -234,9 +235,17 @@ export const tradingHandlers: Handlers = {
           "Спрос",
           "Рекомендация закупки",
           "Резерв", "Доступно", "Расчёт рекомендации",
+          "Магазин", "Ожидаемые поступления", "Ожидается доступно", "Непокрытый дефицит",
         ]);
-        for (const p of s.analysis.products)
-          ws.addRow([
+        const stores = book.addWorksheet("Магазины");
+        const notes = book.addWorksheet("Методика");
+        const purchase = book.addWorksheet("К закупке");
+        const shortage = book.addWorksheet("Дефицит");
+        const headers = ws.getRow(1).values;
+        purchase.addRow(headers);
+        shortage.addRow(headers);
+        for (const p of s.analysis.products) {
+          const row = [
             p.sku,
             p.name,
             p.stock,
@@ -246,13 +255,19 @@ export const tradingHandlers: Handlers = {
             p.demand,
             p.purchase,
             p.reserve, p.available, p.explanation,
-          ]);
-        const stores = book.addWorksheet("Магазины");
+            p.store ?? "Вся выбранная сеть", p.incoming, p.projectedAvailable, p.uncovered,
+          ];
+          ws.addRow(row);
+          if (p.purchase !== null && p.purchase > 0) purchase.addRow(row);
+          if (p.uncovered != null && p.uncovered > 0) shortage.addRow(row);
+        }
         stores.addRow(["Магазин", "Остаток", "Продажи"]);
         for (const p of s.analysis.stores)
           stores.addRow([p.store, p.stock, p.sales]);
-        const notes = book.addWorksheet("Методика");
         notes.addRow([s.analysis.model]);
+        notes.addRow(["Режим", s.analysis.scope === "store" ? "По каждому магазину" : "По всей выбранной сети"]);
+        notes.addRow(["Охват", "Весь расчёт; поиск и фильтр окна не ограничивают экспорт. Рекомендации не создают складские документы."]);
+        notes.addRow(["Без результата", "Пустые прогнозы/закупка/дефицит означают, что расчёт недоступен; это не нулевая потребность."]);
         for (const warning of s.analysis.warnings) notes.addRow([warning]);
       }
       for (const ws of book.worksheets) {

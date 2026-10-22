@@ -1,0 +1,1083 @@
+diff --git a/docs/BUILD_WINDOWS.md b/docs/BUILD_WINDOWS.md
+index 3aa1459..51f5a31 100644
+--- a/docs/BUILD_WINDOWS.md
++++ b/docs/BUILD_WINDOWS.md
+@@ -22,6 +22,16 @@ SQLite встроена в runtime; npmRebuild выключен, сторонн
+ 
+ ## Сборка вне папки проекта (`STOREFLOW_BUILD_OUT`)
+ 
++Для локальной проверочной сборки без публикации используйте новый отдельный каталог и явный режим проверки отсутствующих updater metadata:
++
++```powershell
++$env:STOREFLOW_BUILD_OUT = Join-Path $env:LOCALAPPDATA ("StoreFlowQA\" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
++npm run build:win -- --publish never
++node scripts/verify-package.mjs "$env:STOREFLOW_BUILD_OUT" "$env:STOREFLOW_BUILD_OUT\verification.json" --local-no-update
++```
++
++Команды запускаются из корня StoreFlow. Режим `--local-no-update` допускает отсутствие `latest.yml` у сборки `--publish never`; сверка скомпилированных файлов, документов, README и артефактов сохраняется. Без флага проверка релиза остаётся строгой. Сборка не устанавливает приложение и не подтверждает цифровую подпись. Прежние примеры и результаты ниже относятся к указанным в них выпускам.
++
+ Результат можно собрать в другой каталог. Это нужно в двух случаях: редактор удерживает открытым
+ `release/win-unpacked/resources/app.asar` (сборка падает с `EBUSY`) и **Windows 11 с «Управлением
+ приложениями» (Smart App Control)** — см. «Известные барьеры окружения». Порядок, которым собраны
+diff --git a/docs/COMMERCIAL_PLAN.md b/docs/COMMERCIAL_PLAN.md
+index 11d9ee5..e6be65c 100644
+--- a/docs/COMMERCIAL_PLAN.md
++++ b/docs/COMMERCIAL_PLAN.md
+@@ -4,7 +4,9 @@
+ Проверка предыдущей сборки: 807 логических тестов, 77 UI-сценариев, 53 проверки установщика.
+ Новые коммиты и отправка на GitHub без отдельного указания не выполняются.
+ 
+-## Аудит и решения
++## Исходный аудит 0.2.0 и решения для расширения
++
++Состояние ниже относится к началу этого исторического плана. Его последующие этапы уже добавили XLS/XLSB и потоковый XLSX; актуальные возможности — [EXCEL_MODULE.md](EXCEL_MODULE.md), файловая закупка от 22.10.2026 — [PROCUREMENT_20261022.md](PROCUREMENT_20261022.md).
+ 
+ - Сохраняется Electron + React + TypeScript + SQLite. Renderer получает только ограниченный IPC.
+ - Существующие поступления, продажи, возвраты и перемещения проходят Ledger в одной транзакции.
+diff --git a/docs/COMMERCIAL_RELEASE.md b/docs/COMMERCIAL_RELEASE.md
+index ca296ff..d2b8c7b 100644
+--- a/docs/COMMERCIAL_RELEASE.md
++++ b/docs/COMMERCIAL_RELEASE.md
+@@ -1,5 +1,7 @@
+ # StoreFlow 0.3.0 — возможности и границы выпуска
+ 
++Это описание этапа 0.3.0. Для текущих торговых таблиц см. [TRADING.md](TRADING.md), для добавлений 22.10.2026 — [расчёт закупки](PROCUREMENT_20261022.md). Код данного этапа сохраняет версию 0.4.2 как локальную проверочную сборку; новые изменения не означают подписанный или опубликованный коммерческий релиз.
++
+ Это расширение существующей 0.2.0, без переписывания приложения и без удаления прежних разделов.
+ Исторические отчёты 0.2.0 сохранены; текущий план и результаты этапов — COMMERCIAL_PLAN.md.
+ 
+diff --git a/docs/EXCEL_MODULE.md b/docs/EXCEL_MODULE.md
+index 4a47fba..88e9cd2 100644
+--- a/docs/EXCEL_MODULE.md
++++ b/docs/EXCEL_MODULE.md
+@@ -8,7 +8,7 @@
+ 
+ | Формат | Чтение | Запись | Примечания |
+ |--------|:------:|:------:|-----------|
+-| XLSX | ✅ | ✅ | ExcelJS; до 50 000 строк / 100 столбцов / 30 МБ при чтении. Запись — потоковая, до 1 048 575 строк на лист, затем новый лист |
++| XLSX | ✅ | ✅ | ZIP/XML читается потоком; обычный редактор хранит до 50 000 строк / 200 столбцов в памяти. Потоковый перенос: архив до 512 МБ / распаковка до 4 ГБ. Запись — потоковая, до 1 048 575 строк на лист, затем новый лист |
+ | XLSM | ✅ | — | читаются значения; **макросы не сохраняются** (предупреждение в окне) |
+ | ODS | ✅ | ✅ | таблицы LibreOffice/OpenOffice, все листы; запись ограничена размером рабочего редактора (50 000 строк) |
+ | CSV / TSV / TXT | ✅ | ✅ | кодировки UTF-8, UTF-8 BOM, windows-1251, UTF-16 LE/BE, CP866, KOI8-U (автоопределение и ручной выбор), разделители `;` `,` табуляция `\|` (автоопределение), кавычки по RFC 4180, ведущие нули сохраняются |
+@@ -146,7 +146,10 @@ SQLite). Шаблон не содержит путей к файлам.
+ 
+ ## Ограничения
+ 
+-См. [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md). Главные: XLS/XLSB не читаются; XLSX читается
+-целиком в память (до 50 000 строк); ODS и XLSM — только чтение; оформление исходной книги
+-(стили, формулы, диаграммы) в новых файлах не сохраняется; режимы с ключом требуют цель до
++См. [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) с учётом актуальных указателей в начале документа.
++Потоковое чтение XLSX не отменяет предела обычного редактора: 50 000 строк и 200 столбцов.
++XLS/XLSB читаются в пределах отдельного лимита 30 МБ / 50 000 строк / 100 столбцов. ODS читается
++и записывается, XLSM читается без исполнения/сохранения макросов. Обычный экспорт таблицы не сохраняет
++исходные формулы/оформление; отдельная «Копия исходной XLSX с формулами» в торговом экране имеет
++собственные ограничения — [TRADING.md](TRADING.md). Режимы переноса с ключом требуют цель до
+ 500 000 строк; отчёты о переносе сохраняются с русскими заголовками колонок.
+diff --git a/docs/EXCEL_NEXT_STAGE_20261022.md b/docs/EXCEL_NEXT_STAGE_20261022.md
+index 92635d5..a70f2e1 100644
+--- a/docs/EXCEL_NEXT_STAGE_20261022.md
++++ b/docs/EXCEL_NEXT_STAGE_20261022.md
+@@ -46,6 +46,6 @@ Excel → «Торговые таблицы» → открыть файлы →
+ 
+ Период 10 дней, покрытие 10 дней: спрос 10, доступно 8 − 7 = 1, потребность 9. Округление до упаковки 5 даёт закупку 10. Если сопоставлен максимум 12, свободного места 4: целая упаковка не помещается, рекомендация ограничивается нулём. Перед заказом проверьте показанные ограничения.
+ 
+-Несопоставленные продажи отличаются от продаж, равных нулю. Отрицательные значения, конфликт упаковок и резерв сверх остатка блокируют прогноз соответствующего артикула. Ожидаемые поступления пока не сопоставляются: перед заказом сверяйте их отдельно. Рекомендации не создают и не проводят документы автоматически.
++Несопоставленные продажи отличаются от продаж, равных нулю. Отрицательные значения, конфликт упаковок и резерв сверх остатка блокируют прогноз соответствующего артикула. В следующем этапе 22.10 добавлены ожидаемые поступления, режим по магазинам и непокрытый дефицит — [актуальная инструкция](PROCUREMENT_20261022.md). Примеры выше без этого поля сохраняют прежний результат. Рекомендации не создают и не проводят документы автоматически.
+ 
+ Профили Excel 2007–2021 и помощник формул сохранены. Подтверждение работы в каждой версии Office требует отдельного реального запуска.
+diff --git a/docs/FINAL_REPORT.md b/docs/FINAL_REPORT.md
+index b7d1bca..6e32531 100644
+--- a/docs/FINAL_REPORT.md
++++ b/docs/FINAL_REPORT.md
+@@ -1,6 +1,6 @@
+ # Итоговый отчёт: StoreFlow Business Manager 0.2.0
+ 
+-> Отчёт описывает выпуск **0.2.0** на 15.10.2026. Текущая версия — 0.3.0: её возможности и границы — [COMMERCIAL_RELEASE.md](COMMERCIAL_RELEASE.md), независимый аудит и исправления — `AUDIT_REPORT.md` в корне проекта.
++> Отчёт описывает выпуск **0.2.0** на 15.10.2026 и сохраняет исторические результаты. Последующее расширение 0.3.0 — [COMMERCIAL_RELEASE.md](COMMERCIAL_RELEASE.md); текущие торговые таблицы — [TRADING.md](TRADING.md); поступления и закупка по точкам от 22.10.2026 — [PROCUREMENT_20261022.md](PROCUREMENT_20261022.md). Локальная версия кода 0.4.2 не означает новую установочную или коммерческую приёмку.
+ 
+ 15.10.2026 · ветка `feature/storeflow-expansion` (точка отката — тег `baseline-0.1.0`, коммит `f6fdf05`) ·
+ проверено на Windows 11 x64. Отчёт написан по результатам реальных запусков; всё, что не проверялось, названо
+diff --git a/docs/KNOWN_LIMITATIONS.md b/docs/KNOWN_LIMITATIONS.md
+index 7755b8e..2fe1e07 100644
+--- a/docs/KNOWN_LIMITATIONS.md
++++ b/docs/KNOWN_LIMITATIONS.md
+@@ -1,5 +1,7 @@
+ # Ограничения (версия 0.2.0)
+ 
++**Текущие указатели, 22.10.2026.** Ниже сохранены исторические ограничения 0.2.0; они не являются полным списком ограничений текущего кода. Форматы/пределы обычного Excel и переноса — [EXCEL_MODULE.md](EXCEL_MODULE.md) и [PERFORMANCE.md](PERFORMANCE.md); новый файловый экран — [TRADING.md](TRADING.md); поступления, расчёт закупки по точкам и дефицит — [PROCUREMENT_20261022.md](PROCUREMENT_20261022.md). XLS/XLSB, потоковый XLSX/XLSM, запись ODS и партии уже реализованы. Результаты нового этапа публикуются отдельно в `audit-evidence/20261022-storeflow-procurement`, без переноса старых PASS на новые сборки.
++
+ **Исторический документ 0.2.0.** Актуальные изменения/ограничения 0.3.0 описаны в
+ [COMMERCIAL_RELEASE.md](COMMERCIAL_RELEASE.md): XLS/XLSB, потоковый XLSX, партии/серии,
+ облачные API, фоновый запуск и подготовка подписи реализованы после этого отчёта.
+diff --git a/docs/PERFORMANCE.md b/docs/PERFORMANCE.md
+index 0fc82c5..6d62729 100644
+--- a/docs/PERFORMANCE.md
++++ b/docs/PERFORMANCE.md
+@@ -1,5 +1,7 @@
+ # Производительность и большие данные
+ 
++Актуализация 22.10.2026 по коду `formats.ts`, `xlsx-stream.ts`, `sheet.ts`: XLSX/XLSM читаются потоком ZIP/XML, включая дисковый индекс больших shared strings. Обычный редактор всё равно хранит рабочую таблицу в памяти: до 50 000 строк и 200 столбцов. В конструкторе переноса XLSX допускает архив до 512 МБ и распаковку до 4 ГБ. XLS/XLSB читаются до 30 МБ / 50 000 строк / 100 столбцов. Торговые таблицы имеют отдельные пределы — [TRADING.md](TRADING.md). ODS записывается до 50 000 строк. Числа в таблицах ниже — исторические измерения соответствующих запусков, не новый замер этого этапа и не SLA.
++
+ Замеры выполнены командой `npm run bench:transfer <строк>` (по одному размеру в чистом
+ процессе), Windows 11, Node 24, SSD, антивирус по умолчанию. Это **измерения этой машины,
+ а не гарантии**: от запуска к запуску время может отличаться до 2–3 раз (антивирус, кеш диска).
+@@ -13,9 +15,9 @@
+ | 500 000   | 3.8 с (≈130 тыс. строк/с)  | 3.0 с                                    | 10.5 с                      | 3.8 с, **пик 1.4 ГБ**                   | 480 МБ          |
+ | 1 000 000 | 28 с (≈36 тыс. строк/с)    | 19 с                                     | 69 с, пик 800 МБ            | не измерялось (лимит 500 000)           | 477 МБ          |
+ 
+-Пик RSS включает базовое потребление Node и tsx (~170 МБ). Он **не растёт с размером файла**:
+-перенос CSV идёт потоком (блоки по 10 000 строк), поэтому миллион строк обрабатывается в
+-фиксированной памяти. Повторный профиль чистого копирования 1 млн строк без преобразований —
++Пик RSS включает базовое потребление Node и tsx (~170 МБ). Перенос CSV идёт потоком
++(блоки по 10 000 строк); это ограничивает объём одновременно обрабатываемых строк,
++но не гарантирует постоянный RSS для любых данных и преобразований. Исторический профиль чистого копирования 1 млн строк без преобразований —
+ 2.6–3.7 с; разница с таблицей объясняется преобразованиями (BigInt-арифметика, разбор дат,
+ выражения) и записью 110 МБ результата. Сборщик мусора не является узким местом (паузы ≤ 12 мс).
+ 
+@@ -26,8 +28,8 @@
+ | Перенос CSV/TSV/TXT (copy/move/replace), потоковый | без лимита строк | потоковый разбор и запись |
+ | Режимы merge / update / appendNew | целевая таблица ≤ 500 000 строк | индекс ключей хранится в памяти (500 тыс. строк ≈ 1.4 ГБ) |
+ | Очистка «дубликаты / сортировка / заполнение / пустые столбцы» в переносе | источник ≤ 250 000 строк | операции видят всю таблицу сразу |
+-| Просмотр и правка таблицы (редактор), мастер импорта в каталог | 250 000 строк (CSV и др.), **50 000 строк / 30 МБ для XLSX** | таблица держится в памяти; XLSX читает ExcelJS целиком |
+-| Чтение XLSX любого размера потоком | **не реализовано** | потоковый читатель ExcelJS нестабилен на нестандартных архивах |
++| Просмотр и правка таблицы (редактор), мастер импорта в каталог | 250 000 строк (CSV и др.), **50 000 строк / 200 столбцов для XLSX** | рабочая таблица держится в памяти после потокового чтения |
++| Чтение XLSX/XLSM потоком в конструкторе переноса | архив ≤ 512 МБ, распаковка ≤ 4 ГБ, 200 столбцов | ZIP/XML, ограниченные буферы и индекс shared strings |
+ | Запись XLSX | до 1 048 575 строк на лист, затем автоматически новый лист | предел Excel |
+ | JSON / XML / HTML / SQL / ODS | ≤ 100 МБ, целиком в память | нет потокового парсера |
+ 
+diff --git a/docs/PROCUREMENT_20261022.md b/docs/PROCUREMENT_20261022.md
+new file mode 100644
+index 0000000..6b2446e
+--- /dev/null
++++ b/docs/PROCUREMENT_20261022.md
+@@ -0,0 +1,59 @@
++# Закупка в торговых таблицах: поступления, точки и дефицит
++
++Этот этап развивает **Excel → Торговые таблицы → Анализ запасов и продаж**. Расчёт предлагает количества; складские документы, реальные заказы и исходные файлы он не изменяет. Закупки из складского учёта остаются отдельным существующим разделом.
++
++## Порядок работы
++
++1. Откройте торговые файлы и выберите листы. Сопоставьте SKU, магазин и остаток, затем продажи, резерв, упаковку и ограничения, если они есть.
++2. Поле **Ожидаемые поступления** сопоставьте с количеством подтверждённых поставок в пределах выбранных дней покрытия. Включайте только ещё не принятые количества: уже оприходованный товар входит в остаток. Даты и надёжность поставки программа из числа не определяет. Если поля нет, поступления считаются нулём с предупреждением.
++3. Выполните **Проверку данных**. Поступления должны быть неотрицательными числами до трёх десятичных знаков. Пустое поле отклоняется, кроме явно включённого режима «Считать пустые числовые ячейки нулём». Пробелы, ошибки и формулы этим режимом не исправляются.
++4. Укажите дни продаж, дни покрытия и **Режим расчёта закупки**. Нажмите **Рассчитать аналитику**.
++5. Изучите расчёт и непокрытый дефицит. Фильтр **Только к закупке или с дефицитом** оставляет положительную рекомендацию либо рассчитанную потребность, которую не удалось покрыть. Поиск работает также по магазину. Недоступный прогноз показан как «—», а не фиктивный нулевой заказ; для просмотра таких строк снимите фильтр.
++6. **Экспорт аналитики** сохраняет весь расчёт независимо от поиска и фильтра окна. После правки рабочей таблицы выполните расчёт заново.
++
++## Два режима
++
++**По всей выбранной сети** — прежний режим по умолчанию. Остатки, продажи, резервы, поступления и ограничения объединяются по артикулу. Товар на точке A сам по себе не появляется на B: покрытие спроса конкретного магазина этим режимом не подтверждается.
++
++**По каждому магазину** — отдельная строка на SKU + магазин. Избыток A не уменьшает потребность B. Перед закупкой проверьте перемещения между точками: локальные рекомендации могут дать больше закупки, чем требуется сети после перераспределения. Для ABC здесь ранжируются пары SKU/магазин всего выбранного набора, а не отдельная ABC внутри каждой точки.
++
++Повторный снимок SKU + магазин остаётся ошибкой. Отрицательные остатки/продажи, резерв сверх остатка и разные упаковки блокируют прогноз затронутого SKU, как раньше. Несопоставленные продажи отличаются от продаж, равных нулю: без продаж прогноз и закупка не вычисляются.
++
++## Расчёт
++
++- Доступно сейчас = остаток − резерв.
++- Ожидается доступно = доступно сейчас + подтверждённые поступления.
++- Спрос = продажи / дней продаж × дней покрытия, округлённый вверх до тысячной доли.
++- Цель = большее из спроса и минимального остатка.
++- Потребность = max(0, цель − ожидается доступно).
++- Рекомендация = потребность, округлённая вверх до упаковки. Сопоставленный максимум ограничивает закупку свободным местом `максимум − остаток − поступления`, округлённым вниз до упаковки.
++- Непокрытый дефицит = max(0, потребность − рекомендация).
++
++Дни текущего запаса считаются без будущих поступлений. Поступления не становятся источником перемещения до фактической приёмки. Модель не учитывает сезонность, точные даты поставок, продажи во время ожидания и надёжность поставщиков. Будущая продажа не освобождает место в максимуме заранее.
++
++## Копируемые примеры
++
++Сохраните как UTF-8 CSV и откройте в StoreFlow. Если создаёте книгу в Excel, задайте SKU как текст до ввода, чтобы сохранить `001`.
++
++```csv
++SKU;Store;Stock;Sales;Reserve;Pack;Incoming;Maximum
++001;A;8;10;7;5;5;100
++```
++
++Период продаж 10 дней, покрытие 10: спрос 10, доступно 1, с поступлениями 6, потребность 4, закупка 5, дефицит 0. Если Maximum=12, остаток 8 + поступления 5 уже превышают максимум: закупка 0, дефицит 4. В объяснении указано ограничение максимумом и упаковкой.
++
++```csv
++SKU;Store;Stock;Sales;Reserve;Pack;Incoming
++001;A;20;0;0;1;0
++001;B;0;10;0;1;0
++```
++
++При тех же 10/10 днях сеть рекомендует 0. По точкам: A0, B10. Это разные оценки запаса; фактическое перемещение не выполняется.
++
++## XLSX и совместимость
++
++Сохранены первые три листа: **Товары**, **Магазины**, **Методика**. Первые 11 столбцов «Товаров» сохраняют прежний порядок; далее идут магазин, поступления, ожидаемый доступный запас и непокрытый дефицит. Количества сохраняются числами, SKU с ведущими нулями — текстом.
++
++**К закупке** содержит положительные рассчитанные рекомендации; **Дефицит** — положительный рассчитанный непокрытый дефицит. При заблокированном прогнозе результаты пустые, объяснение остаётся на полном листе «Товары». Пустой специализированный лист не доказывает, что ошибочные данные не требуют внимания.
++
++Рецепты v1 без нового поля продолжают читаться. Режим аналитики действует в текущем окне и указывается в экспорте; он не превращает рецепт перемещений в автоматический заказ. Этот локальный этап не подтверждает подпись, установку, другие Windows/Office и настоящие облачные аккаунты.
+diff --git a/docs/REQUIREMENTS_MATRIX.md b/docs/REQUIREMENTS_MATRIX.md
+index 554e5e5..209a532 100644
+--- a/docs/REQUIREMENTS_MATRIX.md
++++ b/docs/REQUIREMENTS_MATRIX.md
+@@ -27,6 +27,8 @@ KPI и отчёты XLSX (14 видов); backup/restore с проверкой 
+ 
+ ## Матрица
+ 
++Дополнение 22.10.2026: поступления, два режима расчёта и непокрытый дефицит — [описание и примеры](PROCUREMENT_20261022.md). Актуальная приёмка новых пунктов хранится отдельно в `audit-evidence/20261022-storeflow-procurement/FUNCTION_MATRIX.md`; исторические результаты ниже не подтверждают новую сборку.
++
+ | ID | Требование | Было | Что делаем | P | Проверка | Итог |
+ |----|-----------|------|-----------|---|----------|------|
+ | **Установщик (доп. п.2, §18)** |
+diff --git a/docs/TRADING.md b/docs/TRADING.md
+index bcd5d45..af459f6 100644
+--- a/docs/TRADING.md
++++ b/docs/TRADING.md
+@@ -6,7 +6,7 @@
+ 
+ Можно одновременно выбрать до 10 XLSX/XLS/XLSB/CSV/TSV. Выберите лист и проверьте строку заголовков. Для выгрузок с двухстрочной шапкой и магазинами в объединённых строках есть отдельный режим. Итоги магазинов исключаются из товарных строк. Любой столбец можно сопоставить вручную; автоматические предложения используют только однозначные совпадения названий.
+ 
+-Обязательные поля расчёта: артикул, магазин/склад, текущий остаток. Дополнительно сопоставляются название, продажи за выбранный период, резерв, минимум, максимум, упаковка, приоритет магазина и вес распределения. Для разных файлов имена сопоставленных столбцов должны совпадать: при необходимости переименуйте их в рабочих копиях.
++Обязательные поля расчёта: артикул, магазин/склад, текущий остаток. Дополнительно сопоставляются название, продажи за выбранный период, резерв, ожидаемые поступления, минимум, максимум, упаковка, приоритет магазина и вес распределения. Для разных файлов имена сопоставленных столбцов должны совпадать: при необходимости переименуйте их в рабочих копиях.
+ 
+ Артикулы сопоставляются как точные текстовые ключи с удалением внешних пробелов. Текстовые ведущие нули сохраняются. Поля с числовым Excel-форматом вроде 00000 требуют проверки: внутреннее число не превращается автоматически в текстовый код по маске оформления.
+ 
+@@ -53,6 +53,8 @@ SKU;Store;Stock;Sales;Reserve
+ 
+ ## Аналитика и ограничения
+ 
++Дополнение 22.10: доступны общий расчёт сети и отдельный расчёт по каждому магазину, поступления в пределах дней покрытия, непокрытый дефицит и листы «К закупке»/«Дефицит». Формулы, границы и копируемые примеры — [расчёт закупки](PROCUREMENT_20261022.md).
++
+ Книги с формулами массива можно прочитать и сохранить неизменной копией. Зависимые ячейки массива показываются как `#ARRAY_RESULT:диапазон` и не используются как готовые количества. Изменённую книгу массива нельзя экспортировать как исходную XLSX: такой экспорт блокируется до реализации корректной работы с зависимостями. Обычный экспорт торговых таблиц остаётся доступен с явными текстовыми маркерами.
+ 
+ Есть суммы остатков/продаж по магазинам и артикулам, ABC по количеству продаж с границами 80/95%, средняя потребность, дни покрытия, рекомендация закупки и XLSX-отчёт. Отрицательные итоги не скрываются. Денежная ABC, прибыль/маржа, XYZ, помесячная динамика, сезонность, группировки по бренду/категории в новом файловом экране пока не реализованы. Существующая аналитика складского учёта остаётся доступной отдельно.
+diff --git a/docs/USER_GUIDE_RU.md b/docs/USER_GUIDE_RU.md
+index 0a650fa..5a91d8b 100644
+--- a/docs/USER_GUIDE_RU.md
++++ b/docs/USER_GUIDE_RU.md
+@@ -1,5 +1,7 @@
+ # Руководство пользователя
+ 
++Актуальные торговые таблицы: [TRADING.md](TRADING.md). Новое в расчёте закупки 22.10.2026: [поступления, расчёт по магазинам и непокрытый дефицит](PROCUREMENT_20261022.md), с копируемыми примерами. Предыдущие расширения Excel: [сравнение, проверка качества и рецепты](EXCEL_NEXT_STAGE_20261022.md). Установочные примеры с версией 0.2.0 ниже описывают исторический выпуск; имя текущего файла уточняйте по фактической сборке. Установка новой сборки этим этапом не подтверждена.
++
+ ## Установка, обновление и удаление
+ 
+ - **Установка.** Запустите `StoreFlow-Setup-0.2.0.exe`. Мастер открывается на языке Windows, если это
+diff --git a/src/core/modules/trading.ts b/src/core/modules/trading.ts
+index df3848e..5ba83f7 100644
+--- a/src/core/modules/trading.ts
++++ b/src/core/modules/trading.ts
+@@ -134,6 +134,7 @@ export const tradingHandlers: Handlers = {
+       input.periodDays,
+       input.coverDays,
+       input.blankNumbers,
++      input.scope,
+     );
+     return s.analysis;
+   },
+@@ -234,9 +235,17 @@ export const tradingHandlers: Handlers = {
+           "Спрос",
+           "Рекомендация закупки",
+           "Резерв", "Доступно", "Расчёт рекомендации",
++          "Магазин", "Ожидаемые поступления", "Ожидается доступно", "Непокрытый дефицит",
+         ]);
+-        for (const p of s.analysis.products)
+-          ws.addRow([
++        const stores = book.addWorksheet("Магазины");
++        const notes = book.addWorksheet("Методика");
++        const purchase = book.addWorksheet("К закупке");
++        const shortage = book.addWorksheet("Дефицит");
++        const headers = ws.getRow(1).values;
++        purchase.addRow(headers);
++        shortage.addRow(headers);
++        for (const p of s.analysis.products) {
++          const row = [
+             p.sku,
+             p.name,
+             p.stock,
+@@ -246,13 +255,19 @@ export const tradingHandlers: Handlers = {
+             p.demand,
+             p.purchase,
+             p.reserve, p.available, p.explanation,
+-          ]);
+-        const stores = book.addWorksheet("Магазины");
++            p.store ?? "Вся выбранная сеть", p.incoming, p.projectedAvailable, p.uncovered,
++          ];
++          ws.addRow(row);
++          if (p.purchase !== null && p.purchase > 0) purchase.addRow(row);
++          if (p.uncovered != null && p.uncovered > 0) shortage.addRow(row);
++        }
+         stores.addRow(["Магазин", "Остаток", "Продажи"]);
+         for (const p of s.analysis.stores)
+           stores.addRow([p.store, p.stock, p.sales]);
+-        const notes = book.addWorksheet("Методика");
+         notes.addRow([s.analysis.model]);
++        notes.addRow(["Режим", s.analysis.scope === "store" ? "По каждому магазину" : "По всей выбранной сети"]);
++        notes.addRow(["Охват", "Весь расчёт; поиск и фильтр окна не ограничивают экспорт. Рекомендации не создают складские документы."]);
++        notes.addRow(["Без результата", "Пустые прогнозы/закупка/дефицит означают, что расчёт недоступен; это не нулевая потребность."]);
+         for (const warning of s.analysis.warnings) notes.addRow([warning]);
+       }
+       for (const ws of book.worksheets) {
+diff --git a/src/core/table/formats.ts b/src/core/table/formats.ts
+index 3c466f6..36e0440 100644
+--- a/src/core/table/formats.ts
++++ b/src/core/table/formats.ts
+@@ -83,7 +83,7 @@ export function detectFormat(file: string): TableFormat {
+   const format = byExtension[ext];
+   if (!format)
+     throw new Error(
+-      `Неподдерживаемый формат файла: ${ext || "без расширения"}. Поддерживаются: XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL.`,
++      `Неподдерживаемый формат файла: ${ext || "без расширения"}. Поддерживаются: XLSX, XLSM, XLS, XLSB, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL.`,
+     );
+   return format;
+ }
+diff --git a/src/core/table/sheet.ts b/src/core/table/sheet.ts
+index 6280584..673af0d 100644
+--- a/src/core/table/sheet.ts
++++ b/src/core/table/sheet.ts
+@@ -8,7 +8,7 @@ export const LIMITS = {
+   maxColumns: WORKING_TABLE_COLUMNS,
+   maxCell: 10_000,
+   headerScanRows: 30,
+-  /** XLSX читается загрузчиком ExcelJS целиком, поэтому лимит ниже. */
++  /** Рабочий редактор хранит строки в памяти и после потокового чтения XLSX. */
+   maxXlsxRows: 50_000,
+   maxXlsxColumns: 100,
+   maxXlsxBytes: 30 * 1024 * 1024,
+diff --git a/src/core/trading/planner.ts b/src/core/trading/planner.ts
+index be842d1..37d4981 100644
+--- a/src/core/trading/planner.ts
++++ b/src/core/trading/planner.ts
+@@ -57,6 +57,7 @@ type Item = {
+   stockCol: number;
+   stock: number;
+   reserve: number;
++  incoming: number;
+   minimum: number;
+   maximum: number | null;
+   pack: number | null;
+@@ -129,6 +130,7 @@ export function inventory(
+         stockCol: col("stock"),
+         stock,
+         reserve,
++        incoming: num("incoming"),
+         minimum,
+         maximum,
+         pack,
+@@ -393,6 +395,7 @@ export function analyze(
+   periodDays: number,
+   coverDays: number,
+   blankNumbers: "zero" | "reject",
++  scope: TradeAnalysis["scope"] = "network",
+ ): TradeAnalysis {
+   const items = inventory(tables, mapping, blankNumbers, true);
+   const anomalous = new Set(
+@@ -412,15 +415,21 @@ export function analyze(
+     { store: string; stock: number; sales: number | null }
+   >();
+   const products = new Map<string, TradeAnalysis["products"][number]>();
+-  const constraints = new Map<string, { reserve: number; minimum: number; maximum: number | null; packs: Set<number> }>();
++  const constraints = new Map<string, { reserve: number; incoming: number; minimum: number; maximum: number | null; packs: Set<number> }>();
++  const skuPacks = new Map<string, Set<number>>();
+   for (const i of items) {
+-    const limits = constraints.get(i.sku) ?? { reserve: 0, minimum: 0, maximum: 0, packs: new Set<number>() };
++    const key = scope === "store" ? JSON.stringify([i.sku, i.store]) : i.sku;
++    const limits = constraints.get(key) ?? { reserve: 0, incoming: 0, minimum: 0, maximum: 0, packs: new Set<number>() };
+     limits.reserve = add(limits.reserve, i.reserve);
++    limits.incoming = add(limits.incoming, i.incoming);
+     limits.minimum = add(limits.minimum, i.minimum);
+     limits.maximum = limits.maximum === null || i.maximum === null ? null : add(limits.maximum, i.maximum);
+     if (i.pack !== null) limits.packs.add(i.pack);
+-    if (limits.packs.size > 1 || i.reserve > i.stock) anomalous.add(i.sku);
+-    constraints.set(i.sku, limits);
++    const packs = skuPacks.get(i.sku) ?? new Set<number>();
++    if (i.pack !== null) packs.add(i.pack);
++    skuPacks.set(i.sku, packs);
++    if (packs.size > 1 || i.reserve > i.stock) anomalous.add(i.sku);
++    constraints.set(key, limits);
+     const store = stores.get(i.store) ?? {
+       store: i.store,
+       stock: 0,
+@@ -429,30 +438,35 @@ export function analyze(
+     store.stock = add(store.stock, i.stock);
+     if (store.sales !== null) store.sales = add(store.sales, i.sales ?? 0);
+     stores.set(i.store, store);
+-    const p = products.get(i.sku) ?? {
++    const p = products.get(key) ?? {
+       sku: i.sku,
+       name: i.name,
++      ...(scope === "store" ? { store: i.store } : {}),
+       stock: 0,
+       sales: mapping.sales ? 0 : null,
+       abc: null,
+       days: null,
+       demand: null,
+       purchase: null,
++      uncovered: null,
+     };
+     p.stock = add(p.stock, i.stock);
+     if (p.sales !== null) p.sales = add(p.sales, i.sales ?? 0);
+-    products.set(i.sku, p);
++    products.set(key, p);
+   }
+   const rows = [...products.values()].sort(
+-    (a, b) => (b.sales ?? 0) - (a.sales ?? 0) || a.sku.localeCompare(b.sku),
++    (a, b) => (b.sales ?? 0) - (a.sales ?? 0) || a.sku.localeCompare(b.sku) || (a.store ?? "").localeCompare(b.store ?? ""),
+   );
+   const total = rows.reduce((n, p) => add(n, Math.max(0, p.sales ?? 0)), 0);
+   let cumulative = 0;
+   for (const p of rows) {
+-    const limits = constraints.get(p.sku)!;
++    const limits = constraints.get(scope === "store" ? JSON.stringify([p.sku, p.store]) : p.sku)!;
+     const available = p.stock - limits.reserve;
++    const projected = add(available, limits.incoming);
+     p.reserve = limits.reserve / 1000;
+     p.available = available / 1000;
++    p.incoming = limits.incoming / 1000;
++    p.projectedAvailable = projected / 1000;
+     p.explanation = "Нет сопоставленных продаж: спрос и закупка не рассчитываются.";
+     if (p.sales !== null) {
+       p.explanation = "Прогноз не рассчитан: проверьте отрицательные значения, резервы и упаковки.";
+@@ -479,22 +493,25 @@ export function analyze(
+         p.demand = demand / 1000;
+         const target = Math.max(demand, limits.minimum);
+         const pack = limits.packs.values().next().value ?? 1;
+-        const need = BigInt(Math.max(0, target - available));
++        const need = BigInt(Math.max(0, add(target, -projected)));
+         let purchase = ((need + BigInt(pack) - 1n) / BigInt(pack)) * BigInt(pack);
++        let capped = false;
+         if (limits.maximum !== null) {
+-          const room = BigInt(Math.max(0, limits.maximum - p.stock));
++          const room = BigInt(Math.max(0, add(limits.maximum, -add(p.stock, limits.incoming))));
+           const cap = (room / BigInt(pack)) * BigInt(pack);
+-          if (purchase > cap) purchase = cap;
++          if (purchase > cap) { purchase = cap; capped = true; }
+         }
+         if (!Number.isSafeInteger(Number(purchase))) throw new Error("Закупка превышает точность");
+         p.purchase = Number(purchase) / 1000;
+-        p.explanation = `Продажи ${p.sales / 1000} / ${periodDays} × ${coverDays}; спрос ${p.demand}; остаток ${p.stock / 1000} − резерв ${p.reserve} = доступно ${p.available}; цель ${target / 1000}; упаковка ${pack / 1000}; закупка ${p.purchase}${limits.maximum === null ? "" : `; максимум остатка ${limits.maximum / 1000}`}.`;
++        p.uncovered = Number(need > purchase ? need - purchase : 0n) / 1000;
++        p.explanation = `Продажи ${p.sales / 1000} / ${periodDays} × ${coverDays}; спрос ${p.demand}; остаток ${p.stock / 1000} − резерв ${p.reserve} = доступно ${p.available}; поступления ${p.incoming}, ожидается доступно ${p.projectedAvailable}; цель ${target / 1000}; потребность ${Number(need) / 1000}; упаковка ${pack / 1000}; закупка ${p.purchase}${limits.maximum === null ? "" : `; максимум остатка ${limits.maximum / 1000}`}; непокрытый дефицит ${p.uncovered}${capped ? "; закупка ограничена максимумом с учётом поступлений и целой упаковки" : ""}.`;
+       }
+       p.sales /= 1000;
+     }
+     p.stock /= 1000;
+   }
+   return {
++    scope,
+     records: items.length,
+     stores: [...stores.values()].map((s) => ({
+       ...s,
+@@ -502,10 +519,13 @@ export function analyze(
+       sales: s.sales === null ? null : s.sales / 1000,
+     })),
+     products: rows,
+-    model: `Средние продажи за ${periodDays} дней × ${coverDays} дней покрытия; доступный запас = остаток − резерв. Закупка учитывает минимум, упаковку и максимум физического остатка при их сопоставлении. Без сезонности. ABC по неотрицательным итогам продаж (80/95%).`,
++    model: `${scope === "store" ? "Расчёт по каждому магазину; избыток другой точки не покрывает дефицит автоматически" : "Расчёт по сети; остатки выбранных точек объединены и не гарантируют наличие товара в нужном магазине"}. Средние продажи за ${periodDays} дней × ${coverDays} дней покрытия; доступный запас = остаток − резерв. Поступления добавляются к ожидаемому доступному запасу и занимают место в максимуме. Закупка учитывает минимум, упаковку и максимум физического остатка при их сопоставлении. Без сезонности. ABC по неотрицательным итогам ${scope === "store" ? "пар артикул/магазин" : "артикулов"} (80/95%).`,
+     warnings: [
+       ...tables.flatMap((t) => t.warnings),
+-      "Ожидаемые поступления не сопоставлены и не вычитаются из рекомендации. Перед заказом сверяйте незавершённые закупки.",
++      mapping.incoming
++        ? "Поступления заданы пользователем: включайте только подтверждённые количества в пределах дней покрытия, которые ещё не входят в текущий остаток. Даты и надёжность поставок не проверяются."
++        : "Ожидаемые поступления не сопоставлены и считаются нулём. Перед заказом сверяйте незавершённые закупки.",
++      ...(scope === "store" ? ["Расчёт по точкам не перераспределяет товары: перед закупкой проверьте возможность перемещения из других магазинов."] : []),
+       ...(anomalous.size > 0 ? ["Для конфликтных упаковок и резерва сверх остатка рекомендации не рассчитываются."] : []),
+       "Годовые итоги не содержат месячных наблюдений: XYZ, сезонность и месячная динамика не рассчитаны.",
+       "Прибыль, маржа и выручка требуют отдельного сопоставления денежных показателей и здесь не вычисляются.",
+diff --git a/src/core/trading/quality.ts b/src/core/trading/quality.ts
+index 5192980..d6cc74f 100644
+--- a/src/core/trading/quality.ts
++++ b/src/core/trading/quality.ts
+@@ -71,6 +71,7 @@ export function inspectTradeData(
+         "stock",
+         "sales",
+         "reserve",
++        "incoming",
+         "minimum",
+         "maximum",
+         "pack",
+diff --git a/src/renderer/TradeWorkspace.tsx b/src/renderer/TradeWorkspace.tsx
+index 03ccd1f..fed1472 100644
+--- a/src/renderer/TradeWorkspace.tsx
++++ b/src/renderer/TradeWorkspace.tsx
+@@ -26,6 +26,7 @@ const fields = [
+   "name",
+   "sales",
+   "reserve",
++  "incoming",
+   "minimum",
+   "maximum",
+   "pack",
+@@ -66,6 +67,8 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+   const generation = useRef(0);
+   const variantRows = useMemo(() => previousPlan && plan && previousPlan.revision === plan.revision ? compareTradePlans(previousPlan, plan) : [], [previousPlan, plan]);
+   const [analysis, setAnalysis] = useState<TradeAnalysis | null>(null);
++  const [analysisScope, setAnalysisScope] = useState<TradeAnalysis["scope"]>("network");
++  const [onlyPurchase, setOnlyPurchase] = useState(false);
+   const [tab, setTab] = useState<
+     "structure" | "quality" | "planning" | "analysis"
+   >("structure");
+@@ -219,11 +222,11 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+   const allVisible =
+     table?.columns.map((c, i) => ({ ...c, i })).filter((c) => !c.hidden) ?? [];
+   const visible = allVisible.slice(columnPage * 40, (columnPage + 1) * 40);
+-  const products = (analysis?.products ?? []).filter(
++  const products = useMemo(() => (analysis?.products ?? []).filter(
+     (p) =>
+-      !search ||
+-      matchesSearch(p.sku + " " + p.name, search),
+-  );
++      (!onlyPurchase || (p.purchase ?? 0) > 0 || (p.uncovered ?? 0) > 0) &&
++      (!search || matchesSearch(p.sku + " " + p.name + " " + (p.store ?? ""), search)),
++  ), [analysis, onlyPurchase, search]);
+   return (
+     <Modal
+       title={t("tradeTitle")}
+@@ -1131,22 +1134,37 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+                 <div className="trade-grid">
+                   {numeric("periodDays", "tradePeriod")}
+                   {numeric("coverDays", "tradeCover")}
++                  <Field label={t("tradeAnalysisScope")}>
++                    <select value={analysisScope} onChange={(e) => { setAnalysisScope(e.target.value as TradeAnalysis["scope"]); invalidate(); }}>
++                      <option value="network">{t("tradeScopeNetwork")}</option>
++                      <option value="store">{t("tradeScopeStore")}</option>
++                    </select>
++                  </Field>
+                 </div>
++                <p className="footnote">{t(analysisScope === "store" ? "tradeScopeStoreHint" : "tradeScopeNetworkHint")}</p>
++                <p className="footnote">{t("tradeIncomingHint")}</p>
++                <details>
++                  <summary>{t("tradeProcurementExample")}</summary>
++                  <pre>{"SKU;Store;Stock;Sales;Reserve;Pack;Incoming\n001;A;8;10;7;5;5"}</pre>
++                  <p>{t("tradeProcurementExampleHint")}</p>
++                </details>
+                 <button
+                   disabled={busy || !selected.length}
+                   onClick={() =>
+                     run(async () => {
++                      const captured = generation.current;
+                       setAnalysis(null);
+-                      setAnalysis(
+-                        await act<TradeAnalysis>("tradeAnalyze", {
++                      const result = await act<TradeAnalysis>("tradeAnalyze", {
+                           session: view.session,
+                           tables: selected,
+                           mapping,
+                           periodDays: rule.periodDays,
+                           coverDays: rule.coverDays,
++                          scope: analysisScope,
+                           blankNumbers: blank ? "zero" : "reject",
+-                        }),
+-                      );
++                        });
++                      if (captured !== generation.current) return;
++                      setAnalysis(result);
+                       setPage(0);
+                     })
+                   }
+@@ -1154,7 +1172,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+                   {t("tradeAnalyze")}
+                 </button>
+                 {analysis && (
+-                  <>
++                  <section data-testid="trade-analysis">
+                     <p>{analysis.model}</p>
+                     {analysis.warnings.map((w) => (
+                       <p key={w} className="notice">
+@@ -1169,7 +1187,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+                       format={(v) => v.toLocaleString()}
+                       label={t(mapping.sales ? "tradeSales" : "tradeStock")}
+                     />
+-                    <Field label={t("search")}>
++                    <Field label={t("tradeAnalysisSearch")}>
+                       <input
+                         type="search"
+                         value={search}
+@@ -1179,6 +1197,11 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+                         }}
+                       />
+                     </Field>
++                    <label className="inline-check">
++                      <input type="checkbox" checked={onlyPurchase} onChange={(e) => { setOnlyPurchase(e.target.checked); setPage(0); }} />
++                      {t("tradeOnlyPurchase")}
++                    </label>
++                    <p className="footnote">{t("tradeAnalysisExportHint")}</p>
+                     <div className="table-wrap">
+                       <table>
+                         <thead>
+@@ -1186,10 +1209,14 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+                             {[
+                               "tf_sku",
+                               "tf_name",
++                              "tf_store",
+                               "tradeStock",
+                               "tradeSales",
+                               "ABC",
+                               "tradePurchase",
++                              "tf_incoming",
++                              "tradeProjectedAvailable",
++                              "tradeUncovered",
+                               "tradeCalculation",
+                             ].map((k) => (
+                               <th key={k}>{k === "ABC" ? k : t(k as Key)}</th>
+@@ -1200,19 +1227,29 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+                           {products
+                             .slice(page * 100, (page + 1) * 100)
+                             .map((p) => (
+-                              <tr key={p.sku}>
++                              <tr key={JSON.stringify([p.sku, p.store])}>
+                                 <td>{p.sku}</td>
+                                 <td>{p.name}</td>
++                                <td>{p.store ?? t("tradeScopeNetwork")}</td>
+                                 <td>{p.stock}</td>
+                                 <td>{p.sales ?? "—"}</td>
+                                 <td>{p.abc ?? "—"}</td>
+                                 <td>{p.purchase ?? "—"}</td>
+-                                <td>{p.explanation ?? "—"}</td>
++                                <td>{p.incoming ?? 0}</td>
++                                <td>{p.projectedAvailable ?? "—"}</td>
++                                <td>{p.uncovered ?? "—"}</td>
++                                <td>
++                                  <details>
++                                    <summary>{t("tradeCalculation")}</summary>
++                                    <p>{p.explanation ?? "—"}</p>
++                                  </details>
++                                </td>
+                               </tr>
+                             ))}
+                         </tbody>
+                       </table>
+                     </div>
++                    {!products.length && <p role="status">{t("tradeNoAnalysisRows")}</p>}
+                     <div className="pagination">
+                       <button
+                         disabled={!page}
+@@ -1237,7 +1274,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+                     >
+                       {t("tradeAnalysisExport")}
+                     </button>
+-                  </>
++                  </section>
+                 )}
+               </>
+             )}
+diff --git a/src/renderer/locales/trading.ts b/src/renderer/locales/trading.ts
+index 32a58a4..8743ae7 100644
+--- a/src/renderer/locales/trading.ts
++++ b/src/renderer/locales/trading.ts
+@@ -1,5 +1,20 @@
+ export const trading = {
+   ru: {
++    tf_incoming: "Ожидаемые поступления",
++    tradeIncomingHint: "Сопоставьте только подтверждённые поступления в пределах дней покрытия, ещё не включённые в текущий остаток. Без сопоставления поступления считаются нулём. Они не доступны для перемещений до фактической приёмки.",
++    tradeAnalysisScope: "Режим расчёта закупки",
++    tradeScopeNetwork: "По всей выбранной сети",
++    tradeScopeStore: "По каждому магазину",
++    tradeScopeNetworkHint: "Объединяет остатки выбранных точек по артикулу. Общий запас сети не гарантирует наличие товара в нужном магазине.",
++    tradeScopeStoreHint: "Считает потребность каждой точки отдельно. Перед заказом проверьте возможные перемещения: избыток другого магазина здесь не вычитается.",
++    tradeProjectedAvailable: "Ожидается доступно",
++    tradeUncovered: "Непокрытый дефицит",
++    tradeOnlyPurchase: "Только к закупке или с дефицитом",
++    tradeAnalysisSearch: "Поиск по SKU, названию или магазину",
++    tradeAnalysisExportHint: "Экспорт содержит весь расчёт независимо от поиска и фильтра, а также отдельные листы «К закупке» и «Дефицит».",
++    tradeNoAnalysisRows: "По выбранному фильтру строк нет.",
++    tradeProcurementExample: "Пример CSV для расчёта закупки",
++    tradeProcurementExampleHint: "Скопируйте текст в UTF-8 CSV; SKU 001 задайте как текст. Период и покрытие — по 10 дней: доступно 1, с поступлениями 6, закупка 5, дефицит 0. При максимуме 12 закупка 0, дефицит 4.",
+     compareMapRemove: "Удалить сопоставление",
+     compareMapColumns: "Сопоставление столбцов двух листов",
+     compareLeftColumn: "Столбец первого листа",
+@@ -154,6 +169,21 @@ export const trading = {
+     c_unique: "Уникальное значение",
+   },
+   uk: {
++    tf_incoming: "Очікувані надходження",
++    tradeIncomingHint: "Зіставте лише підтверджені надходження в межах днів покриття, ще не включені до поточного залишку. Без зіставлення надходження дорівнюють нулю. Вони недоступні для переміщень до фактичного приймання.",
++    tradeAnalysisScope: "Режим розрахунку закупівлі",
++    tradeScopeNetwork: "За всією вибраною мережею",
++    tradeScopeStore: "За кожним магазином",
++    tradeScopeNetworkHint: "Об'єднує залишки вибраних точок за артикулом. Загальний запас мережі не гарантує наявності товару в потрібному магазині.",
++    tradeScopeStoreHint: "Рахує потребу кожної точки окремо. Перед замовленням перевірте можливі переміщення: надлишок іншого магазину тут не віднімається.",
++    tradeProjectedAvailable: "Очікується доступно",
++    tradeUncovered: "Непокритий дефіцит",
++    tradeOnlyPurchase: "Лише до закупівлі або з дефіцитом",
++    tradeAnalysisSearch: "Пошук за SKU, назвою або магазином",
++    tradeAnalysisExportHint: "Експорт містить увесь розрахунок незалежно від пошуку й фільтра, а також окремі аркуші «К закупке» і «Дефицит».",
++    tradeNoAnalysisRows: "За вибраним фільтром рядків немає.",
++    tradeProcurementExample: "Приклад CSV для розрахунку закупівлі",
++    tradeProcurementExampleHint: "Скопіюйте текст в UTF-8 CSV; SKU 001 задайте як текст. Період і покриття — по 10 днів: доступно 1, з надходженнями 6, закупівля 5, дефіцит 0. За максимуму 12 закупівля 0, дефіцит 4.",
+     compareMapRemove: "Видалити зіставлення",
+     compareMapColumns: "Зіставлення стовпців двох аркушів",
+     compareLeftColumn: "Стовпець першого аркуша",
+@@ -308,6 +338,21 @@ export const trading = {
+     c_unique: "Унікальне значення",
+   },
+   en: {
++    tf_incoming: "Expected receipts",
++    tradeIncomingHint: "Map only confirmed receipts within the coverage days that are not included in current stock yet. Unmapped receipts are treated as zero. They cannot be transferred before actual receipt.",
++    tradeAnalysisScope: "Purchase calculation scope",
++    tradeScopeNetwork: "Entire selected network",
++    tradeScopeStore: "Each store separately",
++    tradeScopeNetworkHint: "Pools stock by SKU across selected stores. Network totals do not guarantee availability at a particular store.",
++    tradeScopeStoreHint: "Calculates each store independently. Check possible transfers before ordering: surplus in another store is not deducted here.",
++    tradeProjectedAvailable: "Projected available stock",
++    tradeUncovered: "Uncovered shortage",
++    tradeOnlyPurchase: "Only purchases or shortages",
++    tradeAnalysisSearch: "Search by SKU, name or store",
++    tradeAnalysisExportHint: "Exports the complete calculation regardless of search or filters, with separate purchase and shortage worksheets.",
++    tradeNoAnalysisRows: "No rows match the selected filter.",
++    tradeProcurementExample: "CSV example for purchase planning",
++    tradeProcurementExampleHint: "Copy into a UTF-8 CSV; keep SKU 001 as text. Use 10 sales days and 10 coverage days: available 1, projected 6, purchase 5, shortage 0. With maximum 12: purchase 0, shortage 4.",
+     compareMapRemove: "Remove column mapping",
+     compareMapColumns: "Map columns between sheets",
+     compareLeftColumn: "Column in the first sheet",
+diff --git a/src/shared/error-catalog.ts b/src/shared/error-catalog.ts
+index 1d7e559..2423b42 100644
+--- a/src/shared/error-catalog.ts
++++ b/src/shared/error-catalog.ts
+@@ -294,7 +294,7 @@ export const ERROR_CATALOG: readonly (readonly [ru: string, uk: string, en: stri
+   ["Файл пуст", "Файл порожній", "The file is empty"],
+   ["В файле нет таблицы с данными", "У файлі немає таблиці з даними", "The file contains no data table"],
+   ["Запись ODS: лимит {0} строк; выберите потоковый XLSX или CSV", "Запис ODS: ліміт {0} рядків; виберіть потоковий XLSX або CSV", "ODS output: {0} row limit; choose streaming XLSX or CSV"],
+-  ["Неподдерживаемый формат файла: {0}. Поддерживаются: XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL.", "Непідтримуваний формат файлу: {0}. Підтримуються: XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL.", "Unsupported file format: {0}. Supported: XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL."],
++  ["Неподдерживаемый формат файла: {0}. Поддерживаются: XLSX, XLSM, XLS, XLSB, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL.", "Непідтримуваний формат файлу: {0}. Підтримуються: XLSX, XLSM, XLS, XLSB, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL.", "Unsupported file format: {0}. Supported: XLSX, XLSM, XLS, XLSB, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL."],
+   ["Запись в ODS/XLSM не поддерживается: выберите XLSX или CSV.", "Запис у ODS/XLSM не підтримується: виберіть XLSX або CSV.", "Writing ODS/XLSM is not supported: choose XLSX or CSV."],
+   ["Запись в формат {0} не поддерживается.", "Запис у формат {0} не підтримується.", "Writing the {0} format is not supported."],
+   ["Максимальный размер HTML — 100 МБ", "Максимальний розмір HTML — 100 МБ", "The maximum HTML size is 100 MB"],
+diff --git a/src/shared/trade-mapping.ts b/src/shared/trade-mapping.ts
+index 7aca55c..55e786c 100644
+--- a/src/shared/trade-mapping.ts
++++ b/src/shared/trade-mapping.ts
+@@ -22,6 +22,7 @@ const aliases: Partial<Record<keyof TradeMapping, string[]>> = {
+     "звіт про роздрібні продажі",
+   ],
+   reserve: ["резерв", "reserved", "reserve"],
++  incoming: ["ожидается", "ожидаемые поступления", "очікується", "очікувані надходження", "incoming", "expected receipts"],
+   minimum: [
+     "минимум",
+     "мінімум",
+diff --git a/src/shared/trading.ts b/src/shared/trading.ts
+index 0a4cee5..9727f4b 100644
+--- a/src/shared/trading.ts
++++ b/src/shared/trading.ts
+@@ -54,6 +54,7 @@ export const tradeMappingSchema = z.object({
+   name: column.optional(),
+   sales: column.optional(),
+   reserve: column.optional(),
++  incoming: column.optional(),
+   minimum: column.optional(),
+   maximum: column.optional(),
+   pack: column.optional(),
+@@ -134,11 +135,13 @@ export type TradePlan = {
+   warnings: string[];
+ };
+ export type TradeAnalysis = {
++  scope: "network" | "store";
+   records: number;
+   stores: { store: string; stock: number; sales: number | null }[];
+   products: {
+     sku: string;
+     name: string;
++    store?: string;
+     stock: number;
+     sales: number | null;
+     abc: string | null;
+@@ -147,6 +150,9 @@ export type TradeAnalysis = {
+     purchase: number | null;
+     reserve?: number;
+     available?: number;
++    incoming?: number;
++    projectedAvailable?: number;
++    uncovered?: number | null;
+     explanation?: string;
+   }[];
+   warnings: string[];
+@@ -227,6 +233,7 @@ export const tradingActions = {
+     mapping: tradeMappingSchema,
+     periodDays: z.number().int().min(1).max(3660),
+     coverDays: z.number().int().min(1).max(3660),
++    scope: z.enum(["network", "store"]).default("network"),
+     blankNumbers: z.enum(["reject", "zero"]).default("reject"),
+   }),
+   tradeQuality: z.object({
+diff --git a/test/trade-procurement.test.ts b/test/trade-procurement.test.ts
+new file mode 100644
+index 0000000..63fede0
+--- /dev/null
++++ b/test/trade-procurement.test.ts
+@@ -0,0 +1,149 @@
++import { afterEach, describe, expect, it } from "vitest";
++import fs from "node:fs";
++import os from "node:os";
++import path from "node:path";
++import { randomUUID } from "node:crypto";
++import ExcelJS from "exceljs";
++import { analyze, simulate } from "../src/core/trading/planner";
++import { inspectTradeData } from "../src/core/trading/quality";
++import { suggestTradeMapping } from "../src/shared/trade-mapping";
++import { tradeRecipeSchema, tradingActions, type TradeTable, type TradeView, type TradeAnalysis } from "../src/shared/trading";
++import { Service } from "../src/core/service";
++import { detectFormat } from "../src/core/table/formats";
++
++const headers = ["SKU", "Store", "Stock", "Sales", "Reserve", "Pack", "Incoming", "Maximum"];
++const mapping = { sku: "SKU", store: "Store", stock: "Stock", sales: "Sales", reserve: "Reserve", pack: "Pack", incoming: "Incoming", maximum: "Maximum" };
++function table(rows: TradeTable["rows"]): TradeTable {
++  return { id: randomUUID(), file: "synthetic.xlsx", sheet: "Data", headers, rows, rowNumbers: rows.map((_, i) => i + 2), formulaCells: [], warnings: [] };
++}
++const forecast = (rows: TradeTable["rows"], scope: TradeAnalysis["scope"] = "network") => analyze([table(rows)], mapping, 10, 10, "reject", scope);
++
++it("unsupported-format guidance lists the existing XLS and XLSB readers", () => {
++  expect(detectFormat("old.xls")).toBe("xls");
++  expect(detectFormat("old.xlsb")).toBe("xlsb");
++  expect(() => detectFormat("unsupported.pdf")).toThrow("XLS, XLSB");
++});
++
++it("deducts expected receipts once, rounds to a pack and retains current stock coverage", () => {
++  const p = forecast([["001", "A", 8, 10, 7, 5, 5, 100]]).products[0];
++  expect(p).toMatchObject({ sku: "001", stock: 8, reserve: 7, available: 1, incoming: 5, projectedAvailable: 6, demand: 10, purchase: 5, uncovered: 0, days: 1 });
++  expect(p.explanation).toContain("потребность 4");
++});
++
++it("expected receipts occupy physical maximum space and exposes the remaining shortage", () => {
++  const p = forecast([["001", "A", 8, 10, 7, 5, 5, 12]]).products[0];
++  expect(p).toMatchObject({ purchase: 0, uncovered: 4 });
++  expect(p.explanation).toContain("ограничена максимумом");
++  expect(forecast([["001", "A", 0, 10, 0, 5, 0, 7]]).products[0]).toMatchObject({ purchase: 5, uncovered: 5 });
++});
++
++it("distinguishes a pooled network from independent stores without moving stock", () => {
++  const source = table([["001", "A", 20, 0, 0, 1, 0, 100], ["001", "B", 0, 10, 0, 1, 0, 100]]);
++  const before = structuredClone(source);
++  const network = analyze([source], mapping, 10, 10, "reject");
++  expect(network.scope).toBe("network");
++  expect(network.products).toHaveLength(1);
++  expect(network.products[0].purchase).toBe(0);
++  const local = analyze([source], mapping, 10, 10, "reject", "store");
++  expect(local.products.find((p) => p.store === "B")).toMatchObject({ sku: "001", stock: 0, purchase: 10 });
++  expect(local.products.find((p) => p.store === "A")!.purchase).toBe(0);
++  expect(source).toEqual(before);
++});
++
++it("receipts stay at their store, including store names that could collide in string keys", () => {
++  const result = forecast([["a/b", "c", 0, 10, 0, 1, 10, 100], ["a", "b/c", 0, 10, 0, 1, 0, 100]], "store");
++  expect(result.products).toHaveLength(2);
++  expect(result.products.find((p) => p.sku === "a")!.purchase).toBe(10);
++  expect(result.products.find((p) => p.sku === "a/b")!.purchase).toBe(0);
++});
++
++it("does not turn a future receipt into transferable current stock", () => {
++  const source = table([["001", "A", 0, 0, 0, 1, 100, 100], ["001", "B", 0, 10, 0, 1, 0, 100]]);
++  const recipe = tradeRecipeSchema.parse({ version: 1, mapping, rules: [{ name: "move", sources: ["A"], targets: ["B"], targetStock: 10 }] });
++  expect(simulate([source], recipe, 0).plan).toMatchObject({ quantity: 0, lines: [], before: 0, after: 0 });
++});
++
++it("old v1 recipes and unmapped receipts retain their prior calculation", () => {
++  const { incoming: ignored, ...oldMapping } = mapping;
++  void ignored;
++  const recipe = tradeRecipeSchema.parse({ version: 1, mapping: oldMapping, rules: [{ name: "legacy" }] });
++  const result = analyze([table([["001", "A", 8, 10, 7, 5, null, 100]])], recipe.mapping, 10, 10, "reject");
++  expect(result.products[0]).toMatchObject({ incoming: 0, purchase: 10, uncovered: 0 });
++  expect(result.warnings.join(" ")).toContain("не сопоставлены");
++  expect(tradingActions.tradeAnalyze.parse({ session: randomUUID(), tables: [randomUUID()], mapping: oldMapping, periodDays: 10, coverDays: 10 }).scope).toBe("network");
++});
++
++describe("incoming quantities are validated, never silently replaced", () => {
++  it.each([null, "", " ", "bad", "=SUM(A1)", -1, 0.0001, true])("rejects %s in analysis and reports the original source row", (value) => {
++    const source = table([["001", "A", 8, 10, 0, 1, value, 100]]);
++    expect(() => analyze([source], mapping, 10, 10, "reject")).toThrow();
++    const quality = inspectTradeData([source], mapping, "reject");
++    expect(quality.issues).toEqual(expect.arrayContaining([expect.objectContaining({ row: 2, field: "Incoming", value })]));
++  });
++  it("uses zero for mapped empty cells only under the explicit blank-as-zero policy", () => {
++    expect(analyze([table([["001", "A", 8, 10, 0, 1, null, 100]])], mapping, 10, 10, "zero").products[0].purchase).toBe(2);
++    expect(() => analyze([table([["001", "A", 8, 10, 0, 1, " ", 100]])], mapping, 10, 10, "zero")).toThrow();
++  });
++});
++
++it("keeps fractional quantities exact at a thousandth and does not buy below the mapped minimum", () => {
++  const source = table([["001", "A", 0.1, 0.3, 0, 0.1, 0.1, 1]]);
++  expect(analyze([source], mapping, 10, 10, "reject").products[0]).toMatchObject({ projectedAvailable: 0.2, purchase: 0.1, uncovered: 0 });
++  source.headers = [...headers, "Min"];
++  source.rows[0].push(0.5);
++  expect(analyze([source], { ...mapping, minimum: "Min" }, 10, 10, "reject").products[0].purchase).toBe(0.3);
++});
++
++it("missing sales is not a zero recommendation and anomalies stay blocked in both scopes", () => {
++  const { sales: ignored, ...withoutSales } = mapping;
++  void ignored;
++  for (const scope of ["network", "store"] as const) {
++    const source = table([["001", "A", 8, 0, 0, 1, 0, 100]]);
++    expect(analyze([source], withoutSales, 10, 10, "reject", scope).products[0]).toMatchObject({ purchase: null, uncovered: null });
++    expect(analyze([source], mapping, 10, 10, "reject", scope).products[0].purchase).toBe(0);
++    expect(forecast([["001", "A", 8, 10, 9, 1, 0, 100]], scope).products[0].purchase).toBeNull();
++    expect(forecast([["001", "A", 8, 10, 0, 1, 0, 100], ["001", "B", 8, 10, 0, 2, 0, 100]], scope).products.every((p) => p.purchase === null)).toBe(true);
++  }
++  expect(() => forecast([["001", "A", 0, 10, 0, 1, 0, 100], ["001", "A", 0, 10, 0, 1, 0, 100]])).toThrow("Повторный");
++});
++
++it("suggests only unambiguous receipt headers", () => {
++  expect(suggestTradeMapping(["Incoming"]).incoming).toBe("Incoming");
++  expect(suggestTradeMapping(["Очікується"]).incoming).toBe("Очікується");
++  expect(suggestTradeMapping(["Incoming", "Ожидается"]).incoming).toBeUndefined();
++});
++
++const dirs: string[] = [], services: Service[] = [];
++afterEach(() => {
++  for (const svc of services.splice(0)) { svc.workflow.dispose(); svc.db.close(); }
++  for (const dir of dirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
++});
++it("exports full numeric store calculations, purchases and shortages; source and ledger remain intact", async () => {
++  const root = fs.mkdtempSync(path.join(os.tmpdir(), "sf-procurement-")); dirs.push(root);
++  const source = path.join(root, "source.xlsx"), output = path.join(root, "analysis.xlsx");
++  const book = new ExcelJS.Workbook();
++  book.addWorksheet("Data").addRows([headers, ["001", "A", 8, 10, 7, 5, 5, 12], ["001", "B", 0, 10, 0, 5, 0, 100], ["002", "B", 8, 0, 9, 1, 0, 100]]);
++  await book.xlsx.writeFile(source);
++  const before = fs.readFileSync(source), svc = new Service(path.join(root, "data")); services.push(svc);
++  const view = await svc.execute("tradeOpen", {}, undefined, undefined, [source]) as TradeView;
++  const args = { session: view.session, tables: [view.tables[0].id], mapping, periodDays: 10, coverDays: 10, scope: "store" };
++  await svc.execute("tradeAnalyze", args);
++  await svc.execute("tradeExport", { session: view.session, kind: "analysis" }, output);
++  const report = new ExcelJS.Workbook(); await report.xlsx.readFile(output);
++  expect(report.worksheets.map((s) => s.name)).toEqual(["Товары", "Магазины", "Методика", "К закупке", "Дефицит"]);
++  const purchase = report.getWorksheet("К закупке")!, shortage = report.getWorksheet("Дефицит")!;
++  expect(purchase.rowCount).toBe(2);
++  expect(purchase.getRow(2).getCell(1).value).toBe("001");
++  expect(purchase.getRow(2).getCell(8).value).toBe(10);
++  expect(purchase.getRow(2).getCell(12).value).toBe("B");
++  expect(shortage.getRow(2).getCell(8).value).toBe(0);
++  expect(shortage.getRow(2).getCell(13).value).toBe(5);
++  expect(shortage.getRow(2).getCell(14).value).toBe(6);
++  expect(shortage.getRow(2).getCell(15).value).toBe(4);
++  expect(report.getWorksheet("Товары")!.getRow(4).getCell(8).value).toBeNull();
++  expect(svc.db.one<{ n: number }>("SELECT count(*) AS n FROM documents")!.n).toBe(0);
++  expect(fs.readFileSync(source)).toEqual(before);
++  await svc.execute("tradeColumn", { session: view.session, table: view.tables[0].id, operation: "rename", column: "Incoming", name: "Expected" });
++  await expect(svc.execute("tradeExport", { session: view.session, kind: "analysis" }, output)).rejects.toThrow("Сначала рассчитайте");
++  await expect(svc.execute("tradeAnalyze", { ...args, scope: "unknown" })).rejects.toThrow();
++});
+diff --git a/test/ui/connections.spec.ts b/test/ui/connections.spec.ts
+index ea14c31..0ffbb9c 100644
+--- a/test/ui/connections.spec.ts
++++ b/test/ui/connections.spec.ts
+@@ -128,11 +128,27 @@ test("connections: GUI config, Windows secret vault, REST download/upload and sa
+       .getByRole("dialog", { name: "Подтверждение" })
+       .getByRole("button", { name: "Подтверждение", exact: true })
+       .click();
+-    await expect.poll(() => fs.readFileSync(output, "utf8")).toContain("Чай");
++    // Wait for the complete UI operation, including transfer history and reload, before reading its output.
++    await expect(panel.getByRole("button", { name: "Синхронизировать сейчас", exact: true })).toBeEnabled();
++    await expect(panel.getByRole("alert")).toHaveCount(0);
++    expect(fs.readFileSync(output, "utf8")).toContain("Чай");
+     const info = await page.evaluate(() =>
+       window.storeflow.call("connectionList", {}),
+     );
+     expect(JSON.stringify(info)).not.toContain("private-ui-token");
++  } catch (error) {
++    // Preserve the actual UI/transfer state before the synthetic data directory is removed.
++    try {
++      const page = await app.firstWindow();
++      const profiles = path.join(data, "sync-profiles.json");
++      fs.writeFileSync(test.info().outputPath("connection-failure.json"), JSON.stringify({
++        alerts: await page.getByRole("alert").allTextContents(),
++        status: await page.getByRole("status").allTextContents(),
++        profiles: fs.existsSync(profiles) ? JSON.parse(fs.readFileSync(profiles, "utf8")) : null,
++        requests: received.map((r) => ({ authenticated: Boolean(r.authorization), body: r.body })),
++      }, null, 2));
++    } catch { /* Diagnostics must not replace the original assertion. */ }
++    throw error;
+   } finally {
+     await app.close();
+     server.closeAllConnections();
+diff --git a/test/ui/trading.spec.ts b/test/ui/trading.spec.ts
+index 8a1d108..99622c2 100644
+--- a/test/ui/trading.spec.ts
++++ b/test/ui/trading.spec.ts
+@@ -360,3 +360,95 @@ test("the recipe shortcut opens conflicts instead of calculating an invalid plan
+   await expect(modal.getByTestId("trade-quality")).toContainText("Отрицательное значение: 1");
+   await expect(modal.getByTestId("trade-plan")).toHaveCount(0);
+ });
++
++test("store purchase scope reveals a local shortage and exports all rows despite the window filter", async () => {
++  const source = path.join(root, "store-purchases.xlsx"), output = path.join(root, "store-purchases-report.xlsx");
++  const book = new ExcelJS.Workbook();
++  book.addWorksheet("Data").addRows([
++    ["SKU", "Store", "Stock", "Sales", "Reserve", "Pack", "Incoming"],
++    ["001", "A", 20, 0, 0, 1, 0], ["001", "B", 0, 10, 0, 1, 0], ["002", "C", 8, 0, 9, 1, 0],
++  ]);
++  await book.xlsx.writeFile(source); const before = fs.readFileSync(source);
++  await dialogs(source, output); const modal = await open();
++  await modal.getByRole("tab", { name: "Анализ запасов и продаж", exact: true }).click();
++  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("10");
++  await modal.getByLabel("Дней покрытия", { exact: true }).fill("10");
++  await modal.getByRole("button", { name: "Рассчитать аналитику", exact: true }).click();
++  await expect(modal.getByTestId("trade-analysis")).toContainText("Расчёт по сети");
++  await modal.getByLabel("Только к закупке или с дефицитом", { exact: true }).check();
++  await expect(modal.getByTestId("trade-analysis").locator("tbody tr")).toHaveCount(0);
++  await expect(modal).toContainText("По выбранному фильтру строк нет");
++  await modal.getByLabel("Режим расчёта закупки", { exact: true }).selectOption("store");
++  await expect(modal.getByTestId("trade-analysis")).toHaveCount(0);
++  await modal.getByRole("button", { name: "Рассчитать аналитику", exact: true }).click();
++  const report = modal.getByTestId("trade-analysis");
++  await expect(report.locator("tbody tr")).toHaveCount(1);
++  await expect(report.locator("tbody tr")).toContainText("закупка 10");
++  await report.getByRole("searchbox").fill("B");
++  await expect(report.locator("tbody tr")).toHaveCount(1);
++  await report.getByRole("button", { name: "Экспорт аналитики", exact: true }).click();
++  await expect.poll(() => fs.existsSync(output)).toBe(true);
++  const result = new ExcelJS.Workbook(); await result.xlsx.readFile(output);
++  expect(result.getWorksheet("Товары")!.rowCount).toBe(4);
++  expect(result.getWorksheet("К закупке")!.getCell("H2").value).toBe(10);
++  expect(result.getWorksheet("К закупке")!.getCell("L2").value).toBe("B");
++  expect(result.getWorksheet("Товары")!.getCell("H4").value).toBeNull();
++  expect(fs.readFileSync(source)).toEqual(before);
++  if (process.env.STOREFLOW_STAGE_SCREENSHOTS) await page.screenshot({ path: path.join(process.env.STOREFLOW_STAGE_SCREENSHOTS, "store-purchase-analysis.png"), fullPage: true });
++});
++
++test("manual receipt mapping shows maximum-constrained shortage and numeric report fields", async () => {
++  const source = path.join(root, "incoming.xlsx"), output = path.join(root, "shortage.xlsx");
++  const book = new ExcelJS.Workbook();
++  book.addWorksheet("Data").addRows([["SKU", "Store", "Stock", "Sales", "Reserve", "Pack", "Delivery", "Maximum"], ["001", "A", 8, 10, 7, 5, 5, 12]]);
++  await book.xlsx.writeFile(source); const before = fs.readFileSync(source);
++  await dialogs(source, output); const modal = await open();
++  await modal.getByRole("tab", { name: "Анализ запасов и продаж", exact: true }).click();
++  await modal.getByLabel("Ожидаемые поступления", { exact: true }).selectOption("Delivery");
++  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("10");
++  await modal.getByLabel("Дней покрытия", { exact: true }).fill("10");
++  await modal.getByRole("button", { name: "Рассчитать аналитику", exact: true }).click();
++  const report = modal.getByTestId("trade-analysis");
++  await expect(report).toContainText("поступления 5, ожидается доступно 6");
++  await expect(report).toContainText("непокрытый дефицит 4");
++  await expect(report).toContainText("закупка ограничена максимумом");
++  const row = report.locator("tbody tr");
++  expect((await row.boundingBox())!.height).toBeLessThan(200);
++  await row.getByText("Расчёт рекомендации", { exact: true }).click();
++  await expect(row.getByText(/поступления 5, ожидается доступно 6/)).toBeVisible();
++  await report.getByLabel("Только к закупке или с дефицитом", { exact: true }).check();
++  await expect(report.locator("tbody tr")).toHaveCount(1);
++  await report.getByRole("button", { name: "Экспорт аналитики", exact: true }).click();
++  await expect.poll(() => fs.existsSync(output)).toBe(true);
++  const result = new ExcelJS.Workbook(); await result.xlsx.readFile(output);
++  expect(result.getWorksheet("К закупке")!.rowCount).toBe(1);
++  expect(result.getWorksheet("Дефицит")!.getCell("O2").value).toBe(4);
++  expect(fs.readFileSync(source)).toEqual(before);
++  await row.getByText("Расчёт рекомендации", { exact: true }).click();
++  await page.setViewportSize({ width: 1024, height: 768 });
++  const exportButton = report.getByRole("button", { name: "Экспорт аналитики", exact: true });
++  await exportButton.scrollIntoViewIfNeeded();
++  await expect(exportButton).toBeInViewport();
++  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
++  if (process.env.STOREFLOW_STAGE_SCREENSHOTS) await page.screenshot({ path: path.join(process.env.STOREFLOW_STAGE_SCREENSHOTS, "incoming-shortage.png"), fullPage: true });
++});
++
++test("invalid incoming values are diagnosed at their source row and cannot produce an analysis", async () => {
++  const source = path.join(root, "bad-incoming.xlsx"), output = path.join(root, "quality-incoming.xlsx");
++  const book = new ExcelJS.Workbook();
++  book.addWorksheet("Data").addRows([["SKU", "Store", "Stock", "Sales", "Incoming"], ["001", "A", 1, 10, -2]]);
++  await book.xlsx.writeFile(source); await dialogs(source, output); const modal = await open();
++  await modal.getByRole("tab", { name: "Проверка данных", exact: true }).click();
++  await modal.getByRole("button", { name: "Проверить данные", exact: true }).click();
++  await expect(modal.getByTestId("trade-quality")).toContainText("Отрицательное значение: 1");
++  await expect(modal.getByTestId("trade-quality")).toContainText("Incoming");
++  await modal.getByRole("button", { name: "Экспорт отчёта о проверке", exact: true }).click();
++  await expect.poll(() => fs.existsSync(output)).toBe(true);
++  const result = new ExcelJS.Workbook(); await result.xlsx.readFile(output);
++  expect(result.worksheets[0].getCell("C2").value).toBe(2);
++  expect(result.worksheets[0].getCell("G2").value).toBe(-2);
++  await modal.getByRole("tab", { name: "Анализ запасов и продаж", exact: true }).click();
++  await modal.getByRole("button", { name: "Рассчитать аналитику", exact: true }).click();
++  await expect(modal.getByTestId("trade-analysis")).toHaveCount(0);
++  await expect(modal.getByRole("alert")).toBeVisible();
++});

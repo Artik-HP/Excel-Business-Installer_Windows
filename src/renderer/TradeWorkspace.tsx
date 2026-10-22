@@ -26,6 +26,7 @@ const fields = [
   "name",
   "sales",
   "reserve",
+  "incoming",
   "minimum",
   "maximum",
   "pack",
@@ -66,6 +67,8 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   const generation = useRef(0);
   const variantRows = useMemo(() => previousPlan && plan && previousPlan.revision === plan.revision ? compareTradePlans(previousPlan, plan) : [], [previousPlan, plan]);
   const [analysis, setAnalysis] = useState<TradeAnalysis | null>(null);
+  const [analysisScope, setAnalysisScope] = useState<TradeAnalysis["scope"]>("network");
+  const [onlyPurchase, setOnlyPurchase] = useState(false);
   const [tab, setTab] = useState<
     "structure" | "quality" | "planning" | "analysis"
   >("structure");
@@ -219,11 +222,11 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   const allVisible =
     table?.columns.map((c, i) => ({ ...c, i })).filter((c) => !c.hidden) ?? [];
   const visible = allVisible.slice(columnPage * 40, (columnPage + 1) * 40);
-  const products = (analysis?.products ?? []).filter(
+  const products = useMemo(() => (analysis?.products ?? []).filter(
     (p) =>
-      !search ||
-      matchesSearch(p.sku + " " + p.name, search),
-  );
+      (!onlyPurchase || (p.purchase ?? 0) > 0 || (p.uncovered ?? 0) > 0) &&
+      (!search || matchesSearch(p.sku + " " + p.name + " " + (p.store ?? ""), search)),
+  ), [analysis, onlyPurchase, search]);
   return (
     <Modal
       title={t("tradeTitle")}
@@ -1131,22 +1134,37 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                 <div className="trade-grid">
                   {numeric("periodDays", "tradePeriod")}
                   {numeric("coverDays", "tradeCover")}
+                  <Field label={t("tradeAnalysisScope")}>
+                    <select value={analysisScope} onChange={(e) => { setAnalysisScope(e.target.value as TradeAnalysis["scope"]); invalidate(); }}>
+                      <option value="network">{t("tradeScopeNetwork")}</option>
+                      <option value="store">{t("tradeScopeStore")}</option>
+                    </select>
+                  </Field>
                 </div>
+                <p className="footnote">{t(analysisScope === "store" ? "tradeScopeStoreHint" : "tradeScopeNetworkHint")}</p>
+                <p className="footnote">{t("tradeIncomingHint")}</p>
+                <details>
+                  <summary>{t("tradeProcurementExample")}</summary>
+                  <pre>{"SKU;Store;Stock;Sales;Reserve;Pack;Incoming\n001;A;8;10;7;5;5"}</pre>
+                  <p>{t("tradeProcurementExampleHint")}</p>
+                </details>
                 <button
                   disabled={busy || !selected.length}
                   onClick={() =>
                     run(async () => {
+                      const captured = generation.current;
                       setAnalysis(null);
-                      setAnalysis(
-                        await act<TradeAnalysis>("tradeAnalyze", {
+                      const result = await act<TradeAnalysis>("tradeAnalyze", {
                           session: view.session,
                           tables: selected,
                           mapping,
                           periodDays: rule.periodDays,
                           coverDays: rule.coverDays,
+                          scope: analysisScope,
                           blankNumbers: blank ? "zero" : "reject",
-                        }),
-                      );
+                        });
+                      if (captured !== generation.current) return;
+                      setAnalysis(result);
                       setPage(0);
                     })
                   }
@@ -1154,7 +1172,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   {t("tradeAnalyze")}
                 </button>
                 {analysis && (
-                  <>
+                  <section data-testid="trade-analysis">
                     <p>{analysis.model}</p>
                     {analysis.warnings.map((w) => (
                       <p key={w} className="notice">
@@ -1169,7 +1187,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       format={(v) => v.toLocaleString()}
                       label={t(mapping.sales ? "tradeSales" : "tradeStock")}
                     />
-                    <Field label={t("search")}>
+                    <Field label={t("tradeAnalysisSearch")}>
                       <input
                         type="search"
                         value={search}
@@ -1179,6 +1197,11 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                         }}
                       />
                     </Field>
+                    <label className="inline-check">
+                      <input type="checkbox" checked={onlyPurchase} onChange={(e) => { setOnlyPurchase(e.target.checked); setPage(0); }} />
+                      {t("tradeOnlyPurchase")}
+                    </label>
+                    <p className="footnote">{t("tradeAnalysisExportHint")}</p>
                     <div className="table-wrap">
                       <table>
                         <thead>
@@ -1186,10 +1209,14 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                             {[
                               "tf_sku",
                               "tf_name",
+                              "tf_store",
                               "tradeStock",
                               "tradeSales",
                               "ABC",
                               "tradePurchase",
+                              "tf_incoming",
+                              "tradeProjectedAvailable",
+                              "tradeUncovered",
                               "tradeCalculation",
                             ].map((k) => (
                               <th key={k}>{k === "ABC" ? k : t(k as Key)}</th>
@@ -1200,19 +1227,29 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                           {products
                             .slice(page * 100, (page + 1) * 100)
                             .map((p) => (
-                              <tr key={p.sku}>
+                              <tr key={JSON.stringify([p.sku, p.store])}>
                                 <td>{p.sku}</td>
                                 <td>{p.name}</td>
+                                <td>{p.store ?? t("tradeScopeNetwork")}</td>
                                 <td>{p.stock}</td>
                                 <td>{p.sales ?? "—"}</td>
                                 <td>{p.abc ?? "—"}</td>
                                 <td>{p.purchase ?? "—"}</td>
-                                <td>{p.explanation ?? "—"}</td>
+                                <td>{p.incoming ?? 0}</td>
+                                <td>{p.projectedAvailable ?? "—"}</td>
+                                <td>{p.uncovered ?? "—"}</td>
+                                <td>
+                                  <details>
+                                    <summary>{t("tradeCalculation")}</summary>
+                                    <p>{p.explanation ?? "—"}</p>
+                                  </details>
+                                </td>
                               </tr>
                             ))}
                         </tbody>
                       </table>
                     </div>
+                    {!products.length && <p role="status">{t("tradeNoAnalysisRows")}</p>}
                     <div className="pagination">
                       <button
                         disabled={!page}
@@ -1237,7 +1274,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                     >
                       {t("tradeAnalysisExport")}
                     </button>
-                  </>
+                  </section>
                 )}
               </>
             )}

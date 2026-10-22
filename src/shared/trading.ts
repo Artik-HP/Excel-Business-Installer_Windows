@@ -54,6 +54,7 @@ export const tradeMappingSchema = z.object({
   name: column.optional(),
   sales: column.optional(),
   reserve: column.optional(),
+  incoming: column.optional(),
   minimum: column.optional(),
   maximum: column.optional(),
   pack: column.optional(),
@@ -134,11 +135,13 @@ export type TradePlan = {
   warnings: string[];
 };
 export type TradeAnalysis = {
+  scope: "network" | "store";
   records: number;
   stores: { store: string; stock: number; sales: number | null }[];
   products: {
     sku: string;
     name: string;
+    store?: string;
     stock: number;
     sales: number | null;
     abc: string | null;
@@ -147,6 +150,9 @@ export type TradeAnalysis = {
     purchase: number | null;
     reserve?: number;
     available?: number;
+    incoming?: number;
+    projectedAvailable?: number;
+    uncovered?: number | null;
     explanation?: string;
   }[];
   warnings: string[];
@@ -227,6 +233,7 @@ export const tradingActions = {
     mapping: tradeMappingSchema,
     periodDays: z.number().int().min(1).max(3660),
     coverDays: z.number().int().min(1).max(3660),
+    scope: z.enum(["network", "store"]).default("network"),
     blankNumbers: z.enum(["reject", "zero"]).default("reject"),
   }),
   tradeQuality: z.object({

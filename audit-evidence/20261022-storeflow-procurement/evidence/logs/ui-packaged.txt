@@ -1,0 +1,20 @@
+
+Running 13 tests using 1 worker
+
+(node:34564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 test\ui\connections.spec.ts:7:1 › connections: GUI config, Windows secret vault, REST download/upload and saved sync (2.7s)
+  ok  2 test\ui\connections.spec.ts:163:1 › connections: CSV download and saved sync follow the CSV settings of the program; the window cannot call the internal settings action (1.6s)
+  ok  3 test\ui\trading.spec.ts:74:1 › trade planning through UI previews, exports, confirms, undoes and persists a recipe (3.1s)
+  ok  4 test\ui\trading.spec.ts:173:1 › dynamic columns and original XLSX formula preservation work through real IPC (2.2s)
+  ok  5 test\ui\trading.spec.ts:232:1 › data checks show original rows and confirmed exclusion can be undone (2.4s)
+  ok  6 test\ui\trading.spec.ts:281:1 › quality report exports original row numbers and preserves the source workbook (1.9s)
+  ok  7 test\ui\trading.spec.ts:295:1 › purchase recommendation shows reserves, package rounding and its calculation (2.0s)
+  ok  8 test\ui\trading.spec.ts:307:1 › recipe validation blocks conflicts and later compares two transfer variants (2.3s)
+  ok  9 test\ui\trading.spec.ts:327:1 › comparison previews a selected sheet, shows price changes and exports the reviewed result (2.5s)
+  ok 10 test\ui\trading.spec.ts:352:1 › the recipe shortcut opens conflicts instead of calculating an invalid plan (2.1s)
+  ok 11 test\ui\trading.spec.ts:364:1 › store purchase scope reveals a local shortage and exports all rows despite the window filter (2.3s)
+  ok 12 test\ui\trading.spec.ts:400:1 › manual receipt mapping shows maximum-constrained shortage and numeric report fields (2.3s)
+  ok 13 test\ui\trading.spec.ts:436:1 › invalid incoming values are diagnosed at their source row and cannot produce an analysis (2.2s)
+
+  13 passed (31.0s)

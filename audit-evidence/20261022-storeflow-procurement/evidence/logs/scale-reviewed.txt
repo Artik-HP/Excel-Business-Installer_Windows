@@ -1,0 +1,1 @@
+[{"scope":"network","rows":50000,"productRows":500,"ms":271.84619999999995,"peakRssKiB":118200,"assertions":"PASS"},{"scope":"store","rows":50000,"productRows":50000,"ms":492.32329999999996,"peakRssKiB":242024,"assertions":"PASS"}]

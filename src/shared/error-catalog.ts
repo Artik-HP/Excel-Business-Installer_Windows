@@ -294,7 +294,7 @@ export const ERROR_CATALOG: readonly (readonly [ru: string, uk: string, en: stri
   ["Файл пуст", "Файл порожній", "The file is empty"],
   ["В файле нет таблицы с данными", "У файлі немає таблиці з даними", "The file contains no data table"],
   ["Запись ODS: лимит {0} строк; выберите потоковый XLSX или CSV", "Запис ODS: ліміт {0} рядків; виберіть потоковий XLSX або CSV", "ODS output: {0} row limit; choose streaming XLSX or CSV"],
-  ["Неподдерживаемый формат файла: {0}. Поддерживаются: XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL.", "Непідтримуваний формат файлу: {0}. Підтримуються: XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL.", "Unsupported file format: {0}. Supported: XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL."],
+  ["Неподдерживаемый формат файла: {0}. Поддерживаются: XLSX, XLSM, XLS, XLSB, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL.", "Непідтримуваний формат файлу: {0}. Підтримуються: XLSX, XLSM, XLS, XLSB, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL.", "Unsupported file format: {0}. Supported: XLSX, XLSM, XLS, XLSB, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL."],
   ["Запись в ODS/XLSM не поддерживается: выберите XLSX или CSV.", "Запис у ODS/XLSM не підтримується: виберіть XLSX або CSV.", "Writing ODS/XLSM is not supported: choose XLSX or CSV."],
   ["Запись в формат {0} не поддерживается.", "Запис у формат {0} не підтримується.", "Writing the {0} format is not supported."],
   ["Максимальный размер HTML — 100 МБ", "Максимальний розмір HTML — 100 МБ", "The maximum HTML size is 100 MB"],

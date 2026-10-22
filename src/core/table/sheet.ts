@@ -8,7 +8,7 @@ export const LIMITS = {
   maxColumns: WORKING_TABLE_COLUMNS,
   maxCell: 10_000,
   headerScanRows: 30,
-  /** XLSX читается загрузчиком ExcelJS целиком, поэтому лимит ниже. */
+  /** Рабочий редактор хранит строки в памяти и после потокового чтения XLSX. */
   maxXlsxRows: 50_000,
   maxXlsxColumns: 100,
   maxXlsxBytes: 30 * 1024 * 1024,

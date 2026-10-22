@@ -57,6 +57,7 @@ type Item = {
   stockCol: number;
   stock: number;
   reserve: number;
+  incoming: number;
   minimum: number;
   maximum: number | null;
   pack: number | null;
@@ -129,6 +130,7 @@ export function inventory(
         stockCol: col("stock"),
         stock,
         reserve,
+        incoming: num("incoming"),
         minimum,
         maximum,
         pack,
@@ -393,6 +395,7 @@ export function analyze(
   periodDays: number,
   coverDays: number,
   blankNumbers: "zero" | "reject",
+  scope: TradeAnalysis["scope"] = "network",
 ): TradeAnalysis {
   const items = inventory(tables, mapping, blankNumbers, true);
   const anomalous = new Set(
@@ -412,15 +415,21 @@ export function analyze(
     { store: string; stock: number; sales: number | null }
   >();
   const products = new Map<string, TradeAnalysis["products"][number]>();
-  const constraints = new Map<string, { reserve: number; minimum: number; maximum: number | null; packs: Set<number> }>();
+  const constraints = new Map<string, { reserve: number; incoming: number; minimum: number; maximum: number | null; packs: Set<number> }>();
+  const skuPacks = new Map<string, Set<number>>();
   for (const i of items) {
-    const limits = constraints.get(i.sku) ?? { reserve: 0, minimum: 0, maximum: 0, packs: new Set<number>() };
+    const key = scope === "store" ? JSON.stringify([i.sku, i.store]) : i.sku;
+    const limits = constraints.get(key) ?? { reserve: 0, incoming: 0, minimum: 0, maximum: 0, packs: new Set<number>() };
     limits.reserve = add(limits.reserve, i.reserve);
+    limits.incoming = add(limits.incoming, i.incoming);
     limits.minimum = add(limits.minimum, i.minimum);
     limits.maximum = limits.maximum === null || i.maximum === null ? null : add(limits.maximum, i.maximum);
     if (i.pack !== null) limits.packs.add(i.pack);
-    if (limits.packs.size > 1 || i.reserve > i.stock) anomalous.add(i.sku);
-    constraints.set(i.sku, limits);
+    const packs = skuPacks.get(i.sku) ?? new Set<number>();
+    if (i.pack !== null) packs.add(i.pack);
+    skuPacks.set(i.sku, packs);
+    if (packs.size > 1 || i.reserve > i.stock) anomalous.add(i.sku);
+    constraints.set(key, limits);
     const store = stores.get(i.store) ?? {
       store: i.store,
       stock: 0,
@@ -429,30 +438,35 @@ export function analyze(
     store.stock = add(store.stock, i.stock);
     if (store.sales !== null) store.sales = add(store.sales, i.sales ?? 0);
     stores.set(i.store, store);
-    const p = products.get(i.sku) ?? {
+    const p = products.get(key) ?? {
       sku: i.sku,
       name: i.name,
+      ...(scope === "store" ? { store: i.store } : {}),
       stock: 0,
       sales: mapping.sales ? 0 : null,
       abc: null,
       days: null,
       demand: null,
       purchase: null,
+      uncovered: null,
     };
     p.stock = add(p.stock, i.stock);
     if (p.sales !== null) p.sales = add(p.sales, i.sales ?? 0);
-    products.set(i.sku, p);
+    products.set(key, p);
   }
   const rows = [...products.values()].sort(
-    (a, b) => (b.sales ?? 0) - (a.sales ?? 0) || a.sku.localeCompare(b.sku),
+    (a, b) => (b.sales ?? 0) - (a.sales ?? 0) || a.sku.localeCompare(b.sku) || (a.store ?? "").localeCompare(b.store ?? ""),
   );
   const total = rows.reduce((n, p) => add(n, Math.max(0, p.sales ?? 0)), 0);
   let cumulative = 0;
   for (const p of rows) {
-    const limits = constraints.get(p.sku)!;
+    const limits = constraints.get(scope === "store" ? JSON.stringify([p.sku, p.store]) : p.sku)!;
     const available = p.stock - limits.reserve;
+    const projected = add(available, limits.incoming);
     p.reserve = limits.reserve / 1000;
     p.available = available / 1000;
+    p.incoming = limits.incoming / 1000;
+    p.projectedAvailable = projected / 1000;
     p.explanation = "Нет сопоставленных продаж: спрос и закупка не рассчитываются.";
     if (p.sales !== null) {
       p.explanation = "Прогноз не рассчитан: проверьте отрицательные значения, резервы и упаковки.";
@@ -479,22 +493,25 @@ export function analyze(
         p.demand = demand / 1000;
         const target = Math.max(demand, limits.minimum);
         const pack = limits.packs.values().next().value ?? 1;
-        const need = BigInt(Math.max(0, target - available));
+        const need = BigInt(Math.max(0, add(target, -projected)));
         let purchase = ((need + BigInt(pack) - 1n) / BigInt(pack)) * BigInt(pack);
+        let capped = false;
         if (limits.maximum !== null) {
-          const room = BigInt(Math.max(0, limits.maximum - p.stock));
+          const room = BigInt(Math.max(0, add(limits.maximum, -add(p.stock, limits.incoming))));
           const cap = (room / BigInt(pack)) * BigInt(pack);
-          if (purchase > cap) purchase = cap;
+          if (purchase > cap) { purchase = cap; capped = true; }
         }
         if (!Number.isSafeInteger(Number(purchase))) throw new Error("Закупка превышает точность");
         p.purchase = Number(purchase) / 1000;
-        p.explanation = `Продажи ${p.sales / 1000} / ${periodDays} × ${coverDays}; спрос ${p.demand}; остаток ${p.stock / 1000} − резерв ${p.reserve} = доступно ${p.available}; цель ${target / 1000}; упаковка ${pack / 1000}; закупка ${p.purchase}${limits.maximum === null ? "" : `; максимум остатка ${limits.maximum / 1000}`}.`;
+        p.uncovered = Number(need > purchase ? need - purchase : 0n) / 1000;
+        p.explanation = `Продажи ${p.sales / 1000} / ${periodDays} × ${coverDays}; спрос ${p.demand}; остаток ${p.stock / 1000} − резерв ${p.reserve} = доступно ${p.available}; поступления ${p.incoming}, ожидается доступно ${p.projectedAvailable}; цель ${target / 1000}; потребность ${Number(need) / 1000}; упаковка ${pack / 1000}; закупка ${p.purchase}${limits.maximum === null ? "" : `; максимум остатка ${limits.maximum / 1000}`}; непокрытый дефицит ${p.uncovered}${capped ? "; закупка ограничена максимумом с учётом поступлений и целой упаковки" : ""}.`;
       }
       p.sales /= 1000;
     }
     p.stock /= 1000;
   }
   return {
+    scope,
     records: items.length,
     stores: [...stores.values()].map((s) => ({
       ...s,
@@ -502,10 +519,13 @@ export function analyze(
       sales: s.sales === null ? null : s.sales / 1000,
     })),
     products: rows,
-    model: `Средние продажи за ${periodDays} дней × ${coverDays} дней покрытия; доступный запас = остаток − резерв. Закупка учитывает минимум, упаковку и максимум физического остатка при их сопоставлении. Без сезонности. ABC по неотрицательным итогам продаж (80/95%).`,
+    model: `${scope === "store" ? "Расчёт по каждому магазину; избыток другой точки не покрывает дефицит автоматически" : "Расчёт по сети; остатки выбранных точек объединены и не гарантируют наличие товара в нужном магазине"}. Средние продажи за ${periodDays} дней × ${coverDays} дней покрытия; доступный запас = остаток − резерв. Поступления добавляются к ожидаемому доступному запасу и занимают место в максимуме. Закупка учитывает минимум, упаковку и максимум физического остатка при их сопоставлении. Без сезонности. ABC по неотрицательным итогам ${scope === "store" ? "пар артикул/магазин" : "артикулов"} (80/95%).`,
     warnings: [
       ...tables.flatMap((t) => t.warnings),
-      "Ожидаемые поступления не сопоставлены и не вычитаются из рекомендации. Перед заказом сверяйте незавершённые закупки.",
+      mapping.incoming
+        ? "Поступления заданы пользователем: включайте только подтверждённые количества в пределах дней покрытия, которые ещё не входят в текущий остаток. Даты и надёжность поставок не проверяются."
+        : "Ожидаемые поступления не сопоставлены и считаются нулём. Перед заказом сверяйте незавершённые закупки.",
+      ...(scope === "store" ? ["Расчёт по точкам не перераспределяет товары: перед закупкой проверьте возможность перемещения из других магазинов."] : []),
       ...(anomalous.size > 0 ? ["Для конфликтных упаковок и резерва сверх остатка рекомендации не рассчитываются."] : []),
       "Годовые итоги не содержат месячных наблюдений: XYZ, сезонность и месячная динамика не рассчитаны.",
       "Прибыль, маржа и выручка требуют отдельного сопоставления денежных показателей и здесь не вычисляются.",

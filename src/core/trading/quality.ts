@@ -71,6 +71,7 @@ export function inspectTradeData(
         "stock",
         "sales",
         "reserve",
+        "incoming",
         "minimum",
         "maximum",
         "pack",

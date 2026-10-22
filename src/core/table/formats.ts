@@ -83,7 +83,7 @@ export function detectFormat(file: string): TableFormat {
   const format = byExtension[ext];
   if (!format)
     throw new Error(
-      `Неподдерживаемый формат файла: ${ext || "без расширения"}. Поддерживаются: XLSX, XLSM, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL.`,
+      `Неподдерживаемый формат файла: ${ext || "без расширения"}. Поддерживаются: XLSX, XLSM, XLS, XLSB, ODS, CSV, TSV, TXT, JSON, XML, HTML, SQL.`,
     );
   return format;
 }

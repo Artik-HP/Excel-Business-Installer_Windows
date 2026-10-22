@@ -128,11 +128,27 @@ test("connections: GUI config, Windows secret vault, REST download/upload and sa
       .getByRole("dialog", { name: "Подтверждение" })
       .getByRole("button", { name: "Подтверждение", exact: true })
       .click();
-    await expect.poll(() => fs.readFileSync(output, "utf8")).toContain("Чай");
+    // Wait for the complete UI operation, including transfer history and reload, before reading its output.
+    await expect(panel.getByRole("button", { name: "Синхронизировать сейчас", exact: true })).toBeEnabled();
+    await expect(panel.getByRole("alert")).toHaveCount(0);
+    expect(fs.readFileSync(output, "utf8")).toContain("Чай");
     const info = await page.evaluate(() =>
       window.storeflow.call("connectionList", {}),
     );
     expect(JSON.stringify(info)).not.toContain("private-ui-token");
+  } catch (error) {
+    // Preserve the actual UI/transfer state before the synthetic data directory is removed.
+    try {
+      const page = await app.firstWindow();
+      const profiles = path.join(data, "sync-profiles.json");
+      fs.writeFileSync(test.info().outputPath("connection-failure.json"), JSON.stringify({
+        alerts: await page.getByRole("alert").allTextContents(),
+        status: await page.getByRole("status").allTextContents(),
+        profiles: fs.existsSync(profiles) ? JSON.parse(fs.readFileSync(profiles, "utf8")) : null,
+        requests: received.map((r) => ({ authenticated: Boolean(r.authorization), body: r.body })),
+      }, null, 2));
+    } catch { /* Diagnostics must not replace the original assertion. */ }
+    throw error;
   } finally {
     await app.close();
     server.closeAllConnections();

@@ -22,6 +22,16 @@ SQLite встроена в runtime; npmRebuild выключен, сторонн�
 
 ## Сборка вне папки проекта (`STOREFLOW_BUILD_OUT`)
 
+Для локальной проверочной сборки без публикации используйте новый отдельный каталог и явный режим проверки отсутствующих updater metadata:
+
+```powershell
+$env:STOREFLOW_BUILD_OUT = Join-Path $env:LOCALAPPDATA ("StoreFlowQA\" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+npm run build:win -- --publish never
+node scripts/verify-package.mjs "$env:STOREFLOW_BUILD_OUT" "$env:STOREFLOW_BUILD_OUT\verification.json" --local-no-update
+```
+
+Команды запускаются из корня StoreFlow. Режим `--local-no-update` допускает отсутствие `latest.yml` у сборки `--publish never`; сверка скомпилированных файлов, документов, README и артефактов сохраняется. Без флага проверка релиза остаётся строгой. Сборка не устанавливает приложение и не подтверждает цифровую подпись. Прежние примеры и результаты ниже относятся к указанным в них выпускам.
+
 Результат можно собрать в другой каталог. Это нужно в двух случаях: редактор удерживает открытым
 `release/win-unpacked/resources/app.asar` (сборка падает с `EBUSY`) и **Windows 11 с «Управлением
 приложениями» (Smart App Control)** — см. «Известные барьеры окружения». Порядок, которым собраны

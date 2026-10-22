@@ -22,6 +22,7 @@ const aliases: Partial<Record<keyof TradeMapping, string[]>> = {
     "звіт про роздрібні продажі",
   ],
   reserve: ["резерв", "reserved", "reserve"],
+  incoming: ["ожидается", "ожидаемые поступления", "очікується", "очікувані надходження", "incoming", "expected receipts"],
   minimum: [
     "минимум",
     "мінімум",
