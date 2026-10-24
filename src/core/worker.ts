@@ -4,6 +4,8 @@ import { POLL_MS } from "./workflow/timing.js";
 import type { Action } from "../shared/contracts.js";
 import type { SendResult } from "../shared/integrations.js";
 import type { Capability } from "../shared/permissions.js";
+import { releaseTradingRecovery } from "./modules/trading.js";
+import {actions} from "../shared/contracts.js";
 
 const port = parentPort!;
 const service = new Service(workerData.directory);
@@ -66,15 +68,20 @@ type Request = {
   secondary?: string;
   files?: string[];
   callerCapabilities?: readonly Capability[];
+  callerPrincipal?: string;
+  authorityEpoch?: number;
 };
+let authorityEpoch = 0;
 port.on(
   "message",
   (
     message:
       | Request
+      | { authorityEpoch: number;tradeWorkflowAllowed?:boolean;principal?:string }
       | { shutdown: true }
       | { hostResult: { id: number; error?: string; result?: unknown } },
   ) => {
+    if (!("action" in message) && "authorityEpoch" in message) { authorityEpoch=message.authorityEpoch;releaseTradingRecovery(service);service.tradeWorkflowAuthority={epoch:authorityEpoch,allowed:message.tradeWorkflowAllowed===true,principal:message.principal};service.workflow.pump();return; }
     if ("shutdown" in message) {
       clearInterval(pollTimer);
       service.workflow.dispose();
@@ -105,8 +112,13 @@ port.on(
       port.postMessage({ id: message.id, data: null });
       return;
     }
+    if(message.action==="workflowCancel"&&message.authorityEpoch===authorityEpoch&&service.tradeWorkflowAuthority.allowed&&message.callerPrincipal===service.tradeWorkflowAuthority.principal&&message.callerCapabilities?.includes("automation")&&message.callerCapabilities.includes("data")){
+      const parsed=actions.workflowCancel.safeParse(message.input);if(parsed.success)service.workflow.signalTradeCancellation(parsed.data.id);
+    }
     void exec(async () => {
       try {
+        if((message.action.startsWith("tradeRecovery")||message.action.startsWith("tradeTransfer")||message.action==="tradeDemand"||(message.action==="tradeExport"&&(message.input as {kind?:unknown}|null)?.kind==="demand")) && message.authorityEpoch!==authorityEpoch)
+          throw new Error("Недостаточно прав для этого действия");
         service.excel.progress = (phase, completed, total) =>
           port.postMessage({ progress: { phase, completed, total } });
         const data =
@@ -119,6 +131,8 @@ port.on(
                 message.secondary,
                 message.files,
                 message.callerCapabilities,
+                message.callerPrincipal,
+                message.authorityEpoch,
               );
         port.postMessage({ id: message.id, data });
       } catch (e) {

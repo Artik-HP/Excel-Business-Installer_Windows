@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { Decimal } from "../table/decimal.js";
 import { describeRule } from "../table/rules.js";
 import { tradePredicate } from "./rules.js";
+import { calendarDay } from "./dates.js";
 import type {
   TradeTable,
   TradeCell,
@@ -396,8 +397,28 @@ export function analyze(
   coverDays: number,
   blankNumbers: "zero" | "reject",
   scope: TradeAnalysis["scope"] = "network",
+  asOf?: string,
 ): TradeAnalysis {
   const items = inventory(tables, mapping, blankNumbers, true);
+  if ((mapping.incomingDate || mapping.incomingReceived) && !mapping.incoming) throw new Error("Сначала сопоставьте ожидаемое поступление");
+  const start = mapping.incomingDate ? calendarDay(asOf ?? "") : undefined;
+  const receipts = new Map<string,{received:number;overdue:number;later:number}>();
+  for(const item of items){
+    const row=item.table.rows[item.row];
+    const received=mapping.incomingReceived?units(row[item.table.headers.indexOf(mapping.incomingReceived)],`${item.table.sheet}, строка ${item.table.rowNumbers[item.row]}, ${mapping.incomingReceived}`,blankNumbers):0;
+    if(received>item.incoming) throw new Error(`Получено больше ожидаемого: ${item.sku}/${item.store}`);
+    let remaining=item.incoming-received,overdue=0,later=0;
+    if(mapping.incomingDate&&remaining>0){
+      const col=item.table.headers.indexOf(mapping.incomingDate),raw=row[col];
+      const native=item.table.dateCells?.[`${item.table.rowNumbers[item.row]}:${col}`];
+      const value=native&&native.text===raw?native.text.slice(0,10):String(raw??"");
+      let due:number;
+      try{due=calendarDay(value);}catch{throw new Error(`Некорректная дата поступления: ${item.table.sheet}, строка ${item.table.rowNumbers[item.row]}`);}
+      if(due<start!){overdue=remaining;remaining=0;}else if(due>start!+coverDays){later=remaining;remaining=0;}
+    }
+    item.incoming=remaining;
+    receipts.set(JSON.stringify([item.sku,item.store]),{received,overdue,later});
+  }
   const anomalous = new Set(
     items.filter((i) => i.stock < 0 || (i.sales ?? 0) < 0).map((i) => i.sku),
   );
@@ -415,11 +436,13 @@ export function analyze(
     { store: string; stock: number; sales: number | null }
   >();
   const products = new Map<string, TradeAnalysis["products"][number]>();
-  const constraints = new Map<string, { reserve: number; incoming: number; minimum: number; maximum: number | null; packs: Set<number> }>();
+  const constraints = new Map<string, { reserve: number; incoming: number; minimum: number; maximum: number | null; packs: Set<number>;received:number;overdue:number;later:number }>();
   const skuPacks = new Map<string, Set<number>>();
   for (const i of items) {
     const key = scope === "store" ? JSON.stringify([i.sku, i.store]) : i.sku;
-    const limits = constraints.get(key) ?? { reserve: 0, incoming: 0, minimum: 0, maximum: 0, packs: new Set<number>() };
+    const limits = constraints.get(key) ?? { reserve: 0, incoming: 0, minimum: 0, maximum: 0, packs: new Set<number>(),received:0,overdue:0,later:0 };
+    const receipt=receipts.get(JSON.stringify([i.sku,i.store]))!;
+    limits.received=add(limits.received,receipt.received);limits.overdue=add(limits.overdue,receipt.overdue);limits.later=add(limits.later,receipt.later);
     limits.reserve = add(limits.reserve, i.reserve);
     limits.incoming = add(limits.incoming, i.incoming);
     limits.minimum = add(limits.minimum, i.minimum);
@@ -466,6 +489,7 @@ export function analyze(
     p.reserve = limits.reserve / 1000;
     p.available = available / 1000;
     p.incoming = limits.incoming / 1000;
+    if(mapping.incomingDate||mapping.incomingReceived){p.incomingReceived=limits.received/1000;p.incomingOverdue=limits.overdue/1000;p.incomingLater=limits.later/1000;}
     p.projectedAvailable = projected / 1000;
     p.explanation = "Нет сопоставленных продаж: спрос и закупка не рассчитываются.";
     if (p.sales !== null) {
@@ -522,7 +546,11 @@ export function analyze(
     model: `${scope === "store" ? "Расчёт по каждому магазину; избыток другой точки не покрывает дефицит автоматически" : "Расчёт по сети; остатки выбранных точек объединены и не гарантируют наличие товара в нужном магазине"}. Средние продажи за ${periodDays} дней × ${coverDays} дней покрытия; доступный запас = остаток − резерв. Поступления добавляются к ожидаемому доступному запасу и занимают место в максимуме. Закупка учитывает минимум, упаковку и максимум физического остатка при их сопоставлении. Без сезонности. ABC по неотрицательным итогам ${scope === "store" ? "пар артикул/магазин" : "артикулов"} (80/95%).`,
     warnings: [
       ...tables.flatMap((t) => t.warnings),
-      mapping.incoming
+      mapping.incomingDate
+        ? `Поступления: учтён только неполученный остаток с ${asOf} по конец горизонта ${coverDays} дней включительно. Просроченное и более позднее исключено; полученное уже входит в физический остаток. Одна строка содержит одну агрегированную партию.`
+        : mapping.incomingReceived
+        ? "Учтён неполученный остаток поступления. Полученное уже должно входить в физический запас. Даты не сопоставлены: проверьте срок вручную."
+        : mapping.incoming
         ? "Поступления заданы пользователем: включайте только подтверждённые количества в пределах дней покрытия, которые ещё не входят в текущий остаток. Даты и надёжность поставок не проверяются."
         : "Ожидаемые поступления не сопоставлены и считаются нулём. Перед заказом сверяйте незавершённые закупки.",
       ...(scope === "store" ? ["Расчёт по точкам не перераспределяет товары: перед закупкой проверьте возможность перемещения из других магазинов."] : []),

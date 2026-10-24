@@ -13,6 +13,9 @@ export type Ctx = {
   files?: string[];
   /** Trusted main-to-worker authority; never taken from renderer input. */
   callerCapabilities?: readonly Capability[];
+  /** Authenticated principal supplied by main, never renderer input. */
+  callerPrincipal?: string;
+  authorityEpoch?: number;
 };
 
 /** Обработчик получает уже проверенный (Zod) ввод своего действия. */

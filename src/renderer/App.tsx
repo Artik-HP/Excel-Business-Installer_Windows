@@ -5,6 +5,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { prepareTradingLeave } from "./trade-lifecycle";
 import {
   LayoutDashboard,
   Package,
@@ -337,12 +338,13 @@ export function App() {
   };
   /** Переход в раздел из меню, колокольчика и шагов помощника. */
   const openSection = (key: Key) => {
-    setSection(key);
-    setPage(0);
-    setSelected([]);
-    setNotification(false);
-    safe(() => refresh());
+    safe(async()=>{
+      if(key!==section && !(await prepareTradingLeave("navigate"))) return;
+      setSection(key);setPage(0);setSelected([]);setNotification(false);
+      await refresh();
+    });
   };
+  useEffect(()=>window.storeflow.onPrepareClose(()=>prepareTradingLeave("quit")),[]);
   // Последняя версия openSection: обработчик клавиш живёт дольше одного рендера (иначе он обновлял бы данные со старыми фильтрами).
   const openSectionRef = useRef(openSection);
   openSectionRef.current = openSection;
@@ -1036,6 +1038,7 @@ export function App() {
               disabled={busy}
               onClick={() =>
                 safe(async () => {
+                  if(!(await prepareTradingLeave("navigate"))) return;
                   setStore("");
                   setSearch("");
                   setPage(0);
@@ -1148,7 +1151,7 @@ export function App() {
               <select
                 aria-label={t("store")}
                 value={store}
-                onChange={(e) => setStore(e.target.value)}
+                onChange={(e) => {const next=e.target.value;safe(async()=>{if(next!==store && !(await prepareTradingLeave("navigate")))return;setStore(next);});}}
               >
                 <option value="">{t("network")}</option>
                 {data.stores.map((s) => (

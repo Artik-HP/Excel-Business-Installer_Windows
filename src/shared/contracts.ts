@@ -440,6 +440,7 @@ export type ApiResult =
   | null;
 export type Progress = { phase: string; completed: number; total: number };
 export interface Bridge {
+  onPrepareClose(callback: () => Promise<boolean>): () => void;
   call<T = ApiResult>(action: Action, input?: unknown): Promise<T>;
   onProgress(callback: (progress: Progress) => void): () => void;
   onEvent(callback: (event: AutomationEvent) => void): () => void;

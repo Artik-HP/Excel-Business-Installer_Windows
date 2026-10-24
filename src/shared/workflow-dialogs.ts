@@ -3,6 +3,7 @@ import type { DialogSpec } from "./dialogs.js";
 // Диалоги автоматизации: путь к папке или файлу выбирает только main.
 const json = [{ name: "Сценарий StoreFlow (JSON)", extensions: ["json"] }];
 export const workflowDialogs = {
+  workflowRunFile: ():DialogSpec=>({open:{filters:[{name:"XLSX",extensions:["xlsx"]}]}}),
   workflowFolderPick: (): DialogSpec => ({
     open: { directory: true, filters: [], title: "Папка для сценария" },
   }),

@@ -14,6 +14,7 @@ import {
   type WorkflowDef,
 } from "../shared/workflow";
 import type { Key } from "./i18n";
+import type {TradeRecipe} from "../shared/trading";
 import { Field, Modal, useUI, errorText } from "./ui";
 
 // Редактор сценария: название, когда запускать и список шагов из фиксированного набора.
@@ -63,6 +64,8 @@ type Defaults = { store: string; supplier: string };
 const blankStep = (kind: StepKind, d: Defaults): Step => {
   const base = { id: crypto.randomUUID(), retries: 0, retryDelaySec: 60 };
   switch (kind) {
+    case "tradePlan":
+      return {...base,kind,recipeName:"",recipe:null,sheet:"Stock",headerRow:1,grouped:false,folder:null,name:"Trade-{date}"};
     case "cloudSync":
       return { ...base, kind, profile: "" };
     case "export":
@@ -112,6 +115,16 @@ const blankTrigger = (kind: Trigger["kind"]): Trigger => {
 };
 
 /** Выбор уже известной папки или добавление новой через системный диалог. */
+function TradeRecipeField({step,onChange}:{step:Extract<Step,{kind:"tradePlan"}>;onChange:(patch:Partial<Step>)=>void}){
+  const {t}=useUI();const [items,setItems]=useState<{name:string;recipe:TradeRecipe}[]>([]);const [error,setError]=useState("");
+  useEffect(()=>{let active=true;void window.storeflow.call<{name:string;recipe:TradeRecipe}[]>("tradeTemplates").then(rows=>{if(active)setItems(rows);}).catch(e=>{if(active)setError(errorText(e));});return()=>{active=false;};},[]);
+  const choose=(name:string)=>{const found=items.find(i=>i.name===name);if(found)onChange({recipeName:name,recipe:found.recipe});};
+  return <>
+    <Field label={t("wfTradeRecipe")}><select value={step.recipeName} onChange={e=>choose(e.target.value)}><option value="">—</option>{step.recipeName&&!items.some(i=>i.name===step.recipeName)&&<option value={step.recipeName}>{step.recipeName}</option>}{items.map(i=><option key={i.name} value={i.name}>{i.name}</option>)}</select></Field>
+    <button type="button" disabled={!items.some(i=>i.name===step.recipeName)} onClick={()=>choose(step.recipeName)}>{t("wfTradeRefresh")}</button>
+    <p>{t("wfTradeRules")}: {step.recipe?.rules.length??0}</p><p className="footnote">{t("wfTradeSnapshot")}</p>{error&&<p role="alert">{error}</p>}
+  </>;
+}
 function FolderField({
   label,
   value,
@@ -491,6 +504,15 @@ function StepCard({
         </span>
       </div>
 
+      {step.kind === "tradePlan" && <>
+        <TradeRecipeField step={step} onChange={onChange}/>
+        <div className="form-grid"><Field label={t("wfTradeSheet")}><input value={step.sheet} maxLength={31} onChange={e=>onChange({sheet:e.target.value})}/></Field><Field label={t("wfTradeHeader")}><input type="number" min={1} max={10000} value={step.headerRow} onChange={e=>onChange({headerRow:Number(e.target.value)})}/></Field></div>
+        <label className="check"><input type="checkbox" checked={step.grouped} onChange={e=>onChange({grouped:e.target.checked})}/>{t("wfTradeGrouped")}</label>
+        <FolderField label={t("wfTradeOutput")} value={step.folder} folders={folders} onPicked={onPicked} onChange={folder=>onChange({folder})}/>
+        <Field label={t("wfFileName")}><input value={step.name} maxLength={80} onChange={e=>onChange({name:e.target.value})}/></Field>
+        <p className="footnote">{t("wfTradeExample")}</p>
+        <Field label={t("wfTradeExampleTable")}><textarea readOnly rows={3} value={"SKU\tStore\tStock\n001\tA\t20\n001\tB\t0"}/></Field>
+      </>}
       {step.kind === "export" && (
         <>
           <div className="form-grid">

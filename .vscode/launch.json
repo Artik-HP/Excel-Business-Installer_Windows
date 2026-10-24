@@ -1,13 +1,29 @@
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "Attach to Node Functions",
-            "type": "node",
-            "request": "attach",
-            "restart": true,
-            "port": 9229,
-            "preLaunchTask": "func: host start"
-        }
-    ]
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "StoreFlow: Electron dev (separate profile)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "${workspaceFolder}/node_modules/electron/dist/electron.exe",
+      "runtimeArgs": [
+        "."
+      ],
+      "args": [
+        "--verify"
+      ],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "StoreFlow: build",
+      "console": "integratedTerminal",
+      "outputCapture": "std",
+      "env": {
+        "STOREFLOW_TEST_DATA": "${workspaceFolder}/local-work/profiles/dev-debug",
+        "ELECTRON_RUN_AS_NODE": null,
+        "NODE_OPTIONS": null
+      },
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    }
+  ]
 }

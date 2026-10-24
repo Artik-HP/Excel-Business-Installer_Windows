@@ -342,17 +342,18 @@ function Scenarios({ showRuns }: { showRuns: () => void }) {
             <span key="a" className="row-actions">
               <button
                 disabled={busy}
-                aria-label={`${t("wfRun")}: ${w.name}`}
+                aria-label={`${t(w.def.steps.some(s=>s.kind==="tradePlan")?"wfTradeTest":"wfRun")}: ${w.name}`}
                 onClick={() =>
-                  void act("workflowRun", { id: w.id })
-                    .then(() => {
+                  void act(w.def.steps.some(s=>s.kind==="tradePlan")?"workflowRunFile":"workflowRun", { id: w.id })
+                    .then((result) => {
+                      if(result===null)return;
                       done();
                       showRuns();
                     })
                     .catch(fail)
                 }
               >
-                {t("wfRun")}
+                {t(w.def.steps.some(s=>s.kind==="tradePlan")?"wfTradeTest":"wfRun")}
               </button>
               <button
                 aria-label={`${t("wfEdit")}: ${w.name}`}
@@ -485,7 +486,8 @@ function Runs() {
               >
                 {t("wfDetails")}
               </button>
-              {(r.status === "queued" || r.status === "awaiting") && (
+              {r.trade&&r.status==="failed"&&<button disabled={busy} onClick={()=>void act("workflowRetryTrade",{id:r.id,confirm:true}).then(automationChanged).catch(fail)}>{t("wfTradeRetry")}</button>}
+              {(r.status === "queued" || r.status === "awaiting" || (r.trade&&r.status==="running")) && (
                 <button
                   disabled={busy}
                   aria-label={`${t("wfCancelRun")}: ${r.name}`}
@@ -528,6 +530,14 @@ function Runs() {
               {localizedMessage(detail.error)}
             </p>
           )}
+          {detail.tradeResult&&<section aria-label={t("wfTradeResult")}>
+            <h3>{t("wfTradeResult")}</h3>
+            <p>{detail.tradeResult.recipeName} · {detail.tradeResult.input} · {detail.tradeResult.sheet}</p>
+            <p>{detail.tradeResult.output}</p>
+            <dl><dt>{t("wfTradeRows")}</dt><dd>{detail.tradeResult.rows}</dd><dt>{t("wfTradeLines")}</dt><dd>{detail.tradeResult.lines}</dd><dt>{t("wfTradeQuantity")}</dt><dd>{detail.tradeResult.quantity}</dd></dl>
+            <details><summary>SHA-256</summary><p>{t("wfRunFile")}: {detail.tradeResult.inputHash}</p><p>{t("wfTradeRecipe")}: {detail.tradeResult.recipeHash}</p><p>{t("wfTradeResult")}: {detail.tradeResult.outputHash}</p></details>
+            {detail.tradeResult.warnings.map((warning,i)=><p key={i}>{warning}</p>)}
+          </section>}
           <Table
             headers={[
               t("wfLogTime"),

@@ -582,8 +582,11 @@ describe("Running steps", () => {
 
   it("creates order drafts from the plan once and does not repeat them", async () => {
     const c = setup();
+    // Purchasing uses the system clock, independently of the scheduler clock.
+    // Keep its rolling-window fixture relative to that clock after 2026-10-23.
+    const purchaseNow = Date.now();
     const ago = (days: number) =>
-      new Date(c.now().getTime() - days * 86_400_000).toISOString();
+      new Date(purchaseNow - days * 86_400_000).toISOString();
     c.l.post({
       id: randomUUID(),
       kind: "receipt",

@@ -24,6 +24,7 @@ import { brand } from "./shared/brand.js";
 import { composePage } from "./core/documents/render.js";
 import type { DocBuild } from "./shared/documents.js";
 import type { AutomationEvent } from "./shared/workflow.js";
+import {workflowTradeText} from "./shared/workflow-trade-text.js";
 import {
   notificationChannels,
   notifyLevels,
@@ -87,8 +88,53 @@ let workerFailed = false;
 let quitting = false;
 let quitReady = false;
 let drained: (() => void) | undefined;
+let uiQuitApproved=false;
+let preparingQuit=false;
+let closeLanguage:"ru"|"uk"|"en"="ru";
+const closeMessages={
+  ru:{message:"Не удалось подготовить завершение. Последние изменения могут быть потеряны.",buttons:["Повторить","Остаться","Выйти с возможной потерей изменений"]},
+  uk:{message:"Не вдалося підготувати завершення. Останні зміни можуть бути втрачені.",buttons:["Повторити","Залишитися","Вийти з можливою втратою змін"]},
+  en:{message:"Could not prepare shutdown. Recent changes may be lost.",buttons:["Retry","Stay","Exit with possible loss of changes"]},
+};
+let rendererCloseReady = false;
+let closeRequest: {token:string;resolve:(ok:boolean)=>void;sent:boolean} | undefined;
+function sendCloseRequest() {
+  if (!rendererCloseReady || !closeRequest || closeRequest.sent || !win || win.isDestroyed() || win.webContents.isDestroyed()) return;
+  closeRequest.sent = true;
+  win.webContents.send("storeflow:prepareClose", closeRequest.token);
+}
+ipcMain.on("storeflow:closeReady", (event, ready: unknown) => {
+  if (!win || event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame || typeof ready !== "boolean") return;
+  rendererCloseReady = ready;
+  if (!ready && closeRequest) closeRequest.sent = false;
+  if (ready) sendCloseRequest();
+});
+ipcMain.on("storeflow:closeReply",(event,token:unknown,ok:unknown)=>{
+  if(win && event.sender===win.webContents && event.senderFrame===win.webContents.mainFrame && closeRequest && closeRequest.token===token) closeRequest.resolve(ok===true);
+});
+async function prepareUIQuit():Promise<boolean> {
+  if(!win || win.isDestroyed() || win.webContents.isDestroyed() || win.webContents.isCrashed() || workerFailed) return true;
+  const token=randomUUID();
+  let timeout:ReturnType<typeof setTimeout>;
+  const answer=await new Promise<boolean|undefined>(resolve=>{
+    closeRequest={token,resolve,sent:false};
+    timeout=setTimeout(()=>resolve(undefined),20000);
+    // A native window can be closed before App has installed its recovery guard.
+    // Keep the same request pending until preload confirms the listener exists.
+    sendCloseRequest();
+  });
+  clearTimeout(timeout!);closeRequest=undefined;
+  if(answer!==undefined) {if(!answer && !win.isDestroyed())win.webContents.send("storeflow:resumeClose",token);return answer;}
+  logError("quit","Timed out preparing trading recovery; previous checkpoints retained");
+  if(win.isDestroyed()) return true;
+  win.show();
+  const choice=await dialog.showMessageBox(win,{type:"warning",...closeMessages[closeLanguage],defaultId:1,cancelId:1});
+  if(choice.response!==2 && !win.isDestroyed()) win.webContents.send("storeflow:resumeClose",token);
+  return choice.response===0?prepareUIQuit():choice.response===2;
+}
 function ensureWindow() {
   if (win && !win.isDestroyed()) return;
+  rendererCloseReady = false;
   const url = pathToFileURL(path.join(here, "../renderer/index.html")).href;
   win = new BrowserWindow({
     show: !backgroundMode,
@@ -108,6 +154,12 @@ function ensureWindow() {
       devTools: !app.isPackaged,
     },
   });
+  win.webContents.on("did-start-navigation", (_event, _url, inPlace, mainFrame) => {
+    if (mainFrame && !inPlace) {
+      rendererCloseReady = false;
+      if (closeRequest) closeRequest.sent = false;
+    }
+  });
   win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   win.webContents.on("will-navigate", (event, target) => {
     if (target !== url) event.preventDefault();
@@ -117,7 +169,9 @@ function ensureWindow() {
     if (!quitting && backgroundSettings?.enabled && !smoke) {
       event.preventDefault();
       win.hide();
+      return;
     }
+    if(!quitting && !quitReady) {event.preventDefault();app.quit();}
   });
 }
 async function revealUI() {
@@ -238,6 +292,11 @@ let users: UserStore;
 let current: SessionUser | null = null;
 /** Защита включена, когда есть хотя бы один пользователь; файл читается при изменениях, а не на каждый вызов. */
 let protectedOn = false;
+let authorityEpoch = 0;
+function publishWorkflowAuthority(){
+  const caps=current?roleCapabilities[current.role]:[];
+  worker.postMessage({authorityEpoch,tradeWorkflowAllowed:!protectedOn||Boolean(current&&caps.includes("automation")&&caps.includes("data")),principal:protectedOn?current?.id:"anonymous"});
+}
 let requestId = 0;
 const pending = new Map<
   number,
@@ -266,6 +325,8 @@ function callWorker(
       secondary,
       files,
       callerCapabilities,
+      callerPrincipal: protectedOn ? current?.id : "anonymous",
+      authorityEpoch,
     });
   });
 }
@@ -743,6 +804,7 @@ else {
               STOREFLOW_TEST_FAST_POLL: "",
             },
       });
+      publishWorkflowAuthority();
       worker.on(
         "message",
         (message: {
@@ -835,6 +897,7 @@ else {
             throw new Error("Недопустимый источник запроса");
           if (typeof action !== "string" || !Object.hasOwn(actions, action))
             throw new Error("Неизвестная операция");
+          if(quitting) throw new Error("Программа завершает работу: новые действия недоступны");
           const key = action as Action;
           // Права проверяются до разбора ввода: без входа или прав не раскрываются даже названия полей.
           authorize(key, input ?? {});
@@ -865,7 +928,14 @@ else {
           }
           if (key.startsWith("connection"))
             return connectionAction(key, parsed);
-          if (authKeys.has(key)) return authAction(key, parsed);
+          if (authKeys.has(key)) {
+            const result=authAction(key, parsed);
+            if(key!=="session" && key!=="userList") {
+              authorityEpoch++;
+              publishWorkflowAuthority();
+            }
+            return result;
+          }
           if (
             key === "assistantPlan" &&
             (parsed as { useModel: boolean }).useModel
@@ -977,7 +1047,7 @@ else {
             }
             if (spec.open) {
               const picked = await dialog.showOpenDialog(win, {
-                title: spec.open.title,
+                title: key==="workflowRunFile"?workflowTradeText[closeLanguage].wfTradeTest:spec.open.title,
                 properties: spec.open.directory
                   ? ["openDirectory", "createDirectory"]
                   : spec.open.multi
@@ -1006,8 +1076,9 @@ else {
               ? current
                 ? roleCapabilities[current.role]
                 : []
-              : undefined;
-            return await callWorker(
+              : roleCapabilities.owner;
+            const epoch=authorityEpoch;
+            const response=await callWorker(
               key,
               parsed,
               file,
@@ -1015,6 +1086,10 @@ else {
               files,
               callerCapabilities,
             );
+            if(key.startsWith("tradeRecovery")||key.startsWith("tradeTransfer")||key==="tradeDemand"||(key==="tradeExport"&&(parsed as {kind?:string}).kind==="demand")||key.startsWith("workflow")||key==="notifications"||key==="notificationsRead") { authorize(key,parsed); if(epoch!==authorityEpoch) throw new Error("Недостаточно прав для этого действия"); }
+            const language=key==="settings"?(parsed as {language:string}).language:key==="snapshot"?(response as {settings?:Record<string,string>})?.settings?.language:undefined;
+            if(language==="ru" || language==="uk" || language==="en") closeLanguage=language;
+            return response;
           } catch (e) {
             const message = e instanceof Error ? e.message : "Ошибка операции";
             logError(key, message);
@@ -1062,6 +1137,13 @@ app.on("window-all-closed", () => {
   if (!backgroundMode && !backgroundSettings?.enabled) app.quit();
 });
 app.on("before-quit", (event) => {
+  if(!uiQuitApproved && !quitReady && !workerFailed) {
+    event.preventDefault();
+    if(preparingQuit) return;
+    preparingQuit=true;
+    void prepareUIQuit().then(ok=>{preparingQuit=false;if(ok){uiQuitApproved=true;app.quit();}}).catch(()=>{preparingQuit=false;});
+    return;
+  }
   telegramCommands?.stop();
   // Остановившийся рабочий поток не ответит на «shutdown»: ждать его 30 секунд незачем.
   if (quitReady || !worker || workerFailed) return;

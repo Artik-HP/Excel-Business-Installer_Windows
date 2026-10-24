@@ -12,7 +12,7 @@ export function docScreenshot(trackedPath: string): string {
   const target =
     process.env.STOREFLOW_UPDATE_SCREENSHOTS === "1"
       ? trackedPath
-      : path.join("test-results", "screenshots", trackedPath.split(/[\\/]/).join("__"));
+      : path.join(process.env.STOREFLOW_SCREENSHOT_DIR || path.join("test-results", "screenshots"), trackedPath.split(/[\\/]/).join("__"));
   fs.mkdirSync(path.dirname(target), { recursive: true });
   return target;
 }

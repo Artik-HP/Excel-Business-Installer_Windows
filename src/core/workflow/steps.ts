@@ -8,6 +8,7 @@ import type { Service } from "../service.js";
 import { readTableFile } from "../table/formats.js";
 import { fillTemplate, uniqueFile } from "./schedule.js";
 import { wfText, type WfKey, type WfLang } from "./strings.js";
+import { runTradePlan } from "./trade.js";
 
 // Шаги сценариев. Набор фиксирован: каждый шаг вызывает уже существующие операции программы с
 // заранее проверенными параметрами; произвольных команд и путей здесь нет.
@@ -19,6 +20,10 @@ export type StepEnv = {
   exec<T>(fn: () => Promise<T> | T): Promise<T>;
   now: Date;
   workflow: string;
+  runId?: string;
+  created?: string;
+  inputFolder?: string | null;
+  assertTradeAccess?: () => void;
   vars: RunVars;
   /** Полный путь файла, запустившего сценарий; null — запуск не по файлу. */
   file: string | null;
@@ -312,6 +317,8 @@ export async function runStep(step: Step, env: StepEnv): Promise<StepResult> {
     return { message: warning ?? step.profile };
   }
   switch (step.kind) {
+    case "tradePlan":
+      return runTradePlan(step, env);
     case "export":
       return exportStep(step, env);
     case "backup":

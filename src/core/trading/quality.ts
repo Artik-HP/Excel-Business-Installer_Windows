@@ -5,6 +5,7 @@ import type {
   TradeIssue,
 } from "../../shared/trading.js";
 import { units, packSizesDiffer } from "./planner.js";
+import { calendarDay } from "./dates.js";
 
 /** Diagnose every row before the user makes an explicit decision about conflicts. */
 export function inspectTradeData(
@@ -72,6 +73,7 @@ export function inspectTradeData(
         "sales",
         "reserve",
         "incoming",
+        "incomingReceived",
         "minimum",
         "maximum",
         "pack",
@@ -122,6 +124,17 @@ export function inspectTradeData(
           });
         }
       }
+      try {
+        if(mapping.incoming){
+          const incoming=units(row[col("incoming")],mapping.incoming,blankNumbers);
+          const received=mapping.incomingReceived?units(row[col("incomingReceived")],mapping.incomingReceived,blankNumbers):0;
+          if(received>incoming)add({...base,kind:"invalid",field:mapping.incomingReceived!,value:row[col("incomingReceived")]??null,detail:`Получено больше ожидаемого: ${sku}/${store}`});
+          if(mapping.incomingDate&&incoming>received){
+            const native=t.dateCells?.[`${t.rowNumbers[i]}:${col("incomingDate")}`],raw=row[col("incomingDate")];
+            try{calendarDay(native&&native.text===raw?native.text.slice(0,10):String(raw??""));}catch{add({...base,kind:"invalid",field:mapping.incomingDate,value:raw??null,detail:`Некорректная дата поступления: ${t.sheet}, строка ${t.rowNumbers[i]}`});}
+          }
+        }
+      } catch { /* Invalid receipt quantities were reported above. */ }
       try {
         const stock = units(row[col("stock")], "stock", blankNumbers, true);
         if (

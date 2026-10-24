@@ -55,6 +55,8 @@ export const tradeMappingSchema = z.object({
   sales: column.optional(),
   reserve: column.optional(),
   incoming: column.optional(),
+  incomingReceived: column.optional(),
+  incomingDate: column.optional(),
   minimum: column.optional(),
   maximum: column.optional(),
   pack: column.optional(),
@@ -151,6 +153,9 @@ export type TradeAnalysis = {
     reserve?: number;
     available?: number;
     incoming?: number;
+    incomingReceived?: number;
+    incomingOverdue?: number;
+    incomingLater?: number;
     projectedAvailable?: number;
     uncovered?: number | null;
     explanation?: string;
@@ -177,7 +182,62 @@ export type TradeQuality = {
   truncated: boolean;
 };
 const session = z.string().uuid();
+// A saved workspace may be an unfinished draft; executable recipes stay strict v1.
+const draftNumber = z.number().finite().min(-1_000_000_000).max(1_000_000_000);
+const draftRuleSchema = allocationRuleSchema.extend({
+  name: z.string().max(200),
+  sources: z.array(z.string().max(300)).max(500),
+  targets: z.array(z.string().max(300)).max(500),
+  priority: draftNumber,
+  minimum: draftNumber,
+  targetStock: draftNumber,
+  maximum: draftNumber.optional(),
+  pack: draftNumber,
+  fixed: draftNumber,
+  periodDays: draftNumber,
+  coverDays: draftNumber,
+});
+export const tradeDraftSchema = z.object({
+  selected: z.array(session).max(30),
+  table: session,
+  mapping: tradeMappingSchema.partial(),
+  rules: z.array(draftRuleSchema).min(1).max(30),
+  blankNumbers: z.enum(["reject", "zero"]),
+  scope: z.enum(["network", "store"]),
+  excelVersion: z.enum(excelVersions),
+  search: z.string().max(10000).default(""),
+  onlyPurchase: z.boolean().default(false),
+  analysisDate: z.string().max(10).optional(),
+  history: z.array(z.object({month:z.string().max(7),column:z.string().max(300)})).max(60).optional(),
+});
+export type TradeDraft = z.infer<typeof tradeDraftSchema>;
+export type TradeSessionDocument = { name: string; savedAt: string };
+export type TradeSessionOpened = { view: TradeView; draft: TradeDraft; document: TradeSessionDocument };
+export type TradeRecoveryItem = { id: string; savedAt: string; generations: number };
+export type TradeRecoveryOpened = { view: TradeView; draft: TradeDraft; id: string; savedAt: string; fallback: boolean };
+export const monthHistorySchema = z.array(z.object({month:z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),column})).min(1).max(60);
+export type MonthHistory = z.infer<typeof monthHistorySchema>;
+export type TradeDemandResult = { periods:string[]; model:string; products:{sku:string;store?:string;xyz:"X"|"Y"|"Z"|null;cv:number|null;seasonality:number[]|null;reason:string}[] };
+const storeBindings = z.array(z.object({label:column,store:session})).min(1).max(500);
+const transferInput = z.object({session,plan:session,stores:storeBindings});
+export type TradeTransferGroup = {id:string;store:string;target:string;from:string;to:string;lines:{product:string;sku:string;name:string;qty:number;unit:string;available:number}[]};
+export type TradeTransferPreview = {plan:string;hash:string;groups:TradeTransferGroup[];warnings:string[]};
+export type TradeTransferBatch = TradeTransferPreview & {id:string;created:string;status:"draft"|"posted"|"cancelled"};
 export const tradingActions = {
+  tradeTransferPreview: transferInput,
+  tradeTransferCreate: transferInput.extend({hash:z.string().regex(/^[a-f0-9]{64}$/),confirm:z.literal(true)}),
+  tradeTransferList: z.object({}).strict(),
+  tradeTransferPost: z.object({id:session,confirm:z.literal(true)}).strict(),
+  tradeTransferCancel: z.object({id:session,confirm:z.literal(true)}).strict(),
+  tradeDemand: z.object({session,tables:z.array(session).min(1).max(30),mapping:tradeMappingSchema,scope:z.enum(["network","store"]),history:monthHistorySchema,blankNumbers:z.enum(["zero","reject"])}),
+  tradeRecoveryList: z.object({}).strict(),
+  tradeRecoveryWrite: z.object({ session, revision:z.number().int().min(0), draft:tradeDraftSchema }).strict(),
+  tradeRecoveryRestore: z.object({ id:session, replace:session.optional(), revision:z.number().int().min(0).optional() }).strict(),
+  tradeRecoveryDelete: z.object({ id:session }).strict(),
+  tradeRecoveryDiscard: z.object({ session }).strict(),
+  tradeSessionOpen: z.object({ replace: session.optional(), revision: z.number().int().min(0).optional() }),
+  tradeSessionSave: z.object({ session, revision: z.number().int().min(0), draft: tradeDraftSchema, saveAs: z.boolean().default(false) }),
+  tradeSessionSource: z.object({ session, table: session }),
   tradeCompatibility: z.object({ session, version: z.enum(excelVersions), table: session.optional() }),
   tradeOpen: z.object({}),
   tradeClose: z.object({ session }),
@@ -224,7 +284,7 @@ export const tradingActions = {
   tradeExport: z.object({
     session,
     version: z.enum(excelVersions).default("2007"),
-    kind: z.enum(["tables", "plan", "analysis", "original", "quality"]),
+    kind: z.enum(["tables", "plan", "analysis", "original", "quality", "demand"]),
     table: session.optional(),
   }),
   tradeAnalyze: z.object({
@@ -235,6 +295,7 @@ export const tradingActions = {
     coverDays: z.number().int().min(1).max(3660),
     scope: z.enum(["network", "store"]).default("network"),
     blankNumbers: z.enum(["reject", "zero"]).default("reject"),
+    asOf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   }),
   tradeQuality: z.object({
     session,

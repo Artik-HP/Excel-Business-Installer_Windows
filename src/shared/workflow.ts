@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { id, exportReports } from "./primitives.js";
 import { notificationChannels } from "./integrations.js";
+import { tradeRecipeSchema } from "./trading.js";
 
 // Автоматизация: сценарии «когда → что делать». Шаги берутся только из фиксированного набора:
 // произвольных команд, скриптов и путей нет. Папки выбираются системным диалогом и хранятся
@@ -88,6 +89,12 @@ const exportWhat = z.discriminatedUnion("kind", [
   }),
 ]);
 export const stepSchema = z.discriminatedUnion("kind", [
+  z.object({
+    ...base, kind: z.literal("tradePlan"), recipeName: z.string().max(200).default(""),
+    recipe: tradeRecipeSchema.nullable(), sheet: z.string().trim().min(1).max(31),
+    headerRow: z.number().int().min(1).max(10000).default(1), grouped: z.boolean().default(false),
+    folder, name: nameTemplate.default("Trade-{date}"),
+  }),
   z.object({ ...base, kind: z.literal("cloudSync"), profile: id }),
   z.object({
     ...base,
@@ -138,6 +145,7 @@ export const stepSchema = z.discriminatedUnion("kind", [
 export type Step = z.output<typeof stepSchema>;
 export type StepKind = Step["kind"];
 export const stepKinds = [
+  "tradePlan",
   "cloudSync",
   "export",
   "backup",
@@ -169,7 +177,13 @@ export const workflowDef = z
     if (new Set(def.steps.map((s) => s.id)).size !== def.steps.length)
       issue("dupId", "Шаги должны иметь разные идентификаторы", ["steps"]);
     let analyzed = false;
+    const tradeSteps = def.steps.filter(s => s.kind === "tradePlan");
+    if (tradeSteps.length > 1) issue("tradeOnce", "Добавьте только один торговый расчёт", ["steps"]);
     def.steps.forEach((s, i) => {
+      if (s.kind === "tradePlan") {
+        if (def.trigger.kind !== "folder") issue("tradeFolder", "Для торгового расчёта выберите запуск по файлу XLSX из папки", ["steps",i]);
+        if (!s.recipe) issue("tradeRecipe", "Выберите сохранённый торговый рецепт", ["steps",i,"recipe"]);
+      }
       if (s.kind === "export" && s.format === "csv" && s.what.kind !== "report")
         issue("csv", "CSV доступен только для стандартных отчётов", [
           "steps",
@@ -225,6 +239,8 @@ export const workflowActions = {
   workflowDelete: z.object({ id }),
   /** Запуск вручную (годится для любого сценария, в том числе выключенного). */
   workflowRun: z.object({ id }),
+  workflowRunFile: z.object({ id }).strict(),
+  workflowRetryTrade: z.object({id, confirm:z.literal(true)}).strict(),
   workflowRuns: z.object({
     /** active — выполняются, ждут очереди или подтверждения. */
     status: z.enum([...runStatuses, "active"]).optional(),
@@ -287,6 +303,7 @@ export type Approval = {
   since: string;
 };
 export type RunSummary = {
+  trade?:boolean;
   id: string;
   workflow: string;
   name: string;
@@ -305,7 +322,10 @@ export type RunSummary = {
 export type RunDetail = RunSummary & {
   log: StepLog[];
   def: WorkflowDef;
+  tradeResult?: TradeRunResult;
 };
+export const tradeRunResultSchema=z.object({input:z.string().max(300),output:z.string().max(300),inputHash:z.string().regex(/^[a-f0-9]{64}$/),outputHash:z.string().regex(/^[a-f0-9]{64}$/),recipeHash:z.string().regex(/^[a-f0-9]{64}$/),rows:z.number().int().nonnegative(),lines:z.number().int().nonnegative(),quantity:z.number().finite().nonnegative(),sheet:z.string().max(31),recipeName:z.string().max(200),created:z.string().datetime(),warnings:z.array(z.string().max(1000)).max(100)}).strict();
+export type TradeRunResult=z.infer<typeof tradeRunResultSchema>;
 export type NotificationRow = {
   id: string;
   created: string;

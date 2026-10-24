@@ -82,10 +82,12 @@ export function Modal({
   title,
   children,
   close,
+  closeDisabled = false,
 }: {
   title: string;
   children: ReactNode;
   close: () => void;
+  closeDisabled?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -100,13 +102,14 @@ export function Modal({
       ref={ref}
       onCancel={(e) => {
         e.preventDefault();
-        close();
+        e.stopPropagation();
+        if(!closeDisabled) close();
       }}
       aria-label={title}
     >
       <div className="modal-head">
         <h2>{title}</h2>
-        <button type="button" onClick={close} aria-label="×">
+        <button type="button" onClick={close} aria-label="×" disabled={closeDisabled}>
           ×
         </button>
       </div>

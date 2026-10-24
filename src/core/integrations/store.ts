@@ -84,9 +84,12 @@ export class IntegrationStore {
     } catch {
       // Повреждённый файл не затирается молча: он остаётся рядом под другим именем.
       try {
-        fs.renameSync(this.file, `${this.file}.corrupt-${Date.now()}`);
+        fs.renameSync(this.file, `${this.file}.corrupt-${Date.now()}-${randomUUID()}`);
       } catch {
-        /* нечего сохранять */
+        // Пока исходный файл не сохранён, нельзя начинать запись с пустого набора.
+        throw new Error(
+          "Не удалось прочитать настройки интеграций: файл занят другой программой или нет доступа. Повторите действие",
+        );
       }
       return {};
     }

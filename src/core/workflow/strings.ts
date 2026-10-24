@@ -1,7 +1,9 @@
 // Тексты журнала запусков, подтверждений и уведомлений. Они записываются в базу на языке интерфейса
 // на момент события (как строки журнала), поэтому словарь живёт рядом с движком, а не в окне.
+import {workflowTradeText} from "../../shared/workflow-trade-text.js";
 export type WfLang = "ru" | "uk" | "en";
 const ru = {
+  ...workflowTradeText.ru,
   export_done: "Файл сохранён: {file}",
   backup_done: "Резервная копия создана: {file}",
   drafts_done: "Создано черновиков заказов: {count} ({numbers})",
@@ -58,6 +60,7 @@ const ru = {
 };
 export type WfKey = keyof typeof ru;
 const uk: Record<WfKey, string> = {
+  ...workflowTradeText.uk,
   export_done: "Файл збережено: {file}",
   backup_done: "Резервну копію створено: {file}",
   drafts_done: "Створено чернеток замовлень: {count} ({numbers})",
@@ -113,6 +116,7 @@ const uk: Record<WfKey, string> = {
   stopped: "Сценарій зупинено: базу даних було замінено",
 };
 const en: Record<WfKey, string> = {
+  ...workflowTradeText.en,
   export_done: "File saved: {file}",
   backup_done: "Backup created: {file}",
   drafts_done: "Order drafts created: {count} ({numbers})",

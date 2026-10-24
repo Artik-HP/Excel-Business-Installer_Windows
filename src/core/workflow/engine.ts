@@ -5,6 +5,7 @@ import {
   needsApproval,
   workflowDef,
   workflowFile,
+  tradeRunResultSchema,
   type Approval,
   type AutomationStatus,
   type FolderRow,
@@ -24,6 +25,7 @@ import { dailyDue, intervalDue, wildcardMatch } from "./schedule.js";
 import { approvalOf, runStep, type RunVars, type StepEnv } from "./steps.js";
 import { wfText, type WfKey, type WfLang } from "./strings.js";
 import { STABLE_MS } from "./timing.js";
+import {hasTradeStep,readTradeInput,assertTradeFolders,cleanupTradeTemps} from "./trade.js";
 import { FolderTrust } from "./trust.js";
 import { humanizeDbError } from "../errors.js";
 import { fitText } from "../../shared/text-fit.js";
@@ -106,6 +108,12 @@ export class WorkflowEngine {
   private firstSeen = new Map<string, number>();
   private warned = new Map<string, number>();
   private lastPrune = 0;
+  private tradeCancelled = new Set<string>();
+  isTrade(id:string,run=false){
+    const row=this.db.one<{def:string}>(`SELECT def FROM ${run?"workflow_runs":"workflows"} WHERE id=?`,id);
+    return row?hasTradeStep(parseDef(row.def)):false;
+  }
+  signalTradeCancellation(id:string){const row=this.db.one<{status:string}>("SELECT status FROM workflow_runs WHERE id=?",id);if(row&&["queued","running","awaiting"].includes(row.status)&&this.isTrade(id,true))this.tradeCancelled.add(id);}
 
   private trust: FolderTrust;
 
@@ -257,6 +265,10 @@ export class WorkflowEngine {
       if (!row) throw new Error("Выбранная папка не найдена: выберите её заново");
       if (def.enabled && !this.trust.has(row.path))
         throw new Error(this.text("untrusted"));
+    }
+    if(hasTradeStep(def)&&def.trigger.kind==="folder"&&def.trigger.folder){
+      const step=def.steps.find(s=>s.kind==="tradePlan");
+      if(step?.kind==="tradePlan"&&step.folder)assertTradeFolders(this.folderPath(def.trigger.folder),this.folderPath(step.folder),this.lang());
     }
   }
   save(id: string | undefined, def: WorkflowDef): WorkflowRow {
@@ -446,6 +458,12 @@ export class WorkflowEngine {
       "SELECT COUNT(*) n FROM workflow_runs WHERE status='queued'",
     )!.n;
     if (queued >= MAX_QUEUED) throw new Error("Очередь запусков переполнена");
+    if(hasTradeStep(wf.def)){
+      if(!this.svc.tradeWorkflowAuthority.allowed)throw new Error(this.text("trade_access"));
+      if(wf.def.trigger.kind!=="folder"||typeof vars.file!=="string")throw new Error(this.text("trade_input"));
+      try{vars={...vars,tradeInputHash:readTradeInput(vars.file,this.folderPath(wf.def.trigger.folder),this.lang()).hash};}
+      catch(e){vars={...vars,tradeInputError:messageOf(e)};}
+    }
     const id = randomUUID();
     this.db.run(
       "INSERT INTO workflow_runs(id,workflow,name,trigger_kind,created,status,step,attempt,def,context,approved,log,error) VALUES(?,?,?,?,?,'queued',0,0,?,?,'[]','[]','')",
@@ -469,11 +487,28 @@ export class WorkflowEngine {
   /** Запуск вручную. Для сценария с запуском по файлу шаги, которым нужен файл, завершатся ошибкой. */
   run(id: string): RunSummary {
     const wf = this.get(id);
+    if(hasTradeStep(wf.def))throw new Error(this.text("trade_input"));
     if (this.unfinished(id))
       throw new Error("Сценарий уже выполняется или ждёт подтверждения");
     const runId = this.enqueue(wf, "manual", {});
     this.pump();
     return this.summary(this.rowOfRun(runId));
+  }
+  runFile(id:string,file:string):RunSummary{
+    const wf=this.get(id);if(!hasTradeStep(wf.def))throw new Error(this.text("trade_input"));
+    if(this.unfinished(id))throw new Error("Сценарий уже выполняется или ждёт подтверждения");
+    this.assertReferences(wf.def);
+    if(wf.def.trigger.kind!=="folder")throw new Error(this.text("trade_input"));
+    readTradeInput(file,this.folderPath(wf.def.trigger.folder),this.lang());
+    const runId=this.enqueue(wf,"manual",{file,fileName:path.basename(file)});this.pump();return this.summary(this.rowOfRun(runId));
+  }
+  retryTrade(id:string):RunSummary{
+    const run=this.load(id);
+    if(!hasTradeStep(run.def)||run.row.status!=="failed")throw new Error(this.text("trade_retry"));
+    if(!this.svc.tradeWorkflowAuthority.allowed)throw new Error(this.text("trade_access"));
+    this.tradeCancelled.delete(id);
+    this.db.run("UPDATE workflow_runs SET status='queued',finished=NULL,error='',attempt=0,run_after=NULL WHERE id=?",id);
+    this.changed();this.pump();return this.summary(this.rowOfRun(id));
   }
   private rowOfRun(id: string): RunDbRow {
     const row = this.db.one<RunDbRow>(
@@ -497,6 +532,7 @@ export class WorkflowEngine {
       status: row.status,
       step: row.step,
       steps: def?.steps.length ?? 0,
+      ...(hasTradeStep(def)?{trade:true}:{}),
       error: row.error,
       file: String(vars.fileName ?? ""),
       approval: parseJson<Approval | null>(row.approval, null),
@@ -523,10 +559,16 @@ export class WorkflowEngine {
     const row = this.rowOfRun(id);
     const def = parseDef(row.def);
     if (!def) throw new Error("Запись запуска повреждена");
+    let tradeResult:RunDetail["tradeResult"];
+    try{
+      const parsed=JSON.parse(String(parseJson<RunVars>(row.context,{}).tradeResult??"null"));
+      const result=tradeRunResultSchema.safeParse(parsed);if(hasTradeStep(def)&&result.success)tradeResult=result.data;
+    }catch{/* A damaged optional result never invents a valid report. */}
     return {
       ...this.summary(row),
       log: parseJson<StepLog[]>(row.log, []),
       def,
+      ...(tradeResult?{tradeResult}:{}),
     };
   }
 
@@ -569,6 +611,7 @@ export class WorkflowEngine {
   }
   /** Закрывает запуск (ошибка, отмена…) и освобождает сеанс разобранного прайса. */
   private terminate(id: string, status: RunStatus, message: string) {
+    this.tradeCancelled.delete(id);
     const run = this.load(id);
     this.closeSession(run.vars);
     this.entry(run, status === "cancelled" ? "cancelled" : "failed", message);
@@ -624,6 +667,10 @@ export class WorkflowEngine {
   }
   cancel(id: string): RunSummary {
     const row = this.rowOfRun(id);
+    if(this.isTrade(id,true)){
+      if(row.status==="cancelled")return this.summary(row);
+      if(row.status==="running"){this.tradeCancelled.add(id);return this.summary(row);}
+    }
     if (row.status === "running")
       throw new Error("Сценарий выполняется: дождитесь окончания");
     if (row.status !== "queued" && row.status !== "awaiting")
@@ -648,9 +695,10 @@ export class WorkflowEngine {
       fitText(body, 1000),
       run,
     );
-    this.svc.host.event({ type: "notify", level, title, body });
+    const sensitive=Boolean(run&&this.isTrade(run,true));
+    if(!sensitive)this.svc.host.event({ type: "notify", level, title, body });
     // Копия во внешние сервисы (если пользователь включил «дублировать»); ответа не ждём.
-    this.svc.host.mirror?.({ level, title, body });
+    if(!sensitive)this.svc.host.mirror?.({ level, title, body });
     this.changed();
   }
   notifications(filter: {
@@ -685,6 +733,12 @@ export class WorkflowEngine {
       for (const id of ids)
         this.db.run("UPDATE notifications SET is_read=1 WHERE id=?", id);
     else this.db.run("UPDATE notifications SET is_read=1 WHERE is_read=0");
+    this.changed();
+  }
+  markNonTradeRead(ids?:string[]){
+    const chosen=ids?new Set(ids):null;
+    for(const row of this.db.all<{id:string;run:string|null}>("SELECT id,run FROM notifications WHERE is_read=0"))
+      if((!chosen||chosen.has(row.id))&&(!row.run||!this.isTrade(row.run,true)))this.db.run("UPDATE notifications SET is_read=1 WHERE id=?",row.id);
     this.changed();
   }
   status(): AutomationStatus {
@@ -762,10 +816,14 @@ export class WorkflowEngine {
     )) {
       const wf = this.toRow(row);
       if (!wf || wf.def.trigger.kind !== "folder") continue;
+      if(hasTradeStep(wf.def)&&!this.svc.tradeWorkflowAuthority.allowed)continue;
       const trigger = wf.def.trigger;
       let dir: string;
       try {
         dir = this.folderPath(trigger.folder);
+        if(hasTradeStep(wf.def)){
+          const step=wf.def.steps.find(s=>s.kind==="tradePlan");if(step?.kind==="tradePlan"&&step.folder)cleanupTradeTemps(this.folderPath(step.folder),this.svc,this.lang());
+        }
       } catch {
         this.warnOnce(wf, "folder", now);
         continue;
@@ -773,6 +831,7 @@ export class WorkflowEngine {
       let files: { name: string; key: string }[];
       try {
         files = this.listFiles(dir, trigger.pattern);
+        if(hasTradeStep(wf.def))files=files.filter(f=>f.name.toLowerCase().endsWith(".xlsx")&&!f.name.startsWith("~$")&&!f.name.startsWith("."));
       } catch {
         this.warnOnce(wf, "folder", now);
         continue;
@@ -921,10 +980,10 @@ export class WorkflowEngine {
   pump(now: Date = this.clock()) {
     // при открытой транзакции импорта очередь продолжит ближайший такт (см. tick)
     if (this.active || this.disposed || this.svc.demo || this.db.pending) return;
-    const next = this.db.one<{ id: string }>(
-      "SELECT id FROM workflow_runs WHERE status='queued' AND (run_after IS NULL OR run_after<=?) ORDER BY created,rowid LIMIT 1",
+    const next = this.db.all<{ id: string;def:string }>(
+      "SELECT id,def FROM workflow_runs WHERE status='queued' AND (run_after IS NULL OR run_after<=?) ORDER BY created,rowid LIMIT 200",
       iso(now),
-    );
+    ).find(r=>!hasTradeStep(parseDef(r.def))||this.svc.tradeWorkflowAuthority.allowed);
     if (!next) return;
     this.active = this.execute(next.id)
       .catch(async (e) => {
@@ -944,6 +1003,7 @@ export class WorkflowEngine {
 
   private env(run: Run): StepEnv {
     const now = this.clock();
+    const epoch=this.svc.tradeWorkflowAuthority.epoch;
     return {
       svc: this.svc,
       lang: this.lang(),
@@ -955,6 +1015,12 @@ export class WorkflowEngine {
         }),
       now,
       workflow: run.row.name,
+      runId:run.row.id,created:run.row.created,
+      inputFolder:run.def?.trigger.kind==="folder"?run.def.trigger.folder:null,
+      assertTradeAccess:()=>{
+        if(this.tradeCancelled.has(run.row.id))throw new Error(this.text("trade_cancelled"));
+        if(this.disposed||!this.svc.tradeWorkflowAuthority.allowed||epoch!==this.svc.tradeWorkflowAuthority.epoch)throw new Error(this.text("trade_access"));
+      },
       vars: run.vars,
       file: typeof run.vars.file === "string" ? run.vars.file : null,
       folderPath: (id) => this.folderPath(id),
@@ -973,6 +1039,7 @@ export class WorkflowEngine {
   private async execute(id: string): Promise<void> {
     const run = this.load(id);
     const def = run.def;
+    const trade=hasTradeStep(def),epoch=this.svc.tradeWorkflowAuthority.epoch;
     if (!def) {
       this.terminate(id, "failed", "Запись запуска повреждена");
       return;
@@ -986,6 +1053,9 @@ export class WorkflowEngine {
     this.changed();
     for (let i = run.row.step; i < def.steps.length; i++) {
       if (this.disposed) return;
+      if(trade&&(!this.svc.tradeWorkflowAuthority.allowed||epoch!==this.svc.tradeWorkflowAuthority.epoch)){
+        this.db.run("UPDATE workflow_runs SET status='queued',step=? WHERE id=?",i,id);this.changed();return;
+      }
       const step = def.steps[i];
       run.row.step = i;
       if (needsApproval(step) && !run.approved.includes(step.id)) {
@@ -1004,6 +1074,10 @@ export class WorkflowEngine {
       while (this.db.pending) await this.db.idle();
       if (failure) {
         if (this.disposed) return;
+        if(trade&&this.tradeCancelled.has(id)){this.tradeCancelled.delete(id);this.terminate(id,"cancelled",this.text("trade_cancelled"));return;}
+        if(trade&&(!this.svc.tradeWorkflowAuthority.allowed||epoch!==this.svc.tradeWorkflowAuthority.epoch)){
+          this.db.run("UPDATE workflow_runs SET status='queued',step=? WHERE id=?",i,id);this.changed();return;
+        }
         const error = messageOf(failure.error);
         if (run.row.attempt < step.retries) {
           const attempt = run.row.attempt + 1;

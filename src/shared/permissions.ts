@@ -96,7 +96,7 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "docCreate",
     "docCancel",
   ],
-  stock: ["receiveTransfer"],
+  stock: ["receiveTransfer", "tradeTransferPreview", "tradeTransferCreate", "tradeTransferList", "tradeTransferPost", "tradeTransferCancel"],
   catalog: [
     "productSave",
     "bulkPrice",
@@ -140,6 +140,9 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "pricelistRollback",
   ],
   data: [
+    "tradeDemand",
+    "tradeRecoveryList", "tradeRecoveryWrite", "tradeRecoveryRestore", "tradeRecoveryDelete", "tradeRecoveryDiscard",
+    "tradeSessionOpen", "tradeSessionSave", "tradeSessionSource",
     "excelFormulaCopy",
     "tradeCompatibility",
     "excelFormulaCheck", "excelFormulaPrompt", "excelFormulaProviderOpen", "excelFormulaExport",
@@ -208,6 +211,8 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "workflowToggle",
     "workflowDelete",
     "workflowRun",
+    "workflowRunFile",
+    "workflowRetryTrade",
     "workflowRuns",
     "workflowRunDetail",
     "workflowApprove",

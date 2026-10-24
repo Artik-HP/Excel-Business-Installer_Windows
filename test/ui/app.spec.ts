@@ -301,8 +301,8 @@ test("network transfer, error feedback and IPC boundary", async () => {
     })),
   ).toEqual({
     node: "undefined",
-    // onEvent — подписка на события автоматизации; другого доступа к main у окна нет.
-    bridge: ["call", "pathForFile", "onProgress", "onEvent"],
+    // Fixed callbacks only: prepare-close adds no arbitrary channel or filesystem access.
+    bridge: ["onPrepareClose", "call", "pathForFile", "onProgress", "onEvent"],
   });
   await expect(
     page.evaluate(() => window.storeflow.call("post", {})),

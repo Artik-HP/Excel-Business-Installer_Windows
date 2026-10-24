@@ -35,6 +35,9 @@ export type DialogSpecs = Partial<
 
 // Модули добавляют свои записи через spread (src/shared/<модуль>-dialogs.ts).
 export const dialogSpecs: DialogSpecs = {
+  tradeSessionOpen: () => ({ open: { filters: [{ name: "StoreFlow session", extensions: ["sftsession"] }] } }),
+  tradeSessionSave: (input: { saveAs: boolean }) => input.saveAs ? { save: { defaultName: "StoreFlow-session.sftsession", filters: [{ name: "StoreFlow session", extensions: ["sftsession"] }] } } : undefined,
+  tradeSessionSource: () => ({ open: { filters: [{ name: "Excel / CSV", extensions: ["xlsx", "xls", "xlsb", "csv", "tsv"] }] } }),
   excelFormulaExport: () => ({ save: { defaultName: "StoreFlow-formula.xlsx", filters: [{ name: "Excel 2007–2021 (XLSX)", extensions: ["xlsx"] }] } }),
   tradeOpen: () => ({ open: { multi:true, filters:[{name:"Excel / CSV",extensions:["xlsx","xls","xlsb","csv","tsv"]}] } }),
   tradeExport: (input: {kind:string}) => ({ save: { defaultName:"StoreFlow-trade.xlsx", filters: input.kind === "tables" ? [{name:"Excel",extensions:["xlsx"]},{name:"CSV",extensions:["csv"]}] : [{name:"Excel",extensions:["xlsx"]}] } }),

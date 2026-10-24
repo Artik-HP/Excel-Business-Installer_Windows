@@ -58,6 +58,8 @@ export class Service {
   /** Связь с окном и очередью worker; без неё (тесты) действует локальная реализация. */
   host: Host = localHost;
   demo = false;
+  /** Only the trusted main/worker channel sets this; renderer JSON never grants access. */
+  tradeWorkflowAuthority: {allowed:boolean;epoch:number;principal?:string} = {allowed:false,epoch:0};
   /** Переносы, выполненные на этом компьютере: откат чужого журнала из восстановленной базы запрещён. */
   localTransfers!: LocalRegistry;
   /** Сеансы конструктора переноса: открытые файлы только в памяти. */
@@ -269,6 +271,8 @@ export class Service {
     secondary?: string,
     files?: string[],
     callerCapabilities?: readonly Capability[],
+    callerPrincipal?: string,
+    authorityEpoch?: number,
   ): Promise<unknown> {
     try {
       return await this.dispatch(
@@ -278,6 +282,8 @@ export class Service {
         secondary,
         files,
         callerCapabilities,
+        callerPrincipal,
+        authorityEpoch,
       );
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
@@ -293,6 +299,8 @@ export class Service {
     secondary?: string,
     files?: string[],
     callerCapabilities?: readonly Capability[],
+    callerPrincipal?: string,
+    authorityEpoch?: number,
   ): Promise<unknown> {
     // Revalidate at the service boundary even when Electron already checked the payload.
     const schema = actions[action];
@@ -308,6 +316,8 @@ export class Service {
         secondary,
         files,
         callerCapabilities,
+        callerPrincipal,
+        authorityEpoch,
       });
     }
     switch (action) {

@@ -207,6 +207,7 @@ export const migrations: Migration[] = [
     sql: lotSql,
     numeric: { lot_balances: ["qty"], lot_movements: ["qty"] },
   },
+  {version:11,name:"trade-transfer-drafts",sql:`CREATE TABLE trade_transfer_drafts(id TEXT PRIMARY KEY,owner TEXT NOT NULL,hash TEXT NOT NULL,created TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN ('draft','posted','cancelled')),payload TEXT NOT NULL); CREATE INDEX trade_transfer_owner ON trade_transfer_drafts(owner,created);`},
 ];
 
 export const LATEST_VERSION = Math.max(1, ...migrations.map((m) => m.version));

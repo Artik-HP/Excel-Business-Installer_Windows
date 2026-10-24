@@ -9,6 +9,13 @@ import {
   type TradeRecipe,
   type AllocationRule,
   type TradeQuality,
+  type TradeDraft,
+  type TradeSessionDocument,
+  type TradeSessionOpened,
+  type TradeRecoveryItem,
+  type TradeRecoveryOpened,
+  type MonthHistory,
+  type TradeDemandResult,
 } from "../shared/trading";
 import { suggestTradeMapping, assertRecipeColumns } from "../shared/trade-mapping";
 import { RuleEditor, emptyGroup } from "./RuleEditor";
@@ -18,6 +25,10 @@ import type { Key } from "./i18n";
 import { excelVersions, excelProfiles, type ExcelVersion, type WorkbookCompatibility } from "../shared/excel-compatibility";
 import { matchesSearch } from "../shared/search-fold";
 import { compareTradePlans } from "../shared/trade-variants";
+import { TradeAutosave } from "./trade-autosave";
+import { setTradingGuard } from "./trade-lifecycle";
+import {TradeLedger} from "./TradeLedger";
+import {TradeHistory} from "./TradeHistory";
 
 const fields = [
   "sku",
@@ -27,6 +38,8 @@ const fields = [
   "sales",
   "reserve",
   "incoming",
+  "incomingReceived",
+  "incomingDate",
   "minimum",
   "maximum",
   "pack",
@@ -68,6 +81,9 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   const variantRows = useMemo(() => previousPlan && plan && previousPlan.revision === plan.revision ? compareTradePlans(previousPlan, plan) : [], [previousPlan, plan]);
   const [analysis, setAnalysis] = useState<TradeAnalysis | null>(null);
   const [analysisScope, setAnalysisScope] = useState<TradeAnalysis["scope"]>("network");
+  const [analysisDate,setAnalysisDate]=useState("");
+  const [history,setHistory]=useState<MonthHistory>([]);
+  const [demand,setDemand]=useState<TradeDemandResult|null>(null);
   const [onlyPurchase, setOnlyPurchase] = useState(false);
   const [tab, setTab] = useState<
     "structure" | "quality" | "planning" | "analysis"
@@ -90,14 +106,86 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
   const [columnPage, setColumnPage] = useState(0);
+  const [operating, setOperating] = useState(false);
+  const [document, setDocument] = useState<TradeSessionDocument | null>(null);
+  const [savedFingerprint, setSavedFingerprint] = useState<string | null>(null);
+  const [leaving, setLeaving] = useState<{ resolve: (choice: "save" | "discard" | "cancel") => void; recovery?:boolean } | null>(null);
+  const leavingRef=useRef(leaving);
+  leavingRef.current=leaving;
+  const [autosave,setAutosave]=useState(true);
+  const [recoveryError,setRecoveryError]=useState("");
+  const [recoverySaved,setRecoverySaved]=useState<{id:string;savedAt:string;key:string}|null>(null);
+  const [recoveryItems,setRecoveryItems]=useState<TradeRecoveryItem[]>([]);
+  const [recoveryOpen,setRecoveryOpen]=useState(false);
+  const [closing,setClosing]=useState(false);
+  const recoveryRef=useRef<typeof recoverySaved>(null);
+  const live=useRef<{session:string;fingerprint:string}|null>(null);
+  const mounted=useRef(true);
+  const discardPending=useRef(false);
+  const [autosaver]=useState(()=>new TradeAutosave<{id:string;savedAt:string}>(
+    (key,result)=>{
+      if(mounted.current && key.startsWith(`${live.current?.session}|`)) {
+        recoveryRef.current={...result,key};setRecoverySaved({...result,key});setRecoveryError("");
+        setRecoveryItems(items=>[{id:result.id,savedAt:result.savedAt,generations:Math.min(2,(items.find(i=>i.id===result.id)?.generations??0)+1)},...items.filter(i=>i.id!==result.id)]);
+      }
+    },
+    e=>{if(mounted.current) setRecoveryError(errorText(e));},
+  ));
   const table = view?.tables.find((s) => s.id === tableId);
   const rule = rules[ruleIndex] ?? rules[0];
   const headers = table?.headers ?? [];
+  const workspaceDraft: TradeDraft = {
+    selected, table: tableId, mapping, rules, blankNumbers: blank ? "zero" : "reject",
+    scope: analysisScope, excelVersion, search, onlyPurchase,
+    ...(analysisDate?{analysisDate}:{}),...(history.length?{history}:{}),
+  };
+  const fingerprintFor = (current: TradeView, draft: TradeDraft) => JSON.stringify({
+    revision: current.revision,
+    structure: current.tables.map(({ id, headerRow, grouped }) => ({ id, headerRow, grouped })),
+    draft,
+  });
+  const fingerprint = view ? fingerprintFor(view, workspaceDraft) : "";
+  const dirty = Boolean(view && fingerprint !== savedFingerprint);
+  live.current=view?{session:view.session,fingerprint}:null;
+  const recoveryTask=()=>view?{key:`${view.session}|${fingerprint}`,save:()=>window.storeflow.call<{id:string;savedAt:string}>("tradeRecoveryWrite",{session:view.session,revision:view.revision,draft:workspaceDraft})}:null;
+  useEffect(()=>{
+    autosaver.change(autosave && dirty && !busy && !operating?recoveryTask():null);
+  },[autosave,dirty,fingerprint,busy,operating,autosaver]);
+  const lifecycle=useRef<(reason:"quit"|"navigate")=>Promise<boolean>>(async()=>true);
+  lifecycle.current=async(reason)=>{
+    if(!mounted.current) return false;
+    // Let an accepted UI mutation settle before capturing its resulting view/draft.
+    if(operationInFlight.current) {
+      const deadline=Date.now()+12000;
+      while(operationInFlight.current && Date.now()<deadline) await new Promise(r=>setTimeout(r,25));
+      return operationInFlight.current?false:lifecycle.current(reason);
+    }
+    if(reason==="quit" && autosave && dirty) {
+      setClosing(true);
+      try {for(;;) {
+        try {autosaver.change(recoveryTask());await autosaver.flush();return mounted.current;}
+        catch {if(!mounted.current)return false;const choice=await new Promise<"save"|"discard"|"cancel">(resolve=>setLeaving({resolve,recovery:true}));if(choice==="save")continue;return choice==="discard";}
+      }} finally {if(mounted.current)setClosing(false);}
+    }
+    const allowed=await mayLeave();
+    if(allowed) await finishDiscard();
+    if(!mounted.current) return false;
+    if(allowed && reason==="navigate" && view) await window.storeflow.call("tradeClose",{session:view.session});
+    return allowed;
+  };
+  useEffect(()=>{
+    mounted.current=true;
+    autosaver.resume();
+    const clear=setTradingGuard(reason=>lifecycle.current(reason));
+    void window.storeflow.call<TradeRecoveryItem[]>("tradeRecoveryList").then(items=>{if(mounted.current)setRecoveryItems(items);}).catch(e=>{if(mounted.current)setRecoveryError(errorText(e));});
+    return ()=>{mounted.current=false;leavingRef.current?.resolve("cancel");clear();autosaver.dispose();};
+  },[autosaver]);
   const invalidate = () => {
     generation.current++;
     setCompatibility(null);
     setPlan(null);
     setAnalysis(null);
+    setDemand(null);
     setQuality(null);
     setExcluded([]);
     setMessage("");
@@ -106,8 +194,9 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   const run = (fn: () => Promise<unknown>) => {
     if (operationInFlight.current) return;
     operationInFlight.current = true;
+    setOperating(true);
     setError("");
-    void Promise.resolve().then(fn).catch((e) => setError(errorText(e))).finally(() => { operationInFlight.current = false; });
+    void Promise.resolve().then(fn).catch((e) => setError(errorText(e))).finally(() => { operationInFlight.current = false; setOperating(false); });
   };
   const updateView = (next: TradeView) => {
     lastPlan.current = null;
@@ -155,21 +244,100 @@ export function TradeWorkspace({ close }: { close: () => void }) {
     setBlank(r.blankNumbers === "zero");
     invalidate();
   };
+  async function saveWorkspace(saveAs = false) {
+    if (!view) return false;
+    const captured = fingerprint;
+    const saved = await act<TradeSessionDocument | null>("tradeSessionSave", {
+      session: view.session, revision: view.revision, draft: workspaceDraft, saveAs: saveAs || !document,
+    });
+    if(!mounted.current) return false;
+    if (!saved) return false;
+    setDocument(saved);
+    setSavedFingerprint(captured);
+    if(live.current?.fingerprint===captured) {
+      autosaver.change(null);await autosaver.settle();
+      if(!mounted.current) return false;
+      if(recoveryRef.current && live.current?.fingerprint===captured) {
+        try {const id=recoveryRef.current.id;await window.storeflow.call("tradeRecoveryDelete",{id});setRecoveryItems(items=>items.filter(i=>i.id!==id));recoveryRef.current=null;setRecoverySaved(null);autosaver.forget();}
+        catch(e) {setRecoveryError(errorText(e));}
+      }
+    }
+    return true;
+  }
+  async function finishDiscard(preserveRecovery?: string) {
+    if(!mounted.current) return;
+    if(!discardPending.current) return;
+    autosaver.change(null);await autosaver.settle();
+    if(!mounted.current) return;
+    if(recoveryRef.current && recoveryRef.current.id!==preserveRecovery) {const id=recoveryRef.current.id;await window.storeflow.call("tradeRecoveryDelete",{id});setRecoveryItems(items=>items.filter(i=>i.id!==id));}
+    recoveryRef.current=null;setRecoverySaved(null);autosaver.forget();discardPending.current=false;
+  }
+  async function mayLeave() {
+    if(!mounted.current) return false;
+    discardPending.current=false;
+    if (!dirty) return true;
+    const choice = await new Promise<"save" | "discard" | "cancel">(resolve => setLeaving({ resolve }));
+    if(choice==="discard") discardPending.current=true;
+    return choice === "discard" || (choice === "save" && await saveWorkspace());
+  }
+  function answerLeaving(choice: "save" | "discard" | "cancel") {
+    leaving?.resolve(choice);
+    setLeaving(null);
+  }
+  async function restoreWorkspace() {
+    if (!(await mayLeave())) return;
+    const opened = await act<TradeSessionOpened | null>("tradeSessionOpen", view ? { replace: view.session, revision: view.revision } : {});
+    if (!opened || !mounted.current) return;
+    await finishDiscard();
+    if(!mounted.current) return;
+    recoveryRef.current=null;setRecoverySaved(null);autosaver.forget();
+    const { view: next, draft } = opened;
+    updateView(next);
+    setSelected(draft.selected); setTableId(draft.table); setMapping(draft.mapping);
+    setRules(draft.rules); setRuleIndex(0); setBlank(draft.blankNumbers === "zero");
+    setAnalysisScope(draft.scope); setExcelVersion(draft.excelVersion);
+    setSearch(draft.search); setOnlyPurchase(draft.onlyPurchase);
+    setAnalysisDate(draft.analysisDate??"");setHistory(draft.history??[]);
+    const active = next.tables.find(t => t.id === draft.table)!;
+    setColumn(active.headers[0] ?? ""); setHeader(active.headerRow); setGrouped(active.grouped);
+    setDocument(opened.document); setSavedFingerprint(fingerprintFor(next, draft));
+    setMessage(t("tradeSessionRestored"));
+  }
   async function open() {
-    if (view?.revision && !(await confirm(t("tradeDiscard")))) return;
+    if (!(await mayLeave())) return;
     const next = await act<TradeView | null>("tradeOpen");
-    if (!next) return;
+    if (!next || !mounted.current) return;
+    await finishDiscard();
+    if(!mounted.current) return;
     if (view) await act("tradeClose", { session: view.session });
     updateView(next);
     setSelected([next.tables[0].id]);
     setTableId(next.tables[0].id);
     setColumn(next.tables[0].headers[0] ?? "");
     setMapping(suggestTradeMapping(next.tables[0].headers));
+    setAnalysisDate("");setHistory([]);
     setHeader(next.tables[0].headerRow);
     setGrouped(next.tables[0].grouped);
+    setDocument(null); setSavedFingerprint(null);
+    setAutosave(true);
+    recoveryRef.current=null;setRecoverySaved(null);autosaver.forget();
+  }
+  async function restoreRecovery(id:string) {
+    if(!(await mayLeave())) return;
+    const opened=await act<TradeRecoveryOpened>("tradeRecoveryRestore",{id,...(view?{replace:view.session,revision:view.revision}:{})});
+    if(!mounted.current) return;
+    await finishDiscard(opened.id);
+    const {view:next,draft}=opened;
+    updateView(next);setSelected(draft.selected);setTableId(draft.table);setMapping(draft.mapping);
+    setRules(draft.rules);setRuleIndex(0);setBlank(draft.blankNumbers==="zero");setAnalysisScope(draft.scope);setExcelVersion(draft.excelVersion);setSearch(draft.search);setOnlyPurchase(draft.onlyPurchase);
+    setAnalysisDate(draft.analysisDate??"");setHistory(draft.history??[]);
+    const active=next.tables.find(t=>t.id===draft.table)!;setColumn(active.headers[0]??"");setHeader(active.headerRow);setGrouped(active.grouped);
+    setDocument(null);setSavedFingerprint(null);autosaver.forget();
+    recoveryRef.current={id:opened.id,savedAt:opened.savedAt,key:""};setRecoverySaved(recoveryRef.current);
+    setRecoveryOpen(false);setMessage(t(opened.fallback?"tradeRecoveryFallback":"tradeRecoveryRestored")+" "+new Date(opened.savedAt).toLocaleString());
   }
   async function exportFile(
-    kind: "tables" | "plan" | "analysis" | "original" | "quality",
+    kind: "tables" | "plan" | "analysis" | "original" | "quality" | "demand",
     id?: string,
   ) {
     if (view)
@@ -230,18 +398,33 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   return (
     <Modal
       title={t("tradeTitle")}
+      closeDisabled={busy || operating || closing}
       close={() => {
-        if (!busy)
+        if (!busy && !operating)
           run(async () => {
-            if (view?.revision && !(await confirm(t("tradeDiscard")))) return;
+            if (!(await mayLeave())) return;
+            await finishDiscard();
             if (view) await act("tradeClose", { session: view.session });
             close();
           });
       }}
     >
-      <fieldset className="trade-workspace" disabled={busy}>
+      <fieldset className="trade-workspace" disabled={busy || operating || closing}>
         <p className="notice">{t("tradeHint")}</p>
-        {error && (
+        <p className="footnote">{t("tradeSessionHint")}</p>
+        <label className="check"><input type="checkbox" checked={autosave} onChange={e=>{setAutosave(e.target.checked);if(!e.target.checked)autosaver.change(null);}} />{t("tradeAutosave")}</label>
+        <p className="footnote">{t("tradeRecoveryHint")}</p>
+        <p data-testid="trade-recovery-status" aria-live="polite">{t(!autosave?"tradeAutosaveOff":recoverySaved?"tradeRecoverySaved":view && dirty?"tradeRecoveryPending":"tradeAutosaveReady")}{recoverySaved && <> · {new Date(recoverySaved.savedAt).toLocaleString()}{recoverySaved.key!==`${view?.session}|${fingerprint}` && <> · {t("tradeRecoveryPending")}</>}</>}</p>
+        {recoveryError && <p role="alert" className="error-text">{recoveryError} <button onClick={()=>{autosaver.change(recoveryTask());autosaver.retry();}}>{t("tradeRecoveryRetry")}</button></p>}
+        <button onClick={()=>run(async()=>{setRecoveryItems(await window.storeflow.call<TradeRecoveryItem[]>("tradeRecoveryList"));setRecoveryOpen(true);})}>{t("tradeRecoveryList")} ({recoveryItems.length})</button>
+        {recoveryItems.length>0 && <p className="notice">{t("tradeRecoveryAvailable")}</p>}
+        <TradeLedger view={view} plan={tab==="planning"?plan:null} run={run} disabled={busy||operating||closing}/>
+        {view && <p data-testid="trade-session-status" aria-live="polite">
+          <strong>{document?.name ?? t("tradeSessionNew")}</strong>{" · "}
+          {t(dirty ? "tradeSessionUnsaved" : "tradeSessionSaved")}
+          {document && <> · {t("tradeSessionLastSaved")}: {new Date(document.savedAt).toLocaleString()}</>}
+        </p>}
+        {error && !recoveryOpen && (
           <p role="alert" className="error-text">
             {error}
           </p>
@@ -252,6 +435,14 @@ export function TradeWorkspace({ close }: { close: () => void }) {
           </p>
         )}
         <div className="toolbar">
+          <button onClick={() => run(restoreWorkspace)}>{t("tradeSessionOpen")}</button>
+          <button disabled={!view} onClick={() => run(() => saveWorkspace())}>{t("tradeSessionSave")}</button>
+          <button disabled={!view} onClick={() => run(() => saveWorkspace(true))}>{t("tradeSessionSaveAs")}</button>
+          <button disabled={!view || !tableId} onClick={() => run(async () => {
+            if (await act("tradeSessionSource", { session: view!.session, table: tableId })) {
+              setSavedFingerprint(null); setMessage(t("tradeSessionSourceVerified"));
+            }
+          })}>{t("tradeSessionSource")}</button>
           <button className="primary" disabled={busy} onClick={() => run(open)}>
             {t("tradeOpen")}
           </button>
@@ -1143,6 +1334,13 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                 </div>
                 <p className="footnote">{t(analysisScope === "store" ? "tradeScopeStoreHint" : "tradeScopeNetworkHint")}</p>
                 <p className="footnote">{t("tradeIncomingHint")}</p>
+                <p className="footnote">{t("tradeDatedHint")}</p>
+                {mapping.incomingDate?<Field label={t("tradeAsOf")}><input type="date" value={analysisDate} onChange={event=>{setAnalysisDate(event.target.value);invalidate();}}/></Field>:null}
+                <TradeHistory headers={headers} history={history} change={value=>{setHistory(value);invalidate();}} result={demand} disabled={busy||operating||!selected.length} calculate={()=>run(async()=>{
+                  const captured=generation.current;setDemand(null);
+                  const result=await act<TradeDemandResult>("tradeDemand",{session:view.session,tables:selected,mapping,history,scope:analysisScope,blankNumbers:blank?"zero":"reject"});
+                  if(captured===generation.current)setDemand(result);
+                })} exportResult={()=>run(()=>exportFile("demand"))}/>
                 <details>
                   <summary>{t("tradeProcurementExample")}</summary>
                   <pre>{"SKU;Store;Stock;Sales;Reserve;Pack;Incoming\n001;A;8;10;7;5;5"}</pre>
@@ -1162,6 +1360,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                           coverDays: rule.coverDays,
                           scope: analysisScope,
                           blankNumbers: blank ? "zero" : "reject",
+                          ...(analysisDate?{asOf:analysisDate}:{}),
                         });
                       if (captured !== generation.current) return;
                       setAnalysis(result);
@@ -1217,6 +1416,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                               "tf_incoming",
                               "tradeProjectedAvailable",
                               "tradeUncovered",
+                              "tradeReceived","tradeOverdue","tradeLater",
                               "tradeCalculation",
                             ].map((k) => (
                               <th key={k}>{k === "ABC" ? k : t(k as Key)}</th>
@@ -1238,6 +1438,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                                 <td>{p.incoming ?? 0}</td>
                                 <td>{p.projectedAvailable ?? "—"}</td>
                                 <td>{p.uncovered ?? "—"}</td>
+                                <td>{p.incomingReceived??0}</td><td>{p.incomingOverdue??0}</td><td>{p.incomingLater??0}</td>
                                 <td>
                                   <details>
                                     <summary>{t("tradeCalculation")}</summary>
@@ -1281,6 +1482,25 @@ export function TradeWorkspace({ close }: { close: () => void }) {
           </>
         )}
       </fieldset>
+      {recoveryOpen && <Modal title={t("tradeRecoveryList")} closeDisabled={busy || operating || closing} close={()=>setRecoveryOpen(false)}>
+        <p>{t("tradeRecoveryHint")}</p>
+        {error && <p role="alert" className="error-text">{error}</p>}
+        {!recoveryItems.length && <p>{t("tradeRecoveryEmpty")}</p>}
+        {recoveryItems.map(item=><div key={item.id} className="panel">
+          <p>{t("tradeRecoveryWork")} · {new Date(item.savedAt).toLocaleString()} · {item.id.slice(0,8)}</p>
+          <button onClick={()=>run(()=>restoreRecovery(item.id))}>{t("tradeRecoveryRestore")}</button>{" "}
+          <button onClick={()=>run(async()=>{if(await confirm(t("tradeRecoveryDeleteConfirm"))){await window.storeflow.call("tradeRecoveryDelete",{id:item.id});setRecoveryItems(await window.storeflow.call<TradeRecoveryItem[]>("tradeRecoveryList"));if(recoveryRef.current?.id===item.id){recoveryRef.current=null;setRecoverySaved(null);autosaver.forget();setAutosave(false);}}})}>{t("tradeRecoveryDelete")}</button>
+        </div>)}
+        <button onClick={()=>setRecoveryOpen(false)}>{t("tradeRecoveryLater")}</button>
+      </Modal>}
+      {leaving && <Modal title={t("tradeSessionLeaveTitle")} close={() => answerLeaving("cancel")}>
+        <p>{t(leaving.recovery?"tradeRecoveryQuitFailed":"tradeSessionLeaveMessage")}</p>
+        <div className="toolbar">
+          <button className="primary" onClick={() => answerLeaving("save")}>{t(leaving.recovery?"tradeRecoveryRetry":"tradeSessionSave")}</button>
+          <button onClick={() => answerLeaving("discard")}>{t(leaving.recovery?"tradeRecoveryExit":"tradeSessionLeaveDiscard")}</button>
+          <button onClick={() => answerLeaving("cancel")}>{t("cancel")}</button>
+        </div>
+      </Modal>}
     </Modal>
   );
 }

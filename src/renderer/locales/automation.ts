@@ -1,5 +1,7 @@
+import {workflowTradeText} from "../../shared/workflow-trade-text";
 // Строки раздела «Автоматизация»: сценарии, запуски, подтверждения, уведомления.
 const ru = {
+  ...workflowTradeText.ru,
   automation: "Автоматизация",
   wfIntro:
     "Сценарии делают рутину сами: по расписанию, при появлении файла в папке или по кнопке. Шаги берутся из фиксированного набора, а изменение цен всегда ждёт вашего подтверждения.",
@@ -167,6 +169,7 @@ const ru = {
   wfErrFields: "Проверьте заполнение полей",
 };
 const uk: Record<keyof typeof ru, string> = {
+  ...workflowTradeText.uk,
   automation: "Автоматизація",
   wfIntro:
     "Сценарії роблять рутину самі: за розкладом, коли в папці з’являється файл, або за кнопкою. Кроки беруться з фіксованого набору, а зміна цін завжди чекає вашого підтвердження.",
@@ -334,6 +337,7 @@ const uk: Record<keyof typeof ru, string> = {
   wfErrFields: "Перевірте заповнення полів",
 };
 const en: Record<keyof typeof ru, string> = {
+  ...workflowTradeText.en,
   automation: "Automation",
   wfIntro:
     "Workflows do the routine for you: on a schedule, when a file appears in a folder, or on a button. Steps come from a fixed set, and any price change always waits for your approval.",

@@ -39,6 +39,11 @@ export const TRADE_LIMITS = {
 };
 type Source = {
   path: string;
+  name?: string;
+  /** Imported names/paths are metadata, never authority to read the former source. */
+  detached?: boolean;
+  originalPath?: string;
+  identity?: { dev: string; ino: string };
   hash: string;
   buffer: Buffer;
   xlsx?: boolean;
@@ -65,8 +70,12 @@ export type TradeSession = {
   plan?: TradePlan;
   proposed?: TradeTable[];
   analysis?: TradeAnalysis;
+  demand?: {revision:number;result:import("../../shared/trading.js").TradeDemandResult};
   quality?: { revision: number; result: TradeQuality };
   used: Set<string>;
+  busy?: boolean;
+  document?: { path: string; savedAt: string };
+  recovery?: { owner: string; demo: boolean; id: string; fingerprint?: string; savedAt?: string };
 };
 const hash = (buffer: Buffer) =>
   createHash("sha256").update(buffer).digest("hex");
@@ -103,7 +112,7 @@ function exactNumber(value: Decimal): number {
   return number;
 }
 
-function makeTable(id: string, raw: Raw): TradeTable {
+export function makeTable(id: string, raw: Raw): TradeTable {
   const { matrix, headerRow, grouped } = raw;
   if (headerRow < 1 || headerRow > matrix.length)
     throw new Error("Строка заголовков вне листа");
@@ -167,7 +176,7 @@ function makeTable(id: string, raw: Raw): TradeTable {
     );
   return {
     id,
-    file: path.basename(raw.source.path),
+    file: raw.source.name ?? path.basename(raw.source.path),
     sheet: raw.sheet,
     headers,
     rows,
@@ -178,7 +187,9 @@ function makeTable(id: string, raw: Raw): TradeTable {
   };
 }
 
-export async function openTradeFiles(files: string[]): Promise<TradeSession> {
+export type CapturedTradeSource = {file: string; buffer: Buffer; identity: {dev:string;ino:string}};
+export async function openTradeFiles(files: string[], captured?: CapturedTradeSource): Promise<TradeSession> {
+  if(captured && (files.length!==1 || path.resolve(files[0])!==captured.file)) throw new Error("Некорректный снимок торговой книги");
   if (!files.length || files.length > TRADE_LIMITS.files)
     throw new Error("Выберите от 1 до 10 файлов");
   const session: TradeSession = {
@@ -194,16 +205,17 @@ export async function openTradeFiles(files: string[]): Promise<TradeSession> {
   let cells = 0,
     bytes = 0;
   for (const file of files) {
-    const real = await fs.realpath(file);
+    const real = captured ? captured.file : await fs.realpath(file);
     if (paths.has(real.toLowerCase()))
       throw new Error("Один исходный файл выбран дважды");
     paths.add(real.toLowerCase());
-    const size = (await fs.stat(real)).size;
+    const size = captured ? captured.buffer.length : (await fs.stat(real)).size;
     bytes += size;
     if (size > TRADE_LIMITS.bytes || bytes > TRADE_LIMITS.bytes * 3)
       throw new Error("Лимит: 30 МБ на файл и 90 МБ на сеанс");
-    const buffer = await fs.readFile(real);
-    const source: Source = { path: real, buffer, hash: hash(buffer) };
+    const buffer = captured ? captured.buffer : await fs.readFile(real);
+    const identity = captured ? captured.identity : await fs.stat(real, { bigint: true });
+    const source: Source = { path: real, name: path.basename(real), buffer, hash: hash(buffer), identity: { dev: identity.dev.toString(), ino: identity.ino.toString() } };
     const ext = path.extname(real).toLowerCase();
     const raws: Omit<Raw, "source">[] = [];
     if (ext === ".xlsx") {
@@ -421,6 +433,7 @@ export function checkpoint(s: TradeSession) {
   s.plan = undefined;
   s.proposed = undefined;
   s.analysis = undefined;
+  s.demand = undefined;
 }
 export function configureTrade(
   s: TradeSession,
@@ -441,6 +454,7 @@ export function configureTrade(
   s.plan = undefined;
   s.proposed = undefined;
   s.analysis = undefined;
+  s.demand = undefined;
 }
 export function undoTrade(s: TradeSession) {
   const old = s.undo.pop();
@@ -451,6 +465,7 @@ export function undoTrade(s: TradeSession) {
   s.plan = undefined;
   s.proposed = undefined;
   s.analysis = undefined;
+  s.demand = undefined;
 }
 export function excludeTradeRows(s: TradeSession, selection: TradeRowRef[]) {
   const byTable = new Map<string, Set<number>>();
@@ -614,15 +629,18 @@ export async function assertTradeOutput(s: TradeSession, output: string) {
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
   }
-  const dest = await fs.stat(output).catch((e: NodeJS.ErrnoException) => {
+  const dest = await fs.stat(output, { bigint: true }).catch((e: NodeJS.ErrnoException) => {
     if (e.code !== "ENOENT") throw e;
     return null;
   });
-  for (const raw of s.raw.values()) {
-    const stat = await fs.stat(raw.source.path);
+  for (const source of new Set([...s.raw.values()].map(raw => raw.source))) {
+    const stat = source.detached ? source.identity : await fs.stat(source.path, { bigint: true }).catch((e: NodeJS.ErrnoException) => {
+      if (e.code !== "ENOENT") throw e;
+      return source.identity;
+    });
     if (
-      real.toLowerCase() === raw.source.path.toLowerCase() ||
-      (dest && stat.dev === dest.dev && stat.ino === dest.ino)
+      real.toLowerCase() === path.resolve(source.originalPath ?? source.path).toLowerCase() ||
+      (dest && stat && stat.dev.toString() === dest.dev.toString() && stat.ino.toString() === dest.ino.toString())
     )
       throw new Error("Исходный файл защищён: выберите новый файл");
   }

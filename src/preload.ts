@@ -5,6 +5,22 @@ import { stripIpcErrorPrefix } from "./shared/ipc-error.js";
 contextBridge.exposeInMainWorld(
   "storeflow",
   Object.freeze({
+    onPrepareClose: (callback: () => Promise<boolean>) => {
+      let active: string | undefined;
+      const listener = (_event: unknown, token: string) => {
+        if (active === token) return;
+        active=token;
+        void Promise.resolve().then(callback).then(
+          ok => {if(active===token){if(ok) document.documentElement.inert=true;ipcRenderer.send("storeflow:closeReply", token, ok);}},
+          () => {if(active===token)ipcRenderer.send("storeflow:closeReply", token, false);},
+        );
+      };
+      const resume=(_event:unknown,token:string)=>{if(active===token){active=undefined;document.documentElement.inert=false;}};
+      ipcRenderer.on("storeflow:prepareClose", listener);
+      ipcRenderer.on("storeflow:resumeClose", resume);
+      ipcRenderer.send("storeflow:closeReady", true);
+      return () => {active=undefined;document.documentElement.inert=false;ipcRenderer.removeListener("storeflow:prepareClose", listener);ipcRenderer.removeListener("storeflow:resumeClose", resume);ipcRenderer.send("storeflow:closeReady", false);};
+    },
     // Ошибка действия приходит с технической приставкой Electron; окно получает только текст ошибки.
     call: async (action: Action, input: unknown = {}) => {
       try {
