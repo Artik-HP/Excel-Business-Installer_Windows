@@ -67,6 +67,8 @@ export const publicActions = [
 ] as const satisfies readonly Action[];
 /** Только для main: окно вызвать их не может. */
 export const internalActions = [
+  "assistantRemember",
+  "assistantEditPreview",
   "telegramRead",
   "authAudit",
   // параметры записи CSV для загрузки из облака, которую выполняет main (D-9, проход 2 от 19.10.2026)
@@ -226,7 +228,7 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "notificationsRead",
     "automationStatus",
   ],
-  assistant: ["assistantPlan", "assistantExport"],
+  assistant: ["assistantPlan", "assistantExport", "assistantChat", "assistantHistory", "assistantHistoryClear", "assistantStatus", "assistantAttach", "assistantAttachPath", "assistantEditSave"],
   admin: [
     "backgroundStatus",
     "backgroundSet",

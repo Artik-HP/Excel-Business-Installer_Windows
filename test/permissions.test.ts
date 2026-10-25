@@ -46,6 +46,10 @@ describe("Every action has exactly one owner", () => {
     // рабочего потока параметры записи CSV, чтобы писать файл загрузки из облака по настройкам программы.
     // Окну он недоступен, а ответ содержит четыре параметра записи, а не настройки целиком (см. test/connections-write-options.test.ts).
     expect([...internalActions]).toEqual([
+      // Историю пишет только main после проверенного ответа модели; renderer не может её подменить.
+      "assistantRemember",
+      // Предпросмотр изменения файла запрашивает только main по ответу модели.
+      "assistantEditPreview",
       "telegramRead",
       "authAudit",
       "textWriteOptions",

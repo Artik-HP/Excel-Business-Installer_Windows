@@ -9,7 +9,7 @@ import { dayOf, matchName, normalize, tokenize } from "./words.js";
 const int = (min: number, max: number) => z.number().int().min(min).max(max);
 const name = z.string().trim().min(1).max(150).optional();
 const days = int(1, 3650);
-const modelSchema = z.discriminatedUnion("name", [
+export const modelSchema = z.discriminatedUnion("name", [
   z.object({
     name: z.literal("lowStock"),
     threshold: int(0, 1_000_000).nullable().default(null),

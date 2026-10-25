@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import {
   isChannelConfig,
+  OPENROUTER_SOL,
   type IntegrationConfig,
   type IntegrationInfo,
   type IntegrationList,
@@ -141,12 +142,13 @@ function IntegrationCard({
           )
         ) : kind === "llm" ? (
           <>
+            <button disabled={busy} onClick={() => patch(OPENROUTER_SOL)}>{t("igSolPreset")}</button>
             {field(
               t("igBaseUrl"),
               <input
                 value={(config as LlmConfig).baseUrl}
                 maxLength={300}
-                placeholder="https://api.openai.com/v1"
+                placeholder={OPENROUTER_SOL.baseUrl}
                 onChange={(e) => patch({ baseUrl: e.target.value })}
               />,
             )}
@@ -155,7 +157,7 @@ function IntegrationCard({
               <input
                 value={(config as LlmConfig).model}
                 maxLength={100}
-                placeholder="gpt-4o-mini"
+                placeholder={OPENROUTER_SOL.model}
                 onChange={(e) => patch({ model: e.target.value })}
               />,
             )}

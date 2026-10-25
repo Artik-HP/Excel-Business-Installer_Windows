@@ -14,6 +14,7 @@ import { documentActions } from "./documents.js";
 import { workflowActions, type AutomationEvent } from "./workflow.js";
 import { integrationActions } from "./integrations.js";
 import { assistantActions } from "./assistant.js";
+import { assistantChatActions } from "./assistant-chat.js";
 import { authActions } from "./auth.js";
 import { lotActions, batchSchema } from "./lots.js";
 import { connectionActions } from "./connections.js";
@@ -421,6 +422,7 @@ export const actions = {
   ...workflowActions,
   ...integrationActions,
   ...assistantActions,
+  ...assistantChatActions,
   ...authActions,
   ...lotActions,
   ...connectionActions,

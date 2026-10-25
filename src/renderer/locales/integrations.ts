@@ -1,5 +1,6 @@
 // Строки раздела «Интеграции»: внешние сервисы (необязательные), токены, проверка связи.
 const ru = {
+  igSolPreset: "Заполнить OpenRouter — GPT-6.1 Sol",
   integrations: "Интеграции",
   igIntro:
     "Внешние сервисы необязательны: вся программа работает без интернета и без подписок. Подключайте их, только если они нужны, — по умолчанию всё выключено.",
@@ -27,10 +28,10 @@ const ru = {
   igBaseUrl: "Адрес сервера (до /chat/completions)",
   igModelName: "Имя модели",
   igModelHint:
-    "Например, https://api.openai.com/v1 и gpt-4o-mini; для своего сервера — http://localhost:11434/v1. Для проверки используйте «Отправить тест»: работа с конкретными облачными сервисами зависит от их условий.",
+    "Для GPT-6.1 Sol нажмите «Заполнить OpenRouter», включите подключение, сохраните ключ OpenRouter и настройки. Для своего сервера — http://localhost:11434/v1. Проверка: «Отправить тест».",
   igKeyModel: "Ключ API (для сервера на этом компьютере не нужен)",
   igPrivacyModel:
-    "Если на странице помощника отмечено «внешняя модель», серверу модели уходит только текст вашего запроса; данные базы не передаются. Ответ модели проверяется схемой: названия действий, путей и запросов в нём не принимаются.",
+    "В режиме плана модели уходит только запрос. В «Авто» и «Разговоре» отправляются последние сообщения и краткие итоги планов, без строк таблиц и содержимого файлов. Ответ проверяется схемой; изменения требуют отдельного подтверждения. Ключ доступен только основному процессу программы.",
   igTokenTelegram: "Токен бота",
   igTokenWebhook: "Токен (значение заголовка)",
   igTokenSave: "Сохранить токен",
@@ -66,6 +67,7 @@ const ru = {
   igHow_api: "Не поддерживается: программа не открывает сетевых портов.",
 };
 const uk: Record<keyof typeof ru, string> = {
+  igSolPreset: "Заповнити OpenRouter — GPT-6.1 Sol",
   integrations: "Інтеграції",
   igIntro:
     "Зовнішні сервіси необов'язкові: уся програма працює без інтернету та без підписок. Підключайте їх, лише якщо вони потрібні, — за замовчуванням усе вимкнено.",
@@ -96,7 +98,7 @@ const uk: Record<keyof typeof ru, string> = {
     "Наприклад, https://api.openai.com/v1 і gpt-4o-mini; для власного сервера — http://localhost:11434/v1. Для перевірки скористайтеся «Надіслати тест»: робота з конкретними хмарними сервісами залежить від їхніх умов.",
   igKeyModel: "Ключ API (для сервера на цьому комп’ютері не потрібен)",
   igPrivacyModel:
-    "Якщо на сторінці помічника позначено «зовнішня модель», серверу моделі йде лише текст вашого запиту; дані бази не передаються. Відповідь моделі перевіряється схемою: назви дій, шляхів і запитів у ній не приймаються.",
+    "У режимі плану надсилається лише запит. В «Авто» й «Розмові» — останні повідомлення та короткі підсумки планів, без рядків таблиць і вмісту файлів. Відповідь перевіряється схемою; зміни потребують окремого підтвердження. Ключ доступний лише основному процесу програми.",
   igTokenTelegram: "Токен бота",
   igTokenWebhook: "Токен (значення заголовка)",
   igTokenSave: "Зберегти токен",
@@ -132,6 +134,7 @@ const uk: Record<keyof typeof ru, string> = {
   igHow_api: "Не підтримується: програма не відкриває мережевих портів.",
 };
 const en: Record<keyof typeof ru, string> = {
+  igSolPreset: "Fill in OpenRouter — GPT-6.1 Sol",
   integrations: "Integrations",
   igIntro:
     "External services are optional: the whole program works offline and without subscriptions. Connect them only if you need them — everything is off by default.",
@@ -162,7 +165,7 @@ const en: Record<keyof typeof ru, string> = {
     "For example https://api.openai.com/v1 and gpt-4o-mini; for your own server http://localhost:11434/v1. Use “Send a test” to check it: how a particular cloud service works depends on its terms.",
   igKeyModel: "API key (not needed for a server on this computer)",
   igPrivacyModel:
-    "If “external model” is ticked on the assistant page, only the text of your request goes to the model server; no database data is sent. The model's answer is checked by a schema: names of actions, paths or queries are not accepted.",
+    "Plan mode sends only the request. Auto and Conversation send recent messages and brief plan summaries, without table rows or file contents. Replies are validated; changes require separate confirmation. Only the main application process can access the key.",
   igTokenTelegram: "Bot token",
   igTokenWebhook: "Token (header value)",
   igTokenSave: "Save token",

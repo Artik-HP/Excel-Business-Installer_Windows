@@ -255,7 +255,8 @@ export class Service {
       metrics: this.analytics.metrics(p),
       settings: Object.fromEntries(
         this.db
-          .all<{ key: string; value: string }>("SELECT * FROM settings")
+          // История диалогов принадлежит конкретному пользователю и не входит в общий снимок UI.
+          .all<{ key: string; value: string }>("SELECT * FROM settings WHERE key NOT LIKE 'assistant.chat.%'")
           .map((r) => [r.key, r.value]),
       ),
       imports: this.db.all(

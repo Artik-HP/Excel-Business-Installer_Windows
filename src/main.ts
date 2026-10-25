@@ -36,6 +36,15 @@ import {
 import type { z } from "zod";
 import { Integrations } from "./core/integrations/index.js";
 import { IntegrationStore } from "./core/integrations/store.js";
+import { Conversation } from "./core/assistant/conversation.js";
+import {
+  attachmentTableExtensions,
+  attachmentTextExtensions,
+  type ChatAttachment,
+  type ChatHistory,
+  type EditPreview,
+} from "./shared/assistant-chat.js";
+import type { Plan } from "./shared/assistant.js";
 import { TelegramCommands } from "./core/integrations/telegram-commands.js";
 import { Connections } from "./core/connections/index.js";
 import { ConnectionStore } from "./core/connections/store.js";
@@ -293,6 +302,8 @@ let current: SessionUser | null = null;
 /** Защита включена, когда есть хотя бы один пользователь; файл читается при изменениях, а не на каждый вызов. */
 let protectedOn = false;
 let authorityEpoch = 0;
+let assistantEpoch = 0;
+const conversation = new Conversation();
 function publishWorkflowAuthority(){
   const caps=current?roleCapabilities[current.role]:[];
   worker.postMessage({authorityEpoch,tradeWorkflowAllowed:!protectedOn||Boolean(current&&caps.includes("automation")&&caps.includes("data")),principal:protectedOn?current?.id:"anonymous"});
@@ -543,6 +554,37 @@ async function planWithModel(input: { query: string }) {
       ? { query: input.query, modelAnswer: answer.text }
       : { query: input.query, modelError: answer.message },
   );
+}
+const attachmentExtensions = new Set([
+  ...attachmentTableExtensions,
+  ...attachmentTextExtensions,
+]);
+async function chatWithModel(input: {
+  message: string;
+  mode: "auto" | "chat";
+  attachments?: ChatAttachment[];
+}) {
+  const epoch = authorityEpoch;
+  const dataEpoch = assistantEpoch;
+  const check = () => {
+    authorize("assistantChat", input);
+    if (epoch !== authorityEpoch || dataEpoch !== assistantEpoch || quitting)
+      throw new Error("Диалог изменился или сеанс завершён. Отправьте сообщение ещё раз.");
+  };
+  return conversation.send(input.message, input.mode, {
+    load: async () => await callWorker("assistantHistory", {}) as ChatHistory,
+    save: messages => { check(); return callWorker("assistantRemember", { messages }); },
+    ask: (messages, mode, language) => integrations.chat(messages, mode, language),
+    plan: async (query, modelAnswer) => {
+      check();
+      return await callWorker("assistantPlan", { query, modelAnswer }) as Plan;
+    },
+    editPreview: async (id, edit) => {
+      check();
+      return await callWorker("assistantEditPreview", { id, edit }) as EditPreview;
+    },
+    check,
+  }, input.attachments);
 }
 const authKeys = new Set<Action>([
   "session",
@@ -917,6 +959,15 @@ else {
                 ].join(", "),
             );
           const parsed = result.data;
+          if (key === "assistantStatus") {
+            const info = integrations.list().items.find(i => i.id === "llm")!;
+            const cfg = info.config as { baseUrl: string; model: string };
+            const loopback = cfg.baseUrl && ["localhost", "127.0.0.1", "[::1]"].includes(new URL(cfg.baseUrl).hostname);
+            return { ready: Boolean(info.enabled && cfg.baseUrl && cfg.model && (info.secret || loopback)), model: cfg.model };
+          }
+          if (["demo", "demoReset", "restore", "assistantHistoryClear"].includes(key)) assistantEpoch++;
+          if (key === "assistantChat")
+            return chatWithModel(parsed as Parameters<typeof chatWithModel>[0]);
           if (key === "backgroundStatus") return backgroundSettings.status();
           if (key === "backgroundSet")
             return backgroundSettings.set(
@@ -1032,6 +1083,13 @@ else {
             file = await validateDroppedPath((parsed as { path: string }).path);
           // Действия новых модулей: диалоги описаны декларативно (shared/dialogs.ts).
           let files: string[] | undefined;
+          // Перетащенные в чат файлы: каждый путь проверяется так же, как для раздела Excel.
+          if (key === "assistantAttachPath")
+            files = await Promise.all(
+              (parsed as { paths: string[] }).paths.map((p) =>
+                validateDroppedPath(p, attachmentExtensions),
+              ),
+            );
           const spec = specFor(key, parsed);
           if (spec) {
             if (spec.confirm) {

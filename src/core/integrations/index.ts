@@ -13,6 +13,8 @@ import {
   type WebhookConfig,
 } from "../../shared/integrations.js";
 import type { FetchLike } from "./http.js";
+import { askChatModel, type ChatModelResult } from "./chat-model.js";
+import type { ChatMessage } from "../../shared/assistant-chat.js";
 import {
   TELEGRAM_API,
   askModel,
@@ -165,6 +167,12 @@ export class Integrations {
   }
 
   // ---------- внешняя модель ----------
+  async chat(messages: ChatMessage[], mode: "auto" | "chat", language: string): Promise<ChatModelResult> {
+    const info = this.store.get("llm");
+    if (!info.enabled) return { ok: false, message: "Внешняя модель выключена: включите её в разделе «Интеграции»" };
+    return askChatModel(this.fetchImpl, this.store.secret("llm"), info.config as LlmConfig,
+      messages, mode, dayOf(this.now()), language);
+  }
   private async testModel(): Promise<SendResult> {
     const info = this.store.get("llm");
     const answer = await askModel(

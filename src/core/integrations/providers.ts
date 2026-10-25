@@ -180,8 +180,8 @@ export async function askModel(
       headers,
       JSON.stringify({
         model: config.model,
-        temperature: 0,
-        max_tokens: 300,
+        ...(config.model.startsWith("openai/gpt-6") ? { reasoning: { effort: "low" } } : { temperature: 0 }),
+        max_tokens: config.model.startsWith("openai/gpt-6") ? 2048 : 300,
         messages: [
           { role: "system", content: llmSystemPrompt(today) },
           { role: "user", content: query },

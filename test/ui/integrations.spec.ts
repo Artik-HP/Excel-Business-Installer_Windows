@@ -441,6 +441,7 @@ test("model: a key is stored encrypted, a test reaches the server, the assistant
   seen.length = 0;
   modelReply = '{"name":"lowStock","threshold":5,"inclusive":false}';
   await nav("AI-помощник");
+  await page.getByLabel("Режим помощника").selectOption("plan");
   await page.getByLabel("Что нужно сделать").fill("Покажи что-нибудь ненужное");
   await page.getByRole("button", { name: "Составить план" }).click();
   await expect(
