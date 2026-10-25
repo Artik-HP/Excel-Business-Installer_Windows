@@ -74,6 +74,156 @@ function response(content: unknown, status = 200): FetchLike {
 }
 
 describe("Conversational model boundary", () => {
+  it("classifies a JSON null envelope as an invalid answer, not a network outage", async () => {
+    const result = await askChatModel(
+      async () => new Response("null"),
+      "secret",
+      config,
+      [user],
+      "auto",
+      "2026-10-25",
+      "ru",
+    );
+    expect(result).toEqual({
+      ok: false,
+      message: "Ответ модели не похож на ожидаемый",
+    });
+  });
+  it.each([502, 503, 504, "network"])(
+    "retries a temporary %s failure once and returns validated usage",
+    async (failure) => {
+      const fetchImpl = vi.fn<FetchLike>();
+      if (failure === "network")
+        fetchImpl.mockRejectedValueOnce(new Error("private-address-and-key"));
+      else if (typeof failure === "number")
+        fetchImpl.mockResolvedValueOnce(
+          new Response("private-error", { status: failure }),
+        );
+      fetchImpl.mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            choices: [{ message: { content: JSON.stringify(success) } }],
+            usage: {
+              prompt_tokens: 120,
+              completion_tokens: 30,
+              total_tokens: 150,
+            },
+          }),
+        ),
+      );
+      const result = await askChatModel(
+        fetchImpl,
+        "secret",
+        config,
+        [user],
+        "auto",
+        "2026-10-25",
+        "ru",
+      );
+      expect(result).toEqual({
+        ok: true,
+        answer: success,
+        usage: { promptTokens: 120, completionTokens: 30, totalTokens: 150 },
+      });
+      expect(fetchImpl).toHaveBeenCalledTimes(2);
+      expect(fetchImpl.mock.calls[0][1].body).toBe(
+        fetchImpl.mock.calls[1][1].body,
+      );
+      expect(fetchImpl.mock.calls[1][1].redirect).toBe("manual");
+    },
+  );
+  it.each([401, 402, 403, 404, 429])(
+    "never retries a permanent HTTP %s failure",
+    async (status) => {
+      const fetchImpl = vi.fn(response(success, status));
+      expect(
+        (
+          await askChatModel(
+            fetchImpl,
+            "secret",
+            config,
+            [user],
+            "auto",
+            "2026-10-25",
+            "ru",
+          )
+        ).ok,
+      ).toBe(false);
+      expect(fetchImpl).toHaveBeenCalledOnce();
+    },
+  );
+  it("limits temporary failures to two attempts and hides response bodies", async () => {
+    const fetchImpl = vi.fn(
+      async () => new Response("PRIVATE-API-ERROR", { status: 503 }),
+    );
+    const result = await askChatModel(
+      fetchImpl,
+      "secret",
+      config,
+      [user],
+      "auto",
+      "2026-10-25",
+      "ru",
+    );
+    expect(result).toEqual({
+      ok: false,
+      message: "Сервер модели ответил ошибкой 503",
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+  it("keeps the original deadline across retry and never retries a timeout", async () => {
+    vi.useFakeTimers();
+    const fetchImpl = vi.fn<FetchLike>();
+    fetchImpl.mockImplementationOnce(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 59_000));
+      return new Response("temporary", { status: 503 });
+    });
+    fetchImpl.mockImplementation(
+      (_url, init) =>
+        new Promise((_resolve, reject) =>
+          init.signal.addEventListener("abort", () =>
+            reject(new Error("PRIVATE")),
+          ),
+        ),
+    );
+    const pending = askChatModel(
+      fetchImpl,
+      "secret",
+      config,
+      [user],
+      "auto",
+      "2026-10-25",
+      "ru",
+    );
+    await vi.advanceTimersByTimeAsync(60_001);
+    expect(await pending).toEqual({
+      ok: false,
+      message: "Сервер не ответил за 60 секунд",
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+  it("ignores invalid usage without losing a valid answer", async () => {
+    const result = await askChatModel(
+      async () =>
+        new Response(
+          JSON.stringify({
+            choices: [{ message: { content: JSON.stringify(success) } }],
+            usage: {
+              prompt_tokens: -1,
+              completion_tokens: 2,
+              total_tokens: "3",
+            },
+          }),
+        ),
+      "secret",
+      config,
+      [user],
+      "auto",
+      "2026-10-25",
+      "ru",
+    );
+    expect(result).toEqual({ ok: true, answer: success });
+  });
   it("uses OpenRouter with authenticated, bounded history and no unsupported temperature", async () => {
     let received: { url: string; body: string; auth?: string } | undefined;
     const server = http.createServer((req, res) => {

@@ -1002,6 +1002,10 @@ else {
             }
           }
           let file: string | undefined;
+          if (key === "assistantCopy") {
+            clipboard.writeText((parsed as { text: string }).text);
+            return { copied: true };
+          }
           if (key === "excelFormulaCopy") {
             await clipboard.writeText((parsed as { prompt: string }).prompt);
             return { copied: true };

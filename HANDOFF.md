@@ -1,5 +1,15 @@
 # StoreFlow: актуальная передача работы — 25.10.2026
 
+## Исходники и отдельный проверенный комплект — 0.4.9
+
+По заданию `prompts/storeflow/STOREFLOW_MODERNIZATION_049_2026-10-25.md` выполнен законченный объём модернизации. Итог и индекс семи отчётов: [07-RELEASE-0.4.9.md](audit-evidence/20261025-modernization-049/07-RELEASE-0.4.9.md), подробные [проверки](audit-evidence/20261025-modernization-049/05-TEST-RESULTS-0.4.9.md), [остатки](audit-evidence/20261025-modernization-049/06-REMAINING-ISSUES-0.4.9.md). Вердикт READY WITH LIMITATIONS, инженерная оценка 84/100.
+
+Исправлены неизвестные AI-фильтры, null-ответ API, скрытый предел экспорта и краткая блокировка LocalRegistry; добавлены поиск реального товара, ограниченный retry модели, usage и копирование ответа. Документация — [MODERNIZATION_049.md](docs/MODERNIZATION_049.md). Миграций и обновлений зависимостей нет. Пользовательский docs/ASSISTANT_FILE_REVISIONS_048.md сохранён отдельно от собственной дельты.
+
+Финальные typecheck/lint/1909 unit в 120 файлах/build:win PASS. Dev UI 197 PASS до последней правки реестра, 18 связанных dev UI PASS после неё; финальный packaged UI 195 PASS + 2 dev-only SKIP (оба PASS в dev). EXE/MSI/portable в `local-work/stages/20261025-modernization-049/artifacts`; manifest `artifacts.json` рядом. Все payload/docs сверены; MSI cabinet ASAR совпадает; unpacked/portable smoke и native Excel 12.0 read-only PASS. Установки/upgrade/подписи/live OpenRouter нет. Вопрос встроенного undici 7.29.1 и dev advisories остаётся открытым, не закрывать его отсутствием npm-пакета в ASAR.
+
+**CURRENT по-прежнему 0.4.8, пути main/example сохранены.** Команды выбора 0.4.9 — в итоговом отчёте. Снимки исходников/Git `local-work/archives/20261025-modernization-049-initial` и `-final`; проверка дельты/границ — SOURCE-DELTA.json/AFTER.json в новом evidence. Прежний EPERM/первый FAIL сборки сохранён, исправление имеет красную/зелёную регрессию. Commit/push не выполнялись. Продолжать от фактического dirty-дерева и новых отчётов; старые разделы ниже — история прежних этапов.
+
 ## Актуальный запуск — 0.4.8
 
 В продолжении Codex проверены коммит `9a2a833`, текущий typecheck, полнота каталога ошибок и совпадение готового пакета с исходниками (168 compiled-файлов, 34 документа). Через штатные SELECT и OPEN выбрана и открыта сборка `local-work/stages/20261025-fileops-048/artifacts`; CURRENT теперь указывает на неё. Прежние пути main/example и примеров сохранены и сравнены до/после. В реальном окне подтверждены 0.4.8 и рабочая база, приложение оставлено открытым. При дальнейшем переходе в AI-помощник Computer Use обнаружил пользовательский ввод; последующие клики прекращены. Актуальный процесс проверять по `local-work/last-launch.json`, запись продолжения — в `local-work/stages/20261025-fileops-048/REPORT.md`. Исторические указания CURRENT=0.4.7 ниже больше не являются текущим выбором.

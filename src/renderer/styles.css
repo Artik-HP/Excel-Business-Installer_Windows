@@ -1965,6 +1965,11 @@ fieldset.trade-workspace { border: 0; padding: 0; margin: 0; min-width: 0; }
 .formula-result { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
 .formula-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
 
+.as-message .as-copy {
+  font-size: .75rem;
+  min-height: 28px;
+  padding: 2px 8px;
+}
 /* Помощник 0.4.8: компактная переписка, поле сообщения и предпросмотр. Подписи, скрытые визуально,
    остаются для экранного диктора; закрытые раскрывающиеся блоки стоят в одной строке с режимом. */
 .as-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

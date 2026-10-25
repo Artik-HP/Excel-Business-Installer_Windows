@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-25T19:14:20.6406203Z",
+  "head": "f6a70c5d21d76c0504d50f4318a8b6ab2f3b9bf9",
+  "branch": "feature/storeflow-expansion",
+  "node": "v24.21.0",
+  "npm": "11.19.0",
+  "status": [
+    " M docs/ASSISTANT_FILE_REVISIONS_048.md",
+    "?? audit-evidence/20261023-prompt-reconciliation/delta-parent-vscode-r2/verify/",
+    "?? audit-evidence/20261023-prompt-reconciliation/delta-project-r2/verify/",
+    "?? audit-evidence/20261023-prompt-reconciliation/delta-project/verify/",
+    "?? audit-evidence/20261025-modernization-049/",
+    "?? prompts/storeflow/STOREFLOW_MODERNIZATION_049_2026-10-25.md"
+  ],
+  "files": [
+    {
+      "path": "C:\\Users\\artik\\AppData\\Roaming\\storeflow-desktop\\storeflow.sqlite",
+      "bytes": 483328,
+      "mtime": "2026-10-25T18:17:04.0489125Z",
+      "sha256": "EE96A9D536B3AD27DEC41703E95CD8BB51681412843140797E1C214C0D68FD64"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Roaming\\storeflow-desktop\\storeflow.sqlite-wal",
+      "exists": false
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Roaming\\storeflow-desktop\\storeflow.sqlite-shm",
+      "exists": false
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\storeflow.sqlite",
+      "bytes": 483328,
+      "mtime": "2026-10-25T05:17:35.0390343Z",
+      "sha256": "0361C1DF7D0648C5A24C628C742F248BD2DC779CD093F9DDFCE88FCB256202A0"
+    },
+    {
+      "path": "local-work/profiles/main/storeflow.sqlite-wal",
+      "exists": false
+    },
+    {
+      "path": "local-work/profiles/main/storeflow.sqlite-shm",
+      "exists": false
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example\\storeflow.sqlite",
+      "bytes": 483328,
+      "mtime": "2026-10-23T01:24:38.3963700Z",
+      "sha256": "CCCA3906DF10ADB6B2B52833FF3530F6FEE63FCC874BEEB807564C9C68729D10"
+    },
+    {
+      "path": "local-work/profiles/example/storeflow.sqlite-wal",
+      "exists": false
+    },
+    {
+      "path": "local-work/profiles/example/storeflow.sqlite-shm",
+      "exists": false
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\CURRENT.json",
+      "bytes": 361,
+      "mtime": "2026-10-25T17:15:14.3500485Z",
+      "sha256": "7775930CE17BC5169E616B2F6D61FDAE7D94C642C827A782332DE4AF955D150B"
+    },
+    {
+      "path": "local-work/CURRENT.json-wal",
+      "exists": false
+    },
+    {
+      "path": "local-work/CURRENT.json-shm",
+      "exists": false
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261025-fileops-048\\artifacts\\win-unpacked\\resources\\app.asar",
+      "bytes": 83061936,
+      "mtime": "2026-10-25T16:27:23.9326860Z",
+      "sha256": "0D3D16A2AA2F8FA937FD5804D9C0A33D8212DA47856A50AA111A9E0DFAE205A7"
+    },
+    {
+      "path": "local-work/stages/20261025-fileops-048/artifacts/win-unpacked/resources/app.asar-wal",
+      "exists": false
+    },
+    {
+      "path": "local-work/stages/20261025-fileops-048/artifacts/win-unpacked/resources/app.asar-shm",
+      "exists": false
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\ASSISTANT_FILE_REVISIONS_048.md",
+      "bytes": 9295,
+      "mtime": "2026-10-25T18:37:03.7289047Z",
+      "sha256": "DCCFE44174E9DBA8862384534853AC3A3552A5A83E4D69019592C096F23240BE"
+    },
+    {
+      "path": "docs/ASSISTANT_FILE_REVISIONS_048.md-wal",
+      "exists": false
+    },
+    {
+      "path": "docs/ASSISTANT_FILE_REVISIONS_048.md-shm",
+      "exists": false
+    }
+  ],
+  "processes": []
+}

@@ -17,6 +17,8 @@ import { asText, type AsKey, type AsLang } from "./strings.js";
 // Планировщик запросов: намерение → план из шагов, которые вызывают существующие действия
 // программы. Построение плана только читает данные; меняющий шаг (черновики заказов) выполняется
 // отдельным действием и только с подтверждением.
+import { likePattern } from "../search-fold.js";
+
 const PREVIEW_ROWS = 200;
 const MAX_ROWS = 20_000;
 type Full = { columns: PlanColumn[]; rows: PlanCell[][] };
@@ -96,6 +98,18 @@ export class Assistant {
     if (input.modelError)
       warnings.push(t("w_modelDown", { reason: input.modelError }));
     const ctx = this.context(now);
+    let unresolvedFilter = false;
+    const addNotes = (notes: ParseNote[]) => {
+      for (const n of notes) warnings.push(this.note(n, t));
+      unresolvedFilter ||= notes.some((n) =>
+        [
+          "storeUnknown",
+          "supplierUnknown",
+          "storeAmbiguous",
+          "supplierAmbiguous",
+        ].includes(n.kind),
+      );
+    };
     let intent: Intent | null = input.intent ?? null;
     let engine: Plan["engine"] = input.intent ? "model" : "local";
     // Ответ внешней модели проверяется той же схемой, что и локальный разбор.
@@ -105,7 +119,7 @@ export class Assistant {
       if (checked.success) {
         intent = checked.data;
         engine = "model";
-        for (const n of fromModel.notes) warnings.push(this.note(n, t));
+        addNotes(fromModel.notes);
       } else if (fromModel.notes.some((n) => n.kind === "modelBad")) {
         warnings.push(t("w_modelBad"));
       }
@@ -114,11 +128,12 @@ export class Assistant {
       const parsed = parseIntent(input.query, ctx);
       const checked = intentSchema.safeParse(parsed.intent);
       intent = checked.success ? checked.data : null;
-      for (const n of parsed.notes) warnings.push(this.note(n, t));
+      addNotes(parsed.notes);
       if (intent && input.modelAnswer !== undefined)
         warnings.push(t("w_modelFallback"));
     }
-    if (!intent)
+    // Неизвестный фильтр не разрешает расширять выборку или готовить запись.
+    if (!intent || unresolvedFilter)
       return {
         recognized: false,
         intent: null,
@@ -179,6 +194,8 @@ export class Assistant {
     const t = (key: AsKey, params: Record<string, string | number> = {}) =>
       asText(lang, key, params);
     switch (intent.name) {
+      case "findProduct":
+        return this.findProduct(intent, t);
       case "lowStock":
         return this.lowStock(intent, t);
       case "deadStock":
@@ -226,6 +243,53 @@ export class Assistant {
   }
 
   // ---------- остатки ----------
+  private findProduct(
+    i: Of<"findProduct">,
+    t: (key: AsKey, params?: Record<string, string | number>) => string,
+  ): Built {
+    const pattern = likePattern(i.query);
+    const store = i.store ?? null;
+    const rows = this.svc.db.all<{
+      sku: string;
+      name: string;
+      store: string;
+      qty: number;
+      price: number;
+    }>(
+      `SELECT p.sku,p.name,s.name store,COALESCE(b.qty,0) qty,p.price
+       FROM products p CROSS JOIN stores s LEFT JOIN balances b ON b.product=p.id AND b.store=s.id
+       WHERE p.active=1 AND s.active=1 AND (? IS NULL OR s.id=?)
+       AND (storeflow_fold(p.name) LIKE ? ESCAPE '\\' OR storeflow_fold(p.sku) LIKE ? ESCAPE '\\' OR storeflow_fold(p.barcode) LIKE ? ESCAPE '\\')
+       ORDER BY storeflow_sortkey(p.name),p.name,p.sku,storeflow_sortkey(s.name),s.name LIMIT ${MAX_ROWS}`,
+      store,
+      store,
+      pattern,
+      pattern,
+      pattern,
+    );
+    return {
+      params: [
+        [t("p_search"), i.query],
+        [t("p_store"), i.store ? this.storeName(i.store) : t("p_allStores")],
+      ],
+      table: {
+        columns: [
+          { label: t("c_sku"), kind: "text" },
+          { label: t("c_name"), kind: "text" },
+          { label: t("c_store"), kind: "text" },
+          { label: t("c_qty"), kind: "qty" },
+          { label: t("c_price"), kind: "money" },
+        ],
+        rows: rows.map((r) => [r.sku, r.name, r.store, r.qty, r.price]),
+      },
+      facts: [{ label: t("f_lines"), value: rows.length, kind: "count" }],
+      warnings:
+        rows.length === MAX_ROWS
+          ? [t("w_searchLimit", { count: MAX_ROWS })]
+          : [],
+      steps: this.fileSteps(rows.length, i, t),
+    };
+  }
   private lowStock(
     i: Of<"lowStock">,
     t: (key: AsKey, params?: Record<string, string | number>) => string,
@@ -274,7 +338,7 @@ export class Assistant {
         rows: rows.map((r) => [r.sku, r.name, r.store, r.qty, r.minimum]),
       },
       facts: [{ label: t("f_lines"), value: rows.length, kind: "count" }],
-      warnings: [],
+      warnings: rows.length === MAX_ROWS ? [t("w_searchLimit", { count: MAX_ROWS })] : [],
       steps: this.fileSteps(rows.length, i, t),
     };
   }
@@ -704,7 +768,7 @@ export class Assistant {
         ]),
       },
       facts: [{ label: t("f_lines"), value: rows.length, kind: "count" }],
-      warnings: [],
+      warnings: rows.length === MAX_ROWS ? [t("w_searchLimit", { count: MAX_ROWS })] : [],
       steps: this.fileSteps(rows.length, i, t),
     };
   }

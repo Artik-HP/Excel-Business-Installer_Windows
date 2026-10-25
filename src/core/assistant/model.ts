@@ -11,6 +11,11 @@ const name = z.string().trim().min(1).max(150).optional();
 const days = int(1, 3650);
 export const modelSchema = z.discriminatedUnion("name", [
   z.object({
+    name: z.literal("findProduct"),
+    query: z.string().trim().min(1).max(150),
+    store: name,
+  }),
+  z.object({
     name: z.literal("lowStock"),
     threshold: int(0, 1_000_000).nullable().default(null),
     inclusive: z.boolean().default(false),
@@ -90,6 +95,11 @@ export function intentFromModel(answer: string, ctx: ParseContext): ModelResult 
   };
 
   switch (m.name) {
+    case "findProduct":
+      return {
+        intent: { name: "findProduct", query: m.query, store: store(m.store) },
+        notes,
+      };
     case "lowStock":
       return {
         intent: {

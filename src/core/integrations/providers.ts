@@ -137,6 +137,7 @@ export const llmSystemPrompt = (today: string) =>
   [
     "You convert a request about a small retail business into ONE JSON object. Reply with the JSON object only, no prose, no code fences.",
     `Today is ${today}. Use these shapes (omit optional fields you cannot fill; names are copied from the request as the user wrote them):`,
+    '{"name":"findProduct","query":"<literal part of product name, SKU or barcode, not a wildcard>","store":"<optional store name>"}',
     '{"name":"lowStock","threshold":<whole number of units or null for "at or below the product minimum">,"inclusive":<true if "at most", false if "less than">,"store":"<store name>"}',
     '{"name":"deadStock","days":<days without sales>,"store":"<store name>"}',
     '{"name":"salesReport","days":<last N days>,"store":"<store name>"}',

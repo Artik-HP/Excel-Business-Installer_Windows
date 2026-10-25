@@ -40,6 +40,9 @@ const ru = {
   asYou: "Вы",
   asAssistant: "Помощник",
   asThinking: "Помощник готовит ответ…",
+  asCopy: "Копировать ответ",
+  asCopied: "Ответ скопирован",
+  asUsage: "Токены последнего ответа: вход {input}, выход {output}, всего {total}",
   asChatPrivacy:
     "Модели отправляются последние сообщения диалога и краткие итоги планов: параметры и количество строк. Строки таблиц программы не передаются. Файл уходит модели только после того, как вы сами его прикрепили: передаётся начало его текста, до 4000 знаков на файл. История вместе с текстом вложений хранится в текущей базе отдельно для каждого пользователя, до 40 сообщений. Действия с данными требуют отдельного подтверждения.",
   asAttach: "Прикрепить файл",
@@ -163,6 +166,9 @@ const uk: Record<keyof typeof ru, string> = {
   asYou: "Ви",
   asAssistant: "Помічник",
   asThinking: "Помічник готує відповідь…",
+  asCopy: "Копіювати відповідь",
+  asCopied: "Відповідь скопійовано",
+  asUsage: "Токени останньої відповіді: вхід {input}, вихід {output}, разом {total}",
   asChatPrivacy:
     "Моделі надсилаються останні повідомлення діалогу та короткі підсумки планів: параметри й кількість рядків. Рядки таблиць програми не передаються. Файл надходить моделі лише після того, як ви самі його прикріпили: передається початок його тексту, до 4000 знаків на файл. Історія разом із текстом вкладень зберігається в поточній базі окремо для кожного користувача, до 40 повідомлень. Дії з даними потребують окремого підтвердження.",
   asAttach: "Прикріпити файл",
@@ -286,6 +292,9 @@ const en: Record<keyof typeof ru, string> = {
   asYou: "You",
   asAssistant: "Assistant",
   asThinking: "The assistant is preparing a reply…",
+  asCopy: "Copy reply",
+  asCopied: "Reply copied",
+  asUsage: "Last reply tokens: input {input}, output {output}, total {total}",
   asChatPrivacy:
     "Recent conversation messages and brief plan summaries (parameters and row counts) are sent to the model. Rows of the program's tables are not sent. A file reaches the model only after you attach it yourself: the beginning of its text is sent, up to 4,000 characters per file. Up to 40 messages, including attachment text, are stored in the current database separately for each user. Data actions require separate confirmation.",
   asAttach: "Attach a file",

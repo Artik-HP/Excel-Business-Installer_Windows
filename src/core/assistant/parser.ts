@@ -129,6 +129,24 @@ export function parseIntent(text: string, ctx: ParseContext): ParseResult {
     return clamped;
   };
 
+  // Явный поиск в кавычках: артикул сохраняется буквально, включая ведущие нули.
+  const productQuery =
+    /^(?:найди|найти|покажи|знайди|знайти|find|show)\s+(?:товар(?:ы|и)?|артикул|sku|product(?:s)?)\s+[«"“]([^«»"”“]{1,150})[»"”]/i.exec(
+      text.trim(),
+    );
+  if (productQuery?.[1].trim()) {
+    const match = matchName(
+      tokenize(text.trim().slice(productQuery[0].length)),
+      ctx.stores,
+    );
+    if (match.ambiguous) notes.push({ kind: "storeAmbiguous" });
+    return done({
+      name: "findProduct",
+      query: productQuery[1].trim(),
+      store: match.item?.id,
+    });
+  }
+
   // ---- операции с файлами: ведут в нужный раздел ----
   if (has(tokens, "merge") && has(tokens, "file")) {
     const n = findNumber(tokens);

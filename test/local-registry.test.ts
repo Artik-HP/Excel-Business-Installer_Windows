@@ -17,6 +17,39 @@ const registry = () => {
 };
 
 describe("Values that belong to this computer (trusted folders, approved transfers)", () => {
+  it.each(["EPERM", "EBUSY", "EACCES"])("retries one transient %s replacement without losing prior entries", (code) => {
+    const { file, list } = registry();
+    list.add("D:\\Входящие");
+    const rename = fs.renameSync;
+    const spy = vi.spyOn(fs, "renameSync").mockImplementationOnce(() => {
+      throw Object.assign(new Error("INJECTED_TRANSIENT"), { code });
+    }).mockImplementation(rename);
+    list.add("D:\\Новая");
+    expect(list.snapshot()).toEqual(["d:\\входящие", "d:\\новая"]);
+    expect(spy).toHaveBeenCalledTimes(2);
+    expect(fs.readdirSync(path.dirname(file))).toEqual([path.basename(file)]);
+  });
+  it("bounds retries on permanent denial, preserves the registry and removes its own temp", () => {
+    const { file, list } = registry();
+    list.add("D:\\Входящие");
+    const before = fs.readFileSync(file);
+    const failure = Object.assign(new Error("INJECTED_PERMANENT"), { code: "EPERM" });
+    const spy = vi.spyOn(fs, "renameSync").mockImplementation(() => { throw failure; });
+    expect(() => list.add("D:\\Новая")).toThrow(failure);
+    expect(spy).toHaveBeenCalledTimes(5);
+    expect(fs.readFileSync(file)).toEqual(before);
+    expect(fs.readdirSync(path.dirname(file))).toEqual([path.basename(file)]);
+  });
+  it("does not retry an unrelated IO error or replace the original", () => {
+    const { file, list } = registry();
+    list.add("D:\\Входящие");
+    const failure = Object.assign(new Error("INJECTED_IO"), { code: "EIO" });
+    const spy = vi.spyOn(fs, "renameSync").mockImplementation(() => { throw failure; });
+    expect(() => list.add("D:\\Новая")).toThrow(failure);
+    expect(spy).toHaveBeenCalledOnce();
+    expect(list.snapshot()).toEqual(["d:\\входящие"]);
+    expect(fs.readdirSync(path.dirname(file))).toEqual([path.basename(file)]);
+  });
   it("starts empty without a file and keeps what was added", () => {
     const { list } = registry();
     expect(list.exists()).toBe(false);

@@ -203,6 +203,8 @@ export const chatMessageSchema = z
 export type ChatMessage = z.output<typeof chatMessageSchema>;
 export const chatMessagesSchema = z.array(chatMessageSchema).max(CHAT_MESSAGES);
 export const assistantChatActions = {
+  /** Только текст в буфер обмена: без доступа окна к Electron или файловой системе. */
+  assistantCopy: z.object({ text: z.string().min(1).max(10_000) }).strict(),
   assistantStatus: z.object({}).strict(),
   assistantChat: z
     .object({
@@ -249,6 +251,13 @@ export type ChatHistory = {
 export type ChatResult = ChatHistory & {
   plan: Plan | null;
   edit: FileEditProposal | null;
+  usage?: ChatUsage;
+};
+/** Метаданные API последнего ответа; не добавляются в историю и контекст модели. */
+export type ChatUsage = {
+  promptTokens: number;
+  completionTokens: number;
+  totalTokens: number;
 };
 export type AssistantStatus = { ready: boolean; model: string };
 

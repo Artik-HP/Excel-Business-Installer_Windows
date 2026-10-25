@@ -54,13 +54,31 @@ export class LocalRegistry {
   }
   private write(list: string[]) {
     const temp = `${this.file}.${randomUUID()}.tmp`;
-    const fd = fs.openSync(temp, "wx");
     try {
-      fs.writeFileSync(fd, JSON.stringify(list, null, 2), "utf8");
-      fs.fsyncSync(fd);
+      const fd = fs.openSync(temp, "wx");
+      try {
+        fs.writeFileSync(fd, JSON.stringify(list, null, 2), "utf8");
+        fs.fsyncSync(fd);
+      } finally {
+        fs.closeSync(fd);
+      }
+      // Windows может кратко удерживать прежний файл. Повторяем только атомарный
+      // rename того же подготовленного файла: старый реестр не удаляем.
+      for (let attempt = 0; ; attempt++) {
+        try {
+          fs.renameSync(temp, this.file);
+          break;
+        } catch (e) {
+          const code = (e as NodeJS.ErrnoException).code ?? "";
+          if (attempt === 4 || !["EPERM", "EACCES", "EBUSY"].includes(code)) throw e;
+          // Core/worker API синхронный; максимум 150 мс ожидания, без busy loop.
+          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10 * 2 ** attempt);
+        }
+      }
     } finally {
-      fs.closeSync(fd);
+      // Убираем только собственный временный файл. Отказ уборки не должен скрыть
+      // исходную ошибку записи/замены или затронуть действующий реестр.
+      try { fs.rmSync(temp, { force: true }); } catch { /* файл может оставаться занят ОС */ }
     }
-    fs.renameSync(temp, this.file);
   }
 }

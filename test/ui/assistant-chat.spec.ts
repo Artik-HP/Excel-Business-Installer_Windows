@@ -26,6 +26,8 @@ let server: http.Server;
 let baseUrl: string;
 let answer: unknown;
 let status: number;
+let usage: unknown;
+let temporaryFailures: number;
 let seen: {
   messages: { role: string; content: string }[];
   model: string;
@@ -78,6 +80,8 @@ test.beforeEach(async () => {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), "sf-chat-ui-"));
   answer = chat("Привет! Я помогу с вопросами и задачами StoreFlow.");
   status = 200;
+  usage = undefined;
+  temporaryFailures = 0;
   seen = [];
   delayed = false;
   release = undefined;
@@ -88,10 +92,12 @@ test.beforeEach(async () => {
       seen.push(JSON.parse(body));
       const reply = () => {
         if (res.writableEnded) return;
-        res.writeHead(status, { "content-type": "application/json" });
+        const responseStatus = temporaryFailures-- > 0 ? 503 : status;
+        res.writeHead(responseStatus, { "content-type": "application/json" });
         res.end(
           JSON.stringify({
             choices: [{ message: { content: JSON.stringify(answer) } }],
+            usage,
           }),
         );
       };
@@ -109,6 +115,75 @@ test.beforeEach(async () => {
   });
   await nav("AI-помощник");
   await expect(page.getByLabel("Режим помощника")).toHaveValue("auto");
+});
+
+test("retries a temporary API outage and displays token usage", async () => {
+  temporaryFailures = 1;
+  usage = { prompt_tokens: 120, completion_tokens: 30, total_tokens: 150 };
+  await send("Привет после временного сбоя");
+  await expect(log()).toContainText("Привет! Я помогу");
+  await finish();
+  expect(seen).toHaveLength(2);
+  await expect(
+    page.getByRole("status").filter({ hasText: "Токены последнего ответа" }),
+  ).toContainText("вход 120, выход 30, всего 150");
+  const previous = await app.evaluate(({ clipboard }) => clipboard.readText());
+  try {
+    await page
+      .getByRole("button", { name: "Копировать ответ", exact: true })
+      .click();
+    await expect(
+      page.getByRole("status").filter({ hasText: "Ответ скопирован" }),
+    ).toBeVisible();
+    expect(await app.evaluate(({ clipboard }) => clipboard.readText())).toBe(
+      "Привет! Я помогу с вопросами и задачами StoreFlow.",
+    );
+  } finally {
+    await app.evaluate(
+      ({ clipboard }, text) => clipboard.writeText(text),
+      previous,
+    );
+  }
+});
+
+test("searches real inventory and blocks an unknown model store without broadening results", async () => {
+  const store = await call<Store>("storeSave", {
+    name: "Центр",
+    address: "",
+    contact: "",
+    active: true,
+  });
+  await call("productSave", {
+    sku: "0007",
+    name: "Чай чорний",
+    category: "Чай",
+    cost: 1000,
+    price: 2500,
+  });
+  answer = {
+    kind: "plan",
+    reply: "Найду по артикулу",
+    intent: { name: "findProduct", query: "0007", store: "Центр" },
+  };
+  await send("Найди товар по артикулу 0007 в Центре");
+  await expect(plan()).toContainText("Поиск товара");
+  await expect(plan()).toContainText("0007");
+  await expect(plan()).toContainText("Чай чорний");
+  await expect(plan()).toContainText("Центр");
+  await expect(
+    plan().getByRole("button", { name: "Сохранить таблицу в файл Excel" }),
+  ).toBeVisible();
+  await finish();
+  answer = {
+    kind: "plan",
+    reply: "Проверю магазин",
+    intent: { name: "reorder", coverDays: 14, store: "Не существует" },
+  };
+  await send("Подготовь заказ для несуществующего магазина");
+  await expect(plan()).toContainText("Уточните название");
+  await expect(plan().getByRole("button")).toHaveCount(0);
+  expect(await call("purchases", {})).toEqual([]);
+  expect(store.id).toBeTruthy();
 });
 test.afterEach(async () => {
   release?.();

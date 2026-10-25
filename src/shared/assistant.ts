@@ -11,6 +11,11 @@ const days = z.number().int().min(1).max(3650);
 
 export const intentSchema = z.discriminatedUnion("name", [
   z.object({
+    name: z.literal("findProduct"),
+    query: z.string().trim().min(1).max(150),
+    store: id.optional(),
+  }),
+  z.object({
     name: z.literal("lowStock"),
     /** Порог в единицах товара; null — «не больше минимального остатка» каждого товара. */
     threshold: z.number().int().min(0).max(1_000_000).nullable(),
@@ -54,6 +59,7 @@ export const intentSchema = z.discriminatedUnion("name", [
 export type Intent = z.output<typeof intentSchema>;
 export type IntentName = Intent["name"];
 export const intentNames = [
+  "findProduct",
   "lowStock",
   "deadStock",
   "salesReport",

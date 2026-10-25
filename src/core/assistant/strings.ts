@@ -2,6 +2,9 @@
 // замечания. План строится в worker, поэтому словарь живёт рядом с планировщиком.
 export type AsLang = "ru" | "uk" | "en";
 const ru = {
+  title_findProduct: "Поиск товара",
+  p_search: "Поиск",
+  w_searchLimit: "Достигнут предел {count} позиций. Уточните поиск или точку; экспорт содержит только найденный объём.",
   title_lowStock: "Товары с малым остатком",
   title_deadStock: "Товары без продаж",
   title_salesReport: "Отчёт по продажам",
@@ -86,9 +89,9 @@ const ru = {
   w_unknown:
     "Не удалось понять запрос. Попробуйте переформулировать или выберите один из примеров.",
   w_storeAmbiguous:
-    "Название точки подходит нескольким точкам: показаны все.",
+    "Название точки подходит нескольким точкам. Уточните название; план не построен.",
   w_supplierAmbiguous:
-    "Название поставщика подходит нескольким: показаны все.",
+    "Название поставщика подходит нескольким. Уточните название; план не построен.",
   w_daysClamped: "Срок ограничен: {days} дн.",
   w_storeAssumed: "Точка не названа: расчёт для «{name}».",
   w_noStore: "Нет действующих точек: расчёт заказа невозможен.",
@@ -96,16 +99,19 @@ const ru = {
   w_unassigned:
     "Позиций без поставщика (в заказ не войдут): {count}. Назначьте поставщика в карточке товара.",
   w_belowMin: "Сумма заказа ниже минимальной у поставщиков: {count}.",
-  w_truncated: "В предпросмотре первые {shown} строк из {total}; в файл попадут все.",
+  w_truncated: "В предпросмотре первые {shown} строк из {total}; в файл попадёт найденный объём.",
   w_noSupplierMatch: "У выбранного поставщика нечего заказывать.",
-  w_storeUnknown: "Точка «{name}» не найдена: показаны все точки.",
-  w_supplierUnknown: "Поставщик «{name}» не найден: показаны все поставщики.",
+  w_storeUnknown: "Точка «{name}» не найдена. Уточните название; план не построен.",
+  w_supplierUnknown: "Поставщик «{name}» не найден. Уточните название; план не построен.",
   w_modelBad: "Ответ внешней модели не удалось использовать.",
   w_modelFallback: "Запрос разобран локальными правилами.",
   w_modelDown: "Внешняя модель недоступна: {reason}. Запрос разобран локальными правилами.",
 };
 export type AsKey = keyof typeof ru;
 const uk: Record<AsKey, string> = {
+  title_findProduct: "Пошук товару",
+  p_search: "Пошук",
+  w_searchLimit: "Досягнуто межі {count} позицій. Уточніть пошук або точку; експорт містить лише знайдений обсяг.",
   title_lowStock: "Товари з малим залишком",
   title_deadStock: "Товари без продажів",
   title_salesReport: "Звіт із продажів",
@@ -189,8 +195,8 @@ const uk: Record<AsKey, string> = {
     "Відкрийте «Конструктор перенесення»: на кроці «1. Джерело» оберіть таблицю, на кроці «4. Умови відбору» вкажіть потрібну категорію, на кроці «2. Режим і ціль» — «Копіювати» або «Перемістити».",
   w_unknown:
     "Не вдалося зрозуміти запит. Спробуйте переформулювати або оберіть один із прикладів.",
-  w_storeAmbiguous: "Назва точки підходить кільком точкам: показано всі.",
-  w_supplierAmbiguous: "Назва постачальника підходить кільком: показано всіх.",
+  w_storeAmbiguous: "Назва точки підходить кільком точкам. Уточніть назву; план не побудовано.",
+  w_supplierAmbiguous: "Назва постачальника підходить кільком. Уточніть назву; план не побудовано.",
   w_daysClamped: "Строк обмежено: {days} дн.",
   w_storeAssumed: "Точку не названо: розрахунок для «{name}».",
   w_noStore: "Немає чинних точок: розрахунок замовлення неможливий.",
@@ -198,15 +204,18 @@ const uk: Record<AsKey, string> = {
   w_unassigned:
     "Позицій без постачальника (у замовлення не ввійдуть): {count}. Призначте постачальника в картці товару.",
   w_belowMin: "Сума замовлення нижча за мінімальну в постачальників: {count}.",
-  w_truncated: "У попередньому перегляді перші {shown} рядків із {total}; у файл потраплять усі.",
+  w_truncated: "У попередньому перегляді перші {shown} рядків із {total}; у файл потрапить знайдений обсяг.",
   w_noSupplierMatch: "У вибраного постачальника нічого замовляти.",
-  w_storeUnknown: "Точку «{name}» не знайдено: показано всі точки.",
-  w_supplierUnknown: "Постачальника «{name}» не знайдено: показано всіх постачальників.",
+  w_storeUnknown: "Точку «{name}» не знайдено. Уточніть назву; план не побудовано.",
+  w_supplierUnknown: "Постачальника «{name}» не знайдено. Уточніть назву; план не побудовано.",
   w_modelBad: "Відповідь зовнішньої моделі не вдалося використати.",
   w_modelFallback: "Запит розібрано локальними правилами.",
   w_modelDown: "Зовнішня модель недоступна: {reason}. Запит розібрано локальними правилами.",
 };
 const en: Record<AsKey, string> = {
+  title_findProduct: "Product search",
+  p_search: "Search",
+  w_searchLimit: "Reached the limit of {count} rows. Refine the search or store; export contains only the returned rows.",
   title_lowStock: "Products with low stock",
   title_deadStock: "Products without sales",
   title_salesReport: "Sales report",
@@ -290,8 +299,8 @@ const en: Record<AsKey, string> = {
     "Open the “Transfer builder”: choose the table on “1. Source”, set the needed category on “4. Row selection”, then “Copy” or “Move” on “2. Mode and target”.",
   w_unknown:
     "The request was not understood. Try rephrasing it or pick one of the examples.",
-  w_storeAmbiguous: "The store name fits several stores: all are shown.",
-  w_supplierAmbiguous: "The supplier name fits several suppliers: all are shown.",
+  w_storeAmbiguous: "The store name fits several stores. Specify the name; no plan was built.",
+  w_supplierAmbiguous: "The supplier name fits several suppliers: specify the name; no plan was built.",
   w_daysClamped: "The period was limited to {days} days.",
   w_storeAssumed: "No store was named: calculated for “{name}”.",
   w_noStore: "There are no active stores: an order cannot be calculated.",
@@ -299,10 +308,10 @@ const en: Record<AsKey, string> = {
   w_unassigned:
     "Lines without a supplier (left out of the order): {count}. Assign a supplier on the product card.",
   w_belowMin: "Suppliers whose order is below their minimum: {count}.",
-  w_truncated: "The preview shows the first {shown} rows of {total}; the file will contain all of them.",
+  w_truncated: "The preview shows the first {shown} rows of {total}; the file contains the returned result set.",
   w_noSupplierMatch: "The chosen supplier has nothing to order.",
-  w_storeUnknown: "Store “{name}” was not found: all stores are shown.",
-  w_supplierUnknown: "Supplier “{name}” was not found: all suppliers are shown.",
+  w_storeUnknown: "Store “{name}” was not found. Specify the name; no plan was built.",
+  w_supplierUnknown: "Supplier “{name}” was not found. Specify the name; no plan was built.",
   w_modelBad: "The answer of the external model could not be used.",
   w_modelFallback: "The request was understood by local rules.",
   w_modelDown: "The external model is unavailable: {reason}. The request was understood by local rules.",

@@ -7,8 +7,9 @@ import {
 import {
   fileEditSchema,
   type ChatMessage,
+  type ChatUsage,
 } from "../../shared/assistant-chat.js";
-import { httpPost, networkMessage, type FetchLike } from "./http.js";
+import { httpPost, HttpError, networkMessage, type FetchLike } from "./http.js";
 import { llmSystemPrompt } from "./providers.js";
 
 const reply = z.string().trim().min(1).max(8000);
@@ -44,7 +45,49 @@ const editPrompt = [
 ];
 export type ChatAnswer = z.output<typeof chatAnswerSchema>;
 export type ChatModelResult =
-  { ok: true; answer: ChatAnswer } | { ok: false; message: string };
+  | { ok: true; answer: ChatAnswer; usage?: ChatUsage }
+  | { ok: false; message: string };
+
+const tokenCount = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+const usageSchema = z
+  .object({
+    prompt_tokens: tokenCount,
+    completion_tokens: tokenCount,
+    total_tokens: tokenCount,
+  })
+  .refine(
+    (v) =>
+      v.total_tokens >= v.prompt_tokens &&
+      v.total_tokens >= v.completion_tokens,
+  );
+
+// Один повтор для временного отказа. Всё ожидание, включая задержку и чтение тела,
+// входит в прежние 60 секунд. Ошибки ключа/баланса/схемы и таймаут не повторяем.
+async function postChat(
+  fetchImpl: FetchLike,
+  url: string,
+  headers: Record<string, string>,
+  body: string,
+) {
+  const deadline = Date.now() + 60_000;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await httpPost(
+        fetchImpl,
+        url,
+        headers,
+        body,
+        Math.max(1, deadline - Date.now()),
+      );
+      if (attempt || ![502, 503, 504].includes(response.status))
+        return response;
+    } catch (e) {
+      if (attempt || !(e instanceof HttpError) || e.kind !== "network") throw e;
+    }
+    if (deadline - Date.now() <= 300) throw new HttpError("timeout", undefined);
+    await new Promise<void>((resolve) => setTimeout(resolve, 300));
+  }
+}
 
 const attribute = (value: string) =>
   value.replace(/[&"<>]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -121,7 +164,7 @@ export async function askChatModel(
   if (secret) headers.authorization = `Bearer ${secret}`;
   const files = messages.some((m) => m.attachments?.length);
   try {
-    const res = await httpPost(
+    const res = await postChat(
       fetchImpl,
       `${config.baseUrl.replace(/\/+$/, "")}/chat/completions`,
       headers,
@@ -141,7 +184,6 @@ export async function askChatModel(
           ...toModelMessages(messages),
         ],
       }),
-      60_000,
     );
     if (res.status === 401 || res.status === 403)
       return fail("Сервер модели отклонил ключ или доступ");
@@ -155,7 +197,10 @@ export async function askChatModel(
       return fail(`Сервер модели ответил ошибкой ${res.status}`);
     const data = JSON.parse(res.text) as {
       choices?: { finish_reason?: string; message?: { content?: unknown } }[];
+      usage?: unknown;
     };
+    if (!data || typeof data !== "object" || !Array.isArray(data.choices))
+      return fail("Ответ модели не похож на ожидаемый");
     const choice = data.choices?.[0];
     if (choice?.finish_reason === "length")
       return fail("Ответ модели не поместился. Уточните или сократите запрос.");
@@ -173,7 +218,20 @@ export async function askChatModel(
         "Ответ модели не прошёл проверку. Повторите запрос или выберите «План действий».",
       );
     }
-    return { ok: true, answer: parsed.data };
+    const usage = usageSchema.safeParse(data.usage);
+    return {
+      ok: true,
+      answer: parsed.data,
+      ...(usage.success
+        ? {
+            usage: {
+              promptTokens: usage.data.prompt_tokens,
+              completionTokens: usage.data.completion_tokens,
+              totalTokens: usage.data.total_tokens,
+            },
+          }
+        : {}),
+    };
   } catch (e) {
     if (e instanceof SyntaxError)
       return fail("Ответ модели не похож на ожидаемый");

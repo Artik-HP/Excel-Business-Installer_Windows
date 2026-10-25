@@ -15,6 +15,7 @@ import {
   type ChatHistory,
   type ChatMessage,
   type ChatResult,
+  type ChatUsage,
   type EditPreview,
   type FileEditProposal,
 } from "../shared/assistant-chat";
@@ -99,6 +100,7 @@ export function AssistantPage() {
   const [mode, setMode] = useState<"auto" | "chat" | "plan">("plan");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [sending, setSending] = useState(false);
+  const [usage, setUsage] = useState<ChatUsage>();
   // Прикреплённые, но ещё не отправленные файлы; после ответа уходят в историю сообщения.
   const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
   const [dragging, setDragging] = useState(false);
@@ -137,6 +139,7 @@ export function AssistantPage() {
     setPlan(null);
     setEdit(null);
     setMessages([]);
+    setUsage(undefined);
     setAttachments([]);
     setHistory([]);
     setOutcome("");
@@ -233,6 +236,7 @@ export function AssistantPage() {
     if (!q || pending.current || editPending.current || busy) return;
     pending.current = true;
     setSending(true);
+    setUsage(undefined);
     const token = generation.current;
     setQuery(q);
     setOutcome("");
@@ -260,6 +264,7 @@ export function AssistantPage() {
         showResult = !!p || ("messages" in result && !!result.edit);
         if ("messages" in result) {
           setMessages(result.messages);
+          setUsage(result.usage);
           setEdit(result.edit);
           setQuery("");
           setAttachments([]);
@@ -288,6 +293,7 @@ export function AssistantPage() {
     try {
       await act("assistantHistoryClear", {});
       setMessages([]);
+      setUsage(undefined);
       setAttachments([]);
       setPlan(null);
       setEdit(null);
@@ -599,6 +605,19 @@ export function AssistantPage() {
                     {t(m.role === "user" ? "asYou" : "asAssistant")}
                   </strong>
                   <p>{m.content}</p>
+                  {m.role === "assistant" && (
+                    <button
+                      type="button"
+                      className="as-copy"
+                      onClick={() => {
+                        void act("assistantCopy", { text: m.content })
+                          .then(() => setOutcome(t("asCopied")))
+                          .catch((e) => setError(message(e)));
+                      }}
+                    >
+                      {t("asCopy")}
+                    </button>
+                  )}
                   {m.attachments?.length ? (
                     <AttachmentList items={m.attachments} />
                   ) : null}
@@ -615,6 +634,14 @@ export function AssistantPage() {
               )}
               {sending && <p role="status">{t("asThinking")}</p>}
             </div>
+            {usage && (
+              <p className="footnote" role="status">
+                {t("asUsage")
+                  .replace("{input}", String(usage.promptTokens))
+                  .replace("{output}", String(usage.completionTokens))
+                  .replace("{total}", String(usage.totalTokens))}
+              </p>
+            )}
           </section>
 
           <section

@@ -148,7 +148,7 @@ export class Conversation {
       ]);
       await deps.save(saved);
       deps.check();
-      return { messages: saved, language: history.language, plan, edit };
+      return { messages: saved, language: history.language, plan, edit, ...(result.usage ? { usage: result.usage } : {}) };
     } finally {
       this.pending = false;
     }

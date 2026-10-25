@@ -91,6 +91,47 @@ const snapshot = (c: Ctx) =>
   );
 
 describe("Low stock", () => {
+  it("warns when a real inventory query hits the export limit instead of implying a complete result", () => {
+    const c = setup();
+    c.svc.db.run(`WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<10001)
+      INSERT INTO products(id,sku,name,brand,description,unit,cost,price,minimum,active,tax,created,updated)
+      SELECT 'large-'||i,'L-'||i,'Большой каталог '||i,p.brand,p.description,p.unit,p.cost,p.price,p.minimum,p.active,p.tax,p.created,p.updated FROM n CROSS JOIN products p WHERE p.sku='T-1'`);
+    const plan = c.plan("Остатки меньше пяти");
+    expect(plan.preview?.total).toBe(20000);
+    expect(plan.preview?.rows).toHaveLength(200);
+    expect(plan.warnings.join(" ")).toContain("Достигнут предел 20000");
+    expect(plan.warnings.join(" ")).not.toContain("в файл попадут все");
+    expect(c.svc.assistant.exportTable(plan.intent!).rows).toHaveLength(20000);
+  });
+  it("finds products by literal SKU/name/barcode, includes zero balances and only reads data", () => {
+    const c = setup();
+    c.l.saveProduct({ ...c.tea, barcode: "0001234567" });
+    const before = snapshot(c);
+    for (const query of ["T-1", "чАЙ", "000123"]) {
+      const plan = c.svc.assistant.plan({
+        query: "поиск",
+        modelAnswer: JSON.stringify({ name: "findProduct", query }),
+      });
+      expect(plan.preview!.rows).toHaveLength(2);
+      expect(plan.preview!.rows.map((r) => r[0])).toEqual(["T-1", "T-1"]);
+      expect(plan.steps.some((s) => s.kind === "write")).toBe(false);
+      expect(c.svc.assistant.exportTable(plan.intent!).rows).toHaveLength(2);
+    }
+    expect(snapshot(c)).toBe(before);
+    expect(c.plan("Найди товар «ЧАЙ» в магазине Центр").preview!.rows).toEqual([
+      ["T-1", "Чай", "Центр", 2000, 2000],
+    ]);
+    for (const query of ["%", "_", "' OR 1=1 --"]) {
+      expect(
+        c.svc.assistant.plan({
+          query: "поиск",
+          intent: { name: "findProduct", query },
+        }).preview!.rows,
+      ).toEqual([]);
+    }
+    c.l.saveProduct({ ...c.tea, active: false });
+    expect(c.plan("Знайди товар «Чай»").preview!.rows).toEqual([]);
+  });
   it("lists every product and store below the threshold, emptiest first", () => {
     const c = setup();
     const plan = c.plan("Покажи товары, которых осталось меньше пяти");
@@ -522,21 +563,64 @@ describe("Answer of an external model", () => {
     expect(plan.intent).toMatchObject({ name: "deadStock", days: 60 });
     expect(plan.engine).toBe("model");
   });
-  it("finds the store and the supplier by name, with endings, and warns about unknown ones", () => {
+  it("finds the store and supplier by name and blocks unknown filters instead of widening them", () => {
     const c = setup();
-    const plan = withModel(c, '{"name":"reorder","coverDays":10,"store":"Центре","supplier":"Альфе"}');
+    const plan = withModel(
+      c,
+      '{"name":"reorder","coverDays":10,"store":"Центре","supplier":"Альфе"}',
+    );
     expect(plan.intent).toMatchObject({
       name: "reorder",
       coverDays: 10,
       store: c.center.id,
       supplier: c.alpha.id,
     });
-    const unknown = withModel(c, '{"name":"lowStock","threshold":5,"store":"Нет такого"}');
-    expect(unknown.intent).toMatchObject({ name: "lowStock", store: undefined });
-    expect(unknown.warnings).toContain("Точка «Нет такого» не найдена: показаны все точки.");
-    const noSupplier = withModel(c, '{"name":"costIncrease","days":30,"supplier":"Гамма"}');
-    expect(noSupplier.warnings).toContain("Поставщик «Гамма» не найден: показаны все поставщики.");
+    const unknown = withModel(
+      c,
+      '{"name":"lowStock","threshold":5,"store":"Нет такого"}',
+    );
+    expect(unknown).toMatchObject({
+      recognized: false,
+      intent: null,
+      preview: null,
+      steps: [],
+    });
+    expect(unknown.warnings.join(" ")).toContain("Уточните название");
+    const noSupplier = withModel(
+      c,
+      '{"name":"costIncrease","days":30,"supplier":"Гамма"}',
+    );
+    expect(noSupplier).toMatchObject({
+      recognized: false,
+      intent: null,
+      preview: null,
+      steps: [],
+    });
+    expect(noSupplier.warnings.join(" ")).toContain("Уточните название");
   });
+  it.each(["store", "supplier"])(
+    "never prepares an all-network order for an unknown %s, even with local fallback",
+    (field) => {
+      const c = setup();
+      const before = snapshot(c);
+      const plan = withModel(
+        c,
+        JSON.stringify({
+          name: "reorder",
+          coverDays: 14,
+          [field]: "Не существует",
+        }),
+        "Рассчитай заказ",
+      );
+      expect(plan).toMatchObject({
+        recognized: false,
+        intent: null,
+        preview: null,
+        steps: [],
+      });
+      expect(snapshot(c)).toBe(before);
+    },
+  );
   it("turns a number of days into a period that ends today", () => {
     const c = setup();
     const sales = withModel(c, '{"name":"salesReport","days":7}');
