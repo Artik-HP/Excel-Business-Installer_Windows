@@ -15,10 +15,13 @@ import {
   type ChatHistory,
   type ChatMessage,
   type ChatResult,
+  type EditPreview,
   type FileEditProposal,
 } from "../shared/assistant-chat";
 import type { Key } from "./i18n";
 import { Table, useUI, errorText } from "./ui";
+
+type WorkbookMode = "preserve" | "values";
 
 // Страница «AI-помощник»: запрос → план из действий программы → предпросмотр → шаги. План только
 // читает данные; меняющий шаг идёт отдельной кнопкой и после подтверждения.
@@ -49,6 +52,11 @@ function AttachmentList({
         <li key={a.name} className="as-attachment">
           <Paperclip size={14} aria-hidden />
           <span className="as-attachment-name">{a.name}</span>
+          {a.revision !== undefined && (
+            <small className="badge">
+              {t("asAttachRevision")}: {a.revision}
+            </small>
+          )}
           {(a.rows !== undefined || a.truncated) && (
             <small>
               {[
@@ -94,6 +102,13 @@ export function AssistantPage() {
   // Прикреплённые, но ещё не отправленные файлы; после ответа уходят в историю сообщения.
   const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
   const [dragging, setDragging] = useState(false);
+  const [workspaceView, setWorkspaceView] = useState<"chat" | "preview">(
+    "chat",
+  );
+  const [reviewing, setReviewing] = useState(false);
+  const [reviewError, setReviewError] = useState("");
+  const [requestedMode, setRequestedMode] = useState<WorkbookMode | null>(null);
+  const editPending = useRef(false);
   const pending = useRef(false);
   const generation = useRef(0);
   const chatLog = useRef<HTMLDivElement>(null);
@@ -103,7 +118,7 @@ export function AssistantPage() {
   // оно заблокировано, и кадр анимации может наступить раньше, чем React снимет блокировку.
   const refocus = useRef(false);
   useEffect(() => {
-    if (refocus.current && !busy && !sending) {
+    if (refocus.current && !busy && !sending && !reviewing) {
       refocus.current = false;
       queryInput.current?.focus();
     }
@@ -126,6 +141,9 @@ export function AssistantPage() {
     setHistory([]);
     setOutcome("");
     setError("");
+    setReviewError("");
+    setRequestedMode(null);
+    setWorkspaceView("chat");
     void Promise.all([
       window.storeflow.call<AssistantStatus>("assistantStatus", {}),
       window.storeflow.call<ChatHistory>("assistantHistory", {}),
@@ -212,7 +230,7 @@ export function AssistantPage() {
     const files = chatMode ? attachments : [];
     // Можно отправить только файлы: тогда сообщением служит стандартная просьба.
     const q = text.trim() || (files.length ? t("asAttachOnly") : "");
-    if (!q || pending.current || busy) return;
+    if (!q || pending.current || editPending.current || busy) return;
     pending.current = true;
     setSending(true);
     const token = generation.current;
@@ -221,6 +239,9 @@ export function AssistantPage() {
     setError("");
     setPlan(null);
     setEdit(null);
+    setReviewError("");
+    setRequestedMode(null);
+    let showResult = false;
     const request =
       mode === "plan"
         ? act<Plan>("assistantPlan", {
@@ -236,13 +257,16 @@ export function AssistantPage() {
       .then((result) => {
         if (token !== generation.current) return;
         const p = "messages" in result ? result.plan : result;
+        showResult = !!p || ("messages" in result && !!result.edit);
         if ("messages" in result) {
           setMessages(result.messages);
           setEdit(result.edit);
           setQuery("");
           setAttachments([]);
+          if (result.edit || result.plan) setWorkspaceView("preview");
         }
         setPlan(p);
+        if (p) setWorkspaceView("preview");
         setHistory((h) => [q, ...h.filter((x) => x !== q)].slice(0, 8));
       })
       .catch((e) => {
@@ -251,7 +275,11 @@ export function AssistantPage() {
       .finally(() => {
         pending.current = false;
         setSending(false);
-        if (token === generation.current) focusInput();
+        if (
+          token === generation.current &&
+          (!showResult || !window.matchMedia("(max-width: 1100px)").matches)
+        )
+          focusInput();
       });
   };
 
@@ -267,6 +295,9 @@ export function AssistantPage() {
       setOutcome("");
       setError("");
       setQuery("");
+      setReviewError("");
+      setRequestedMode(null);
+      setWorkspaceView("chat");
     } catch (e) {
       setError(message(e));
     }
@@ -304,6 +335,7 @@ export function AssistantPage() {
 
   // Изменение применяется к исходному файлу заново и сохраняется новым файлом в выбранном месте.
   const saveEdit = async (proposal: FileEditProposal) => {
+    if (editPending.current || reviewError) return;
     setOutcome("");
     setError("");
     try {
@@ -318,23 +350,103 @@ export function AssistantPage() {
     }
   };
 
+  // Режим меняется только вместе с новым локальным предпросмотром. При ошибке старые
+  // строки остаются видны для сравнения, но сохранить или продолжить их нельзя.
+  const reviewEdit = async (
+    proposal: FileEditProposal,
+    workbookMode: WorkbookMode,
+  ) => {
+    if (editPending.current || busy || sending) return;
+    editPending.current = true;
+    setReviewing(true);
+    setRequestedMode(workbookMode);
+    setReviewError("");
+    setOutcome("");
+    const token = generation.current;
+    const nextEdit = { ...proposal.edit, workbookMode };
+    try {
+      const preview = await act<EditPreview>("assistantEditReview", {
+        id: proposal.id,
+        edit: nextEdit,
+      });
+      if (token !== generation.current) return;
+      if (preview.preservation !== workbookMode) {
+        setReviewError(t("asEditModeUnsupported"));
+        return;
+      }
+      setEdit({ ...proposal, edit: nextEdit, preview, error: undefined });
+    } catch (e) {
+      if (token === generation.current)
+        setReviewError(`${t("asEditModeUnsupported")} ${message(e)}`);
+    } finally {
+      editPending.current = false;
+      setReviewing(false);
+    }
+  };
+
+  const continueEdit = async (proposal: FileEditProposal) => {
+    if (
+      editPending.current ||
+      busy ||
+      sending ||
+      reviewError ||
+      !proposal.preview
+    )
+      return;
+    editPending.current = true;
+    setReviewing(true);
+    setError("");
+    setOutcome("");
+    const token = generation.current;
+    try {
+      const result = await act<ChatAttachment>("assistantEditContinue", {
+        id: proposal.id,
+        edit: proposal.edit,
+      });
+      if (token !== generation.current) return;
+      setAttachments([result]);
+      setEdit(null);
+      setQuery("");
+      setReviewError("");
+      setRequestedMode(null);
+      setWorkspaceView("chat");
+      setOutcome(t("asEditContinued"));
+      focusInput();
+    } catch (e) {
+      if (token === generation.current) setError(message(e));
+    } finally {
+      editPending.current = false;
+      setReviewing(false);
+    }
+  };
+
+  const hasPreview = !!(plan || edit);
+  const workbookMode =
+    requestedMode ??
+    edit?.edit.workbookMode ??
+    edit?.preview?.preservation ??
+    (/\.xlsx$/i.test(edit?.name ?? "") ? "preserve" : "values");
+  const editBlocked = busy || sending || reviewing || !!reviewError;
+
   return (
     <div className="assistant-page">
       <section className="panel as-settings">
-        <p className="footnote">{t("asIntro")}</p>
         <div className="as-mode-row">
           <label className="field">
             <span>{t("asMode")}</span>
             <select
               aria-label={t("asMode")}
               value={mode}
-              disabled={busy || sending}
+              disabled={busy || sending || reviewing}
               onChange={(e) => {
                 setMode(e.target.value as typeof mode);
                 setPlan(null);
                 setEdit(null);
                 setOutcome("");
                 setError("");
+                setReviewError("");
+                setRequestedMode(null);
+                setWorkspaceView("chat");
               }}
             >
               <option value="auto" disabled={!modelReady}>
@@ -346,410 +458,59 @@ export function AssistantPage() {
               <option value="plan">{t("asModePlan")}</option>
             </select>
           </label>
-          <button disabled={busy || sending} onClick={() => void clearChat()}>
+          <button
+            disabled={busy || sending || reviewing}
+            onClick={() => void clearChat()}
+          >
             {t("asNewChat")}
           </button>
         </div>
-        <details className="as-privacy" open={!modelReady}>
-          <summary>{t("asPrivacy")}</summary>
-          <p className="footnote">
-            {t(
-              !modelReady
-                ? "asNoModel"
-                : mode === "plan"
-                  ? "asModelHint"
-                  : "asChatPrivacy",
-            )}
-          </p>
-        </details>
-      </section>
-      <details className="panel as-support" open={mode === "plan"} key={mode}>
-        <summary>{t("asExamples")}</summary>
-        <div className="as-examples">
-          {examples.map((k) => (
-            <button key={k} disabled={busy} onClick={() => ask(t(k))}>
-              {t(k)}
-            </button>
-          ))}
-        </div>
-        {history.length > 0 && (
-          <>
-            <h2 className="as-heading">{t("asHistory")}</h2>
-            <div className="as-examples">
-              {history.map((h) => (
-                <button key={h} disabled={busy} onClick={() => ask(h)}>
-                  {h}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-      </details>
-
-      {(mode !== "plan" || messages.length > 0 || sending) && (
-        <section
-          className="panel as-conversation"
-          aria-label={t("asChatHistory")}
+        {/* Одна строка: закрытые блоки — ссылки рядом с режимом, открытый занимает всю ширину ниже. */}
+        <details
+          className="as-support as-request-examples"
+          open={mode === "plan"}
+          key={mode}
         >
-          <h2>{t("asChatHistory")}</h2>
-          <div
-            className="as-chat-log"
-            ref={chatLog}
-            role="log"
-            aria-live="polite"
-            aria-label={t("asChatHistory")}
-          >
-            {!messages.length && !sending && (
-              <p className="footnote as-chat-empty">{t("asChatEmpty")}</p>
-            )}
-            {messages.map((m, i) => (
-              <article key={i} className={`as-message ${m.role}`}>
-                <strong>
-                  {t(m.role === "user" ? "asYou" : "asAssistant")}
-                </strong>
-                <p>{m.content}</p>
-                {m.attachments?.length ? (
-                  <AttachmentList items={m.attachments} />
-                ) : null}
-              </article>
+          <summary>{t("asExamples")}</summary>
+          <div className="as-examples">
+            {examples.map((k) => (
+              <button
+                key={k}
+                disabled={busy || sending || reviewing}
+                onClick={() => ask(t(k))}
+              >
+                {t(k)}
+              </button>
             ))}
-            {sending && mode !== "plan" && query && (
-              <article className="as-message user">
-                <strong>{t("asYou")}</strong>
-                <p>{query}</p>
-                {attachments.length > 0 && (
-                  <AttachmentList items={attachments} />
-                )}
-              </article>
-            )}
-            {sending && <p role="status">{t("asThinking")}</p>}
           </div>
-        </section>
-      )}
-      {error && (
-        <p className="error-text" role="alert">
-          {error}
-        </p>
-      )}
-      {outcome && (
-        <p className="notice" role="status">
-          {outcome}
-        </p>
-      )}
-
-      {plan && (
-        <section className="panel as-plan" aria-label={t("asPlan")}>
-          <div className="as-plan-head">
-            <h2>{plan.title}</h2>
-            {plan.recognized && (
-              <span className="badge">
-                {t(`asEngine_${plan.engine}` as Key)}
-              </span>
-            )}
-          </div>
-          {plan.warnings.map((w) => (
-            <p key={w} className="notice">
-              {w}
-            </p>
-          ))}
-          {plan.params.length > 0 && (
+          {history.length > 0 && (
             <>
-              <h3 className="as-heading">{t("asUnderstood")}</h3>
-              <dl className="as-params">
-                {plan.params.map((p) => (
-                  <div key={p.label}>
-                    <dt>{p.label}</dt>
-                    <dd>{p.value}</dd>
-                  </div>
+              <h2 className="as-heading">{t("asHistory")}</h2>
+              <div className="as-examples">
+                {history.map((h) => (
+                  <button
+                    key={h}
+                    disabled={busy || sending || reviewing}
+                    onClick={() => ask(h)}
+                  >
+                    {h}
+                  </button>
                 ))}
-              </dl>
-            </>
-          )}
-          {plan.facts.length > 0 && (
-            <ul className="as-facts">
-              {plan.facts.map((f) => (
-                <li key={f.label}>
-                  <span>{f.label}</span>
-                  <strong>{fmt(f.value, f.kind)}</strong>
-                </li>
-              ))}
-            </ul>
-          )}
-          {plan.preview && (
-            <>
-              <h3 className="as-heading">
-                {t("asPreview")} · {t("asRows")}: {plan.preview.total}
-              </h3>
-              <Table
-                headers={plan.preview.columns.map((c) => c.label)}
-                rows={plan.preview.rows.map((row) =>
-                  row.map((v, i) => fmt(v, plan.preview!.columns[i].kind)),
-                )}
-              />
-            </>
-          )}
-          {plan.steps.length > 0 && (
-            <>
-              <h3 className="as-heading">{t("asSteps")}</h3>
-              <ol className="as-steps">
-                {plan.steps.map((s, i) => (
-                  <li key={i} className={`as-step ${s.kind}`}>
-                    <span className="badge">
-                      {t(
-                        (s.kind === "read"
-                          ? "asStepRead"
-                          : s.kind === "file"
-                            ? "asStepFile"
-                            : s.kind === "write"
-                              ? "asStepWrite"
-                              : "asStepNavigate") as Key,
-                      )}
-                    </span>
-                    <span className="as-step-label">{s.label}</span>
-                    {s.kind !== "read" && (
-                      <button
-                        className={s.kind === "write" ? "primary" : ""}
-                        disabled={busy}
-                        aria-label={`${
-                          s.kind === "navigate"
-                            ? t("asOpen")
-                            : s.kind === "write"
-                              ? t("asRun")
-                              : t("asSave")
-                        }: ${s.label}`}
-                        onClick={() => void run(s)}
-                      >
-                        {s.kind === "navigate"
-                          ? t("asOpen")
-                          : s.kind === "write"
-                            ? t("asRun")
-                            : t("asSave")}
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </>
-          )}
-        </section>
-      )}
-      {edit && (
-        <section
-          className="panel as-plan as-edit"
-          aria-label={`${t("asEdit")}: ${edit.name}`}
-        >
-          <div className="as-plan-head">
-            <h2>
-              {t("asEdit")}: {edit.name}
-            </h2>
-            {edit.preview?.sheet && (
-              <span className="badge">{edit.preview.sheet}</span>
-            )}
-          </div>
-          {edit.error || !edit.preview ? (
-            <p className="notice">{errorText(edit.error ?? "")}</p>
-          ) : (
-            <>
-              <ul className="as-facts">
-                <li>
-                  <span>
-                    {t(
-                      edit.preview.kind === "table"
-                        ? "asEditRows"
-                        : "asEditLines",
-                    )}
-                  </span>
-                  <strong>
-                    {edit.preview.before} → {edit.preview.after}
-                  </strong>
-                </li>
-                {edit.preview.replaced !== undefined && (
-                  <li>
-                    <span>{t("asEditReplaced")}</span>
-                    <strong>{edit.preview.replaced}</strong>
-                  </li>
-                )}
-                {edit.preview.steps.map((s, i) => (
-                  <li key={i}>
-                    <span>{errorText(s.label)}</span>
-                    <strong>{s.changed + s.removed + s.added}</strong>
-                  </li>
-                ))}
-              </ul>
-              <h3 className="as-heading">{t("asEditPreview")}</h3>
-              {!!edit.preview.examples?.length && (
-                <details className="as-edit-sheet">
-                  <summary>{t("asEditExamples")}</summary>
-                  <Table
-                    headers={[
-                      t("asRows"),
-                      t("asEditColumn"),
-                      t("asEditBefore"),
-                      t("asEditAfter"),
-                    ]}
-                    rows={edit.preview.examples.map((e) => [
-                      String(e.row),
-                      e.column,
-                      e.before,
-                      e.after,
-                    ])}
-                  />
-                </details>
-              )}
-              {!!edit.preview.errors && (
-                <p className="notice" role="status">
-                  {t("asEditErrors")}: {edit.preview.errors}
-                </p>
-              )}
-              {edit.preview.warnings?.map((warning, i) => (
-                <p className="notice" key={i}>
-                  {errorText(warning)}
-                </p>
-              ))}
-              {edit.preview.sheets?.length ? (
-                edit.preview.sheets.map((sheet, i) => (
-                  <details key={i} open className="as-edit-sheet">
-                    <summary>
-                      {sheet.name} · {t(`asSheet_${sheet.action}`)} ·{" "}
-                      {sheet.before} → {sheet.after}
-                    </summary>
-                    {!!sheet.headers.length && (
-                      <Table headers={sheet.headers} rows={sheet.rows} />
-                    )}
-                  </details>
-                ))
-              ) : edit.preview.kind === "table" ? (
-                <Table
-                  headers={edit.preview.headers}
-                  rows={edit.preview.rows}
-                />
-              ) : (
-                <pre className="as-edit-text">{edit.preview.text}</pre>
-              )}
-              <div className="toolbar">
-                <button
-                  className="primary"
-                  disabled={busy}
-                  onClick={() => void saveEdit(edit)}
-                >
-                  {t("asEditSave")}
-                </button>
               </div>
-              <p className="footnote">{t("asEditHint")}</p>
-              {edit.preview.kind === "table" && (
-                <p className="footnote">{t("asEditValuesOnly")}</p>
-              )}
             </>
           )}
-        </section>
-      )}
-      <section
-        className={`panel as-composer${dragging ? " dragging" : ""}`}
-        // Файлы принимаются только в режимах с моделью: планировщик их не читает.
-        onDragOver={(e) => {
-          if (!chatMode || !e.dataTransfer.types.includes("Files")) return;
-          e.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null))
-            setDragging(false);
-        }}
-        onDrop={(e) => {
-          if (!chatMode) return;
-          e.preventDefault();
-          setDragging(false);
-          if (!busy && !sending) attachDropped(e.dataTransfer.files);
-        }}
-      >
-        <label className="field">
-          <span>{t(mode === "plan" ? "asQuery" : "asMessage")}</span>
-          <textarea
-            ref={queryInput}
-            aria-label={t(mode === "plan" ? "asQuery" : "asMessage")}
-            rows={2}
-            maxLength={mode === "plan" ? 500 : 2000}
-            disabled={busy || sending}
-            value={query}
-            placeholder={t(mode === "plan" ? "asQueryHint" : "asMessageHint")}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (
-                e.key === "Enter" &&
-                !e.shiftKey &&
-                !e.nativeEvent.isComposing
-              ) {
-                e.preventDefault();
-                ask(query);
-              }
-            }}
-          />
-        </label>
-        {chatMode && attachments.length > 0 && (
-          <AttachmentList
-            items={attachments}
-            remove={
-              sending
-                ? undefined
-                : (a) => setAttachments((list) => list.filter((x) => x !== a))
-            }
-          />
-        )}
-        <div className="toolbar">
-          <button
-            className="primary"
-            disabled={
-              busy ||
-              sending ||
-              (!query.trim() && !(chatMode && attachments.length))
-            }
-            onClick={() => ask(query)}
-          >
-            {t(mode === "plan" ? "asMake" : "asSend")}
-          </button>
-          {chatMode && (
-            <button
-              disabled={
-                busy || sending || attachments.length >= CHAT_ATTACHMENTS
-              }
-              onClick={() =>
-                attach(() => act<ChatAttachment[] | null>("assistantAttach"))
-              }
-            >
-              <Paperclip size={16} aria-hidden />
-              {t("asAttach")}
-            </button>
-          )}
-          {modelReady && mode === "plan" && (
-            <label className="inline-check">
-              <input
-                type="checkbox"
-                checked={useModel}
-                onChange={(e) => setUseModel(e.target.checked)}
-              />
-              {t("asModel")}
-            </label>
-          )}
-        </div>
-        <p className="footnote">
-          {t("asSendHint")}
-          {chatMode && (
-            <>
-              <br />
-              {t(dragging ? "asDropHere" : "asAttachHint")}
-            </>
-          )}
-        </p>
+        </details>
         {chatMode && (
           <details className="as-support as-file-examples">
             <summary>{t("asFileExamples")}</summary>
+            <p className="footnote">{t("asAttachHint")}</p>
             <div className="as-examples">
               {(
                 ["asFileExample1", "asFileExample2", "asFileExample3"] as const
               ).map((key) => (
                 <button
                   key={key}
-                  disabled={busy || sending}
+                  disabled={busy || sending || reviewing}
                   onClick={() => {
                     setQuery(t(key));
                     queryInput.current?.focus();
@@ -761,7 +522,489 @@ export function AssistantPage() {
             </div>
           </details>
         )}
+        <details className="as-privacy" open={!modelReady}>
+          <summary>{t("asPrivacy")}</summary>
+          <p className="footnote">{t("asIntro")}</p>
+          <p className="footnote">
+            {t(
+              !modelReady
+                ? "asNoModel"
+                : mode === "plan"
+                  ? "asModelHint"
+                  : "asChatPrivacy",
+            )}
+          </p>
+        </details>
       </section>
+
+      <div
+        className="as-view-switch"
+        role="group"
+        aria-label={t("asWorkspaceView")}
+      >
+        <button
+          aria-pressed={workspaceView === "chat" || !hasPreview}
+          aria-controls="as-chat-workspace"
+          onClick={() => {
+            setWorkspaceView("chat");
+            focusInput();
+          }}
+        >
+          {t("asWorkspaceChat")}
+        </button>
+        <button
+          aria-pressed={workspaceView === "preview" && hasPreview}
+          aria-controls="as-preview-workspace"
+          disabled={!hasPreview}
+          onClick={() => setWorkspaceView("preview")}
+        >
+          {t("asWorkspaceResult")}
+          {hasPreview ? " •" : ""}
+        </button>
+      </div>
+      {error && (
+        <p className="error-text as-workspace-notice" role="alert">
+          {error}
+        </p>
+      )}
+      {outcome && (
+        <p className="notice as-workspace-notice" role="status">
+          {outcome}
+        </p>
+      )}
+      <div
+        className={`as-workspace${hasPreview ? " has-preview" : ""}`}
+        data-view={hasPreview ? workspaceView : "chat"}
+      >
+        <div className="panel as-chat-panel" id="as-chat-workspace">
+          <section className="as-conversation" aria-label={t("asChatHistory")}>
+            <h2 className="as-sr">
+              {t(chatMode || messages.length ? "asChatHistory" : "asPlan")}
+            </h2>
+            <div
+              className="as-chat-log"
+              ref={chatLog}
+              role="log"
+              aria-live="polite"
+              aria-label={t("asChatHistory")}
+            >
+              {!messages.length && !sending && (
+                <p className="footnote as-chat-empty">
+                  {t(chatMode ? "asChatEmpty" : "asPlanEmpty")}
+                </p>
+              )}
+              {messages.map((m, i) => (
+                <article key={i} className={`as-message ${m.role}`}>
+                  <strong>
+                    {t(m.role === "user" ? "asYou" : "asAssistant")}
+                  </strong>
+                  <p>{m.content}</p>
+                  {m.attachments?.length ? (
+                    <AttachmentList items={m.attachments} />
+                  ) : null}
+                </article>
+              ))}
+              {sending && mode !== "plan" && query && (
+                <article className="as-message user">
+                  <strong>{t("asYou")}</strong>
+                  <p>{query}</p>
+                  {attachments.length > 0 && (
+                    <AttachmentList items={attachments} />
+                  )}
+                </article>
+              )}
+              {sending && <p role="status">{t("asThinking")}</p>}
+            </div>
+          </section>
+
+          <section
+            className={`panel as-composer${dragging ? " dragging" : ""}`}
+            // Файлы принимаются только в режимах с моделью: планировщик их не читает.
+            onDragOver={(e) => {
+              if (!chatMode || !e.dataTransfer.types.includes("Files")) return;
+              e.preventDefault();
+              setDragging(true);
+            }}
+            onDragLeave={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+                setDragging(false);
+            }}
+            onDrop={(e) => {
+              if (!chatMode) return;
+              e.preventDefault();
+              setDragging(false);
+              if (!busy && !sending && !reviewing)
+                attachDropped(e.dataTransfer.files);
+            }}
+          >
+            {/* Вложения над полем, как в привычных мессенджерах: видно, что уйдёт с сообщением. */}
+            {chatMode && attachments.length > 0 && (
+              <AttachmentList
+                items={attachments}
+                remove={
+                  sending || reviewing
+                    ? undefined
+                    : (a) =>
+                        setAttachments((list) => list.filter((x) => x !== a))
+                }
+              />
+            )}
+            <label className="field">
+              <span className="as-sr">
+                {t(mode === "plan" ? "asQuery" : "asMessage")}
+              </span>
+              <textarea
+                ref={queryInput}
+                aria-label={t(mode === "plan" ? "asQuery" : "asMessage")}
+                rows={2}
+                maxLength={mode === "plan" ? 500 : 2000}
+                disabled={busy || sending || reviewing}
+                value={query}
+                placeholder={t(
+                  mode === "plan" ? "asQueryHint" : "asMessageHint",
+                )}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (
+                    e.key === "Enter" &&
+                    !e.shiftKey &&
+                    !e.nativeEvent.isComposing
+                  ) {
+                    e.preventDefault();
+                    ask(query);
+                  }
+                }}
+              />
+            </label>
+            <div className="as-composer-actions">
+              {chatMode && (
+                <button
+                  disabled={
+                    busy ||
+                    sending ||
+                    reviewing ||
+                    attachments.length >= CHAT_ATTACHMENTS
+                  }
+                  onClick={() =>
+                    attach(() =>
+                      act<ChatAttachment[] | null>("assistantAttach"),
+                    )
+                  }
+                >
+                  <Paperclip size={16} aria-hidden />
+                  {t("asAttach")}
+                </button>
+              )}
+              {modelReady && mode === "plan" && (
+                <label className="inline-check">
+                  <input
+                    type="checkbox"
+                    checked={useModel}
+                    onChange={(e) => setUseModel(e.target.checked)}
+                  />
+                  {t("asModel")}
+                </label>
+              )}
+              <span className="footnote as-send-hint">
+                {dragging ? (
+                  <span role="status">{t("asDropHere")}</span>
+                ) : (
+                  t("asSendHint")
+                )}
+              </span>
+              <button
+                className="primary"
+                disabled={
+                  busy ||
+                  sending ||
+                  reviewing ||
+                  (!query.trim() && !(chatMode && attachments.length))
+                }
+                onClick={() => ask(query)}
+              >
+                {t(mode === "plan" ? "asMake" : "asSend")}
+              </button>
+            </div>
+          </section>
+        </div>
+        {hasPreview && (
+          <aside
+            className="as-results"
+            id="as-preview-workspace"
+            aria-label={t("asWorkspaceResult")}
+          >
+            {plan && (
+              <section className="panel as-plan" aria-label={t("asPlan")}>
+                <div className="as-plan-head">
+                  <h2>{plan.title}</h2>
+                  {plan.recognized && (
+                    <span className="badge">
+                      {t(`asEngine_${plan.engine}` as Key)}
+                    </span>
+                  )}
+                </div>
+                {plan.warnings.map((w) => (
+                  <p key={w} className="notice">
+                    {w}
+                  </p>
+                ))}
+                {plan.params.length > 0 && (
+                  <>
+                    <h3 className="as-heading">{t("asUnderstood")}</h3>
+                    <dl className="as-params">
+                      {plan.params.map((p) => (
+                        <div key={p.label}>
+                          <dt>{p.label}</dt>
+                          <dd>{p.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </>
+                )}
+                {plan.facts.length > 0 && (
+                  <ul className="as-facts">
+                    {plan.facts.map((f) => (
+                      <li key={f.label}>
+                        <span>{f.label}</span>
+                        <strong>{fmt(f.value, f.kind)}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {plan.preview && (
+                  <>
+                    <h3 className="as-heading">
+                      {t("asPreview")} · {t("asRows")}: {plan.preview.total}
+                    </h3>
+                    <Table
+                      headers={plan.preview.columns.map((c) => c.label)}
+                      rows={plan.preview.rows.map((row) =>
+                        row.map((v, i) =>
+                          fmt(v, plan.preview!.columns[i].kind),
+                        ),
+                      )}
+                    />
+                  </>
+                )}
+                {plan.steps.length > 0 && (
+                  <>
+                    <h3 className="as-heading">{t("asSteps")}</h3>
+                    <ol className="as-steps">
+                      {plan.steps.map((s, i) => (
+                        <li key={i} className={`as-step ${s.kind}`}>
+                          <span className="badge">
+                            {t(
+                              (s.kind === "read"
+                                ? "asStepRead"
+                                : s.kind === "file"
+                                  ? "asStepFile"
+                                  : s.kind === "write"
+                                    ? "asStepWrite"
+                                    : "asStepNavigate") as Key,
+                            )}
+                          </span>
+                          <span className="as-step-label">{s.label}</span>
+                          {s.kind !== "read" && (
+                            <button
+                              className={s.kind === "write" ? "primary" : ""}
+                              disabled={busy}
+                              aria-label={`${
+                                s.kind === "navigate"
+                                  ? t("asOpen")
+                                  : s.kind === "write"
+                                    ? t("asRun")
+                                    : t("asSave")
+                              }: ${s.label}`}
+                              onClick={() => void run(s)}
+                            >
+                              {s.kind === "navigate"
+                                ? t("asOpen")
+                                : s.kind === "write"
+                                  ? t("asRun")
+                                  : t("asSave")}
+                            </button>
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                  </>
+                )}
+              </section>
+            )}
+            {edit && (
+              <section
+                className="panel as-plan as-edit"
+                aria-label={`${t("asEdit")}: ${edit.name}`}
+              >
+                <div className="as-plan-head">
+                  <h2>
+                    {t("asEdit")}: {edit.name}
+                  </h2>
+                  {edit.preview?.sheet && (
+                    <span className="badge">{edit.preview.sheet}</span>
+                  )}
+                </div>
+                {/\.xlsx$/i.test(edit.name) && (
+                  <div className="as-export-mode">
+                    <label className="field">
+                      <span>{t("asEditMode")}</span>
+                      <select
+                        aria-label={t("asEditMode")}
+                        value={workbookMode}
+                        disabled={busy || sending || reviewing}
+                        onChange={(e) =>
+                          void reviewEdit(edit, e.target.value as WorkbookMode)
+                        }
+                      >
+                        <option value="preserve">
+                          {t("asEditModePreserve")}
+                        </option>
+                        <option value="values">{t("asEditModeValues")}</option>
+                      </select>
+                    </label>
+                    {reviewing && (
+                      <p className="footnote" role="status">
+                        {t("asEditReviewing")}
+                      </p>
+                    )}
+                    {reviewError && (
+                      <div className="as-review-error" role="alert">
+                        <p>{reviewError}</p>
+                        <button
+                          disabled={busy || sending || reviewing}
+                          onClick={() => void reviewEdit(edit, workbookMode)}
+                        >
+                          {t("asEditReviewRetry")}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+                {edit.error || !edit.preview ? (
+                  <p className="notice">{errorText(edit.error ?? "")}</p>
+                ) : (
+                  <>
+                    <ul className="as-facts">
+                      <li>
+                        <span>
+                          {t(
+                            edit.preview.kind === "table"
+                              ? "asEditRows"
+                              : "asEditLines",
+                          )}
+                        </span>
+                        <strong>
+                          {edit.preview.before} → {edit.preview.after}
+                        </strong>
+                      </li>
+                      {edit.preview.replaced !== undefined && (
+                        <li>
+                          <span>{t("asEditReplaced")}</span>
+                          <strong>{edit.preview.replaced}</strong>
+                        </li>
+                      )}
+                      {edit.preview.steps.map((s, i) => (
+                        <li key={i}>
+                          <span>{errorText(s.label)}</span>
+                          <strong>{s.changed + s.removed + s.added}</strong>
+                        </li>
+                      ))}
+                    </ul>
+                    <h3 className="as-heading">{t("asEditPreview")}</h3>
+                    {!!edit.preview.examples?.length && (
+                      <details className="as-edit-sheet">
+                        <summary>{t("asEditExamples")}</summary>
+                        <Table
+                          headers={[
+                            t("asRows"),
+                            t("asEditColumn"),
+                            t("asEditBefore"),
+                            t("asEditAfter"),
+                          ]}
+                          rows={edit.preview.examples.map((e) => [
+                            String(e.row),
+                            e.column,
+                            e.before,
+                            e.after,
+                          ])}
+                        />
+                      </details>
+                    )}
+                    {!!edit.preview.errors && (
+                      <p className="notice" role="status">
+                        {t("asEditErrors")}: {edit.preview.errors}
+                      </p>
+                    )}
+                    {edit.preview.warnings?.map((warning, i) => (
+                      <p className="notice" key={i}>
+                        {errorText(warning)}
+                      </p>
+                    ))}
+                    {edit.preview.sheets?.length ? (
+                      edit.preview.sheets.map((sheet, i) => (
+                        <details key={i} open className="as-edit-sheet">
+                          <summary>
+                            {sheet.name} · {t(`asSheet_${sheet.action}`)} ·{" "}
+                            {sheet.before} → {sheet.after}
+                          </summary>
+                          {!!sheet.headers.length && (
+                            <Table headers={sheet.headers} rows={sheet.rows} />
+                          )}
+                        </details>
+                      ))
+                    ) : edit.preview.kind === "table" ? (
+                      <Table
+                        headers={edit.preview.headers}
+                        rows={edit.preview.rows}
+                      />
+                    ) : (
+                      <pre className="as-edit-text">{edit.preview.text}</pre>
+                    )}
+                    {/* Потеря формул и предупреждения видны сразу; общие пояснения — по раскрытию. */}
+                    {edit.preview.kind === "table" &&
+                      edit.preview.preservation !== "preserve" && (
+                        <p className="footnote as-edit-warning">
+                          {t("asEditValuesOnly")}
+                        </p>
+                      )}
+                    {edit.preview.preservation === "preserve" &&
+                      !!edit.preview.warnings?.length && (
+                        <p className="footnote as-edit-warning">
+                          {t("asEditPreserveWarnings")}
+                        </p>
+                      )}
+                    <details className="as-edit-notes">
+                      <summary>{t("asEditNotes")}</summary>
+                      <p className="footnote">{t("asEditHint")}</p>
+                      {/\.xlsx$/i.test(edit.name) && (
+                        <p className="footnote">{t("asEditOriginalKept")}</p>
+                      )}
+                      {edit.preview.preservation === "preserve" && (
+                        <p className="footnote">{t("asEditPreserveHint")}</p>
+                      )}
+                    </details>
+                    <div className="toolbar as-edit-actions">
+                      <button
+                        disabled={editBlocked}
+                        onClick={() => void continueEdit(edit)}
+                      >
+                        {t("asEditContinue")}
+                      </button>
+                      <button
+                        className="primary"
+                        disabled={editBlocked}
+                        onClick={() => void saveEdit(edit)}
+                      >
+                        {t("asEditSave")}
+                      </button>
+                    </div>
+                  </>
+                )}
+              </section>
+            )}
+          </aside>
+        )}
+      </div>
     </div>
   );
 }

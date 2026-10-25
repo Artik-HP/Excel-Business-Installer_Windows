@@ -5,7 +5,12 @@ import {
   type ChatHistory,
 } from "../../shared/assistant-chat.js";
 import { attachFiles } from "../assistant/attachments.js";
-import { previewEdit, saveEdit } from "../assistant/file-edit.js";
+import {
+  previewEdit,
+  saveEdit,
+  continueEdit,
+  clearFileEdits,
+} from "../assistant/file-edit.js";
 
 const historyKey = (principal: string | undefined) =>
   `assistant.chat.${principal ?? "anonymous"}`;
@@ -36,6 +41,7 @@ export const assistantHandlers: Handlers = {
     };
   },
   assistantHistoryClear: (svc, _input, ctx) => {
+    clearFileEdits(svc, ctx.callerPrincipal);
     svc.db.run(
       "DELETE FROM settings WHERE key=?",
       historyKey(ctx.callerPrincipal),
@@ -58,6 +64,10 @@ export const assistantHandlers: Handlers = {
   // Изменение применяется к исходному файлу вложения; сохраняется только новая копия.
   assistantEditPreview: (svc, input, ctx) =>
     previewEdit(svc, input.id, input.edit, ctx.callerPrincipal),
+  assistantEditReview: (svc, input, ctx) =>
+    previewEdit(svc, input.id, input.edit, ctx.callerPrincipal),
+  assistantEditContinue: (svc, input, ctx) =>
+    continueEdit(svc, input.id, input.edit, ctx.callerPrincipal),
   assistantEditSave: (svc, input, ctx) =>
     ctx.file
       ? saveEdit(

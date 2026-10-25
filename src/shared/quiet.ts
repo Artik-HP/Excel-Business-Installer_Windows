@@ -90,6 +90,7 @@ export const quietActions: ReadonlySet<Action> = new Set<Action>([
   "assistantPlan",
   "assistantChat", "assistantHistory", "assistantHistoryClear", "assistantStatus",
   "assistantAttach", "assistantAttachPath",
+  "assistantEditReview", "assistantEditContinue",
   "session",
   "userList",
 ]);

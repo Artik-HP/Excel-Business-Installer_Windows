@@ -1,5 +1,28 @@
 // Строки страницы «AI-помощник»: запрос, план, предпросмотр, шаги.
 const ru = {
+  asWorkspaceView: "Область помощника",
+  asWorkspaceChat: "Диалог",
+  asWorkspaceResult: "Результат",
+  asPlanEmpty:
+    "Опишите задачу внизу или выберите пример запроса. План и предпросмотр появятся в области результата.",
+  asEditContinue: "Продолжить с этим результатом",
+  asEditContinued:
+    "Результат прикреплён как новая версия. Опишите следующее изменение.",
+  asEditMode: "Режим экспорта XLSX",
+  asEditModePreserve: "Сохранить формулы и оформление",
+  asEditModeValues: "Только значения",
+  asEditModeUnsupported:
+    "Этот режим не подтверждён новым предпросмотром. Сохранение и продолжение недоступны. Выберите другой режим или повторите проверку.",
+  asEditReviewing: "Подготовка результата…",
+  asEditReviewRetry: "Повторить предпросмотр",
+  asEditOriginalKept:
+    "Оригинал остаётся без изменений. Сохранение создаёт отдельный файл; продолжение — новую версию вложения.",
+  asEditPreserveHint:
+    "Формулы и оформление сохраняются для поддерживаемых изменений.",
+  asEditPreserveWarnings:
+    "Проверьте предупреждения выше: для этой книги есть ограничения сохранения.",
+  asEditNotes: "Как сохраняется результат",
+  asAttachRevision: "Версия",
   asMessage: "Сообщение помощнику",
   asMessageHint: "Напишите сообщение или задайте вопрос…",
   asSendHint: "Enter — отправить · Shift+Enter — новая строка",
@@ -11,14 +34,17 @@ const ru = {
   asModePlan: "План действий",
   asSend: "Отправить",
   asNewChat: "Новый диалог",
-  asClearConfirm: "Очистить историю этого диалога? Учётные данные и документы сохранятся.",
+  asClearConfirm:
+    "Очистить историю этого диалога? Учётные данные и документы сохранятся.",
   asChatHistory: "История диалога",
   asYou: "Вы",
   asAssistant: "Помощник",
   asThinking: "Помощник готовит ответ…",
-  asChatPrivacy: "Модели отправляются последние сообщения диалога и краткие итоги планов: параметры и количество строк. Строки таблиц программы не передаются. Файл уходит модели только после того, как вы сами его прикрепили: передаётся начало его текста, до 4000 знаков на файл. История вместе с текстом вложений хранится в текущей базе отдельно для каждого пользователя, до 40 сообщений. Действия с данными требуют отдельного подтверждения.",
+  asChatPrivacy:
+    "Модели отправляются последние сообщения диалога и краткие итоги планов: параметры и количество строк. Строки таблиц программы не передаются. Файл уходит модели только после того, как вы сами его прикрепили: передаётся начало его текста, до 4000 знаков на файл. История вместе с текстом вложений хранится в текущей базе отдельно для каждого пользователя, до 40 сообщений. Действия с данными требуют отдельного подтверждения.",
   asAttach: "Прикрепить файл",
-  asAttachHint: "Файлы можно перетащить в это поле: Excel, ODS, CSV, TXT, JSON, XML и другие текстовые, до 3 к одному сообщению. Их текст отправляется модели вместе с сообщением. Помощника можно попросить объяснить, проверить или изменить файл.",
+  asAttachHint:
+    "Файлы можно перетащить в это поле: Excel, ODS, CSV, TXT, JSON, XML и другие текстовые, до 3 к одному сообщению. Их текст отправляется модели вместе с сообщением. Помощника можно попросить объяснить, проверить или изменить файл.",
   asEdit: "Изменение файла",
   asEditErrors: "Ошибок обработки",
   asEditExamples: "Примеры изменений ячеек",
@@ -27,9 +53,12 @@ const ru = {
   asEditAfter: "Стало",
 
   asFileExamples: "Примеры работы с файлами",
-  asFileExample1: "Подтяни цену из второго прикреплённого прайса по артикулу. Сохрани все товары, отсутствующие цены не меняй.",
-  asFileExample2: "Создай копию листа с итогами по категориям: сумма стоимости и число строк. Исходный лист сохрани.",
-  asFileExample3: "Замени только второе вхождение указанной фразы. Проверь общее число совпадений перед заменой.",
+  asFileExample1:
+    "Подтяни цену из второго прикреплённого прайса по артикулу. Сохрани все товары, отсутствующие цены не меняй.",
+  asFileExample2:
+    "Создай копию листа с итогами по категориям: сумма стоимости и число строк. Исходный лист сохрани.",
+  asFileExample3:
+    "Замени только второе вхождение указанной фразы. Проверь общее число совпадений перед заменой.",
 
   asSheet_modify: "Изменён",
   asSheet_copy: "Копия",
@@ -42,8 +71,10 @@ const ru = {
   asEditReplaced: "Сделано замен",
   asEditPreview: "Предпросмотр результата",
   asEditSave: "Сохранить изменённый файл…",
-  asEditHint: "Изменение применено ко всему исходному файлу, а не только к части, которую видела модель. Исходный файл не меняется: результат сохраняется новым файлом в выбранном вами месте. Проверьте предпросмотр перед сохранением.",
-  asEditValuesOnly: "В таблице сохраняются значения: формулы, оформление и макросы исходной книги в новый файл не переносятся.",
+  asEditHint:
+    "Изменение применено ко всему исходному файлу, а не только к части, которую видела модель. Исходный файл не меняется: результат сохраняется новым файлом в выбранном вами месте. Проверьте предпросмотр перед сохранением.",
+  asEditValuesOnly:
+    "В таблице сохраняются значения: формулы, оформление и макросы исходной книги в новый файл не переносятся.",
   asDropHere: "Отпустите, чтобы прикрепить файлы к сообщению",
   asAttachments: "Вложения",
   asAttachRemove: "Убрать вложение",
@@ -84,13 +115,37 @@ const ru = {
   asModel: "Разобрать запрос внешней моделью",
   asModelHint:
     "Уходит только текст запроса; данные программы не передаются. Ответ модели проверяется так же, как локальный разбор.",
-  asNoModel: "Внешняя модель не подключена: её можно добавить в разделе «Интеграции».",
+  asNoModel:
+    "Внешняя модель не подключена: её можно добавить в разделе «Интеграции».",
   asStepRead: "Выполнено",
   asStepFile: "Файл",
   asStepWrite: "Изменение данных",
   asStepNavigate: "Переход",
 };
 const uk: Record<keyof typeof ru, string> = {
+  asWorkspaceView: "Область помічника",
+  asWorkspaceChat: "Діалог",
+  asWorkspaceResult: "Результат",
+  asPlanEmpty:
+    "Опишіть завдання внизу або виберіть приклад запиту. План і попередній перегляд з’являться в області результату.",
+  asEditContinue: "Продовжити з цим результатом",
+  asEditContinued:
+    "Результат прикріплено як нову версію. Опишіть наступну зміну.",
+  asEditMode: "Режим експорту XLSX",
+  asEditModePreserve: "Зберегти формули й оформлення",
+  asEditModeValues: "Лише значення",
+  asEditModeUnsupported:
+    "Цей режим не підтверджено новим попереднім переглядом. Збереження та продовження недоступні. Виберіть інший режим або повторіть перевірку.",
+  asEditReviewing: "Підготовка результату…",
+  asEditReviewRetry: "Повторити попередній перегляд",
+  asEditOriginalKept:
+    "Оригінал залишається без змін. Збереження створює окремий файл; продовження — нову версію вкладення.",
+  asEditPreserveHint:
+    "Формули й оформлення зберігаються для підтримуваних змін.",
+  asEditPreserveWarnings:
+    "Перевірте попередження вище: ця книга має обмеження збереження.",
+  asEditNotes: "Як зберігається результат",
+  asAttachRevision: "Версія",
   asMessage: "Повідомлення помічнику",
   asMessageHint: "Напишіть повідомлення або поставте запитання…",
   asSendHint: "Enter — надіслати · Shift+Enter — новий рядок",
@@ -102,14 +157,17 @@ const uk: Record<keyof typeof ru, string> = {
   asModePlan: "План дій",
   asSend: "Надіслати",
   asNewChat: "Новий діалог",
-  asClearConfirm: "Очистити історію цього діалогу? Облікові дані та документи збережуться.",
+  asClearConfirm:
+    "Очистити історію цього діалогу? Облікові дані та документи збережуться.",
   asChatHistory: "Історія діалогу",
   asYou: "Ви",
   asAssistant: "Помічник",
   asThinking: "Помічник готує відповідь…",
-  asChatPrivacy: "Моделі надсилаються останні повідомлення діалогу та короткі підсумки планів: параметри й кількість рядків. Рядки таблиць програми не передаються. Файл надходить моделі лише після того, як ви самі його прикріпили: передається початок його тексту, до 4000 знаків на файл. Історія разом із текстом вкладень зберігається в поточній базі окремо для кожного користувача, до 40 повідомлень. Дії з даними потребують окремого підтвердження.",
+  asChatPrivacy:
+    "Моделі надсилаються останні повідомлення діалогу та короткі підсумки планів: параметри й кількість рядків. Рядки таблиць програми не передаються. Файл надходить моделі лише після того, як ви самі його прикріпили: передається початок його тексту, до 4000 знаків на файл. Історія разом із текстом вкладень зберігається в поточній базі окремо для кожного користувача, до 40 повідомлень. Дії з даними потребують окремого підтвердження.",
   asAttach: "Прикріпити файл",
-  asAttachHint: "Файли можна перетягнути в це поле: Excel, ODS, CSV, TXT, JSON, XML та інші текстові, до 3 до одного повідомлення. Їхній текст надсилається моделі разом із повідомленням. Помічника можна попросити пояснити, перевірити або змінити файл.",
+  asAttachHint:
+    "Файли можна перетягнути в це поле: Excel, ODS, CSV, TXT, JSON, XML та інші текстові, до 3 до одного повідомлення. Їхній текст надсилається моделі разом із повідомленням. Помічника можна попросити пояснити, перевірити або змінити файл.",
   asEdit: "Зміна файлу",
   asEditErrors: "Помилок обробки",
   asEditExamples: "Приклади змін клітинок",
@@ -118,9 +176,12 @@ const uk: Record<keyof typeof ru, string> = {
   asEditAfter: "Після зміни",
 
   asFileExamples: "Приклади роботи з файлами",
-  asFileExample1: "Підтягни ціну з другого прикріпленого прайсу за артикулом. Збережи всі товари, відсутні ціни не змінюй.",
-  asFileExample2: "Створи копію аркуша з підсумками за категоріями: сума вартості та кількість рядків. Вихідний аркуш збережи.",
-  asFileExample3: "Заміни лише друге входження вказаної фрази. Перевір загальну кількість збігів перед заміною.",
+  asFileExample1:
+    "Підтягни ціну з другого прикріпленого прайсу за артикулом. Збережи всі товари, відсутні ціни не змінюй.",
+  asFileExample2:
+    "Створи копію аркуша з підсумками за категоріями: сума вартості та кількість рядків. Вихідний аркуш збережи.",
+  asFileExample3:
+    "Заміни лише друге входження вказаної фрази. Перевір загальну кількість збігів перед заміною.",
 
   asSheet_modify: "Змінено",
   asSheet_copy: "Копія",
@@ -133,8 +194,10 @@ const uk: Record<keyof typeof ru, string> = {
   asEditReplaced: "Зроблено замін",
   asEditPreview: "Попередній перегляд результату",
   asEditSave: "Зберегти змінений файл…",
-  asEditHint: "Зміну застосовано до всього вихідного файлу, а не лише до частини, яку бачила модель. Вихідний файл не змінюється: результат зберігається новим файлом у вибраному вами місці. Перевірте попередній перегляд перед збереженням.",
-  asEditValuesOnly: "У таблиці зберігаються значення: формули, оформлення та макроси вихідної книги до нового файлу не переносяться.",
+  asEditHint:
+    "Зміну застосовано до всього вихідного файлу, а не лише до частини, яку бачила модель. Вихідний файл не змінюється: результат зберігається новим файлом у вибраному вами місці. Перевірте попередній перегляд перед збереженням.",
+  asEditValuesOnly:
+    "У таблиці зберігаються значення: формули, оформлення та макроси вихідної книги до нового файлу не переносяться.",
   asDropHere: "Відпустіть, щоб прикріпити файли до повідомлення",
   asAttachments: "Вкладення",
   asAttachRemove: "Прибрати вкладення",
@@ -175,13 +238,37 @@ const uk: Record<keyof typeof ru, string> = {
   asModel: "Розібрати запит зовнішньою моделлю",
   asModelHint:
     "Йде лише текст запиту; дані програми не передаються. Відповідь моделі перевіряється так само, як локальний розбір.",
-  asNoModel: "Зовнішню модель не підключено: її можна додати в розділі «Інтеграції».",
+  asNoModel:
+    "Зовнішню модель не підключено: її можна додати в розділі «Інтеграції».",
   asStepRead: "Виконано",
   asStepFile: "Файл",
   asStepWrite: "Зміна даних",
   asStepNavigate: "Перехід",
 };
 const en: Record<keyof typeof ru, string> = {
+  asWorkspaceView: "Assistant workspace",
+  asWorkspaceChat: "Conversation",
+  asWorkspaceResult: "Result",
+  asPlanEmpty:
+    "Describe a task below or choose an example request. The plan and preview will appear in the result area.",
+  asEditContinue: "Continue with this result",
+  asEditContinued:
+    "The result is attached as a new revision. Describe the next change.",
+  asEditMode: "XLSX export mode",
+  asEditModePreserve: "Keep formulas and formatting",
+  asEditModeValues: "Values only",
+  asEditModeUnsupported:
+    "This mode has not been confirmed by a new preview. Saving and continuing are unavailable. Choose another mode or retry the preview.",
+  asEditReviewing: "Preparing the result…",
+  asEditReviewRetry: "Retry preview",
+  asEditOriginalKept:
+    "The original stays unchanged. Saving creates a separate file; continuing creates a new attachment revision.",
+  asEditPreserveHint:
+    "Formulas and formatting are retained for supported changes.",
+  asEditPreserveWarnings:
+    "Check the warnings above: this workbook has preservation limitations.",
+  asEditNotes: "How the result is saved",
+  asAttachRevision: "Revision",
   asMessage: "Message to the assistant",
   asMessageHint: "Write a message or ask a question…",
   asSendHint: "Enter — send · Shift+Enter — new line",
@@ -193,14 +280,17 @@ const en: Record<keyof typeof ru, string> = {
   asModePlan: "Plan actions",
   asSend: "Send",
   asNewChat: "New conversation",
-  asClearConfirm: "Clear this conversation history? Business data and documents will be kept.",
+  asClearConfirm:
+    "Clear this conversation history? Business data and documents will be kept.",
   asChatHistory: "Conversation history",
   asYou: "You",
   asAssistant: "Assistant",
   asThinking: "The assistant is preparing a reply…",
-  asChatPrivacy: "Recent conversation messages and brief plan summaries (parameters and row counts) are sent to the model. Rows of the program's tables are not sent. A file reaches the model only after you attach it yourself: the beginning of its text is sent, up to 4,000 characters per file. Up to 40 messages, including attachment text, are stored in the current database separately for each user. Data actions require separate confirmation.",
+  asChatPrivacy:
+    "Recent conversation messages and brief plan summaries (parameters and row counts) are sent to the model. Rows of the program's tables are not sent. A file reaches the model only after you attach it yourself: the beginning of its text is sent, up to 4,000 characters per file. Up to 40 messages, including attachment text, are stored in the current database separately for each user. Data actions require separate confirmation.",
   asAttach: "Attach a file",
-  asAttachHint: "You can drop files onto this field: Excel, ODS, CSV, TXT, JSON, XML and other text files, up to 3 per message. Their text is sent to the model together with the message. You can ask the assistant to explain, check or change a file.",
+  asAttachHint:
+    "You can drop files onto this field: Excel, ODS, CSV, TXT, JSON, XML and other text files, up to 3 per message. Their text is sent to the model together with the message. You can ask the assistant to explain, check or change a file.",
   asEdit: "File change",
   asEditErrors: "Processing errors",
   asEditExamples: "Sample cell changes",
@@ -209,9 +299,12 @@ const en: Record<keyof typeof ru, string> = {
   asEditAfter: "After",
 
   asFileExamples: "File editing examples",
-  asFileExample1: "Look up prices from the second attached price list by SKU. Keep all products and leave missing prices unchanged.",
-  asFileExample2: "Copy the sheet and summarize by category: total cost and row count. Keep the original sheet.",
-  asFileExample3: "Replace only the second occurrence of the specified phrase. Check the total match count before replacing.",
+  asFileExample1:
+    "Look up prices from the second attached price list by SKU. Keep all products and leave missing prices unchanged.",
+  asFileExample2:
+    "Copy the sheet and summarize by category: total cost and row count. Keep the original sheet.",
+  asFileExample3:
+    "Replace only the second occurrence of the specified phrase. Check the total match count before replacing.",
 
   asSheet_modify: "Modified",
   asSheet_copy: "Copied",
@@ -224,8 +317,10 @@ const en: Record<keyof typeof ru, string> = {
   asEditReplaced: "Replacements made",
   asEditPreview: "Result preview",
   asEditSave: "Save the changed file…",
-  asEditHint: "The change is applied to the whole original file, not only to the part the model saw. The original file stays unchanged: the result is saved as a new file where you choose. Check the preview before saving.",
-  asEditValuesOnly: "Tables keep their values only: formulas, formatting and macros of the original workbook are not carried over to the new file.",
+  asEditHint:
+    "The change is applied to the whole original file, not only to the part the model saw. The original file stays unchanged: the result is saved as a new file where you choose. Check the preview before saving.",
+  asEditValuesOnly:
+    "Tables keep their values only: formulas, formatting and macros of the original workbook are not carried over to the new file.",
   asDropHere: "Release to attach the files to the message",
   asAttachments: "Attachments",
   asAttachRemove: "Remove attachment",
@@ -266,7 +361,8 @@ const en: Record<keyof typeof ru, string> = {
   asModel: "Let an external model read the request",
   asModelHint:
     "Only the text of the request is sent; no program data is transmitted. The model's answer is checked exactly like the local parsing.",
-  asNoModel: "No external model is connected: you can add one in the “Integrations” section.",
+  asNoModel:
+    "No external model is connected: you can add one in the “Integrations” section.",
   asStepRead: "Done",
   asStepFile: "File",
   asStepWrite: "Changes data",

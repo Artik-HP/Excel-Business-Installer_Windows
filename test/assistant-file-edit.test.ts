@@ -202,6 +202,7 @@ describe("Workbook workflows and precise text changes", () => {
     const a = await attach(source);
     const change = edit({
       file: "book.xlsx",
+      workbookMode: "values",
       changes: [
         {
           action: "copy",
@@ -454,7 +455,14 @@ describe("Applying model edits to attached files", () => {
     expect(sheets[0].rows).toEqual([["A-1"]]);
     expect(sheets[1].rows).toEqual([["5"]]);
     const csv = path.join(dir, "book-изменён.csv");
-    await saveEdit(svc, a.id!, change, undefined, csv, svc.excel);
+    await saveEdit(
+      svc,
+      a.id!,
+      { ...change, workbookMode: "values" },
+      undefined,
+      csv,
+      svc.excel,
+    );
     expect(fs.readFileSync(csv, "utf8")).toContain("A-1");
   });
 

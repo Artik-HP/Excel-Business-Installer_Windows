@@ -10,6 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import http from "node:http";
 import { utils, write, read } from "xlsx";
+import ExcelJS from "exceljs";
 import type { AddressInfo } from "node:net";
 import type { Product, Store, Supplier } from "../../src/shared/contracts";
 import type { PurchaseOrderRow } from "../../src/shared/purchasing";
@@ -637,6 +638,7 @@ test("file workflows join another attachment, preview every sheet and save an ex
       reply: "Подставлю цены и создам итоги по категориям.",
       edit: {
         file: "items.xlsx",
+        workbookMode: "values",
         sources: [{ file: "prices.csv", alias: "Prices" }],
         changes: [
           {
@@ -708,6 +710,97 @@ test("file workflows join another attachment, preview every sheet and save an ex
       .getByRole("button", { name: /Создай копию листа с итогами/ })
       .click();
     await expect(input()).toHaveValue(/Создай копию листа/);
+  } finally {
+    fs.rmSync(files, { recursive: true, force: true });
+  }
+});
+
+test("XLSX formulas and styles survive two edits of a prepared revision", async () => {
+  const files = fs.mkdtempSync(path.join(os.tmpdir(), "sf-preserve-chain-"));
+  try {
+    const source = path.join(files, "styled.xlsx");
+    const target = path.join(files, "styled-final.xlsx");
+    const book = new ExcelJS.Workbook();
+    const sheet = book.addWorksheet("Products");
+    sheet.addRow(["SKU", "Price", "Total"]);
+    sheet.addRow(["007", 10, { formula: "B2*2", result: 20 }]);
+    sheet.getCell("B2").font = { bold: true, color: { argb: "FF123456" } };
+    sheet.getCell("B2").fill = {
+      type: "pattern",
+      pattern: "solid",
+      fgColor: { argb: "FFFFFF00" },
+    };
+    sheet.getColumn(2).width = 24;
+    await book.xlsx.writeFile(source);
+    const original = fs.readFileSync(source);
+    await app.evaluate(
+      ({ dialog }, { source, target }) => {
+        dialog.showOpenDialog = async () => ({
+          canceled: false,
+          filePaths: [source],
+        });
+        dialog.showSaveDialog = async () => ({
+          canceled: false,
+          filePath: target,
+        });
+      },
+      { source, target },
+    );
+    await page.getByRole("button", { name: "Прикрепить файл" }).click();
+    await expect(page.locator(".as-composer")).toContainText("styled.xlsx");
+    answer = {
+      kind: "edit",
+      reply: "Изменю цену, сохранив формулы и оформление.",
+      edit: {
+        file: "styled.xlsx",
+        ops: [
+          {
+            op: "updateRows",
+            rule: { type: "cond", field: "SKU", op: "eq", value: "007" },
+            values: { Price: "12" },
+          },
+        ],
+      },
+    };
+    await send("Измени цену товара 007 на 12 и сохрани формулы и оформление");
+    const panel = () =>
+      page.getByRole("region", { name: "Изменение файла: styled.xlsx" });
+    await expect(panel()).toContainText("Формулы и оформление XLSX сохранены");
+    await panel()
+      .getByRole("button", { name: "Продолжить с этим результатом" })
+      .click();
+    await expect(page.locator(".as-composer")).toContainText("styled.xlsx");
+    answer = {
+      kind: "edit",
+      reply: "Добавлю цену с НДС к подготовленной версии.",
+      edit: {
+        file: "styled.xlsx",
+        ops: [
+          { op: "compute", name: "VAT", expression: "ROUND([Price]*1.2,2)" },
+        ],
+      },
+    };
+    await send("К этой версии добавь цену с НДС 20%");
+    await expect(panel()).toContainText("14.4");
+    expect(seen.at(-1)!.messages.at(-1)!.content).toContain('revision="1"');
+    await panel()
+      .getByRole("button", { name: "Сохранить изменённый файл…" })
+      .click();
+    await expect(
+      page.getByText("Сохранено: styled-final.xlsx", { exact: false }),
+    ).toBeVisible();
+    const saved = new ExcelJS.Workbook();
+    await saved.xlsx.readFile(target);
+    const result = saved.getWorksheet("Products")!;
+    expect(String(result.getCell("B2").value)).toBe("12");
+    expect(result.getCell("C2").formula).toBe("B2*2");
+    expect(result.getCell("B2").font.bold).toBe(true);
+    expect(result.getCell("B2").fill).toMatchObject({
+      fgColor: { argb: "FFFFFF00" },
+    });
+    expect(result.getColumn(2).width).toBe(24);
+    expect(String(result.getCell("D2").value)).toBe("14.4");
+    expect(fs.readFileSync(source)).toEqual(original);
   } finally {
     fs.rmSync(files, { recursive: true, force: true });
   }

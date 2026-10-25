@@ -31,12 +31,14 @@ export const chatAttachmentSchema = z
   .object({
     name: z.string().min(1).max(200),
     kind: z.enum(["table", "text"]),
-    text: z.string().min(1).max(ATTACHMENT_CHARS),
+    text: z.string().max(ATTACHMENT_CHARS),
     /** Строк данных во всех листах (для таблиц). */
     rows: z.number().int().nonnegative().optional(),
     truncated: z.boolean(),
     /** Номер файла в памяти worker: по нему изменение применяется к исходному файлу. */
     id: z.uuid().optional(),
+    revision: z.number().int().min(1).max(100).optional(),
+    preservation: z.enum(["preserve", "values"]).optional(),
   })
   .strict();
 export type ChatAttachment = z.output<typeof chatAttachmentSchema>;
@@ -102,6 +104,7 @@ export const sheetChangeSchema = z.discriminatedUnion("action", [
 export const fileEditSchema = z
   .object({
     file: z.string().min(1).max(200),
+    workbookMode: z.enum(["preserve", "values"]).optional(),
     sheet: z.string().min(1).max(100).optional(),
     ops: tableOps.optional(),
     changes: z.array(sheetChangeSchema).min(1).max(20).optional(),
@@ -179,6 +182,8 @@ export type EditPreview = {
   }[];
   warnings?: string[];
   errors?: number;
+  preservation?: "preserve" | "values";
+  revision?: number;
   examples?: { row: number; column: string; before: string; after: string }[];
 };
 export type FileEditProposal = {
@@ -218,6 +223,12 @@ export const assistantChatActions = {
     .strict(),
   /** Только main: предпросмотр изменения, которое предложила модель. */
   assistantEditPreview: z
+    .object({ id: z.uuid(), edit: fileEditSchema })
+    .strict(),
+  assistantEditReview: z
+    .object({ id: z.uuid(), edit: fileEditSchema })
+    .strict(),
+  assistantEditContinue: z
     .object({ id: z.uuid(), edit: fileEditSchema })
     .strict(),
   /** Сохранение изменённого файла: место выбирает пользователь в системном диалоге. */

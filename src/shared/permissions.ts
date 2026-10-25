@@ -228,7 +228,7 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "notificationsRead",
     "automationStatus",
   ],
-  assistant: ["assistantPlan", "assistantExport", "assistantChat", "assistantHistory", "assistantHistoryClear", "assistantStatus", "assistantAttach", "assistantAttachPath", "assistantEditSave"],
+  assistant: ["assistantPlan", "assistantExport", "assistantChat", "assistantHistory", "assistantHistoryClear", "assistantStatus", "assistantAttach", "assistantAttachPath", "assistantEditSave", "assistantEditReview", "assistantEditContinue"],
   admin: [
     "backgroundStatus",
     "backgroundSet",

@@ -142,6 +142,7 @@ const sameInUkrainian = new Set<string>([
   // помощник
   "asPlan",
   "asStepFile",
+  "asWorkspaceResult", // «Результат» — одинаковое слово в обоих языках.
   // вход и роли
   "auBack",
   "auRole",

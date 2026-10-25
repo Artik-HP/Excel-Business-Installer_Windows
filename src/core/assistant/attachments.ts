@@ -212,6 +212,7 @@ export type AttachmentSource = {
   mtimeMs: number;
   hash: string;
   principal?: string;
+  revision?: number;
 };
 const REGISTRY_LIMIT = 100;
 const registries = new WeakMap<object, Map<string, AttachmentSource>>();
@@ -304,4 +305,20 @@ export async function attachmentSourceNamed(
     );
   const id = matches[0][0];
   return { id, source: await attachmentSource(owner, id, principal) };
+}
+
+/** Новая версия подготовленного файла: диск не меняется, путь остаётся только в worker. */
+export async function registerAttachmentVersion(
+  owner: object,
+  sourceId: string,
+  attachment: Omit<ChatAttachment, "id">,
+  principal?: string,
+): Promise<ChatAttachment> {
+  const source = await attachmentSource(owner, sourceId, principal);
+  const registry = registries.get(owner)!;
+  const id = randomUUID();
+  registry.set(id, { ...source, revision: attachment.revision });
+  while (registry.size > REGISTRY_LIMIT)
+    registry.delete(registry.keys().next().value!);
+  return { ...attachment, id };
 }

@@ -8,12 +8,17 @@ import {
   attachmentTextExtensions,
   type EditPreview,
   type FileEdit,
+  type ChatAttachment,
 } from "../../shared/assistant-chat.js";
 import type { ExcelSheet } from "../../shared/contracts.js";
 import type { CleanReport } from "../../shared/clean.js";
 import type { ExcelEngine } from "../excel.js";
 import { applyAssistantTableOp } from "./table-ops.js";
-import { nativeRows, sheetFromRows } from "../table/cell-values.js";
+import {
+  nativeRows,
+  sheetFromRows,
+  rememberCellValues,
+} from "../table/cell-values.js";
 import {
   decodeAll,
   encodeText,
@@ -23,8 +28,16 @@ import {
 } from "../table/encoding.js";
 import { readTableFile, writeFormats } from "../table/formats.js";
 import { removeStaleSiblingTemps } from "../table/stale-temps.js";
-import { attachmentSource, attachmentSourceNamed, cut } from "./attachments.js";
+import {
+  attachmentSource,
+  attachmentSourceNamed,
+  registerAttachmentVersion,
+  sheetBudgets,
+  sheetText,
+  cut,
+} from "./attachments.js";
 import { LIMITS } from "../table/sheet.js";
+import { preserveXlsx } from "./xlsx-preserve.js";
 
 // Изменение прикреплённого файла: модель описывает шаги, программа применяет их к исходному
 // файлу целиком (а не к сокращённому тексту, который видела модель). Исходный файл не меняется:
@@ -56,6 +69,8 @@ type Edited =
       after: number;
       reports: CleanReport[];
       previews: NonNullable<EditPreview["sheets"]>;
+      preservation: "preserve" | "values";
+      xlsx?: Buffer;
     }
   | {
       kind: "text";
@@ -77,8 +92,49 @@ const prepared = new WeakMap<
     signature: string;
     edited: Edited;
     sourceIds: string[];
+    revision: number;
   }
 >();
+type Revision = {
+  state: Edited;
+  guards: string[];
+  principal?: string;
+  number: number;
+};
+const revisions = new WeakMap<object, Map<string, Revision>>();
+const cloneSheet = (sheet: ExcelSheet): ExcelSheet => {
+  const native = nativeRows(sheet);
+  const copy = {
+    ...sheet,
+    headers: sheet.headers.slice(),
+    rows: sheet.rows.map((r) => r.slice()),
+    rowNumbers: sheet.rowNumbers?.slice() ?? sheet.rows.map((_, i) => i + 2),
+  };
+  rememberCellValues(
+    copy,
+    new Map(copy.rowNumbers.map((n, i) => [n, native[i]])),
+  );
+  return copy;
+};
+async function inputState(owner: object, id: string, principal?: string) {
+  const source = await attachmentSource(owner, id, principal);
+  const revision = revisions.get(owner)?.get(id);
+  if (source.revision && (!revision || revision.principal !== principal))
+    throw new Error(
+      "Подготовленная версия недоступна: прикрепите сохранённый файл снова",
+    );
+  const guards = [...new Set([id, ...(revision?.guards ?? [])])];
+  await Promise.all(
+    guards.map((key) => attachmentSource(owner, key, principal)),
+  );
+  return { source, revision, guards };
+}
+export function clearFileEdits(owner: object, principal?: string) {
+  if (prepared.get(owner)?.principal === principal) prepared.delete(owner);
+  const registry = revisions.get(owner);
+  for (const [id, revision] of registry ?? [])
+    if (revision.principal === principal) registry!.delete(id);
+}
 
 const extensionOf = (file: string) => path.extname(file).slice(1).toLowerCase();
 const filled = (s: ExcelSheet) =>
@@ -89,13 +145,59 @@ async function applyEdit(
   file: string,
   edit: FileEdit,
   sources: ExcelSheet[] = [],
+  base?: Edited,
 ): Promise<Edited> {
   if (attachmentTableExtensions.includes(extensionOf(file))) {
     if (!edit.ops && !edit.changes)
       throw new Error(
         "Таблица меняется шагами обработки: точные замены текста к ней не применяются",
       );
-    const { sheets } = await readTableFile(file);
+    const sheets =
+      base?.kind === "table"
+        ? base.sheets.map(cloneSheet)
+        : (await readTableFile(file)).sheets;
+    const beforeSheets = sheets.map(cloneSheet);
+    const preservation =
+      edit.workbookMode ??
+      (base?.kind === "table"
+        ? base.preservation
+        : extensionOf(file) === "xlsx"
+          ? "preserve"
+          : "values");
+    if (preservation === "preserve" && extensionOf(file) !== "xlsx")
+      throw new Error(
+        "Сохранение формул и оформления доступно только для XLSX",
+      );
+    if (preservation === "preserve" && base?.kind === "table" && !base.xlsx)
+      throw new Error(
+        "Эта версия содержит только значения: для сохранения оформления прикрепите исходный XLSX снова",
+      );
+    const preserveOps = new Set([
+      "trim",
+      "case",
+      "stripChars",
+      "toNumber",
+      "toDate",
+      "toText",
+      "padLeft",
+      "fill",
+      "replace",
+      "compute",
+      "updateRows",
+      "lookup",
+    ]);
+    if (
+      preservation === "preserve" &&
+      (edit.changes?.some((c) => c.action !== "modify") ||
+        (
+          edit.ops ??
+          edit.changes?.flatMap((c) => ("ops" in c ? (c.ops ?? []) : [])) ??
+          []
+        ).some((op) => !preserveOps.has(op.op)))
+    )
+      throw new Error(
+        "Эта операция меняет структуру книги: выберите режим «Только значения» или сохраните структуру XLSX",
+      );
     const workbookBefore = sheets.reduce((n, s) => n + s.rows.length, 0);
     if (
       sources.some((s) =>
@@ -210,6 +312,16 @@ async function applyEdit(
       0,
       sheets.findIndex((s) => s.name === previews.at(-1)?.name),
     );
+    const xlsx =
+      preservation === "preserve"
+        ? await preserveXlsx(
+            base?.kind === "table" && base.xlsx
+              ? base.xlsx
+              : await fsp.readFile(file),
+            beforeSheets,
+            sheets,
+          )
+        : undefined;
     return {
       kind: "table",
       sheets,
@@ -220,13 +332,19 @@ async function applyEdit(
         : sheets[index].rows.length,
       reports,
       previews,
+      preservation,
+      xlsx,
     };
   }
   if (edit.ops || edit.changes)
     throw new Error("Шаги обработки применяются только к таблицам");
-  const data = await fsp.readFile(file);
-  const detected = resolveEncoding(undefined, data.subarray(0, 262144));
-  const raw = decodeAll(data, detected.encoding);
+  const data = base?.kind === "text" ? undefined : await fsp.readFile(file);
+  const detected =
+    base?.kind === "text"
+      ? { encoding: base.encoding, bom: base.bom }
+      : resolveEncoding(undefined, data!.subarray(0, 262144));
+  const raw =
+    base?.kind === "text" ? base.text : decodeAll(data!, detected.encoding);
   const before = raw.replace(/\r\n?/g, "\n");
   let text = before;
   let replaced = 0;
@@ -289,7 +407,7 @@ async function applyEdit(
     before,
     encoding: detected.encoding,
     bom: detected.bom,
-    crlf: raw.includes("\r\n"),
+    crlf: base?.kind === "text" ? base.crlf : raw.includes("\r\n"),
     replaced,
   };
 }
@@ -305,7 +423,11 @@ async function editSources(owner: object, edit: FileEdit, principal?: string) {
     );
     if (!attachmentTableExtensions.includes(extensionOf(source.path)))
       throw new Error("Источником соединения может быть только таблица");
-    const read = await readTableFile(source.path);
+    const input = await inputState(owner, id, principal);
+    const read =
+      input.revision?.state.kind === "table"
+        ? { sheets: input.revision.state.sheets.map(cloneSheet) }
+        : await readTableFile(source.path);
     const sheet = ref.sheet
       ? read.sheets.find((s) => s.name === ref.sheet)
       : read.sheets.length === 1
@@ -316,9 +438,9 @@ async function editSources(owner: object, edit: FileEdit, principal?: string) {
     if (sheets.some((s) => s.name.toLowerCase() === ref.alias.toLowerCase()))
       throw new Error("Псевдонимы источников должны быть уникальны");
     sheets.push({ ...sheet, name: ref.alias });
-    ids.push(id);
+    ids.push(...input.guards);
   }
-  return { sheets, ids };
+  return { sheets, ids: [...new Set(ids)] };
 }
 
 export async function previewEdit(
@@ -327,18 +449,27 @@ export async function previewEdit(
   edit: FileEdit,
   principal?: string,
 ): Promise<EditPreview> {
-  const source = await attachmentSource(owner, id, principal);
+  const input = await inputState(owner, id, principal);
+  const source = input.source;
   const imports = await editSources(owner, edit, principal);
-  const edited = await applyEdit(source.path, edit, imports.sheets);
+  const edited = await applyEdit(
+    source.path,
+    edit,
+    imports.sheets,
+    input.revision?.state,
+  );
   await Promise.all(
-    [id, ...imports.ids].map((key) => attachmentSource(owner, key, principal)),
+    [...input.guards, ...imports.ids].map((key) =>
+      attachmentSource(owner, key, principal),
+    ),
   );
   prepared.set(owner, {
     id,
     principal,
     signature: JSON.stringify(edit),
     edited,
-    sourceIds: imports.ids,
+    sourceIds: [...new Set([...input.guards, ...imports.ids])],
+    revision: input.revision?.number ?? 0,
   });
   if (edited.kind === "text")
     return {
@@ -350,6 +481,7 @@ export async function previewEdit(
       steps: [],
       text: cut(edited.text, PREVIEW_TEXT),
       replaced: edited.replaced,
+      revision: input.revision?.number ?? 0,
     };
   const sheet = edited.sheets[edited.index];
   return {
@@ -360,7 +492,16 @@ export async function previewEdit(
     before: edited.before,
     after: edited.after,
     sheets: edited.previews,
-    warnings: edited.reports.flatMap((r) => r.warnings),
+    preservation: edited.preservation,
+    revision: input.revision?.number ?? 0,
+    warnings: [
+      ...edited.reports.flatMap((r) => r.warnings),
+      ...(edited.preservation === "preserve"
+        ? [
+            "Формулы и оформление XLSX сохранены. Excel пересчитает формулы при открытии; предпросмотр содержит прежние вычисленные значения.",
+          ]
+        : []),
+    ],
     errors: edited.reports.reduce((n, r) => n + r.errors, 0),
     examples: edited.reports
       .flatMap((r) => r.examples)
@@ -378,6 +519,77 @@ export async function previewEdit(
       added,
     })),
   };
+}
+
+/** Явное продолжение от рассчитанной версии: ничего не записывается на диск. */
+export async function continueEdit(
+  owner: object,
+  id: string,
+  edit: FileEdit,
+  principal?: string,
+): Promise<ChatAttachment> {
+  await inputState(owner, id, principal);
+  let cached = prepared.get(owner);
+  if (
+    !cached ||
+    cached.id !== id ||
+    cached.principal !== principal ||
+    cached.signature !== JSON.stringify(edit)
+  ) {
+    await previewEdit(owner, id, edit, principal);
+    cached = prepared.get(owner)!;
+  }
+  await Promise.all(
+    cached.sourceIds.map((key) => attachmentSource(owner, key, principal)),
+  );
+  const number = cached.revision + 1;
+  if (number > 100)
+    throw new Error(
+      "Достигнут предел версий: сохраните файл и прикрепите его снова",
+    );
+  const state = cached.edited;
+  let attachment: Omit<ChatAttachment, "id">;
+  if (state.kind === "table") {
+    const budgets = sheetBudgets(
+      state.sheets,
+      Math.max(0, ATTACHMENT_CHARS - Math.max(0, state.sheets.length - 1) * 2),
+    );
+    const parts = state.sheets.map((sheet, i) => sheetText(sheet, budgets[i]));
+    attachment = {
+      name: edit.file,
+      kind: "table",
+      text: cut(parts.map((p) => p.text).join("\n\n"), ATTACHMENT_CHARS),
+      truncated: parts.some((p) => !p.complete),
+      rows: state.sheets.reduce((n, s) => n + s.rows.length, 0),
+      preservation: state.preservation,
+      revision: number,
+    };
+  } else {
+    const text = state.text.trim();
+    attachment = {
+      name: edit.file,
+      kind: "text",
+      text: cut(text, ATTACHMENT_CHARS),
+      truncated: text.length > ATTACHMENT_CHARS,
+      revision: number,
+    };
+  }
+  const version = await registerAttachmentVersion(
+    owner,
+    id,
+    attachment,
+    principal,
+  );
+  const registry = revisions.get(owner) ?? new Map<string, Revision>();
+  revisions.set(owner, registry);
+  registry.set(version.id!, {
+    state,
+    guards: cached.sourceIds,
+    principal,
+    number,
+  });
+  while (registry.size > 8) registry.delete(registry.keys().next().value!);
+  return version;
 }
 
 async function writeAtomic(file: string, data: Buffer) {
@@ -414,7 +626,8 @@ export async function saveEdit(
   target: string,
   excel: ExcelEngine,
 ): Promise<{ file: string }> {
-  const source = await attachmentSource(owner, id, principal);
+  const input = await inputState(owner, id, principal);
+  const source = input.source;
   const [resolved, original] = await Promise.all([
     canonicalPath(target),
     canonicalPath(source.path),
@@ -433,9 +646,11 @@ export async function saveEdit(
     : await editSources(owner, edit, principal);
   const edited = matchesPreview
     ? cached.edited
-    : await applyEdit(source.path, edit, imports.sheets);
+    : await applyEdit(source.path, edit, imports.sheets, input.revision?.state);
   await Promise.all(
-    [id, ...imports.ids].map((key) => attachmentSource(owner, key, principal)),
+    [...input.guards, ...imports.ids].map((key) =>
+      attachmentSource(owner, key, principal),
+    ),
   );
   const extension = extensionOf(target);
   for (const key of imports.ids) {
@@ -460,6 +675,14 @@ export async function saveEdit(
       "Сохраните таблицу в формате XLSX, ODS, CSV или другом поддерживаемом",
     );
   await excel.assertWritable(target);
+  if (edited.preservation === "preserve") {
+    if (extension !== "xlsx")
+      throw new Error(
+        "Для сохранения формул и оформления выберите XLSX или режим «Только значения»",
+      );
+    await writeAtomic(target, edited.xlsx!);
+    return { file: path.basename(target) };
+  }
   if (extension === "xlsx" || extension === "ods") {
     // Книга сохраняется целиком: изменённый лист заменяет исходный, остальные не меняются.
     const book = utils.book_new();

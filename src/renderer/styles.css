@@ -1668,10 +1668,132 @@ details > summary {
   border-radius: 16px;
   padding: 6px 12px;
 }
-.assistant-page .panel {
-  margin-bottom: 18px;
+main:has(.assistant-page) {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 76px);
+  min-height: 660px;
+  padding-bottom: 18px;
 }
-.as-chat-log { max-height: min(42vh, 480px); min-height: 140px; overflow-y: auto; overflow-wrap: anywhere; overscroll-behavior: contain; }
+main:has(.assistant-page) > .page-heading {
+  flex-shrink: 0;
+  margin-bottom: 16px;
+}
+.assistant-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 12px;
+}
+.assistant-page .panel {
+  margin-bottom: 0;
+  padding: 16px;
+}
+.assistant-page .as-settings {
+  flex: 0 0 auto;
+  max-height: 28vh;
+  overflow: auto;
+}
+.as-settings > .footnote { margin-bottom: 10px; }
+.as-request-examples { margin-top: 10px; font-size: 12px; }
+.as-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  gap: 14px;
+}
+.as-workspace.has-preview {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+.assistant-page .as-chat-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.as-conversation {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 80px;
+  padding: 16px 16px 0;
+}
+.as-conversation h2 { flex-shrink: 0; margin-bottom: 8px; font-size: 14px; }
+.as-chat-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: 6px;
+}
+.as-workspace-notice {
+  flex-shrink: 0;
+  max-height: 100px;
+  overflow: auto;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.assistant-page .as-composer {
+  flex: 0 0 auto;
+  position: sticky;
+  bottom: 0;
+  max-height: 60%;
+  overflow-y: auto;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--panel);
+}
+.as-composer textarea { min-height: 62px; max-height: 160px; }
+.as-composer .field { margin-bottom: 10px; }
+.as-composer .toolbar { margin-bottom: 8px; }
+.as-file-examples { margin-top: 8px; font-size: 12px; }
+.as-file-examples > .footnote { margin-bottom: 8px; }
+.as-results {
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  overflow-wrap: anywhere;
+}
+.as-results .panel + .panel { margin-top: 12px; }
+.as-results .as-plan-head { flex-wrap: wrap; }
+.as-results .as-step { flex-wrap: wrap; }
+.as-results .as-facts { gap: 8px; }
+.as-results .as-facts li { padding: 8px 10px; }
+.as-results .as-facts strong { font-size: 16px; }
+.as-results .toolbar { margin: 16px 0 10px; }
+.as-export-mode { margin-top: 14px; }
+.as-export-mode .field { margin-bottom: 8px; }
+.as-review-error { margin-bottom: 12px; }
+.as-view-switch { display: none; }
+@media (max-width: 1100px) {
+  .as-view-switch { display: flex; gap: 8px; flex-shrink: 0; }
+  .as-view-switch button { flex: 1; }
+  .as-view-switch button[aria-pressed="true"] {
+    background: var(--soft);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+  .as-workspace.has-preview { grid-template-columns: minmax(0, 1fr); }
+  .as-workspace[data-view="preview"] > .as-chat-panel,
+  .as-workspace[data-view="chat"] > .as-results { display: none; }
+}
+@media (max-width: 600px) {
+  .assistant-page .as-mode-row .field { min-width: 0; flex-basis: 100%; }
+  .assistant-page .panel { padding: 12px; }
+  .assistant-page .as-chat-panel { padding: 0; }
+  .as-conversation { padding: 12px 12px 0; }
+  .as-attachment { flex-wrap: wrap; }
+  .as-attachment-name { max-width: 100%; }
+}
 .as-mode-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
 .as-mode-row .field { flex: 1; min-width: 200px; margin: 0; }
 .as-support summary, .as-privacy summary { cursor: pointer; font-weight: 600; }
@@ -1842,3 +1964,57 @@ dialog:has(.trade-workspace) { width: min(1280px, 96vw); max-width: 96vw; }
 fieldset.trade-workspace { border: 0; padding: 0; margin: 0; min-width: 0; }
 .formula-result { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
 .formula-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+/* Помощник 0.4.8: компактная переписка, поле сообщения и предпросмотр. Подписи, скрытые визуально,
+   остаются для экранного диктора; закрытые раскрывающиеся блоки стоят в одной строке с режимом. */
+.as-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.assistant-page .as-settings { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 14px; max-height: 40vh; }
+.assistant-page .as-settings .as-mode-row { flex: 0 1 auto; gap: 8px; align-items: center; }
+.assistant-page .as-settings .as-mode-row .field { flex: 0 1 auto; flex-direction: row; align-items: center; gap: 8px; min-width: 0; margin: 0; }
+.assistant-page .as-settings .as-mode-row select { width: auto; min-width: 210px; padding-top: 7px; padding-bottom: 7px; }
+.assistant-page .as-settings .as-mode-row button { padding: 7px 12px; }
+.assistant-page .as-settings > details { flex: 0 0 auto; margin: 0; font-size: 12px; color: var(--muted); }
+.assistant-page .as-settings > details[open] { flex-basis: 100%; order: 1; color: var(--text); }
+.assistant-page .as-settings > details[open] > summary { margin-bottom: 8px; }
+.assistant-page .as-settings > details > .footnote { margin: 0 0 6px; }
+.assistant-page .as-conversation { min-height: 140px; padding: 10px 14px 0; }
+.assistant-page .as-message { max-width: 88%; margin: 6px 0; padding: 7px 12px; border-radius: 12px; }
+.assistant-page .as-message.user { margin-left: auto; border-color: transparent; }
+.assistant-page .as-message > strong { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+.assistant-page .as-message p { margin: 2px 0 0; line-height: 1.45; }
+.assistant-page .as-message .as-attachments { margin-top: 6px; gap: 6px; }
+.assistant-page .as-composer { max-height: 50%; padding: 10px 14px 8px; }
+.assistant-page .as-composer .as-attachments { margin: 0 0 8px; gap: 6px; }
+.assistant-page .as-composer .field { margin: 0; }
+.assistant-page .as-composer textarea { min-height: 44px; max-height: 140px; padding: 9px 12px; resize: vertical; }
+.as-composer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.as-composer-actions button { padding: 7px 12px; }
+.as-composer-actions .as-send-hint { flex: 1 1 160px; min-width: 0; margin: 0; }
+.as-composer-actions .primary { margin-left: auto; min-width: 104px; }
+.as-results .as-plan-head h2 { font-size: 16px; }
+.as-results .as-facts { gap: 6px; margin-top: 10px; }
+.as-results .as-facts li { flex-direction: row; align-items: baseline; gap: 6px; padding: 4px 10px; border-radius: 999px; }
+.as-results .as-facts strong { font-size: 13px; }
+.as-results .as-heading { margin: 12px 0 6px; }
+.as-results th, .as-results td { padding: 6px 10px; }
+.as-results .notice { padding: 8px 12px; margin: 8px 0; }
+.as-results .as-edit-sheet > summary { font-size: 13px; cursor: pointer; margin: 8px 0 4px; }
+.as-results .as-edit-text { max-height: 260px; }
+.assistant-page .as-export-mode { margin-top: 10px; }
+.assistant-page .as-export-mode .field { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.assistant-page .as-export-mode select { width: auto; min-width: 220px; }
+.as-edit-warning { margin: 8px 0 0; color: var(--text); }
+.as-edit-notes { margin-top: 10px; font-size: 12px; }
+.as-edit-notes > summary { cursor: pointer; color: var(--muted); }
+.as-edit-notes > .footnote { margin: 6px 0 0; }
+/* Кнопки результата всегда под рукой: прилипают к низу прокручиваемой колонки. */
+.as-results .as-edit-actions { position: sticky; bottom: 0; z-index: 1; margin: 12px 0 0; padding: 10px 0 4px; background: var(--panel); border-top: 1px solid var(--line); }
+@media (max-width: 600px) {
+  .assistant-page .as-settings .as-mode-row { flex-basis: 100%; flex-wrap: nowrap; }
+  .assistant-page .as-settings .as-mode-row .field { flex: 1 1 auto; }
+  .assistant-page .as-settings .as-mode-row .field > span { display: none; }
+  .assistant-page .as-settings .as-mode-row select { min-width: 0; width: 100%; }
+  .assistant-page .as-settings .as-mode-row button { flex-shrink: 0; }
+  .assistant-page .as-message { max-width: 100%; }
+  .assistant-page .as-export-mode select { min-width: 0; width: 100%; }
+}
