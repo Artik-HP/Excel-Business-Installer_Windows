@@ -1,0 +1,32 @@
+[
+  {
+    "path": "OPEN_STOREFLOW.ps1",
+    "before": "9f4a93c692820e00a45ac1a14d9e432bb620d828b4ef128436566e6514e72845",
+    "after": "317acf8bcf2f51de133f11b98ab51a637f876df93efbb4ca3a46a700c3ac8f19"
+  },
+  {
+    "path": "START_HERE.md",
+    "before": "ffa553700e3ba35ca38c8040927e32f7233f99e4a52a76808a9ce52e7ff90a18",
+    "after": "1387c22693a9bcb413359ed005445d670b0f494aa421662441e7ac8577efcc83"
+  },
+  {
+    "path": "SELECT_STOREFLOW_BUILD.ps1",
+    "before": null,
+    "after": "b671f47c2f047f97be12bf2caecabe5afe4e058b664ea06af5745ed3bde1a1e8"
+  },
+  {
+    "path": "scripts/storeflow-local.ps1",
+    "before": null,
+    "after": "cad07caf4de6359c9cf4cbd13e3dbf52803b4b7168f9c33fa38b691cd19d7a03"
+  },
+  {
+    "path": "test/local-launcher.test.ts",
+    "before": null,
+    "after": "f4b12943ccc42fe37248f591f3a12a1a5b3fd87e5cc222d5d3b91be2e9441b98"
+  },
+  {
+    "path": "prompts/storeflow/STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md",
+    "before": null,
+    "after": "705809fc75479b6d30d3b815ea64e6c902341aba6a863ee665ddc74e7d06cc42"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "scope": "store",
+    "rows": 25000,
+    "months": 60,
+    "cells": 1575000,
+    "products": 25000,
+    "expectedProducts": 25000,
+    "milliseconds": 746,
+    "errors": 0,
+    "ok": true
+  },
+  {
+    "scope": "network",
+    "rows": 25000,
+    "months": 60,
+    "cells": 1575000,
+    "products": 5000,
+    "expectedProducts": 5000,
+    "milliseconds": 667,
+    "errors": 0,
+    "ok": true
+  }
+]

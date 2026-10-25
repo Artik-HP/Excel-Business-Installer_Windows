@@ -1,0 +1,11 @@
+
+> storeflow-desktop@0.4.2 lint
+> eslint .
+
+
+D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\test\trade-next.test.ts
+  33:29  error  '_received' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  33:52  error  '_date' is assigned a value but never used      @typescript-eslint/no-unused-vars
+
+✖ 2 problems (2 errors, 0 warnings)
+

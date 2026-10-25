@@ -1,0 +1,2678 @@
+[
+  {
+    "path": ".gitattributes",
+    "expected": "f4079a59970a43dd8a1eddbac09eb38353bee9e1a2d98b15637ccf371856658d",
+    "actual": "f4079a59970a43dd8a1eddbac09eb38353bee9e1a2d98b15637ccf371856658d",
+    "status": "SAME"
+  },
+  {
+    "path": ".github/workflows/build-windows.yml",
+    "expected": "e5e47c58d5f6076a09b9a1287036db3a5fe033aabfe2883f6fd8e6a303c555d5",
+    "actual": "e5e47c58d5f6076a09b9a1287036db3a5fe033aabfe2883f6fd8e6a303c555d5",
+    "status": "SAME"
+  },
+  {
+    "path": ".gitignore",
+    "expected": "0de9926158c5462119297ae2c8b02f094e24219ccd28f68bffecb02c37e64dab",
+    "actual": "1411a3d1a50b092f9aeb74d2577c4ac710ac939037bf8b81597917cd42e875b3",
+    "status": "CHANGED"
+  },
+  {
+    "path": "AGENTS.md",
+    "expected": "4b7a90ce39053b019e3754039ddb15ef6103d6b4d87038aba2de657053b64784",
+    "actual": "84a1b705d3bb4a784a50d60dd01eb9323cb70733cb204d748e91450094482b7b",
+    "status": "CHANGED"
+  },
+  {
+    "path": "HANDOFF.md",
+    "expected": "49eed21d7d0338cb6177f29f19516cfb0e48b389f66cb5f558668c52818c9259",
+    "actual": "49eed21d7d0338cb6177f29f19516cfb0e48b389f66cb5f558668c52818c9259",
+    "status": "SAME"
+  },
+  {
+    "path": "README.md",
+    "expected": "2811a92e9aa904b0da2adae00591d71c8d839fdb0143a378d19ffdda5604151f",
+    "actual": "2811a92e9aa904b0da2adae00591d71c8d839fdb0143a378d19ffdda5604151f",
+    "status": "SAME"
+  },
+  {
+    "path": "assets/icon.ico",
+    "expected": "3c604a56d89d49e819b4876fb6ccf43f99734973194103cbdc9dfea9b591d095",
+    "actual": "3c604a56d89d49e819b4876fb6ccf43f99734973194103cbdc9dfea9b591d095",
+    "status": "SAME"
+  },
+  {
+    "path": "assets/icon.png",
+    "expected": "483d691ec53260963616d4e0ed6c6bc04fc47710e97ddbe291a5d765f980ea18",
+    "actual": "483d691ec53260963616d4e0ed6c6bc04fc47710e97ddbe291a5d765f980ea18",
+    "status": "SAME"
+  },
+  {
+    "path": "audit-evidence/20261016-claude-verify/vitest.coverage.config.ts",
+    "expected": "d20caff1cbaa492d00a58335ea0e72c52465cdf242004bdb135e6df808ed96ba",
+    "actual": "d20caff1cbaa492d00a58335ea0e72c52465cdf242004bdb135e6df808ed96ba",
+    "status": "SAME"
+  },
+  {
+    "path": "audit-evidence/20261016-claude-verify/vitest.trace.config.ts",
+    "expected": "373906556e9394012dfb06a57f83dca4d127df56729311ae951c54015db71d82",
+    "actual": "373906556e9394012dfb06a57f83dca4d127df56729311ae951c54015db71d82",
+    "status": "SAME"
+  },
+  {
+    "path": "build/installer.nsh",
+    "expected": "d69b9f299492ddbf9fd0975aa4f95de7db2263d8497c9ea0b517bc3d96da07b6",
+    "actual": "d69b9f299492ddbf9fd0975aa4f95de7db2263d8497c9ea0b517bc3d96da07b6",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/ARCHITECTURE.md",
+    "expected": "a3f9308770c0ea6f49c8bc71277d8a62bdcd994d1bcb7f2dfaecda3f8a703aa1",
+    "actual": "a3f9308770c0ea6f49c8bc71277d8a62bdcd994d1bcb7f2dfaecda3f8a703aa1",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/AUDIT_2026-10-14.md",
+    "expected": "772f22933ef7d6bd9300a78c3549107e06bfccedd28d1d8e8dc8db355627c240",
+    "actual": "772f22933ef7d6bd9300a78c3549107e06bfccedd28d1d8e8dc8db355627c240",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/BACKGROUND.md",
+    "expected": "0c8fa5693395f8e974a7d7bd836b838e0a5f3080a8d0aec3d073945e33c7263f",
+    "actual": "0c8fa5693395f8e974a7d7bd836b838e0a5f3080a8d0aec3d073945e33c7263f",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/BUILD_WINDOWS.md",
+    "expected": "22b2fa82397e97a0ac525f441450906d3451ff96e2541cca1f7c68bb0945e9f5",
+    "actual": "22b2fa82397e97a0ac525f441450906d3451ff96e2541cca1f7c68bb0945e9f5",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/COMMERCIAL_PLAN.md",
+    "expected": "07373dde9ce2f2c1c3998c02cbc62b7307e1913e6c814353d24ec3f6bfa31ec9",
+    "actual": "07373dde9ce2f2c1c3998c02cbc62b7307e1913e6c814353d24ec3f6bfa31ec9",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/COMMERCIAL_RELEASE.md",
+    "expected": "4aa6838d38e0bf96a1e4c09e8855bddb9c17eb0960bfcbfe7d0db3eb1c1fed32",
+    "actual": "4aa6838d38e0bf96a1e4c09e8855bddb9c17eb0960bfcbfe7d0db3eb1c1fed32",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/CONNECTIONS.md",
+    "expected": "7ca943fa88db71be5a7475891b6cb0697276cfd94b8cd5b16b66eddebfd5cf8b",
+    "actual": "7ca943fa88db71be5a7475891b6cb0697276cfd94b8cd5b16b66eddebfd5cf8b",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/DATABASE.md",
+    "expected": "03651be51086dc6db56f94ead720393d814091735fa03798261d597a5ca4a5ed",
+    "actual": "03651be51086dc6db56f94ead720393d814091735fa03798261d597a5ca4a5ed",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/EXCEL_AUDIT_FIXES.md",
+    "expected": "887360be0f3fc773dd981b5a7f4db89798a6901c3bf7f34e1307243fbc6ef4b7",
+    "actual": "887360be0f3fc773dd981b5a7f4db89798a6901c3bf7f34e1307243fbc6ef4b7",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/EXCEL_COMPATIBILITY.md",
+    "expected": "d4d649bedfdded5ff13e1fa4bde52736a78ca447fe7cfa01aca327a5ce619145",
+    "actual": "d4d649bedfdded5ff13e1fa4bde52736a78ca447fe7cfa01aca327a5ce619145",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/EXCEL_MODULE.md",
+    "expected": "6ab1b130e7063437190e0f5da91b6568aacb4da545b032621d3e7933ddfdea48",
+    "actual": "6ab1b130e7063437190e0f5da91b6568aacb4da545b032621d3e7933ddfdea48",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/EXCEL_NEXT_STAGE_20261022.md",
+    "expected": "beea6777c4c443d228f64f158632aad49df9da63e7f2e6588bb0e7cf58295f0b",
+    "actual": "beea6777c4c443d228f64f158632aad49df9da63e7f2e6588bb0e7cf58295f0b",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/EXPANSION_PLAN.md",
+    "expected": "ff45be80eaab065220aa999351d6b3d872ff0f80b4c0c7cc07012309096a1841",
+    "actual": "ff45be80eaab065220aa999351d6b3d872ff0f80b4c0c7cc07012309096a1841",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/FINAL_REPORT.md",
+    "expected": "a3e830638f1e499c76ca404adde647093fb2c71105e6e0a9e7e18bfae1ebe0d8",
+    "actual": "a3e830638f1e499c76ca404adde647093fb2c71105e6e0a9e7e18bfae1ebe0d8",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/KNOWN_LIMITATIONS.md",
+    "expected": "272d63ae075e472bfb2b1472694a2b0a8f8e7bdfac87b0276506d837189ca416",
+    "actual": "272d63ae075e472bfb2b1472694a2b0a8f8e7bdfac87b0276506d837189ca416",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/PERFORMANCE.md",
+    "expected": "c9ef0725fb0ab46e1e626ea894506c1fa9672e3c9e9617b48b1c99e0d2eb003c",
+    "actual": "c9ef0725fb0ab46e1e626ea894506c1fa9672e3c9e9617b48b1c99e0d2eb003c",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/PROCUREMENT_20261022.md",
+    "expected": "44dbd511b3778ec5a2c966eabeeefc826af749e0f9fd40b93d5298906331352d",
+    "actual": "44dbd511b3778ec5a2c966eabeeefc826af749e0f9fd40b93d5298906331352d",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/REQUIREMENTS_MATRIX.md",
+    "expected": "e21b77869a6b119b35495189558cfb657f0bd098784c70608db4b7526ff650cc",
+    "actual": "e21b77869a6b119b35495189558cfb657f0bd098784c70608db4b7526ff650cc",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/SIGNING.md",
+    "expected": "07a053b5c9872be9fecc3a1ccb37e1d2724d10a9fcf769684040333205618a24",
+    "actual": "07a053b5c9872be9fecc3a1ccb37e1d2724d10a9fcf769684040333205618a24",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/STORE_MANAGER_PLAN.md",
+    "expected": "2a9200cee0dab17a181e6cf2922eb976336a15ef67ac8dfdc47e4bed25726ce5",
+    "actual": "2a9200cee0dab17a181e6cf2922eb976336a15ef67ac8dfdc47e4bed25726ce5",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/STORE_MANAGER_PROGRESS.md",
+    "expected": "c515ff2da4ecf31b6a2ecf72de9c950394069a261877b112f19e8ac29cb34a64",
+    "actual": "c515ff2da4ecf31b6a2ecf72de9c950394069a261877b112f19e8ac29cb34a64",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/TELEGRAM.md",
+    "expected": "2667543ecf5e38054485dfc115b69e870b0e3bb0ba3fcc6fbaddbb1f8da0eec3",
+    "actual": "2667543ecf5e38054485dfc115b69e870b0e3bb0ba3fcc6fbaddbb1f8da0eec3",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/THIRD_PARTY_LICENSES.md",
+    "expected": "5eaf65e1feb6454ca3a551f9c2d58ca7767041de17d2f306c318b60d783b61cc",
+    "actual": "5eaf65e1feb6454ca3a551f9c2d58ca7767041de17d2f306c318b60d783b61cc",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/THIRD_PARTY_NOTICES.txt",
+    "expected": "9df66cea83d142a2a22233049ad67392eb0439fadae467697604ff5c931f044a",
+    "actual": "9df66cea83d142a2a22233049ad67392eb0439fadae467697604ff5c931f044a",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/TRADING.md",
+    "expected": "d9a4ca7d660d1cb40ab380572914708148e32f9939c1d12d2eae03f5aba7eedb",
+    "actual": "d9a4ca7d660d1cb40ab380572914708148e32f9939c1d12d2eae03f5aba7eedb",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "expected": "2766316c010f7e93c64d4a71726c3fe795f02a6b49f910236c5ac1fe6d9cae65",
+    "actual": "2766316c010f7e93c64d4a71726c3fe795f02a6b49f910236c5ac1fe6d9cae65",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/TRADING_SESSIONS_20261022.md",
+    "expected": "d172c0d97312202159b3392de53380c7b29bb7a6bdcee625eda8f421f83ac7e6",
+    "actual": "d172c0d97312202159b3392de53380c7b29bb7a6bdcee625eda8f421f83ac7e6",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/TRADING_WORKFLOW_20261023.md",
+    "expected": "a6d55e2a184ce36d9788666ff43aa08427ab64b8a9e768f73274fe75dea733eb",
+    "actual": "a6d55e2a184ce36d9788666ff43aa08427ab64b8a9e768f73274fe75dea733eb",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/USER_GUIDE_RU.md",
+    "expected": "4b5318b574cfe0f7eee0c86ffa15c7c67fb21f9a316648532c3e98d81ff2f082",
+    "actual": "4b5318b574cfe0f7eee0c86ffa15c7c67fb21f9a316648532c3e98d81ff2f082",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/screenshots/acceptance.png",
+    "expected": "9e1cff3c291c205b6367213fdb181d5651095deee4d533b70c7cc1af5dc474c4",
+    "actual": "9e1cff3c291c205b6367213fdb181d5651095deee4d533b70c7cc1af5dc474c4",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/screenshots/demo-dark.png",
+    "expected": "c81e08d95eaee9c93b3ddae7f297276b03270a4ed5494dc3a789599b1b4999c2",
+    "actual": "c81e08d95eaee9c93b3ddae7f297276b03270a4ed5494dc3a789599b1b4999c2",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/screenshots/installer-shortcuts-page.png",
+    "expected": "e323b2dcd4640ebbe3781ddeccfada366904897927fa513804636df91df7a6de",
+    "actual": "e323b2dcd4640ebbe3781ddeccfada366904897927fa513804636df91df7a6de",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/screenshots/packaged-installed.png",
+    "expected": "cf29fc68c74133c7ad0feb2178f374a1afa59e4c3b862030392b69f5dce408d5",
+    "actual": "cf29fc68c74133c7ad0feb2178f374a1afa59e4c3b862030392b69f5dce408d5",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/screenshots/packaged-portable.png",
+    "expected": "266de585470ef1f74073355127af69cfb31e0bd03935fe0253d3aebbb97388e9",
+    "actual": "266de585470ef1f74073355127af69cfb31e0bd03935fe0253d3aebbb97388e9",
+    "status": "SAME"
+  },
+  {
+    "path": "docs/screenshots/scaling.png",
+    "expected": "133f3148b84df8eadf7924648dacbc709c6d91d21fcb8a49a901d01f62ae2177",
+    "actual": "133f3148b84df8eadf7924648dacbc709c6d91d21fcb8a49a901d01f62ae2177",
+    "status": "SAME"
+  },
+  {
+    "path": "electron-builder.cjs",
+    "expected": "1b01f0cbb63dde1e2c05be274f595e432edff74b30dab09e5bfd136c5af44593",
+    "actual": "1b01f0cbb63dde1e2c05be274f595e432edff74b30dab09e5bfd136c5af44593",
+    "status": "SAME"
+  },
+  {
+    "path": "eslint.config.mjs",
+    "expected": "ccca147c18392732e44e097c258d2e77b1c7addc9d9611bd8882234443becaf9",
+    "actual": "69a135ba0b800f2861d34362d8e941d0acbcfe04cc6a2cfebb34c83873b0210d",
+    "status": "CHANGED"
+  },
+  {
+    "path": "excel-audit/20261017-200935/followup.playwright.config.ts",
+    "expected": "435207f6034c088f95e00ab9361ae2595d57ab9737c701078e8cc46d8ca12247",
+    "actual": "435207f6034c088f95e00ab9361ae2595d57ab9737c701078e8cc46d8ca12247",
+    "status": "SAME"
+  },
+  {
+    "path": "excel-audit/20261017-200935/playwright.config.ts",
+    "expected": "f2a5bf86a17b6d6c3c56c983b9b37c94124a8f6e8fba82ba99ab2df50202399d",
+    "actual": "f2a5bf86a17b6d6c3c56c983b9b37c94124a8f6e8fba82ba99ab2df50202399d",
+    "status": "SAME"
+  },
+  {
+    "path": "index.html",
+    "expected": "b1b4fd7b2fc8d81d650c989d1ae49823d4c841695e0ec7c06d3f3a254dd7c6fd",
+    "actual": "b1b4fd7b2fc8d81d650c989d1ae49823d4c841695e0ec7c06d3f3a254dd7c6fd",
+    "status": "SAME"
+  },
+  {
+    "path": "package-lock.json",
+    "expected": "253b3031b79ccb65a20bcad8899de60edb020d568c59ae4def734980f94d42f2",
+    "actual": "253b3031b79ccb65a20bcad8899de60edb020d568c59ae4def734980f94d42f2",
+    "status": "SAME"
+  },
+  {
+    "path": "package.json",
+    "expected": "aa46e4a5500a21e2bde48de6f0d2b687c53cb0549790dbd50a66de4fb618f3ab",
+    "actual": "aa46e4a5500a21e2bde48de6f0d2b687c53cb0549790dbd50a66de4fb618f3ab",
+    "status": "SAME"
+  },
+  {
+    "path": "playwright.config.ts",
+    "expected": "01c78e7d4d3f8ca69d77746fc262381ec7b106cc150ed3025e653f20c96f87bf",
+    "actual": "01c78e7d4d3f8ca69d77746fc262381ec7b106cc150ed3025e653f20c96f87bf",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/analyze-excel-inputs.py",
+    "expected": "000ba8beffa7fdacff1e72019659cfc4c647829080443eaa24d0840cb16ad418",
+    "actual": "000ba8beffa7fdacff1e72019659cfc4c647829080443eaa24d0840cb16ad418",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/audit-finalize.mjs",
+    "expected": "e69ef594fc81e8ad8736064d8e85937c147b405174d040b48e3617203308991f",
+    "actual": "e69ef594fc81e8ad8736064d8e85937c147b405174d040b48e3617203308991f",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/audit-inventory.mjs",
+    "expected": "ee7faa97e5cebf68519f3c4fe95618587450a9bd331de8b0b0091a11435feb48",
+    "actual": "ee7faa97e5cebf68519f3c4fe95618587450a9bd331de8b0b0091a11435feb48",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/audit-launch.mjs",
+    "expected": "f8f914b66fb50cc7ed163093d0289fd5a23ce8ecc7df161e874fec81b22d7c65",
+    "actual": "f8f914b66fb50cc7ed163093d0289fd5a23ce8ecc7df161e874fec81b22d7c65",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/audit-msi.cjs",
+    "expected": "9ea8b582668006bb6fec8b788e002f824f9ed454eca42f8f9786d1fcfc0372c9",
+    "actual": "9ea8b582668006bb6fec8b788e002f824f9ed454eca42f8f9786d1fcfc0372c9",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/audit-report.mjs",
+    "expected": "866ef911b7f3df2a0174418e25814a03d3df4b3945959c38811c9c900ac60977",
+    "actual": "866ef911b7f3df2a0174418e25814a03d3df4b3945959c38811c9c900ac60977",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/audit-runtime.mjs",
+    "expected": "7dd4fa612ec9286d85f9b3f190bc85a7f1782122b8a56c5b6deca02331b49831",
+    "actual": "7dd4fa612ec9286d85f9b3f190bc85a7f1782122b8a56c5b6deca02331b49831",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/audit-ui.mjs",
+    "expected": "e7269105edc08944e553d06dbdd7888f88fca5fc4551971884e073817b497de0",
+    "actual": "e7269105edc08944e553d06dbdd7888f88fca5fc4551971884e073817b497de0",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/bench-trading.ts",
+    "expected": "c1b7b4ef0b8e355aa2935cc315ee441f82f7590e51a030b4f21bfd0aef5fea77",
+    "actual": "c1b7b4ef0b8e355aa2935cc315ee441f82f7590e51a030b4f21bfd0aef5fea77",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/bench-transfer.ts",
+    "expected": "be95d4d6e65ac5cdea6c3da5bb194e5744fd5be09f9fbb62a92495808f29a01c",
+    "actual": "be95d4d6e65ac5cdea6c3da5bb194e5744fd5be09f9fbb62a92495808f29a01c",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/bench-xlsx.ts",
+    "expected": "26eff15ad9d727a1c500cf5aad03fedff04428650c38b2feb9b9143339f5d1af",
+    "actual": "26eff15ad9d727a1c500cf5aad03fedff04428650c38b2feb9b9143339f5d1af",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/error-messages.cjs",
+    "expected": "2d61cbf0415f98bb8cea445f1b9097efa67bc8fac1eb6f5912963977ae4a9540",
+    "actual": "2d61cbf0415f98bb8cea445f1b9097efa67bc8fac1eb6f5912963977ae4a9540",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/full-audit-report.mjs",
+    "expected": "bea3a74702022776ff12c9fb230ec9dd3724bf63def46a539843ad33b2517daa",
+    "actual": "bea3a74702022776ff12c9fb230ec9dd3724bf63def46a539843ad33b2517daa",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/installer-gui-test.ps1",
+    "expected": "dbe55cf3e532ae57e2b4974e775018c762a9df7c36b97e55c3636fc731ec7827",
+    "actual": "dbe55cf3e532ae57e2b4974e775018c762a9df7c36b97e55c3636fc731ec7827",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/licenses.mjs",
+    "expected": "f13f582e3c874859a310ee5036fb2ea6bd95c3c4f7e1998fed396256e14c62e0",
+    "actual": "f13f582e3c874859a310ee5036fb2ea6bd95c3c4f7e1998fed396256e14c62e0",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/load.ts",
+    "expected": "5c2be6d6f649985908cfd99c782f584eee6713b00fc6bda7fbc24f454ca37765",
+    "actual": "5c2be6d6f649985908cfd99c782f584eee6713b00fc6bda7fbc24f454ca37765",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/msi-project.cjs",
+    "expected": "2a622e6545be51a48a580162a9c05423e422ac612cd40a72898b0956a32b1df4",
+    "actual": "2a622e6545be51a48a580162a9c05423e422ac612cd40a72898b0956a32b1df4",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/signing.cjs",
+    "expected": "6e570e03cb08fe043b0588d44e2d41ce885b69b8be22976df0eb6002c5073e19",
+    "actual": "6e570e03cb08fe043b0588d44e2d41ce885b69b8be22976df0eb6002c5073e19",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/smoke.mjs",
+    "expected": "8fccaa356a7be1bef0b49e0a130bacca5cd1f196ce9debbe43b65f9f2153ef32",
+    "actual": "8fccaa356a7be1bef0b49e0a130bacca5cd1f196ce9debbe43b65f9f2153ef32",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/verify-installed-background.mjs",
+    "expected": "ec9c58a91da2201bc8acbaddb9767a22a21bc6c966c9665060baabb7b78456c3",
+    "actual": "ec9c58a91da2201bc8acbaddb9767a22a21bc6c966c9665060baabb7b78456c3",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/verify-msi-payload.ps1",
+    "expected": "2659130e69dbe31a9aa2e73a7471578d25f6f9ca924aa4fa0eb0974398e7f7ea",
+    "actual": "2659130e69dbe31a9aa2e73a7471578d25f6f9ca924aa4fa0eb0974398e7f7ea",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/verify-package.mjs",
+    "expected": "7fe797499d9c4ee977f1bb508bf966c756a42cd65c2db58780252c33bd7d3b24",
+    "actual": "7fe797499d9c4ee977f1bb508bf966c756a42cd65c2db58780252c33bd7d3b24",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/verify-release.ps1",
+    "expected": "fc704437ed39aff0f9f163c109fc133da6cc9121bf6e2f35c16a5f0787b85e6a",
+    "actual": "fc704437ed39aff0f9f163c109fc133da6cc9121bf6e2f35c16a5f0787b85e6a",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/verify-trading-inputs.ts",
+    "expected": "8d8736ce6c28dff6799cd0ab0971b58013ed9ea85c26a08b86e09c133ee36e59",
+    "actual": "8d8736ce6c28dff6799cd0ab0971b58013ed9ea85c26a08b86e09c133ee36e59",
+    "status": "SAME"
+  },
+  {
+    "path": "scripts/verify-trading-ui.ps1",
+    "expected": "bd461f05929a17dd513500c808b7393698888ea461c9376114ae04ad7c40d6c9",
+    "actual": "bd461f05929a17dd513500c808b7393698888ea461c9376114ae04ad7c40d6c9",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/analysis.ts",
+    "expected": "10078088031838e5eb646f8f96777075ffdf0681ff5abd731924e62c9e27e8bb",
+    "actual": "10078088031838e5eb646f8f96777075ffdf0681ff5abd731924e62c9e27e8bb",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/analytics.ts",
+    "expected": "5c8f60b1497699e02476e29084d06e8cb8493e7de2a971ab7e35b8ecdf5edf36",
+    "actual": "5c8f60b1497699e02476e29084d06e8cb8493e7de2a971ab7e35b8ecdf5edf36",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/assistant/index.ts",
+    "expected": "859d61d9bf3eb7655f9df2421eb30216ea739a731d305cbfe09c0d90f57d56b8",
+    "actual": "859d61d9bf3eb7655f9df2421eb30216ea739a731d305cbfe09c0d90f57d56b8",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/assistant/model.ts",
+    "expected": "d25da9b5d824c71a1cbaf09a74ff744a5c7f74ed30c765e38e54e939e9d2b372",
+    "actual": "d25da9b5d824c71a1cbaf09a74ff744a5c7f74ed30c765e38e54e939e9d2b372",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/assistant/parser.ts",
+    "expected": "76fc3d38782b415e865f6dafb5940fa8e6d77ceb77b18d4c057adf23917e029c",
+    "actual": "76fc3d38782b415e865f6dafb5940fa8e6d77ceb77b18d4c057adf23917e029c",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/assistant/strings.ts",
+    "expected": "9525103d8a0766e5f033cdfffc69050edfd4d5efd6138b0556f04405e92b9c4f",
+    "actual": "9525103d8a0766e5f033cdfffc69050edfd4d5efd6138b0556f04405e92b9c4f",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/assistant/words.ts",
+    "expected": "be081546d0c480f3401f52f55702552da72ad2a986b0ec0c3eaafae5d8ca8328",
+    "actual": "be081546d0c480f3401f52f55702552da72ad2a986b0ec0c3eaafae5d8ca8328",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/auth/users.ts",
+    "expected": "78fad8a73966bd2f19b049a25d92a61b22a752899dbaccb27f46a4932671eece",
+    "actual": "78fad8a73966bd2f19b049a25d92a61b22a752899dbaccb27f46a4932671eece",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/availability.ts",
+    "expected": "8f4412b5aa140087cb689eb7652670dfe06280bbca0adafd43cb6141f946357e",
+    "actual": "8f4412b5aa140087cb689eb7652670dfe06280bbca0adafd43cb6141f946357e",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/background.ts",
+    "expected": "433c5f8ae56c8b217ac145730cfa9fb17ed8c466c3422aa35680108bbac363f4",
+    "actual": "433c5f8ae56c8b217ac145730cfa9fb17ed8c466c3422aa35680108bbac363f4",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/connections/graph.ts",
+    "expected": "41695c0bc1617141733a220c80c341c806495527ca0f129e39385476e58ac795",
+    "actual": "41695c0bc1617141733a220c80c341c806495527ca0f129e39385476e58ac795",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/connections/http.ts",
+    "expected": "571fc63adb387c86957175cb8dd82f00da1db9f56959f4bc801e1652894d85c5",
+    "actual": "571fc63adb387c86957175cb8dd82f00da1db9f56959f4bc801e1652894d85c5",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/connections/index.ts",
+    "expected": "87bb393d1dce1991c47411b734b87029981f9e9bb29d97388353f18c33a835d8",
+    "actual": "87bb393d1dce1991c47411b734b87029981f9e9bb29d97388353f18c33a835d8",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/connections/oauth.ts",
+    "expected": "cde8d3df46a02d18312e46178d8202e5262e6f7b14227fcac814170725096677",
+    "actual": "cde8d3df46a02d18312e46178d8202e5262e6f7b14227fcac814170725096677",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/connections/paths.ts",
+    "expected": "a40a7f9105227d6c3aff10a82b02a25db07f338bbb005e358a00f54caa95a161",
+    "actual": "a40a7f9105227d6c3aff10a82b02a25db07f338bbb005e358a00f54caa95a161",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/connections/providers.ts",
+    "expected": "7b596affd54526b1e38f4eae4ce6ac5cf6fe1378718511eb45414e19ee2ace3a",
+    "actual": "7b596affd54526b1e38f4eae4ce6ac5cf6fe1378718511eb45414e19ee2ace3a",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/connections/store.ts",
+    "expected": "3875d93b9432adc3a5f62f589e1444021b40b6cf75f58f0734ac309e8f11c789",
+    "actual": "3875d93b9432adc3a5f62f589e1444021b40b6cf75f58f0734ac309e8f11c789",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/connections/sync.ts",
+    "expected": "931db0f358eedfcbded869790a01b19257ef85044771a05db090ce1b619fef5e",
+    "actual": "931db0f358eedfcbded869790a01b19257ef85044771a05db090ce1b619fef5e",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/database.ts",
+    "expected": "7fcd5a1802b441d5ed42d3f14f4024bade5ded91e29d0143acda492176dcccd3",
+    "actual": "7fcd5a1802b441d5ed42d3f14f4024bade5ded91e29d0143acda492176dcccd3",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/documents/barcode.ts",
+    "expected": "e6b11fc4832e0fb77a5dad4df5bd472a24516f2b8cf6f4789f2c372a9e88c6b8",
+    "actual": "e6b11fc4832e0fb77a5dad4df5bd472a24516f2b8cf6f4789f2c372a9e88c6b8",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/documents/builders.ts",
+    "expected": "c8fbf019d8ed5c2679446d4e9b0eee056a14ac480f2a146b1f85921606f97200",
+    "actual": "c8fbf019d8ed5c2679446d4e9b0eee056a14ac480f2a146b1f85921606f97200",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/documents/format.ts",
+    "expected": "c61896fc4056052b49fdd30a255e46d0354928ef12aea44a2e6288a9883a807e",
+    "actual": "c61896fc4056052b49fdd30a255e46d0354928ef12aea44a2e6288a9883a807e",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/documents/index.ts",
+    "expected": "2d131684b660dc453292496225942928fb0519e3645fc710f51b7f6b17e34b28",
+    "actual": "2d131684b660dc453292496225942928fb0519e3645fc710f51b7f6b17e34b28",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/documents/render.ts",
+    "expected": "50afa7698bb2bfa82b067f1a1f45443fb114cc5370f3ecf8badba25de1da9654",
+    "actual": "50afa7698bb2bfa82b067f1a1f45443fb114cc5370f3ecf8badba25de1da9654",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/documents/strings.ts",
+    "expected": "0dddc3c954553edc44ad227b4769ed6811eeb51c6726fdc69f585251214e3135",
+    "actual": "0dddc3c954553edc44ad227b4769ed6811eeb51c6726fdc69f585251214e3135",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/documents/style.ts",
+    "expected": "bc15eb44aa05c767d8242acaf7e12168698f6f5f0a5d6fcb2391a5c9397c58d9",
+    "actual": "bc15eb44aa05c767d8242acaf7e12168698f6f5f0a5d6fcb2391a5c9397c58d9",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/documents/xlsx.ts",
+    "expected": "628f5d648d971d7a5203247a814627bcff42890704fc19c00f89686f5972d19e",
+    "actual": "628f5d648d971d7a5203247a814627bcff42890704fc19c00f89686f5972d19e",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/errors.ts",
+    "expected": "03bc9ee69fee2b9f8ce18a49a430f4f31e07b94abb6a6faadeb98aa20d3b7cd9",
+    "actual": "03bc9ee69fee2b9f8ce18a49a430f4f31e07b94abb6a6faadeb98aa20d3b7cd9",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/excel.ts",
+    "expected": "3e0cc9fd364a05a785e35fb948856d84942525dc9b0a9492a5a5395c76098024",
+    "actual": "3e0cc9fd364a05a785e35fb948856d84942525dc9b0a9492a5a5395c76098024",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/host.ts",
+    "expected": "9ca73401939791534bb099eee64dad0a60b0380b8cdca3f16c10d58035c75a65",
+    "actual": "9ca73401939791534bb099eee64dad0a60b0380b8cdca3f16c10d58035c75a65",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/integrations/http.ts",
+    "expected": "1c071d2821ba8621edd56b143362f80db2f83376e9424958854d3c8bcdb26338",
+    "actual": "1c071d2821ba8621edd56b143362f80db2f83376e9424958854d3c8bcdb26338",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/integrations/index.ts",
+    "expected": "e47edf4bcecc5f5e24e9b2143d7b77674cb45915f12d018c2b573a60fb2377a1",
+    "actual": "e47edf4bcecc5f5e24e9b2143d7b77674cb45915f12d018c2b573a60fb2377a1",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/integrations/providers.ts",
+    "expected": "802c8e69614f356241f94541276c69a377f7579ac06d95ffa0aec690ae1c94b2",
+    "actual": "802c8e69614f356241f94541276c69a377f7579ac06d95ffa0aec690ae1c94b2",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/integrations/store.ts",
+    "expected": "da46f20675d76751dbf72196432f4b94d846c3234923652a1b197502b8069c3e",
+    "actual": "da46f20675d76751dbf72196432f4b94d846c3234923652a1b197502b8069c3e",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/integrations/telegram-commands.ts",
+    "expected": "223f3f3ed6a47d05c6b81714eaab7ff17fe34c02a3b38b6025ade2bc7ba79739",
+    "actual": "223f3f3ed6a47d05c6b81714eaab7ff17fe34c02a3b38b6025ade2bc7ba79739",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/ledger.ts",
+    "expected": "d13d03b1ad8bfedb68fb8072bd06786f7b38dc29f8d0a419eee1b8b53266d0c6",
+    "actual": "d13d03b1ad8bfedb68fb8072bd06786f7b38dc29f8d0a419eee1b8b53266d0c6",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/local-registry.ts",
+    "expected": "5897f5c802f7f9b5a5ce9e9ca98fea11958a801b54a29353bd79fea374b9a948",
+    "actual": "5897f5c802f7f9b5a5ce9e9ca98fea11958a801b54a29353bd79fea374b9a948",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/lots.ts",
+    "expected": "e4cd0bf219faf660c1c9d4981e18c91d7f878cc95d01c84a7032fd68f09b46ef",
+    "actual": "e4cd0bf219faf660c1c9d4981e18c91d7f878cc95d01c84a7032fd68f09b46ef",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/markup.ts",
+    "expected": "e4f0888983285d8636f0e5cbfbb251a768516b1dc3b405b37ad92fc105f121b8",
+    "actual": "e4f0888983285d8636f0e5cbfbb251a768516b1dc3b405b37ad92fc105f121b8",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/migrations.ts",
+    "expected": "69952a72a783512ea55ab5eac151910f698d15028141fab6407c8ab1e518fd29",
+    "actual": "69952a72a783512ea55ab5eac151910f698d15028141fab6407c8ab1e518fd29",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/analysis.ts",
+    "expected": "91897a0703a25fdbdc9dee9f30bb351a1bcff699b69278b369216877ccb5289c",
+    "actual": "91897a0703a25fdbdc9dee9f30bb351a1bcff699b69278b369216877ccb5289c",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/assistant.ts",
+    "expected": "bdd7964071daac43ac1ea96354c66529df6b22322de003ee45446b4432f37b26",
+    "actual": "bdd7964071daac43ac1ea96354c66529df6b22322de003ee45446b4432f37b26",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/auth.ts",
+    "expected": "64e287976f2d762537f266db2a887b39180d69f6a6ee54bc4090c29b4931a96f",
+    "actual": "64e287976f2d762537f266db2a887b39180d69f6a6ee54bc4090c29b4931a96f",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/documents.ts",
+    "expected": "516def14ee0395a44444aad8bd45e66bb5e8bd06b2053fb06c039b5a6688c7c9",
+    "actual": "516def14ee0395a44444aad8bd45e66bb5e8bd06b2053fb06c039b5a6688c7c9",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/formulas.ts",
+    "expected": "7ac8fed32ccde843b1596621f8518c1b2bf8bba99e159fd59ec7207fddfd6ea2",
+    "actual": "7ac8fed32ccde843b1596621f8518c1b2bf8bba99e159fd59ec7207fddfd6ea2",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/index.ts",
+    "expected": "486adb25d163a744bd32bfd436824693d8d6b96eb2ef184eb59fadc03a8432a6",
+    "actual": "486adb25d163a744bd32bfd436824693d8d6b96eb2ef184eb59fadc03a8432a6",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/pricelist.ts",
+    "expected": "9fe8d43f4f796fc4f893b5f54a06436dbe9584e3fd861c23d7d23bc805c6a37d",
+    "actual": "9fe8d43f4f796fc4f893b5f54a06436dbe9584e3fd861c23d7d23bc805c6a37d",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/purchasing.ts",
+    "expected": "f783d4ae9406c5ccc5ebca1e97abb51e3f276dac279c6d9e054a9a40282b1771",
+    "actual": "f783d4ae9406c5ccc5ebca1e97abb51e3f276dac279c6d9e054a9a40282b1771",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/stock.ts",
+    "expected": "21db5a3c4b1e3db3c280ff5fba84bad4f7def4e08eef2543951bd777e90ddf0e",
+    "actual": "21db5a3c4b1e3db3c280ff5fba84bad4f7def4e08eef2543951bd777e90ddf0e",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/system.ts",
+    "expected": "4740fe89ce4324c1b6a03492a53cb6cfd22b7c91764e7e68de3cc4adf9816bc1",
+    "actual": "4740fe89ce4324c1b6a03492a53cb6cfd22b7c91764e7e68de3cc4adf9816bc1",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/table.ts",
+    "expected": "a7398809ef0a4f80e1bad63bd063ac17ac1a0ada21fd95427b5916575d3ba305",
+    "actual": "a7398809ef0a4f80e1bad63bd063ac17ac1a0ada21fd95427b5916575d3ba305",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/trading.ts",
+    "expected": "88c07888aa619433ea0eb9898663b86892fd091a294f83a9e66d7fbacd5f5f4f",
+    "actual": "88c07888aa619433ea0eb9898663b86892fd091a294f83a9e66d7fbacd5f5f4f",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/transfer.ts",
+    "expected": "9b9a62b3b0a3d461adb8e25ae7b79518ab62c6b50932b2154a400926662e93f0",
+    "actual": "9b9a62b3b0a3d461adb8e25ae7b79518ab62c6b50932b2154a400926662e93f0",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/types.ts",
+    "expected": "beb11441a789cb15826e6771312f36a0b2304d8af1f1719e65a3699a36a1c56d",
+    "actual": "beb11441a789cb15826e6771312f36a0b2304d8af1f1719e65a3699a36a1c56d",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/modules/workflow.ts",
+    "expected": "77154196510be11aa4249b391e41ed7ed1152006cb7cf049708d6b0e6f6df7d9",
+    "actual": "77154196510be11aa4249b391e41ed7ed1152006cb7cf049708d6b0e6f6df7d9",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/numbers.ts",
+    "expected": "90e3a0b346a3416ef8ee048031992d2734c975df20c9a17a34784d00320a2587",
+    "actual": "90e3a0b346a3416ef8ee048031992d2734c975df20c9a17a34784d00320a2587",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/pricelist.ts",
+    "expected": "000a90e50c959efbed44e84b38f758480df724320db29c387376a48da78c9530",
+    "actual": "000a90e50c959efbed44e84b38f758480df724320db29c387376a48da78c9530",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/purchasing.ts",
+    "expected": "8f46ea527dde0c784736a955d5b9ed79c32c407801e0a50b3133d9d556d2c5df",
+    "actual": "8f46ea527dde0c784736a955d5b9ed79c32c407801e0a50b3133d9d556d2c5df",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/reorder.ts",
+    "expected": "24151c15056de75f493141132b28f3306fd60fabe7ece09157f4a583ecf7d528",
+    "actual": "24151c15056de75f493141132b28f3306fd60fabe7ece09157f4a583ecf7d528",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/reportbuilder.ts",
+    "expected": "24f55790b76a0c03bfd26efd36b21388ecd34cd869a70f7cb0025932ee0656af",
+    "actual": "24f55790b76a0c03bfd26efd36b21388ecd34cd869a70f7cb0025932ee0656af",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/search-fold.ts",
+    "expected": "0436bd8f7710900ef902ca5cddaf597cc1471f29b7afc26d81a727b48b9bf3cf",
+    "actual": "0436bd8f7710900ef902ca5cddaf597cc1471f29b7afc26d81a727b48b9bf3cf",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/service.ts",
+    "expected": "876bcc17748484022679dbcf50942c0a6b458e34d4912bfa2229f4e5c91cc0be",
+    "actual": "876bcc17748484022679dbcf50942c0a6b458e34d4912bfa2229f4e5c91cc0be",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/aliases.ts",
+    "expected": "02804365e491462341c2087ab86453590c91ec1eb7351a9fd260518311fd9e29",
+    "actual": "02804365e491462341c2087ab86453590c91ec1eb7351a9fd260518311fd9e29",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/cell-values.ts",
+    "expected": "5929d3cfb6332313a4ba4951cad181a40fce66574111c7d646705cf820b0ea01",
+    "actual": "5929d3cfb6332313a4ba4951cad181a40fce66574111c7d646705cf820b0ea01",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/clean.ts",
+    "expected": "302dbd85b6d5c4f03c226af031b571736c2eef107a6709921d115c9ccdd57578",
+    "actual": "302dbd85b6d5c4f03c226af031b571736c2eef107a6709921d115c9ccdd57578",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/compare.ts",
+    "expected": "3fcb5af58f59bb2eda0f50a1e3dfcb0105b0d214ffc6b4b5e5b1af030ea8ddd0",
+    "actual": "3fcb5af58f59bb2eda0f50a1e3dfcb0105b0d214ffc6b4b5e5b1af030ea8ddd0",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/csv.ts",
+    "expected": "496565d873a71fcaee7ff9287356de4476f03d90c48dda911a5e0477c16e3b6b",
+    "actual": "496565d873a71fcaee7ff9287356de4476f03d90c48dda911a5e0477c16e3b6b",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/dates.ts",
+    "expected": "d91c92338dcc5dbec378a3b5f3906816f67c268e6f29ef68f8429f2af91f3976",
+    "actual": "d91c92338dcc5dbec378a3b5f3906816f67c268e6f29ef68f8429f2af91f3976",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/decimal.ts",
+    "expected": "e70f3f8960e205bde8d15bf2cb83dbacc900e3d30c3b1481ea26199ab5a0178f",
+    "actual": "e70f3f8960e205bde8d15bf2cb83dbacc900e3d30c3b1481ea26199ab5a0178f",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/encoding.ts",
+    "expected": "647183ef9442d77f8444a472a8009dab3db5d5cc147a69adc6e0650f870b25b9",
+    "actual": "647183ef9442d77f8444a472a8009dab3db5d5cc147a69adc6e0650f870b25b9",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/expr.ts",
+    "expected": "beb03a827fb13a2a24ce28824c2f79e8a8d52e4318ac47597b6356c5bdba644c",
+    "actual": "beb03a827fb13a2a24ce28824c2f79e8a8d52e4318ac47597b6356c5bdba644c",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/file-transaction.ts",
+    "expected": "d71bbd91a0e166a70bedcd7c879e348f577343196628dbf8bd55ea70e6bf388a",
+    "actual": "d71bbd91a0e166a70bedcd7c879e348f577343196628dbf8bd55ea70e6bf388a",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/formats.ts",
+    "expected": "5d4bc190fd2218f7c40affff2a0882c154bcbf27a58e4bdbcd37e31e104bda99",
+    "actual": "5d4bc190fd2218f7c40affff2a0882c154bcbf27a58e4bdbcd37e31e104bda99",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/html.ts",
+    "expected": "0dc45eec48af3bbc308834b53c3964f0def14cf93e1f45499a07a3a3cf5a0ca1",
+    "actual": "0dc45eec48af3bbc308834b53c3964f0def14cf93e1f45499a07a3a3cf5a0ca1",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/json.ts",
+    "expected": "7c43302385b993ca8b903c642a187144a3c0ddc739f50d0020e6d06b6962d678",
+    "actual": "7c43302385b993ca8b903c642a187144a3c0ddc739f50d0020e6d06b6962d678",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/legacy.ts",
+    "expected": "4434a66a323f4af61504e03ef372dc1a2b4aab6e6835305b4b242ea377a06e64",
+    "actual": "4434a66a323f4af61504e03ef372dc1a2b4aab6e6835305b4b242ea377a06e64",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/matching.ts",
+    "expected": "9d3fda3e29ce7ffe5f57f4306f6cfa8c56ec8daf2eb4adeea4dc3e748e10944a",
+    "actual": "9d3fda3e29ce7ffe5f57f4306f6cfa8c56ec8daf2eb4adeea4dc3e748e10944a",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/ods.ts",
+    "expected": "d5cca50d53f9b3dc20026199557256f0cd31957298d208d4eabbe60e3e53d6ed",
+    "actual": "d5cca50d53f9b3dc20026199557256f0cd31957298d208d4eabbe60e3e53d6ed",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/paths.ts",
+    "expected": "4fd5b3b3a515fc16b2163606a00728be758dae4c327952b60813fe84d17f67ce",
+    "actual": "4fd5b3b3a515fc16b2163606a00728be758dae4c327952b60813fe84d17f67ce",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/read-errors.ts",
+    "expected": "ec8a4f7631ee8277fc5193c24d296993ab77bb01c408842668ab0d0b02620c81",
+    "actual": "ec8a4f7631ee8277fc5193c24d296993ab77bb01c408842668ab0d0b02620c81",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/rules.ts",
+    "expected": "12552823c38ea0d849c41e90d9cdffc68db317042d3a164dc4f4e50b3fd92d1a",
+    "actual": "12552823c38ea0d849c41e90d9cdffc68db317042d3a164dc4f4e50b3fd92d1a",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/safe-regex.ts",
+    "expected": "db0c2a2463bc3f669b58c6147fe91d61262c069056681a66b883e6868017e23b",
+    "actual": "db0c2a2463bc3f669b58c6147fe91d61262c069056681a66b883e6868017e23b",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/session.ts",
+    "expected": "8c8a27d582e21aae635e470d14a37da68bb880c33988baa5b47ef5e09efc61c1",
+    "actual": "8c8a27d582e21aae635e470d14a37da68bb880c33988baa5b47ef5e09efc61c1",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/sheet.ts",
+    "expected": "7a88b1e80e15e83dc7124ddac580c70cd82ef15b5d6d24027e9b5e723c73896d",
+    "actual": "7a88b1e80e15e83dc7124ddac580c70cd82ef15b5d6d24027e9b5e723c73896d",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/similarity.ts",
+    "expected": "d8dd4165debbc29a3a690b030d543ec128434e41937ca9031132e444f30a6919",
+    "actual": "d8dd4165debbc29a3a690b030d543ec128434e41937ca9031132e444f30a6919",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/sql.ts",
+    "expected": "39887ad6f67ac5962e0615ec2635e2a5c6000caa6f70a20a78bd6311ef92a942",
+    "actual": "39887ad6f67ac5962e0615ec2635e2a5c6000caa6f70a20a78bd6311ef92a942",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/stale-temps.ts",
+    "expected": "600dd64b1e66c497c744c0c091ae6a909f3ab8303fb9fdc2724db87f176ff995",
+    "actual": "600dd64b1e66c497c744c0c091ae6a909f3ab8303fb9fdc2724db87f176ff995",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/transfer.ts",
+    "expected": "2263edbc5c2ec3963eaa6b394b638c663f89fcc13dd6c5929d5b44dc67e49374",
+    "actual": "2263edbc5c2ec3963eaa6b394b638c663f89fcc13dd6c5929d5b44dc67e49374",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/validate.ts",
+    "expected": "492d51d2952a04d262673777586a8ba27edc24f5303dfe0d1522f36053374ef9",
+    "actual": "492d51d2952a04d262673777586a8ba27edc24f5303dfe0d1522f36053374ef9",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/xlsx-stream.ts",
+    "expected": "10756a4ef6c7c77f2e721247c8a592ae3b751702146c2d99ec1b2ce8c24979d8",
+    "actual": "10756a4ef6c7c77f2e721247c8a592ae3b751702146c2d99ec1b2ce8c24979d8",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/xlsx.ts",
+    "expected": "df76d3fffb9b99686e629379c85ba022be79ff07bb9a1ef6500e1f1aedb69d2f",
+    "actual": "df76d3fffb9b99686e629379c85ba022be79ff07bb9a1ef6500e1f1aedb69d2f",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/table/xml.ts",
+    "expected": "599d5668e8523247f1f6a53b1d079139d744464d368cfdf0d7add389d32aeb69",
+    "actual": "599d5668e8523247f1f6a53b1d079139d744464d368cfdf0d7add389d32aeb69",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/text-order.ts",
+    "expected": "f5fe57ce4a11a42ee805580c3480aaf604792ad0630074918a5a1d303b990738",
+    "actual": "f5fe57ce4a11a42ee805580c3480aaf604792ad0630074918a5a1d303b990738",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/trading/ooxml.ts",
+    "expected": "509abecd059bad122743471fa1e29d85f0f2561ef3e3f848f3558a643fa9f899",
+    "actual": "509abecd059bad122743471fa1e29d85f0f2561ef3e3f848f3558a643fa9f899",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/trading/plan-report.ts",
+    "expected": "5ebddc3075dd56583f9ce2faca315d3584e9c537148fe801efdd3c12b765d8db",
+    "actual": "5ebddc3075dd56583f9ce2faca315d3584e9c537148fe801efdd3c12b765d8db",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/trading/planner.ts",
+    "expected": "f3ac75e5f4d9f622ef2caef77d1512244e148c3cb1ae30a604f8d54bd4f4e681",
+    "actual": "f3ac75e5f4d9f622ef2caef77d1512244e148c3cb1ae30a604f8d54bd4f4e681",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/trading/preflight.ts",
+    "expected": "281431dbca1567e1b24ea6641b3ce1ec07906cf9e8aa8bc3cdca3b55d5e9cbdd",
+    "actual": "281431dbca1567e1b24ea6641b3ce1ec07906cf9e8aa8bc3cdca3b55d5e9cbdd",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/trading/quality.ts",
+    "expected": "f3c23a1982cab0b39a6a1c57d905459e1f0fe232378c881d7c0f885aef36cde3",
+    "actual": "f3c23a1982cab0b39a6a1c57d905459e1f0fe232378c881d7c0f885aef36cde3",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/trading/recovery.ts",
+    "expected": "59a5d97c8dbd5734294abea9563e0cd8f615f9e767202964824b85eb8a775345",
+    "actual": "59a5d97c8dbd5734294abea9563e0cd8f615f9e767202964824b85eb8a775345",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/trading/rules.ts",
+    "expected": "a25876cb0443f0afc1841cb1b1381b44b1923fd1886483d062af78543f1bbe60",
+    "actual": "a25876cb0443f0afc1841cb1b1381b44b1923fd1886483d062af78543f1bbe60",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/trading/session-file.ts",
+    "expected": "c9ac10eb039fb7ce7363c9e2d4eff41040f689022606caabbaa39ce0f3aaabf7",
+    "actual": "c9ac10eb039fb7ce7363c9e2d4eff41040f689022606caabbaa39ce0f3aaabf7",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/trading/workbook.ts",
+    "expected": "708a9c04f85a55729785103e82149ab33505be372baad71004add3b23480eb7c",
+    "actual": "708a9c04f85a55729785103e82149ab33505be372baad71004add3b23480eb7c",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/worker.ts",
+    "expected": "6be082d0dd6aafc62b993e6cc4dc35fa30152d47994c809f6123aa1665e32193",
+    "actual": "6be082d0dd6aafc62b993e6cc4dc35fa30152d47994c809f6123aa1665e32193",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/workflow/engine.ts",
+    "expected": "0760bbbd7c283398a0dc4d63cca6f0c4a1fdb1cb130a1a8d2dadd78f94f473ea",
+    "actual": "0760bbbd7c283398a0dc4d63cca6f0c4a1fdb1cb130a1a8d2dadd78f94f473ea",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/workflow/schedule.ts",
+    "expected": "5ae51396a903a51db3dcb193031d6b34b14b7f992233eae5bf56e40cd3312ade",
+    "actual": "5ae51396a903a51db3dcb193031d6b34b14b7f992233eae5bf56e40cd3312ade",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/workflow/steps.ts",
+    "expected": "430581dd0acd335eb6a782b79883f0d0c46a71babd29bbfb3f0e4bfc7b299b64",
+    "actual": "430581dd0acd335eb6a782b79883f0d0c46a71babd29bbfb3f0e4bfc7b299b64",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/workflow/strings.ts",
+    "expected": "bdbc690de46af54e7958dce25891f5352ad68b353c839ccf123009e54acedce4",
+    "actual": "bdbc690de46af54e7958dce25891f5352ad68b353c839ccf123009e54acedce4",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/workflow/timing.ts",
+    "expected": "5e7f744adab595a5ce48bdecb1ec258b334bdc354ccdf3c290d351d51c172fb7",
+    "actual": "5e7f744adab595a5ce48bdecb1ec258b334bdc354ccdf3c290d351d51c172fb7",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/workflow/trade.ts",
+    "expected": "5f2ea77b3e73e0104815b13391d6a1840bc5fd7305239a33841a60cf91096809",
+    "actual": "5f2ea77b3e73e0104815b13391d6a1840bc5fd7305239a33841a60cf91096809",
+    "status": "SAME"
+  },
+  {
+    "path": "src/core/workflow/trust.ts",
+    "expected": "49cca4af9dba36d4af5266fb0a16d8cf058e94777163ff8410da0153f3e0a8c0",
+    "actual": "49cca4af9dba36d4af5266fb0a16d8cf058e94777163ff8410da0153f3e0a8c0",
+    "status": "SAME"
+  },
+  {
+    "path": "src/main.ts",
+    "expected": "4f5fb14d7de6bfe0b8d64ed8e00e5e1b6034f8573ed557010dcaeabf878b883c",
+    "actual": "4f5fb14d7de6bfe0b8d64ed8e00e5e1b6034f8573ed557010dcaeabf878b883c",
+    "status": "SAME"
+  },
+  {
+    "path": "src/preload.ts",
+    "expected": "39e6fe01672466b3e41340c7005bd6c3da9edf392da684f8e40ae76dc6eaf483",
+    "actual": "39e6fe01672466b3e41340c7005bd6c3da9edf392da684f8e40ae76dc6eaf483",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Analytics.tsx",
+    "expected": "16f6ec2b6882787ab3b040286253fde2cb42dee8ae1a8ac229d6689dce4c13c2",
+    "actual": "16f6ec2b6882787ab3b040286253fde2cb42dee8ae1a8ac229d6689dce4c13c2",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/App.tsx",
+    "expected": "ddaac4e03cf7e98447c2687a88e5977d08cd2cfbf494e3eaa6373004b7f5196a",
+    "actual": "ddaac4e03cf7e98447c2687a88e5977d08cd2cfbf494e3eaa6373004b7f5196a",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Assistant.tsx",
+    "expected": "6644ced291fc5780bee63396d52885fee2a5d653a219515f9a867b9b1e59faf6",
+    "actual": "6644ced291fc5780bee63396d52885fee2a5d653a219515f9a867b9b1e59faf6",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Auth.tsx",
+    "expected": "eb508981116d192cef731106549bb1b463672acd11a6e3f46baaca47cdff2f1e",
+    "actual": "eb508981116d192cef731106549bb1b463672acd11a6e3f46baaca47cdff2f1e",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Automation.tsx",
+    "expected": "a6123eea1de9fbdd7b7c3884501ddd258f0b1bf3eede6c69c7cae0f27816c359",
+    "actual": "a6123eea1de9fbdd7b7c3884501ddd258f0b1bf3eede6c69c7cae0f27816c359",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Background.tsx",
+    "expected": "e9004209a4b78102ab9622088d91387dd9543fb104c7c8c432840972d547f1a9",
+    "actual": "e9004209a4b78102ab9622088d91387dd9543fb104c7c8c432840972d547f1a9",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Charts.tsx",
+    "expected": "4955f61a2cef48ec1040fe7172760b6fa9d23d219cd481e7983c1d9e1a76f313",
+    "actual": "4955f61a2cef48ec1040fe7172760b6fa9d23d219cd481e7983c1d9e1a76f313",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/CompanyForm.tsx",
+    "expected": "65e03b709aef99067086a23944b7f35a4ae6a53d6f2709ee0be58462334798ec",
+    "actual": "65e03b709aef99067086a23944b7f35a4ae6a53d6f2709ee0be58462334798ec",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Connections.tsx",
+    "expected": "23196c084e297585def29094675ce5e47d21efa620914666aecd9ba8917c92c3",
+    "actual": "23196c084e297585def29094675ce5e47d21efa620914666aecd9ba8917c92c3",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Dashboard.tsx",
+    "expected": "8da98aeae3317bcedcdbed31fc0f1cb43c0c9fc5fcf7a73986a7914ac541d97a",
+    "actual": "8da98aeae3317bcedcdbed31fc0f1cb43c0c9fc5fcf7a73986a7914ac541d97a",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/DataTools.tsx",
+    "expected": "663c1de8bf3be8453ea39c589c5f82565b6448b0e9b4ea7dcfd4e1882aa2180b",
+    "actual": "663c1de8bf3be8453ea39c589c5f82565b6448b0e9b4ea7dcfd4e1882aa2180b",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/DocJournal.tsx",
+    "expected": "4f793474e142858d452a343a6b1cca221cd363ca8a815c4d791f66b4d6bb14bc",
+    "actual": "4f793474e142858d452a343a6b1cca221cd363ca8a815c4d791f66b4d6bb14bc",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/DocPreview.tsx",
+    "expected": "d8a4c5ac4b964dee245853b458a630ee0a0e38affb966ddc31f4dbc52fe7037c",
+    "actual": "d8a4c5ac4b964dee245853b458a630ee0a0e38affb966ddc31f4dbc52fe7037c",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Documents.tsx",
+    "expected": "fa9bc3de1e9eb6ed8ee447284354d0d7d023486cacbc1f7b13aa84760010fdad",
+    "actual": "fa9bc3de1e9eb6ed8ee447284354d0d7d023486cacbc1f7b13aa84760010fdad",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Excel.tsx",
+    "expected": "12e66daa9b8056eaa9b3e0970e0c2785fb007166d81198275219d6011bc9c4b4",
+    "actual": "12e66daa9b8056eaa9b3e0970e0c2785fb007166d81198275219d6011bc9c4b4",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Forms.tsx",
+    "expected": "3b99352109a872862eb85326e5c9ba00acdfc754d5e0ebd505530449b7036d29",
+    "actual": "3b99352109a872862eb85326e5c9ba00acdfc754d5e0ebd505530449b7036d29",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/FormulaWorkspace.tsx",
+    "expected": "3ffb90172d482677d7a4179b5c188cfc0fc1d97a4311301cd935ec51dbb03271",
+    "actual": "3ffb90172d482677d7a4179b5c188cfc0fc1d97a4311301cd935ec51dbb03271",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Integrations.tsx",
+    "expected": "988b7a2372dc71d13e581d5252aea44f9bbb32c40b57d4a577763e8c99d18016",
+    "actual": "988b7a2372dc71d13e581d5252aea44f9bbb32c40b57d4a577763e8c99d18016",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Lots.tsx",
+    "expected": "c13459da22e1a291a83686ab45a489663ed0cfc52dc948d0236167140ad3bb32",
+    "actual": "c13459da22e1a291a83686ab45a489663ed0cfc52dc948d0236167140ad3bb32",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/OpBuilder.tsx",
+    "expected": "65be8cf9ef11018d4a3e70a962701640f9db4842aa9e2d39b58067f227c3231f",
+    "actual": "65be8cf9ef11018d4a3e70a962701640f9db4842aa9e2d39b58067f227c3231f",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/PricelistImport.tsx",
+    "expected": "efb92d8ee80a530331815ea16c80c92808b4db248c7e8df20a513f2becab6fbf",
+    "actual": "efb92d8ee80a530331815ea16c80c92808b4db248c7e8df20a513f2becab6fbf",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Pricelists.tsx",
+    "expected": "cf8b6417058112c6acc9ce24455353b8cf08d1c1d788226cafb7c159ab03d0ea",
+    "actual": "cf8b6417058112c6acc9ce24455353b8cf08d1c1d788226cafb7c159ab03d0ea",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/ProductPicker.tsx",
+    "expected": "1ba37bb2244eac0a08c9eb81d124a9327a854360fb5e62ed9dbc62290190904a",
+    "actual": "1ba37bb2244eac0a08c9eb81d124a9327a854360fb5e62ed9dbc62290190904a",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/PurchaseOrders.tsx",
+    "expected": "c4a8139063407f632698263eed0238d4f0b2145f0c70367112622c06d69046f2",
+    "actual": "c4a8139063407f632698263eed0238d4f0b2145f0c70367112622c06d69046f2",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Purchasing.tsx",
+    "expected": "a2c3bbcc80f7d3d306aa76361aadeb6064e7c0ccea78104b2781f63e124fbd58",
+    "actual": "a2c3bbcc80f7d3d306aa76361aadeb6064e7c0ccea78104b2781f63e124fbd58",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/ReportBuilderUI.tsx",
+    "expected": "d313cfbe6a00b042efa73c06a3efb70c2383cd4173b8121d3bc0a6d39b5e64a2",
+    "actual": "d313cfbe6a00b042efa73c06a3efb70c2383cd4173b8121d3bc0a6d39b5e64a2",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/RuleEditor.tsx",
+    "expected": "123cf2c33a5498a6672a5eae132fcd9afd84e7effc7dd46823623c90018be97a",
+    "actual": "123cf2c33a5498a6672a5eae132fcd9afd84e7effc7dd46823623c90018be97a",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Stock.tsx",
+    "expected": "2408458cfee8528f766dc27586d0a7c78d97095bacdb94de31a84aa92c65f2dd",
+    "actual": "2408458cfee8528f766dc27586d0a7c78d97095bacdb94de31a84aa92c65f2dd",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/SystemPanel.tsx",
+    "expected": "0f39ef85cfe0c1671008d8c0d0d54e7a17a0c09da1a9cf16c2da261a69e00a7c",
+    "actual": "0f39ef85cfe0c1671008d8c0d0d54e7a17a0c09da1a9cf16c2da261a69e00a7c",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/TradeWorkspace.tsx",
+    "expected": "0a92acc24ba1de669e79efae9d73e89f9e7983dc62d5ad7e49a063e3a08caec6",
+    "actual": "0a92acc24ba1de669e79efae9d73e89f9e7983dc62d5ad7e49a063e3a08caec6",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Transfer.tsx",
+    "expected": "d5fe850470f7324bd83815c3aef43b33c11faad7e21299a2a524aa47c73a63b9",
+    "actual": "d5fe850470f7324bd83815c3aef43b33c11faad7e21299a2a524aa47c73a63b9",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/Workbook.tsx",
+    "expected": "956504c4868aecc71dcf7a9e83e603efada07332236559d234d569a23b4f5c82",
+    "actual": "956504c4868aecc71dcf7a9e83e603efada07332236559d234d569a23b4f5c82",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/WorkflowEditor.tsx",
+    "expected": "013a5efb0cc326bad8b0f00f761d10ab7e042e9695eda1fb10cda613b8d72958",
+    "actual": "013a5efb0cc326bad8b0f00f761d10ab7e042e9695eda1fb10cda613b8d72958",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/chartmath.ts",
+    "expected": "2ef9c713912375952cda097e57e8bde712a00926d84c8ea7772a22df43f922ba",
+    "actual": "2ef9c713912375952cda097e57e8bde712a00926d84c8ea7772a22df43f922ba",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/i18n.ts",
+    "expected": "9a03e043fa5251c06b27c4642c3e53788c21eeaa1d1ec78c36183ccc9ff35b0c",
+    "actual": "9a03e043fa5251c06b27c4642c3e53788c21eeaa1d1ec78c36183ccc9ff35b0c",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/analytics.ts",
+    "expected": "ea9337f0bdff57bae5649061d7b543af76bf6aee006be53a98a811509e5e04f0",
+    "actual": "ea9337f0bdff57bae5649061d7b543af76bf6aee006be53a98a811509e5e04f0",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/assistant.ts",
+    "expected": "2e75981f9bdbf4e475aebde33b0310f76766d13e2606019946a51514cd8ceea1",
+    "actual": "2e75981f9bdbf4e475aebde33b0310f76766d13e2606019946a51514cd8ceea1",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/auth.ts",
+    "expected": "dd96eeddeaede1fc9c82656375cc4be088985c22d61d2fa26dcddbe86a53897a",
+    "actual": "dd96eeddeaede1fc9c82656375cc4be088985c22d61d2fa26dcddbe86a53897a",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/automation.ts",
+    "expected": "cb3a4e6055f201af4a6d219b3fcd1248b0ba7050909308469b484601b495db18",
+    "actual": "cb3a4e6055f201af4a6d219b3fcd1248b0ba7050909308469b484601b495db18",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/base-en.ts",
+    "expected": "77229da3ae3dadf2ea0b8c5743da1bb8a74cea452a48a566030e94d835b66008",
+    "actual": "77229da3ae3dadf2ea0b8c5743da1bb8a74cea452a48a566030e94d835b66008",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/connections.ts",
+    "expected": "7f968733b491b4ee849b3d6555c863be0efb1d43466dbe21d8708019e98a3f14",
+    "actual": "7f968733b491b4ee849b3d6555c863be0efb1d43466dbe21d8708019e98a3f14",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/documents.ts",
+    "expected": "4d76734d57e8ffbf20760aa5524b2694324c23cf737391245f7c52b5e195fa80",
+    "actual": "4d76734d57e8ffbf20760aa5524b2694324c23cf737391245f7c52b5e195fa80",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/formulas.ts",
+    "expected": "6930d991d61d0a43681e7c00f7155c594f996c82aa2b71e81dd13999889273df",
+    "actual": "6930d991d61d0a43681e7c00f7155c594f996c82aa2b71e81dd13999889273df",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/index.ts",
+    "expected": "a67faf888a4bed086629b0e25b52f5fa26a54d54fc738bc8c14dcb5f76d4fa88",
+    "actual": "a67faf888a4bed086629b0e25b52f5fa26a54d54fc738bc8c14dcb5f76d4fa88",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/integrations.ts",
+    "expected": "ebfe604eed208a3fa8ca261e06e93cc07c1703b5efd683bbf7c26854f616601d",
+    "actual": "ebfe604eed208a3fa8ca261e06e93cc07c1703b5efd683bbf7c26854f616601d",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/lots.ts",
+    "expected": "383d6efbab541a9c8344bb5338a214cc49bedd22c97b3f3c11f3cbbead8c424f",
+    "actual": "383d6efbab541a9c8344bb5338a214cc49bedd22c97b3f3c11f3cbbead8c424f",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/pricelist.ts",
+    "expected": "474a09df11bfb23c1396e3a0418c00034864263200e8e1f45ec07c5c8b204ec4",
+    "actual": "474a09df11bfb23c1396e3a0418c00034864263200e8e1f45ec07c5c8b204ec4",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/purchasing.ts",
+    "expected": "657deca13f48b7688b733cd363a47a939a222ae14d57f2d8986bcd37c8bd05db",
+    "actual": "657deca13f48b7688b733cd363a47a939a222ae14d57f2d8986bcd37c8bd05db",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/remediation.ts",
+    "expected": "ef65e041a4e1ca5e51d76a92204ed2ce69c649ed905e487ea95bbce961c00fec",
+    "actual": "ef65e041a4e1ca5e51d76a92204ed2ce69c649ed905e487ea95bbce961c00fec",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/stock.ts",
+    "expected": "e9d0422849b48fbf18a0123ace3b43d803450595fdcb0ff94a086a64cf275074",
+    "actual": "e9d0422849b48fbf18a0123ace3b43d803450595fdcb0ff94a086a64cf275074",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/system.ts",
+    "expected": "b9f222e991b5c9cf76e4dcaf103bd071cfa6b84577ab578a525e94a61b91991a",
+    "actual": "b9f222e991b5c9cf76e4dcaf103bd071cfa6b84577ab578a525e94a61b91991a",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/table.ts",
+    "expected": "2b90f93be792949f5e738fb3471143c6e3bb35791d567f7b0ae4a8c2f606096f",
+    "actual": "2b90f93be792949f5e738fb3471143c6e3bb35791d567f7b0ae4a8c2f606096f",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/trading.ts",
+    "expected": "aaf1d21665d3e1f820bb29574941c17924465035e60a45f2cf5a5960c269fff0",
+    "actual": "aaf1d21665d3e1f820bb29574941c17924465035e60a45f2cf5a5960c269fff0",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/locales/transfer.ts",
+    "expected": "f6a041a3bc3a81e1c4b074e9c45edfa15df5063a8f9f1da56fce800dedbefd6c",
+    "actual": "f6a041a3bc3a81e1c4b074e9c45edfa15df5063a8f9f1da56fce800dedbefd6c",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/main.tsx",
+    "expected": "853c30b1221cc02d3acf08a0890cbe6b3ad6c14163d73eadbdee201a85cfbbef",
+    "actual": "853c30b1221cc02d3acf08a0890cbe6b3ad6c14163d73eadbdee201a85cfbbef",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/styles.css",
+    "expected": "6287c9e3c52d18451007fd8ba1df564bb963d0521fbf477f4a48a4083774a4fc",
+    "actual": "6287c9e3c52d18451007fd8ba1df564bb963d0521fbf477f4a48a4083774a4fc",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/trade-autosave.ts",
+    "expected": "504f9c0bc6f24e82d5fad897d21f5f06f129cc150f7b4eccf8e1dd769479f15c",
+    "actual": "504f9c0bc6f24e82d5fad897d21f5f06f129cc150f7b4eccf8e1dd769479f15c",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/trade-lifecycle.ts",
+    "expected": "70a52b468c06037b9b3cdea85317b01a6e4be920f4ebb2065a40ddcb7586da5a",
+    "actual": "70a52b468c06037b9b3cdea85317b01a6e4be920f4ebb2065a40ddcb7586da5a",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/ui.tsx",
+    "expected": "8e025339d33fa2acaaf92c6f585c61ea841381de73aaad3d8bbae93306ca7cc6",
+    "actual": "8e025339d33fa2acaaf92c6f585c61ea841381de73aaad3d8bbae93306ca7cc6",
+    "status": "SAME"
+  },
+  {
+    "path": "src/renderer/useQuery.ts",
+    "expected": "379a2887a837b6f3aa469314145e275ed723a76e8df81de89d6ef9ab03c1241e",
+    "actual": "379a2887a837b6f3aa469314145e275ed723a76e8df81de89d6ef9ab03c1241e",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/analysis.ts",
+    "expected": "2a1f77e4c8c0981a0e7bd34a4e698a13588f13404c1560d1d9b6d8a7042cb184",
+    "actual": "2a1f77e4c8c0981a0e7bd34a4e698a13588f13404c1560d1d9b6d8a7042cb184",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/assistant-dialogs.ts",
+    "expected": "8fb12d26390ba0e604ee1a1cf1115d094a282e155cfab5a2734a68cab1bff021",
+    "actual": "8fb12d26390ba0e604ee1a1cf1115d094a282e155cfab5a2734a68cab1bff021",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/assistant.ts",
+    "expected": "0bc241fdb26641cca808e9914d5b31fe847bee9cc193251bf09737e709eb1a2b",
+    "actual": "0bc241fdb26641cca808e9914d5b31fe847bee9cc193251bf09737e709eb1a2b",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/auth.ts",
+    "expected": "5a39f3ddad92c5364d96fd8c3f3309874bf546144ca117b0eff0d9994a892a8b",
+    "actual": "5a39f3ddad92c5364d96fd8c3f3309874bf546144ca117b0eff0d9994a892a8b",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/brand.ts",
+    "expected": "16f066351cb5ec9d560b5e7e69a0c46a3a7dd637ad33d160d875e685df3b745d",
+    "actual": "16f066351cb5ec9d560b5e7e69a0c46a3a7dd637ad33d160d875e685df3b745d",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/clean.ts",
+    "expected": "cd052ab2f1fc985bf2ef8f183762ce5772dfb3c5689032a3d65f8f97603de403",
+    "actual": "cd052ab2f1fc985bf2ef8f183762ce5772dfb3c5689032a3d65f8f97603de403",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/connections.ts",
+    "expected": "896e790295fe6674634582b91b2e9ec83ca33225b07a52783f915d7c8be5c6b1",
+    "actual": "896e790295fe6674634582b91b2e9ec83ca33225b07a52783f915d7c8be5c6b1",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/contracts.ts",
+    "expected": "e729df67801a87a087f7e405e22827a445ce752636fe337ed87704cb6f53e2fc",
+    "actual": "e729df67801a87a087f7e405e22827a445ce752636fe337ed87704cb6f53e2fc",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/dialogs.ts",
+    "expected": "26caa261297358600e1eb1899daea015cc8cbbe03cc0f0da0deacf60ec1648c6",
+    "actual": "26caa261297358600e1eb1899daea015cc8cbbe03cc0f0da0deacf60ec1648c6",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/documents-dialogs.ts",
+    "expected": "4dbde2220cb26f71e4be8d4494f87dcfa3c070e67b45b9bf139e3bc3a443ea0c",
+    "actual": "4dbde2220cb26f71e4be8d4494f87dcfa3c070e67b45b9bf139e3bc3a443ea0c",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/documents.ts",
+    "expected": "374f845496216bd4a72c4389b611082e647939ca271cb67406864cfd4968d917",
+    "actual": "374f845496216bd4a72c4389b611082e647939ca271cb67406864cfd4968d917",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/error-catalog.ts",
+    "expected": "df33ec2ce6b04c608c9128effb7a2c9c34d9e1c4b3409fe8b4d458524d0ad4cd",
+    "actual": "df33ec2ce6b04c608c9128effb7a2c9c34d9e1c4b3409fe8b4d458524d0ad4cd",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/error-i18n.ts",
+    "expected": "21d5cea88206cf521512232ffbcd04c8f1015b9f69fceaadb7eebcaa789ec21a",
+    "actual": "21d5cea88206cf521512232ffbcd04c8f1015b9f69fceaadb7eebcaa789ec21a",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/excel-compatibility.ts",
+    "expected": "d0d50ababe4446583ea5db7abbd6a07fd9ecc9c5a0560c16759b4f852116e736",
+    "actual": "d0d50ababe4446583ea5db7abbd6a07fd9ecc9c5a0560c16759b4f852116e736",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/expression-functions.ts",
+    "expected": "978cc4981f293a7117da464e6eb4064a589b269858cf0b9616f62359c1ee9003",
+    "actual": "978cc4981f293a7117da464e6eb4064a589b269858cf0b9616f62359c1ee9003",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/filters.ts",
+    "expected": "09fef999eee0157988d21766e68b59cde3decab048ae1ecf787cdb92e8f7e7e2",
+    "actual": "09fef999eee0157988d21766e68b59cde3decab048ae1ecf787cdb92e8f7e7e2",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/integrations.ts",
+    "expected": "f58c186d964c73812ea3a0f8cca654a53d9e3d68cdfdbe452b02fcb8500bdb29",
+    "actual": "f58c186d964c73812ea3a0f8cca654a53d9e3d68cdfdbe452b02fcb8500bdb29",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/ipc-error.ts",
+    "expected": "41c3c56a2e5ec42096272ba4cacbf6849f4a9e017d48934cbd3c021b5b1ddcae",
+    "actual": "41c3c56a2e5ec42096272ba4cacbf6849f4a9e017d48934cbd3c021b5b1ddcae",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/limits.ts",
+    "expected": "30819368a4222f8b7bc29b2ca006f662ab3628b5c4e14f31c104487d373e130f",
+    "actual": "30819368a4222f8b7bc29b2ca006f662ab3628b5c4e14f31c104487d373e130f",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/lots.ts",
+    "expected": "77e4a95a779d326da6dff1876c6c9120b08f86bbebdd92135872a3a51beb8dfc",
+    "actual": "77e4a95a779d326da6dff1876c6c9120b08f86bbebdd92135872a3a51beb8dfc",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/permissions.ts",
+    "expected": "d3e7941d760edac51718744b8d73d8b0ad504d5c478ff0ddf35093f0a85c22df",
+    "actual": "d3e7941d760edac51718744b8d73d8b0ad504d5c478ff0ddf35093f0a85c22df",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/pricelist.ts",
+    "expected": "0e73b9947f5c441ac3f22f54efcd3306c392b8b99e3d6cb6d2ad6b7d01450afe",
+    "actual": "0e73b9947f5c441ac3f22f54efcd3306c392b8b99e3d6cb6d2ad6b7d01450afe",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/primitives.ts",
+    "expected": "55138be2d7241e3277b938434d1ff1bc278502a409496e5f2a1a0b7813f20aa9",
+    "actual": "55138be2d7241e3277b938434d1ff1bc278502a409496e5f2a1a0b7813f20aa9",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/purchasing-dialogs.ts",
+    "expected": "faf44b0a2be71236da11f93738e65be2d118fb46e66074fff80b2062310c8d70",
+    "actual": "faf44b0a2be71236da11f93738e65be2d118fb46e66074fff80b2062310c8d70",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/purchasing.ts",
+    "expected": "cd4397ec3b74ab6a6a48ce4fb949261547abea736690101d9070022095e2f51e",
+    "actual": "cd4397ec3b74ab6a6a48ce4fb949261547abea736690101d9070022095e2f51e",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/quiet.ts",
+    "expected": "1fd1030e55a4819749e3517f8cd2da72051b0075d53e56cb735d9e2c5988945d",
+    "actual": "1fd1030e55a4819749e3517f8cd2da72051b0075d53e56cb735d9e2c5988945d",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/reportlabels.ts",
+    "expected": "6b5f71b212fab40bf52f3e7586c8e7d404a7c3b054b4220aad2e26244f4f6587",
+    "actual": "6b5f71b212fab40bf52f3e7586c8e7d404a7c3b054b4220aad2e26244f4f6587",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/rules.ts",
+    "expected": "ee044ac803b23386daba65427a20449a0f1fdd7b7c029821c11ffc419f14a836",
+    "actual": "ee044ac803b23386daba65427a20449a0f1fdd7b7c029821c11ffc419f14a836",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/search-fold.ts",
+    "expected": "1332350308d551f1698ba2fb6bd69a94f49d9d1c7ad8deb5a3ef1762c4844514",
+    "actual": "1332350308d551f1698ba2fb6bd69a94f49d9d1c7ad8deb5a3ef1762c4844514",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/stock.ts",
+    "expected": "644b250a77c5c664cf876fdafebaa9e1b7d30e401347f3ba1cf5c90a99d006ad",
+    "actual": "644b250a77c5c664cf876fdafebaa9e1b7d30e401347f3ba1cf5c90a99d006ad",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/system.ts",
+    "expected": "ae0132c876d83427d185ac29fd052d9a4d680657e287b921e6bf37eceab7c8fe",
+    "actual": "ae0132c876d83427d185ac29fd052d9a4d680657e287b921e6bf37eceab7c8fe",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/table-limits.ts",
+    "expected": "fb3bb395d08d931b537b1ea8851b46998721f1242c8339afb9a5530ce6640903",
+    "actual": "fb3bb395d08d931b537b1ea8851b46998721f1242c8339afb9a5530ce6640903",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/table.ts",
+    "expected": "0417e7e9a4e550fcb9f0eda646d1690d3296196ae0a45b26c626648c840c49ea",
+    "actual": "0417e7e9a4e550fcb9f0eda646d1690d3296196ae0a45b26c626648c840c49ea",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/text-fit.ts",
+    "expected": "68c7a40706caa47cc9b15757a5f8a1f018940f71f734e2b572d120e9b25c57cb",
+    "actual": "68c7a40706caa47cc9b15757a5f8a1f018940f71f734e2b572d120e9b25c57cb",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/trade-mapping.ts",
+    "expected": "9513d51b963a1faf701baa350d5f59fe3facfd324276f92799f9fe378fe29af1",
+    "actual": "9513d51b963a1faf701baa350d5f59fe3facfd324276f92799f9fe378fe29af1",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/trade-variants.ts",
+    "expected": "4d2018cbc6a0a33998f24722d0a402fc7348de406c88b6770c47eb39bb51189d",
+    "actual": "4d2018cbc6a0a33998f24722d0a402fc7348de406c88b6770c47eb39bb51189d",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/trading.ts",
+    "expected": "1d501dd86505c563e3440864754e6b5cdd25084906ebb398ca179e7bffb22b69",
+    "actual": "1d501dd86505c563e3440864754e6b5cdd25084906ebb398ca179e7bffb22b69",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/transfer-dialogs.ts",
+    "expected": "34e9f5d29dfd7df2c93a48f63dcb049ee8dcc82103453a46f44a2a4f4c7527ba",
+    "actual": "34e9f5d29dfd7df2c93a48f63dcb049ee8dcc82103453a46f44a2a4f4c7527ba",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/transfer.ts",
+    "expected": "98c0aa1b9dcaf597139e0c6859dfa09104c844c99d2f7fc0971ffd5cb5b2e4fa",
+    "actual": "98c0aa1b9dcaf597139e0c6859dfa09104c844c99d2f7fc0971ffd5cb5b2e4fa",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/workflow-dialogs.ts",
+    "expected": "6f92bfcadd9fa5fcf75039a149fea8a4c7ac1b60374e8d3c6f743d4dec3823bc",
+    "actual": "6f92bfcadd9fa5fcf75039a149fea8a4c7ac1b60374e8d3c6f743d4dec3823bc",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/workflow-trade-text.ts",
+    "expected": "41a51a649c83dea2f1d9c47d4e99bcba80164cad01c24820bee51fe94cc23598",
+    "actual": "41a51a649c83dea2f1d9c47d4e99bcba80164cad01c24820bee51fe94cc23598",
+    "status": "SAME"
+  },
+  {
+    "path": "src/shared/workflow.ts",
+    "expected": "b98dddaa1decef4e17d6cae69512e2e86589d60ecd410d7494a1cd6111065dc3",
+    "actual": "b98dddaa1decef4e17d6cae69512e2e86589d60ecd410d7494a1cd6111065dc3",
+    "status": "SAME"
+  },
+  {
+    "path": "test/analysis.test.ts",
+    "expected": "2a3f4d5e553385b87e901bdc39dc65b077b57c51039d34b0d68b8bb6a983b838",
+    "actual": "2a3f4d5e553385b87e901bdc39dc65b077b57c51039d34b0d68b8bb6a983b838",
+    "status": "SAME"
+  },
+  {
+    "path": "test/assistant-parser.test.ts",
+    "expected": "c2428f7b05fa4ee19f5d682cce751b9522a62dba62a3a6df4aa4972236689fce",
+    "actual": "c2428f7b05fa4ee19f5d682cce751b9522a62dba62a3a6df4aa4972236689fce",
+    "status": "SAME"
+  },
+  {
+    "path": "test/assistant.test.ts",
+    "expected": "acc0e4c1097001affce9a9223c4b23eb407fa5d287850b9c1c15bdd9766faee2",
+    "actual": "acc0e4c1097001affce9a9223c4b23eb407fa5d287850b9c1c15bdd9766faee2",
+    "status": "SAME"
+  },
+  {
+    "path": "test/audit-20261016.test.ts",
+    "expected": "cede15e58c6d0d505134d7fbffc406190024727c0b41d5f6b621bf1e154b819d",
+    "actual": "cede15e58c6d0d505134d7fbffc406190024727c0b41d5f6b621bf1e154b819d",
+    "status": "SAME"
+  },
+  {
+    "path": "test/audit-independent.test.ts",
+    "expected": "eac7ada4537947e683eeefc687d6ee0b33d3dfc8488bd41f806f9ce7bc072538",
+    "actual": "eac7ada4537947e683eeefc687d6ee0b33d3dfc8488bd41f806f9ce7bc072538",
+    "status": "SAME"
+  },
+  {
+    "path": "test/audit-session.test.ts",
+    "expected": "cfe6d344c669ede8e43c757c81f524b98a8bd48dab685dc07d489e1ee3655853",
+    "actual": "cfe6d344c669ede8e43c757c81f524b98a8bd48dab685dc07d489e1ee3655853",
+    "status": "SAME"
+  },
+  {
+    "path": "test/audit.test.ts",
+    "expected": "bd09e0191c1f802551582aac9850edbb899b17664f137496d3ff90113649339b",
+    "actual": "bd09e0191c1f802551582aac9850edbb899b17664f137496d3ff90113649339b",
+    "status": "SAME"
+  },
+  {
+    "path": "test/background-disable.test.ts",
+    "expected": "00b2805065c0fd2a970ac8cb825001cfc328cec9d706e00c9bb2fb29a5699cfb",
+    "actual": "00b2805065c0fd2a970ac8cb825001cfc328cec9d706e00c9bb2fb29a5699cfb",
+    "status": "SAME"
+  },
+  {
+    "path": "test/background.test.ts",
+    "expected": "d3d3be3197b93aa1c6ff102428787caf9d71d16d3f461e9d1712ed9f7825d037",
+    "actual": "d3d3be3197b93aa1c6ff102428787caf9d71d16d3f461e9d1712ed9f7825d037",
+    "status": "SAME"
+  },
+  {
+    "path": "test/backup-atomic.test.ts",
+    "expected": "1d83d0c30e9b56ff585e09d465835ba0bd4a47569602e8aa35d0bb3526866c18",
+    "actual": "1d83d0c30e9b56ff585e09d465835ba0bd4a47569602e8aa35d0bb3526866c18",
+    "status": "SAME"
+  },
+  {
+    "path": "test/backup-retention.test.ts",
+    "expected": "9b869e63f7dcc2a2ff68d0099c78c1f7d4be86f7457a5da2cdfa66ecb39b6c52",
+    "actual": "9b869e63f7dcc2a2ff68d0099c78c1f7d4be86f7457a5da2cdfa66ecb39b6c52",
+    "status": "SAME"
+  },
+  {
+    "path": "test/barcode.test.ts",
+    "expected": "89665337a709111f767d2bf740ac6135cfbed005cc03ecb1029e754010be88dc",
+    "actual": "89665337a709111f767d2bf740ac6135cfbed005cc03ecb1029e754010be88dc",
+    "status": "SAME"
+  },
+  {
+    "path": "test/chartmath.test.ts",
+    "expected": "28441ee695eed478ad1a5dd6d079e85fc8d20fd4e898be9ed6f78a1c3a267cfc",
+    "actual": "28441ee695eed478ad1a5dd6d079e85fc8d20fd4e898be9ed6f78a1c3a267cfc",
+    "status": "SAME"
+  },
+  {
+    "path": "test/connections-write-options.test.ts",
+    "expected": "fd6024f72743ec8208fb7c716245c9b2de0d3bf1affbeb713b1291b9b7a25381",
+    "actual": "fd6024f72743ec8208fb7c716245c9b2de0d3bf1affbeb713b1291b9b7a25381",
+    "status": "SAME"
+  },
+  {
+    "path": "test/connections.test.ts",
+    "expected": "f040454b3b24d1f354b6123b1070c905b059ea9ab2afc6380f5885c1dd50e6b7",
+    "actual": "f040454b3b24d1f354b6123b1070c905b059ea9ab2afc6380f5885c1dd50e6b7",
+    "status": "SAME"
+  },
+  {
+    "path": "test/csv-decimal.test.ts",
+    "expected": "f0d4d184df1655e8c6d557618f9da87359a97a7fcf7656eda7b451408b08ee02",
+    "actual": "f0d4d184df1655e8c6d557618f9da87359a97a7fcf7656eda7b451408b08ee02",
+    "status": "SAME"
+  },
+  {
+    "path": "test/csv-roundtrip.test.ts",
+    "expected": "355fb807c03b56a48f84c17e21025457ce19880ee1b349a76b15e932f382411c",
+    "actual": "355fb807c03b56a48f84c17e21025457ce19880ee1b349a76b15e932f382411c",
+    "status": "SAME"
+  },
+  {
+    "path": "test/document-row-cut.test.ts",
+    "expected": "13d006fec6bdc3bff3adf0c7d1761a117beb72286bdfe8d87cb905a11ccdd8a1",
+    "actual": "13d006fec6bdc3bff3adf0c7d1761a117beb72286bdfe8d87cb905a11ccdd8a1",
+    "status": "SAME"
+  },
+  {
+    "path": "test/documents.test.ts",
+    "expected": "1b3159eba83def429ad4295a33c5d8dafa2ea54d285dba232fd91c31f51b1be7",
+    "actual": "1b3159eba83def429ad4295a33c5d8dafa2ea54d285dba232fd91c31f51b1be7",
+    "status": "SAME"
+  },
+  {
+    "path": "test/error-i18n.test.ts",
+    "expected": "2a67821d4a75b0412b654498017d5d4605349bfcd9f133876e5e71da5d0a1366",
+    "actual": "2a67821d4a75b0412b654498017d5d4605349bfcd9f133876e5e71da5d0a1366",
+    "status": "SAME"
+  },
+  {
+    "path": "test/errors.test.ts",
+    "expected": "60b2a91cc78f7e9ed085bfb8c6cd21d3e9650ea13109fa5e579d222dcce75fb8",
+    "actual": "60b2a91cc78f7e9ed085bfb8c6cd21d3e9650ea13109fa5e579d222dcce75fb8",
+    "status": "SAME"
+  },
+  {
+    "path": "test/excel-audit-regressions.test.ts",
+    "expected": "988ccd0aafaa834ac21515aed9a9c186734b48358dc40f0f5a27ebabffb2d79d",
+    "actual": "988ccd0aafaa834ac21515aed9a9c186734b48358dc40f0f5a27ebabffb2d79d",
+    "status": "SAME"
+  },
+  {
+    "path": "test/excel-commercial.test.ts",
+    "expected": "7ee619ad5ce8b102e8c10647bf37a8ca5a202ddc096a96c5bedfeac98e16fed2",
+    "actual": "7ee619ad5ce8b102e8c10647bf37a8ca5a202ddc096a96c5bedfeac98e16fed2",
+    "status": "SAME"
+  },
+  {
+    "path": "test/excel-compatibility.test.ts",
+    "expected": "9e79dd42f4882743135dedeee43b8574028ec2da8ebe11d9997e1233374f9fef",
+    "actual": "9e79dd42f4882743135dedeee43b8574028ec2da8ebe11d9997e1233374f9fef",
+    "status": "SAME"
+  },
+  {
+    "path": "test/excel-dates-roundtrip.test.ts",
+    "expected": "c0be5299119d3a36a1456407f9b2b2495b54d7fe10a61f7d02a87f706e2b1879",
+    "actual": "c0be5299119d3a36a1456407f9b2b2495b54d7fe10a61f7d02a87f706e2b1879",
+    "status": "SAME"
+  },
+  {
+    "path": "test/excel-dates.test.ts",
+    "expected": "2ce9a87945b02cdd8e8a1492b12a4ecbe61873d8204fc4df2040f69f5895f714",
+    "actual": "2ce9a87945b02cdd8e8a1492b12a4ecbe61873d8204fc4df2040f69f5895f714",
+    "status": "SAME"
+  },
+  {
+    "path": "test/excel-enhancements.test.ts",
+    "expected": "9284536c7e23053db41fffbcf4a48fd5ea273e28a13f92e5bba03b6c1784e344",
+    "actual": "9284536c7e23053db41fffbcf4a48fd5ea273e28a13f92e5bba03b6c1784e344",
+    "status": "SAME"
+  },
+  {
+    "path": "test/excel.test.ts",
+    "expected": "dc29f0d1bbc8751b2ffc15934d344c7976c5acc1c7febc5a45dd07a6ef09c396",
+    "actual": "dc29f0d1bbc8751b2ffc15934d344c7976c5acc1c7febc5a45dd07a6ef09c396",
+    "status": "SAME"
+  },
+  {
+    "path": "test/extended.test.ts",
+    "expected": "f2220296fcefa4ebaf5b8d98c134482fe3507f771feee2e992c17b8d9379ea69",
+    "actual": "f2220296fcefa4ebaf5b8d98c134482fe3507f771feee2e992c17b8d9379ea69",
+    "status": "SAME"
+  },
+  {
+    "path": "test/file-errors.test.ts",
+    "expected": "7d669841672c053317ac38a943b1083b24c3530c7ed3b382ebec43bcc1adf87a",
+    "actual": "7d669841672c053317ac38a943b1083b24c3530c7ed3b382ebec43bcc1adf87a",
+    "status": "SAME"
+  },
+  {
+    "path": "test/fixtures/v1-demo.json",
+    "expected": "12496fa315115976b3027f6f8d5e3fa299664a9f5f30558824bda56f80429600",
+    "actual": "12496fa315115976b3027f6f8d5e3fa299664a9f5f30558824bda56f80429600",
+    "status": "SAME"
+  },
+  {
+    "path": "test/fixtures/v1-demo.sqlite",
+    "expected": "188f04dbc77924c969b55954a0934e8848ce35318b130ead04e2684138cfa351",
+    "actual": "188f04dbc77924c969b55954a0934e8848ce35318b130ead04e2684138cfa351",
+    "status": "SAME"
+  },
+  {
+    "path": "test/format-date.test.ts",
+    "expected": "66d8a395882e284e26914c76a6b32bc8bfefa6e8eb1b75b4ea2f33919916fdeb",
+    "actual": "66d8a395882e284e26914c76a6b32bc8bfefa6e8eb1b75b4ea2f33919916fdeb",
+    "status": "SAME"
+  },
+  {
+    "path": "test/formula-checker.test.ts",
+    "expected": "24cafe201b6ab87d22127d3c0153d258049c46f009ef618ad2e13e241830359e",
+    "actual": "24cafe201b6ab87d22127d3c0153d258049c46f009ef618ad2e13e241830359e",
+    "status": "SAME"
+  },
+  {
+    "path": "test/formula-not-verified.test.ts",
+    "expected": "87b43e9ca17749393e36c59b2e064a64871cb76cbc73e02a16d50749eb54da0f",
+    "actual": "87b43e9ca17749393e36c59b2e064a64871cb76cbc73e02a16d50749eb54da0f",
+    "status": "SAME"
+  },
+  {
+    "path": "test/graph-sync.test.ts",
+    "expected": "451e8c98f957b7297dc04ffbae31f24e28a991b68aab586bdce5c710309d52d8",
+    "actual": "451e8c98f957b7297dc04ffbae31f24e28a991b68aab586bdce5c710309d52d8",
+    "status": "SAME"
+  },
+  {
+    "path": "test/helpers/csv-oracle.ts",
+    "expected": "2ee63364f822d326748a027208365e264d1dd3e048889e0a8b9aeae8008de73d",
+    "actual": "2ee63364f822d326748a027208365e264d1dd3e048889e0a8b9aeae8008de73d",
+    "status": "SAME"
+  },
+  {
+    "path": "test/helpers/dialog-stub.cjs",
+    "expected": "dd450b8e27b3f6e6e472dc7384c4580b7bb78e8f99f4e2ddecb823c06ffc0e3d",
+    "actual": "dd450b8e27b3f6e6e472dc7384c4580b7bb78e8f99f4e2ddecb823c06ffc0e3d",
+    "status": "SAME"
+  },
+  {
+    "path": "test/helpers/rule-oracle.ts",
+    "expected": "01c06adfe6f76f5a1c80d24ad5b39287331628748aa7683aea9224966a7fdee1",
+    "actual": "01c06adfe6f76f5a1c80d24ad5b39287331628748aa7683aea9224966a7fdee1",
+    "status": "SAME"
+  },
+  {
+    "path": "test/integrations-model.test.ts",
+    "expected": "6c86304c43f8f324dfb8ed432c5daa41aabc277053afe5ecb0863abd6a8decf1",
+    "actual": "6c86304c43f8f324dfb8ed432c5daa41aabc277053afe5ecb0863abd6a8decf1",
+    "status": "SAME"
+  },
+  {
+    "path": "test/integrations.test.ts",
+    "expected": "4e4dd85c771857f5070be68467690b35e156bddf649918122c81522d0f62c064",
+    "actual": "4e4dd85c771857f5070be68467690b35e156bddf649918122c81522d0f62c064",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ipc-error.test.ts",
+    "expected": "79494f6949ea917a393074378c188842ef667dd6e72c3e62af03167deaefab6a",
+    "actual": "79494f6949ea917a393074378c188842ef667dd6e72c3e62af03167deaefab6a",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ledger.test.ts",
+    "expected": "a445d0bbcc0de1542ed5ab67c181d05e85130ab0fc0924ceaaf659c757e9a3e2",
+    "actual": "a445d0bbcc0de1542ed5ab67c181d05e85130ab0fc0924ceaaf659c757e9a3e2",
+    "status": "SAME"
+  },
+  {
+    "path": "test/list-limits-journals.test.ts",
+    "expected": "1742b86b368155c911a66aa930d8d817adc08f96e618a2801a7143b051b5c243",
+    "actual": "1742b86b368155c911a66aa930d8d817adc08f96e618a2801a7143b051b5c243",
+    "status": "SAME"
+  },
+  {
+    "path": "test/list-limits.test.ts",
+    "expected": "392d360908e6196885284948f610f9291eea90c90664c8045dec53fd055d3a4e",
+    "actual": "392d360908e6196885284948f610f9291eea90c90664c8045dec53fd055d3a4e",
+    "status": "SAME"
+  },
+  {
+    "path": "test/local-registry.test.ts",
+    "expected": "d0f8ae7ded3790381cc5a6804a57b42b172782af3f311704c69dfacf26d7bbd0",
+    "actual": "d0f8ae7ded3790381cc5a6804a57b42b172782af3f311704c69dfacf26d7bbd0",
+    "status": "SAME"
+  },
+  {
+    "path": "test/locales.test.ts",
+    "expected": "be4a6083978f30f286580b97faf545577ad15599610196433ca2258bcd0f4b4b",
+    "actual": "be4a6083978f30f286580b97faf545577ad15599610196433ca2258bcd0f4b4b",
+    "status": "SAME"
+  },
+  {
+    "path": "test/lots-integrity.test.ts",
+    "expected": "0019460d6600930f3fcaeff1f3a00caf14c24ad957989d3058c02247662d5dc9",
+    "actual": "0019460d6600930f3fcaeff1f3a00caf14c24ad957989d3058c02247662d5dc9",
+    "status": "SAME"
+  },
+  {
+    "path": "test/lots-search.test.ts",
+    "expected": "62e949269b9a0d3543f16caad66d49931ac703af5887621bd881da5512bbe6e2",
+    "actual": "62e949269b9a0d3543f16caad66d49931ac703af5887621bd881da5512bbe6e2",
+    "status": "SAME"
+  },
+  {
+    "path": "test/lots.test.ts",
+    "expected": "e16421d884ae7250e004729cca3598601333ed1b030cd4b09163e5f97fafca02",
+    "actual": "e16421d884ae7250e004729cca3598601333ed1b030cd4b09163e5f97fafca02",
+    "status": "SAME"
+  },
+  {
+    "path": "test/markup.test.ts",
+    "expected": "8c0bd8c0d57047ba5015efd82083478d34adf8b23caa5f5787c3aeb069a1f7da",
+    "actual": "8c0bd8c0d57047ba5015efd82083478d34adf8b23caa5f5787c3aeb069a1f7da",
+    "status": "SAME"
+  },
+  {
+    "path": "test/metrics-cache.test.ts",
+    "expected": "dd99daddbb2c36d9d82a156d9bfb7ccb6125a19ca1e3bb10cbf3c5cd0dc73478",
+    "actual": "dd99daddbb2c36d9d82a156d9bfb7ccb6125a19ca1e3bb10cbf3c5cd0dc73478",
+    "status": "SAME"
+  },
+  {
+    "path": "test/metrics-top-categories.test.ts",
+    "expected": "365e8a090d32be02c27dc4aff9c7afcdd8bbbc7db535f17b434fae76f93e53d5",
+    "actual": "365e8a090d32be02c27dc4aff9c7afcdd8bbbc7db535f17b434fae76f93e53d5",
+    "status": "SAME"
+  },
+  {
+    "path": "test/migrations.test.ts",
+    "expected": "2d30aec8a27636ac480d5a9d4f4abaa07691e80c63b09a180bd7c3f3f208e7a3",
+    "actual": "2d30aec8a27636ac480d5a9d4f4abaa07691e80c63b09a180bd7c3f3f208e7a3",
+    "status": "SAME"
+  },
+  {
+    "path": "test/number-loose.test.ts",
+    "expected": "a1cb4b74de36e3af59d6e9bc120bfc21081bfd1f43ec80d56d0e22bdc2826c0d",
+    "actual": "a1cb4b74de36e3af59d6e9bc120bfc21081bfd1f43ec80d56d0e22bdc2826c0d",
+    "status": "SAME"
+  },
+  {
+    "path": "test/onedrive-size-limits.test.ts",
+    "expected": "6dbf1c32ab39de1be413cc5d69ec706bb0e2368912165d029e448904f2111d93",
+    "actual": "6dbf1c32ab39de1be413cc5d69ec706bb0e2368912165d029e448904f2111d93",
+    "status": "SAME"
+  },
+  {
+    "path": "test/perf-equivalence.test.ts",
+    "expected": "e147f30dff66e7273b4b4eb116005d571ce87c1fa946e61d6aa0575922f47227",
+    "actual": "e147f30dff66e7273b4b4eb116005d571ce87c1fa946e61d6aa0575922f47227",
+    "status": "SAME"
+  },
+  {
+    "path": "test/permissions.test.ts",
+    "expected": "9c448cb914945e58485a63f74a2a69da6384125c8d845e6a4d9160f570ca4e15",
+    "actual": "9c448cb914945e58485a63f74a2a69da6384125c8d845e6a4d9160f570ca4e15",
+    "status": "SAME"
+  },
+  {
+    "path": "test/price-parse.test.ts",
+    "expected": "eaf34fdd655d8ac1edcbc9520c55a74aa2d79444f6b4b2800d292208af8c0bd1",
+    "actual": "eaf34fdd655d8ac1edcbc9520c55a74aa2d79444f6b4b2800d292208af8c0bd1",
+    "status": "SAME"
+  },
+  {
+    "path": "test/pricelist.test.ts",
+    "expected": "2e420dacefae5c8cddd36564687ba43cb09ae93779a33e236f2438626a5f9640",
+    "actual": "2e420dacefae5c8cddd36564687ba43cb09ae93779a33e236f2438626a5f9640",
+    "status": "SAME"
+  },
+  {
+    "path": "test/purchasing.test.ts",
+    "expected": "26640946910405db119a704d4a49bcd24ad212684afa132a3ed84c46e78420d4",
+    "actual": "26640946910405db119a704d4a49bcd24ad212684afa132a3ed84c46e78420d4",
+    "status": "SAME"
+  },
+  {
+    "path": "test/read-errors.test.ts",
+    "expected": "f9f5a96ea3bae948d29d8557099473e011aa3d6155eb3b159a53e9c25640dc0a",
+    "actual": "f9f5a96ea3bae948d29d8557099473e011aa3d6155eb3b159a53e9c25640dc0a",
+    "status": "SAME"
+  },
+  {
+    "path": "test/remediation.test.ts",
+    "expected": "447a711a845dce174bae41dd5375c6922c7e4a81ec13cd33be01db8f9dbc0cb1",
+    "actual": "447a711a845dce174bae41dd5375c6922c7e4a81ec13cd33be01db8f9dbc0cb1",
+    "status": "SAME"
+  },
+  {
+    "path": "test/reorder-properties.test.ts",
+    "expected": "394f20bdfe3374e75cd78484f38d827ee8f4a52be18c3ef0abe621d5147f49df",
+    "actual": "394f20bdfe3374e75cd78484f38d827ee8f4a52be18c3ef0abe621d5147f49df",
+    "status": "SAME"
+  },
+  {
+    "path": "test/reorder.test.ts",
+    "expected": "29411e5ec7cc2254075d86447e4ea96827920f934b6c3f5c56a83f6c509c1dfe",
+    "actual": "29411e5ec7cc2254075d86447e4ea96827920f934b6c3f5c56a83f6c509c1dfe",
+    "status": "SAME"
+  },
+  {
+    "path": "test/report-local-time.test.ts",
+    "expected": "817c622dc15c8e4b51c14daea89acd3731816aeb03ce6ac834f5ddab09ff22ea",
+    "actual": "817c622dc15c8e4b51c14daea89acd3731816aeb03ce6ac834f5ddab09ff22ea",
+    "status": "SAME"
+  },
+  {
+    "path": "test/reportbuilder.test.ts",
+    "expected": "24a3db2ee152701b2035d8c884dad138b673c337249ff5746970b329a445d635",
+    "actual": "24a3db2ee152701b2035d8c884dad138b673c337249ff5746970b329a445d635",
+    "status": "SAME"
+  },
+  {
+    "path": "test/safe-regex.test.ts",
+    "expected": "3844a49d38f314c4cf374149d204d1fa54978a3225a40e09cd348bcd2c156719",
+    "actual": "3844a49d38f314c4cf374149d204d1fa54978a3225a40e09cd348bcd2c156719",
+    "status": "SAME"
+  },
+  {
+    "path": "test/search-fold-edges.test.ts",
+    "expected": "990e21cc40ba7c9de3c838a83f98adf61b228af22db9aeeefd39e4963311edf6",
+    "actual": "990e21cc40ba7c9de3c838a83f98adf61b228af22db9aeeefd39e4963311edf6",
+    "status": "SAME"
+  },
+  {
+    "path": "test/search-fold.test.ts",
+    "expected": "779fe39861e5201d28998523dde77b545e72a1fd310f5cb5f96e7e8d720ed768",
+    "actual": "779fe39861e5201d28998523dde77b545e72a1fd310f5cb5f96e7e8d720ed768",
+    "status": "SAME"
+  },
+  {
+    "path": "test/search-single-source.test.ts",
+    "expected": "1e500e9d0eed4482b3ef64a8488c728241e65a4c826691b6fecb27ddd6ce07ec",
+    "actual": "1e500e9d0eed4482b3ef64a8488c728241e65a4c826691b6fecb27ddd6ce07ec",
+    "status": "SAME"
+  },
+  {
+    "path": "test/signing.test.ts",
+    "expected": "6ceaab8adcd87a87553d56428e4a98d756ce907a3e38e14a5a86e21da75d83c3",
+    "actual": "6ceaab8adcd87a87553d56428e4a98d756ce907a3e38e14a5a86e21da75d83c3",
+    "status": "SAME"
+  },
+  {
+    "path": "test/snapshot-lists.test.ts",
+    "expected": "a2d52221537679e0352839d6eaf461b02de0954c22340363bc0aa830be0fe9dd",
+    "actual": "a2d52221537679e0352839d6eaf461b02de0954c22340363bc0aa830be0fe9dd",
+    "status": "SAME"
+  },
+  {
+    "path": "test/stale-temps.test.ts",
+    "expected": "49229605fda0a3dd8b7226647ad87edb7aaa8a78e09adb4ecce5b018fe89226e",
+    "actual": "49229605fda0a3dd8b7226647ad87edb7aaa8a78e09adb4ecce5b018fe89226e",
+    "status": "SAME"
+  },
+  {
+    "path": "test/statement-cache.test.ts",
+    "expected": "ce93d9b6f40e6dac1b8acda9ec939a774940b5ac84ad150ee88beb9597500bbf",
+    "actual": "ce93d9b6f40e6dac1b8acda9ec939a774940b5ac84ad150ee88beb9597500bbf",
+    "status": "SAME"
+  },
+  {
+    "path": "test/stock.test.ts",
+    "expected": "a21e7892d6987a8ddbd9496e0c55584ac8d5126eca4587f8a10c608c939497ac",
+    "actual": "a21e7892d6987a8ddbd9496e0c55584ac8d5126eca4587f8a10c608c939497ac",
+    "status": "SAME"
+  },
+  {
+    "path": "test/sync-result.test.ts",
+    "expected": "136d589736b177e73bb6c6bb23c207ac44bbd065169e0bcb973630d8b5758f68",
+    "actual": "136d589736b177e73bb6c6bb23c207ac44bbd065169e0bcb973630d8b5758f68",
+    "status": "SAME"
+  },
+  {
+    "path": "test/table-aliases.test.ts",
+    "expected": "eb3e3a0f8c20156e4fe611965fd3858b8f9fb7c7b1029dff2bb4176222f6e4b2",
+    "actual": "eb3e3a0f8c20156e4fe611965fd3858b8f9fb7c7b1029dff2bb4176222f6e4b2",
+    "status": "SAME"
+  },
+  {
+    "path": "test/table-clean.test.ts",
+    "expected": "9ac60111daef7deba9ae9eafe31def67ecae1b9aa0a4c817ab1cd14605ee531c",
+    "actual": "9ac60111daef7deba9ae9eafe31def67ecae1b9aa0a4c817ab1cd14605ee531c",
+    "status": "SAME"
+  },
+  {
+    "path": "test/table-csv.test.ts",
+    "expected": "bfdc7620757c923510ff91cf38ade88ac8ecfaace98f9de2c5a969ff7beedd3b",
+    "actual": "bfdc7620757c923510ff91cf38ade88ac8ecfaace98f9de2c5a969ff7beedd3b",
+    "status": "SAME"
+  },
+  {
+    "path": "test/table-engine.test.ts",
+    "expected": "58d0f1527dbe883fe06cd934e85324cc0a68a00664e0f5c3ad04985f18791f5a",
+    "actual": "58d0f1527dbe883fe06cd934e85324cc0a68a00664e0f5c3ad04985f18791f5a",
+    "status": "SAME"
+  },
+  {
+    "path": "test/table-expr.test.ts",
+    "expected": "e616982c641a4ddc3418872e6b21e3c17965d761b35ed15eebd5830dc0d11b6a",
+    "actual": "e616982c641a4ddc3418872e6b21e3c17965d761b35ed15eebd5830dc0d11b6a",
+    "status": "SAME"
+  },
+  {
+    "path": "test/table-formats.test.ts",
+    "expected": "537730122459f23c7a349dabde1eb3837030f697b1f182973af8fa221e3a4c7c",
+    "actual": "537730122459f23c7a349dabde1eb3837030f697b1f182973af8fa221e3a4c7c",
+    "status": "SAME"
+  },
+  {
+    "path": "test/table-matching.test.ts",
+    "expected": "ab601da2ba3e0e40fd7ff1d8b8e641dcda098fc3f175315027b1df17a9636b5d",
+    "actual": "ab601da2ba3e0e40fd7ff1d8b8e641dcda098fc3f175315027b1df17a9636b5d",
+    "status": "SAME"
+  },
+  {
+    "path": "test/table-paths.test.ts",
+    "expected": "ce1574425b7e75f033472e7c0a4846bd34755788d954e14002a57f0960603b9a",
+    "actual": "ce1574425b7e75f033472e7c0a4846bd34755788d954e14002a57f0960603b9a",
+    "status": "SAME"
+  },
+  {
+    "path": "test/table-rules.test.ts",
+    "expected": "03fbb4d4df13fc8968a5361f9ece583ac2924831f627deb9d41ec7e3af13af3c",
+    "actual": "03fbb4d4df13fc8968a5361f9ece583ac2924831f627deb9d41ec7e3af13af3c",
+    "status": "SAME"
+  },
+  {
+    "path": "test/table-tools.test.ts",
+    "expected": "13beb858eedbba60a7d49ac603a2600634a3275f823393cee13446513fb826ed",
+    "actual": "13beb858eedbba60a7d49ac603a2600634a3275f823393cee13446513fb826ed",
+    "status": "SAME"
+  },
+  {
+    "path": "test/table-transfer.test.ts",
+    "expected": "67872130bb7a0c3220612553a72001ed0c12b82e37a2f857c0693db099b23a32",
+    "actual": "67872130bb7a0c3220612553a72001ed0c12b82e37a2f857c0693db099b23a32",
+    "status": "SAME"
+  },
+  {
+    "path": "test/telegram-commands.test.ts",
+    "expected": "c7274568fd8d80bf37e24840147ae460d675d2d6f511a524141241071c7b89d8",
+    "actual": "c7274568fd8d80bf37e24840147ae460d675d2d6f511a524141241071c7b89d8",
+    "status": "SAME"
+  },
+  {
+    "path": "test/telegram-text-limit.test.ts",
+    "expected": "8cdec20145e756453b7f85cb945aa3e7a396290224448083c988c5421ba19133",
+    "actual": "8cdec20145e756453b7f85cb945aa3e7a396290224448083c988c5421ba19133",
+    "status": "SAME"
+  },
+  {
+    "path": "test/text-fit.test.ts",
+    "expected": "af200e420b2f597a20953ef2f5bbd42131b401ba350bcde10859e277ca54dfb4",
+    "actual": "af200e420b2f597a20953ef2f5bbd42131b401ba350bcde10859e277ca54dfb4",
+    "status": "SAME"
+  },
+  {
+    "path": "test/text-order-edges.test.ts",
+    "expected": "a5959841d303bc507fbb09fe62e5afdab5ff4019e299261d16f6d1e566412967",
+    "actual": "a5959841d303bc507fbb09fe62e5afdab5ff4019e299261d16f6d1e566412967",
+    "status": "SAME"
+  },
+  {
+    "path": "test/text-order.test.ts",
+    "expected": "9f72ce5ae59a10490cb685e0bbdc40ffecf15bf603caa620154787e6a49c7b49",
+    "actual": "9f72ce5ae59a10490cb685e0bbdc40ffecf15bf603caa620154787e6a49c7b49",
+    "status": "SAME"
+  },
+  {
+    "path": "test/trade-autosave.test.ts",
+    "expected": "648469856c5ec4fc8b575c108c3e4602d8cfcd01eed8bc7286aea00ebc0e48d2",
+    "actual": "648469856c5ec4fc8b575c108c3e4602d8cfcd01eed8bc7286aea00ebc0e48d2",
+    "status": "SAME"
+  },
+  {
+    "path": "test/trade-lifecycle.test.ts",
+    "expected": "eb5808795c313470031b39537ca1b1ee9bf8f7ff15db9533e7da1902edbed7a1",
+    "actual": "eb5808795c313470031b39537ca1b1ee9bf8f7ff15db9533e7da1902edbed7a1",
+    "status": "SAME"
+  },
+  {
+    "path": "test/trade-procurement.test.ts",
+    "expected": "6cf77d1a020db133640e25904f00c75c09f75c007cb30868677baea87683470b",
+    "actual": "6cf77d1a020db133640e25904f00c75c09f75c007cb30868677baea87683470b",
+    "status": "SAME"
+  },
+  {
+    "path": "test/trade-recovery.test.ts",
+    "expected": "4165bb8e88de2f759ea83858b8a8a880c31f156caebabbe57b4cd14c415676c8",
+    "actual": "4165bb8e88de2f759ea83858b8a8a880c31f156caebabbe57b4cd14c415676c8",
+    "status": "SAME"
+  },
+  {
+    "path": "test/trade-session.test.ts",
+    "expected": "cbbced1933082ec8faecb3c411a25b331434203e34dcb218b1c7a39f78c8e454",
+    "actual": "cbbced1933082ec8faecb3c411a25b331434203e34dcb218b1c7a39f78c8e454",
+    "status": "SAME"
+  },
+  {
+    "path": "test/trading-csv-export.test.ts",
+    "expected": "e368d0861725840f7c32a6d8631b66289fb07f01e64bd490fa9de8fa5d20e60e",
+    "actual": "e368d0861725840f7c32a6d8631b66289fb07f01e64bd490fa9de8fa5d20e60e",
+    "status": "SAME"
+  },
+  {
+    "path": "test/trading-exclude-export.test.ts",
+    "expected": "3684262997b71cb11e27adae17eb7e15b6a2bf8c29aa428cf3953eb2b74d520b",
+    "actual": "3684262997b71cb11e27adae17eb7e15b6a2bf8c29aa428cf3953eb2b74d520b",
+    "status": "SAME"
+  },
+  {
+    "path": "test/trading-filters.test.ts",
+    "expected": "51d37eb82dbaf62a8a77c1947092b659b8a8f129d3bbf8ad8739b358c55029e1",
+    "actual": "51d37eb82dbaf62a8a77c1947092b659b8a8f129d3bbf8ad8739b358c55029e1",
+    "status": "SAME"
+  },
+  {
+    "path": "test/trading-templates.test.ts",
+    "expected": "a9b2f589e46cb6f1a57500797b986fd5cb4f7e75f6c66c1bd409c489e45be982",
+    "actual": "a9b2f589e46cb6f1a57500797b986fd5cb4f7e75f6c66c1bd409c489e45be982",
+    "status": "SAME"
+  },
+  {
+    "path": "test/trading.test.ts",
+    "expected": "ef417178e02c17839a3f5d6e095bcd033d94fdd9d9b1289c6080df2c4acb05c4",
+    "actual": "ef417178e02c17839a3f5d6e095bcd033d94fdd9d9b1289c6080df2c4acb05c4",
+    "status": "SAME"
+  },
+  {
+    "path": "test/transfer-conditions.test.ts",
+    "expected": "a11302e6edb66f36672a2d1ec88becb77f050de37f5f9a0151bdc0b2f7bcaf24",
+    "actual": "a11302e6edb66f36672a2d1ec88becb77f050de37f5f9a0151bdc0b2f7bcaf24",
+    "status": "SAME"
+  },
+  {
+    "path": "test/transfer-module.test.ts",
+    "expected": "4c07410216c2590bceccb1b3ae79440907a04f74aca69299b848b29a09c682ba",
+    "actual": "4c07410216c2590bceccb1b3ae79440907a04f74aca69299b848b29a09c682ba",
+    "status": "SAME"
+  },
+  {
+    "path": "test/transfers-ledger.test.ts",
+    "expected": "f27e2ae568ae9f0f5a409113ad07350bae9658407f06b759e82e53bcf520d9ca",
+    "actual": "f27e2ae568ae9f0f5a409113ad07350bae9658407f06b759e82e53bcf520d9ca",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/a11y-axe.spec.ts",
+    "expected": "3341a4e958f7e49f59935a2c6e1fe0661e66b8ab5922d90f5e683eddd7ec022e",
+    "actual": "3341a4e958f7e49f59935a2c6e1fe0661e66b8ab5922d90f5e683eddd7ec022e",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/a11y-structure.spec.ts",
+    "expected": "c9b6b9fa5f6d4049cb1b290a7c882544aa73c1c822441788c8dfd8d71dba3e26",
+    "actual": "c9b6b9fa5f6d4049cb1b290a7c882544aa73c1c822441788c8dfd8d71dba3e26",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/analytics.spec.ts",
+    "expected": "92844a896eda7595d510f5d881bab4d1145bf6dda8b7fe7048a166e69716d7dc",
+    "actual": "92844a896eda7595d510f5d881bab4d1145bf6dda8b7fe7048a166e69716d7dc",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/app.spec.ts",
+    "expected": "a02323dbab02bdb8f969c2094ffb1ecd82925c916c2bcf9dbe545d286372780b",
+    "actual": "a02323dbab02bdb8f969c2094ffb1ecd82925c916c2bcf9dbe545d286372780b",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/assistant.spec.ts",
+    "expected": "b62b775019b45222d1fa6d728d6e0d17b85e7bd54c44120c9353ba083ed2a800",
+    "actual": "b62b775019b45222d1fa6d728d6e0d17b85e7bd54c44120c9353ba083ed2a800",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/audit-permissions.spec.ts",
+    "expected": "4f287ff163471b9d877526d5b96ce92e2e2b5c108a0f90ee1389aa6828429625",
+    "actual": "4f287ff163471b9d877526d5b96ce92e2e2b5c108a0f90ee1389aa6828429625",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/auth.spec.ts",
+    "expected": "c3ffd025c1cc1aaef3b28803ae03e82d2a1c16a70acbd8d23b7c60d58ff0639f",
+    "actual": "c3ffd025c1cc1aaef3b28803ae03e82d2a1c16a70acbd8d23b7c60d58ff0639f",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/automation.spec.ts",
+    "expected": "d2b8671edbe3c2bf62e0896a003cba30cfd69827cfbf85ab962774b5a9854321",
+    "actual": "d2b8671edbe3c2bf62e0896a003cba30cfd69827cfbf85ab962774b5a9854321",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/background.spec.ts",
+    "expected": "ca2a037d59d969aae97ad55ebab18d391031d61eabec3d733130f56bfe8e80ba",
+    "actual": "ca2a037d59d969aae97ad55ebab18d391031d61eabec3d733130f56bfe8e80ba",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/bigtable.spec.ts",
+    "expected": "37abfd34e675eb1f5897f7ed5fa991e07893173f5e93a390f470565d6d694638",
+    "actual": "37abfd34e675eb1f5897f7ed5fa991e07893173f5e93a390f470565d6d694638",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/connections.spec.ts",
+    "expected": "ebf5dffb39b670d8c195ff29d2de353f347f11c0e4061932866b3614374de30f",
+    "actual": "ebf5dffb39b670d8c195ff29d2de353f347f11c0e4061932866b3614374de30f",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/doc-screenshot.ts",
+    "expected": "d6cf16415451c066fd27d506102b0aef2dee3fa6997ba7b9d8b89afd0f052e26",
+    "actual": "d6cf16415451c066fd27d506102b0aef2dee3fa6997ba7b9d8b89afd0f052e26",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/documents.spec.ts",
+    "expected": "540690a6ce6746ea4a55b419c4ba5876f7ef64fe1fe13c17f0a34023589d1444",
+    "actual": "540690a6ce6746ea4a55b419c4ba5876f7ef64fe1fe13c17f0a34023589d1444",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/error-text.spec.ts",
+    "expected": "78e575a0f1f1b51155117965125982f79edc0c8a89286895b01abb7251518c9a",
+    "actual": "78e575a0f1f1b51155117965125982f79edc0c8a89286895b01abb7251518c9a",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/excel-audit-regressions.spec.ts",
+    "expected": "070311392888489a752d95e6f1994023006b4d961a0390a91a1baeeb23646662",
+    "actual": "070311392888489a752d95e6f1994023006b4d961a0390a91a1baeeb23646662",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/excel-formulas.spec.ts",
+    "expected": "8477984db211a39fc972831acb7098457b42bdc12c981199521544b45ba1f711",
+    "actual": "8477984db211a39fc972831acb7098457b42bdc12c981199521544b45ba1f711",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/integrations.spec.ts",
+    "expected": "5ec128ad1cb44608c62ecdd0a813a3d089ee127fa6e5879ec0a7d6bf7ffa03c4",
+    "actual": "5ec128ad1cb44608c62ecdd0a813a3d089ee127fa6e5879ec0a7d6bf7ffa03c4",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/legacy.spec.ts",
+    "expected": "016ee71eb8f1ad1c788607844d55bdccd8f2d2b495510e75ceec90e3c72e7264",
+    "actual": "016ee71eb8f1ad1c788607844d55bdccd8f2d2b495510e75ceec90e3c72e7264",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/list-limits.spec.ts",
+    "expected": "e94b8729412b72d819db58f3f67a731ecadb4317f16876b6aec92efca1ba9ac6",
+    "actual": "e94b8729412b72d819db58f3f67a731ecadb4317f16876b6aec92efca1ba9ac6",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/pdf.ts",
+    "expected": "d2531e807a07c95811b043e111a929845da09a4cd016455fb566d2742b4f1ac4",
+    "actual": "d2531e807a07c95811b043e111a929845da09a4cd016455fb566d2742b4f1ac4",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/pricelist.spec.ts",
+    "expected": "9cc4597c7b4760d4f8fffeb9b43fb2e3a2f19cd95332e85802661eb6a8c081c0",
+    "actual": "9cc4597c7b4760d4f8fffeb9b43fb2e3a2f19cd95332e85802661eb6a8c081c0",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/print-boundaries.spec.ts",
+    "expected": "66c47d2c9771d0c6b8e0da6031d8f838d03f7bc7fd948cd615842834a3cd27c1",
+    "actual": "66c47d2c9771d0c6b8e0da6031d8f838d03f7bc7fd948cd615842834a3cd27c1",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/purchasing.spec.ts",
+    "expected": "3297e31557ca607174cd0de1ca0bb0d578388ff70fe553c202d0de7ef1fdac15",
+    "actual": "3297e31557ca607174cd0de1ca0bb0d578388ff70fe553c202d0de7ef1fdac15",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/remediation.spec.ts",
+    "expected": "48aa7f5f77a23a1584f10acc6821279459f347e6fc54ab243ba4d90b36c9d169",
+    "actual": "48aa7f5f77a23a1584f10acc6821279459f347e6fc54ab243ba4d90b36c9d169",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/request-races.spec.ts",
+    "expected": "cc0e72cbde66368eb9040c868d942c8df0b63ff02a8158861f3583be4892ae9a",
+    "actual": "cc0e72cbde66368eb9040c868d942c8df0b63ff02a8158861f3583be4892ae9a",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/settings-buttons.spec.ts",
+    "expected": "22f61f8739b3bd4e8bbae7c4e657f3c3cb88c79edf09680173cf2727627a793a",
+    "actual": "22f61f8739b3bd4e8bbae7c4e657f3c3cb88c79edf09680173cf2727627a793a",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/startup-failure.spec.ts",
+    "expected": "e2725b3e5c6e412c264da9e1db46c698eec92ee4a44dbe3f869466029c07cf9c",
+    "actual": "e2725b3e5c6e412c264da9e1db46c698eec92ee4a44dbe3f869466029c07cf9c",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/stock.spec.ts",
+    "expected": "9636d10c5223adceab468a5a3c4a8693e974cce2c64b66f7cd34971cd8f5319a",
+    "actual": "9636d10c5223adceab468a5a3c4a8693e974cce2c64b66f7cd34971cd8f5319a",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/sync-warning.spec.ts",
+    "expected": "d5ba9d1870097800daddae033c581de417eb088abe259bd6fab6e0ffbb341b52",
+    "actual": "d5ba9d1870097800daddae033c581de417eb088abe259bd6fab6e0ffbb341b52",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/trade-recovery.spec.ts",
+    "expected": "e9013bbbad9b07f0980744d99dcaef4b2e047dba998b2cf14bb8f3f90ebcff8c",
+    "actual": "e9013bbbad9b07f0980744d99dcaef4b2e047dba998b2cf14bb8f3f90ebcff8c",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/trade-session.spec.ts",
+    "expected": "040ea86935e2202d796a95f5c50692163b0eef8d715ccc64d2bfdcd0d18fcc82",
+    "actual": "040ea86935e2202d796a95f5c50692163b0eef8d715ccc64d2bfdcd0d18fcc82",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/trading.spec.ts",
+    "expected": "8134f38893c3e1bf7c33636b0d4291f40ba68ba88c9e741d00ad2b7c48cbc24d",
+    "actual": "8134f38893c3e1bf7c33636b0d4291f40ba68ba88c9e741d00ad2b7c48cbc24d",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/transfer.spec.ts",
+    "expected": "8f758c9a4ec51a1eaf5fcca7d6e5b21104dcc320fa7930613c9dc807f3e37a3c",
+    "actual": "8f758c9a4ec51a1eaf5fcca7d6e5b21104dcc320fa7930613c9dc807f3e37a3c",
+    "status": "SAME"
+  },
+  {
+    "path": "test/ui/workflow-trade.spec.ts",
+    "expected": "d6fd77bae83df6c3c166dedfed02ff50cbe2e627ebf692b4f317916b3b05a7f3",
+    "actual": "d6fd77bae83df6c3c166dedfed02ff50cbe2e627ebf692b4f317916b3b05a7f3",
+    "status": "SAME"
+  },
+  {
+    "path": "test/users.test.ts",
+    "expected": "7a68f1260d1faf604f657adcf9d730299135853886b6180c6d3b6cebca073e44",
+    "actual": "7a68f1260d1faf604f657adcf9d730299135853886b6180c6d3b6cebca073e44",
+    "status": "SAME"
+  },
+  {
+    "path": "test/workflow-isolation.test.ts",
+    "expected": "e44eda173ebfa7fee67a9e118957cc0e09c745a06b5409e8da5bbb98719f8825",
+    "actual": "e44eda173ebfa7fee67a9e118957cc0e09c745a06b5409e8da5bbb98719f8825",
+    "status": "SAME"
+  },
+  {
+    "path": "test/workflow-restore.test.ts",
+    "expected": "f698f1414b8144233a04e9e2c304486b5a0b44aeded01154ed33b07fc92c2e35",
+    "actual": "f698f1414b8144233a04e9e2c304486b5a0b44aeded01154ed33b07fc92c2e35",
+    "status": "SAME"
+  },
+  {
+    "path": "test/workflow-schedule.test.ts",
+    "expected": "56cc5ecc2329ce7f3648f255440523f97dc6226806bb0a4444bcdaacaad8d9b2",
+    "actual": "56cc5ecc2329ce7f3648f255440523f97dc6226806bb0a4444bcdaacaad8d9b2",
+    "status": "SAME"
+  },
+  {
+    "path": "test/workflow-trade.test.ts",
+    "expected": "efaef429d5d83eb3a32921392dbccf39d800bf6bdaa6a2b3b8cfc39e53fc93ca",
+    "actual": "efaef429d5d83eb3a32921392dbccf39d800bf6bdaa6a2b3b8cfc39e53fc93ca",
+    "status": "SAME"
+  },
+  {
+    "path": "test/workflow.test.ts",
+    "expected": "6da5b1a367c1f0ec3513a305d391fdd7cd7ba25d5ebbcc4badef7472c3b8ef58",
+    "actual": "6da5b1a367c1f0ec3513a305d391fdd7cd7ba25d5ebbcc4badef7472c3b8ef58",
+    "status": "SAME"
+  },
+  {
+    "path": "test/xlsx-shared-strings.test.ts",
+    "expected": "892515f20776bd5faec7f7cf359f7b31a8bce5896fb29187cea348b6e84e6f1b",
+    "actual": "892515f20776bd5faec7f7cf359f7b31a8bce5896fb29187cea348b6e84e6f1b",
+    "status": "SAME"
+  },
+  {
+    "path": "test/xlsx-types.test.ts",
+    "expected": "650fe5975ff541a00af84092e79abfb06a1467e0b662edb845707aec193ed288",
+    "actual": "650fe5975ff541a00af84092e79abfb06a1467e0b662edb845707aec193ed288",
+    "status": "SAME"
+  },
+  {
+    "path": "test/xml-lists.test.ts",
+    "expected": "78420863102955866e63ec853c4a5f977e175117e75abc42d57e2347e375d7dc",
+    "actual": "78420863102955866e63ec853c4a5f977e175117e75abc42d57e2347e375d7dc",
+    "status": "SAME"
+  },
+  {
+    "path": "tsconfig.json",
+    "expected": "559f04d89778880a4f633f9cada9736bfb0d223e820e39fd15eca7e6b901e471",
+    "actual": "559f04d89778880a4f633f9cada9736bfb0d223e820e39fd15eca7e6b901e471",
+    "status": "SAME"
+  },
+  {
+    "path": "tsconfig.main.json",
+    "expected": "3e2b99b31a3e0f794a961e88bb38bf663c4c569b9d0dfcc4228529c19846d072",
+    "actual": "3e2b99b31a3e0f794a961e88bb38bf663c4c569b9d0dfcc4228529c19846d072",
+    "status": "SAME"
+  },
+  {
+    "path": "vite.config.ts",
+    "expected": "788bbd0d965e88565eaefc82bb5062bcad26f06b2c0358a0565d010cae92ae9c",
+    "actual": "788bbd0d965e88565eaefc82bb5062bcad26f06b2c0358a0565d010cae92ae9c",
+    "status": "SAME"
+  },
+  {
+    "path": "vitest.config.ts",
+    "expected": "2c37b32113e1706868a36748db1910bbbfa43bb97d05f0c4eca5b8d3a4e3fb2d",
+    "actual": "2c37b32113e1706868a36748db1910bbbfa43bb97d05f0c4eca5b8d3a4e3fb2d",
+    "status": "SAME"
+  }
+]

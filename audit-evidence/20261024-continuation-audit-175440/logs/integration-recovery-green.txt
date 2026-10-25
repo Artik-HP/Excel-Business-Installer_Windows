@@ -1,0 +1,16 @@
+
+ RUN  v4.1.12 D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows
+
+ ✓ test/integration-store-recovery.test.ts (3 tests) 21ms
+ ✓ test/integrations.test.ts (29 tests) 458ms
+ ✓ test/error-i18n.test.ts (13 tests) 888ms
+     ✓ в каталоге есть каждое русское сообщение из new Error(...) в src/core, src/shared и main.ts  638ms
+ ✓ test/trade-continuation.test.ts (5 tests) 109ms
+ ✓ test/telegram-commands.test.ts (14 tests) 223ms
+
+ Test Files  5 passed (5)
+      Tests  64 passed (64)
+   Start at  18:02:38
+   Duration  1.71s (transform 1.39s, setup 0ms, import 3.00s, tests 1.70s, environment 0ms)
+
+JSON report written to D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261024-continuation-audit-175440/logs/integration-recovery-green.json

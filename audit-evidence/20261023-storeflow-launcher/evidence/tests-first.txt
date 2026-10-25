@@ -1,0 +1,47 @@
+
+> storeflow-desktop@0.4.2 test
+> vitest run
+
+
+ RUN  v4.1.12 D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows
+
+ ❯ test/local-launcher.test.ts (32 tests | 2 failed) 26152ms
+     × a concurrent selection lock refuses the change without touching CURRENT 644ms
+     × failed atomic replacement leaves the previous selection intact and removes its temporary file 921ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/local-launcher.test.ts > local StoreFlow launch and build selection in Windows PowerShell 5.1 > a concurrent selection lock refuses the change without touching CURRENT
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/local-launcher.test.ts:182:41
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/local-launcher.test.ts > local StoreFlow launch and build selection in Windows PowerShell 5.1 > failed atomic replacement leaves the previous selection intact and removes its temporary file
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/local-launcher.test.ts:188:44
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 110 passed (111)
+      Tests  2 failed | 1698 passed (1700)
+   Start at  10:10:48
+   Duration  61.69s (transform 4.99s, setup 0ms, import 92.64s, tests 127.14s, environment 11ms)
+

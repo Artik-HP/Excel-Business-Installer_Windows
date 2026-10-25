@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+(node:26176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 test\ui\early-close.spec.ts:75:1 › close before the renderer guard is installed waits for readiness and exits without a warning (1.7s)
+  ok 2 test\ui\early-close.spec.ts:82:1 › repeated close and duplicate delivery prepare the same request only once (2.2s)
+  ok 3 test\ui\early-close.spec.ts:89:1 › a renderer that never installs the guard retains the bounded warning instead of silently skipping recovery (21.3s)
+
+  3 passed (25.8s)

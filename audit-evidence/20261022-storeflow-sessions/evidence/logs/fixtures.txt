@@ -1,0 +1,1 @@
+{"sourceRemoved":true,"unchangedCopyByteExact":true,"originalSha256":"aa98be222598c963cf2e1958eef9c9afa1ec9ca6dbad3a704f98829a78a9e730","files":["source-copy.xlsx","source-edited.xlsx","store-report.xlsx"]}

@@ -1,0 +1,58 @@
+# Сверка семи промптов StoreFlow — 23.10.2026
+
+Прочитаны все семь оригиналов, зарегистрированные до изменений в BASELINE.json. Их содержимое не изменяется. Автоматическая проверка обрабатывает полный текст каждого файла, контекстные ссылки и точные дубли; выводы о статусе требований сопоставлены с текущими исходниками и handoff/матрицами этапов. Исторический PASS не назван новым прогоном.
+
+## По каждому файлу
+
+| Исходный файл | Строк / байт | Назначение | Решение |
+|---|---|---|---|
+| [STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md>) | 270 / 59418 | Автокопии/recovery, ownership, поколения, lifecycle | Реализовано; A1–A24 сохранены как регрессия. Фраза о новых артефактах в AI_BOT устарела. |
+| [STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md>) | 132 / 31064 | Та же W1–W14 с вводной сверки 74 отчётов | Применённый документ. Фиксированные папки этапа заняты и не являются новым output. |
+| [STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md>) | 80 / 16308 | Поступления/incoming, network/store, непокрытый дефицит | Реализовано в procurement. HEAD/clean-tree/counts относятся к старту того этапа. |
+| [STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md>) | 38 / 5743 | Читающий launcher и атомарный selector | Реализовано. Указанное создание профиля при -Check — уже исправленный дефект; остаётся отдельный early-close. |
+| [STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md>) | 214 / 49489 | Ручной переносимый .sftsession | Реализовано в sessions. Его backlog autosave/workflow позднее выполнен. |
+| [StoreFlow_PASS5_PROMPT.md](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/StoreFlow_PASS5_PROMPT.md>) | 237 / 27639 | Проход 5: общая методика и историческая установочная приёмка | Исторический этап; метод сохранён, широкие install/mutation-проверки не переносить в организационный scope. |
+| [STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md>) | 120 / 27953 | Исходная спецификация W1–W14 | Реализовано в trade-workflow; отдельный повтор создаст дубликат той же работы. |
+
+## Подтверждённые несогласованности
+
+| ID | Источник | Наблюдение | Решение |
+|---|---|---|---|
+| P1 | [STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md:21](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md:21>) | AI_BOT назван местом промпта и служебных артефактов; это конфликтует с нынешним AGENTS и физическим переносом. | Оригинал сохранён; индекс/master задают единственный новый output внутри StoreFlow. |
+| P2 | [StoreFlow_PASS5_PROMPT.md:120](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/StoreFlow_PASS5_PROMPT.md:120>) | Написано «вне репозитория», но следующая строка указывает local-work/archives внутри Git-root. | Новый master различает каталог проекта и игнорирование Git: snapshot внутри проекта, вне tracked-исходников. |
+| P3 | [STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md:13](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md:13>) | Полный текст trade-workflow включён в документ без изменений: 120 строк, 16676 символов после нормализации CRLF. | Один контракт W1–W14 и ссылка в master; повторная реализация не назначается. Найден 31 общий длинный абзац. |
+| P4 | [STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md:205](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md:205>) | Autosave/workflow находятся в старом backlog, но поздние этапы их уже реализовали. То же относится к backlog improvement/autosave. | Это историческая последовательность, не дефект тех стадий. Текущий backlog объединён без уже выполненных функций. |
+| P5 | [STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md:23](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md:23>) | Требуется воспроизвести создание профиля при -Check, хотя новый launcher и 35 тестов уже исправляют это. | Сохранён регрессионный контракт; не запускается заново старая реализация. Early-close вынесен отдельно. |
+| P6 | [STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md:7](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md:7>) | Фиксированные рабочие/evidence-папки уже заняты завершённым этапом. | Новый master требует новую уникальную папку или доказанное продолжение своего checkpoint; существующие отчёты неизменны. |
+| P7 | [STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md:11](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md:11>) | HEAD 7650048 и чистое дерево верны для старого старта, но сейчас HEAD 7d171b3 и dirty. Другие старые counts тоже исторические. | Не исправлять историю. Актуальная передача и обязательный G0 не позволяют принять эти числа за нынешнюю истину. |
+| P8 | [StoreFlow_PASS5_PROMPT.md:10](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/StoreFlow_PASS5_PROMPT.md:10>) | Прочитать корневой HANDOFF первым — разумно, но сам HANDOFF до ремонта описывал 20.10 и старые пути архивов. | Старый HANDOFF побайтно сохранён в originals, корневой обновлён с актуальным индексом и границами. |
+| P9 | [StoreFlow_PASS5_PROMPT.md:211](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/StoreFlow_PASS5_PROMPT.md:211>) | Широкий полный install/UI/build-проход относился к runtime-аудиту; слепая склейка заставит выполнять его после одной правки промптов. | Требования к качеству сохранены, набор проверок выбирается по изменению. Runtime/упаковка требуют соответствующей реальной приёмки. |
+| P10 | [STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md:164](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md:164>); [STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md:96](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md:96>) | Recovery принадлежит пользователю/режиму; workflow общие для разрешённых пользователей компании. | Это разные корректные контракты. В master явно запрещено объединять их в новую непроверенную модель ownership. |
+
+## Пути и контекст
+
+Проверено 200 ссылок/похожих на пути токенов во всём тексте: ABSOLUTE_EXISTS=22, PROJECT_EXISTS=79, UNRESOLVED_OR_FUTURE_ARTIFACT=9, HISTORICAL_OR_CONTEXT_RELATIVE=79, PATTERN_OR_EXAMPLE=11. Все 22 конкретных абсолютных пути существуют. Это шире прежней проверки 13 абсолютных ссылок в обратных кавычках. Наличие пути само по себе не делает старую команду актуальной или безопасной.
+
+Девять токенов, не разрешённых ограниченным файловым индексом, разобраны вручную:
+
+| Файл/строка | Токен | Классификация |
+|---|---|---|
+| [STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md:25](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md:25>) | `CLAUDE.md` | Необязательный файл: в исходной строке прямо указано «если существует». |
+| [STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md:48](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md:48>) | `artifacts-final/` | Имя будущего отчёта/каталога относительно нового этапа, а не обязательный старый файл. |
+| [STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md:67](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md:67>) | `tradeSessionOpen/Save/Source` | Сокращённые имена действий API, не файловый путь. |
+| [STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md:253](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md:253>) | `evidence/` | Имя будущего отчёта/каталога относительно нового этапа, а не обязательный старый файл. |
+| [STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md:42](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md:42>) | `CHECKPOINT.md` | Существующий файл в указанном local-work/stages/storeflow-next-20261022; не входит в индекс, исключающий local-work. |
+| [STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md:42](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md:42>) | `after-final.json` | Существующий файл в указанном local-work/stages/storeflow-next-20261022; не входит в индекс, исключающий local-work. |
+| [STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md:42](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md:42>) | `evidence/` | Имя будущего отчёта/каталога относительно нового этапа, а не обязательный старый файл. |
+| [STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md:146](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md:146>) | `CHECKPOINT.md` | Имя будущего отчёта/каталога относительно нового этапа, а не обязательный старый файл. |
+| [STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md:183](<D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md:183>) | `win-unpacked\StoreFlow Business Manager.exe` | Путь относительно выходного bundle, не Git-root; выбранный комплект существует. |
+
+Папка docs/screenshots существует, поэтому отсутствие её файлов в rg-индексе не трактуется как потеря каталога. Bash-подобные перечисления {HANDOFF,VERIFICATION,...} — сокращение списка, не готовая команда PowerShell. Новый master задаёт явные пути и не требует выполнения такого синтаксиса.
+
+## Состав консолидации
+
+Общий метод: dirty-baseline → воспроизведение/дизайн → минимальное изменение → реальная связанная регрессия → package при runtime-изменении → восстановление/передача. Сохранены все семь областей требований, S01–S16, A1–A24, W1–W14, контрольные числа закупки через соответствующие детальные спецификации. Исторические большие инструкции не склеиваются в один многозадачный запуск.
+
+Главный новый документ — prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md. Конкретный исполненный scope — STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md, а факт исполнения подтверждается отдельным REPORT/FUNCTION_MATRIX.
+
+Машиночитаемые основания: SEVEN_PROMPTS.json, PATH_REFERENCES.json, DUPLICATES.json. Базовые SHA-256 и побайтные копии оригиналов — BASELINE.json и originals/project/prompts/storeflow.

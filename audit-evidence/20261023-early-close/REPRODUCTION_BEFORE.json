@@ -1,0 +1,41 @@
+{
+  "case": "baseline",
+  "exit": 0,
+  "pid": 38512,
+  "events": [
+    {
+      "event": "entry",
+      "ms": 0
+    },
+    {
+      "event": "window-created",
+      "ms": 13853
+    },
+    {
+      "event": "close-requested",
+      "ms": 13880
+    },
+    {
+      "event": "prepare-sent",
+      "ms": 13881,
+      "token": "db9b29c2-6748-47de-923b-5d07c71b3c44"
+    },
+    {
+      "event": "dom-ready",
+      "ms": 13954
+    },
+    {
+      "event": "did-finish-load",
+      "ms": 13954
+    },
+    {
+      "event": "warning",
+      "ms": 33892,
+      "message": "Не удалось подготовить завершение. Последние изменения могут быть потеряны."
+    },
+    {
+      "event": "will-quit",
+      "ms": 33928
+    }
+  ]
+}

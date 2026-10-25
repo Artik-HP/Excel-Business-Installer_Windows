@@ -1,0 +1,57 @@
+
+> storeflow-desktop@0.4.3 test
+> vitest run
+
+
+ RUN  v4.1.12 D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows
+
+ ❯ test/workflow.test.ts (59 tests | 1 failed) 4083ms
+     × creates order drafts from the plan once and does not repeat them 92ms
+ ❯ test/locales.test.ts (5 tests | 1 failed) 113ms
+     × uk is really translated (no silent fallback to Russian) 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/locales.test.ts > Localisation > uk is really translated (no silent fallback to Russian)
+AssertionError: expected [ 'tradeLedgerPost' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tradeLedgerPost",
++ ]
+
+ ❯ test/locales.test.ts:172:28
+    170|           !allowed.has(key),
+    171|       );
+    172|       expect(untranslated).toEqual([]);
+       |                            ^
+    173|     },
+    174|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/workflow.test.ts > Running steps > creates order drafts from the plan once and does not repeat them
+AssertionError: expected 'skipped' to be 'done' // Object.is equality
+
+Expected: "done"
+Received: "skipped"
+
+ ❯ test/workflow.test.ts:615:33
+    613|     });
+    614|     const first = await runNow(c, def);
+    615|     expect(first.detail.status).toBe("done");
+       |                                 ^
+    616|     const orders = c.svc.db.all<{
+    617|       number: string;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 110 passed (112)
+      Tests  2 failed | 1721 passed (1723)
+   Start at  14:40:15
+   Duration  40.19s (transform 3.36s, setup 0ms, import 45.91s, tests 99.00s, environment 8ms)
+

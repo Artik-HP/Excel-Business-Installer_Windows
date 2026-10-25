@@ -1,0 +1,6 @@
+{
+  "command": "npm exec playwright -- test test/ui/trade-recovery.spec.ts test/ui/trade-session.spec.ts; final packaged EXE",
+  "exitCode": 0,
+  "sourceManifest": "source-final.json",
+  "finishedUtc": "2026-10-22T20:12:28.1375208Z"
+}

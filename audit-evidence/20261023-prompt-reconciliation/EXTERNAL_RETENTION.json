@@ -1,0 +1,683 @@
+{
+  "checkedAt": "2026-10-23T09:42:38.260Z",
+  "currentDirectories": 75,
+  "addedSinceAudit": [],
+  "removedSinceAudit": [],
+  "directories": [
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-проверка-92d9718e-deb4-4d1d-9a3c-195406a96733",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-audit-20261015",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-audit-20261016-4e898f21",
+      "currentExists": true,
+      "previousFiles": 3,
+      "previousBytes": 129790274,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-audit-final-20261016-3515e4d7",
+      "currentExists": true,
+      "previousFiles": 2,
+      "previousBytes": 146900678,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-baseline",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-big-3c1cct",
+      "currentExists": true,
+      "previousFiles": 6,
+      "previousBytes": 557914,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-claude-verify-20261018",
+      "currentExists": true,
+      "previousFiles": 103,
+      "previousBytes": 710647979,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": true,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021",
+      "currentExists": true,
+      "previousFiles": 23064,
+      "previousBytes": 2146309012,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-codex-20261015-115138",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-commercial-20261015-174830",
+      "currentExists": true,
+      "previousFiles": 3,
+      "previousBytes": 488462156,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-final-build-r4",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-fixes-build",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 121153795,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-fixes-build2",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 121155192,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-fixes-build3",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 121156390,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-ig-WiMcCo",
+      "currentExists": true,
+      "previousFiles": 57,
+      "previousBytes": 8933063,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-load-yoFTmB",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-migrate-DFAFN7",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-msi-audit-20261016-0936f633",
+      "currentExists": true,
+      "previousFiles": 2,
+      "previousBytes": 7854960,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-msi-build-r4",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-msi-final-20261016-e93cc9b5",
+      "currentExists": true,
+      "previousFiles": 3,
+      "previousBytes": 10143616,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-old-builds-bd4fa755-e5ac-44c1-8aad-2ca6954b3aa9",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass2-final-20261019",
+      "currentExists": true,
+      "previousFiles": 104,
+      "previousBytes": 846294209,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass3-final-20261020",
+      "currentExists": true,
+      "previousFiles": 104,
+      "previousBytes": 846630955,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass4-final-20261020",
+      "currentExists": true,
+      "previousFiles": 104,
+      "previousBytes": 846654093,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-final-20261021",
+      "currentExists": true,
+      "previousFiles": 102,
+      "previousBytes": 846536359,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021",
+      "currentExists": true,
+      "previousFiles": 439,
+      "previousBytes": 3125401836,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-mutations-EYlbpi",
+      "currentExists": true,
+      "previousFiles": 588,
+      "previousBytes": 9461988,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-mutations-PDURka",
+      "currentExists": true,
+      "previousFiles": 569,
+      "previousBytes": 8068874,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-verified-final-20261021",
+      "currentExists": true,
+      "previousFiles": 104,
+      "previousBytes": 846649500,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480",
+      "currentExists": true,
+      "previousFiles": 100,
+      "previousBytes": 845391820,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229",
+      "currentExists": true,
+      "previousFiles": 100,
+      "previousBytes": 710263879,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final",
+      "currentExists": true,
+      "previousFiles": 100,
+      "previousBytes": 710264554,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-msi",
+      "currentExists": true,
+      "previousFiles": 95,
+      "previousBytes": 603300260,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-msi-final",
+      "currentExists": true,
+      "previousFiles": 95,
+      "previousBytes": 603288919,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-remediation-final-20261019",
+      "currentExists": true,
+      "previousFiles": 104,
+      "previousBytes": 846238718,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-0WSK8J",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-1S9f7H",
+      "currentExists": true,
+      "previousFiles": 61,
+      "previousBytes": 8826846,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-7Wc9UN",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-ECUEnP",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-gKvPv1",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-gRHCbA",
+      "currentExists": true,
+      "previousFiles": 62,
+      "previousBytes": 8847204,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-hkDTpr",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-JPkbfQ",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-KcVC06",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-mhXlG1",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-oxPs1S",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 676,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-pLqvYI",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-QAjuND",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-QBJuNn",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-R1FeuC",
+      "currentExists": true,
+      "previousFiles": 62,
+      "previousBytes": 8847624,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-rKBodI",
+      "currentExists": true,
+      "previousFiles": 62,
+      "previousBytes": 8847200,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-Rzojcj",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-s0DlEY",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-siy0Yb",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-Sj8RTs",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-sYr3wP",
+      "currentExists": true,
+      "previousFiles": 61,
+      "previousBytes": 7657616,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-UCfH4Y",
+      "currentExists": true,
+      "previousFiles": 62,
+      "previousBytes": 8847433,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-wtaCK3",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-Yown4O",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-zkzXqR",
+      "currentExists": true,
+      "previousFiles": 1,
+      "previousBytes": 712,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-task-Wxrhin",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-ui-GJiiny",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-ui-GUEgYX",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-098753abc66e4bbb87384eae41b8a04f",
+      "currentExists": true,
+      "previousFiles": 7,
+      "previousBytes": 639329,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-262c0f66bff242fc814a575f7ab60ea1",
+      "currentExists": true,
+      "previousFiles": 7,
+      "previousBytes": 639329,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-2fab0f706fcc4177998980bdab1ec2b5",
+      "currentExists": true,
+      "previousFiles": 7,
+      "previousBytes": 639329,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-37e1dd94c9874f9abc9d98c3f92387e1",
+      "currentExists": true,
+      "previousFiles": 7,
+      "previousBytes": 640831,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-39f8075de1b94dfa98b27ed51bdc0329",
+      "currentExists": true,
+      "previousFiles": 7,
+      "previousBytes": 639329,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-79fe3ba60f8a493ba5e809a6f0d16efd",
+      "currentExists": true,
+      "previousFiles": 7,
+      "previousBytes": 639329,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-dbbb833f7e0c491eb8571adaf5953483",
+      "currentExists": true,
+      "previousFiles": 7,
+      "previousBytes": 639329,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-e75b86a43c9e45c885d23c713ab35232",
+      "currentExists": true,
+      "previousFiles": 7,
+      "previousBytes": 639329,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-fc254ada205c4881bbe1764b90e8687c",
+      "currentExists": true,
+      "previousFiles": 7,
+      "previousBytes": 639329,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-ui-qVtLbF",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-ui-xPJkqx",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-xlsx-NURWcc",
+      "currentExists": true,
+      "previousFiles": 0,
+      "previousBytes": 0,
+      "sizeMeasuredBy": "20261023-paths-changes-audit",
+      "legacyShortcutTarget": false,
+      "policy": "KEEP; no cleanup/move authorized by this organizational stage"
+    }
+  ]
+}

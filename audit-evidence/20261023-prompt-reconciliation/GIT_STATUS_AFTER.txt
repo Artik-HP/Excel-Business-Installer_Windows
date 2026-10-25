@@ -1,0 +1,77 @@
+## feature/storeflow-expansion...origin/feature/storeflow-expansion
+ M .gitignore
+ M .vscode/extensions.json
+ M .vscode/launch.json
+ M .vscode/settings.json
+ M .vscode/tasks.json
+ M AGENTS.md
+ M HANDOFF.md
+ M docs/ARCHITECTURE.md
+ M docs/BACKGROUND.md
+ M docs/EXCEL_MODULE.md
+ M docs/KNOWN_LIMITATIONS.md
+ M docs/PROCUREMENT_20261022.md
+ M docs/REQUIREMENTS_MATRIX.md
+ M docs/TRADING.md
+ M docs/USER_GUIDE_RU.md
+ M eslint.config.mjs
+ M src/core/modules/trading.ts
+ M src/core/modules/types.ts
+ M src/core/modules/workflow.ts
+ M src/core/service.ts
+ M src/core/trading/workbook.ts
+ M src/core/worker.ts
+ M src/core/workflow/engine.ts
+ M src/core/workflow/steps.ts
+ M src/core/workflow/strings.ts
+ M src/main.ts
+ M src/preload.ts
+ M src/renderer/App.tsx
+ M src/renderer/Automation.tsx
+ M src/renderer/TradeWorkspace.tsx
+ M src/renderer/WorkflowEditor.tsx
+ M src/renderer/locales/automation.ts
+ M src/renderer/locales/trading.ts
+ M src/renderer/ui.tsx
+ M src/shared/contracts.ts
+ M src/shared/dialogs.ts
+ M src/shared/error-catalog.ts
+ M src/shared/permissions.ts
+ M src/shared/quiet.ts
+ M src/shared/trading.ts
+ M src/shared/workflow-dialogs.ts
+ M src/shared/workflow.ts
+ M test/ui/app.spec.ts
+?? OPEN_STOREFLOW.ps1
+?? SELECT_STOREFLOW_BUILD.ps1
+?? START_HERE.md
+?? audit-evidence/20261022-storeflow-autosave-recovery/
+?? audit-evidence/20261022-storeflow-recheck/
+?? audit-evidence/20261022-storeflow-sessions/
+?? audit-evidence/20261023-paths-changes-audit/
+?? audit-evidence/20261023-prompt-reconciliation/
+?? audit-evidence/20261023-storeflow-launcher/
+?? audit-evidence/20261023-storeflow-layout/
+?? audit-evidence/20261023-storeflow-trade-workflow/
+?? docs/TRADING_AUTOSAVE_RECOVERY_20261022.md
+?? docs/TRADING_SESSIONS_20261022.md
+?? docs/TRADING_WORKFLOW_20261023.md
+?? prompts/
+?? scripts/storeflow-local.ps1
+?? scripts/storeflow-source-snapshot.cjs
+?? src/core/trading/plan-report.ts
+?? src/core/trading/recovery.ts
+?? src/core/trading/session-file.ts
+?? src/core/workflow/trade.ts
+?? src/renderer/trade-autosave.ts
+?? src/renderer/trade-lifecycle.ts
+?? src/shared/workflow-trade-text.ts
+?? test/local-launcher.test.ts
+?? test/trade-autosave.test.ts
+?? test/trade-lifecycle.test.ts
+?? test/trade-recovery.test.ts
+?? test/trade-session.test.ts
+?? test/ui/trade-recovery.spec.ts
+?? test/ui/trade-session.spec.ts
+?? test/ui/workflow-trade.spec.ts
+?? test/workflow-trade.test.ts

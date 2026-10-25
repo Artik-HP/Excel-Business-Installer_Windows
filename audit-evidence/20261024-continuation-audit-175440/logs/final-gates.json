@@ -1,0 +1,23 @@
+[
+  {
+    "started": "2026-10-24T15:03:45.8189506Z",
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\final-typecheck.txt",
+    "finished": "2026-10-24T15:03:57.0907790Z",
+    "exitCode": 0,
+    "name": "typecheck"
+  },
+  {
+    "started": "2026-10-24T15:03:57.1092598Z",
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\final-lint.txt",
+    "finished": "2026-10-24T15:04:02.2859578Z",
+    "exitCode": 0,
+    "name": "lint"
+  },
+  {
+    "started": "2026-10-24T15:04:02.2884887Z",
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\final-unit.txt",
+    "finished": "2026-10-24T15:04:41.5574162Z",
+    "exitCode": 0,
+    "name": "unit"
+  }
+]

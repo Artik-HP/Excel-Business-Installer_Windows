@@ -1,0 +1,17 @@
+{
+  "directory": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\20261024-continuation-audit-175440-freeze",
+  "archive": {
+    "file": "SOURCE.zip",
+    "bytes": 2360585,
+    "sha256": "949c6cc4d3f8595da334b9d60e97643fb91f11460c50c56904fc05b8367c4b81"
+  },
+  "head": "7d171b30e361a2d8928e647a0ff17fb3cb7f0810",
+  "branch": "feature/storeflow-expansion",
+  "ok": true,
+  "files": 483,
+  "zipCrcValid": true,
+  "allHashesMatch": true,
+  "bundleValid": true,
+  "restored": true,
+  "restoredDirectory": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\20261024-continuation-audit-175440-freeze\\restore-check"
+}

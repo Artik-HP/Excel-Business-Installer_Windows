@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "head": "7d171b30e361a2d8928e647a0ff17fb3cb7f0810",
+  "sourceFiles": 480,
+  "sourceMatchesFrozen": true,
+  "stagedPatchUnchanged": true,
+  "existingUnchanged": 2717,
+  "unexpectedChanges": [],
+  "configPreserved": true,
+  "profiles": true,
+  "databaseMatches": true,
+  "botFiles": 106,
+  "botUnchanged": true,
+  "artifactsMatch": true,
+  "processes": []
+}

@@ -1,0 +1,5 @@
+
+> storeflow-desktop@0.4.2 typecheck
+> tsc --noEmit && tsc -p tsconfig.main.json --noEmit
+
+test/ui/workflow-trade.spec.ts(38,337): error TS2783: 'workflow' is specified more than once, so this usage will be overwritten.

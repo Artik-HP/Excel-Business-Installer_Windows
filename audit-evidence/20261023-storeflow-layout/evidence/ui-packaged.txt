@@ -1,0 +1,13 @@
+
+Running 6 tests using 1 worker
+
+(node:21844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 test\ui\workflow-trade.spec.ts:32:1 › creates a recipe workflow, restarts, runs the frozen recipe and shows a typed report at 1024px (4.5s)
+  ok 2 test\ui\workflow-trade.spec.ts:40:1 › an enabled workflow ignores old/temp files and processes one new workbook once (5.7s)
+  ok 3 test\ui\workflow-trade.spec.ts:43:1 › cancelled native file selection stays on the scenario list without a run (2.4s)
+  ok 4 test\ui\workflow-trade.spec.ts:46:1 › retry after an injected lost journal reuses the verified report after restart without the input (4.3s)
+  ok 5 test\ui\workflow-trade.spec.ts:49:1 › new fields and validation use Ukrainian and English with keyboard dismissal (2.3s)
+  ok 6 test\ui\workflow-trade.spec.ts:57:1 › protected users see only permitted workflows and revoked direct calls cannot run a trade (4.8s)
+
+  6 passed (25.7s)

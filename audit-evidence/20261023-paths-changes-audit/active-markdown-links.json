@@ -1,0 +1,632 @@
+[
+  {
+    "file": "README.md",
+    "target": "docs/EXCEL_AUDIT_FIXES.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\EXCEL_AUDIT_FIXES.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/EXCEL_COMPATIBILITY.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\EXCEL_COMPATIBILITY.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/COMMERCIAL_RELEASE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\COMMERCIAL_RELEASE.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/CONNECTIONS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\CONNECTIONS.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/BACKGROUND.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\BACKGROUND.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/SIGNING.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\SIGNING.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/REQUIREMENTS_MATRIX.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\REQUIREMENTS_MATRIX.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/KNOWN_LIMITATIONS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\KNOWN_LIMITATIONS.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/BUILD_WINDOWS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\BUILD_WINDOWS.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/KNOWN_LIMITATIONS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\KNOWN_LIMITATIONS.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/FINAL_REPORT.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\FINAL_REPORT.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/BUILD_WINDOWS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\BUILD_WINDOWS.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/FINAL_REPORT.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\FINAL_REPORT.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/USER_GUIDE_RU.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\USER_GUIDE_RU.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/ARCHITECTURE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\ARCHITECTURE.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/DATABASE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\DATABASE.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/EXCEL_MODULE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\EXCEL_MODULE.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/BUILD_WINDOWS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\BUILD_WINDOWS.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/EXPANSION_PLAN.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\EXPANSION_PLAN.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/REQUIREMENTS_MATRIX.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\REQUIREMENTS_MATRIX.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/PERFORMANCE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PERFORMANCE.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/STORE_MANAGER_PLAN.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\STORE_MANAGER_PLAN.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/STORE_MANAGER_PROGRESS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\STORE_MANAGER_PROGRESS.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/KNOWN_LIMITATIONS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\KNOWN_LIMITATIONS.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/THIRD_PARTY_LICENSES.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\THIRD_PARTY_LICENSES.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/AUDIT_2026-10-14.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\AUDIT_2026-10-14.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/TELEGRAM.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TELEGRAM.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/CONNECTIONS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\CONNECTIONS.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/BACKGROUND.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\BACKGROUND.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "audit-remediation/FINAL_AUDIT.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-remediation\\FINAL_AUDIT.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\ARCHITECTURE.md",
+    "target": "TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\ARCHITECTURE.md",
+    "target": "TRADING_SESSIONS_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_SESSIONS_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\ARCHITECTURE.md",
+    "target": "TRADING_WORKFLOW_20261023.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_WORKFLOW_20261023.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\ARCHITECTURE.md",
+    "target": "TRADING_WORKFLOW_20261023.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_WORKFLOW_20261023.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\BACKGROUND.md",
+    "target": "TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\BACKGROUND.md",
+    "target": "../audit-remediation/FINAL_AUDIT.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-remediation\\FINAL_AUDIT.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\BUILD_WINDOWS.md",
+    "target": "EXPANSION_PLAN.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\EXPANSION_PLAN.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\BUILD_WINDOWS.md",
+    "target": "STORE_MANAGER_PROGRESS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\STORE_MANAGER_PROGRESS.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\BUILD_WINDOWS.md",
+    "target": "KNOWN_LIMITATIONS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\KNOWN_LIMITATIONS.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\COMMERCIAL_PLAN.md",
+    "target": "EXCEL_MODULE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\EXCEL_MODULE.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\COMMERCIAL_PLAN.md",
+    "target": "PROCUREMENT_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PROCUREMENT_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\COMMERCIAL_RELEASE.md",
+    "target": "TRADING.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\COMMERCIAL_RELEASE.md",
+    "target": "PROCUREMENT_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PROCUREMENT_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\COMMERCIAL_RELEASE.md",
+    "target": "CONNECTIONS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\CONNECTIONS.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\COMMERCIAL_RELEASE.md",
+    "target": "BACKGROUND.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\BACKGROUND.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\COMMERCIAL_RELEASE.md",
+    "target": "SIGNING.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\SIGNING.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\COMMERCIAL_RELEASE.md",
+    "target": "TELEGRAM.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TELEGRAM.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\COMMERCIAL_RELEASE.md",
+    "target": "CONNECTIONS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\CONNECTIONS.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\COMMERCIAL_RELEASE.md",
+    "target": "BACKGROUND.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\BACKGROUND.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\COMMERCIAL_RELEASE.md",
+    "target": "../audit-remediation/FINAL_AUDIT.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-remediation\\FINAL_AUDIT.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\EXCEL_MODULE.md",
+    "target": "TRADING_WORKFLOW_20261023.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_WORKFLOW_20261023.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\EXCEL_MODULE.md",
+    "target": "TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\EXCEL_MODULE.md",
+    "target": "TRADING_SESSIONS_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_SESSIONS_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\EXCEL_MODULE.md",
+    "target": "PERFORMANCE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PERFORMANCE.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\EXCEL_MODULE.md",
+    "target": "KNOWN_LIMITATIONS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\KNOWN_LIMITATIONS.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\EXCEL_MODULE.md",
+    "target": "TRADING.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\EXCEL_NEXT_STAGE_20261022.md",
+    "target": "PROCUREMENT_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PROCUREMENT_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\EXPANSION_PLAN.md",
+    "target": "FINAL_REPORT.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\FINAL_REPORT.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\FINAL_REPORT.md",
+    "target": "COMMERCIAL_RELEASE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\COMMERCIAL_RELEASE.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\FINAL_REPORT.md",
+    "target": "TRADING.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\FINAL_REPORT.md",
+    "target": "PROCUREMENT_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PROCUREMENT_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\FINAL_REPORT.md",
+    "target": "REQUIREMENTS_MATRIX.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\REQUIREMENTS_MATRIX.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\FINAL_REPORT.md",
+    "target": "EXPANSION_PLAN.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\EXPANSION_PLAN.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\FINAL_REPORT.md",
+    "target": "KNOWN_LIMITATIONS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\KNOWN_LIMITATIONS.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\FINAL_REPORT.md",
+    "target": "USER_GUIDE_RU.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\USER_GUIDE_RU.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\FINAL_REPORT.md",
+    "target": "PERFORMANCE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PERFORMANCE.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\FINAL_REPORT.md",
+    "target": "PERFORMANCE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PERFORMANCE.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\FINAL_REPORT.md",
+    "target": "BUILD_WINDOWS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\BUILD_WINDOWS.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\FINAL_REPORT.md",
+    "target": "KNOWN_LIMITATIONS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\KNOWN_LIMITATIONS.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\FINAL_REPORT.md",
+    "target": "THIRD_PARTY_LICENSES.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\THIRD_PARTY_LICENSES.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\KNOWN_LIMITATIONS.md",
+    "target": "TRADING_WORKFLOW_20261023.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_WORKFLOW_20261023.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\KNOWN_LIMITATIONS.md",
+    "target": "TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\KNOWN_LIMITATIONS.md",
+    "target": "TRADING_SESSIONS_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_SESSIONS_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\KNOWN_LIMITATIONS.md",
+    "target": "EXCEL_MODULE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\EXCEL_MODULE.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\KNOWN_LIMITATIONS.md",
+    "target": "PERFORMANCE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PERFORMANCE.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\KNOWN_LIMITATIONS.md",
+    "target": "TRADING.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\KNOWN_LIMITATIONS.md",
+    "target": "PROCUREMENT_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PROCUREMENT_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\KNOWN_LIMITATIONS.md",
+    "target": "COMMERCIAL_RELEASE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\COMMERCIAL_RELEASE.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\KNOWN_LIMITATIONS.md",
+    "target": "EXPANSION_PLAN.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\EXPANSION_PLAN.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\KNOWN_LIMITATIONS.md",
+    "target": "REQUIREMENTS_MATRIX.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\REQUIREMENTS_MATRIX.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\KNOWN_LIMITATIONS.md",
+    "target": "FINAL_REPORT.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\FINAL_REPORT.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\KNOWN_LIMITATIONS.md",
+    "target": "PERFORMANCE.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PERFORMANCE.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\KNOWN_LIMITATIONS.md",
+    "target": "BUILD_WINDOWS.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\BUILD_WINDOWS.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\PERFORMANCE.md",
+    "target": "TRADING.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\PROCUREMENT_20261022.md",
+    "target": "TRADING_SESSIONS_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_SESSIONS_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\REQUIREMENTS_MATRIX.md",
+    "target": "TRADING_WORKFLOW_20261023.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_WORKFLOW_20261023.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\REQUIREMENTS_MATRIX.md",
+    "target": "TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\REQUIREMENTS_MATRIX.md",
+    "target": "TRADING_SESSIONS_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_SESSIONS_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\REQUIREMENTS_MATRIX.md",
+    "target": "../audit-remediation/FINAL_AUDIT.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-remediation\\FINAL_AUDIT.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\REQUIREMENTS_MATRIX.md",
+    "target": "PROCUREMENT_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PROCUREMENT_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\STORE_MANAGER_PROGRESS.md",
+    "target": "AUDIT_2026-10-14.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\AUDIT_2026-10-14.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\TRADING.md",
+    "target": "TRADING_WORKFLOW_20261023.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_WORKFLOW_20261023.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\TRADING.md",
+    "target": "PROCUREMENT_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PROCUREMENT_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\TRADING.md",
+    "target": "TRADING_SESSIONS_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_SESSIONS_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\TRADING.md",
+    "target": "TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "target": "TRADING_SESSIONS_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_SESSIONS_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\TRADING_SESSIONS_20261022.md",
+    "target": "TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\TRADING_WORKFLOW_20261023.md",
+    "target": "TRADING_SESSIONS_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_SESSIONS_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\TRADING_WORKFLOW_20261023.md",
+    "target": "TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\USER_GUIDE_RU.md",
+    "target": "TRADING_WORKFLOW_20261023.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_WORKFLOW_20261023.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\USER_GUIDE_RU.md",
+    "target": "TRADING_SESSIONS_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_SESSIONS_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\USER_GUIDE_RU.md",
+    "target": "TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\USER_GUIDE_RU.md",
+    "target": "TRADING.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\TRADING.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\USER_GUIDE_RU.md",
+    "target": "PROCUREMENT_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\PROCUREMENT_20261022.md",
+    "exists": true
+  },
+  {
+    "file": "docs\\USER_GUIDE_RU.md",
+    "target": "EXCEL_NEXT_STAGE_20261022.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\EXCEL_NEXT_STAGE_20261022.md",
+    "exists": true
+  }
+]

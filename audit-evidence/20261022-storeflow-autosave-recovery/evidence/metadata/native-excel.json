@@ -1,0 +1,43 @@
+{
+  "excelVersion": "12.0",
+  "files": [
+    {
+      "file": "D:\\Проекты\\AI_BOT\\storeflow-autosave-recovery-20261022\\scale-native-iz5qiA\\native-original.xlsx",
+      "status": "PASS",
+      "readOnly": true,
+      "sku": "001",
+      "stock": 8,
+      "formula": 8,
+      "formulaText": "=SUM(C2:C2)",
+      "date": "2026-10-20",
+      "dateFormat": "ДД\\.ММ\\.ГГГГ",
+      "dateDisplay": "########",
+      "boolean": true
+    },
+    {
+      "file": "D:\\Проекты\\AI_BOT\\storeflow-autosave-recovery-20261022\\scale-native-iz5qiA\\native-edited.xlsx",
+      "status": "PASS",
+      "readOnly": true,
+      "sku": "001",
+      "stock": 9,
+      "formula": 9,
+      "formulaText": "=SUM(C2:C2)",
+      "date": "2026-10-20",
+      "dateFormat": "ДД\\.ММ\\.ГГГГ",
+      "dateDisplay": "########",
+      "boolean": true
+    },
+    {
+      "file": "D:\\Проекты\\AI_BOT\\storeflow-autosave-recovery-20261022\\packaged-fixtures\\recovered-report.xlsx",
+      "status": "PASS",
+      "readOnly": true,
+      "sheets": 5,
+      "sku": "001",
+      "purchase": 10
+    }
+  ],
+  "macrosDisabled": true,
+  "eventsDisabled": true,
+  "updateLinks": 0,
+  "workingBooksOpened": false
+}

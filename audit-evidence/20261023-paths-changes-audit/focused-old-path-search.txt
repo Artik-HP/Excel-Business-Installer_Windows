@@ -1,0 +1,4 @@
+HANDOFF.md:116:`D:\Проекты\bisness-excel-desktop\storeflow-safety-snapshots\20261020-190509-pass4-final-*` (патч к `HEAD`, архивы, SHA-256;
+HANDOFF.md:190:  страховочная копия в `D:\Проекты\bisness-excel-desktop\storeflow-safety-snapshots\` (патч к `HEAD` + архив + SHA-256 +
+prompts\storeflow\STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md:15:- `D:\Проекты\AI_BOT\repair-20261022\HANDOFF.md`;
+prompts\storeflow\StoreFlow_PASS5_PROMPT.md:122:D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\local-work\archives\storeflow-safety-snapshots

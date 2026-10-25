@@ -1,0 +1,40 @@
+{
+  "backupArchives": 19,
+  "patches": 17,
+  "diagnosticZips": 57,
+  "duplicateGroups": 6,
+  "promptReferences": 13,
+  "missingPromptReferences": [],
+  "stageScriptOldPaths": 0,
+  "git": {
+    "root": {
+      "modified": 3,
+      "untracked": 3
+    },
+    "docs": {
+      "modified": 8,
+      "untracked": 3
+    },
+    "src": {
+      "modified": 26,
+      "untracked": 7
+    },
+    "test": {
+      "modified": 1,
+      "untracked": 9
+    },
+    "audit-evidence": {
+      "modified": 0,
+      "untracked": 464
+    },
+    "prompts": {
+      "modified": 0,
+      "untracked": 7
+    },
+    "scripts": {
+      "modified": 0,
+      "untracked": 1
+    },
+    "total": 532
+  }
+}

@@ -1,0 +1,573 @@
+{
+  "at": "2026-10-23T09:56:14.851Z",
+  "documents": 13,
+  "references": 94,
+  "missing": [],
+  "allOk": true,
+  "referencesDetail": [
+    {
+      "file": "HANDOFF.md",
+      "target": "AGENTS.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\AGENTS.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "START_HERE.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\START_HERE.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "prompts/storeflow/README.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\README.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-prompt-reconciliation\\REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-prompt-reconciliation/originals/project/HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-prompt-reconciliation\\originals\\project\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "local-work/archives/20261023-prompt-reconciliation-final",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\20261023-prompt-reconciliation-final",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "local-work/CURRENT.json",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\CURRENT.json",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "OPEN_STOREFLOW.ps1",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\OPEN_STOREFLOW.ps1",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261022-storeflow-procurement/HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261022-storeflow-procurement\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261022-storeflow-sessions/HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261022-storeflow-sessions\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261022-storeflow-autosave-recovery/HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261022-storeflow-autosave-recovery\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261022-storeflow-recheck/HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261022-storeflow-recheck\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-storeflow-trade-workflow/HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-storeflow-trade-workflow\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-storeflow-launcher/HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-storeflow-launcher\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-paths-changes-audit/PATH_MAP.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-paths-changes-audit\\PATH_MAP.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "local-work/archives/storeflow-safety-snapshots",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\storeflow-safety-snapshots",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-paths-changes-audit/all-archives-and-patches.csv",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-paths-changes-audit\\all-archives-and-patches.csv",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-prompt-reconciliation/EXTERNAL_RETENTION.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-prompt-reconciliation\\EXTERNAL_RETENTION.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-storeflow-launcher\\OPEN_ISSUES.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "prompts/storeflow/README.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\README.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-prompt-reconciliation\\REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "audit-evidence/20261023-prompt-reconciliation/EXTERNAL_RETENTION.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-prompt-reconciliation\\EXTERNAL_RETENTION.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-prompt-reconciliation\\REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "StoreFlow_PASS5_PROMPT.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\StoreFlow_PASS5_PROMPT.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261021-pass5-audit/",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261021-pass5-audit",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261022-storeflow-procurement/HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261022-storeflow-procurement\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261022-storeflow-sessions/HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261022-storeflow-sessions\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261022-storeflow-autosave-recovery/HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261022-storeflow-autosave-recovery\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261022-storeflow-recheck/HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261022-storeflow-recheck\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-storeflow-trade-workflow/HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-storeflow-trade-workflow\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-storeflow-trade-workflow/FUNCTION_MATRIX.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-storeflow-trade-workflow\\FUNCTION_MATRIX.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-storeflow-launcher/HANDOFF.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-storeflow-launcher\\HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-prompt-reconciliation\\REVIEW.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md",
+      "resolved": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-storeflow-launcher\\OPEN_ISSUES.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/README.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/README.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/FUNCTION_MATRIX.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/FUNCTION_MATRIX.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/HANDOFF.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/START_HERE.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/START_HERE.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/scripts/storeflow-source-snapshot.cjs",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/scripts/storeflow-source-snapshot.cjs",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/SEVEN_PROMPTS.json",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/SEVEN_PROMPTS.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/PATH_REFERENCES.json",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/PATH_REFERENCES.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/DUPLICATES.json",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/DUPLICATES.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/local-work/archives/20261023-prompt-reconciliation-final",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/local-work/archives/20261023-prompt-reconciliation-final",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/local-work/archives/20261023-prompt-reconciliation-final/RESTORE.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/local-work/archives/20261023-prompt-reconciliation-final/RESTORE.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/GIT_RESTORE_VERIFICATION.json",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/GIT_RESTORE_VERIFICATION.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/VERIFICATION.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/VERIFICATION.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/README.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/README.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/REMAINING.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261023-prompt-reconciliation/REMAINING.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/StoreFlow_PASS5_PROMPT.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/StoreFlow_PASS5_PROMPT.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/StoreFlow_PASS5_PROMPT.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/StoreFlow_PASS5_PROMPT.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/StoreFlow_PASS5_PROMPT.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/StoreFlow_PASS5_PROMPT.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/StoreFlow_PASS5_PROMPT.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/StoreFlow_PASS5_PROMPT.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "target": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "resolved": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "exists": true
+    }
+  ]
+}

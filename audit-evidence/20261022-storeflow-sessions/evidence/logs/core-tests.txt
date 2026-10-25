@@ -1,0 +1,248 @@
+
+ RUN  v4.1.12 D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows
+
+ ❯ test/trade-session.test.ts (15 tests | 7 failed) 496ms
+   × round trips edited copies, excluded rows, hidden columns, five undo entries and a partial draft 47ms
+   × preserves original bytes once for several sheets, cell types, formula and native dates 46ms
+   × can reparse multiple embedded formats without consulting saved paths 36ms
+   × rebuilds formula provenance and rejects a forged value/flag even with recalculated hashes 16ms
+   × keeps the last saved container intact on write failure and removes only its own temporary file 10ms
+   × IPC replacement is atomic, old plans fail after restore and ledger documents are untouched 58ms
+   × guards original sources/hardlinks across sessions and explicitly reconnects only identical bytes 53ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/trade-session.test.ts > round trips edited copies, excluded rows, hidden columns, five undo entries and a partial draft
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ test/trade-session.test.ts:77:57
+     75|   expect(restored.session.tables[0].rows).toHaveLength(2);
+     76|   undoTrade(restored.session);
+     77|   expect(restored.session.hidden.get(id)?.has("Stock")).toBe(false);
+       |                                                         ^
+     78| });
+     79|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  test/trade-session.test.ts > preserves original bytes once for several sheets, cell types, formula and native dates
+AssertionError: expected [ '001', null, ' ', true, …(4) ] to match object [ '001', null, ' ', true ]
+
+- Expected
++ Received
+
+  [
+    "001",
+    null,
+    " ",
+    true,
++   "2026-10-20",
++   "=1+1",
++   0,
++   "0",
+  ]
+
+ ❯ test/trade-session.test.ts:93:37
+     91|   const { session } = await readTradeSession(file);
+     92|   expect(session.tables).toEqual(s.tables);
+     93|   expect(session.tables[0].rows[0]).toMatchObject(["001", null, " ", t…
+       |                                     ^
+     94|   const output = path.join(dir, "types-copy.xlsx");
+     95|   await exportOriginal(session, session.tables[0].id, output);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  test/trade-session.test.ts > can reparse multiple embedded formats without consulting saved paths
+Error: Файл сеанса повреждён или имеет неподдерживаемый формат
+ ❯ invalid src/core/trading/session-file.ts:13:23
+     11| const magic = Buffer.from("SFTRADE1");
+     12| const checksum = (b: Buffer) => createHash("sha256").update(b).digest(…
+     13| const invalid = () => new Error("Файл сеанса повреждён или имеет непод…
+       |                       ^
+     14| const excessive = () => new Error("Превышен безопасный размер сеанса");
+     15| const uuid = z.string().uuid();
+ ❯ readTradeSession src/core/trading/session-file.ts:220:25
+ ❯ test/trade-session.test.ts:107:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  test/trade-session.test.ts > rebuilds formula provenance and rejects a forged value/flag even with recalculated hashes
+ZodError: [
+  {
+    "code": "too_big",
+    "maximum": 9007199254740991,
+    "note": "Integers must be within the safe integer range.",
+    "origin": "int",
+    "inclusive": true,
+    "path": [
+      "sources",
+      0,
+      "identity",
+      "ino"
+    ],
+    "message": "Too big: expected int to be <=9007199254740991"
+  },
+  {
+    "origin": "number",
+    "code": "too_big",
+    "maximum": 9007199254740991,
+    "inclusive": true,
+    "path": [
+      "sources",
+      0,
+      "identity",
+      "ino"
+    ],
+    "message": "Too big: expected number to be <=9007199254740991"
+  }
+]
+ ❯ writeTradeSession src/core/trading/session-file.ts:147:35
+    145|   const sources = [...new Set([...s.raw.values()].map(raw => raw.sourc…
+    146|   const savedAt = new Date().toISOString();
+    147|   const metadata = manifestSchema.parse({
+       |                                   ^
+    148|     version: 1, creator: brand.version, savedAt, revision: s.revision,
+    149|     state: { bytes: state.length, hash: checksum(state) },
+ ❯ test/trade-session.test.ts:131:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  test/trade-session.test.ts > keeps the last saved container intact on write failure and removes only its own temporary file
+ZodError: [
+  {
+    "code": "too_big",
+    "maximum": 9007199254740991,
+    "note": "Integers must be within the safe integer range.",
+    "origin": "int",
+    "inclusive": true,
+    "path": [
+      "sources",
+      0,
+      "identity",
+      "ino"
+    ],
+    "message": "Too big: expected int to be <=9007199254740991"
+  },
+  {
+    "origin": "number",
+    "code": "too_big",
+    "maximum": 9007199254740991,
+    "inclusive": true,
+    "path": [
+      "sources",
+      0,
+      "identity",
+      "ino"
+    ],
+    "message": "Too big: expected number to be <=9007199254740991"
+  }
+]
+ ❯ writeTradeSession src/core/trading/session-file.ts:147:35
+    145|   const sources = [...new Set([...s.raw.values()].map(raw => raw.sourc…
+    146|   const savedAt = new Date().toISOString();
+    147|   const metadata = manifestSchema.parse({
+       |                                   ^
+    148|     version: 1, creator: brand.version, savedAt, revision: s.revision,
+    149|     state: { bytes: state.length, hash: checksum(state) },
+ ❯ test/trade-session.test.ts:141:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  test/trade-session.test.ts > IPC replacement is atomic, old plans fail after restore and ledger documents are untouched
+ZodError: [
+  {
+    "code": "too_big",
+    "maximum": 9007199254740991,
+    "note": "Integers must be within the safe integer range.",
+    "origin": "int",
+    "inclusive": true,
+    "path": [
+      "sources",
+      0,
+      "identity",
+      "ino"
+    ],
+    "message": "Too big: expected int to be <=9007199254740991"
+  },
+  {
+    "origin": "number",
+    "code": "too_big",
+    "maximum": 9007199254740991,
+    "inclusive": true,
+    "path": [
+      "sources",
+      0,
+      "identity",
+      "ino"
+    ],
+    "message": "Too big: expected number to be <=9007199254740991"
+  }
+]
+ ❯ writeTradeSession src/core/trading/session-file.ts:147:35
+    145|   const sources = [...new Set([...s.raw.values()].map(raw => raw.sourc…
+    146|   const savedAt = new Date().toISOString();
+    147|   const metadata = manifestSchema.parse({
+       |                                   ^
+    148|     version: 1, creator: brand.version, savedAt, revision: s.revision,
+    149|     state: { bytes: state.length, hash: checksum(state) },
+ ❯ tradeSessionSave src/core/modules/trading.ts:110:30
+ ❯ Service.execute src/core/service.ts:274:14
+ ❯ test/trade-session.test.ts:159:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  test/trade-session.test.ts > guards original sources/hardlinks across sessions and explicitly reconnects only identical bytes
+ZodError: [
+  {
+    "code": "too_big",
+    "maximum": 9007199254740991,
+    "note": "Integers must be within the safe integer range.",
+    "origin": "int",
+    "inclusive": true,
+    "path": [
+      "sources",
+      0,
+      "identity",
+      "ino"
+    ],
+    "message": "Too big: expected int to be <=9007199254740991"
+  },
+  {
+    "origin": "number",
+    "code": "too_big",
+    "maximum": 9007199254740991,
+    "inclusive": true,
+    "path": [
+      "sources",
+      0,
+      "identity",
+      "ino"
+    ],
+    "message": "Too big: expected number to be <=9007199254740991"
+  }
+]
+ ❯ writeTradeSession src/core/trading/session-file.ts:147:35
+    145|   const sources = [...new Set([...s.raw.values()].map(raw => raw.sourc…
+    146|   const savedAt = new Date().toISOString();
+    147|   const metadata = manifestSchema.parse({
+       |                                   ^
+    148|     version: 1, creator: brand.version, savedAt, revision: s.revision,
+    149|     state: { bytes: state.length, hash: checksum(state) },
+ ❯ tradeSessionSave src/core/modules/trading.ts:110:30
+ ❯ Service.execute src/core/service.ts:274:14
+ ❯ test/trade-session.test.ts:186:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 8 passed (15)
+   Start at  16:16:28
+   Duration  2.29s (transform 919ms, setup 0ms, import 1.63s, tests 496ms, environment 0ms)
+

@@ -1,0 +1,2165 @@
+{
+  "total": 532,
+  "modified": 38,
+  "untracked": 494,
+  "groups": {
+    "root": {
+      "modified": 3,
+      "untracked": 3
+    },
+    "docs": {
+      "modified": 8,
+      "untracked": 3
+    },
+    "src": {
+      "modified": 26,
+      "untracked": 7
+    },
+    "test": {
+      "modified": 1,
+      "untracked": 9
+    },
+    "audit-evidence": {
+      "modified": 0,
+      "untracked": 464
+    },
+    "prompts": {
+      "modified": 0,
+      "untracked": 7
+    },
+    "scripts": {
+      "modified": 0,
+      "untracked": 1
+    }
+  },
+  "files": [
+    {
+      "status": " M",
+      "path": ".gitignore"
+    },
+    {
+      "status": " M",
+      "path": "AGENTS.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/ARCHITECTURE.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/BACKGROUND.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/EXCEL_MODULE.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/KNOWN_LIMITATIONS.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/PROCUREMENT_20261022.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/REQUIREMENTS_MATRIX.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/TRADING.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/USER_GUIDE_RU.md"
+    },
+    {
+      "status": " M",
+      "path": "eslint.config.mjs"
+    },
+    {
+      "status": " M",
+      "path": "src/core/modules/trading.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/core/modules/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/core/modules/workflow.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/core/service.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/core/trading/workbook.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/core/worker.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/core/workflow/engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/core/workflow/steps.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/core/workflow/strings.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/main.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/preload.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/renderer/App.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/renderer/Automation.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/renderer/TradeWorkspace.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/renderer/WorkflowEditor.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/renderer/locales/automation.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/renderer/locales/trading.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/renderer/ui.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/shared/contracts.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/shared/dialogs.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/shared/error-catalog.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/shared/permissions.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/shared/quiet.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/shared/trading.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/shared/workflow-dialogs.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/shared/workflow.ts"
+    },
+    {
+      "status": " M",
+      "path": "test/ui/app.spec.ts"
+    },
+    {
+      "status": "??",
+      "path": "OPEN_STOREFLOW.ps1"
+    },
+    {
+      "status": "??",
+      "path": "SELECT_STOREFLOW_BUILD.ps1"
+    },
+    {
+      "status": "??",
+      "path": "START_HERE.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/AFTER.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/BASELINE.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/BASELINE_STOREFLOW.zip"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/CHANGELOG.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/DESIGN.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/FUNCTION_MATRIX.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/HANDOFF.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/PROMPT.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/REMAINING.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/SOURCE_REVIEW.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/STAGE_DELTA.patch"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/VERIFICATION.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/baseline-archive.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/fixtures/native-edited.xlsx"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/fixtures/native-original.xlsx"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/fixtures/recovered-report.xlsx"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/fixtures/recovered.sftsession"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/artifacts.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/baseline-tests.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/boundary.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/build-win-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/core-complete.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/core-delivery.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/core-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/core-probes.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/delta.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/exclusive-temp-before-fix.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/format-cleanup.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/format-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/format-lifecycle-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/format-same-work-fixed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/format-same-work.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/format-timeout-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/format-timeout.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/format-ui-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/format-undo-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/format.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/lint-complete.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/lint-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/lint-reviewed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/native-excel.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/package-verification.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/reports.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/same-work-before-fix.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/same-work-fixed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/scale-native.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/strict-package-before-ui.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/strict-package-resolved.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/strict-package.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/typecheck-complete.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/typecheck-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/typecheck-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/typecheck-fourth.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/typecheck-reviewed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/typecheck-second.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/typecheck-tests.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/typecheck-third.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/typecheck-timeout.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/ui-close-repeat.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/ui-corrected.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/ui-dev-before-final-guard.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/ui-dev-before-same-work-fix.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/ui-dev-complete.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/ui-expanded.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/ui-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/ui-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/ui-full-reviewed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/ui-packaged-complete.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/ui-targeted-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/ui-timeout-close-fixed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/ui-timeout-close.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/logs/unit-reviewed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/FINAL_RESULT.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/artifacts.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/baseline.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/build-win-result.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/core-probes.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/database-final.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/database-precise-check.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/final-inspection.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/kill-restart.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/native-excel.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/package-verification.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/pipeline-status.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/scale-native.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/signatures.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/source-accepted.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/source-boundary.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/source-delivery.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/source-final.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/source-reviewed.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/strict-package.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/ui-dev-before-final-guard-result.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/ui-dev-before-same-work-fix-result.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/ui-dev-result.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/metadata/ui-packaged-result.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/evidence/screenshots/trade-recovery-1024.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-autosave-recovery/patch-verification.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/AFTER.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/BASELINE.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/BASELINE_STOREFLOW.zip"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/CHANGELOG.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/FUNCTION_MATRIX.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/HANDOFF.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/NEXT_STAGE_PROMPT.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/PROMPT.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/REMAINING.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/SOURCE_REVIEW.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/STAGE_DELTA.patch"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/VERIFICATION.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/fixtures/recovered-report.xlsx"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/fixtures/recovered.sftsession"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/archive.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/artifacts.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/build-win.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/delta.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/finalize-before-check-scope.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/finalize.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/git-status-before.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/head-before.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/package-verification.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/revert-before-fix.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/revert-fixed-unit.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/revert-ui-before-fix.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/revert-ui-fixed-dev.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/strict-package-before-ui.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/strict-package.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/targeted-unit.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/ui-dev.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/logs/ui-packaged-trading.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/FINAL_RESULT.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/artifacts.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/baseline-archive.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/baseline.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/build-win-result.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/database-after-preview.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/database-after-tests.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/database-before.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/kill-restart.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/package-verification.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/pipeline-status.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/preview-seed.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/preview.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/revert-ui-before-fix-result.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/revert-ui-fixed-dev-result.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/signatures.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/source-before.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/source-boundary.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/source-final.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/strict-package.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/targeted-unit-result.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/ui-dev-result.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/metadata/ui-packaged-result.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/evidence/screenshots/trade-recovery-1024.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-recheck/patch-verification.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/AFTER.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/BASELINE.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/BASELINE_STOREFLOW.zip"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/CHANGELOG.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/DESIGN.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/FUNCTION_MATRIX.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/HANDOFF.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/PROMPT.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/REMAINING.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/SOURCE_REVIEW.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/STAGE_DELTA.patch"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/VERIFICATION.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/after-reviewed.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/after.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/background-restored.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/background-session.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/baseline-archive.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/baseline.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/boundary-before.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/boundary-final-first.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/boundary-final-initial.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/boundary-final.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/final-freeze.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/final-reviewed.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/fixtures/generated.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/fixtures/native-excel.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/fixtures/native.sftsession"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/fixtures/source-copy.xlsx"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/fixtures/source-edited.xlsx"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/fixtures/store-report.xlsx"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/background-session-reviewed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/background-session.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/baseline-tests.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/build-ui.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/build-win-reviewed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/build-win.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/core-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/core-tests-second.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/core-tests-third.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/core-tests.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/diff-check.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/fixtures-reviewed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/fixtures.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/grouped-before-fix.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/lint-complete.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/missing-source-before-fix.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/native-excel-reviewed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/native-excel-verified.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/native-excel.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/package-reviewed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/package-verification.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/scale-reviewed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/scale.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/typecheck-complete-second.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/typecheck-complete.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/typecheck-core.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/typecheck-ui.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/ui-full.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/ui-packaged-full.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/ui-packaged.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/ui-reviewed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/ui-session-corrected.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/ui-targeted.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/unit-full.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/logs/unit-reviewed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/native-excel.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/native-probe.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/package-verification-initial.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/package-verification.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/patch-verification-initial.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/restored-1024.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/scale-initial.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/scale.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/signatures-initial.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/signatures.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/source-boundary-initial.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/source-boundary.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/strict-documents-initial.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/evidence/strict-documents.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261022-storeflow-sessions/patch-verification.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/CHANGES.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/FUNCTION_MATRIX.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/HANDOFF.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/RESULT.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/STAGE_DELTA.patch"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/VERIFICATION.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/CURRENT.before.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/RESULT.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/boundary.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/check-boundary.cjs"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/check-shortcuts.ps1"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/database-after.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/database-before.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/database-exact-final.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/early-close-errors.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/early-close-probe.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/finalize.cjs"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/finalize.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/finalize.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/git-before.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/git-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/launcher-example-check.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/launcher-example-check.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/launcher-main-check.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/launcher-main-check.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/launcher-tests-first.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/launcher-tests-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/launcher-tests.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/launcher-tests.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/launcher-workflow.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/lint.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/lint.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/package-verification.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/package-verification.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/package-verification.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/patch-check.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/patch-check.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/patch-parse.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/qa-launcher-first.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/qa-launcher-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/qa-launcher.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/qa-launcher.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/qa-launcher.mjs"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/qa-launcher.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/reproduce-before.cjs"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/reproduction.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/same-build-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/select-current-check.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/select-current-check.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/shortcuts-live-first.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/shortcuts-live-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/shortcuts-live.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/shortcuts-live.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/shortcuts-live.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/tests-1701.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/tests-1701.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/tests-first.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/tests-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/tests.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/tests.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/typecheck.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/typecheck.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/ui-packaged.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-launcher/evidence/ui-packaged.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/HANDOFF.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/LOCATIONS.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/MOVES.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/RESULT.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/SOURCE_CHANGES.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/VERIFICATION.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/RESULT.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/database-after.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/database-before.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/excel-relocated-first.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/excel-relocated.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/finalize.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/git-status-after.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/git-status-before.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/gitignore-before.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/hidden-check.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/inventory-open-preview-failed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/inventory.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/inventory.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/launcher-example-check.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/launcher-main-check.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/launcher-start-current.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/launcher-start-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/lint-before-exclusion.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/lint-before-exclusion.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/lint.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/lint.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/live-launch.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/move-verified.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/move-verified.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/move.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/moved.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/package-verification.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/package-verification.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/package-verification.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/qa-before-short-paths.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/qa-before-short-paths.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/qa-history-selector-failure.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/qa-relocation.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/qa-relocation.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/qa-relocation.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/relocated-workflow.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/rewrite.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/rewritten.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/short-moves.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/short-rewritten.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/shortcut-hash-module-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/shortcuts.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/tests.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/tests.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/typecheck.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/typecheck.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/ui-packaged.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/ui-packaged.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-layout/evidence/whitespace.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/AFTER.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/AUDIT_RECONCILIATION.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/BASELINE.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/BASELINE_STOREFLOW.zip"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/CHANGELOG.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/DESIGN.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/FUNCTION_MATRIX.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/HANDOFF.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/PROMPT.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/REMAINING.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/RESULT.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/SOURCE_REVIEW.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/STAGE_DELTA.patch"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/VERIFICATION.md"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/artifacts.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/audit-inventory.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/baseline-archive-verified.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/acceptance-probes.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/acceptance-probes.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/acceptance-probes.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/accepted-source.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/artifacts.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/artifacts.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/baseline-archive-verified.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/baseline-archive.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/baseline.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/build-probes.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/build-win-before-i18n-fix.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/build-win-before-i18n-fix.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/build-win-before-notice-guard.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/build-win-before-notice-guard.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/build-win-final.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/build-win-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/database-after.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/database-before.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/finish.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/git-status-after.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/git-status-before.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/graceful-quit.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/graceful-quit.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/graceful-quit.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/lint-current.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/lint-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/native-excel.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/native-excel.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/native-excel.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/oversized-before-fix.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/oversized-fixed.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/package-verification.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/package-verification.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/package-verification.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/packaged-fixtures/input.xlsx"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/packaged-fixtures/run.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/packaged-fixtures/trade-plan.xlsx"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/prepare-preview.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/preview.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/prior-preview-after.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/process-probes-initial.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/process-probes-initial.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/process-probes.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/process-probes.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/process-probes.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/signatures.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/source-before-i18n-fix.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/source-before-notice-guard.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/source-final.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/strict-package.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/strict-package.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/strict-package.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/typecheck-current.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/typecheck-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/typecheck-second.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final-results/.last-run.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final-results/a11y-structure.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final-results/print-boundaries-PDF-keeps-760bf--a-file-after-write-failure/long-document.pdf"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final-results/print-boundaries-PDF-keeps-760bf--a-file-after-write-failure/preview.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final-results/screenshots/audit-evidence__20261022-storeflow-sessions__evidence__restored-1024.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final-results/screenshots/audit-remediation__evidence__screenshots__workbook.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final-results/screenshots/docs__screenshots__acceptance.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final-results/screenshots/docs__screenshots__demo-dark.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final-results/screenshots/docs__screenshots__scaling.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final-results/screenshots/docs__screenshots__trade-recovery-1024.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final-results/screenshots/docs__screenshots__trade-workflow-1024.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final-results/screenshots/modernization__evidence__screenshots__trading-analytics.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-dev-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-expanded.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final-results/.last-run.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final-results/a11y-structure.json"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final-results/print-boundaries-PDF-keeps-760bf--a-file-after-write-failure/long-document.pdf"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final-results/print-boundaries-PDF-keeps-760bf--a-file-after-write-failure/preview.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final-results/screenshots/audit-evidence__20261022-storeflow-sessions__evidence__restored-1024.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final-results/screenshots/audit-remediation__evidence__screenshots__workbook.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final-results/screenshots/docs__screenshots__acceptance.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final-results/screenshots/docs__screenshots__demo-dark.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final-results/screenshots/docs__screenshots__scaling.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final-results/screenshots/docs__screenshots__trade-recovery-1024.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final-results/screenshots/docs__screenshots__trade-workflow-1024.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final-results/screenshots/modernization__evidence__screenshots__trading-analytics.png"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/ui-packaged-final.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/whitespace.exit"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/whitespace.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/workflow-expanded.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/workflow-final-targeted.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/workflow-first.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/evidence/workflow-regression.txt"
+    },
+    {
+      "status": "??",
+      "path": "audit-evidence/20261023-storeflow-trade-workflow/patch-verification.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/TRADING_AUTOSAVE_RECOVERY_20261022.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/TRADING_SESSIONS_20261022.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/TRADING_WORKFLOW_20261023.md"
+    },
+    {
+      "status": "??",
+      "path": "prompts/storeflow/STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md"
+    },
+    {
+      "status": "??",
+      "path": "prompts/storeflow/STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md"
+    },
+    {
+      "status": "??",
+      "path": "prompts/storeflow/STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md"
+    },
+    {
+      "status": "??",
+      "path": "prompts/storeflow/STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md"
+    },
+    {
+      "status": "??",
+      "path": "prompts/storeflow/STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md"
+    },
+    {
+      "status": "??",
+      "path": "prompts/storeflow/STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md"
+    },
+    {
+      "status": "??",
+      "path": "prompts/storeflow/StoreFlow_PASS5_PROMPT.md"
+    },
+    {
+      "status": "??",
+      "path": "scripts/storeflow-local.ps1"
+    },
+    {
+      "status": "??",
+      "path": "src/core/trading/plan-report.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/core/trading/recovery.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/core/trading/session-file.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/core/workflow/trade.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/renderer/trade-autosave.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/renderer/trade-lifecycle.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/shared/workflow-trade-text.ts"
+    },
+    {
+      "status": "??",
+      "path": "test/local-launcher.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "test/trade-autosave.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "test/trade-lifecycle.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "test/trade-recovery.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "test/trade-session.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "test/ui/trade-recovery.spec.ts"
+    },
+    {
+      "status": "??",
+      "path": "test/ui/trade-session.spec.ts"
+    },
+    {
+      "status": "??",
+      "path": "test/ui/workflow-trade.spec.ts"
+    },
+    {
+      "status": "??",
+      "path": "test/workflow-trade.test.ts"
+    }
+  ]
+}

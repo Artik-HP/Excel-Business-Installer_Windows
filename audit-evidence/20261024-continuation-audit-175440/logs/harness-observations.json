@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-10-24T16:10:25.0343703Z",
+  "argumentHarness": {
+    "corrected": "single --output=PATH argument",
+    "original": "--output= followed by separate positional path",
+    "verifiedNativeArgs": [
+      "--output=",
+      "stage/ui-dev"
+    ],
+    "listedTests": 180
+  },
+  "uiObservation": {
+    "rootCause": "not established",
+    "test": "U04 renaming a hidden column keeps it hidden",
+    "trace": "local-work/stages/20261024-continuation-audit-175440/ui-dev-retry/excel-audit-regressions-U0-5c55d-dden-column-keeps-it-hidden/trace.zip",
+    "assertions": "completed",
+    "failure": "timeout in afterEach at app.close"
+  },
+  "shortTemp": "local-work/stages/ca175440/t",
+  "shortTempOwner": "local-work/stages/ca175440/OWNER.json"
+}

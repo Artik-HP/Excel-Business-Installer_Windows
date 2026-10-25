@@ -1,0 +1,251 @@
+
+> storeflow-desktop@0.4.3 test
+> vitest run --reporter=default --reporter=json --outputFile= D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\audit-evidence\20261024-continuation-audit-175440\logs\baseline-unit.json
+
+
+ RUN  v4.1.12 D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows
+
+ ✓ test/workflow.test.ts (59 tests) 4667ms
+ ✓ test/remediation.test.ts (22 tests) 5149ms
+     ✓ recovers a real terminated process; rejects post-crash edits=false  1355ms
+     ✓ recovers a real terminated process; rejects post-crash edits=true  971ms
+   ✓ a real exit during database replacement cannot retain transfer authority or imported queued jobs  1081ms
+ ✓ test/document-row-cut.test.ts (5 tests) 8217ms
+     ✓ прайс-лист: на 20005 товаров показано 20000 строк и сказано, что остальные не вошли  345ms
+     ✓ подпись на языке документа: украинский и английский  454ms
+     ✓ граница: ровно maxRows товаров — все строки, подписи нет; на единицу меньше — тоже  733ms
+     ✓ XLSX-файл: ровно maxRows строк данных и подпись под ними (файл открывается, подпись читается)  1912ms
+     ✓ отчёт «Каталог» как документ: те же правила  4772ms
+ ✓ test/list-limits-journals.test.ts (13 tests) 3348ms
+     ✓ 505 действующих резервов: по умолчанию 500 самых новых, «ещё» доводит до всех  1261ms
+     ✓ выдача при ровно 500 резервов — все 500, и окно по равенству честно предупреждает «могут быть скрыты»  1747ms
+ ✓ test/snapshot-lists.test.ts (7 tests) 3090ms
+     ✓ после 200 новых документов и при выбранном периоде его всё ещё можно получить  530ms
+     ✓ чужая точка его не видит, а после получения лишней строки нет  467ms
+     ✓ при строках сверх предела отдаётся ровно предел, а поиск находит и «лишнюю» строку  1773ms
+ ✓ test/assistant.test.ts (37 tests) 2286ms
+ ✓ test/documents.test.ts (30 tests) 1986ms
+     ✓ shortens the preview but not the file  438ms
+ ✓ test/users.test.ts (21 tests) 3038ms
+     ✓ pauses after five wrong attempts, even for the right PIN, and grows the pause  338ms
+     ✓ re-enables a switched-off owner and ends the pause  346ms
+ ✓ test/pricelist.test.ts (23 tests) 1986ms
+ ✓ test/transfer-conditions.test.ts (4 tests) 2691ms
+     ✓ выбранные строки совпадают с независимым вычислителем (случайные условия и данные)  1497ms
+     ✓ move: выбранное и остаток вместе дают весь источник без потерь и дублей  1137ms
+ ✓ test/audit.test.ts (25 tests) 2295ms
+ ✓ test/safe-regex.test.ts (30 tests) 1343ms
+     ✓ interrupts a chain of overlapping repeats instead of hanging the worker  775ms
+ ✓ test/migrations.test.ts (21 tests) 1432ms
+     ✓ verifies, restores and migrates a v1 backup, keeping a recovery copy  401ms
+ ✓ test/workflow-trade.test.ts (28 tests) 2697ms
+ ✓ test/purchasing.test.ts (19 tests) 1337ms
+ ✓ test/connections-write-options.test.ts (17 tests) 1053ms
+     ✓ повреждённый или неожиданный ответ настроек не превращается в произвольные параметры записи  350ms
+ ✓ test/extended.test.ts (11 tests) 1046ms
+   ✓ demo reset preserves real data and saves a recovery backup  376ms
+ ✓ test/xlsx-shared-strings.test.ts (2 tests) 1028ms
+   ✓ the in-memory path is faster than the disk index  753ms
+ ✓ test/transfers-ledger.test.ts (13 tests) 857ms
+     ✓ снимок показывает все открытые перемещения, самые давние первыми, сколько бы их ни было  768ms
+ ❯ test/audit-independent.test.ts (9 tests | 2 failed) 873ms
+   ✓ AUDIT-DATA-01 googleSheets preserves cells wider than the first/header row 15ms
+   ✓ AUDIT-DATA-01 rest preserves cells wider than the first/header row 1ms
+   ✓ AUDIT-XLSX-01 preserves numeric/boolean types through a table roundtrip 60ms
+   ✓ AUDIT-XLSX-02 decodes Excel serial 1 as 1900-01-01 7ms
+   ✓ AUDIT-DB-01 integrity diagnosis detects lot balance / aggregate / movements divergence 90ms
+   × AUDIT-RESTORE-01 refuses a restored transfer journal that grants unapproved file-copy paths 179ms
+   ✓ AUDIT-REGEX-01 rejects or bounds ambiguous-alternation regex execution 118ms
+   × AUDIT-RESTORE-02 does not activate imported folder grants and enabled schedules without rebinding 133ms
+   ✓ AUDIT-RACE-01 a disposed workflow cannot back up the replacement demo database 268ms
+ ✓ test/stock.test.ts (21 tests) 1196ms
+ ✓ test/local-launcher.test.ts (35 tests) 22994ms
+     ✓ -Check validates the main profile without any file writes  857ms
+     ✓ -Example -Check selects a different existing profile without file writes  558ms
+     ✓ a missing profile is rejected and never created  790ms
+     ✓ an empty existing profile directory cannot replace saved work  543ms
+     ✓ main and example cannot silently share one profile  589ms
+     ✓ missing demo material does not prevent opening an existing main profile  983ms
+     ✓ rejects invalid bundle path "../outside"  591ms
+     ✓ rejects invalid bundle path "C:/outside"  445ms
+     ✓ rejects invalid bundle path "old:stream"  461ms
+     ✓ a nested runtime junction cannot bypass the project boundary  525ms
+     ✓ a profile junction is refused  504ms
+     ✓ a missing Electron component is caught before launch  536ms
+     ✓ rejects a corrupted win-unpacked/StoreFlow Business Manager.exe  512ms
+     ✓ rejects a corrupted win-unpacked/resources/app.asar  521ms
+     ✓ hashes critical files even when manifest uses equivalent spelling win-unpacked\resources\app.asar  932ms
+     ✓ hashes critical files even when manifest uses equivalent spelling win-unpacked/./resources/app.asar  1041ms
+     ✓ selector -Check hashes every manifest file and writes nothing  635ms
+     ✓ a corrupted installer also prevents selection  530ms
+     ✓ rejects duplicate in manifest without changing the selection  594ms
+     ✓ rejects bad hash in manifest without changing the selection  550ms
+     ✓ rejects missing required in manifest without changing the selection  556ms
+     ✓ rejects wrong size in manifest without changing the selection  591ms
+     ✓ rejects escape in manifest without changing the selection  593ms
+     ✓ invalid CURRENT JSON does not trigger default profiles  571ms
+     ✓ an empty manifest is refused  542ms
+     ✓ selection saves the exact previous configuration and preserves both profiles and extra fields  587ms
+     ✓ the same selection is a no-op without extra history  1056ms
+     ✓ equivalent path spelling does not create a false build change  562ms
+     ✓ a concurrent selection lock refuses the change without touching CURRENT  531ms
+     ✓ failed atomic replacement leaves the previous selection intact and removes its temporary file  683ms
+     ✓ missing required configuration fields cannot select a default profile  567ms
+     ✓ previous selection is checked and restored while retaining present-day profiles  1638ms
+     ✓ rollback rejects a damaged old build and keeps the current selection  1001ms
+     ✓ previous selection with no history gives an error without file writes in check mode  544ms
+ ✓ test/table-engine.test.ts (16 tests) 760ms
+stderr | test/excel-dates-roundtrip.test.ts > даты Excel переживают открытие и сохранение книги > ODS: дата записывается датой
+unrecognized character . in ODF format dd.mm.yyyy
+unrecognized character . in ODF format dd.mm.yyyy
+unrecognized character . in ODF format dd.mm.yyyy hh:mm
+unrecognized character . in ODF format dd.mm.yyyy hh:mm
+unrecognized character   in ODF format dd.mm.yyyy hh:mm
+
+stderr | test/excel-dates-roundtrip.test.ts > общий писатель таблиц принимает даты > ODS: дата — датой
+unrecognized character . in ODF format dd.mm.yyyy
+unrecognized character . in ODF format dd.mm.yyyy
+unrecognized character - in ODF format yyyy-mm-dd hh:mm:ss
+unrecognized character - in ODF format yyyy-mm-dd hh:mm:ss
+unrecognized character   in ODF format yyyy-mm-dd hh:mm:ss
+
+ ✓ test/excel-dates-roundtrip.test.ts (16 tests) 980ms
+ ✓ test/reportbuilder.test.ts (13 tests) 801ms
+ ✓ test/error-i18n.test.ts (13 tests) 880ms
+     ✓ в каталоге есть каждое русское сообщение из new Error(...) в src/core, src/shared и main.ts  615ms
+ ✓ test/excel-commercial.test.ts (9 tests) 838ms
+     ✓ streams more than the editor limit and reports progress without reading the file with readFile  595ms
+ ✓ test/excel.test.ts (10 tests) 779ms
+ ✓ test/trade-next.test.ts (20 tests) 1055ms
+     ✓ drafts survive closing the database, and demo uses its own empty namespace  406ms
+ ✓ test/trade-session.test.ts (23 tests) 779ms
+ ✓ test/analysis.test.ts (13 tests) 979ms
+ ✓ test/table-transfer.test.ts (28 tests) 698ms
+ ✓ test/trade-recovery.test.ts (21 tests) 607ms
+ ✓ test/ledger.test.ts (29 tests) 669ms
+ ✓ test/transfer-module.test.ts (11 tests) 712ms
+ ✓ test/csv-roundtrip.test.ts (5 tests) 415ms
+ ✓ test/workflow-isolation.test.ts (4 tests) 531ms
+ ✓ test/trading.test.ts (43 tests) 514ms
+ ✓ test/workflow-restore.test.ts (3 tests) 599ms
+ ✓ test/excel-audit-regressions.test.ts (29 tests) 544ms
+ ✓ test/trading-filters.test.ts (5 tests) 481ms
+     ✓ перемещает только между строками, прошедшими фильтры, и сохраняет учёт (случайные наборы)  424ms
+ ✓ test/perf-equivalence.test.ts (5 tests) 446ms
+ ✓ test/metrics-top-categories.test.ts (5 tests) 439ms
+ ✓ test/audit-session.test.ts (6 tests) 577ms
+ ✓ test/table-csv.test.ts (34 tests) 454ms
+     ✓ streams 200k rows through a small buffer  422ms
+ ✓ test/integrations.test.ts (29 tests) 345ms
+ ✓ test/table-tools.test.ts (7 tests) 369ms
+ ✓ test/trading-exclude-export.test.ts (6 tests) 468ms
+ ✓ test/list-limits.test.ts (6 tests) 409ms
+ ✓ test/onedrive-size-limits.test.ts (8 tests) 306ms
+ ✓ test/excel-compatibility.test.ts (53 tests) 507ms
+   ✓ exports an actual formula, keeps source formatting and existing formulas, and protects sources  304ms
+ ✓ test/audit-20261016.test.ts (9 tests) 532ms
+   ✓ AUD16-TYPES-UI: real excelExport preserves number and boolean cell types  393ms
+ ✓ test/trading-csv-export.test.ts (4 tests) 360ms
+ ❯ test/telegram-commands.test.ts (14 tests | 1 failed) 239ms
+     ✓ is opt-in and restricts reads and buttons to the configured chat 49ms
+     ✓ handles /start and restarts without replaying acknowledged updates 12ms
+     ✓ handles /help and restarts without replaying acknowledged updates 13ms
+     ✓ handles /report and restarts without replaying acknowledged updates 14ms
+     ✓ handles /orders and restarts without replaying acknowledged updates 12ms
+     × handles /critical and restarts without replaying acknowledged updates 5ms
+     ✓ handles /unknown and restarts without replaying acknowledged updates 13ms
+     ✓ acknowledges authorized callback buttons and ignores foreign callbacks 15ms
+     ✓ answers a button pressed while the program was closed once, although Telegram refuses the stale callback 16ms
+     ✓ does not let a reply Telegram refuses for good (bot blocked) hold back every later command 16ms
+     ✓ still retries a reply after a temporary failure (server error) instead of dropping the command 15ms
+     ✓ backs off on competing polling without resetting or deleting a webhook 5ms
+     ✓ does not send a pending response after the owner disables commands 5ms
+     ✓ formats a real core report, inventory, orders and critical journal without modifying the ledger 48ms
+ ✓ test/integrations-model.test.ts (8 tests) 218ms
+ ✓ test/table-matching.test.ts (16 tests) 180ms
+ ✓ test/lots-search.test.ts (5 tests) 225ms
+ ✓ test/lots-integrity.test.ts (4 tests) 260ms
+ ✓ test/backup-atomic.test.ts (3 tests) 196ms
+ ✓ test/text-order-edges.test.ts (9 tests) 185ms
+ ✓ test/table-formats.test.ts (42 tests) 194ms
+ ✓ test/excel-enhancements.test.ts (11 tests) 200ms
+ ✓ test/connections.test.ts (12 tests) 170ms
+ ✓ test/trade-procurement.test.ts (20 tests) 187ms
+ ✓ test/backup-retention.test.ts (2 tests) 143ms
+ ✓ test/sync-result.test.ts (5 tests) 151ms
+ ✓ test/barcode.test.ts (13 tests) 127ms
+ ✓ test/search-fold-edges.test.ts (9 tests) 113ms
+ ✓ test/reorder-properties.test.ts (4 tests) 120ms
+ ✓ test/trading-templates.test.ts (3 tests) 114ms
+ ✓ test/locales.test.ts (5 tests) 99ms
+ ✓ test/text-order.test.ts (7 tests) 96ms
+ ✓ test/background.test.ts (4 tests) 113ms
+ ✓ test/read-errors.test.ts (4 tests) 113ms
+ ✓ test/graph-sync.test.ts (5 tests) 87ms
+ ✓ test/stale-temps.test.ts (24 tests) 98ms
+ ✓ test/search-single-source.test.ts (3 tests) 84ms
+ ✓ test/table-paths.test.ts (10 tests) 102ms
+ ✓ test/csv-decimal.test.ts (20 tests) 103ms
+ ✓ test/metrics-cache.test.ts (7 tests) 63ms
+ ✓ test/errors.test.ts (14 tests) 85ms
+ ✓ test/number-loose.test.ts (26 tests) 60ms
+ ✓ test/lots.test.ts (5 tests) 51ms
+ ✓ test/report-local-time.test.ts (1 test) 58ms
+ ✓ test/chartmath.test.ts (9 tests) 42ms
+ ✓ test/xlsx-types.test.ts (18 tests) 45ms
+ ✓ test/statement-cache.test.ts (5 tests) 44ms
+ ✓ test/search-fold.test.ts (2 tests) 62ms
+ ✓ test/file-errors.test.ts (19 tests) 59ms
+ ✓ test/local-registry.test.ts (3 tests) 28ms
+ ✓ test/table-clean.test.ts (27 tests) 41ms
+ ✓ test/table-rules.test.ts (22 tests) 20ms
+ ✓ test/background-disable.test.ts (4 tests) 16ms
+ ✓ test/table-expr.test.ts (65 tests) 22ms
+ ✓ test/assistant-parser.test.ts (56 tests) 18ms
+ ✓ test/text-fit.test.ts (5 tests) 43ms
+ ✓ test/reorder.test.ts (24 tests) 14ms
+ ✓ test/formula-checker.test.ts (31 tests) 11ms
+ ✓ test/workflow-schedule.test.ts (11 tests) 10ms
+ ✓ test/trade-autosave.test.ts (11 tests) 11ms
+ ✓ test/permissions.test.ts (12 tests) 9ms
+ ✓ test/formula-not-verified.test.ts (51 tests) 9ms
+ ✓ test/xml-lists.test.ts (5 tests) 8ms
+ ✓ test/table-aliases.test.ts (5 tests) 5ms
+ ✓ test/markup.test.ts (36 tests) 7ms
+ ✓ test/format-date.test.ts (6 tests) 5ms
+ ✓ test/price-parse.test.ts (24 tests) 6ms
+ ✓ test/signing.test.ts (2 tests) 5ms
+ ✓ test/excel-dates.test.ts (5 tests) 4ms
+ ✓ test/telegram-text-limit.test.ts (5 tests) 4ms
+ ✓ test/ipc-error.test.ts (8 tests) 4ms
+ ✓ test/trade-lifecycle.test.ts (2 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/audit-independent.test.ts > AUDIT-RESTORE-01 refuses a restored transfer journal that grants unapproved file-copy paths
+ FAIL  test/audit-independent.test.ts > AUDIT-RESTORE-02 does not activate imported folder grants and enabled schedules without rebinding
+Error: unable to open database file
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/telegram-commands.test.ts > Telegram command receiver > handles /critical and restarts without replaying acknowledged updates
+Error: EPERM: operation not permitted, rename 'D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\local-work\stages\20261024-continuation-audit-175440\temp-baseline\sf-telegram-commands-TXXFnk\integrations.json.adf68b0b-f2a0-43d7-b337-327725dfdabb.tmp' -> 'D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\local-work\stages\20261024-continuation-audit-175440\temp-baseline\sf-telegram-commands-TXXFnk\integrations.json'
+ ❯ IntegrationStore.write src/core/integrations/store.ts:101:10
+     99|         mode: 0o600,
+    100|       });
+    101|       fs.renameSync(temp, this.file);
+       |          ^
+    102|     } finally {
+    103|       fs.rmSync(temp, { force: true });
+ ❯ IntegrationStore.setSecret src/core/integrations/store.ts:152:10
+ ❯ setup test/telegram-commands.test.ts:35:9
+ ❯ test/telegram-commands.test.ts:110:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  2 failed | 110 passed (112)
+      Tests  3 failed | 1720 passed (1723)
+   Start at  17:57:10
+   Duration  39.78s (transform 3.94s, setup 0ms, import 43.40s, tests 98.23s, environment 8ms)
+
+JSON report written to D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261024-continuation-audit-175440/logs/baseline-unit.json

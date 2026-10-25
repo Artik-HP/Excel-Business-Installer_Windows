@@ -1,0 +1,14 @@
+{
+  "ready": true,
+  "pid": 38048,
+  "title": "StoreFlow Business Manager",
+  "visibleWindowHandle": 38932042,
+  "executable": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+  "profile": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022\\preview-profile",
+  "profileDatabaseExists": true,
+  "syntheticOnly": true,
+  "arguments": [
+    "--verify"
+  ],
+  "checkedAtUtc": "2026-10-22T20:12:50.3719535Z"
+}

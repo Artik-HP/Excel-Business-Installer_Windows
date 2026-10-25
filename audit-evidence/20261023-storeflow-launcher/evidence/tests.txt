@@ -1,0 +1,13 @@
+
+> storeflow-desktop@0.4.2 test
+> vitest run
+
+
+ RUN  v4.1.12 D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows
+
+
+ Test Files  111 passed (111)
+      Tests  1703 passed (1703)
+   Start at  10:19:46
+   Duration  50.06s (transform 4.60s, setup 0ms, import 55.06s, tests 125.64s, environment 10ms)
+

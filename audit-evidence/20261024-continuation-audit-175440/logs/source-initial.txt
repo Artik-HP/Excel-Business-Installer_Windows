@@ -1,0 +1,17 @@
+{
+  "directory": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\20261024-continuation-audit-175440-initial",
+  "archive": {
+    "file": "SOURCE.zip",
+    "bytes": 2350437,
+    "sha256": "1d71db3292f586f2e666b337a6e3fe80d7dfc2103e63571f48e90407abcac41f"
+  },
+  "head": "7d171b30e361a2d8928e647a0ff17fb3cb7f0810",
+  "branch": "feature/storeflow-expansion",
+  "ok": true,
+  "files": 480,
+  "zipCrcValid": true,
+  "allHashesMatch": true,
+  "bundleValid": true,
+  "restored": true,
+  "restoredDirectory": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\20261024-continuation-audit-175440-initial\\restore-check"
+}

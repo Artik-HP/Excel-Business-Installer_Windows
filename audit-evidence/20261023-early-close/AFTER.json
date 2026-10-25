@@ -1,0 +1,117 @@
+{
+  "at": "2026-10-23T11:32:37.904Z",
+  "head": "7d171b30e361a2d8928e647a0ff17fb3cb7f0810",
+  "branch": "feature/storeflow-expansion",
+  "headUnchanged": true,
+  "sourceFiles": 470,
+  "sourceMatchesFrozen": true,
+  "sourceChangedFromInitial": [
+    "HANDOFF.md",
+    "START_HERE.md",
+    "docs/TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "prompts/storeflow/README.md",
+    "prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+    "src/main.ts",
+    "src/preload.ts",
+    "test/ui/doc-screenshot.ts"
+  ],
+  "existingObservedFiles": 2681,
+  "existingUnchanged": 2675,
+  "expectedChanges": [
+    {
+      "path": "START_HERE.md",
+      "exists": true,
+      "matches": false
+    },
+    {
+      "path": "docs/TRADING_AUTOSAVE_RECOVERY_20261022.md",
+      "exists": true,
+      "matches": false
+    },
+    {
+      "path": "prompts/storeflow/README.md",
+      "exists": true,
+      "matches": false
+    },
+    {
+      "path": "prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "exists": true,
+      "matches": false
+    },
+    {
+      "path": "test/ui/early-close.spec.ts",
+      "exists": true,
+      "matches": false
+    },
+    {
+      "path": "HANDOFF.md",
+      "exists": true,
+      "matches": false
+    }
+  ],
+  "unexpectedChanges": [],
+  "protectedFiles": [
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\CURRENT.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\storeflow.sqlite",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example\\storeflow.sqlite",
+      "exists": true,
+      "matches": true
+    }
+  ],
+  "botFiles": 106,
+  "botUnchanged": true,
+  "database": {
+    "path": "C:\\Users\\artik\\AppData\\Roaming\\storeflow-desktop\\storeflow.sqlite",
+    "bytes": 471040,
+    "mtime": "2026-10-16T22:21:13.504Z",
+    "sha256": "561badf68dba686d66fe7a0b6de8db00065da177e4e76e05b9ee55edcb11f519",
+    "wal": false,
+    "shm": false
+  },
+  "databaseHashMatches": true,
+  "databaseMetadataMatches": true,
+  "selectedFiles": [
+    {
+      "file": "win-unpacked/resources/app.asar",
+      "sha256": "ad62d6a1499ada3796a27ebf9b6bdbfa1511e862440ceb016659fbcb16c38a85",
+      "matches": true
+    },
+    {
+      "file": "win-unpacked/StoreFlow Business Manager.exe",
+      "sha256": "bac6c28ebb4f91c54d0dec81892d7e302bc952c216a8905b95199f6bfe5ca068",
+      "matches": true
+    }
+  ],
+  "userProcesses": [
+    {
+      "ProcessId": 24300,
+      "ParentProcessId": 33832,
+      "ExecutablePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe"
+    },
+    {
+      "ProcessId": 41004,
+      "ParentProcessId": 24300,
+      "ExecutablePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe"
+    },
+    {
+      "ProcessId": 19904,
+      "ParentProcessId": 24300,
+      "ExecutablePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe"
+    },
+    {
+      "ProcessId": 8956,
+      "ParentProcessId": 24300,
+      "ExecutablePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe"
+    }
+  ],
+  "ok": true
+}

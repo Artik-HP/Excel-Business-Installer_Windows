@@ -1,0 +1,57 @@
+[
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+    "bytes": 59418,
+    "mtime": "2026-10-23T01:09:49.403Z",
+    "sha256": "91c0d925747696474a89ac357bb77a6a946795c1493515c8cc785d031fa42456",
+    "title": "# StoreFlow — автосохранение торговой работы и восстановление после сбоя",
+    "lines": 270
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+    "bytes": 31064,
+    "mtime": "2026-10-23T01:09:49.407Z",
+    "sha256": "342651a5db1c13d98b2cf3c387f8fa892ab590c4bb38006b3f391cd06d452d6c",
+    "title": "# StoreFlow — единый промпт контрольного ремонта и торговой автоматизации, 23.10.2026",
+    "lines": 132
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md",
+    "bytes": 16308,
+    "mtime": "2026-10-22T05:42:42.596Z",
+    "sha256": "b8f5c4bfc0bc8d2581fa4774e4218099632aceb71d2b24fa90ddf8c8c02c56ee",
+    "title": "# StoreFlow — исправления и развитие на основе переданных материалов",
+    "lines": 80
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md",
+    "bytes": 5743,
+    "mtime": "2026-10-23T07:03:35.920Z",
+    "sha256": "705809fc75479b6d30d3b815ea64e6c902341aba6a863ee665ddc74e7d06cc42",
+    "title": "# StoreFlow: проверка переноса и управление локальными сборками",
+    "lines": 38
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+    "bytes": 49489,
+    "mtime": "2026-10-23T01:09:49.417Z",
+    "sha256": "0115a39d7737ad5bf0be8adf2557a92f407091705e815191408f798bafdb57b7",
+    "title": "# StoreFlow — следующий этап: сохраняемые торговые сеансы, исправления и проверка",
+    "lines": 214
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\StoreFlow_PASS5_PROMPT.md",
+    "bytes": 27639,
+    "mtime": "2026-10-23T01:09:49.426Z",
+    "sha256": "94a4b5f66a02e1bcb484bd86775e4310dbc9481a0eb2bdf1a75bf447938f0979",
+    "lines": 237
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md",
+    "bytes": 27953,
+    "mtime": "2026-10-23T01:09:49.422Z",
+    "sha256": "69c306c6db54aaa9413309d777ae60cbf7a00bb9332c90eae5a18897c257f62b",
+    "title": "# StoreFlow — торговый рецепт в автоматизации: файл → план → XLSX → журнал",
+    "lines": 120
+  }
+]

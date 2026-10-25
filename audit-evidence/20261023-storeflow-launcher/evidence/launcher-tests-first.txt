@@ -1,0 +1,64 @@
+
+ RUN  v4.1.12 D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows
+
+ ❯ test/local-launcher.test.ts (28 tests | 3 failed) 20961ms
+     × -Check validates the main profile without any file writes 816ms
+     × -Example -Check selects a different existing profile without file writes 823ms
+     × previous selection is checked and restored while retaining present-day profiles 1291ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/local-launcher.test.ts > local StoreFlow launch and build selection in Windows PowerShell 5.1 > -Check validates the main profile without any file writes
+AssertionError: expected 'D:\\ufffd஥\ufffd\ufffd\ufffd\bisness-…' to be 'D:\Проекты\bisness-excel-desktop\Exce…' // Object.is equality
+
+Expected: "D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\local-work\launcher-tests\case-WXkqYB\local-work\profiles\main"
+Received: "D:\�஥���\bisness-excel-desktop\Excel-Business-Installer_Windows\local-work\launcher-tests\case-WXkqYB\local-work\profiles\main"
+
+ ❯ test/local-launcher.test.ts:68:27
+     66|     const before = snapshot();
+     67|     const value = successful(run("OPEN_STOREFLOW.ps1", ["-Check"]));
+     68|     expect(value.profile).toBe(file("local-work/profiles/main"));
+       |                           ^
+     69|     expect(value.manifestFilesHashed).toBe(2);
+     70|     expect(snapshot()).toEqual(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/local-launcher.test.ts > local StoreFlow launch and build selection in Windows PowerShell 5.1 > -Example -Check selects a different existing profile without file writes
+AssertionError: expected 'D:\\ufffd஥\ufffd\ufffd\ufffd\bisness-…' to be 'D:\Проекты\bisness-excel-desktop\Exce…' // Object.is equality
+
+Expected: "D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\local-work\launcher-tests\case-uEQ6Qe\local-work\profiles\example"
+Received: "D:\�஥���\bisness-excel-desktop\Excel-Business-Installer_Windows\local-work\launcher-tests\case-uEQ6Qe\local-work\profiles\example"
+
+ ❯ test/local-launcher.test.ts:75:27
+     73|     const before = snapshot();
+     74|     const value = successful(run("OPEN_STOREFLOW.ps1", ["-Example", "-…
+     75|     expect(value.profile).toBe(file("local-work/profiles/example"));
+       |                           ^
+     76|     expect(snapshot()).toEqual(before);
+     77|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/local-launcher.test.ts > local StoreFlow launch and build selection in Windows PowerShell 5.1 > previous selection is checked and restored while retaining present-day profiles
+AssertionError: expected 'D:\\ufffd஥\ufffd\ufffd\ufffd\bisness-…' to be 'D:\Проекты\bisness-excel-desktop\Exce…' // Object.is equality
+
+Expected: "D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\local-work\launcher-tests\case-UbdeKR\old"
+Received: "D:\�஥���\bisness-excel-desktop\Excel-Business-Installer_Windows\local-work\launcher-tests\case-UbdeKR\old"
+
+ ❯ test/local-launcher.test.ts:177:101
+    175|     successful(select());
+    176|     const before = snapshot();
+    177|     expect(successful(run("SELECT_STOREFLOW_BUILD.ps1", ["-Previous", …
+       |                                                                                                     ^
+    178|     expect(snapshot()).toEqual(before);
+    179|     write("local-work/profiles/later/storeflow.sqlite", "newer user da…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 25 passed (28)
+   Start at  10:07:47
+   Duration  21.21s (transform 46ms, setup 0ms, import 68ms, tests 20.96s, environment 0ms)
+

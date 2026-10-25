@@ -1,0 +1,6 @@
+src/core/trading/ledger-drafts.ts 82ms
+src/renderer/TradeLedger.tsx 29ms
+src/renderer/TradeHistory.tsx 13ms (unchanged)
+src/renderer/locales/trade-next.ts 4ms (unchanged)
+test/trade-next.test.ts 41ms
+test/ui/trade-next.spec.ts 28ms

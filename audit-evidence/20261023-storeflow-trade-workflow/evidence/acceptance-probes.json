@@ -1,0 +1,30 @@
+{
+  "directory": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\acceptance-9af8f013-a845-4a40-9e8c-b3edcb156291",
+  "fractionalManual": {
+    "quantity": 1.5,
+    "reserve": 1,
+    "stock": 2.75,
+    "incoming": 99,
+    "pack": 0.25,
+    "warningsEqual": true
+  },
+  "openWorkspaces": {
+    "bothSurvive": true,
+    "editedValuesUnchanged": true,
+    "revisionUnchangedBeforeUndo": true,
+    "undoPreserved": true,
+    "manualSessionFileUnchanged": true,
+    "recoveryHashesUnchanged": true,
+    "sourceUnchanged": true
+  },
+  "disposedTrade": {
+    "settled": true,
+    "restoredStatus": "failed",
+    "noNewOutput": true
+  },
+  "demo": {
+    "noExecution": true,
+    "separateRun": true,
+    "noDemoReceipt": true
+  }
+}

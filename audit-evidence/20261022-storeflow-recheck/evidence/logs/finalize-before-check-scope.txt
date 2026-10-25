@@ -1,0 +1,22 @@
+Error: Command failed: git -c safe.directory=D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows -c core.autocrlf=false -C D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows diff --check
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:942:11)
+    at Object.execFileSync (node:child_process:978:15)
+    at main (D:\Проекты\AI_BOT\storeflow-recheck-20261022\finalize.cjs:16:6)
+    at Object.<anonymous> (D:\Проекты\AI_BOT\storeflow-recheck-20261022\finalize.cjs:50:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12) {
+  status: 2,
+  signal: null,
+  output: [
+    null,
+    <Buffer 64 6f 63 73 2f 54 48 49 52 44 5f 50 41 52 54 59 5f 4e 4f 54 49 43 45 53 2e 74 78 74 3a 31 32 33 3a 20 74 72 61 69 6c 69 6e 67 20 77 68 69 74 65 73 70 ... 2176 more bytes>,
+    <Buffer >
+  ],
+  pid: 41288,
+  stdout: <Buffer 64 6f 63 73 2f 54 48 49 52 44 5f 50 41 52 54 59 5f 4e 4f 54 49 43 45 53 2e 74 78 74 3a 31 32 33 3a 20 74 72 61 69 6c 69 6e 67 20 77 68 69 74 65 73 70 ... 2176 more bytes>,
+  stderr: <Buffer >
+}

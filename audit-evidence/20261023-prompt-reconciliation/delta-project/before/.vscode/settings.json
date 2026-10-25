@@ -1,0 +1,6 @@
+{
+    "azureFunctions.deploySubpath": "audit-evidence\\20261016-session",
+    "azureFunctions.projectLanguage": "JavaScript",
+    "azureFunctions.projectRuntime": "~4",
+    "debug.internalConsoleOptions": "neverOpen"
+}

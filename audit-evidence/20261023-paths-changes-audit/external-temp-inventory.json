@@ -1,0 +1,1104 @@
+[
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-проверка-92d9718e-deb4-4d1d-9a3c-195406a96733",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-audit-20261015",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-audit-20261016-4e898f21",
+    "files": 3,
+    "bytes": 129790274,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-audit-20261016-4e898f21\\StoreFlow-Setup-0.3.0.exe",
+        "bytes": 121156418
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-audit-final-20261016-3515e4d7",
+    "files": 2,
+    "bytes": 146900678,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-audit-final-20261016-3515e4d7\\StoreFlow-Setup-0.3.0.exe",
+        "bytes": 121156294
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-baseline",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-big-3c1cct",
+    "files": 6,
+    "bytes": 557914,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-claude-verify-20261018",
+    "files": 103,
+    "bytes": 710647979,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-claude-verify-20261018\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121091973
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-claude-verify-20261018\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121229399
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-claude-verify-20261018\\win-unpacked\\resources\\app.asar",
+        "bytes": 82144016
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-claude-verify-20261018\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-claude-verify-20261018\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021",
+    "files": 23064,
+    "bytes": 2146309012,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261016-independent\\ui-first-run-results\\assistant-assistant-a-requ-4c72c-nd-a-file-with-real-numbers\\trace.zip",
+        "bytes": 8586
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261016-session\\document-after\\documents-documents-changi-1069a-d-preview-and-export-target\\trace.zip",
+        "bytes": 13572
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261016-session\\document-before\\documents-documents-changi-1069a-d-preview-and-export-target\\trace.zip",
+        "bytes": 12046
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261021-pass5-audit\\logs\\packaged-auth-failure\\auth-roles-the-owner-manag-eea66-ast-owner-cannot-be-removed\\trace.zip",
+        "bytes": 13755
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261021-pass5-audit\\logs\\print-layout-red-trace\\print-boundaries-PDF-keeps-760bf--a-file-after-write-failure\\trace.zip",
+        "bytes": 7480
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261021-pass5-audit\\logs\\races-confirmed-traces\\request-races-catalog-igno-b1dcc-fter-the-search-has-changed\\trace.zip",
+        "bytes": 9066
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261021-pass5-audit\\logs\\races-confirmed-traces\\request-races-document-jou-3c1eb-ps-its-latest-document-kind\\trace.zip",
+        "bytes": 8530
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261021-pass5-audit\\logs\\races-confirmed-traces\\request-races-document-sou-0bab9-ps-the-selected-posted-kind\\trace.zip",
+        "bytes": 7323
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261021-pass5-audit\\logs\\races-confirmed-traces\\request-races-price-compar-fde93-s-the-latest-product-search\\trace.zip",
+        "bytes": 8994
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261021-pass5-audit\\logs\\races-confirmed-traces\\request-races-supplier-ord-6da14-fter-an-older-reply-arrives\\trace.zip",
+        "bytes": 9067
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261021-pass5-audit\\logs\\races-red-traces\\request-races-document-jou-3c1eb-ps-its-latest-document-kind\\trace.zip",
+        "bytes": 8459
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261021-pass5-audit\\logs\\races-red-traces\\request-races-document-sou-0bab9-ps-the-selected-posted-kind\\trace.zip",
+        "bytes": 7381
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261021-pass5-audit\\logs\\races-red-traces\\request-races-price-compar-fde93-s-the-latest-product-search\\trace.zip",
+        "bytes": 8985
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\audit-evidence\\20261021-pass5-audit\\logs\\races-red-traces\\request-races-supplier-ord-6da14-fter-an-older-reply-arrives\\trace.zip",
+        "bytes": 8981
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\excel-audit\\20261017-200935\\audit-ui-followup-traces\\audit-ui-U05-folder-select-118ac-rrently-edited-file-pattern\\trace.zip",
+        "bytes": 147338
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\excel-audit\\20261017-200935\\audit-ui-followup-traces\\audit-ui-U06-legacy-editor-supports-the-displayed-column-120\\trace.zip",
+        "bytes": 161985
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U01-date-time-sur-0e3a3-ctual-trading-import-screen\\trace.zip",
+        "bytes": 122493
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U02-incomplete-gr-62f9c-duct-rows-reach-diagnostics\\trace.zip",
+        "bytes": 116858
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U03-computed-nume-ec5d2-keeps-a-numeric-native-type\\trace.zip",
+        "bytes": 122674
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\excel-audit\\20261017-200935\\audit-ui-traces\\audit-ui-U04-renaming-a-hidden-column-keeps-it-hidden\\trace.zip",
+        "bytes": 119822
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\excel-audit\\20261017-200935\\automation-first-failure\\trace.zip",
+        "bytes": 13676
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\excel-compatibility\\20261017\\source-first-failures\\connections-connections-GU-a3f97-nload-upload-and-saved-sync\\trace.zip",
+        "bytes": 7360
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\excel-compatibility\\20261017\\source-first-failures\\excel-formulas-formula-sit-ddc4c-ing-work-through-actual-IPC\\trace.zip",
+        "bytes": 6434
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\release\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121136863
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\release\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121274498
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\release\\win-unpacked\\resources\\app.asar",
+        "bytes": 82471438
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\release\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\release\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\release-msi\\StoreFlow Business Manager 0.4.2.msi",
+        "bytes": 135573504
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\release-msi\\win-unpacked\\resources\\app.asar",
+        "bytes": 82471438
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\release-msi\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-pass5-worktree-20261021\\test\\fixtures\\v1-demo.sqlite",
+        "bytes": 335872
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-codex-20261015-115138",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-commercial-20261015-174830",
+    "files": 3,
+    "bytes": 488462156,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-commercial-20261015-174830\\build-r2\\StoreFlow-Portable-0.3.0.exe",
+        "bytes": 121009253
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-commercial-20261015-174830\\build-r2\\StoreFlow-Setup-0.3.0.exe",
+        "bytes": 121146599
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-commercial-20261015-174830\\build-r2\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-final-build-r4",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-fixes-build",
+    "files": 1,
+    "bytes": 121153795,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-fixes-build\\StoreFlow-Setup-0.3.0.exe",
+        "bytes": 121153795
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-fixes-build2",
+    "files": 1,
+    "bytes": 121155192,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-fixes-build2\\StoreFlow-Setup-0.3.0.exe",
+        "bytes": 121155192
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-fixes-build3",
+    "files": 1,
+    "bytes": 121156390,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-fixes-build3\\StoreFlow-Setup-0.3.0.exe",
+        "bytes": 121156390
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-ig-WiMcCo",
+    "files": 57,
+    "bytes": 8933063,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-ig-WiMcCo\\storeflow.sqlite",
+        "bytes": 4096
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-load-yoFTmB",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-migrate-DFAFN7",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-msi-audit-20261016-0936f633",
+    "files": 2,
+    "bytes": 7854960,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-msi-build-r4",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-msi-final-20261016-e93cc9b5",
+    "files": 3,
+    "bytes": 10143616,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-old-builds-bd4fa755-e5ac-44c1-8aad-2ca6954b3aa9",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass2-final-20261019",
+    "files": 104,
+    "bytes": 846294209,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass2-final-20261019\\StoreFlow Business Manager 0.4.2.msi",
+        "bytes": 135548928
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass2-final-20261019\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121107717
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass2-final-20261019\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121245140
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass2-final-20261019\\win-unpacked\\resources\\app.asar",
+        "bytes": 82200158
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass2-final-20261019\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass2-final-20261019\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass3-final-20261020",
+    "files": 104,
+    "bytes": 846630955,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass3-final-20261020\\StoreFlow Business Manager 0.4.2.msi",
+        "bytes": 135589888
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass3-final-20261020\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121133471
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass3-final-20261020\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121270894
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass3-final-20261020\\win-unpacked\\resources\\app.asar",
+        "bytes": 82443355
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass3-final-20261020\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass3-final-20261020\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass4-final-20261020",
+    "files": 104,
+    "bytes": 846654093,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass4-final-20261020\\StoreFlow Business Manager 0.4.2.msi",
+        "bytes": 135581696
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass4-final-20261020\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121136448
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass4-final-20261020\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121273874
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass4-final-20261020\\win-unpacked\\resources\\app.asar",
+        "bytes": 82468767
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass4-final-20261020\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass4-final-20261020\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-final-20261021",
+    "files": 102,
+    "bytes": 846536359,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-final-20261021\\StoreFlow Business Manager 0.4.2.msi",
+        "bytes": 135573504
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-final-20261021\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121136863
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-final-20261021\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121274284
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-final-20261021\\win-unpacked\\resources\\app.asar",
+        "bytes": 82471438
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-final-20261021\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021",
+    "files": 439,
+    "bytes": 3125401836,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\app-lock-before\\StoreFlow Remediation Test.exe",
+        "bytes": 246306304
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\app-nodesktop\\StoreFlow Remediation Test.exe",
+        "bytes": 246306304
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v1\\StoreFlow Remediation Test 0.4.2.msi",
+        "bytes": 135589888
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v1\\StoreFlow-InstallTest-0.4.2.exe",
+        "bytes": 121274131
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v1\\win-unpacked\\resources\\app.asar",
+        "bytes": 82471447
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v1\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v1\\win-unpacked\\StoreFlow Remediation Test.exe",
+        "bytes": 246306304
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v1-fixed\\StoreFlow-InstallTest-0.4.2.exe",
+        "bytes": 121274354
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v1-fixed\\win-unpacked\\resources\\app.asar",
+        "bytes": 82471447
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v1-fixed\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v1-fixed\\win-unpacked\\StoreFlow Remediation Test.exe",
+        "bytes": 246306304
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v2\\StoreFlow Remediation Test 0.4.3.msi",
+        "bytes": 135602176
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v2\\StoreFlow-InstallTest-0.4.3.exe",
+        "bytes": 121274222
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v2\\win-unpacked\\resources\\app.asar",
+        "bytes": 82471447
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v2\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v2\\win-unpacked\\StoreFlow Remediation Test.exe",
+        "bytes": 246306304
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v2-fixed\\StoreFlow-InstallTest-0.4.3.exe",
+        "bytes": 121274435
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v2-fixed\\win-unpacked\\resources\\app.asar",
+        "bytes": 82471447
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v2-fixed\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\v2-fixed\\win-unpacked\\StoreFlow Remediation Test.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-mutations-EYlbpi",
+    "files": 588,
+    "bytes": 9461988,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-mutations-EYlbpi\\test\\fixtures\\v1-demo.sqlite",
+        "bytes": 335872
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-mutations-EYlbpi\\test-results\\print-boundaries-PDF-keeps-760bf--a-file-after-write-failure\\trace.zip",
+        "bytes": 7856
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-mutations-EYlbpi\\test-results\\request-races-catalog-igno-b1dcc-fter-the-search-has-changed\\trace.zip",
+        "bytes": 9173
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-mutations-EYlbpi\\test-results\\request-races-document-jou-3c1eb-ps-its-latest-document-kind\\trace.zip",
+        "bytes": 8593
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-mutations-EYlbpi\\test-results\\request-races-document-sou-0bab9-ps-the-selected-posted-kind\\trace.zip",
+        "bytes": 7397
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-mutations-EYlbpi\\test-results\\request-races-price-compar-fde93-s-the-latest-product-search\\trace.zip",
+        "bytes": 9109
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-mutations-EYlbpi\\test-results\\request-races-supplier-ord-6da14-fter-an-older-reply-arrives\\trace.zip",
+        "bytes": 9175
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-mutations-PDURka",
+    "files": 569,
+    "bytes": 8068874,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-mutations-PDURka\\test\\fixtures\\v1-demo.sqlite",
+        "bytes": 335872
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-verified-final-20261021",
+    "files": 104,
+    "bytes": 846649500,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-verified-final-20261021\\StoreFlow Business Manager 0.4.2.msi",
+        "bytes": 135573504
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-verified-final-20261021\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121136863
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-verified-final-20261021\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121274498
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-verified-final-20261021\\win-unpacked\\resources\\app.asar",
+        "bytes": 82471438
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-verified-final-20261021\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-verified-final-20261021\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480",
+    "files": 100,
+    "bytes": 845391820,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480\\StoreFlow Business Manager 0.3.0.msi",
+        "bytes": 135233536
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480\\StoreFlow-Portable-0.3.0.exe",
+        "bytes": 121018950
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480\\StoreFlow-Setup-0.3.0.exe",
+        "bytes": 121156297
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480\\win-unpacked\\resources\\app.asar",
+        "bytes": 81841318
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-readiness-20261016-39073480\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229",
+    "files": 100,
+    "bytes": 710263879,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229\\StoreFlow-Portable-0.3.0.exe",
+        "bytes": 121036579
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229\\StoreFlow-Setup-0.3.0.exe",
+        "bytes": 121173999
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229\\win-unpacked\\resources\\app.asar",
+        "bytes": 81901294
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final",
+    "files": 100,
+    "bytes": 710264554,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\StoreFlow-Portable-0.3.0.exe",
+        "bytes": 121036529
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\StoreFlow-Setup-0.3.0.exe",
+        "bytes": 121173949
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\win-unpacked\\resources\\app.asar",
+        "bytes": 81902242
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-msi",
+    "files": 95,
+    "bytes": 603300260,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-msi\\StoreFlow Business Manager 0.3.0.msi",
+        "bytes": 135487488
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-msi\\win-unpacked\\resources\\app.asar",
+        "bytes": 81901294
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-msi\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-msi-final",
+    "files": 95,
+    "bytes": 603288919,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-msi-final\\StoreFlow Business Manager 0.3.0.msi",
+        "bytes": 135475200
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-msi-final\\win-unpacked\\resources\\app.asar",
+        "bytes": 81902242
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-msi-final\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-remediation-final-20261019",
+    "files": 104,
+    "bytes": 846238718,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-remediation-final-20261019\\StoreFlow Business Manager 0.4.2.msi",
+        "bytes": 135544832
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-remediation-final-20261019\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121099351
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-remediation-final-20261019\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121236770
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-remediation-final-20261019\\win-unpacked\\resources\\app.asar",
+        "bytes": 82169780
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-remediation-final-20261019\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-remediation-final-20261019\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-0WSK8J",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-1S9f7H",
+    "files": 61,
+    "bytes": 8826846,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-1S9f7H\\storeflow.sqlite",
+        "bytes": 471040
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-7Wc9UN",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-ECUEnP",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-gKvPv1",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-gRHCbA",
+    "files": 62,
+    "bytes": 8847204,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-gRHCbA\\storeflow.sqlite",
+        "bytes": 471040
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-hkDTpr",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-JPkbfQ",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-KcVC06",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-mhXlG1",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-oxPs1S",
+    "files": 1,
+    "bytes": 676,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-pLqvYI",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-QAjuND",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-QBJuNn",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-R1FeuC",
+    "files": 62,
+    "bytes": 8847624,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-R1FeuC\\storeflow.sqlite",
+        "bytes": 471040
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-rKBodI",
+    "files": 62,
+    "bytes": 8847200,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-rKBodI\\storeflow.sqlite",
+        "bytes": 471040
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-Rzojcj",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-s0DlEY",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-siy0Yb",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-Sj8RTs",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-sYr3wP",
+    "files": 61,
+    "bytes": 7657616,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-sYr3wP\\storeflow.sqlite",
+        "bytes": 471040
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-UCfH4Y",
+    "files": 62,
+    "bytes": 8847433,
+    "artifacts": [
+      {
+        "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-UCfH4Y\\storeflow.sqlite",
+        "bytes": 471040
+      }
+    ],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-wtaCK3",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-Yown4O",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-zkzXqR",
+    "files": 1,
+    "bytes": 712,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-task-Wxrhin",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-ui-GJiiny",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-ui-GUEgYX",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-098753abc66e4bbb87384eae41b8a04f",
+    "files": 7,
+    "bytes": 639329,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-262c0f66bff242fc814a575f7ab60ea1",
+    "files": 7,
+    "bytes": 639329,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-2fab0f706fcc4177998980bdab1ec2b5",
+    "files": 7,
+    "bytes": 639329,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-37e1dd94c9874f9abc9d98c3f92387e1",
+    "files": 7,
+    "bytes": 640831,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-39f8075de1b94dfa98b27ed51bdc0329",
+    "files": 7,
+    "bytes": 639329,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-79fe3ba60f8a493ba5e809a6f0d16efd",
+    "files": 7,
+    "bytes": 639329,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-dbbb833f7e0c491eb8571adaf5953483",
+    "files": 7,
+    "bytes": 639329,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-e75b86a43c9e45c885d23c713ab35232",
+    "files": 7,
+    "bytes": 639329,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-fc254ada205c4881bbe1764b90e8687c",
+    "files": 7,
+    "bytes": 639329,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-ui-qVtLbF",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-ui-xPJkqx",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-xlsx-NURWcc",
+    "files": 0,
+    "bytes": 0,
+    "artifacts": [],
+    "errors": []
+  }
+]

@@ -1,0 +1,183 @@
+Downloading Electron binary...
+Listing tests:
+  a11y-axe.spec.ts:51:1 › every section has no WCAG 2.1 A/AA violations found by axe-core, in the light and the dark theme
+  a11y-axe.spec.ts:86:1 › self-test: axe-core really runs in the window and reports an unnamed button and an image without alt text
+  a11y-structure.spec.ts:128:1 › every section and tab: controls are named, fields labelled, headings ordered, landmarks present
+  a11y-structure.spec.ts:154:1 › language switch updates the lang attribute; every section keeps its structure in English and Ukrainian
+  a11y-structure.spec.ts:175:1 › self-test: the checker really reports an unnamed control, an unlabelled field, a bare dialog, a duplicate id, a positive tabindex and a skipped heading
+  analytics.spec.ts:118:1 › analytics: KPI deltas against the previous period, category ring and heatmap
+  analytics.spec.ts:153:1 › analytics: ABC / XYZ builds a Pareto chart, a matrix and a classified list
+  analytics.spec.ts:177:1 › analytics: stock tab shows turnover, dead stock and low-margin products
+  analytics.spec.ts:204:1 › analytics: the finance tab shows stock value and profit by category
+  analytics.spec.ts:224:1 › report builder: build, chart, export to XLSX and keep a saved view
+  analytics.spec.ts:311:1 › report builder: an empty selection is explained and does not run
+  analytics.spec.ts:331:1 › analytics and the report builder speak English
+  app.spec.ts:75:1 › navigation, empty states, themes, Ukrainian and independent demo
+  app.spec.ts:135:1 › shop acceptance: preview 500 products, receipt, sale, return, export and restore
+  app.spec.ts:254:1 › network transfer, error feedback and IPC boundary
+  app.spec.ts:334:1 › persistence after relaunch and 125% rendering at 1024px
+  app.spec.ts:373:1 › workbook editor corrects cells, appends columns and exports an independent copy
+  app.spec.ts:428:1 › large catalog keeps all categories and finds multiple products inside a document
+  app.spec.ts:506:1 › workbook append at a page boundary edits the correct new row and protects the source
+  app.spec.ts:545:1 › switching to demo clears a catalog category from the real database
+  app.spec.ts:565:1 › settings: system panel with integrity check and English interface
+  app.spec.ts:592:1 › Ctrl+F and Ctrl+R work on the Russian and Ukrainian keyboard layouts
+  app.spec.ts:649:1 › Ctrl+1…Ctrl+9 open sections in menu order on any layout, F5 refreshes, modal windows are not interrupted
+  app.spec.ts:696:1 › opens a windows-1251 CSV, shows format info, re-reads with another encoding and imports
+  app.spec.ts:738:1 › settings: CSV export options are saved and applied
+  assistant.spec.ts:117:1 › assistant: a request becomes a plan with a preview and a file with real numbers
+  assistant.spec.ts:146:1 › assistant: every example from the specification gives a plan
+  assistant.spec.ts:173:1 › assistant: drafts of orders are created only after confirmation and only once
+  assistant.spec.ts:202:1 › assistant: a sales report offers a file and the figures
+  assistant.spec.ts:216:1 › assistant: an unclear or dangerous request does nothing and says so
+  assistant.spec.ts:227:1 › assistant speaks English
+  audit-permissions.spec.ts:8:1 › workflow import enforces cloud-sync permissions at the IPC boundary
+  auth.spec.ts:100:1 › protection: switching on needs a matching PIN, shows the recovery code and keeps you signed in
+  auth.spec.ts:125:1 › sign in: after a restart nothing is shown until the right PIN is entered
+  auth.spec.ts:147:1 › sign in: repeated mistakes make the program wait
+  auth.spec.ts:158:1 › roles: a seller sees only what the role allows and the program itself refuses the rest
+  auth.spec.ts:219:1 › roles: a viewer can read and print but not change anything
+  auth.spec.ts:248:1 › roles: the owner manages users; the last owner cannot be removed
+  auth.spec.ts:279:1 › recovery: the code resets the owner's PIN once and a new code is issued
+  auth.spec.ts:302:1 › protection can be switched off with the owner's PIN
+  auth.spec.ts:320:1 › the program locks itself after fifteen minutes without activity
+  auth.spec.ts:333:1 › the sign-in screen speaks the language of the program
+  automation.spec.ts:97:1 › automation: create a workflow, run it by hand, read the journal, the notice and the menu badge
+  automation.spec.ts:137:1 › automation: a new file in a folder starts the workflow, old files are ignored
+  automation.spec.ts:182:1 › automation: a price list from a folder waits for confirmation, then applies; rejection changes nothing
+  automation.spec.ts:290:1 › automation: export to a file, import it back disabled, delete, English interface
+  automation.spec.ts:362:1 › automation: the editor explains what is wrong with a workflow
+  automation.spec.ts:394:1 › automation: the demonstration database does not run workflows
+  background.spec.ts:9:1 › background: scheduled reports execute without a BrowserWindow, one instance, then UI can reopen
+  bigtable.spec.ts:78:1 › a thousand rows of stock are drawn as a scroll window, not all at once
+  bigtable.spec.ts:118:1 › a long table scrolls with the keyboard
+  bigtable.spec.ts:134:1 › short tables stay ordinary tables
+  connections.spec.ts:7:1 › connections: GUI config, Windows secret vault, REST download/upload and saved sync
+  connections.spec.ts:163:1 › connections: CSV download and saved sync follow the CSV settings of the program; the window cannot call the internal settings action
+  documents.spec.ts:136:1 › PDF: a purchase order is printed offline with text, footer and a draft mark
+  documents.spec.ts:176:1 › PDF: a long list continues on the next pages with a repeated header
+  documents.spec.ts:222:1 › PDF: price tags fill sheets and roll labels match their size
+  documents.spec.ts:267:1 › PDF: a draft cannot be printed until the document is issued
+  documents.spec.ts:297:1 › documents: preview a receipt, issue it with a number, save PDF and XLSX
+  documents.spec.ts:345:1 › documents: changing the source immediately invalidates an issued preview and export target
+  documents.spec.ts:371:1 › documents: a commercial offer is built with the product search, numbered and kept in the journal
+  documents.spec.ts:409:1 › documents: the company profile and logo reach the preview and the PDF
+  documents.spec.ts:459:1 › documents: price list filters and price tags with a product search
+  documents.spec.ts:498:1 › documents: PDF from the purchase order dialog, the reports page and the report builder
+  documents.spec.ts:536:1 › documents speak English
+  early-close.spec.ts:75:1 › close before the renderer guard is installed waits for readiness and exits without a warning
+  early-close.spec.ts:82:1 › repeated close and duplicate delivery prepare the same request only once
+  early-close.spec.ts:89:1 › a renderer that never installs the guard retains the bounded warning instead of silently skipping recovery
+  error-text.spec.ts:40:1 › errors of actions reach the window as plain text, without Electron's technical prefix
+  error-text.spec.ts:52:1 › the error banner shows the text of the error, not the technical wrapper or the 'Error:' prefix of String(e)
+  error-text.spec.ts:74:1 › with the English or Ukrainian interface the error banner shows the core message translated
+  excel-audit-regressions.spec.ts:101:1 › U01 date/time survives the actual trading import screen
+  excel-audit-regressions.spec.ts:107:1 › U02 incomplete grouped product rows reach diagnostics
+  excel-audit-regressions.spec.ts:121:1 › U03 computed numeric column keeps a numeric native type
+  excel-audit-regressions.spec.ts:135:1 › U04 renaming a hidden column keeps it hidden
+  excel-audit-regressions.spec.ts:156:1 › U05 folder selection preserves a concurrently edited file pattern
+  excel-audit-regressions.spec.ts:188:1 › U06 legacy editor supports the displayed column 120
+  excel-audit-regressions.spec.ts:236:1 › U07 a late folder result cannot restore a replaced trigger
+  excel-formulas.spec.ts:93:1 › formula sites, clipboard prompt and version filtering work through actual IPC
+  excel-formulas.spec.ts:181:1 › formula insertion exports a source-preserving XLSX copy and leaves source unchanged
+  excel-formulas.spec.ts:246:1 › trading workbook compatibility detects an unsupported formula before original export
+  integrations.spec.ts:139:1 › webhook: the token is encrypted and never comes back, the test reaches the server
+  integrations.spec.ts:197:1 › webhook: an insecure address is refused with a clear message
+  integrations.spec.ts:212:1 › telegram: wrong token format is explained, the message goes to the right chat
+  integrations.spec.ts:243:1 › the result of «Send a test» is shown in the interface language, not in Russian
+  integrations.spec.ts:265:1 › a workflow step sends a message and important notifications are mirrored to Telegram
+  integrations.spec.ts:335:1 › integrations: a failing service is reported in the journal and the program keeps working
+  integrations.spec.ts:372:1 › integrations speak English
+  integrations.spec.ts:396:1 › model: a key is stored encrypted, a test reaches the server, the assistant uses it only when asked
+  integrations.spec.ts:478:1 › model: without a connected model the assistant says where to add one
+  integrations.spec.ts:488:1 › Telegram incoming commands reach real core reports and inline buttons through a local API
+  legacy.spec.ts:6:1 › Excel UI opens real XLS and XLSB through the native dialog
+  list-limits.spec.ts:63:1 › sales: the list says that part of the documents is not shown, and 'Show more' reveals the rest
+  list-limits.spec.ts:80:1 › sales: receipts between the sales do not inflate 'of N'; the footer counts only sales and returns
+  list-limits.spec.ts:108:1 › history: the journal shows the latest 200 entries, says how many exist and loads more
+  list-limits.spec.ts:121:1 › reservations: at the 500 limit the list says older ones may be hidden, 'Show more' reveals them and they can be released
+  list-limits.spec.ts:163:1 › document journal: the list says older documents may be hidden and 'Show more' loads them
+  list-limits.spec.ts:189:1 › stock movements: 'Show more' stops at the window limit, is disabled there and the limit is named
+  pricelist.spec.ts:108:1 › price list: analyze a CSV, confirm a similar product, apply and roll back
+  pricelist.spec.ts:174:1 › price list: exchange rates and markup rules
+  pricelist.spec.ts:202:1 › price list: English interface
+  print-boundaries.spec.ts:7:1 › PDF keeps long Cyrillic names and identifiers inside every page and preserves a file after write failure
+  purchasing.spec.ts:134:1 › purchasing: calculate, create a draft, approve, send with confirmation, receive in part and close
+  purchasing.spec.ts:202:1 › purchasing: manual order, export and reconciliation with an invoice file
+  purchasing.spec.ts:254:1 › purchasing: price comparison and the English interface
+  purchasing.spec.ts:277:1 › navigation stays reachable on a short screen
+  remediation.spec.ts:18:1 › period selection has a visible accessible state; keyboard search works
+  remediation.spec.ts:30:1 › range editing, sheet operations and full ODS export work through Electron IPC
+  remediation.spec.ts:63:1 › document read failures are shown instead of a successful empty list
+  remediation.spec.ts:76:1 › session read failure keeps the app closed and supports a real retry
+  request-races.spec.ts:63:1 › catalog ignores an old snapshot after the search has changed
+  request-races.spec.ts:78:1 › supplier orders keep the latest status filter after an older reply arrives
+  request-races.spec.ts:96:1 › price comparison keeps the latest product search
+  request-races.spec.ts:113:1 › document journal keeps its latest document kind
+  request-races.spec.ts:130:1 › document source picker keeps the selected posted kind
+  settings-buttons.spec.ts:36:1 › settings: 'Reset demo' asks for confirmation, recreates the demonstration data and stays in demo mode
+  settings-buttons.spec.ts:61:1 › settings: 'Quit StoreFlow completely' asks for confirmation and closes the program only after it
+  startup-failure.spec.ts:48:1 › a corrupt database: one readable error window, the program closes itself and the file is untouched
+  startup-failure.spec.ts:74:1 › a database from a newer version of the program: readable message, the program closes itself, the file is not converted
+  stock.spec.ts:47:1 › batches: receipt form records unique serials and shows expiry and history
+  stock.spec.ts:91:1 › a store with goods on the way cannot be switched off; after receipt it can
+  stock.spec.ts:179:1 › the search box narrows the stock table
+  stock.spec.ts:210:1 › the stock table says so when it shows only the first rows
+  stock.spec.ts:244:1 › a transfer in transit stays receivable after hundreds of newer documents
+  stock.spec.ts:290:1 › reservations: reserve, see available stock, block a sale of reserved goods and release
+  stock.spec.ts:338:1 › movement history shows the running balance for one product in one point
+  stock.spec.ts:364:1 › extended product card, suppliers of a product and price history
+  stock.spec.ts:427:1 › warehouses and the supplier card
+  stock.spec.ts:471:1 › stock labels are translated
+  sync-warning.spec.ts:12:4 › sync shows completed-transfer warning after history corruption (ru)
+  sync-warning.spec.ts:12:4 › sync shows completed-transfer warning after history corruption (uk)
+  sync-warning.spec.ts:12:4 › sync shows completed-transfer warning after history corruption (en)
+  trade-next.spec.ts:141:1 › autosave restores the receipt calculation date and monthly mappings after an abrupt exit
+  trade-next.spec.ts:204:1 › UI plan creates durable drafts without movements, then explicitly posts the entire batch once
+  trade-next.spec.ts:297:1 › UI dated partial receipts exclude overdue/later quantities and export the whole numeric calculation
+  trade-next.spec.ts:342:1 › monthly XYZ/seasonality export and manual session restore use real observations without source files
+  trade-next.spec.ts:412:1 › new controls and history limitations follow English and Ukrainian UI languages
+  trade-recovery.spec.ts:168:1 › reverting settings before debounce restores the final draft after a crash
+  trade-recovery.spec.ts:188:1 › abrupt kill restores settings without sources, recalculates procurement and requires Save As
+  trade-recovery.spec.ts:284:1 › normal close before debounce captures the final UI draft before worker shutdown
+  trade-recovery.spec.ts:304:1 › disabled autosave allows cancelling quit and cancelled Save; explicit discard leaves no recovery
+  trade-recovery.spec.ts:349:1 › cancelled replacement preserves recovery; explicit close-discard removes it
+  trade-recovery.spec.ts:371:1 › damaged latest generation explicitly falls back to the previous draft
+  trade-recovery.spec.ts:399:1 › failed final checkpoint offers stay; fixing storage permits a verified quit and restore
+  trade-recovery.spec.ts:437:1 › background hide/show keeps the workspace and backgroundQuit flushes before a new process
+  trade-recovery.spec.ts:480:1 › recovery stays private across anonymous protection, lock, users and a role without data
+  trade-recovery.spec.ts:553:1 › real and demo recovery lists stay separate through actual settings changes
+  trade-recovery.spec.ts:588:1 › recovery controls have Ukrainian and English labels and keyboard dismissal
+  trade-recovery.spec.ts:637:1 › a crash before the next checkpoint restores the acknowledged draft, without claiming later edits
+  trade-recovery.spec.ts:664:1 › confirmed deletion affects the selected work and disables its automatic recreation
+  trade-recovery.spec.ts:698:1 › a fully damaged recovery reports inside the list and never replaces the current working rows
+  trade-recovery.spec.ts:719:1 › locking during a quit choice cancels the old guard and cannot block the next user's quit
+  trade-recovery.spec.ts:761:1 › a crashed renderer permits bounded quit and retains the last confirmed checkpoint
+  trade-recovery.spec.ts:781:1 › an unanswered quit choice reaches the bounded localized warning, stays and permits another quit
+  trade-recovery.spec.ts:843:1 › restoring the current logical work with autosave off retains its confirmed generations
+  trade-session.spec.ts:88:1 › saves settings, fully restarts, restores without original and recalculates the same procurement report
+  trade-session.spec.ts:179:1 › tracks settings-only changes and cancellation while closing or replacing a workspace
+  trade-session.spec.ts:240:1 › a cancelled first save and a corrupt import keep the working tables and unfinished mapping
+  trade-session.spec.ts:296:1 › new controls and an invalid-session error use the selected English and Ukrainian language
+  trading.spec.ts:74:1 › trade planning through UI previews, exports, confirms, undoes and persists a recipe
+  trading.spec.ts:173:1 › dynamic columns and original XLSX formula preservation work through real IPC
+  trading.spec.ts:232:1 › data checks show original rows and confirmed exclusion can be undone
+  trading.spec.ts:281:1 › quality report exports original row numbers and preserves the source workbook
+  trading.spec.ts:295:1 › purchase recommendation shows reserves, package rounding and its calculation
+  trading.spec.ts:307:1 › recipe validation blocks conflicts and later compares two transfer variants
+  trading.spec.ts:327:1 › comparison previews a selected sheet, shows price changes and exports the reviewed result
+  trading.spec.ts:352:1 › the recipe shortcut opens conflicts instead of calculating an invalid plan
+  trading.spec.ts:364:1 › store purchase scope reveals a local shortage and exports all rows despite the window filter
+  trading.spec.ts:400:1 › manual receipt mapping shows maximum-constrained shortage and numeric report fields
+  trading.spec.ts:436:1 › invalid incoming values are diagnosed at their source row and cannot produce an analysis
+  transfer.spec.ts:79:1 › data tools: cleaning preview, apply to the working copy, undo and quality checks
+  transfer.spec.ts:128:1 › transfer constructor: two sources, row filter, dry run, run, journal and rollback
+  transfer.spec.ts:215:1 › transfer constructor: merge into a target table shows updates before writing
+  transfer.spec.ts:262:1 › transfer constructor: refuses to run without input and speaks English
+  workflow-trade.spec.ts:32:1 › creates a recipe workflow, restarts, runs the frozen recipe and shows a typed report at 1024px
+  workflow-trade.spec.ts:40:1 › an enabled workflow ignores old/temp files and processes one new workbook once
+  workflow-trade.spec.ts:43:1 › cancelled native file selection stays on the scenario list without a run
+  workflow-trade.spec.ts:46:1 › retry after an injected lost journal reuses the verified report after restart without the input
+  workflow-trade.spec.ts:49:1 › new fields and validation use Ukrainian and English with keyboard dismissal
+  workflow-trade.spec.ts:57:1 › protected users see only permitted workflows and revoked direct calls cannot run a trade
+Total: 180 tests in 34 files

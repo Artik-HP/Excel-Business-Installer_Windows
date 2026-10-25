@@ -1,0 +1,170 @@
+diff --git a/docs/TRADING_AUTOSAVE_RECOVERY_20261022.md b/docs/TRADING_AUTOSAVE_RECOVERY_20261022.md
+index 8c2eb1c..fb60c5b 100644
+--- a/docs/TRADING_AUTOSAVE_RECOVERY_20261022.md
++++ b/docs/TRADING_AUTOSAVE_RECOVERY_20261022.md
+@@ -10,6 +10,8 @@
+ 
+ **Копия для восстановления записана** означает, что завершён показанный снимок. Если появились новые изменения, рядом снова видна необходимость записи. Автосохранение не снимает **Есть несохранённые изменения** у ручного документа, не перезаписывает пользовательский `.sftsession` и не меняет исходные книги.
+ 
++Быстрый возврат настройки к последнему записанному значению отменяет ожидающую запись промежуточного варианта. Если промежуточная запись уже выполняется, программа затем записывает актуальное состояние. Например, после изменения дней покрытия с 10 на 20 и обратно на 10 для восстановления сохраняется итоговое значение 10.
++
+ Последние изменения до успешного checkpoint могут потеряться при аварии. Защита не заменяет ручное сохранение и резервную копию всей базы.
+ 
+ ## Восстановить после перезапуска
+diff --git a/src/renderer/trade-autosave.ts b/src/renderer/trade-autosave.ts
+index 5196625..71e6585 100644
+--- a/src/renderer/trade-autosave.ts
++++ b/src/renderer/trade-autosave.ts
+@@ -17,14 +17,17 @@ export class TradeAutosave<T> {
+     if (this.disposed) return;
+     this.enabled = Boolean(task);
+     if (!task) {
+-      this.pending = null;
+-      this.first = 0;
+-      clearTimeout(this.timer);
+-      this.timer = undefined;
++      this.dropPending();
+       return;
+     }
+-    if (task.key === this.acknowledged || task.key === this.pending?.key)
++    // Returning to the last checkpoint supersedes any different queued draft.
++    // A running/failed write may publish another version, so it still needs a
++    // final checkpoint of this current draft even if that key was saved before.
++    if (task.key === this.acknowledged && !this.running && !this.attempts) {
++      this.dropPending();
+       return;
++    }
++    if (task.key === this.pending?.key) return;
+     if (!this.first) this.first = Date.now();
+     this.pending = task;
+     if (this.attempts) {
+@@ -36,6 +39,12 @@ export class TradeAutosave<T> {
+       Math.max(0, Math.min(2000, 15000 - (Date.now() - this.first))),
+     );
+   }
++  private dropPending() {
++    this.pending = null;
++    this.first = 0;
++    clearTimeout(this.timer);
++    this.timer = undefined;
++  }
+   private schedule(ms: number) {
+     clearTimeout(this.timer);
+     this.timer = setTimeout(() => {
+@@ -70,6 +79,10 @@ export class TradeAutosave<T> {
+       })
+       .finally(() => {
+         this.running = null;
++        // The user can return to the in-flight draft before its acknowledgement.
++        // That successful write already covers the latest queued state.
++        if (this.pending?.key === this.acknowledged && !this.attempts)
++          this.dropPending();
+         if (this.pending && !this.attempts && !this.disposed)
+           this.schedule(
+             Math.max(0, Math.min(2000, 15000 - (Date.now() - this.first))),
+diff --git a/test/trade-autosave.test.ts b/test/trade-autosave.test.ts
+index de60893..73cc227 100644
+--- a/test/trade-autosave.test.ts
++++ b/test/trade-autosave.test.ts
+@@ -105,3 +105,70 @@ it("resumes the remaining retry budget after a busy pause without resetting it o
+   expect(save).toHaveBeenCalledTimes(2);
+   scheduler.dispose();
+ });
++
++it("reverting to the acknowledged draft cancels a different pending checkpoint", async () => {
++  const writes: string[] = [];
++  const scheduler = new TradeAutosave(vi.fn(), vi.fn());
++  const task = (key: string) => ({key, save: async () => {writes.push(key);return key;}});
++  scheduler.change(task("a"));
++  await scheduler.flush();
++  scheduler.change(task("b"));
++  await vi.advanceTimersByTimeAsync(1000);
++  scheduler.change(task("a"));
++  await vi.advanceTimersByTimeAsync(20000);
++  await scheduler.flush();
++  expect(writes).toEqual(["a"]);
++  scheduler.dispose();
++});
++
++it("reverting while a different checkpoint is running republishes the current draft after it", async () => {
++  const writes: string[] = [];
++  let release!: () => void;
++  const delayed = new Promise<void>(resolve => {release = resolve;});
++  const scheduler = new TradeAutosave(vi.fn(), vi.fn());
++  const original = {key:"a",save:async()=>{writes.push("a");return "a";}};
++  scheduler.change(original);
++  await scheduler.flush();
++  scheduler.change({key:"b",save:async()=>{writes.push("b");await delayed;return "b";}});
++  await vi.advanceTimersByTimeAsync(2000);
++  scheduler.change(original);
++  release();
++  await scheduler.flush();
++  expect(writes).toEqual(["a","b","a"]);
++  scheduler.dispose();
++});
++
++it("returning to the running draft drops a superseded pending value without a duplicate write", async () => {
++  const writes: string[] = [];
++  let release!: () => void;
++  const delayed = new Promise<void>(resolve => {release=resolve;});
++  const scheduler = new TradeAutosave(vi.fn(),vi.fn());
++  const current = {key:"a",save:async()=>{writes.push("a");await delayed;return "a";}};
++  scheduler.change(current);
++  await vi.advanceTimersByTimeAsync(2000);
++  scheduler.change({key:"b",save:async()=>{writes.push("b");return "b";}});
++  scheduler.change(current);
++  release();
++  await scheduler.flush();
++  expect(writes).toEqual(["a"]);
++  scheduler.dispose();
++});
++
++it.each(["during", "after"])("republishes a reverted draft when the different write fails %s the return", async (timing) => {
++  const writes: string[]=[];
++  let reject!: (error:Error)=>void;
++  const delayed=new Promise<string>((_resolve,fail)=>{reject=fail;});
++  const scheduler=new TradeAutosave(vi.fn(),vi.fn());
++  const original={key:"a",save:async()=>{writes.push("a");return "a";}};
++  scheduler.change(original);
++  await scheduler.flush();
++  scheduler.change({key:"b",save:async()=>{writes.push("b");return delayed;}});
++  await vi.advanceTimersByTimeAsync(2000);
++  if(timing==="during") scheduler.change(original);
++  reject(new Error("publication acknowledgement failed"));
++  await vi.advanceTimersByTimeAsync(1);
++  if(timing==="after") scheduler.change(original);
++  await vi.advanceTimersByTimeAsync(5000);
++  expect(writes).toEqual(["a","b","a"]);
++  scheduler.dispose();
++});
+diff --git a/test/ui/trade-recovery.spec.ts b/test/ui/trade-recovery.spec.ts
+index 1260b93..b375ea9 100644
+--- a/test/ui/trade-recovery.spec.ts
++++ b/test/ui/trade-recovery.spec.ts
+@@ -165,6 +165,26 @@ async function normalQuit() {
+   await closed;
+ }
+ 
++test("reverting settings before debounce restores the final draft after a crash", async () => {
++  let {modal} = await openStock();
++  await modal.getByRole("tab",{name:"Анализ запасов и продаж",exact:true}).click();
++  const coverage=modal.getByLabel("Дней покрытия",{exact:true});
++  await coverage.fill("10");
++  await saved(modal);
++  await coverage.fill("20");
++  // Let the changed draft reach the queue, then return before its 2s debounce.
++  await page.waitForTimeout(150);
++  await coverage.fill("10");
++  await page.waitForTimeout(3000);
++  kill();
++  await start();
++  modal=await workspace();
++  const recovery=await list(modal);
++  await recovery.getByRole("button",{name:"Восстановить",exact:true}).click();
++  await modal.getByRole("tab",{name:"Анализ запасов и продаж",exact:true}).click();
++  await expect(modal.getByLabel("Дней покрытия",{exact:true})).toHaveValue("10");
++});
++
+ test("abrupt kill restores settings without sources, recalculates procurement and requires Save As", async () => {
+   const opened = await openStock(),
+     source = opened.source;

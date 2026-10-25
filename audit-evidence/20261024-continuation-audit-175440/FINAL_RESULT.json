@@ -1,0 +1,328 @@
+{
+  "status": "COMPLETE_WITH_UNRESOLVED_DEPENDENCY_ADVISORIES",
+  "at": "2026-10-24T16:44:58.297Z",
+  "technicalChecksPass": true,
+  "releaseReady": false,
+  "version": "0.4.3",
+  "electron": "44.7.0",
+  "head": "7d171b30e361a2d8928e647a0ff17fb3cb7f0810",
+  "branch": "feature/storeflow-expansion",
+  "unit": {
+    "root": {
+      "files": 114,
+      "passed": 1731
+    },
+    "clean": {
+      "files": 114,
+      "passed": 1731
+    }
+  },
+  "ui": {
+    "dev": {
+      "startTime": "2026-10-24T16:13:21.558Z",
+      "duration": 576718.2899999999,
+      "expected": 180,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "packaged": {
+      "startTime": "2026-10-24T16:26:41.367Z",
+      "duration": 545494.882,
+      "expected": 178,
+      "skipped": 2,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "u04Repeat": {
+      "startTime": "2026-10-24T16:13:09.981Z",
+      "duration": 11100.864000000001,
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "skipped": [
+      {
+        "file": "startup-failure.spec.ts",
+        "title": "a corrupt database: one readable error window, the program closes itself and the file is untouched",
+        "annotations": [
+          {
+            "type": "skip",
+            "description": "подмена окон ОС ключом -r проверяется на обычной сборке",
+            "location": {
+              "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261024-continuation-audit-175440\\x\\test\\ui\\startup-failure.spec.ts",
+              "line": 46,
+              "column": 6
+            }
+          }
+        ]
+      },
+      {
+        "file": "startup-failure.spec.ts",
+        "title": "a database from a newer version of the program: readable message, the program closes itself, the file is not converted",
+        "annotations": [
+          {
+            "type": "skip",
+            "description": "подмена окон ОС ключом -r проверяется на обычной сборке",
+            "location": {
+              "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261024-continuation-audit-175440\\x\\test\\ui\\startup-failure.spec.ts",
+              "line": 46,
+              "column": 6
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "strictPackage": {
+    "ok": true,
+    "sourceFrozenFiles": 483,
+    "sourceMatchesFrozen": true,
+    "exportMatchesFrozen": true,
+    "allDocumentsIncludingCommercialPlanMatch": true,
+    "documents": 29,
+    "compiledFiles": 160,
+    "readmeMatches": true,
+    "artifacts": [
+      {
+        "name": "StoreFlow Business Manager 0.4.3.msi",
+        "bytes": 135663616,
+        "sha256": "794faca6e394088bcc3e8f43dffa8af48baff33748111568b3a22e8ca57c56b4"
+      },
+      {
+        "name": "StoreFlow-Portable-0.4.3.exe",
+        "bytes": 121222298,
+        "sha256": "346eb5a926e4799e0f3e2d3a08f304200612bd99b886663d5ef540780c50f27f"
+      },
+      {
+        "name": "StoreFlow-Setup-0.4.3.exe",
+        "bytes": 121359938,
+        "sha256": "ebc1fe5bbcdd02fefb197e53b2df72f20b0a7b78156175772239d9bd20f2dc6d"
+      }
+    ],
+    "asarSha256": "c8a4ed7743e2cb58a1fc12c3f06b3f32f44cc282fbc2d8f9bc87ea21d4fff7e8",
+    "exeSha256": "cc3e011802f52cf58f0d789a98c7e4631ed372fbdd8da5a8178f749161dab07f"
+  },
+  "mutations": {
+    "results": [
+      {
+        "kind": "quarantine-refusal",
+        "exit": 1,
+        "failed": 2,
+        "expectedFailures": 2,
+        "killed": true
+      },
+      {
+        "kind": "quarantine-collision",
+        "exit": 1,
+        "failed": 1,
+        "expectedFailures": 1,
+        "killed": true
+      }
+    ],
+    "sourceUnchanged": true
+  },
+  "snapshots": {
+    "initial": {
+      "directory": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\20261024-continuation-audit-175440-initial",
+      "files": 480,
+      "archive": {
+        "file": "SOURCE.zip",
+        "bytes": 2350437,
+        "sha256": "1d71db3292f586f2e666b337a6e3fe80d7dfc2103e63571f48e90407abcac41f"
+      }
+    },
+    "freeze": {
+      "directory": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\20261024-continuation-audit-175440-freeze",
+      "files": 483,
+      "archive": {
+        "file": "SOURCE.zip",
+        "bytes": 2360585,
+        "sha256": "949c6cc4d3f8595da334b9d60e97643fb91f11460c50c56904fc05b8367c4b81"
+      }
+    },
+    "final": {
+      "directory": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\20261024-continuation-audit-175440-final",
+      "files": 483,
+      "archive": {
+        "file": "SOURCE.zip",
+        "bytes": 2362065,
+        "sha256": "c2287a3a8620a9a577fb513b20a8e3cc29e95b51aa41f410eecc74ad34e72856"
+      }
+    }
+  },
+  "delta": {
+    "ok": true,
+    "patchSha256": "5b6113b7a7cb588629b9e182f3bd7dfd9544d2868c01525bd72f5716f27c2aeb",
+    "beforeFiles": 480,
+    "afterFiles": 483,
+    "changed": [
+      "CHANGELOG.md",
+      "HANDOFF.md",
+      "prompts/storeflow/README.md",
+      "src/core/integrations/store.ts"
+    ],
+    "added": [
+      "prompts/storeflow/STOREFLOW_AUDIT_CONTINUATION_PROMPT_2026-10-24.md",
+      "test/integration-store-recovery.test.ts",
+      "test/trade-continuation.test.ts"
+    ],
+    "removed": [],
+    "forwardApply": true,
+    "reverseApply": true,
+    "privateCopy": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261024-continuation-audit-175440\\delta"
+  },
+  "postQaNonPayloadChanges": [
+    "HANDOFF.md",
+    "prompts/storeflow/STOREFLOW_AUDIT_CONTINUATION_PROMPT_2026-10-24.md"
+  ],
+  "boundary": {
+    "ok": true,
+    "unchanged": 2847,
+    "expectedChanges": [
+      "prompts/storeflow/README.md",
+      "CHANGELOG.md",
+      "HANDOFF.md",
+      "src/core/integrations/store.ts"
+    ],
+    "unexpectedChanges": [],
+    "stagedPatchUnchanged": true,
+    "databaseUnchanged": true,
+    "botUnchanged": true,
+    "currentAndProfilesUnchanged": true
+  },
+  "ownProcessesRemaining": 0,
+  "dependencies": {
+    "runtimeOmitDevGate": "PASS:0; does not cover bundled Electron",
+    "fullAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 2,
+      "critical": 0,
+      "total": 3
+    },
+    "decision": "No dependency updates: explicit original user constraint; Electron44.9.3 proposed but NOT installed/tested",
+    "advisory": "https://github.com/electron/electron/security/advisories/GHSA-jr5w-w6x2-84p9"
+  },
+  "assessment": {
+    "weights": [
+      25,
+      25,
+      20,
+      15,
+      15
+    ],
+    "scores": [
+      24.5,
+      20.5,
+      10.5,
+      10,
+      8
+    ],
+    "total": 73.5,
+    "priorHistorical": 74.5,
+    "reason": "-1 for a newly identified unmitigated shipped Electron TLS advisory; local checks do not demonstrate its mitigation"
+  },
+  "pipeline": [
+    {
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-npm-ci.txt",
+      "name": "npm-ci",
+      "exitCode": 0,
+      "finished": "2026-10-24T15:58:28.7896409Z",
+      "started": "2026-10-24T15:58:09.8094247Z"
+    },
+    {
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-typecheck.txt",
+      "name": "typecheck",
+      "exitCode": 0,
+      "finished": "2026-10-24T15:58:39.7112718Z",
+      "started": "2026-10-24T15:58:28.8090641Z"
+    },
+    {
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-lint.txt",
+      "name": "lint",
+      "exitCode": 0,
+      "finished": "2026-10-24T15:58:44.6982831Z",
+      "started": "2026-10-24T15:58:39.7140973Z"
+    },
+    {
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-unit.txt",
+      "name": "unit",
+      "exitCode": 0,
+      "finished": "2026-10-24T15:59:27.8531862Z",
+      "started": "2026-10-24T15:58:44.6997237Z"
+    },
+    {
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-audit-runtime.txt",
+      "name": "audit-runtime",
+      "exitCode": 0,
+      "finished": "2026-10-24T15:59:29.4855881Z",
+      "started": "2026-10-24T15:59:27.8548502Z"
+    },
+    {
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-build.txt",
+      "name": "build",
+      "exitCode": 0,
+      "finished": "2026-10-24T15:59:37.9330153Z",
+      "started": "2026-10-24T15:59:29.4870981Z"
+    },
+    {
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-licenses.txt",
+      "name": "licenses",
+      "exitCode": 0,
+      "finished": "2026-10-24T15:59:38.4315070Z",
+      "started": "2026-10-24T15:59:37.9346030Z"
+    },
+    {
+      "name": "ui-u04-repeat",
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-ui-u04-repeat.txt",
+      "exitCode": 0,
+      "started": "2026-10-24T16:13:09.5204919Z",
+      "finished": "2026-10-24T16:13:21.1007529Z"
+    },
+    {
+      "name": "ui-dev-final",
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-ui-dev-final.txt",
+      "exitCode": 0,
+      "started": "2026-10-24T16:13:21.1516429Z",
+      "finished": "2026-10-24T16:22:58.3103082Z"
+    },
+    {
+      "name": "builder",
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-builder.txt",
+      "exitCode": 0,
+      "started": "2026-10-24T16:22:58.3454521Z",
+      "finished": "2026-10-24T16:26:40.3543935Z"
+    },
+    {
+      "name": "verify-package",
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-verify-package.txt",
+      "exitCode": 0,
+      "started": "2026-10-24T16:26:40.3561687Z",
+      "finished": "2026-10-24T16:26:40.9698936Z"
+    },
+    {
+      "name": "ui-packaged",
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-ui-packaged.txt",
+      "exitCode": 0,
+      "started": "2026-10-24T16:26:40.9715872Z",
+      "finished": "2026-10-24T16:35:46.8903488Z"
+    },
+    {
+      "name": "portable-smoke",
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-portable-smoke.txt",
+      "exitCode": 0,
+      "started": "2026-10-24T16:35:46.9151921Z",
+      "finished": "2026-10-24T16:35:52.6103471Z"
+    },
+    {
+      "name": "unpacked-smoke",
+      "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-unpacked-smoke.txt",
+      "exitCode": 0,
+      "started": "2026-10-24T16:35:52.6118828Z",
+      "finished": "2026-10-24T16:35:54.8564129Z"
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+[
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-autosave-recovery-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-autosave-recovery-20261022\\artifacts.json",
+    "bytes": 2010,
+    "expected": "12bd8a47324907ee3f375ad85958cd174827ffa3c870ed4fd00eaef01fa64629",
+    "actual": "d9499fc2b1fdc89aaf99e0d37a372d8b22444999a45fdce2be3bf4e338929e77",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-autosave-recovery-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-autosave-recovery-20261022\\bootstrap.cjs",
+    "bytes": 3285,
+    "expected": "5342b3b3d67b510d4e149e9051c45dd478f02d9f5d16212262f83a8046c6d044",
+    "actual": "c17af9a68829180e466d5a077e4eeb29e08cd5e0d86adf7d6dc9c2d264c5ddf1",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-next-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-next-20261022\\tools\\text-spacing.cjs",
+    "bytes": 738,
+    "expected": "684672c94da4b91cdaaad67a9e35a440c70ae25c565d3953873783e7d2b51d1b",
+    "actual": "ff11e6aba7458816fd26d1b85b35fc32a17a939b6d3b16adfcec443be5774688",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-next-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-next-20261022\\tools\\trace-errors.cjs",
+    "bytes": 1640,
+    "expected": "7b8219d21d97d37db544002e30e976b33d287c310a8110e5b642faf53b5bceca",
+    "actual": "e62bac03d147a26c98c9d3e277df998e2b953a713d8075bda4f69ea2a614851e",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-recheck-20261022\\artifacts.json",
+    "bytes": 1940,
+    "expected": "a9100831f30dde5de66080044189eb8bccc53a1d0bbef041392311ec3d48d0a6",
+    "actual": "d7cdd90eec6e645c40c4cb25ba17d38db58dcc55a963af77e4e1de5d823ee129",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-recheck-20261022\\finalize.cjs",
+    "bytes": 21842,
+    "expected": "19e6cd83eca9ade4aa56b1bf5917dc4997cecce08c0e5226458ba2cd98ea798e",
+    "actual": "0e0748eb1ba13eb44d9d1aa714696f0e348be0a05d914a52230ee68289b6841f",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-recheck-20261022\\OPEN_TEST_PREVIEW.ps1",
+    "bytes": 2143,
+    "expected": "052a677cd68eb3610a36e1d1abbf68e9998aa44eb354205f78b72c75bacc705d",
+    "actual": "4db509c0307c2c62f51e9817500f5902ea69cdc42b4c74dd66d54f98cd0eaa9b",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\DawnGraphiteCache\\data_1",
+    "bytes": 270336,
+    "expected": "b62e549dbe8da6290e295552c468a606b4b4991366a8fa387c336dfb89d58ff9",
+    "actual": "1c6e9b24443278053bc065e3875d2a61ac6efc6b17be001ed6209b5271f3a794",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\DawnGraphiteCache\\index",
+    "bytes": 262512,
+    "expected": "a4e75dc0cf1377faacc8ed152362df67415e1482728ebdaa074efd3878702762",
+    "actual": "7418eccb57a2d9d18e0b0c0687d3fd9686bf7e9c84cbacbee268adb3a03153c1",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\DawnWebGPUCache\\data_1",
+    "bytes": 270336,
+    "expected": "f53e8806dfdefb11497ce0dd138f3fcb2169095829bdc64c780dc70126df49cc",
+    "actual": "b5617eae72e9e1b9d0e45b1d6425bad1beac06a1637e1dcee6bdf2b4783cdcdd",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\DawnWebGPUCache\\index",
+    "bytes": 262512,
+    "expected": "a14e263e1a84662616a6eaccc298f67053c014f51ea2799193ff9db483967f7c",
+    "actual": "c4ca46079545ac35859a5c5d84b6043a34a14966b3037d275f362a3a473417dd",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\DIPS",
+    "bytes": 36864,
+    "expected": "63025696d65f096f17e225e17604b1396c9595f39c78209acfd3764dc6930235",
+    "actual": "c2abf2ac47f40ffbe97742900f51c5446a657b6befc46c5f54aa5b43a3b84c9f",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\GPUCache\\data_1",
+    "bytes": 270336,
+    "expected": "1a1c3e15c86b44edb807a25b362f6af2a2a8ea7f7590e5f1947799b9cda3eaa1",
+    "actual": "f0aaba36c377503ed609a0b358fbb8bd7cfb82ca26c757a35b8a39b4f8d4dc16",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\GPUCache\\index",
+    "bytes": 262512,
+    "expected": "c457e940ad934f82b0771f7a93f7041e1ec25acae2285785b28626866c19a464",
+    "actual": "990f830df8e412ca5403d7b23d2d105d2174c2b737872ca79c9bd6e356f316e6",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\GrShaderCache\\data_1",
+    "bytes": 270336,
+    "expected": "83acba56982a57a9e47ddff176c1c2023e292284b7935de398ba2dcc489160a2",
+    "actual": "f0ea8f0e0b39382a842df1674c7a253889d92a018d95aa68c38b41c1f639f9c2",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\GrShaderCache\\index",
+    "bytes": 262512,
+    "expected": "b304aafd586686dffec015b03f05879546c61829dcf2de08041587d7a495e0a4",
+    "actual": "4dec9f6930915573666cb2226200c7a6da62a77a072eb882ef95a9493317fa87",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\Local Storage\\leveldb\\000003.log",
+    "bytes": 188,
+    "expected": "916fc934583c1dd313f304977ccccec1329783ed26ca7129c85d5ec473c864d4",
+    "actual": "c47b5750de7d0784fb3081a1f053438c158032d0770fbbf0842926afe69ba4fa",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\Local Storage\\leveldb\\LOCK",
+    "bytes": 0,
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "READ_ERROR",
+    "error": "EBUSY"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\Local Storage\\leveldb\\LOG",
+    "bytes": 305,
+    "expected": "2d87084c7cd6c2602585fa76050ffceb8f22b72877627ced6ef503955a7425be",
+    "actual": "7d7cb3f57a0bdfffbe762de0d40f78e58aa7258086136a7836edee5106b2449c",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\Session Storage\\000003.log",
+    "bytes": 49,
+    "expected": "ffd700cf04be6fe8d51e2ffb8a2e37bc3fa95a6679a4102fa35e8494c2350eae",
+    "actual": "4d7a760b35105bcacd2adef01d3f8080d1cebcf017b27603c32bf4fda6321b47",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\Session Storage\\LOG",
+    "bytes": 293,
+    "expected": "2f74a6c0ec9a60959d15d147c50bab37ce376f5b91333772366c3be6703eb5d9",
+    "actual": "8bc0cd6e32ff6ce0e48744b860f8eab001ac217ea79dac947c80734e244b5ccc",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\ShaderCache\\data_1",
+    "bytes": 270336,
+    "expected": "d4a9625c27f038208ee894b755fc844ca14054d3a6ffeb9ad79a7daf400618d6",
+    "actual": "f541789fa1f939d7640bcd70dd67d73c10d797cd50d4e04c7b7c13cb7b1b9e74",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\ShaderCache\\index",
+    "bytes": 262512,
+    "expected": "51154e5d1e1ce6b8acb1613be59153bb25da35186585e9267bf478a502cc1969",
+    "actual": "437ac267e68fb31e31e82941579cb610e858a4d18ab28ff5aab66238af474adf",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-recheck-20261022\\preview.json",
+    "bytes": 496,
+    "expected": "8cc16265ca1148c129233fb2b29dff71f5cdeb15f2f351e408bf5691c6a6759c",
+    "actual": "ddbe323a7b212a421f0ee1dad4a9028ba2a2bd34c1aaa7e5ea1b21826ebab979",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-sessions-20261022",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-sessions-20261022\\final-boundary.cjs",
+    "bytes": 3400,
+    "expected": "57532e338f6ebfae311c015ba7d962d206236cf7af45ac93a0806d68fd17351c",
+    "actual": "fae8f7342df82ea1cafcabbbb9b615157d49d50ecaacc86b94bd79f46ad05d21",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts.json",
+    "bytes": 1989,
+    "expected": "69cbb3eddd14a660aadf597dbce1726599116928cd9eb8525fd52531c4173804",
+    "actual": "ae509c4dbc1f5c093519b47ca798757d97351f4b6b9cc77bd5be720367a98c46",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\consolidate.cjs",
+    "bytes": 8647,
+    "expected": "542c97dd05e77f2ad95e479f8f6808663c13c6200b867d8914c00f3616382060",
+    "actual": "c7f2b1acbd981e9e8680c0c71e2ada286757e54a4ca2bb488dbf23e184c643e8",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\OPEN_TEST_PREVIEW.ps1",
+    "bytes": 2143,
+    "expected": "052a677cd68eb3610a36e1d1abbf68e9998aa44eb354205f78b72c75bacc705d",
+    "actual": "645fb56b7af64f6441a4ed35d7ffa4225fce569e27458e4a62e5337b88fa6ad3",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example\\storeflow.sqlite",
+    "bytes": 471040,
+    "expected": "0b420d646ff8e20c46275748f152d4e935f39884703be0f7c755d7df22e88591",
+    "actual": "ccca3906df10adb6b2b52833ff3530f6fee63fcc874beeb807564c9c68729d10",
+    "status": "CHANGED_SINCE_MOVE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example\\workflow-folders.json",
+    "bytes": 167,
+    "expected": "e8b71382e5f9b45af81989b6995a7ffc600bc0af5e2494d7e0c5d0079f11bd44",
+    "actual": "2e1f6ec4362707879feb6a154a19f816ffd354132582a0f9e5d25a9d483b340c",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\preview.json",
+    "bytes": 592,
+    "expected": "68877e0a38c230f2f9a2ba708096cae6a41dafdc3d715d65f7a9f83e00fb3afa",
+    "actual": "dfd2b7f9e11f3321c74025be00a2829ce013faf8bd703c144f4ab82b185dccda",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\PREVIEW_QUICKSTART.md",
+    "bytes": 1571,
+    "expected": "ebffc2f8073ceddc36c6526b2c9237a167dfec4cabf5a93039797b4e21a03132",
+    "actual": "1b4f6cba11da031c13cfbd221594b46395746ec527615cbc242350abdc06fb5e",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+    "bytes": 59352,
+    "expected": "f39a2dcbbc9138a613c92c15ba750bdf6602967855eebd120cb050c5dd006e97",
+    "actual": "91c0d925747696474a89ac357bb77a6a946795c1493515c8cc785d031fa42456",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+    "bytes": 30930,
+    "expected": "bea1548cd0a29be16d954e281a0f1a57b788c8e834da4effba42d2e2a9ef34b0",
+    "actual": "342651a5db1c13d98b2cf3c387f8fa892ab590c4bb38006b3f391cd06d452d6c",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+    "bytes": 49423,
+    "expected": "1c38a2f304e7d6bff1da9a96233891272b8ab031b7680ef3980fb896f8e50b23",
+    "actual": "0115a39d7737ad5bf0be8adf2557a92f407091705e815191408f798bafdb57b7",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\AI_BOT\\STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md",
+    "bytes": 27885,
+    "expected": "9ac0edddd63847c733ea618a29afd1a650e982cde8ba669908d08241ae6eb8d8",
+    "actual": "69c306c6db54aaa9413309d777ae60cbf7a00bb9332c90eae5a18897c257f62b",
+    "status": "RECORDED_REWRITE"
+  },
+  {
+    "oldRoot": "D:\\Проекты\\bisness-excel-desktop\\StoreFlow_PASS5_PROMPT.md",
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\prompts\\storeflow\\StoreFlow_PASS5_PROMPT.md",
+    "bytes": 27586,
+    "expected": "b2e22c89b639ee5059f2eef15e7dd6bdcd4ba6aeb132b98a71a1142470a8427a",
+    "actual": "94a4b5f66a02e1bcb484bd86775e4310dbc9481a0eb2bdf1a75bf447938f0979",
+    "status": "RECORDED_REWRITE"
+  }
+]

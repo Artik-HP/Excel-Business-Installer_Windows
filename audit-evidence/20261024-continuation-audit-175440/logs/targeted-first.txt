@@ -1,0 +1,11 @@
+
+ RUN  v4.1.12 D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows
+
+ ✓ test/trade-continuation.test.ts (5 tests) 100ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  17:59:57
+   Duration  1.55s (transform 803ms, setup 0ms, import 1.33s, tests 100ms, environment 0ms)
+
+JSON report written to D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261024-continuation-audit-175440/logs/targeted-first.json

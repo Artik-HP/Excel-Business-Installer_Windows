@@ -1,0 +1,69 @@
+{
+  "at": "2026-10-24T16:42:42.844Z",
+  "head": "7d171b30e361a2d8928e647a0ff17fb3cb7f0810",
+  "branch": "feature/storeflow-expansion",
+  "stagedPatchUnchanged": true,
+  "existingFiles": 2851,
+  "unchanged": 2847,
+  "expectedChanges": [
+    "prompts/storeflow/README.md",
+    "CHANGELOG.md",
+    "HANDOFF.md",
+    "src/core/integrations/store.ts"
+  ],
+  "unexpectedChanges": [],
+  "protectedFiles": [
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\CURRENT.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\storeflow.sqlite",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example\\storeflow.sqlite",
+      "exists": true,
+      "matches": true
+    }
+  ],
+  "botFiles": 106,
+  "botUnchanged": true,
+  "database": {
+    "sha256": "561badf68dba686d66fe7a0b6de8db00065da177e4e76e05b9ee55edcb11f519",
+    "bytes": 471040,
+    "mtime": "2026-10-16T22:21:13.504Z",
+    "wal": false,
+    "shm": false
+  },
+  "databaseUnchanged": true,
+  "selectedArtifacts": [
+    {
+      "file": "StoreFlow-Setup-0.4.3.exe",
+      "matches": true
+    },
+    {
+      "file": "StoreFlow-Portable-0.4.3.exe",
+      "matches": true
+    },
+    {
+      "file": "StoreFlow-Setup-0.4.3.exe.blockmap",
+      "matches": true
+    },
+    {
+      "file": "latest.yml",
+      "matches": true
+    },
+    {
+      "file": "win-unpacked/resources/app.asar",
+      "matches": true
+    },
+    {
+      "file": "win-unpacked/StoreFlow Business Manager.exe",
+      "matches": true
+    }
+  ],
+  "ok": true
+}

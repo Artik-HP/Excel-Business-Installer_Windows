@@ -1,0 +1,43 @@
+{
+  "version": "0.4.2",
+  "output": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022\\artifacts-final",
+  "files": [
+    {
+      "file": "StoreFlow-Setup-0.4.2.exe",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022\\artifacts-final\\StoreFlow-Setup-0.4.2.exe",
+      "bytes": 121325180,
+      "sha256": "625fa84ed8041433a2ba6890c7d1a4a076148d1e6e424c038edc011d2792ffd3"
+    },
+    {
+      "file": "StoreFlow-Portable-0.4.2.exe",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022\\artifacts-final\\StoreFlow-Portable-0.4.2.exe",
+      "bytes": 121187540,
+      "sha256": "52298f379dcd2d66dcbcf21f7311d5a6ca39610e290ae84f81cbe7e77cdbdc14"
+    },
+    {
+      "file": "win-unpacked/StoreFlow Business Manager.exe",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+      "bytes": 246306304,
+      "sha256": "75ab54fff282ac14161949516277cc729c327eb8900d90a4c8732650ffa8a7f5"
+    },
+    {
+      "file": "win-unpacked/resources/app.asar",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022\\artifacts-final\\win-unpacked\\resources\\app.asar",
+      "bytes": 82639206,
+      "sha256": "78812073bb0f332212d8e1459782c9cb1c295a526111f2ad6fd0d9d2750adaf0"
+    },
+    {
+      "file": "StoreFlow-Setup-0.4.2.exe.blockmap",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022\\artifacts-final\\StoreFlow-Setup-0.4.2.exe.blockmap",
+      "bytes": 127424,
+      "sha256": "2ba344668c2ccd2c25ad5ddeab287b28d7216c1226062b4354198e83b46ad772"
+    },
+    {
+      "file": "latest.yml",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\storeflow-recheck-20261022\\artifacts-final\\latest.yml",
+      "bytes": 347,
+      "sha256": "0447f6a4364974ce80bbd82327f206c8ba86beca54cb38cfe228d2fda436c70f"
+    }
+  ],
+  "checkedAt": "2026-10-22T20:12:30.307Z"
+}

@@ -1,0 +1,20 @@
+
+Running 5 tests using 1 worker
+
+(node:35484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 test\ui\excel-audit-regressions.spec.ts:135:1 › U04 renaming a hidden column keeps it hidden (1.6s)
+(node:45964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 test\ui\excel-audit-regressions.spec.ts:135:1 › U04 renaming a hidden column keeps it hidden (1.5s)
+(node:30876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 test\ui\excel-audit-regressions.spec.ts:135:1 › U04 renaming a hidden column keeps it hidden (1.6s)
+(node:45528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 test\ui\excel-audit-regressions.spec.ts:135:1 › U04 renaming a hidden column keeps it hidden (1.5s)
+(node:40940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 5 test\ui\excel-audit-regressions.spec.ts:135:1 › U04 renaming a hidden column keeps it hidden (1.7s)
+
+  5 passed (11.1s)

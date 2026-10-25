@@ -1,0 +1,58 @@
+[
+  {
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-npm-ci.txt",
+    "name": "npm-ci",
+    "exitCode": 0,
+    "finished": "2026-10-24T15:58:28.7896409Z",
+    "started": "2026-10-24T15:58:09.8094247Z"
+  },
+  {
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-typecheck.txt",
+    "name": "typecheck",
+    "exitCode": 0,
+    "finished": "2026-10-24T15:58:39.7112718Z",
+    "started": "2026-10-24T15:58:28.8090641Z"
+  },
+  {
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-lint.txt",
+    "name": "lint",
+    "exitCode": 0,
+    "finished": "2026-10-24T15:58:44.6982831Z",
+    "started": "2026-10-24T15:58:39.7140973Z"
+  },
+  {
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-unit.txt",
+    "name": "unit",
+    "exitCode": 0,
+    "finished": "2026-10-24T15:59:27.8531862Z",
+    "started": "2026-10-24T15:58:44.6997237Z"
+  },
+  {
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-audit-runtime.txt",
+    "name": "audit-runtime",
+    "exitCode": 0,
+    "finished": "2026-10-24T15:59:29.4855881Z",
+    "started": "2026-10-24T15:59:27.8548502Z"
+  },
+  {
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-build.txt",
+    "name": "build",
+    "exitCode": 0,
+    "finished": "2026-10-24T15:59:37.9330153Z",
+    "started": "2026-10-24T15:59:29.4870981Z"
+  },
+  {
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-licenses.txt",
+    "name": "licenses",
+    "exitCode": 0,
+    "finished": "2026-10-24T15:59:38.4315070Z",
+    "started": "2026-10-24T15:59:37.9346030Z"
+  },
+  {
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-ui-dev.txt",
+    "name": "ui-dev",
+    "exitCode": 1,
+    "finished": "2026-10-24T15:59:39.8989034Z",
+    "started": "2026-10-24T15:59:38.4333444Z"
+  }
+]

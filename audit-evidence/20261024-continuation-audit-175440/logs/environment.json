@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-10-24T16:06:40.5683651Z",
+  "node": "v24.21.0",
+  "npm": "11.19.0",
+  "electron": "44.7.0",
+  "builder": "26.15.3",
+  "powershell": "7.6.5",
+  "windows": {
+    "Caption": "Майкрософт Windows 11 Домашняя",
+    "Version": "10.0.26300",
+    "BuildNumber": "26300",
+    "OSArchitecture": "64-разрядная"
+  }
+}

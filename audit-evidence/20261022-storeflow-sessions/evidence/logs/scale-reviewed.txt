@@ -1,0 +1,1 @@
+{"rows":50000,"roundTripHashEqual":true,"undo":1,"stores":50000,"network":500,"bytes":6414521,"openMs":106.9925,"writeMs":297.9439,"restoreMs":281.75379999999996,"storeAnalyzeMs":433.6902,"totalMs":1367.1903,"peakRssKiB":403932}

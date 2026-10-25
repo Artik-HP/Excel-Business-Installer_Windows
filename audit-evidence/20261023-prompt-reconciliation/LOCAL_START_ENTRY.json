@@ -1,0 +1,11 @@
+{
+  "created": true,
+  "path": "C:\\Users\\artik\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\StoreFlow — локальная версия.lnk",
+  "target": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "arguments": "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \"D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\OPEN_STOREFLOW.ps1\"",
+  "cwd": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows",
+  "sha256": "d68d35cc52c083ac07298e87df314058dfe648334cc004875bcafe43a941210a",
+  "oldShortcutsChecked": 3,
+  "oldShortcutsUnchanged": true,
+  "liveLaunch": false
+}

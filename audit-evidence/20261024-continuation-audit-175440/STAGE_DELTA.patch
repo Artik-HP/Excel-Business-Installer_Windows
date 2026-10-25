@@ -1,0 +1,494 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 2df37d1..5986e12 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -3,6 +3,14 @@
+ Формат: версия — что добавлено / изменено / исправлено. Подробный ход работы и проверки —
+ в [docs/EXPANSION_PLAN.md](docs/EXPANSION_PLAN.md).
+ 
++## Не выпущено — продолжение аудита 0.4.3 (24.10.2026)
++
++- Настройки интеграций: если повреждённый файл не удалось сохранить под отдельным именем,
++  запись новых настроек прекращается с понятной ошибкой; исходные байты сохраняются.
++- Сохранённые повреждённые файлы получают уникальные имена и не заменяют друг друга
++  при совпадении временной метки. Сценарии отказа и совпадения проверены тестами.
++- Подробности текущего прохода: `audit-evidence/20261024-continuation-audit-175440/REPORT.md`.
++
+ ## Не выпущено — аудит, проход 5 (21.10.2026)
+ 
+ Версия не менялась (0.4.2). Воспроизведение, проверки и ограничения — в `audit-evidence/20261021-pass5-audit/REPORT.md`.
+diff --git a/HANDOFF.md b/HANDOFF.md
+index f6ccb31..0f73ffe 100644
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@ -1,4 +1,15 @@
+ # StoreFlow: актуальная передача работы — 24.10.2026
++## Новейшее продолжение аудита — 24.10.2026
++
++По прямому поручению владельца актуализирован прежний промпт и выполнен отдельный аудит текущей0.4.3: [новый промпт](prompts/storeflow/STOREFLOW_AUDIT_CONTINUATION_PROMPT_2026-10-24.md), [отчёт/проверки/остатки](audit-evidence/20261024-continuation-audit-175440/REPORT.md). Исторический PASS5 не переписывался. Исходник этой передачи сохранён в originals нового evidence.
++
++Исправлены2 воспроизведённые ошибки IntegrationStore: запись прекращается при отказе сохранения отвергнутого файла, копии с одинаковой временной меткой не заменяют друг друга.3 новых red→green теста,2 мутации в отдельных копиях;5 независимых торговых регрессий. Свежая приёмка: root/clean unit1731/114, dev UI180, packaged178+2 dev-only skip, оба smoke, NSIS/portable/MSI build, verify/strict160 compiled/29docs PASS. Первый разовый afterEach timeout U04 сохранён;5 повторов и оба полных финальных набора прошли. Первые SQLite отказы длинного TEMP воспроизведены отдельно; новый короткий TEMP — local-work/stages/ca175440/t (OWNER.json).
++
++Новый комплект — local-work/stages/20261024-continuation-audit-175440/artifacts-final, manifest artifacts.json рядом. CURRENT сохранён на прежнем next-stage/artifacts-final; профили main/example и прежние артефакты не переключались. Одинаковая0.4.3 не означает одинаковые SHA. Снимки source/Git: local-work/archives/20261024-continuation-audit-175440-initial, -freeze и -final; факт проверки — VERIFIED.json. Страховочный архив новых evidence/screenshots — соседний каталог -evidence. Это локальные исходники/доказательства, не backup живых профилей и не off-device копия.
++
++**Новый открытый риск:** npm audit --omit=dev=0 не покрывает поставляемый Electron44.7.0. Официальный GHSA-jr5w-w6x2-84p9 (22.10) касается TLS/скомпрометированных intermediate eMudhra; StoreFlow использует net.fetch. Patched44.9.1+, предложен точный44.9.3, но обновление НЕ выполнено из-за прямого запрета первоначального задания. [Конкретное решение владельца](audit-evidence/20261024-continuation-audit-175440/DEPENDENCY_DECISION.md). Полный npm audit:3 affected entries (electron/undici/fast-uri). Эксплуатация не проверялась. Не объявлять новый пакет безопасным по одному omit-dev=0; перед сетевым распространением требуется устранение этого риска.
++
++Окончательные source/delta/boundary/архивы и сведения о сохранности читать в FINAL_RESULT/AFTER/VERIFICATION нового evidence. HEAD7d171b3 и исходный cached patch160eaf31… сохранены; commit/push/index/установка/публикация не выполнялись. Предыдущая передача ниже сохраняет историю и правила T1–T3.
+ 
+ Основной проект и Git-root: `D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows`.
+ Родитель `D:/Проекты/bisness-excel-desktop` — контейнер, не второй репозиторий.
+diff --git a/prompts/storeflow/README.md b/prompts/storeflow/README.md
+index f440ee6..61291d1 100644
+--- a/prompts/storeflow/README.md
++++ b/prompts/storeflow/README.md
+@@ -2,6 +2,8 @@
+ 
+ Обновлено 23.10.2026. Основной проект — `D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows`.
+ 
++Дополнение 24.10, продолжение аудита по актуальному HANDOFF: [новый промпт проверки 0.4.3](STOREFLOW_AUDIT_CONTINUATION_PROMPT_2026-10-24.md). Обновляет постановку прохода 5 для уже выполненных T1–T3; исторический StoreFlow_PASS5_PROMPT.md сохранён. Задача — проверка существующих функций и подтверждённые исправления, без автоматического выполнения всего backlog.
++
+ Дополнение 24.10: [промпт по оставшимся пунктам и T1–T3](STOREFLOW_REMAINING_IMPLEMENTATION_PROMPT_2026-10-24.md) фиксирует подтверждённое поручение: выбрать готовую сборку и начать все три выбранных направления. Фактический объём/приёмка/остатки — [отчёт этапа](../../audit-evidence/20261024-next-stage/REPORT.md). Это следующий документ после исправления раннего quit; остальные направления не объявляются закрытыми автоматически.
+ 
+ **Единая точка продолжения:** [STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md](STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md).
+diff --git a/prompts/storeflow/STOREFLOW_AUDIT_CONTINUATION_PROMPT_2026-10-24.md b/prompts/storeflow/STOREFLOW_AUDIT_CONTINUATION_PROMPT_2026-10-24.md
+new file mode 100644
+index 0000000..a09c8fc
+--- /dev/null
++++ b/prompts/storeflow/STOREFLOW_AUDIT_CONTINUATION_PROMPT_2026-10-24.md
+@@ -0,0 +1,56 @@
++# StoreFlow 0.4.3: продолжение аудита после актуального HANDOFF.md
++
++Обновлено 24.10.2026 по прямому запросу владельца: сначала актуализировать ранее подготовленный промпт по нынешнему HANDOFF.md, затем начать выполнение. Это продолжение методики прохода 5 на текущем продукте. Исходный StoreFlow_PASS5_PROMPT.md сохраняется как историческая спецификация, его старые HEAD, версия, пути и результаты не становятся новым baseline.
++
++## 1. Контекст и предмет работы
++
++Рабочий Git-root: `D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows`.
++
++Сначала полностью прочитай `D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/HANDOFF.md` и AGENTS.md, затем START_HERE.md, prompts/storeflow/README.md, актуальный master от 23.10 и последний этап audit-evidence/20261024-next-stage (REPORT, VERIFICATION, REMAINING, CHECKPOINT, FUNCTION_MATRIX). Для правил T1–T3 прочитай docs/TRADING_NEXT_20261024.md и STOREFLOW_REMAINING_IMPLEMENTATION_PROMPT_2026-10-24.md. Проверяй утверждения по текущим файлам, не исполняй старые задания последовательно.
++
++На момент актуализации: ветка feature/storeflow-expansion, HEAD 7d171b30e361a2d8928e647a0ff17fb3cb7f0810, версия 0.4.3, схема 11. Имеются staged, unstaged и untracked изменения. CURRENT указывает на local-work/stages/20261024-next-stage/artifacts-final. Это ориентиры для проверки, не требование вернуть дерево к историческому состоянию.
++
++Задача текущего запуска — содержательный независимый аудит существующих функций, воспроизведение и минимальное исправление подтверждённых дефектов с новой локальной приёмкой. Основной объём: новые T1–T3 (учётные черновики, датированные неполученные поступления, месячные XYZ/описательная сезонность) и их взаимодействие с сеансами/recovery/workflow, правами, stale revision и быстрыми изменениями UI. Сохраняй прежние Excel/CSV/торговые/учётные возможности. Крупные отдельные направления из REMAINING не реализуй автоматически.
++
++## 2. Границы данных и разрешений
++
++- Рабочая `%APPDATA%/storeflow-desktop/storeflow.sqlite` — только metadata/Get-FileHash до и после. Не открывай SQLite/приложением, не мигрируй, не копируй в стенд. Исторический SHA-256 561badf68dba686d66fe7a0b6de8db00065da177e4e76e05b9ee55edcb11f519 — ориентир; при отличии зафиксируй и не восстанавливай автоматически.
++- main/example, CURRENT, выбранные EXE/ASAR, исходные книги, старые evidence/архивы/Temp-каталоги/системный ярлык и отдельный AI_BOT сохраняй. Тесты используют только новые синтетические профили. Не запускай launcher без -Check ради проверки.
++- Commit/push/merge/rebase/reset/clean/stash/переключение веток, изменение Git index, установка/upgrade/uninstall, смена CURRENT, публикация и изменения защиты Windows в этот аудит не входят. scripts/verify-release.ps1 не запускать. Сборка MSI/NSIS/portable сама по себе не разрешает установку.
++- Без реальных облачных аккаунтов, внешних сообщений, секретов и платных API. Интеграции проверяй локальными подставными серверами. Не печатай токены. Не меняй Q1–Q10/fuzzy 0.93/0.78/0.06 без ответа владельца.
++- Сохраняй прямой запрет первоначального задания: «Не обновляй зависимости в рамках этого задания». При обнаружении advisory зафиксируй версию, применимость, источник и точечный план исправления; исключение из запрета требует прямого ответа владельца. Указание master о том, что дата сама по себе не разрешает обновления, этот запрет не отменяет.
++- Все новые выходы только внутри проекта: prompts/storeflow, audit-evidence/<уникальный-этап>, local-work/stages/<тот-же-этап>, local-work/archives/<уникальный-снимок>. TEMP/TMP, test-results, screenshots, Playwright JSON и build output направляй в свой stage. Старые сценарии не запускать без чтения всей цепочки и адаптации путей.
++- Управлять можно только собственными PID с проверенным точным путём. Не завершай процессы по имени. Не удаляй неизвестные файлы; перед удалением своих каталогов проверь абсолютную границу и принадлежность текущему запуску.
++
++## 3. Исходная фиксация и baseline
++
++Зафиксируй HEAD/branch/origin, полный status с untracked, cached patch SHA-256, состав/хеши текущих файлов, CURRENT/профили/выбранные артефакты, metadata/hash рабочей БД, процессы и версии среды. Не объявляй исторические PASS новой проверкой.
++
++Прочитай scripts/storeflow-source-snapshot.cjs и создай новый source/Git snapshot с dirty-исходниками и необходимыми untracked. Проверь CRC/hash, Git bundle и реальное извлечение. Snapshot не включает живые профили/БД и не является off-device backup. HEAD-only worktree не подходит.
++
++После изоляции выполни typecheck, lint и unit, записывая команды, время, exit code и JSON результатов. Ошибки различай: продукт, тест, обвязка, среда. Продолжать проверку старого EXE после проваленной новой сборки запрещено.
++
++## 4. Предметная проверка и исправления
++
++- T1: актуальный server plan/revision, точный SKU и store mapping, pcs/тысячные/лимиты, агрегированная доступность и резервы, отсутствие учётных изменений до явного post, персистентность/owner/demo/role/epoch, атомарный откат нескольких документов, повтор post, исходная книга неизменна, получатель остаётся в пути.
++- T2: остаток Incoming−Received, даты начала/конца горизонта, просроченные/поздние, неверные и Excel-native даты, ноль остатка, старый flat default, дубли SKU/store, отсутствие двойного учёта received и физического перемещения incoming, UI/полный числовой XLSX/session/recovery.
++- T3: независимые известные и граничные векторы X/Y/Z, нулевые/короткие/нечисловые данные, 24 последовательных месяца/разрывы/12 индексов, network как сумма векторов, лимит 60 месяцев, полный экспорт и сохранение настроек. Проверь доступную синтетическую нагрузку новой истории; не называй её проверкой всех предельных сочетаний.
++- Смежная регрессия: быстрые смены фильтров/разделов и stale async responses, ручной session и autosave/recovery, recipe/workflow без автоматического ledger, сохранность source bytes/native types/formulas, печатные PDF и локальные интеграционные mock-сценарии по затронутым путям.
++
++Каждую найденную ошибку сначала воспроизведи на текущем коде. Сохрани красный результат, установи причину, минимально исправь, повтори исходный сценарий и смежную регрессию. Мутации выполняй только в отдельной копии текущего dirty-source. Перед каждой правкой перечитай содержимое, timestamp и текущий diff; сохраняй изменения других авторов. Отсутствие нового дефекта допустимо, искусственные правки для счётчика не нужны.
++
++## 5. Итоговая локальная проверка
++
++На одном зафиксированном состоянии после runtime-исправлений: typecheck/lint/unit, полный real Electron UI, новая Windows-сборка NSIS/portable и MSI без публикации в новом output, verify-package, portable/unpacked smoke и полный UI на новом упакованном EXE. UI/build/unit/load выполняй последовательно, UI workers=1. EXE только с отдельным абсолютным STOREFLOW_TEST_DATA + --verify либо --smoke. STOREFLOW_UPDATE_SCREENSHOTS не включать.
++
++Для локального чистого экспорта используй именно актуальное dirty-source с необходимыми untracked и npm ci по lock-файлу, собственные конфигурации output/temp и безопасные шаги workflow. Не воспроизводи установочный шаг боевой идентичности. Это локальная проверка, не удалённый CI. Если runtime не менялся, обоснуй достаточный объём свежей приёмки и не перепаковывай ради изменения только промпта.
++
++Зафиксируй исходные/итоговые source manifests, SHA-256 EXE/ASAR/пакетов, сверку compiled и всех поставляемых docs с freeze, включая COMMERCIAL_PLAN и внешний README. Проверь коды отдельных команд, JSON stats/allOk и наличие ожидаемых файлов. Сохрани все провалы и повторы раздельно. Две известные dev-only packaged skips объясняй по фактическим тестам.
++
++## 6. Передача проверенного результата
++
++В новом evidence оставь PROMPT, BASELINE, REPORT, VERIFICATION, FUNCTION_MATRIX, REMAINING, CHECKPOINT, изменения относительно своего dirty-baseline и точные пути. Проверяй source delta forward/reverse только на отдельной копии, не применяй к рабочему дереву. Создай проверенный итоговый source/Git snapshot и отдельно сохрани новые журналы, исключённые snapshot.
++
++Сверь HEAD/branch/cached patch, прежние файлы, CURRENT, профили/книги, выбранные артефакты, bot boundary и AppData metadata/hash. Обнови HANDOFF, сохранив исходник в originals. Историю прежних этапов не переписывай.
++
++Итог владельцу по-русски: какой промпт выполнен; что воспроизведено/исправлено; на каком коде и какие проверки прошли; PASS/FAIL/BLOCKED/NOT TESTED; сохранность данных; файлы/артефакты/журналы; точные остатки. Readiness оценивай по прежним весам 25/25/20/15/15 только если свежих данных достаточно, с причинами изменения. Подпись, clean Windows, установка/upgrade, Office, живые интеграции, remote CI, hardware/power-loss и экранный диктор без прямого запуска проверенными не объявлять.
+diff --git a/src/core/integrations/store.ts b/src/core/integrations/store.ts
+index 7346098..f513da1 100644
+--- a/src/core/integrations/store.ts
++++ b/src/core/integrations/store.ts
+@@ -84,9 +84,12 @@ export class IntegrationStore {
+     } catch {
+       // Повреждённый файл не затирается молча: он остаётся рядом под другим именем.
+       try {
+-        fs.renameSync(this.file, `${this.file}.corrupt-${Date.now()}`);
++        fs.renameSync(this.file, `${this.file}.corrupt-${Date.now()}-${randomUUID()}`);
+       } catch {
+-        /* нечего сохранять */
++        // Пока исходный файл не сохранён, нельзя начинать запись с пустого набора.
++        throw new Error(
++          "Не удалось прочитать настройки интеграций: файл занят другой программой или нет доступа. Повторите действие",
++        );
+       }
+       return {};
+     }
+diff --git a/test/integration-store-recovery.test.ts b/test/integration-store-recovery.test.ts
+new file mode 100644
+index 0000000..c881045
+--- /dev/null
++++ b/test/integration-store-recovery.test.ts
+@@ -0,0 +1,78 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++import fs from "node:fs";
++import os from "node:os";
++import path from "node:path";
++import { IntegrationStore } from "../src/core/integrations/store";
++
++const roots: string[] = [];
++afterEach(() => {
++  vi.restoreAllMocks();
++  for (const root of roots.splice(0)) {
++    if (
++      path.dirname(root) !== path.resolve(os.tmpdir()) ||
++      !path.basename(root).startsWith("sf-iq-")
++    )
++      throw new Error("Unsafe integration test cleanup");
++    fs.rmSync(root, { recursive: true, force: true });
++  }
++});
++function setup(bytes: string) {
++  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sf-iq-"));
++  roots.push(dir);
++  const file = path.join(dir, "integrations.json");
++  fs.writeFileSync(file, bytes);
++  const store = new IntegrationStore(file, {
++    available: () => true,
++    encrypt: (text) => Buffer.from(text),
++    decrypt: (bytes) => bytes.toString(),
++  });
++  return { dir, file, store };
++}
++const save = (store: IntegrationStore) =>
++  store.save("llm", true, {
++    baseUrl: "https://example.invalid/v1",
++    model: "synthetic",
++  });
++
++describe("preserve rejected integration settings", () => {
++  it.each([
++    "{synthetic truncated JSON",
++    '{"version":2,"items":{"synthetic":"recoverable"}}',
++  ])(
++    "refuses a write if the rejected original cannot be quarantined: %s",
++    (bytes) => {
++      const { dir, file, store } = setup(bytes);
++      const original = fs.renameSync;
++      vi.spyOn(fs, "renameSync").mockImplementation((from, to) => {
++        if (String(from) === file && String(to).includes(".corrupt-"))
++          throw Object.assign(new Error("Synthetic sharing violation"), {
++            code: "EPERM",
++          });
++        return original(from, to);
++      });
++      expect(() => save(store)).toThrow(/настройки интеграций/);
++      expect(fs.readFileSync(file, "utf8")).toBe(bytes);
++      expect(fs.readdirSync(dir)).toEqual(["integrations.json"]);
++    },
++  );
++
++  it("keeps both rejected originals even when quarantine attempts share the same millisecond", () => {
++    const first = "{synthetic damaged first",
++      second = "{synthetic damaged second";
++    const { dir, file, store } = setup(first);
++    vi.spyOn(Date, "now").mockReturnValue(1792832400000);
++    save(store);
++    fs.writeFileSync(file, second);
++    save(store);
++    const quarantined = fs
++      .readdirSync(dir)
++      .filter((name) => name.startsWith("integrations.json.corrupt-"));
++    expect(quarantined).toHaveLength(2);
++    expect(
++      quarantined
++        .map((name) => fs.readFileSync(path.join(dir, name), "utf8"))
++        .sort(),
++    ).toEqual([first, second].sort());
++    expect(store.get("llm").enabled).toBe(true);
++  });
++});
+diff --git a/test/trade-continuation.test.ts b/test/trade-continuation.test.ts
+new file mode 100644
+index 0000000..6516671
+--- /dev/null
++++ b/test/trade-continuation.test.ts
+@@ -0,0 +1,271 @@
++import { afterEach, describe, expect, it } from "vitest";
++import fs from "node:fs/promises";
++import os from "node:os";
++import path from "node:path";
++import { randomUUID, createHash } from "node:crypto";
++import ExcelJS from "exceljs";
++import { Service } from "../src/core/service";
++import { analyze } from "../src/core/trading/planner";
++import { demandHistory } from "../src/core/trading/demand-history";
++import { calendarDay } from "../src/core/trading/dates";
++import type { Action } from "../src/shared/contracts";
++import type {
++  MonthHistory,
++  TradeTable,
++  TradeView,
++  TradePlan,
++  TradeTransferBatch,
++  TradeTransferPreview,
++} from "../src/shared/trading";
++
++const roots: string[] = [];
++const services: Service[] = [];
++afterEach(async () => {
++  for (const svc of services.splice(0)) {
++    svc.workflow.dispose();
++    svc.db.close();
++  }
++  for (const root of roots.splice(0)) {
++    if (
++      path.dirname(root) !== path.resolve(os.tmpdir()) ||
++      !path.basename(root).startsWith("sf-ca-")
++    )
++      throw new Error("Unsafe audit cleanup");
++    await fs.rm(root, {
++      recursive: true,
++      force: true,
++      maxRetries: 10,
++      retryDelay: 100,
++    });
++  }
++});
++const digest = (data: Buffer) =>
++  createHash("sha256").update(data).digest("hex");
++const history: MonthHistory = Array.from({ length: 60 }, (_, i) => {
++  const month = `${2020 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`;
++  return { month, column: month };
++});
++function table(
++  rows: TradeTable["rows"],
++  columns = history.map((x) => x.column),
++): TradeTable {
++  return {
++    id: randomUUID(),
++    file: "synthetic.xlsx",
++    sheet: "Data",
++    headers: ["SKU", "Store", "Stock", ...columns],
++    rows,
++    rowNumbers: rows.map((_, i) => i + 2),
++    formulaCells: [],
++    warnings: [],
++  };
++}
++const mapping = { sku: "SKU", store: "Store", stock: "Stock" };
++
++describe("independent continuation checks", () => {
++  it("calendar arithmetic crosses leap days, year ends and DST as calendar days", () => {
++    for (const [a, b, distance] of [
++      ["2024-02-28", "2024-03-01", 2],
++      ["2026-12-31", "2027-01-01", 1],
++      ["2026-03-28", "2026-03-30", 2],
++      ["2026-10-24", "2026-10-26", 2],
++    ] as const)
++      expect(calendarDay(b) - calendarDay(a)).toBe(distance);
++    for (const bad of ["2026-02-29", "2024-02-30", "2026-04-31"])
++      expect(() => calendarDay(bad)).toThrow();
++  });
++
++  it("dated network totals match the sum of independently calculated store quantities", () => {
++    const fields = {
++      ...mapping,
++      sales: "Sales",
++      incoming: "Incoming",
++      incomingReceived: "Received",
++      incomingDate: "Due",
++    };
++    const rows = table(
++      [
++        ["007", "A", 3, 10, 8, 3, "2026-12-31"],
++        ["007", "B", 3, 10, 8, 3, "2026-12-30"],
++        ["007", "C", 3, 10, 8, 3, "2027-01-11"],
++      ],
++      ["Sales", "Incoming", "Received", "Due"],
++    );
++    const stores = analyze(
++      [rows],
++      fields,
++      10,
++      10,
++      "reject",
++      "store",
++      "2026-12-31",
++    ).products;
++    const network = analyze(
++      [rows],
++      fields,
++      10,
++      10,
++      "reject",
++      "network",
++      "2026-12-31",
++    ).products[0];
++    for (const key of [
++      "stock",
++      "sales",
++      "incoming",
++      "incomingReceived",
++      "incomingOverdue",
++      "incomingLater",
++      "projectedAvailable",
++      "purchase",
++    ] as const)
++      expect(network[key]).toBe(
++        stores.reduce((sum, row) => sum + (row[key] ?? 0), 0),
++      );
++    expect(network).toMatchObject({
++      stock: 9,
++      incoming: 5,
++      incomingReceived: 9,
++      incomingOverdue: 5,
++      incomingLater: 5,
++      purchase: 16,
++    });
++  });
++
++  it("sixty shuffled observed months produce independently computed network statistics", () => {
++    const a = history.map((_, i) => ((i % 12) + 1) * 10);
++    const b = history.map((_, i) => (12 - (i % 12)) * 10);
++    const value = table([
++      ["007", "A", 0, ...a],
++      ["007", "B", 0, ...b],
++    ]);
++    const before = JSON.stringify(value);
++    const result = demandHistory(
++      [value],
++      mapping,
++      [...history].reverse(),
++      "network",
++      "reject",
++    );
++    expect(result.periods).toEqual(history.map((x) => x.month));
++    expect(result.products).toHaveLength(1);
++    expect(result.products[0]).toMatchObject({
++      sku: "007",
++      cv: 0,
++      xyz: "X",
++      seasonality: Array(12).fill(1),
++    });
++    expect(JSON.stringify(value)).toBe(before);
++    const stores = demandHistory([value], mapping, history, "store", "reject");
++    expect(stores.products.every((x) => x.xyz === "Z")).toBe(true);
++  });
++
++  it("monthly history cannot convert a formula without a numeric cached value into zero", () => {
++    const value = table(
++      [["007", "A", 0, "=SUM(A1:A2)", 10, 10]],
++      history.slice(0, 3).map((x) => x.column),
++    );
++    expect(() =>
++      demandHistory([value], mapping, history.slice(0, 3), "store", "zero"),
++    ).toThrow("формулы");
++  });
++
++  it("a complete batch rolls back when the second target is archived; retry succeeds after reactivation", async () => {
++    const root = await fs.mkdtemp(path.join(os.tmpdir(), "sf-ca-"));
++    roots.push(root);
++    const svc = new Service(path.join(root, "data"));
++    services.push(svc);
++    const stores = ["A", "B", "C"].map((name) =>
++      svc.ledger.saveStore({ name, address: "", contact: "", active: true }),
++    );
++    const product = svc.ledger.saveProduct({
++      sku: "007",
++      name: "Synthetic",
++      unit: "pcs",
++      price: 200,
++      cost: 100,
++    });
++    svc.ledger.post({
++      id: randomUUID(),
++      kind: "receipt",
++      store: stores[0].id,
++      lines: [{ product: product.id, qty: 10000 }],
++    });
++    const source = path.join(root, "stock.xlsx"),
++      book = new ExcelJS.Workbook();
++    book.addWorksheet("Data").addRows([
++      ["SKU", "Store", "Stock"],
++      ["007", "A", 10],
++      ["007", "B", 0],
++      ["007", "C", 0],
++    ]);
++    await book.xlsx.writeFile(source);
++    const before = digest(await fs.readFile(source));
++    const call = <T>(action: Action, input: unknown) =>
++      svc.execute(
++        action,
++        input,
++        undefined,
++        undefined,
++        action === "tradeOpen" ? [source] : undefined,
++        ["data", "stock"],
++        "audit",
++      ) as Promise<T>;
++    const view = await call<TradeView>("tradeOpen", {});
++    const plan = await call<TradePlan>("tradePlan", {
++      session: view.session,
++      tables: view.tables.map((x) => x.id),
++      recipe: {
++        version: 1,
++        mapping,
++        rules: [
++          {
++            name: "Move",
++            mode: "fixed",
++            sources: ["A"],
++            targets: ["B", "C"],
++            fixed: 4,
++          },
++        ],
++      },
++    });
++    const request = {
++      session: view.session,
++      plan: plan.id,
++      stores: stores.map((x) => ({ label: x.name, store: x.id })),
++    };
++    const preview = await call<TradeTransferPreview>(
++      "tradeTransferPreview",
++      request,
++    );
++    const batch = await call<TradeTransferBatch>("tradeTransferCreate", {
++      ...request,
++      hash: preview.hash,
++      confirm: true,
++    });
++    const last = stores.find((x) => x.id === batch.groups[1].target)!;
++    svc.ledger.saveStore({ ...last, active: false });
++    await expect(
++      call("tradeTransferPost", { id: batch.id, confirm: true }),
++    ).rejects.toThrow();
++    expect(svc.ledger.balance(stores[0].id, product.id).qty).toBe(10000);
++    expect(
++      svc.db.one<{ n: number }>(
++        "SELECT COUNT(*) n FROM documents WHERE kind='transfer'",
++      )!.n,
++    ).toBe(0);
++    expect(
++      (await call<TradeTransferBatch[]>("tradeTransferList", {}))[0].status,
++    ).toBe("draft");
++    svc.ledger.saveStore({ ...last, active: true });
++    await call("tradeTransferPost", { id: batch.id, confirm: true });
++    await call("tradeTransferPost", { id: batch.id, confirm: true });
++    expect(svc.ledger.balance(stores[0].id, product.id).qty).toBe(2000);
++    expect(
++      svc.db.one<{ n: number }>(
++        "SELECT COUNT(*) n FROM documents WHERE kind='transfer'",
++      )!.n,
++    ).toBe(2);
++    expect(digest(await fs.readFile(source))).toBe(before);
++  });
++});

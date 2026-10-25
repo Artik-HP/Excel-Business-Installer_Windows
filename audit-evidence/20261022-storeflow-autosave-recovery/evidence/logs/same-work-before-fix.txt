@@ -1,0 +1,41 @@
+
+Running 1 test using 1 worker
+
+(node:29816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\ui\trade-recovery.spec.ts:823:1 › restoring the current logical work with autosave off retains its confirmed generations (5.5s)
+
+
+  1) test\ui\trade-recovery.spec.ts:823:1 › restoring the current logical work with autosave off retains its confirmed generations 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "C:\\Users\\artik\\AppData\\Local\\Temp\\sf-recovery-ui-qPbWAO\\data\\trade-recovery-v1\\2f183a4e64493af3f377f745eda502363cd3e7ef6e4d266d444758de0a85fcc8\\real\\66ab5dd8-9821-420d-9540-5d42fe4eecdf_1792689290684_f0c7b450-90a7-4537-b84f-4aca7803fbb3.sftsession",
+    - ]
+    + Array []
+
+      848 |     modal.getByLabel("Дней в периоде продаж", { exact: true }),
+      849 |   ).toHaveValue("10");
+    > 850 |   expect(generations()).toEqual(before);
+          |                         ^
+      851 |   await expect(
+      852 |     modal.getByRole("checkbox", {
+      853 |       name: "Автосохранение для восстановления",
+        at D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\test\ui\trade-recovery.spec.ts:850:25
+
+    Error Context: test-results\trade-recovery-restoring-t-325c0-s-its-confirmed-generations\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\trade-recovery-restoring-t-325c0-s-its-confirmed-generations\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\trade-recovery-restoring-t-325c0-s-its-confirmed-generations\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    test\ui\trade-recovery.spec.ts:823:1 › restoring the current logical work with autosave off retains its confirmed generations 

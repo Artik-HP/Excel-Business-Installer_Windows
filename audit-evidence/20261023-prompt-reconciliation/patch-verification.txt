@@ -1,0 +1,16 @@
+D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\audit-evidence\20261023-prompt-reconciliation\make-delta.cjs:16
+ for(const rel of paths)if(hash(p.join(verify,rel))!==hash(p.join(dir,'after',rel)))throw Error('Forward mismatch: '+rel);
+                                                                                    ^
+
+Error: Forward mismatch: HANDOFF.md
+    at make (D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\audit-evidence\20261023-prompt-reconciliation\make-delta.cjs:16:91)
+    at Object.<anonymous> (D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\audit-evidence\20261023-prompt-reconciliation\make-delta.cjs:21:16)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.21.0

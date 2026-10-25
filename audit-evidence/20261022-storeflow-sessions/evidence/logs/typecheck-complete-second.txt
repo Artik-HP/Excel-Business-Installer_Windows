@@ -1,0 +1,5 @@
+
+> storeflow-desktop@0.4.2 typecheck
+> tsc --noEmit && tsc -p tsconfig.main.json --noEmit
+
+test/trade-session.test.ts(345,17): error TS2304: Cannot find name 'TradeTable'.
