@@ -454,9 +454,17 @@ export function classifyFuzzy(
   conflicts: string[],
   margin: number,
 ): "suggested" | "review" | "none" {
-  // TODO(human): задайте пороги под вашу цену ошибки. Сейчас: консервативно.
+  // Некорректная оценка не является свидетельством сходства; неизвестный разрыв
+  // допускает только ручную проверку, но никогда предварительный выбор.
+  if (!Number.isFinite(score) || score < 0 || score > 1) return "none";
   // "suggested" — предварительно отмечено для подтверждения; "review" — только ручной выбор.
-  if (score >= 0.93 && conflicts.length === 0 && margin >= 0.06)
+  if (
+    score >= 0.93 &&
+    conflicts.length === 0 &&
+    Number.isFinite(margin) &&
+    margin >= 0.06 &&
+    margin <= 1
+  )
     return "suggested";
   if (score >= 0.78) return "review";
   return "none";
@@ -502,6 +510,7 @@ export class Matcher {
     }
   }
   match(row: RowIdentity, limit = 5): MatchResult {
+    limit = Number.isFinite(limit) ? Math.max(1, Math.floor(limit)) : 5;
     const barcode = row.barcode ? normalizeBarcode(row.barcode) : null;
     if (barcode) {
       const hits = this.byBarcode.get(barcode);
@@ -545,6 +554,17 @@ export class Matcher {
           0.97,
           `Артикул поставщика ${row.sku} известен`,
         );
+      if (alias && alias.length > 1)
+        return {
+          status: "ambiguous",
+          candidates: alias
+            .slice(0, limit)
+            .map((h) =>
+              cand(h, "alias", 0.97, [
+                "Артикул поставщика известен нескольким товарам",
+              ]),
+            ),
+        };
     }
     // Нечёткий поиск по названию (кандидаты — по общим словам, чтобы не перебирать весь каталог).
     const name = row.name?.trim();
@@ -567,11 +587,7 @@ export class Matcher {
       let score =
         0.55 * tokenSimilarity(key.tokens, e.key.tokens) +
         0.45 * jaroWinkler(joined, e.joined);
-      if (
-        key.quantities.length &&
-        e.key.quantities.length &&
-        key.quantities.join() !== e.key.quantities.join()
-      ) {
+      if (key.quantities.join() !== e.key.quantities.join()) {
         score *= 0.5;
         conflicts.push(
           `Другой объём/вес: ${key.quantities.join(", ")} ≠ ${e.key.quantities.join(", ")}`,
@@ -581,16 +597,15 @@ export class Matcher {
         key.quantities.join() === e.key.quantities.join()
       )
         reasons.push(`Объём/вес ${key.quantities.join(", ")}`);
-      if (
-        key.numbers.length &&
-        e.key.numbers.length &&
-        key.numbers.join() !== e.key.numbers.join()
-      ) {
+      if (key.numbers.join() !== e.key.numbers.join()) {
         score *= 0.75;
         conflicts.push(
           `Другие числа в названии: ${key.numbers.join(", ")} ≠ ${e.key.numbers.join(", ")}`,
         );
       }
+      if (barcode && e.barcode && barcode !== e.barcode)
+        conflicts.push("Другой штрихкод");
+      if (sku && e.skuKey && sku !== e.skuKey) conflicts.push("Другой артикул");
       if (
         sku &&
         e.skuKey.length >= 5 &&
@@ -612,8 +627,9 @@ export class Matcher {
     scored.sort((a, b) => b.score - a.score);
     const top = scored.slice(0, limit);
     if (!top.length) return { status: "none", candidates: [] };
-    const margin = top.length > 1 ? top[0].score - top[1].score : 1;
-    if (margin < 0.03 && top[1].score >= 0.78)
+    // Лимит ограничивает отображение, а не проверку альтернатив.
+    const margin = scored.length > 1 ? scored[0].score - scored[1].score : 1;
+    if (margin < 0.06 && scored[1].score >= 0.78)
       top[0].conflicts.push("Есть почти такой же кандидат: выберите вручную");
     const status = classifyFuzzy(top[0].score, top[0].conflicts, margin);
     if (status === "none")

@@ -25,7 +25,10 @@ export const assistantDialogs = {
     },
   }),
   // Изменённый файл предлагается сохранить рядом с новым именем; XLS/XLSB/XLSM — как XLSX.
-  assistantEditSave: (input: { name: string }): DialogSpec => {
+  assistantEditSave: (input: {
+    name: string;
+    edit?: { changes?: unknown[] };
+  }): DialogSpec => {
     const dot = input.name.lastIndexOf(".");
     const base = (dot > 0 ? input.name.slice(0, dot) : input.name).replace(
       /[\\/:*?"<>|]/g,
@@ -33,9 +36,10 @@ export const assistantDialogs = {
     );
     const source = dot > 0 ? input.name.slice(dot + 1).toLowerCase() : "txt";
     const table = attachmentTableExtensions.includes(source);
-    const extension = ["xls", "xlsb", "xlsm"].includes(source)
-      ? "xlsx"
-      : source;
+    const extension =
+      input.edit?.changes || ["xls", "xlsb", "xlsm"].includes(source)
+        ? "xlsx"
+        : source;
     return {
       save: {
         title: "Сохранить изменённый файл",

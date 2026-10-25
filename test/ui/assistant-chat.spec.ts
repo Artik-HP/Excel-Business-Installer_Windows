@@ -9,6 +9,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import http from "node:http";
+import { utils, write, read } from "xlsx";
 import type { AddressInfo } from "node:net";
 import type { Product, Store, Supplier } from "../../src/shared/contracts";
 import type { PurchaseOrderRow } from "../../src/shared/purchasing";
@@ -591,6 +592,122 @@ test("the assistant proposes a file change, previews it locally and saves only a
       "не прошёл проверку",
     );
     await expect(panel).toHaveCount(0);
+  } finally {
+    fs.rmSync(files, { recursive: true, force: true });
+  }
+});
+
+test("file workflows join another attachment, preview every sheet and save an exact summary", async () => {
+  const files = fs.mkdtempSync(path.join(os.tmpdir(), "sf-workbook-"));
+  try {
+    const source = path.join(files, "items.xlsx");
+    const prices = path.join(files, "prices.csv");
+    const target = path.join(files, "joined.xlsx");
+    const book = utils.book_new();
+    utils.book_append_sheet(
+      book,
+      utils.aoa_to_sheet([
+        ["SKU", "Category"],
+        ["007", "Tea"],
+        ["008", "Tea"],
+      ]),
+      "Products",
+    );
+    fs.writeFileSync(source, write(book, { type: "buffer", bookType: "xlsx" }));
+    fs.writeFileSync(prices, "Code;Price\n007;0.1\n008;0.2");
+    await app.evaluate(
+      ({ dialog }, { source, prices, target }) => {
+        dialog.showOpenDialog = async () => ({
+          canceled: false,
+          filePaths: [source, prices],
+        });
+        dialog.showSaveDialog = async () => ({
+          canceled: false,
+          filePath: target,
+        });
+      },
+      { source, prices, target },
+    );
+    await page.getByRole("button", { name: "Прикрепить файл" }).click();
+    await expect(
+      page.locator(".as-composer").getByRole("listitem"),
+    ).toHaveCount(2);
+    answer = {
+      kind: "edit",
+      reply: "Подставлю цены и создам итоги по категориям.",
+      edit: {
+        file: "items.xlsx",
+        sources: [{ file: "prices.csv", alias: "Prices" }],
+        changes: [
+          {
+            action: "modify",
+            sheet: "Products",
+            ops: [
+              {
+                op: "lookup",
+                sourceSheet: "Prices",
+                key: "SKU",
+                sourceKey: "Code",
+                columns: [{ from: "Price", to: "Price" }],
+                unmatched: "fail",
+              },
+            ],
+          },
+          {
+            action: "copy",
+            sheet: "Products",
+            name: "Totals",
+            ops: [
+              {
+                op: "aggregate",
+                groupBy: ["Category"],
+                metrics: [{ column: "Price", name: "Total", fn: "sum" }],
+              },
+            ],
+          },
+        ],
+      },
+    };
+    await send(
+      "Подтяни цены по артикулу из второго файла и создай лист итогов по категориям",
+    );
+    const panel = page.getByRole("region", {
+      name: "Изменение файла: items.xlsx",
+    });
+    await expect(panel).toContainText("Products · Изменён");
+    await expect(panel).toContainText("Totals · Копия");
+    await expect(panel).toContainText("0.3");
+    if (process.env.STOREFLOW_CHAT_SCREENSHOTS) {
+      fs.mkdirSync(process.env.STOREFLOW_CHAT_SCREENSHOTS, { recursive: true });
+      await page.screenshot({
+        path: path.join(
+          process.env.STOREFLOW_CHAT_SCREENSHOTS,
+          "workbook-workflow.png",
+        ),
+        fullPage: true,
+      });
+    }
+    expect(fs.existsSync(target)).toBe(false);
+    await panel
+      .getByRole("button", { name: "Сохранить изменённый файл…" })
+      .click();
+    await expect(
+      page.getByText("Сохранено: joined.xlsx", { exact: false }),
+    ).toBeVisible();
+    const saved = read(fs.readFileSync(target), { type: "buffer" });
+    expect(saved.SheetNames).toEqual(["Products", "Totals"]);
+    expect(utils.sheet_to_json(saved.Sheets.Totals, { header: 1 })).toEqual([
+      ["Category", "Total"],
+      ["Tea", "0.3"],
+    ]);
+    expect(
+      read(fs.readFileSync(source), { type: "buffer" }).SheetNames,
+    ).toEqual(["Products"]);
+    await page.locator(".as-file-examples summary").click();
+    await page
+      .getByRole("button", { name: /Создай копию листа с итогами/ })
+      .click();
+    await expect(input()).toHaveValue(/Создай копию листа/);
   } finally {
     fs.rmSync(files, { recursive: true, force: true });
   }

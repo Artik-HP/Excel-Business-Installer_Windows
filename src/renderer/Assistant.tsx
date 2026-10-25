@@ -571,13 +571,54 @@ export function AssistantPage() {
                 )}
                 {edit.preview.steps.map((s, i) => (
                   <li key={i}>
-                    <span>{s.label}</span>
+                    <span>{errorText(s.label)}</span>
                     <strong>{s.changed + s.removed + s.added}</strong>
                   </li>
                 ))}
               </ul>
               <h3 className="as-heading">{t("asEditPreview")}</h3>
-              {edit.preview.kind === "table" ? (
+              {!!edit.preview.examples?.length && (
+                <details className="as-edit-sheet">
+                  <summary>{t("asEditExamples")}</summary>
+                  <Table
+                    headers={[
+                      t("asRows"),
+                      t("asEditColumn"),
+                      t("asEditBefore"),
+                      t("asEditAfter"),
+                    ]}
+                    rows={edit.preview.examples.map((e) => [
+                      String(e.row),
+                      e.column,
+                      e.before,
+                      e.after,
+                    ])}
+                  />
+                </details>
+              )}
+              {!!edit.preview.errors && (
+                <p className="notice" role="status">
+                  {t("asEditErrors")}: {edit.preview.errors}
+                </p>
+              )}
+              {edit.preview.warnings?.map((warning, i) => (
+                <p className="notice" key={i}>
+                  {errorText(warning)}
+                </p>
+              ))}
+              {edit.preview.sheets?.length ? (
+                edit.preview.sheets.map((sheet, i) => (
+                  <details key={i} open className="as-edit-sheet">
+                    <summary>
+                      {sheet.name} · {t(`asSheet_${sheet.action}`)} ·{" "}
+                      {sheet.before} → {sheet.after}
+                    </summary>
+                    {!!sheet.headers.length && (
+                      <Table headers={sheet.headers} rows={sheet.rows} />
+                    )}
+                  </details>
+                ))
+              ) : edit.preview.kind === "table" ? (
                 <Table
                   headers={edit.preview.headers}
                   rows={edit.preview.rows}
@@ -699,6 +740,27 @@ export function AssistantPage() {
             </>
           )}
         </p>
+        {chatMode && (
+          <details className="as-support as-file-examples">
+            <summary>{t("asFileExamples")}</summary>
+            <div className="as-examples">
+              {(
+                ["asFileExample1", "asFileExample2", "asFileExample3"] as const
+              ).map((key) => (
+                <button
+                  key={key}
+                  disabled={busy || sending}
+                  onClick={() => {
+                    setQuery(t(key));
+                    queryInput.current?.focus();
+                  }}
+                >
+                  {t(key)}
+                </button>
+              ))}
+            </div>
+          </details>
+        )}
       </section>
     </div>
   );

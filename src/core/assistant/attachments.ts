@@ -1,6 +1,7 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHash } from "node:crypto";
+import { createReadStream } from "node:fs";
 import {
   ATTACHMENT_CHARS,
   CHAT_ATTACHMENTS,
@@ -31,8 +32,77 @@ const cell = (value: string) => value.replace(/[\t\r\n]+/g, " ").trim();
  * порядок совпадает с порядком листов.
  */
 export function sheetBudgets(sheets: ExcelSheet[], total: number): number[] {
-  // TODO(human): выбрать правило распределения бюджета между листами.
-  return sheets.map(() => Math.floor(total / sheets.length));
+  // Длина cell(value) без создания копии потенциально очень большой ячейки.
+  const cellLength = (value: string): number => {
+    let length = 0;
+    let spaces = 0;
+    let separator = false;
+    for (let i = 0; i < value.length; i++) {
+      const char = value[i];
+      const control = char === "\t" || char === "\r" || char === "\n";
+      if (control && separator) continue;
+      separator = control;
+      if (control || /\s/.test(char)) {
+        if (length) spaces++;
+      } else {
+        length += spaces + 1;
+        spaces = 0;
+      }
+    }
+    return length;
+  };
+  const lineLength = (values: string[]): number =>
+    values.reduce((n, value) => n + cellLength(value), 0) +
+    Math.max(0, values.length - 1);
+  const headers = sheets.map(
+    (sheet) =>
+      "# Sheet: ".length +
+      cellLength(sheet.name) +
+      "; rows: ".length +
+      String(sheet.rows.length).length +
+      1 +
+      lineLength(sheet.headers),
+  );
+  const needs = sheets.map((sheet, i) => {
+    let length = headers[i];
+    for (const row of sheet.rows) {
+      const size = lineLength(row);
+      // TSV из одних разделителей sheetText пропускает целиком.
+      if (size > Math.max(0, row.length - 1)) length += 1 + size;
+    }
+    return length;
+  });
+  // Water filling: насыщенные листы освобождают долю для остальных.
+  // Округлённый остаток раздаётся в исходном порядке, по одному знаку.
+  const fill = (caps: number[], budget: number): number[] => {
+    const sorted = [...caps].sort((a, b) => a - b);
+    let level = 0;
+    let remaining = budget;
+    for (let i = 0; i < sorted.length; i++) {
+      const count = sorted.length - i;
+      const step = sorted[i] - level;
+      if (step > Math.floor(remaining / count)) {
+        level += Math.floor(remaining / count);
+        remaining %= count;
+        break;
+      }
+      remaining -= step * count;
+      level = sorted[i];
+    }
+    return caps.map((cap) => {
+      const extra = cap > level && remaining > 0 ? 1 : 0;
+      remaining -= extra;
+      return Math.min(cap, level) + extra;
+    });
+  };
+  const budget = Number.isNaN(total) ? 0 : Math.max(0, Math.floor(total));
+  const allocated = fill(headers, budget);
+  const remaining = budget - allocated.reduce((n, value) => n + value, 0);
+  const extra = fill(
+    needs.map((need, i) => need - headers[i]),
+    remaining,
+  );
+  return allocated.map((value, i) => value + extra[i]);
 }
 
 /** Лист как TSV: строка с именем, заголовки и строки данных, пока помещаются. */
@@ -140,10 +210,16 @@ export type AttachmentSource = {
   path: string;
   size: number;
   mtimeMs: number;
+  hash: string;
   principal?: string;
 };
 const REGISTRY_LIMIT = 100;
 const registries = new WeakMap<object, Map<string, AttachmentSource>>();
+async function fingerprint(file: string): Promise<string> {
+  const hash = createHash("sha256");
+  for await (const chunk of createReadStream(file)) hash.update(chunk);
+  return hash.digest("hex");
+}
 
 export async function attachFiles(
   owner: object,
@@ -153,6 +229,9 @@ export async function attachFiles(
   // Отпечаток снимается до чтения: если файл изменят во время чтения, позднее он не совпадёт,
   // и правка не будет применена к содержимому, которого модель не видела.
   const stats = await Promise.all(files.map((file) => fsp.stat(file)));
+  if (stats.some((stat) => !stat.isFile() || stat.size > ATTACHMENT_BYTES))
+    return readAttachments(files); // Общая проверка возвращает привычное сообщение об ошибке.
+  const hashes = await Promise.all(files.map(fingerprint));
   const read = await readAttachments(files);
   const registry = registries.get(owner) ?? new Map();
   registries.set(owner, registry);
@@ -164,9 +243,11 @@ export async function attachFiles(
       path: files[i],
       size: stat.size,
       mtimeMs: stat.mtimeMs,
+      hash: hashes[i],
       principal,
     });
     result.push({ ...attachment, id });
+    await attachmentSource(owner, id, principal);
   }
   while (registry.size > REGISTRY_LIMIT)
     registry.delete(registry.keys().next().value!);
@@ -188,10 +269,39 @@ export async function attachmentSource(
   if (
     !stat?.isFile() ||
     stat.size !== source.size ||
-    stat.mtimeMs !== source.mtimeMs
+    stat.mtimeMs !== source.mtimeMs ||
+    (await fingerprint(source.path).catch(() => "")) !== source.hash
   )
     throw new Error(
       "Файл изменился или удалён после прикрепления: прикрепите его снова",
     );
   return source;
+}
+
+/** Только ранее прикреплённый файл текущего пользователя; произвольных путей здесь нет. */
+export async function attachmentSourceNamed(
+  owner: object,
+  name: string,
+  principal?: string,
+): Promise<{ id: string; source: AttachmentSource }> {
+  const entries = [...(registries.get(owner)?.entries() ?? [])].reverse();
+  const matches = entries.filter(
+    ([, source]) =>
+      source.principal === principal &&
+      cut(path.basename(source.path), 200) === name,
+  );
+  if (!matches.length)
+    throw new Error(
+      "Файл больше не доступен: прикрепите его к сообщению снова",
+    );
+  if (
+    new Set(
+      matches.map(([, source]) => path.resolve(source.path).toLowerCase()),
+    ).size > 1
+  )
+    throw new Error(
+      `Имя вложения «${name}» неоднозначно: переименуйте файлы и прикрепите снова`,
+    );
+  const id = matches[0][0];
+  return { id, source: await attachmentSource(owner, id, principal) };
 }

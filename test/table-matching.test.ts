@@ -235,11 +235,98 @@ describe("Row matching", () => {
 });
 
 describe("Confidence policy", () => {
+  it.each([NaN, Infinity, -Infinity, -0.1, 1.01])(
+    "rejects invalid score %s",
+    (score) => {
+      expect(classifyFuzzy(score, [], 1)).toBe("none");
+    },
+  );
+  it.each([NaN, Infinity, -Infinity, -0.1, 1.01])(
+    "requires manual review for invalid margin %s",
+    (margin) => {
+      expect(classifyFuzzy(0.97, [], margin)).toBe("review");
+    },
+  );
+  it("keeps confidence thresholds inclusive without promoting conflicts", () => {
+    expect(classifyFuzzy(0.93, [], 0.06)).toBe("suggested");
+    expect(classifyFuzzy(0.93, [], 0.059)).toBe("review");
+    expect(classifyFuzzy(0.78, [], 1)).toBe("review");
+    expect(classifyFuzzy(0.779, [], 1)).toBe("none");
+  });
   it("is conservative: only clean, unambiguous, high scores are pre-selected", () => {
     expect(classifyFuzzy(0.97, [], 0.2)).toBe("suggested");
     expect(classifyFuzzy(0.97, ["Другой объём"], 0.2)).toBe("review");
     expect(classifyFuzzy(0.97, [], 0.01)).toBe("review");
     expect(classifyFuzzy(0.85, [], 0.3)).toBe("review");
     expect(classifyFuzzy(0.5, [], 0.5)).toBe("none");
+  });
+});
+
+describe("Product matching regressions", () => {
+  it("checks hidden alternatives even when only one result is requested", () => {
+    const matcher = new Matcher([
+      { id: "a", sku: "A", name: "Кофе молотый Jacobs 250 г" },
+      { id: "b", sku: "B", name: "Кофе молотый Jacobs 250 г" },
+    ]);
+    for (const limit of [1, 5]) {
+      const result = matcher.match(
+        { name: "Кофе молотый Jacobs 250 г" },
+        limit,
+      );
+      expect(result.status).toBe("review");
+      expect(result.best?.conflicts.join(" ")).toContain("кандидат");
+      expect(result.candidates).toHaveLength(Math.min(limit, 2));
+    }
+  });
+  it("does not resolve a shared supplier alias using a matching name", () => {
+    const matcher = new Matcher([
+      { id: "a", sku: "A", name: "Кофе", aliases: ["SUP-1"] },
+      { id: "b", sku: "B", name: "Чай", aliases: ["sup 1"] },
+    ]);
+    const result = matcher.match({ sku: "SUP-1", name: "Кофе" }, 1);
+    expect(result.status).toBe("ambiguous");
+    expect(result.best).toBeUndefined();
+    expect(result.candidates).toHaveLength(1);
+  });
+  it.each([{ sku: "ABCDE2" }, { barcode: "4820000000028" }])(
+    "requires review for conflicting fuzzy identifiers %j",
+    (identity) => {
+      const matcher = new Matcher([
+        {
+          id: "a",
+          sku: "ABCDE1",
+          barcode: "4820000000011",
+          name: "Кофе Jacobs",
+        },
+      ]);
+      const result = matcher.match({ ...identity, name: "Кофе Jacobs" });
+      expect(result.status).toBe("review");
+      expect(result.best?.conflicts.length).toBeGreaterThan(0);
+    },
+  );
+  it.each([
+    ["Кофе Jacobs 250 г", "Кофе Jacobs"],
+    ["Кофе Jacobs", "Кофе Jacobs 250 г"],
+    ["Чай Lipton 25 пак", "Чай Lipton пак"],
+    ["Чай Lipton пак", "Чай Lipton 25 пак"],
+    ["Напиток Jacobs 1 л", "Напиток Jacobs 1 кг"],
+    ["Чай Lipton 25 пак", "Чай Lipton 50 пак"],
+  ])("does not suggest conflicting characteristics: %s / %s", (name, other) => {
+    const result = new Matcher([{ id: "a", sku: "A", name: other }]).match({
+      name,
+    });
+    expect(["none", "review"]).toContain(result.status);
+    expect(result.candidates[0]?.conflicts.length).toBeGreaterThan(0);
+  });
+  it("suggests equivalent units while retaining manual confirmation semantics", () => {
+    const result = new Matcher([
+      { id: "a", sku: "A", name: "Кофе Jacobs 0,25 кг" },
+    ]).match({ name: "Кофе Jacobs 250 г" });
+    expect(result.status).toBe("suggested");
+    expect(result.best).toMatchObject({
+      id: "a",
+      method: "name",
+      conflicts: [],
+    });
   });
 });

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Plan } from "./assistant.js";
-import { cleanOpSchema } from "./clean.js";
+import { assistantTableOpSchema } from "./assistant-table-ops.js";
 
 export const CHAT_MESSAGES = 40;
 export const CHAT_CONTEXT_CHARS = 24_000;
@@ -48,31 +48,112 @@ const attachmentsSchema = z.array(chatAttachmentSchema).max(CHAT_ATTACHMENTS);
  * Таблица меняется шагами обработки (как «Excel → Очистка»), текст — точными заменами
  * или новым текстом целиком, если модель видела файл полностью.
  */
+const sheetName = z
+  .string()
+  .min(1)
+  .max(31)
+  .refine(
+    (name) =>
+      !/[\\/:?*\[\]\x00-\x1f]/.test(name) &&
+      !name.startsWith("'") &&
+      !name.endsWith("'") &&
+      !!name.trim(),
+    { message: "Недопустимое имя листа" },
+  );
+const tableOps = z.array(assistantTableOpSchema).min(1).max(30);
+const sheetReference = z.string().min(1).max(300);
+export const sheetChangeSchema = z.discriminatedUnion("action", [
+  z
+    .object({
+      action: z.literal("modify"),
+      sheet: sheetReference,
+      ops: tableOps,
+    })
+    .strict(),
+  z
+    .object({
+      action: z.literal("copy"),
+      sheet: sheetReference,
+      name: sheetName,
+      ops: tableOps.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      action: z.literal("create"),
+      name: sheetName,
+      headers: z.array(z.string().min(1).max(300)).min(1).max(100),
+      rows: z
+        .array(z.array(z.string().max(10000)).max(100))
+        .max(1000)
+        .default([]),
+      ops: tableOps.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      action: z.literal("rename"),
+      sheet: sheetReference,
+      name: sheetName,
+    })
+    .strict(),
+  z.object({ action: z.literal("delete"), sheet: sheetReference }).strict(),
+]);
 export const fileEditSchema = z
   .object({
     file: z.string().min(1).max(200),
     sheet: z.string().min(1).max(100).optional(),
-    ops: z.array(cleanOpSchema).min(1).max(20).optional(),
+    ops: tableOps.optional(),
+    changes: z.array(sheetChangeSchema).min(1).max(20).optional(),
+    sources: z
+      .array(
+        z
+          .object({
+            file: z.string().min(1).max(200),
+            sheet: sheetReference.optional(),
+            alias: sheetName,
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(2)
+      .optional(),
     replacements: z
       .array(
         z
           .object({
             find: z.string().min(1).max(500),
             replace: z.string().max(2000),
+            occurrence: z
+              .union([z.literal("all"), z.number().int().min(1).max(1000000)])
+              .default("all"),
+            expectedMatches: z.number().int().min(1).max(1000000).optional(),
           })
           .strict(),
       )
       .min(1)
       .max(50)
       .optional(),
-    content: z.string().min(1).max(ATTACHMENT_CHARS).optional(),
+    content: z.string().max(ATTACHMENT_CHARS).optional(),
+    prepend: z.string().max(4000).optional(),
+    append: z.string().max(4000).optional(),
   })
   .strict()
   .refine(
     (e) =>
-      [e.ops, e.replacements, e.content].filter((x) => x !== undefined)
-        .length === 1,
-    { message: "Укажите один вид изменения: ops, replacements или content" },
+      [
+        e.ops,
+        e.changes,
+        e.replacements,
+        e.content,
+        e.prepend !== undefined || e.append !== undefined ? true : undefined,
+      ].filter((x) => x !== undefined).length === 1 &&
+      !(e.changes && e.sheet) &&
+      (!e.sources || !!(e.ops || e.changes)),
+    {
+      message:
+        "Укажите один вид изменения: ops, changes, replacements, content или prepend/append",
+    },
   );
 export type FileEdit = z.output<typeof fileEditSchema>;
 /** Локальный предпросмотр изменения: первые строки результата и итоги шагов. */
@@ -88,6 +169,17 @@ export type EditPreview = {
   /** Начало нового текста (для текстовых файлов). */
   text?: string;
   replaced?: number;
+  sheets?: {
+    name: string;
+    before: number;
+    after: number;
+    headers: string[];
+    rows: string[][];
+    action: "modify" | "copy" | "create" | "rename" | "delete";
+  }[];
+  warnings?: string[];
+  errors?: number;
+  examples?: { row: number; column: string; before: string; after: string }[];
 };
 export type FileEditProposal = {
   id: string;

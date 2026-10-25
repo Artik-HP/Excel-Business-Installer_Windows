@@ -10,6 +10,7 @@ import {
   readAttachment,
   readAttachments,
   sheetBudgets,
+  sheetText,
 } from "../src/core/assistant/attachments";
 import {
   askChatModel,
@@ -178,6 +179,93 @@ describe("Reading attachments", () => {
       expect(budgets).toHaveLength(sheets.length);
       expect(budgets.every((b) => Number.isInteger(b) && b >= 0)).toBe(true);
       expect(budgets.reduce((n, b) => n + b, 0)).toBeLessThanOrEqual(3996);
+    }
+  });
+
+  it("reclaims tiny sheets' unused budgets for a large sheet in either order", () => {
+    const tiny: ExcelSheet = { name: "Tiny", headers: ["A"], rows: [["x"]] };
+    const large: ExcelSheet = {
+      name: "Large",
+      headers: ["B"],
+      rows: Array.from({ length: 1000 }, () => ["data".repeat(20)]),
+    };
+    const need = sheetText(tiny, 10000).text.length;
+    expect(sheetBudgets([tiny, large], 1000)).toEqual([need, 1000 - need]);
+    expect(sheetBudgets([large, tiny], 1000)).toEqual([1000 - need, need]);
+  });
+
+  it("reserves all headers before distributing a fair remainder to data", () => {
+    const sheets: ExcelSheet[] = [1, 20, 100].map((width) => ({
+      name: "S",
+      headers: ["H".repeat(width)],
+      rows: [["x".repeat(1000)]],
+    }));
+    const headers = sheets.map(
+      (s) => `# Sheet: ${s.name}; rows: 1\n${s.headers[0]}`.length,
+    );
+    const total = headers.reduce((a, b) => a + b, 0);
+    expect(sheetBudgets(sheets, total)).toEqual(headers);
+    expect(sheetBudgets(sheets, total + 8)).toEqual(
+      headers.map((n, i) => n + (i < 2 ? 3 : 2)),
+    );
+    for (const [i, budget] of sheetBudgets(sheets, total).entries())
+      expect(sheetText(sheets[i], budget).text).toContain(sheets[i].headers[0]);
+  });
+
+  it("caps allocations at exact serialized need including normalized and blank cells", () => {
+    const sheets: ExcelSheet[] = [
+      {
+        name: " \t A\r\nB \u00a0",
+        headers: [" H\t\r\nX ", "😀"],
+        rows: [[], ["  ", "\t\r\n"], [" a\t\r\nb ", " \u00a0z "], ["😀"]],
+      },
+      { name: "Empty", headers: [], rows: [] },
+      { name: "Headers", headers: ["A", "B"], rows: [] },
+    ];
+    const needs = sheets.map((s) => sheetText(s, 10000).text.length);
+    expect(sheetBudgets(sheets, 10000)).toEqual(needs);
+    expect(
+      sheetBudgets(
+        sheets,
+        needs.reduce((a, b) => a + b, 0),
+      ),
+    ).toEqual(needs);
+  });
+
+  it("keeps integer nonnegative allocations for empty, many and underfunded sheets", () => {
+    const sheets: ExcelSheet[] = Array.from({ length: 1000 }, () => ({
+      name: "S",
+      headers: [],
+      rows: [],
+    }));
+    for (const total of [-100, -0.001, 0, 0.99, 1, 17.9, 999.5, 50000]) {
+      expect(sheetBudgets([], total)).toEqual([]);
+      const budgets = sheetBudgets(sheets, total);
+      expect(budgets).toHaveLength(1000);
+      expect(budgets.every((b) => Number.isInteger(b) && b >= 0)).toBe(true);
+      expect(budgets.reduce((a, b) => a + b, 0)).toBe(
+        Math.min(
+          Math.max(0, Math.floor(total)),
+          1000 * "# Sheet: S; rows: 0\n".length,
+        ),
+      );
+      expect(Math.max(...budgets) - Math.min(...budgets)).toBeLessThanOrEqual(
+        1,
+      );
+    }
+  });
+
+  it("measures large cells without serializing whole rows or sheets", () => {
+    const row = ["x".repeat(1000000), "\t".repeat(1000000)];
+    const join = vi.spyOn(row, "join").mockImplementation(() => {
+      throw new Error("must not serialize row");
+    });
+    try {
+      expect(
+        sheetBudgets([{ name: "Big", headers: ["H"], rows: [row] }], 123),
+      ).toEqual([123]);
+    } finally {
+      join.mockRestore();
     }
   });
 });

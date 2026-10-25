@@ -62,6 +62,327 @@ const prices = [
   ...Array.from({ length: 300 }, (_, i) => `P-${i};Товар ${i};${i}`),
 ].join("\n");
 
+describe("Workbook workflows and precise text changes", () => {
+  it("pins readonly source versions from the preview even after reattachment", async () => {
+    const { svc, put, attach, dir } = setup();
+    const a = await attach(put("items.csv", "SKU;Price\nP1;0"));
+    const price = put("prices.csv", "SKU;Price\nP1;10");
+    await attach(price);
+    const change = edit({
+      file: "items.csv",
+      sources: [{ file: "prices.csv", alias: "Prices" }],
+      ops: [
+        {
+          op: "lookup",
+          sourceSheet: "Prices",
+          key: "SKU",
+          sourceKey: "SKU",
+          columns: [{ from: "Price", to: "Price" }],
+        },
+      ],
+    });
+    expect((await previewEdit(svc, a.id!, change)).rows[0][1]).toBe("10");
+    fs.writeFileSync(price, "SKU;Price\nP1;100");
+    await attach(price);
+    const target = path.join(dir, "changed.xlsx");
+    await expect(
+      saveEdit(svc, a.id!, change, undefined, target, svc.excel),
+    ).rejects.toThrow("изменился");
+    expect(fs.existsSync(target)).toBe(false);
+  });
+  it("counts initial and final rows only once across multiple changes and accepts long source sheet names", async () => {
+    const { svc, put, attach } = setup();
+    const file = "customer_prices_october_2026_export.csv";
+    const a = await attach(put(file, "SKU;Price\nA;1"));
+    const sourceName = "customer_prices_october_2026_export";
+    const change = edit({
+      file,
+      changes: [
+        {
+          action: "modify",
+          sheet: sourceName,
+          ops: [{ op: "appendRows", rows: [["B", "2"]] }],
+        },
+        { action: "rename", sheet: sourceName, name: "Data" },
+        { action: "create", name: "Temp", headers: ["A"], rows: [["x"]] },
+        { action: "delete", sheet: "Temp" },
+      ],
+    });
+    expect(await previewEdit(svc, a.id!, change)).toMatchObject({
+      before: 1,
+      after: 2,
+    });
+  });
+  it("saves the calculated preview without re-evaluating date expressions", async () => {
+    const { svc, put, attach, dir } = setup();
+    const a = await attach(put("items.csv", "SKU;Price\nP1;0"));
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2026-01-01T12:00:00Z"));
+      const change = edit({
+        file: "items.csv",
+        ops: [{ op: "compute", name: "Date", expression: "TODAY()" }],
+      });
+      const preview = await previewEdit(svc, a.id!, change);
+      vi.setSystemTime(new Date("2026-01-02T12:00:00Z"));
+      const target = path.join(dir, "snapshot.csv");
+      await saveEdit(svc, a.id!, change, undefined, target, svc.excel);
+      expect((await readTableFile(target)).sheets[0].rows[0][2]).toBe(
+        preview.rows[0][2],
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  it("detects changes even if size and modification time were restored", async () => {
+    const { svc, put, attach } = setup();
+    const source = put("same.md", "first");
+    const time = new Date("2026-01-01T00:00:00Z");
+    fs.utimesSync(source, time, time);
+    const a = await attach(source);
+    fs.writeFileSync(source, "other");
+    fs.utimesSync(source, time, time);
+    await expect(
+      previewEdit(svc, a.id!, edit({ file: "same.md", content: "new" })),
+    ).rejects.toThrow("изменился");
+  });
+  it("joins a second attached file without exporting it, and checks source ownership and freshness", async () => {
+    const { svc, put, attach, dir } = setup();
+    const a = await attach(
+      put("items.csv", "SKU;Name\n007;Tea\n7;Coffee"),
+      "owner",
+    );
+    const pricePath = put("prices.csv", "Code;Price\n007;12.5\n7;20");
+    await attach(pricePath, "owner");
+    const change = edit({
+      file: "items.csv",
+      sources: [{ file: "prices.csv", alias: "Prices" }],
+      ops: [
+        {
+          op: "lookup",
+          sourceSheet: "Prices",
+          key: "SKU",
+          sourceKey: "Code",
+          columns: [{ from: "Price", to: "New price" }],
+          unmatched: "fail",
+        },
+      ],
+    });
+    expect((await previewEdit(svc, a.id!, change, "owner")).rows).toEqual([
+      ["007", "Tea", "12.5"],
+      ["7", "Coffee", "20"],
+    ]);
+    const target = path.join(dir, "joined.xlsx");
+    await saveEdit(svc, a.id!, change, "owner", target, svc.excel);
+    expect((await readTableFile(target)).sheets).toHaveLength(1);
+    await expect(previewEdit(svc, a.id!, change, "other")).rejects.toThrow(
+      "не доступен",
+    );
+    fs.writeFileSync(pricePath, "Code;Price\n007;9000");
+    await expect(previewEdit(svc, a.id!, change, "owner")).rejects.toThrow(
+      "изменился",
+    );
+  });
+
+  it("copies, aggregates, creates and renames sheets in order without modifying the original", async () => {
+    const { svc, put, attach, dir } = setup();
+    const book = utils.book_new();
+    utils.book_append_sheet(
+      book,
+      utils.aoa_to_sheet([
+        ["Category", "Price"],
+        ["Tea", "0.1"],
+        ["Tea", "0.2"],
+        ["Coffee", "4"],
+      ]),
+      "Data",
+    );
+    const bytes = write(book, { type: "buffer", bookType: "xlsx" });
+    const source = put("book.xlsx", bytes);
+    const a = await attach(source);
+    const change = edit({
+      file: "book.xlsx",
+      changes: [
+        {
+          action: "copy",
+          sheet: "Data",
+          name: "Totals",
+          ops: [
+            {
+              op: "aggregate",
+              groupBy: ["Category"],
+              metrics: [{ column: "Price", name: "Total", fn: "sum" }],
+            },
+          ],
+        },
+        {
+          action: "create",
+          name: "Notes",
+          headers: ["Note"],
+          rows: [["Checked"]],
+        },
+        { action: "rename", sheet: "Data", name: "Original" },
+      ],
+    });
+    const preview = await previewEdit(svc, a.id!, change);
+    expect(preview.sheets?.map((s) => s.name)).toEqual([
+      "Totals",
+      "Notes",
+      "Original",
+    ]);
+    expect(preview.sheets?.[0].rows).toContainEqual(["Tea", "0.3"]);
+    const target = path.join(dir, "result.xlsx");
+    await saveEdit(svc, a.id!, change, undefined, target, svc.excel);
+    const saved = await readTableFile(target);
+    expect(saved.sheets.map((s) => s.name)).toEqual([
+      "Original",
+      "Totals",
+      "Notes",
+    ]);
+    expect(saved.sheets[0].rows).toHaveLength(3);
+    expect(fs.readFileSync(source)).toEqual(bytes);
+    await expect(
+      saveEdit(
+        svc,
+        a.id!,
+        change,
+        undefined,
+        path.join(dir, "loss.csv"),
+        svc.excel,
+      ),
+    ).rejects.toThrow("XLSX или ODS");
+    expect(fs.existsSync(path.join(dir, "loss.csv"))).toBe(false);
+  });
+
+  it("rejects duplicate names, an empty workbook and a later invalid step atomically", async () => {
+    const { svc, put, attach, dir } = setup();
+    const source = put("table.csv", "SKU;Price\nA;1");
+    const a = await attach(source);
+    const name = (await readTableFile(source)).sheets[0].name;
+    for (const changes of [
+      [{ action: "copy", sheet: name, name: name.toUpperCase() }],
+      [{ action: "delete", sheet: name }],
+      [
+        { action: "rename", sheet: name, name: "Renamed" },
+        { action: "modify", sheet: "Missing", ops: [{ op: "trim" }] },
+      ],
+    ]) {
+      const target = path.join(dir, "invalid.xlsx");
+      await expect(
+        saveEdit(
+          svc,
+          a.id!,
+          edit({ file: "table.csv", changes }),
+          undefined,
+          target,
+          svc.excel,
+        ),
+      ).rejects.toThrow();
+      expect(fs.existsSync(target)).toBe(false);
+    }
+    expect(
+      fileEditSchema.safeParse({
+        file: "table.csv",
+        changes: [{ action: "create", name: "bad/name", headers: ["A"] }],
+      }).success,
+    ).toBe(false);
+    expect(fs.readFileSync(source, "utf8")).toBe("SKU;Price\nA;1");
+  });
+
+  it("replaces a selected occurrence, checks match counts and treats dollars literally", async () => {
+    const { svc, put, attach, dir } = setup();
+    const source = put("note.md", "same\r\nsame\r\nsame");
+    const a = await attach(source);
+    const change = edit({
+      file: "note.md",
+      replacements: [
+        {
+          find: "same",
+          replace: "$&\r\nnew",
+          occurrence: 2,
+          expectedMatches: 3,
+        },
+      ],
+    });
+    expect((await previewEdit(svc, a.id!, change)).replaced).toBe(1);
+    const target = path.join(dir, "new.md");
+    await saveEdit(svc, a.id!, change, undefined, target, svc.excel);
+    expect(fs.readFileSync(target, "utf8")).toBe("same\r\n$&\r\nnew\r\nsame");
+    await expect(
+      previewEdit(
+        svc,
+        a.id!,
+        edit({
+          file: "note.md",
+          replacements: [{ find: "same", replace: "x", expectedMatches: 1 }],
+        }),
+      ),
+    ).rejects.toThrow("совпадений");
+    await expect(
+      previewEdit(
+        svc,
+        a.id!,
+        edit({
+          file: "note.md",
+          replacements: [{ find: "same", replace: "x", occurrence: 4 }],
+        }),
+      ),
+    ).rejects.toThrow("вхождение");
+  });
+
+  it("adds a prefix and suffix to a truncated file and permits an explicit empty result", async () => {
+    const { svc, put, attach, dir } = setup();
+    const long = put("long.md", "x".repeat(5000));
+    const a = await attach(long);
+    const target = path.join(dir, "added.md");
+    await saveEdit(
+      svc,
+      a.id!,
+      edit({ file: "long.md", prepend: "BEGIN\n", append: "\nEND" }),
+      undefined,
+      target,
+      svc.excel,
+    );
+    expect(fs.readFileSync(target, "utf8")).toBe(
+      "BEGIN\n" + "x".repeat(5000) + "\nEND",
+    );
+    const short = await attach(put("short.md", "text"));
+    await saveEdit(
+      svc,
+      short.id!,
+      edit({ file: "short.md", content: "" }),
+      undefined,
+      target,
+      svc.excel,
+    );
+    expect(fs.readFileSync(target, "utf8")).toBe("");
+  });
+
+  it("refuses unrepresentable text and exponential replacement growth", async () => {
+    const { svc, put, attach } = setup();
+    const a = await attach(
+      put("legacy.txt", encodeText("Привет", "windows-1251", false)),
+    );
+    await expect(
+      previewEdit(svc, a.id!, edit({ file: "legacy.txt", append: "😀" })),
+    ).rejects.toThrow("кодировки");
+    const b = await attach(put("short.md", "a"));
+    await expect(
+      previewEdit(
+        svc,
+        b.id!,
+        edit({
+          file: "short.md",
+          replacements: Array.from({ length: 5 }, () => ({
+            find: "a",
+            replace: "a".repeat(100),
+          })),
+        }),
+      ),
+    ).rejects.toThrow("10 МБ");
+  });
+});
+
 describe("Applying model edits to attached files", () => {
   it("applies table steps to the whole file, not only to the part the model saw", async () => {
     const { svc, put, attach, dir } = setup();
