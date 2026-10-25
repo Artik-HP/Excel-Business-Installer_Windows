@@ -165,6 +165,42 @@ describe("Applying model edits to attached files", () => {
     );
   });
 
+  it("keeps CRLF files consistent when a replacement itself contains line breaks", async () => {
+    const { svc, put, attach, dir } = setup();
+    const a = await attach(put("lines.txt", "x\r\ny\r\n"));
+    const change = edit({
+      file: "lines.txt",
+      replacements: [{ find: "x", replace: "a\r\nb" }],
+    });
+    const target = path.join(dir, "lines-изменён.txt");
+    await saveEdit(svc, a.id!, change, undefined, target, svc.excel);
+    expect(fs.readFileSync(target, "utf8")).toBe("a\r\nb\r\ny\r\n");
+  });
+
+  it("never overwrites the source when it is reached through a directory link", async () => {
+    const { svc, put, attach, dir } = setup();
+    const real = put("short.md", "Привет");
+    const link = path.join(dir, "link");
+    fs.symlinkSync(dir, link, "junction");
+    const a = await attach(path.join(link, "short.md"));
+    const whole = edit({ file: "short.md", content: "Новый текст" });
+    // Источник открыт по пути через ссылку, а сохранение выбрано по настоящему пути (и наоборот).
+    await expect(
+      saveEdit(svc, a.id!, whole, undefined, real, svc.excel),
+    ).rejects.toThrow("не перезаписывается");
+    await expect(
+      saveEdit(
+        svc,
+        a.id!,
+        whole,
+        undefined,
+        path.join(link, "short.md"),
+        svc.excel,
+      ),
+    ).rejects.toThrow("не перезаписывается");
+    expect(fs.readFileSync(real, "utf8")).toBe("Привет");
+  });
+
   it("refuses unsafe or impossible edits", async () => {
     const { svc, put, attach, dir } = setup();
     const csv = await attach(put("prices.csv", prices));

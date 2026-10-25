@@ -109,8 +109,9 @@ async function applyEdit(file: string, edit: FileEdit): Promise<Edited> {
       if (parts.length === 1)
         throw new Error(`Текст для замены не найден: «${cut(r.find, 60)}»`);
       replaced += parts.length - 1;
-      // split/join: «$» и спецсимволы в замене не толкуются как шаблон.
-      text = parts.join(r.replace);
+      // split/join: «$» и спецсимволы в замене не толкуются как шаблон. Переводы строк
+      // приводятся к «\n», как и в тексте: CRLF вернётся при записи, а не удвоится.
+      text = parts.join(r.replace.replace(/\r\n?/g, "\n"));
     }
   }
   return {
@@ -171,6 +172,20 @@ async function writeAtomic(file: string, data: Buffer) {
   }
 }
 
+/**
+ * Настоящий путь файла, которого может ещё не быть: ссылки и junction раскрываются у файла
+ * или, если его нет, у каталога. Иначе один и тот же файл имел бы два разных «пути».
+ */
+async function canonicalPath(file: string): Promise<string> {
+  const absolute = path.resolve(file);
+  const real = await fsp.realpath(absolute).catch(() => null);
+  if (real) return real;
+  const directory = await fsp
+    .realpath(path.dirname(absolute))
+    .catch(() => path.dirname(absolute));
+  return path.join(directory, path.basename(absolute));
+}
+
 /** Сохраняет изменённую копию; возвращает только имя файла, без пути. */
 export async function saveEdit(
   owner: object,
@@ -181,8 +196,11 @@ export async function saveEdit(
   excel: ExcelEngine,
 ): Promise<{ file: string }> {
   const source = await attachmentSource(owner, id, principal);
-  const resolved = await fsp.realpath(target).catch(() => path.resolve(target));
-  if (resolved.toLowerCase() === path.resolve(source.path).toLowerCase())
+  const [resolved, original] = await Promise.all([
+    canonicalPath(target),
+    canonicalPath(source.path),
+  ]);
+  if (resolved.toLowerCase() === original.toLowerCase())
     throw new Error(
       "Исходный файл не перезаписывается: сохраните изменения в новый файл",
     );

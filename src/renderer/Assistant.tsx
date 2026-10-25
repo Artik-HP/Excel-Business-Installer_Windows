@@ -595,6 +595,9 @@ export function AssistantPage() {
                 </button>
               </div>
               <p className="footnote">{t("asEditHint")}</p>
+              {edit.preview.kind === "table" && (
+                <p className="footnote">{t("asEditValuesOnly")}</p>
+              )}
             </>
           )}
         </section>

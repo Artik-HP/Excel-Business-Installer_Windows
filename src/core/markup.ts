@@ -13,11 +13,14 @@ function ending(kopecks: number, tail: number): number {
   return kopecks - down < up - kopecks ? down : up;
 }
 
-/** Округление розничной цены: до шага (половина — вверх) или до ближайшего окончания .99 / .90. */
+/**
+ * Округление розничной цены: до шага (половина — вверх) или до ближайшего окончания .99 / .90.
+ * Положительная цена не округляется до нуля: меньше одного шага она поднимается до шага.
+ */
 export function roundPrice(kopecks: number, rounding: Rounding): number {
   if (kopecks <= 0) return 0;
   const nearest = (step: number) =>
-    Math.floor((kopecks + step / 2) / step) * step;
+    Math.max(step, Math.floor((kopecks + step / 2) / step) * step);
   switch (rounding) {
     case "none":
       return kopecks;

@@ -79,6 +79,8 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   const operationInFlight = useRef(false);
   const generation = useRef(0);
   const variantRows = useMemo(() => previousPlan && plan && previousPlan.revision === plan.revision ? compareTradePlans(previousPlan, plan) : [], [previousPlan, plan]);
+  // Одни и те же подписи на экране и в выгруженном файле, на языке интерфейса (как в таблице плана).
+  const variantHeaders = [t("tf_sku"), t("tradeFrom"), t("tradeTo"), t("tradeVariantBefore"), t("tradeVariantAfter")];
   const [analysis, setAnalysis] = useState<TradeAnalysis | null>(null);
   const [analysisScope, setAnalysisScope] = useState<TradeAnalysis["scope"]>("network");
   const [analysisDate,setAnalysisDate]=useState("");
@@ -946,10 +948,10 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   <section className="panel" data-testid="trade-plan">
                     {previousPlan?.revision === plan.revision && <details data-testid="trade-variants">
                       <summary>{t("tradeVariantComparison")} ({variantRows.length})</summary>
-                      <div className="table-wrap"><table><thead><tr><th>{t("tf_sku")}</th><th>{t("tradeSources")}</th><th>{t("tradeTargets")}</th><th>{t("tradeVariantBefore")}</th><th>{t("tradeVariantAfter")}</th></tr></thead>
+                      <div className="table-wrap"><table><thead><tr>{variantHeaders.map((h) => <th key={h}>{h}</th>)}</tr></thead>
                         <tbody>{variantRows.slice(0, 100).map((r) => <tr key={JSON.stringify([r.sku, r.from, r.to])}><td>{r.sku}</td><td>{r.from}</td><td>{r.to}</td><td>{r.before}</td><td>{r.after}</td></tr>)}</tbody></table></div>
                       <p className="footnote">{t("tradeVariantHint")}</p>
-                      <button disabled={busy || variantRows.length > 50000} onClick={() => run(() => act("excelSave", { headers: ["SKU", "Источник", "Получатель", "Предыдущий вариант", "Текущий вариант"], rows: variantRows.map((r) => [r.sku, r.from, r.to, r.before, r.after]) }))}>{t("export")}</button>
+                      <button disabled={busy || variantRows.length > 50000} onClick={() => run(() => act("excelSave", { headers: variantHeaders, rows: variantRows.map((r) => [r.sku, r.from, r.to, r.before, r.after]) }))}>{t("export")}</button>
                     </details>}
                     <p>
                       {t("tradeBefore")}: <strong>{plan.before}</strong> ·{" "}

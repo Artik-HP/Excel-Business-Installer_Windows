@@ -1,5 +1,6 @@
 import { afterEach, expect, it } from "vitest";
 import fs from "node:fs";
+import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -245,6 +246,36 @@ it("uses native loopback OAuth with state validation and S256 proof, without exp
   expect(createHash("sha256").update(verifier).digest("base64url")).toBe(
     challenge,
   );
+});
+it("answers a malformed callback request with 400 and keeps waiting for the real one", async () => {
+  const oauth = new OAuth(
+    new ConnectionHttp(async () =>
+      json({ access_token: "access", refresh_token: "r", expires_in: 3600 }),
+    ),
+    async (raw) => {
+      const url = new URL(raw);
+      const redirect = new URL(url.searchParams.get("redirect_uri")!);
+      // Адрес в абсолютной форме с недопустимым узлом: URL не разбирается, но слушатель не должен падать.
+      const reply = await new Promise<string>((resolve, reject) => {
+        const socket = net.connect(Number(redirect.port), "127.0.0.1", () =>
+          socket.write("GET http://[ HTTP/1.1\r\nHost: localhost\r\n\r\n"),
+        );
+        let received = "";
+        socket.on("data", (chunk) => (received += chunk));
+        socket.on("close", () => resolve(received));
+        socket.on("error", reject);
+      });
+      expect(reply).toMatch(/^HTTP\/1\.1 400/);
+      await fetch(
+        redirect.origin +
+          "/callback?state=" +
+          url.searchParams.get("state") +
+          "&code=one-time-code",
+      );
+    },
+  );
+  const tokens = await oauth.authorize(config());
+  expect(tokens.access).toBe("access");
 });
 it("Microsoft sign-in also answers on the IPv6 loopback, because \"localhost\" may resolve to ::1 first", async () => {
   const oauth = new OAuth(

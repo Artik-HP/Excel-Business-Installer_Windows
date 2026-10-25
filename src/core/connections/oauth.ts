@@ -133,7 +133,15 @@ export class OAuth {
         const handle = (req: http.IncomingMessage, res: http.ServerResponse) => {
           res.setHeader("Cache-Control", "no-store");
           res.setHeader("Content-Type", "text/plain; charset=utf-8");
-          const url = new URL(req.url ?? "/", redirect);
+          // Адрес запроса приходит от любого локального процесса: нечитаемый не должен ронять программу.
+          let url: URL;
+          try {
+            url = new URL(req.url ?? "/", redirect);
+          } catch {
+            res.writeHead(400);
+            res.end("Invalid OAuth callback");
+            return;
+          }
           const incoming = url.searchParams.get("state") ?? "";
           if (
             req.method !== "GET" ||

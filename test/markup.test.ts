@@ -38,6 +38,17 @@ describe("Price rounding", () => {
     expect(roundPrice(0, "end99")).toBe(0);
     expect(roundPrice(-5, "1")).toBe(0);
   });
+  it("never rounds a positive price down to zero", () => {
+    // Как и окончание .99, шаговое округление не превращает цену в «нет цены».
+    expect(roundPrice(3, "0.10")).toBe(10);
+    expect(roundPrice(40, "1")).toBe(100);
+    expect(roundPrice(249, "5")).toBe(500);
+    expect(roundPrice(499, "10")).toBe(1000);
+    expect(applyMarkup(30, 2500, "1")).toBe(100);
+    // Цены от половины шага округляются по-прежнему.
+    expect(roundPrice(50, "1")).toBe(100);
+    expect(roundPrice(250, "5")).toBe(500);
+  });
 });
 
 describe("Markup", () => {

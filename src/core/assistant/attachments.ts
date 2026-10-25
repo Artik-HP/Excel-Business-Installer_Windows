@@ -150,12 +150,15 @@ export async function attachFiles(
   files: string[],
   principal?: string,
 ): Promise<ChatAttachment[]> {
+  // Отпечаток снимается до чтения: если файл изменят во время чтения, позднее он не совпадёт,
+  // и правка не будет применена к содержимому, которого модель не видела.
+  const stats = await Promise.all(files.map((file) => fsp.stat(file)));
   const read = await readAttachments(files);
   const registry = registries.get(owner) ?? new Map();
   registries.set(owner, registry);
   const result: ChatAttachment[] = [];
   for (const [i, attachment] of read.entries()) {
-    const stat = await fsp.stat(files[i]);
+    const stat = stats[i];
     const id = randomUUID();
     registry.set(id, {
       path: files[i],
