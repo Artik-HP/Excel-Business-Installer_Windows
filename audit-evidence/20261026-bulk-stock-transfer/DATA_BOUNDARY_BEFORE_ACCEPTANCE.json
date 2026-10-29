@@ -1,0 +1,26 @@
+{
+  "clientDate": "2026-10-26",
+  "head": "009c0d33012e013ee1a78924fee7ee151dcc55e8",
+  "files": [
+    {
+      "path": "C:\\Users\\artik\\AppData\\Roaming\\storeflow-desktop\\storeflow.sqlite",
+      "sha256": "EE96A9D536B3AD27DEC41703E95CD8BB51681412843140797E1C214C0D68FD64",
+      "bytes": 483328
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\storeflow.sqlite",
+      "sha256": "0361C1DF7D0648C5A24C628C742F248BD2DC779CD093F9DDFCE88FCB256202A0",
+      "bytes": 483328
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example\\storeflow.sqlite",
+      "sha256": "CCCA3906DF10ADB6B2B52833FF3530F6FEE63FCC874BEEB807564C9C68729D10",
+      "bytes": 483328
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\CURRENT.json",
+      "sha256": "85788FD19114B39BE1919B6FCF1F6D1B601416BD8EE8A387F8255BF6A0A99CA1",
+      "bytes": 391
+    }
+  ]
+}

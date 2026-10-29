@@ -1,5 +1,7 @@
 # Checkpoint текущей приёмки 0.4.9
 
+**ЗАКРЫТО 26.10.2026.** Все процессы, описанные ниже как ожидающие/выполняющиеся, завершились. Полный packaged UI 195 PASS + 2 SKIP, MSI payload и оба smoke PASS. Финальный source snapshot и настоящий git apply на новой копии PASS: 28 изменённых / 506 проверенных файлов. Итоги — FINAL_RESULT.json и 07-RELEASE-0.4.9.md; новая граница позднего HEAD/dirty-лимитов — 08-RESUME-20261026.md. Готовые пакеты не изменились, более поздние runtime-правки сохранены отдельно и NOT TESTED. Ни один старый ожидающий helper повторно не запускать. Текст ниже — сохранённый промежуточный checkpoint.
+
 25.10.2026. Полное задание — prompts/storeflow/STOREFLOW_MODERNIZATION_049_2026-10-25.md; исходный HEAD f6a70c5d21d76c0504d50f4318a8b6ab2f3b9bf9. Code/runtime и поставляемые docs уже заморожены сборкой.
 
 Исправлены F049-1..4. Полный build-win-r2 PASS: typecheck/lint, 1909 unit/120 файлов, build/licenses, NSIS/portable. MSI PASS. verify-package: 168 compiled / 35 docs; payload-extra сравнил все документы, включая COMMERCIAL_PLAN, и не нашёл undici/fast-uri в ASAR. Source SHA ASAR: af6b9ba8ba37550aebc51d7ee5fbd5a949e9fbbbff63b092010d9a108ce90596.

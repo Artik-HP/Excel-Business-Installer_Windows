@@ -1,0 +1,122 @@
+{
+  "clientDate": "2026-10-26",
+  "head": "009c0d33012e013ee1a78924fee7ee151dcc55e8",
+  "sourceChangesSinceValidatedSnapshot": [
+    {
+      "path": "docs/ASSISTANT_FILE_REVISIONS_048.md",
+      "validated": "dccfe44174e9dba8862384534853ac3a3552a5a83e4d69019592c096f23240be",
+      "current": "f4a9195e5e88e3423c1e31f6a0aa316289db0e1c521307cb7bd9390d6fbcc41d"
+    },
+    {
+      "path": "src/core/assistant/file-edit.ts",
+      "validated": "94efab3ae508f3faeb4784b56dde521ce4ea61dfe8adec3e51b068b3f306323a",
+      "current": "602e38c13a7198b41295dad0372d55b4cc86118bc4eb992564e912995486f6ca"
+    },
+    {
+      "path": "src/shared/assistant-chat.ts",
+      "validated": "e21758f57f3131790a6eaeb954b9f2d51ee70e36856f595733d0f5fc5cd419a8",
+      "current": "ee0fd67b811442d93950a271dbb147823a257b060cae2bcca805593d0329b749"
+    }
+  ],
+  "boundaries": [
+    {
+      "path": "C:\\Users\\artik\\AppData\\Roaming\\storeflow-desktop\\storeflow.sqlite",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Roaming\\storeflow-desktop\\storeflow.sqlite-wal",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\artik\\AppData\\Roaming\\storeflow-desktop\\storeflow.sqlite-shm",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\storeflow.sqlite",
+      "unchanged": true
+    },
+    {
+      "path": "local-work/profiles/main/storeflow.sqlite-wal",
+      "unchanged": true
+    },
+    {
+      "path": "local-work/profiles/main/storeflow.sqlite-shm",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example\\storeflow.sqlite",
+      "unchanged": true
+    },
+    {
+      "path": "local-work/profiles/example/storeflow.sqlite-wal",
+      "unchanged": true
+    },
+    {
+      "path": "local-work/profiles/example/storeflow.sqlite-shm",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\CURRENT.json",
+      "unchanged": true
+    },
+    {
+      "path": "local-work/CURRENT.json-wal",
+      "unchanged": true
+    },
+    {
+      "path": "local-work/CURRENT.json-shm",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261025-fileops-048\\artifacts\\win-unpacked\\resources\\app.asar",
+      "unchanged": true
+    },
+    {
+      "path": "local-work/stages/20261025-fileops-048/artifacts/win-unpacked/resources/app.asar-wal",
+      "unchanged": true
+    },
+    {
+      "path": "local-work/stages/20261025-fileops-048/artifacts/win-unpacked/resources/app.asar-shm",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\ASSISTANT_FILE_REVISIONS_048.md",
+      "unchanged": false
+    },
+    {
+      "path": "docs/ASSISTANT_FILE_REVISIONS_048.md-wal",
+      "unchanged": true
+    },
+    {
+      "path": "docs/ASSISTANT_FILE_REVISIONS_048.md-shm",
+      "unchanged": true
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "StoreFlow-Setup-0.4.9.exe",
+      "unchanged": true
+    },
+    {
+      "file": "StoreFlow-Portable-0.4.9.exe",
+      "unchanged": true
+    },
+    {
+      "file": "StoreFlow-Setup-0.4.9.exe.blockmap",
+      "unchanged": true
+    },
+    {
+      "file": "latest.yml",
+      "unchanged": true
+    },
+    {
+      "file": "win-unpacked/resources/app.asar",
+      "unchanged": true
+    },
+    {
+      "file": "win-unpacked/StoreFlow Business Manager.exe",
+      "unchanged": true
+    }
+  ],
+  "allArtifactsUnchanged": true
+}

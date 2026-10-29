@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-10-26T00:11:30.188Z",
+  "head": "009c0d33012e013ee1a78924fee7ee151dcc55e8",
+  "status": " M .vscode/extensions.json\n M .vscode/launch.json\n M .vscode/settings.json\n M .vscode/tasks.json\n M HANDOFF.md\n M README.md\n M START_HERE.md\n M audit-evidence/20261025-modernization-049/07-RELEASE-0.4.9.md\n M audit-evidence/20261025-modernization-049/CHECKPOINT.md\n M package-lock.json\n M package.json\n M prompts/storeflow/README.md\n M src/core/assistant/index.ts\n M src/core/assistant/model.ts\n M src/core/assistant/parser.ts\n M src/core/assistant/strings.ts\n M src/core/integrations/providers.ts\n M src/core/modules/stock.ts\n M src/main.ts\n M src/renderer/App.tsx\n M src/renderer/Assistant.tsx\n M src/renderer/locales/stock.ts\n M src/renderer/styles.css\n M src/shared/assistant.ts\n M src/shared/brand.ts\n M src/shared/contracts.ts\n M src/shared/error-catalog.ts\n M src/shared/permissions.ts\n M src/shared/quiet.ts\n?? audit-evidence/20261023-prompt-reconciliation/delta-parent-vscode-r2/verify/\n?? audit-evidence/20261023-prompt-reconciliation/delta-project-r2/verify/\n?? audit-evidence/20261023-prompt-reconciliation/delta-project/verify/\n?? audit-evidence/20261025-modernization-049/08-RESUME-20261026.md\n?? audit-evidence/20261025-modernization-049/FINAL_RESULT.json\n?? audit-evidence/20261025-modernization-049/RESUME-20261026.json\n?? audit-evidence/20261026-bulk-stock-transfer/\n?? docs/BULK_STOCK_TRANSFER_0410.md\n?? prompts/storeflow/STOREFLOW_BULK_STOCK_TRANSFER_2026-10-26.md\n?? src/core/bulk-transfer.ts\n?? src/renderer/BulkTransfer.tsx\n?? src/shared/bulk-transfer.ts\n?? test/bulk-stock-transfer.test.ts\n?? test/ui/bulk-stock-transfer.spec.ts\n",
+  "boundaries": [
+    {
+      "path": "C:\\Users\\artik\\AppData\\Roaming\\storeflow-desktop\\storeflow.sqlite",
+      "sha256": "EE96A9D536B3AD27DEC41703E95CD8BB51681412843140797E1C214C0D68FD64",
+      "bytes": 483328,
+      "afterSha256": "ee96a9d536b3ad27dec41703e95cd8bb51681412843140797e1c214c0d68fd64",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main\\storeflow.sqlite",
+      "sha256": "0361C1DF7D0648C5A24C628C742F248BD2DC779CD093F9DDFCE88FCB256202A0",
+      "bytes": 483328,
+      "afterSha256": "0361c1df7d0648c5a24c628c742f248bd2dc779cd093f9ddfce88fcb256202a0",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example\\storeflow.sqlite",
+      "sha256": "CCCA3906DF10ADB6B2B52833FF3530F6FEE63FCC874BEEB807564C9C68729D10",
+      "bytes": 483328,
+      "afterSha256": "ccca3906df10adb6b2b52833ff3530f6fee63fcc874beeb807564c9c68729d10",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\CURRENT.json",
+      "sha256": "85788FD19114B39BE1919B6FCF1F6D1B601416BD8EE8A387F8255BF6A0A99CA1",
+      "bytes": 391,
+      "afterSha256": "85788fd19114b39be1919b6fcf1f6d1b601416bd8ee8a387f8255bf6a0a99ca1",
+      "unchanged": true
+    }
+  ],
+  "allBoundariesUnchanged": true,
+  "frozenInputFiles": 289,
+  "allFrozenInputsUnchanged": true,
+  "featureDeltaVerified": true,
+  "externalChangesPreservedAndExcluded": [
+    ".vscode/extensions.json",
+    ".vscode/launch.json",
+    ".vscode/settings.json",
+    ".vscode/tasks.json"
+  ]
+}

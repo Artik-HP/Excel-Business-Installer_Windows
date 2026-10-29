@@ -1,5 +1,9 @@
 # Промпты StoreFlow: какой документ использовать
 
+26.10 (5.0): [универсальные умные перемещения — задание 5.0.0](STOREFLOW_5_0_SMART_TRANSFERS_2026-10-26.md). Спецификация выполненного этапа, не очередь задач; результат — [docs/SMART_TRANSFERS_500.md](../../docs/SMART_TRANSFERS_500.md) и `audit-evidence/20261026-v5-0-0/`.
+
+26.10: [массовое перемещение из любого магазина — AI и остатки](STOREFLOW_BULK_STOCK_TRANSFER_2026-10-26.md). Основа 0.4.9, отдельная 0.4.10; дополнительные лимиты чата отложены по выбору владельца. Фактические результаты — [отчёт этапа](../../audit-evidence/20261026-bulk-stock-transfer/REPORT.md).
+
 Обновлено 23.10.2026. Основной проект — `D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows`.
 
 Дополнение 25.10: [задание модернизации 0.4.8 → 0.4.9](STOREFLOW_MODERNIZATION_049_2026-10-25.md). Актуальные фактические результаты и границы — [отчёт выпуска](../../audit-evidence/20261025-modernization-049/07-RELEASE-0.4.9.md), [проверки](../../audit-evidence/20261025-modernization-049/05-TEST-RESULTS-0.4.9.md) и [остатки](../../audit-evidence/20261025-modernization-049/06-REMAINING-ISSUES-0.4.9.md). Это отдельный законченный объём по п.1.14 задания, а не автоматическое закрытие всего прежнего backlog.
