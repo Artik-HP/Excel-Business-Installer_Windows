@@ -1,4 +1,5 @@
 import type { Intent } from "../../shared/assistant.js";
+import { parseSmartIntent } from "./smart-parse.js";
 import {
   findDuration,
   findNumber,
@@ -26,8 +27,19 @@ export type ParseNote =
   | { kind: "daysClamped"; days: number }
   | { kind: "storeUnknown"; name: string }
   | { kind: "supplierUnknown"; name: string }
-  | { kind: "modelBad" };
+  | { kind: "modelBad" }
+  | { kind: "smartUnclear"; detail: string };
 export type ParseResult = { intent: Intent | null; notes: ParseNote[] };
+
+/** Запись требует единственного совпадения: одинаковые названия нельзя разрешать первым id. */
+export function resolveTransferStore(name: string, ctx: ParseContext, notes: ParseNote[]): string | undefined {
+  const exact = ctx.stores.filter(s => normalize(s.name) === normalize(name));
+  if (exact.length === 1) return exact[0].id;
+  const match = exact.length ? { item: null, ambiguous: true } : matchName(tokenize(name), ctx.stores);
+  if (match.ambiguous) notes.push({ kind: "storeAmbiguous" });
+  else if (!match.item) notes.push({ kind: "storeUnknown", name });
+  return match.item?.id;
+}
 
 const S = {
   low: [
@@ -129,6 +141,16 @@ export function parseIntent(text: string, ctx: ParseContext): ParseResult {
     return clamped;
   };
 
+  const moveAll = /^(?:перемести|переместить|перемісти|move)\s+(?:все товары|усі товари|всі товари|all products)\s+(?:из|з|from)\s+[«"“]([^«»"”“]{1,150})[»"”]\s+(?:в|до|to)\s+[«"“]([^«»"”“]{1,150})[»"”][.!]?$/i.exec(text.trim());
+  if (moveAll) {
+    const from=resolveTransferStore(moveAll[1],ctx,notes),to=resolveTransferStore(moveAll[2],ctx,notes);
+    return done(from && to ? {name:"stockTransfer",store:from,target:to,selection:{kind:"all"}}:null);
+  }
+
+  // Умные перемещения 5.0: условия, несколько магазинов, правило распределения, отмена и объяснение.
+  const smart = parseSmartIntent(text, ctx);
+  if (smart) return { intent: smart.intent, notes: [...notes, ...smart.notes] };
+
   // Явный поиск в кавычках: артикул сохраняется буквально, включая ведущие нули.
   const productQuery =
     /^(?:найди|найти|покажи|знайди|знайти|find|show)\s+(?:товар(?:ы|и)?|артикул|sku|product(?:s)?)\s+[«"“]([^«»"”“]{1,150})[»"”]/i.exec(
@@ -186,7 +208,7 @@ export function parseIntent(text: string, ctx: ParseContext): ParseResult {
   }
 
   // ---- не продавались N дней ----
-  if (negatedSale(tokens) || has(tokens, "deadWords")) {
+  if (negatedSale(tokens) || has(tokens, "deadWords") || (hasStem(tokens, ["нулев", "нульов", "zero"]) && has(tokens, "sales"))) {
     const d = findDuration(tokens);
     return done({ name: "deadStock", days: clampDays(d?.days ?? 90), store: store() });
   }
@@ -243,6 +265,15 @@ export function parseIntent(text: string, ctx: ParseContext): ParseResult {
 
   // ---- сводка ----
   if (has(tokens, "summary")) {
+    const period = parsePeriod(tokens, ctx.now);
+    return done({
+      name: "summary",
+      range: { from: period.from, to: period.to },
+      store: store(),
+    });
+  }
+  // ---- «создай отчёт за год» без уточнения: общая сводка за названный период ----
+  if (has(tokens, "report")) {
     const period = parsePeriod(tokens, ctx.now);
     return done({
       name: "summary",

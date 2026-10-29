@@ -50,6 +50,8 @@ export type ReportDefinitionInput = z.input<typeof reportDefinition>;
 
 export const analysisActions = {
   kpiCompare: z.object({ ...period }),
+  /** Сравнение торговых точек по остаткам и продажам; только чтение. */
+  storeCompare: z.object({ from: period.from, to: period.to }),
   abcXyz: z.object({
     ...period,
     metric: z.enum(["revenue", "profit", "qty"]).default("revenue"),
@@ -261,3 +263,23 @@ export type ReportCatalog = Record<
     measures: { key: string; label: string; kind: ReportColumn["kind"] }[];
   }
 >;
+
+export type StoreCompareRow = {
+  store: string;
+  name: string;
+  kind: "store" | "warehouse";
+  active: boolean;
+  /** Позиций с остатком. */
+  positions: number;
+  stockQty: number;
+  stockValue: number;
+  reserved: number;
+  incoming: number;
+  /** Товаров с остатком не выше минимального. */
+  low: number;
+  soldQty: number;
+  revenue: number;
+  profit: number;
+  /** На сколько суток хватит остатка при продажах периода; null — продаж нет. */
+  turnoverDays: number | null;
+};

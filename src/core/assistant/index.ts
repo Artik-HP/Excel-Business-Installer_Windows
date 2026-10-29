@@ -18,6 +18,11 @@ import { asText, type AsKey, type AsLang } from "./strings.js";
 // программы. Построение плана только читает данные; меняющий шаг (черновики заказов) выполняется
 // отдельным действием и только с подтверждением.
 import { likePattern } from "../search-fold.js";
+import { selectBulkTransfer } from "../bulk-transfer.js";
+import { randomUUID } from "node:crypto";
+import { buildDecline, buildExplain, buildSmartMove, buildUndo } from "./smart.js";
+import { parseSmartIntent } from "./smart-parse.js";
+import type { SmartMoveParseResult } from "../../shared/smart-move.js";
 
 const PREVIEW_ROWS = 200;
 const MAX_ROWS = 20_000;
@@ -115,16 +120,17 @@ export class Assistant {
     // Ответ внешней модели проверяется той же схемой, что и локальный разбор.
     if (!intent && input.modelAnswer !== undefined) {
       const fromModel = intentFromModel(input.modelAnswer, ctx);
+      if(fromModel.notes.some(n=>["storeUnknown","supplierUnknown","storeAmbiguous","supplierAmbiguous"].includes(n.kind))) addNotes(fromModel.notes);
       const checked = intentSchema.safeParse(fromModel.intent);
       if (checked.success) {
         intent = checked.data;
         engine = "model";
-        addNotes(fromModel.notes);
+        if(!unresolvedFilter) addNotes(fromModel.notes);
       } else if (fromModel.notes.some((n) => n.kind === "modelBad")) {
         warnings.push(t("w_modelBad"));
       }
     }
-    if (!intent) {
+    if (!intent && !unresolvedFilter) {
       const parsed = parseIntent(input.query, ctx);
       const checked = intentSchema.safeParse(parsed.intent);
       intent = checked.success ? checked.data : null;
@@ -145,18 +151,19 @@ export class Assistant {
         warnings: [...warnings, t("w_unknown")],
         engine,
       };
-    const built = this.build(intent, lang, now);
+    const built = this.build(intent, lang, now, engine);
     const total = built.table?.rows.length ?? 0;
+    const previewLimit=intent.name==="stockTransfer" || intent.name==="smartMove" || intent.name==="explainSmartMove" ? 500 : PREVIEW_ROWS;
     const preview: PlanTable | null = built.table
       ? {
           columns: built.table.columns,
-          rows: built.table.rows.slice(0, PREVIEW_ROWS),
+          rows: built.table.rows.slice(0, previewLimit),
           total,
         }
       : null;
-    if (preview && total > PREVIEW_ROWS)
+    if (preview && total > previewLimit)
       built.warnings.push(
-        t("w_truncated", { shown: PREVIEW_ROWS, total }),
+        t("w_truncated", { shown: previewLimit, total }),
       );
     return {
       recognized: true,
@@ -168,6 +175,21 @@ export class Assistant {
       facts: built.facts,
       warnings: [...warnings, ...built.warnings],
       engine,
+    };
+  }
+  /** Фраза без модели → задание для конструктора (раздел «Умные перемещения»); неясное не угадывается. */
+  parseSmartText(text: string, now = new Date()): SmartMoveParseResult {
+    const lang = this.lang();
+    const t = (key: AsKey, params: Record<string, string | number> = {}) =>
+      asText(lang, key, params);
+    const result = parseSmartIntent(text, this.context(now));
+    const notes = (result?.notes ?? []).map((n) => this.note(n, t));
+    if (result?.intent?.name === "smartMove")
+      return { recognized: true, spec: result.intent.spec, notes };
+    return {
+      recognized: false,
+      spec: null,
+      notes: notes.length ? notes : [t("w_smartUnclear", { detail: text.slice(0, 60) })],
     };
   }
   private note(
@@ -187,13 +209,33 @@ export class Assistant {
         return t("w_supplierUnknown", { name: n.name });
       case "modelBad":
         return t("w_modelBad");
+      case "smartUnclear":
+        return t("w_smartUnclear", { detail: n.detail });
     }
   }
 
-  private build(intent: Intent, lang: AsLang, now: Date): Built {
+  private build(intent: Intent, lang: AsLang, now: Date, engine: Plan["engine"] = "local"): Built {
     const t = (key: AsKey, params: Record<string, string | number> = {}) =>
       asText(lang, key, params);
     switch (intent.name) {
+      case "smartMove":
+        return buildSmartMove(this.svc, intent, lang, engine === "model" ? "ai" : "text");
+      case "explainSmartMove":
+        return buildExplain(this.svc, lang);
+      case "undoSmartMove":
+        return buildUndo(this.svc, lang);
+      case "salesDecline":
+        return buildDecline(this.svc, intent, lang, now);
+      case "stockTransfer": {
+        const preview=selectBulkTransfer(this.svc,intent.store,intent.target,intent.selection,intent.qty);
+        return {
+          params:[[t("p_from"),preview.from],[t("p_to"),preview.to]],
+          table:{columns:[{label:t("c_sku"),kind:"text"},{label:t("c_name"),kind:"text"},{label:t("c_sending"),kind:"qty"},{label:t("c_after"),kind:"qty"},{label:t("c_value"),kind:"money"}],rows:preview.lines.map(l=>[l.sku,l.name,l.sending,l.after,l.cost])},
+          facts:[{label:t("f_lines"),value:preview.lines.length,kind:"count"}],
+          warnings:[t("w_transferTransit")],
+          steps:[{kind:"read",label:t("s_read")},{kind:"write",label:t("s_sendTransfer"),detail:`${preview.from} → ${preview.to}; ${preview.lines.map(l=>`${l.sku}: ${l.sending/1000}`).join("; ")}. ${t("w_transferTransit")}`,call:{action:"bulkTransferPost",input:{...preview.input,id:randomUUID(),hash:preview.hash,confirm:true}}}],
+        };
+      }
       case "findProduct":
         return this.findProduct(intent, t);
       case "lowStock":

@@ -13,7 +13,9 @@ import { compile } from "../table/expr.js";
 import { Decimal } from "../table/decimal.js";
 import { tradePredicate } from "./rules.js";
 import {
+  excelProfiles,
   inspectFormulaFunctions,
+  sinceLabel,
   type ExcelVersion,
   type WorkbookCompatibility,
 } from "../../shared/excel-compatibility.js";
@@ -737,7 +739,7 @@ export async function exportOriginal(
   if (compatibility.unsupported.length) {
     const first = compatibility.unsupported[0];
     throw new Error(
-      `${first.sheet}!${first.cell}: ${first.name} требует Excel ${first.since}+, выбран Excel ${version}`,
+      `${first.sheet}!${first.cell}: ${first.name} требует ${sinceLabel(first.since)}, выбран ${excelProfiles[version].label}`,
     );
   }
   const edits: CellEdit[] = [];

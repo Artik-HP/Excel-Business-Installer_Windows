@@ -492,3 +492,6 @@ export const tradingHandlers: Handlers = {
     return tradeRecipeSchema.parse(JSON.parse(await fs.readFile(file, "utf8")));
   },
 };
+
+/** Для модуля умных перемещений: те же сеансы и проверка выбранных листов. */
+export { get as getTradeSession, selected as selectTradeTables };

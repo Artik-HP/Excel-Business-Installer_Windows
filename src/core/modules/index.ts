@@ -5,6 +5,7 @@ import { tradingHandlers } from "./trading.js";
 import { formulaHandlers } from "./formulas.js";
 import { transferHandlers } from "./transfer.js";
 import { stockHandlers } from "./stock.js";
+import { smartMoveHandlers } from "./smart-move.js";
 import { purchasingHandlers } from "./purchasing.js";
 import { pricelistHandlers } from "./pricelist.js";
 import { analysisHandlers } from "./analysis.js";
@@ -21,6 +22,7 @@ export const moduleHandlers: Handlers = {
   ...formulaHandlers,
   ...transferHandlers,
   ...stockHandlers,
+  ...smartMoveHandlers,
   ...purchasingHandlers,
   ...pricelistHandlers,
   ...analysisHandlers,

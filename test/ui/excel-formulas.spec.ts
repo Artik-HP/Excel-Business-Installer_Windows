@@ -108,7 +108,7 @@ test("formula sites, clipboard prompt and version filtering work through actual 
   const modal = await formulas();
   await expect(
     modal.getByLabel("Версия Excel", { exact: true }).locator("option"),
-  ).toHaveCount(6);
+  ).toHaveCount(7);
   await modal
     .getByRole("button", { name: "Подготовить запрос", exact: true })
     .click();
@@ -280,4 +280,56 @@ test("trading workbook compatibility detects an unsupported formula before origi
   await expect(modal.getByTestId("excel-compatibility")).toContainText(
     "Несовместимые функции из справочника не найдены",
   );
+});
+test("Microsoft 365 profile accepts functions newer than Excel 2021 and explains that an array formula is saved without a spill", async () => {
+  const modal = await formulas();
+  const version = modal.getByLabel("Версия Excel", { exact: true });
+  const formula = modal.getByLabel("Полученная Excel-формула", { exact: true });
+  const check = modal.getByRole("button", { name: "Проверить формулу", exact: true });
+  const insert = modal.getByRole("button", { name: "Вставить в копию и сохранить XLSX", exact: true });
+  await expect(version.locator("option").last()).toHaveText("Microsoft 365 · 16.0");
+  await formula.fill('=TEXTSPLIT(A1,",")');
+  await version.selectOption("2021");
+  await check.click();
+  await expect(modal.getByText("TEXTSPLIT: Microsoft 365; выбран / selected Excel 2021")).toBeVisible();
+  await expect(insert).toBeDisabled();
+  await version.selectOption("365");
+  await check.click();
+  await expect(modal.getByText("Проверка версии и структуры пройдена", { exact: true })).toBeVisible();
+  await expect(insert).toBeEnabled();
+  await expect(modal.getByTestId("formula-notes")).toContainText("оператором @"); // TEXTSPLIT возвращает массив
+  await formula.fill('=TEXTBEFORE(A1,"-")');
+  await check.click();
+  await expect(modal.getByText("Проверка версии и структуры пройдена", { exact: true })).toBeVisible();
+  await expect(modal.getByTestId("formula-notes")).toHaveCount(0); // скалярная функция: разлива нет, замечания нет
+  await formula.fill("=FILTER(A1:B3,A1:A3>0)");
+  await check.click();
+  await expect(modal.getByText("Проверка версии и структуры пройдена", { exact: true })).toBeVisible();
+  await expect(modal.getByText("Что учесть (вставке не мешает)", { exact: true })).toBeVisible();
+  await expect(modal.getByTestId("formula-notes")).toContainText("оператором @");
+  await expect(insert).toBeEnabled();
+  await formula.fill("=SUM(FILTER(A1:A9,B1:B9>0))");
+  await check.click();
+  await expect(modal.getByText("Проверка версии и структуры пройдена", { exact: true })).toBeVisible();
+  await expect(modal.getByTestId("formula-notes")).toHaveCount(0);
+});
+test("trading workbook compatibility names Microsoft 365 for a function newer than Excel 2021", async () => {
+  const source = path.join(root, "split.xlsx"),
+    book = new ExcelJS.Workbook();
+  book.addWorksheet("Data").addRows([
+    ["SKU", "Formula"],
+    ["007-A", { formula: '_xlfn.TEXTBEFORE(A2,"-")', result: "007" }],
+  ]);
+  await book.xlsx.writeFile(source);
+  await app.evaluate(({ dialog }, source) => {
+    dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [source] });
+  }, source);
+  await page.getByRole("button", { name: "Торговые таблицы", exact: true }).click();
+  const modal = page.getByRole("dialog", { name: "Торговые таблицы", exact: true });
+  await modal.getByRole("button", { name: "Открыть торговые файлы", exact: true }).click();
+  await modal.getByRole("button", { name: "Проверить совместимость книги", exact: true }).click();
+  await expect(modal.getByTestId("excel-compatibility")).toContainText("TEXTBEFORE · Microsoft 365");
+  await modal.getByLabel("Версия Excel", { exact: true }).selectOption("365");
+  await modal.getByRole("button", { name: "Проверить совместимость книги", exact: true }).click();
+  await expect(modal.getByTestId("excel-compatibility")).toContainText("Несовместимые функции из справочника не найдены");
 });

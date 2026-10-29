@@ -1,9 +1,11 @@
 import type { Handlers } from "./types.js";
 import { reportCatalog } from "../reportbuilder.js";
+import { storeCompare } from "../store-compare.js";
 
 // Обработчики аналитики и конструктора отчётов (только чтение, кроме сохранения представлений).
 export const analysisHandlers: Handlers = {
   kpiCompare: (svc, input) => svc.analysis.compare(input),
+  storeCompare: (svc, input) => storeCompare(svc, input),
   abcXyz: (svc, input) => svc.analysis.abcXyz(input),
   turnover: (svc, input) => svc.analysis.turnover(input),
   deadStock: (svc, input) => svc.analysis.deadStock(input),

@@ -159,6 +159,16 @@ CREATE TABLE workflow_files(workflow TEXT NOT NULL, key TEXT NOT NULL, seen TEXT
 CREATE TABLE notifications(id TEXT PRIMARY KEY, created TEXT NOT NULL, level TEXT NOT NULL CHECK(level IN ('info','warn','error')), title TEXT NOT NULL, body TEXT NOT NULL DEFAULT '', run TEXT, is_read INTEGER NOT NULL DEFAULT 0 CHECK(is_read IN (0,1)));
 CREATE INDEX notifications_unread ON notifications(is_read,created);`;
 
+/** Умные перемещения (5.0): сохранённые сценарии и журнал запусков с возможностью отмены. */
+const smartMoveSql = `
+CREATE TABLE smart_move_templates(name TEXT PRIMARY KEY, spec TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE TABLE smart_move_runs(id TEXT PRIMARY KEY, created TEXT NOT NULL, origin TEXT NOT NULL CHECK(origin IN ('manual','text','ai','scenario')), name TEXT NOT NULL DEFAULT '', hash TEXT NOT NULL, spec TEXT NOT NULL, summary TEXT NOT NULL, documents TEXT NOT NULL, receive INTEGER NOT NULL CHECK(receive IN (0,1)), status TEXT NOT NULL CHECK(status IN ('posted','reverted')), reverted TEXT, revert_documents TEXT NOT NULL DEFAULT '[]');
+CREATE INDEX smart_move_runs_created ON smart_move_runs(created);
+CREATE TABLE smart_move_schemas(name TEXT PRIMARY KEY, signature TEXT NOT NULL, mapping TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE INDEX smart_move_schemas_signature ON smart_move_schemas(signature);
+-- Приёмка перемещения ищет движения партий документа; без индекса это полный просмотр журнала партий.
+CREATE INDEX lot_movement_document ON lot_movements(document);`;
+
 export const migrations: Migration[] = [
   { version: 2, name: "immutable-history", sql: immutableHistorySql },
   { version: 3, name: "transfer-templates-and-runs", sql: transferSql },
@@ -208,6 +218,7 @@ export const migrations: Migration[] = [
     numeric: { lot_balances: ["qty"], lot_movements: ["qty"] },
   },
   {version:11,name:"trade-transfer-drafts",sql:`CREATE TABLE trade_transfer_drafts(id TEXT PRIMARY KEY,owner TEXT NOT NULL,hash TEXT NOT NULL,created TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN ('draft','posted','cancelled')),payload TEXT NOT NULL); CREATE INDEX trade_transfer_owner ON trade_transfer_drafts(owner,created);`},
+  {version:12,name:"smart-move",sql:smartMoveSql},
 ];
 
 export const LATEST_VERSION = Math.max(1, ...migrations.map((m) => m.version));

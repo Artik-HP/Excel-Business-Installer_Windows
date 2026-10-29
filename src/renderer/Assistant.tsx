@@ -36,6 +36,9 @@ const examples: Key[] = [
   "asEx6",
   "asEx7",
   "asEx8",
+  "asEx9",
+  "asEx10",
+  "asEx11",
 ];
 
 // Вложение показывается именем и пометками; текст файла видит только модель.
@@ -112,6 +115,7 @@ export function AssistantPage() {
   const [requestedMode, setRequestedMode] = useState<WorkbookMode | null>(null);
   const editPending = useRef(false);
   const pending = useRef(false);
+  const stepPending = useRef(false);
   const generation = useRef(0);
   const chatLog = useRef<HTMLDivElement>(null);
   const queryInput = useRef<HTMLTextAreaElement>(null);
@@ -315,14 +319,25 @@ export function AssistantPage() {
       return;
     }
     if (!step.call) return;
-    if (
-      step.kind === "write" &&
-      !(await confirm(`${step.label}. ${step.detail ?? ""}`))
-    )
-      return;
+    if(stepPending.current)return;
+    stepPending.current=true;
+    const token=generation.current;
     try {
+      if(step.kind==="write" && !(await confirm(`${step.label}. ${step.detail ?? ""}`)))return;
+      if(token!==generation.current)return;
       const result = await act<unknown>(step.call.action, step.call.input);
-      if (step.kind === "write") {
+      if(token!==generation.current)return;
+      if(step.call.action==="bulkTransferPost") {
+        setOutcome(t("btSent"));
+        setPlan(null);
+      } else if (step.call.action === "smartMovePost") {
+        const run = result as { id: string; summary: { documents: number } };
+        setOutcome(t("smRunDone").replace("{id}", run.id.slice(0, 8)).replace("{docs}", String(run.summary.documents)));
+        setPlan(null);
+      } else if (step.call.action === "smartMoveRevert") {
+        setOutcome(t("smRevertDone"));
+        setPlan(null);
+      } else if (step.kind === "write") {
         const r = result as AssistantApplyResult;
         setOutcome(
           `${t("asDrafts")}: ${r.created.length}` +
@@ -336,6 +351,8 @@ export function AssistantPage() {
       }
     } catch (e) {
       setError(message(e));
+    } finally {
+      stepPending.current=false;
     }
   };
 

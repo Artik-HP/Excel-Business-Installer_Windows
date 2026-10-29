@@ -1,4 +1,4 @@
-import { it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import fs from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
@@ -11,6 +11,8 @@ import {
   formulaProviders,
   buildFormulaPrompt,
   inspectFormulaFunctions,
+  sinceLabel,
+  versionRank,
 } from "../src/shared/excel-compatibility";
 import { actions, type Preview } from "../src/shared/contracts";
 import { patchWorkbook } from "../src/core/trading/ooxml";
@@ -78,7 +80,7 @@ it.each([
 ] as const)("filters version %s / %s", (version, formula, supported) => {
   expect(checkExcelFormula(formula, version).compatible).toBe(supported);
 });
-it.each(excelVersions.filter((v) => v !== "2021"))(
+it.each(excelVersions.filter((v) => v !== "2021" && v !== "365"))(
   "rejects XLOOKUP in perpetual Excel %s",
   (version) => {
     expect(
@@ -133,6 +135,130 @@ it("ignores function-looking text in literals and preserves future-function pref
   expect(
     checkExcelFormula("=XLOOKUP(A1,B1:B3,C1:C3)", "2021").serialized,
   ).toContain("_xlfn.XLOOKUP");
+});
+describe("Microsoft 365 profile", () => {
+  const modern: [string, string][] = [
+    ["XLOOKUP", "=XLOOKUP(A1,B1:B3,C1:C3)"],
+    ["FILTER", "=FILTER(A1:B3,A1:A3>0)"],
+    ["TEXTSPLIT", '=TEXTSPLIT(A1,",")'],
+    ["TEXTBEFORE", '=TEXTBEFORE(A1,"-")'],
+    ["TEXTAFTER", '=TEXTAFTER(A1,"-")'],
+    ["VSTACK", "=VSTACK(A1:A3,B1:B3)"],
+    ["HSTACK", "=HSTACK(A1:A3,B1:B3)"],
+    ["TAKE", "=TAKE(A1:A9,3)"],
+    ["DROP", "=DROP(A1:A9,1)"],
+    ["CHOOSECOLS", "=CHOOSECOLS(A1:C3,1)"],
+    ["CHOOSEROWS", "=CHOOSEROWS(A1:C3,1)"],
+    ["TOCOL", "=TOCOL(A1:B3)"],
+    ["TOROW", "=TOROW(A1:B3)"],
+    ["WRAPCOLS", "=WRAPCOLS(A1:A9,3)"],
+    ["WRAPROWS", "=WRAPROWS(A1:A9,3)"],
+    ["EXPAND", "=EXPAND(A1:B2,3,3)"],
+    ["ARRAYTOTEXT", "=ARRAYTOTEXT(A1:A3)"],
+    ["VALUETOTEXT", "=VALUETOTEXT(A1)"],
+  ];
+  it("is the last profile, behaves as the newest and is not a number to compare as 365 < 2007", () => {
+    expect(excelVersions.at(-1)).toBe("365");
+    expect(excelProfiles["365"]).toEqual({ label: "Microsoft 365", applicationVersion: "16.0" });
+    for (const version of excelVersions.filter((v) => v !== "365"))
+      expect(versionRank("365")).toBeGreaterThan(versionRank(version));
+    expect(versionRank("2007")).toBe(2007);
+    expect(actions.excelFormulaCheck.safeParse({ version: "365", formula: "=1", syntax: "en" }).success).toBe(true);
+    // «360» и прочее, чего нет в списке профилей, схема не принимает
+    for (const wrong of ["360", "2022", "M365", "Excel 365"])
+      expect(actions.excelFormulaCheck.safeParse({ version: wrong, formula: "=1", syntax: "en" }).success, wrong).toBe(false);
+  });
+  it.each(modern)("accepts %s", (_name, formula) => {
+    const result = checkExcelFormula(formula, "365");
+    expect(result.issues, formula).toEqual([]);
+    expect(result.compatible, formula).toBe(true);
+  });
+  it.each(modern.filter(([name]) => name !== "XLOOKUP" && name !== "FILTER"))(
+    "%s is refused by Excel 2021 and older and the message names Microsoft 365",
+    (name, formula) => {
+      for (const version of ["2007", "2016", "2019", "2021"] as const) {
+        const result = checkExcelFormula(formula, version);
+        expect(result.compatible, `${version} ${formula}`).toBe(false);
+        expect(result.issues.join(" ")).toContain(`${name}: Microsoft 365; выбран / selected Excel ${version}`);
+      }
+    },
+  );
+  it("keeps the old wording for functions of perpetual editions", () => {
+    expect(checkExcelFormula("=XLOOKUP(A1,B1:B3,C1:C3)", "2019").issues).toEqual([
+      "XLOOKUP: Excel 2021+; выбран / selected Excel 2019",
+    ]);
+  });
+  it("does not lift the limits for unverified or variable-based functions", () => {
+    for (const formula of [
+      "=LET(x,A1*2,x+1)",
+      "=LAMBDA(x,x+1)(2)",
+      "=MAP(A1:A5,LAMBDA(x,x*2))",
+      "=GROUPBY(A1:A9,B1:B9,SUM)",
+      "=PIVOTBY(A1:A9,B1:B9,C1:C9,SUM)",
+      '=REGEXTEST(A1,"a")',
+      '=WEBSERVICE("https://example.com")',
+      '=INDIRECT("A1")',
+      "=STOCKHISTORY(A1,B1)",
+    ])
+      expect(checkExcelFormula(formula, "365").compatible, formula).toBe(false);
+    expect(checkExcelFormula("=GROUPBY(A1:A9,B1:B9,SUM)", "365").issues.join(" ")).toContain("Function not verified: GROUPBY");
+  });
+  it("serializes modern functions with the prefixes a workbook file needs", () => {
+    const cases: [string, string][] = [
+      ["=XLOOKUP(A1,B1:B3,C1:C3)", "_xlfn.XLOOKUP(A1,B1:B3,C1:C3)"],
+      ["=FILTER(A1:B3,A1:A3>0)", "_xlfn._xlws.FILTER(A1:B3,A1:A3>0)"],
+      ["=SORT(A1:A9)", "_xlfn._xlws.SORT(A1:A9)"],
+      ["=SORTBY(A1:A9,B1:B9)", "_xlfn.SORTBY(A1:A9,B1:B9)"],
+      ['=TEXTSPLIT(A1,",")', '_xlfn.TEXTSPLIT(A1,",")'],
+      ["=TOCOL(A1:B3)", "_xlfn.TOCOL(A1:B3)"],
+      ["=EXPAND(A1:B2,3,3)", "_xlfn.EXPAND(A1:B2,3,3)"],
+      ["=ARRAYTOTEXT(A1:A3)", "_xlfn.ARRAYTOTEXT(A1:A3)"],
+    ];
+    for (const [formula, serialized] of cases) expect(checkExcelFormula(formula, "365").serialized, formula).toBe(serialized);
+  });
+  it("warns that a formula returning an array is saved without a spill, and only when that is really so", () => {
+    const note = (formula: string, version: "2019" | "2021" | "365" = "365", syntax: "en" | "ru" = "en") =>
+      checkExcelFormula(formula, version, syntax).notes;
+    expect(note("=FILTER(A1:B3,A1:A3>0)")).toHaveLength(1);
+    expect(note("=FILTER(A1:B3,A1:A3>0)")[0]).toContain("@");
+    expect(note("=FILTER(A1:B3,A1:A3>0)")[0]).toContain("no spill");
+    expect(note('=IFERROR(FILTER(A1:B3,A1:A3>0),"")')).toHaveLength(1);
+    expect(note("=UNIQUE(A1:A9)", "2021")).toHaveLength(1);
+    expect(note("=ФИЛЬТР(A1:B3;A1:A3>0)", "365", "ru")).toHaveLength(1);
+    // скаляр или массив уходит внутрь функции, принимающей массив: разлива нет, замечание было бы ложной тревогой
+    for (const formula of [
+      "=SUM(FILTER(A1:A9,B1:B9>0))",
+      '=TEXTJOIN(",",TRUE,UNIQUE(A1:A9))',
+      "=XLOOKUP(A1,B1:B3,C1:C3)",
+      "=IFERROR(A1,0)",
+      "=SUM(A1:A3)",
+    ])
+      expect(note(formula), formula).toEqual([]);
+    // функции нет в выбранной версии: это уже ошибка, лишнего замечания не добавляется
+    expect(checkExcelFormula("=FILTER(A1:B3,A1:A3>0)", "2019").notes).toEqual([]);
+    expect(checkExcelFormula("=FILTER(A1:B3,A1:A3>0)", "2019").compatible).toBe(false);
+    // замечание не блокирует вставку
+    expect(checkExcelFormula("=FILTER(A1:B3,A1:A3>0)", "365").compatible).toBe(true);
+    expect(checkExcelFormula("=SUM(", "365").notes).toEqual([]);
+  });
+  it("prepares a prompt for the subscription without calling it a perpetual edition", () => {
+    const prompt = buildFormulaPrompt({ version: "365", task: "Sum stock", headers: [] });
+    expect(prompt).toContain("Create one Microsoft 365 worksheet formula.");
+    expect(prompt).not.toContain("Microsoft Microsoft");
+    expect(prompt).toContain("application version 16.0, Microsoft 365 subscription for Windows");
+    expect(prompt).not.toContain("perpetual");
+    expect(prompt).toContain("without spill");
+    expect(prompt).toContain("Do not use LET or LAMBDA");
+    const perpetual = buildFormulaPrompt({ version: "2019", task: "Sum stock", headers: [] });
+    expect(perpetual).toContain("Create one Microsoft Excel 2019 worksheet formula.");
+    expect(perpetual).toContain("perpetual Windows edition");
+    expect(perpetual).not.toContain("without spill");
+  });
+  it("labels functions newer than Excel 2021 as Microsoft 365 and keeps the year for older ones", () => {
+    expect(sinceLabel(2013)).toBe("Excel 2013+");
+    expect(sinceLabel(2021)).toBe("Excel 2021+");
+    expect(sinceLabel(2024)).toBe("Microsoft 365");
+  });
 });
 it("prepares a version-specific prompt without workbook rows, and only opens fixed sites", () => {
   const prompt = buildFormulaPrompt({

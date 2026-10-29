@@ -26,6 +26,7 @@ import {
   ChevronRight,
   ArrowUpRight,
   ArrowLeftRight,
+  Route,
   ClipboardList,
   Tags,
   FileText,
@@ -59,6 +60,9 @@ import { IntegrationsPage } from "./Integrations";
 import { AssistantPage } from "./Assistant";
 import { LoginScreen, UsersPanel, useIdleLock } from "./Auth";
 import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
+import { BulkTransferForm } from "./BulkTransfer";
+import { SmartMovePage } from "./SmartMove";
+import { StoreCompareTable } from "./StoreCompare";
 import { LotsPanel } from "./Lots";
 import { SystemPanel } from "./SystemPanel";
 import { quietActions } from "../shared/quiet";
@@ -81,6 +85,7 @@ const nav = [
   ["pricelists", Tags],
   ["excel", FileSpreadsheet],
   ["xfer", ArrowLeftRight],
+  ["smartmove", Route],
   ["analytics", ChartNoAxesCombined],
   ["reports", Files],
   ["documents", FileText],
@@ -610,6 +615,7 @@ export function App() {
       const entities = section === "stores" ? data.stores : data.suppliers;
       content = (
         <>
+          {section === "stores" && <StoreCompareTable />}
           <div className="toolbar">
             <button className="primary" onClick={() => editEntity(kind)}>
               {t(kind === "store" ? "newStore" : "newSupplier")}
@@ -660,6 +666,7 @@ export function App() {
               {t("stockOperation")}
             </button>
             <button onClick={() => exportReport("stock")}>{t("export")}</button>
+            {(!session.protected || (session.user && can(session.user.role,"stock"))) && <button onClick={()=>setModal(<BulkTransferForm store={store} close={close}/>)}>{t("btTitle")}</button>}
           </div>
           <section className="panel no-padding">
             <Table
@@ -823,6 +830,9 @@ export function App() {
       break;
     case "xfer":
       content = <TransferPage key={String(data.demo)} />;
+      break;
+    case "smartmove":
+      content = <SmartMovePage key={String(data.demo)} />;
       break;
     case "reports":
       content = (

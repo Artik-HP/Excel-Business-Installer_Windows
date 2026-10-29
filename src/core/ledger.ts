@@ -531,26 +531,28 @@ export class Ledger {
     });
   }
   receiveTransfer(id: string) {
-    return this.db.transaction(() => {
-      const doc = this.document(id);
-      if (doc.kind !== "transfer" || !doc.target)
-        throw new Error("Это не перемещение");
-      if (doc.status === "received") return doc;
-      const target = this.db.one<{ name: string; active: number }>(
-        "SELECT name,active FROM stores WHERE id=?",
-        doc.target,
+    return this.db.transaction(() => this.receiveTransferInside(id));
+  }
+  /** Приёмка внутри уже открытой транзакции (атомарные пакеты: умные перемещения и их отмена). */
+  receiveTransferInside(id: string) {
+    const doc = this.document(id);
+    if (doc.kind !== "transfer" || !doc.target)
+      throw new Error("Это не перемещение");
+    if (doc.status === "received") return doc;
+    const target = this.db.one<{ name: string; active: number }>(
+      "SELECT name,active FROM stores WHERE id=?",
+      doc.target,
+    );
+    if (!target?.active)
+      throw new Error(
+        `Точка-получатель «${target?.name ?? "—"}» отключена. Включите её в разделе «Магазины», чтобы принять перемещение: товар остаётся «в пути» и не потерян`,
       );
-      if (!target?.active)
-        throw new Error(
-          `Точка-получатель «${target?.name ?? "—"}» отключена. Включите её в разделе «Магазины», чтобы принять перемещение: товар остаётся «в пути» и не потерян`,
-        );
-      for (const l of this.lines(id))
-        this.move(id, doc.target, l.product, l.qty, l.cost);
-      this.lots.receiveTransfer(id, doc.target);
-      this.db.run("UPDATE documents SET status='received' WHERE id=?", id);
-      this.audit("transfer.receive", id, {});
-      return this.document(id);
-    });
+    for (const l of this.lines(id))
+      this.move(id, doc.target, l.product, l.qty, l.cost);
+    this.lots.receiveTransfer(id, doc.target);
+    this.db.run("UPDATE documents SET status='received' WHERE id=?", id);
+    this.audit("transfer.receive", id, {});
+    return this.document(id);
   }
   /**
    * Остатки по точкам. `pattern` — готовый LIKE-шаблон (`%текст%`) для названия, артикула и штрихкода;

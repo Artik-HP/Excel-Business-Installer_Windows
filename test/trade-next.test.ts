@@ -570,7 +570,7 @@ it("migration 11 preserves existing ledgers and creates a checked pre-migration 
   previous.close();
   const next = new Database(file);
   try {
-    expect(LATEST_VERSION).toBe(11);
+    expect(LATEST_VERSION).toBeGreaterThanOrEqual(11);
     expect(
       next.one<{ value: string }>(
         "SELECT value FROM settings WHERE key='synthetic'",

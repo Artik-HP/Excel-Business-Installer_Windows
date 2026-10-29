@@ -81,6 +81,14 @@ describe("localizeError", () => {
       "«Webhook» is turned off: turn it on in the Integrations section",
     );
   });
+  it("отказ экспорта из-за функции новее выбранной версии (в том числе Microsoft 365) переводится", () => {
+    expect(localizeError("Data!B2: TEXTBEFORE требует Microsoft 365, выбран Excel 2021", "en")).toBe(
+      "Data!B2: TEXTBEFORE requires Microsoft 365, Excel 2021 is selected",
+    );
+    expect(localizeError("Data!C2: XLOOKUP требует Excel 2021+, выбран Excel 2019", "uk")).toBe(
+      "Data!C2: XLOOKUP потребує Excel 2021+, вибрано Excel 2019",
+    );
+  });
   it("неизвестное сообщение показывается как есть", () => {
     expect(localizeError("Совершенно новое сообщение", "en")).toBe("Совершенно новое сообщение");
     expect(localizeError("", "en")).toBe("");

@@ -19,10 +19,11 @@ import {
 } from "../shared/trading";
 import { suggestTradeMapping, assertRecipeColumns } from "../shared/trade-mapping";
 import { RuleEditor, emptyGroup } from "./RuleEditor";
+import { SmartTablePanel } from "./SmartMove";
 import { BarChart } from "./Charts";
 import { Field, Modal, useUI, errorText } from "./ui";
 import type { Key } from "./i18n";
-import { excelVersions, excelProfiles, type ExcelVersion, type WorkbookCompatibility } from "../shared/excel-compatibility";
+import { excelVersions, excelProfiles, sinceLabel, type ExcelVersion, type WorkbookCompatibility } from "../shared/excel-compatibility";
 import { matchesSearch } from "../shared/search-fold";
 import { compareTradePlans } from "../shared/trade-variants";
 import { TradeAutosave } from "./trade-autosave";
@@ -88,7 +89,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   const [demand,setDemand]=useState<TradeDemandResult|null>(null);
   const [onlyPurchase, setOnlyPurchase] = useState(false);
   const [tab, setTab] = useState<
-    "structure" | "quality" | "planning" | "analysis"
+    "structure" | "quality" | "planning" | "analysis" | "smart"
   >("structure");
   const [quality, setQuality] = useState<TradeQuality | null>(null);
   const [excluded, setExcluded] = useState<string[]>([]);
@@ -476,7 +477,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
               </select>
             </Field>
             <div className="tabs" role="tablist">
-              {(["structure", "quality", "planning", "analysis"] as const).map(
+              {(["structure", "quality", "planning", "analysis", "smart"] as const).map(
                 (k) => (
                   <button
                     key={k}
@@ -495,7 +496,9 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                           ? "tradeQuality"
                           : k === "planning"
                             ? "tradePlanning"
-                            : "tradeAnalysis",
+                            : k === "smart"
+                              ? "smTradeTab"
+                              : "tradeAnalysis",
                     )}
                   </button>
                 ),
@@ -729,7 +732,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                 <button disabled={busy} onClick={() => run(async () => setCompatibility(await act<WorkbookCompatibility>("tradeCompatibility", { session: view!.session, table: tableId, version: excelVersion })))}>{t("fxCompatibility")}</button>
                 {compatibility && <section className="notice" data-testid="excel-compatibility" aria-live="polite">
                   <p>{compatibility.unsupported.length ? t("fxBlocked") : t("fxCompatible")}</p>
-                  <ul>{compatibility.unsupported.slice(0, 20).map((f, i) => <li key={i}>{f.sheet}!{f.cell}: {f.name} · Excel {f.since}+</li>)}</ul>
+                  <ul>{compatibility.unsupported.slice(0, 20).map((f, i) => <li key={i}>{f.sheet}!{f.cell}: {f.name} · {sinceLabel(f.since)}</li>)}</ul>
                   {!!compatibility.unknown.length && <p>{t("fxUnknown")}: {compatibility.unknown.join(", ")}</p>}
                 </section>}
                 <div className="toolbar">
@@ -1138,6 +1141,9 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   </div>
                 </details>
               </>
+            )}
+            {tab === "smart" && (
+              <SmartTablePanel view={view} selected={selected} onApplied={updateView} />
             )}
             {tab === "quality" && (
               <>

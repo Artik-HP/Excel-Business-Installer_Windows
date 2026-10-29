@@ -22,6 +22,32 @@ function Delta({ d }: { d?: KpiDelta }) {
   );
 }
 
+/** Последние проведённые документы и быстрые переходы: история и умные перемещения. */
+function RecentOperations() {
+  const { data, t, money, navigate } = useUI();
+  const stores = new Map(data.stores.map((s) => [s.id, s.name]));
+  const recent = data.documents.slice(0, 6);
+  if (!recent.length) return null;
+  return (
+    <section className="panel" aria-label={t("dbRecent")}>
+      <h2>{t("dbRecent")}</h2>
+      <Table
+        headers={[t("date"), t("operation"), t("store"), t("total")]}
+        rows={recent.map((d) => [
+          new Date(d.created).toLocaleString(),
+          t(d.kind as Key),
+          stores.get(d.store) ?? "—",
+          money(d.total),
+        ])}
+      />
+      <div className="row-actions">
+        <button onClick={() => navigate("history")}>{t("history")}</button>
+        <button onClick={() => navigate("smartmove")}>{t("smartmove")}</button>
+      </div>
+    </section>
+  );
+}
+
 export function Dashboard({ extended = false }: { extended?: boolean }) {
   const { data, t, money, quantity } = useUI();
   const m = data.metrics;
@@ -181,6 +207,7 @@ export function Dashboard({ extended = false }: { extended?: boolean }) {
           )}
         </section>
       </div>
+      {!extended && <RecentOperations />}
       {extended && (
         <section className="panel">
           <h2>{t("analytics")}</h2>

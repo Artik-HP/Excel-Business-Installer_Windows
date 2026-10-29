@@ -98,7 +98,7 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "docCreate",
     "docCancel",
   ],
-  stock: ["receiveTransfer", "tradeTransferPreview", "tradeTransferCreate", "tradeTransferList", "tradeTransferPost", "tradeTransferCancel"],
+  stock: ["receiveTransfer", "tradeTransferPreview", "tradeTransferCreate", "tradeTransferList", "tradeTransferPost", "tradeTransferCancel", "bulkTransferItems", "bulkTransferPreview", "bulkTransferPost", "bulkTransferSelect", "smartMoveCatalog", "smartMovePreview", "smartMovePost", "smartMoveRuns", "smartMoveRevertPreview", "smartMoveRevert", "smartMoveTemplates", "smartMoveTemplateSave", "smartMoveTemplateDelete", "smartMoveParseText"],
   catalog: [
     "productSave",
     "bulkPrice",
@@ -142,6 +142,8 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "pricelistRollback",
   ],
   data: [
+    // Умные перемещения по Excel-таблицам работают с сеансом торгового модуля, поэтому нужны права на данные
+    "smartMoveTablePlan", "smartMoveTableCatalog", "smartMoveTableSuggest", "smartMoveSchemas", "smartMoveSchemaSave", "smartMoveSchemaDelete",
     "tradeDemand",
     "tradeRecoveryList", "tradeRecoveryWrite", "tradeRecoveryRestore", "tradeRecoveryDelete", "tradeRecoveryDiscard",
     "tradeSessionOpen", "tradeSessionSave", "tradeSessionSource",
@@ -186,6 +188,7 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "export",
     "assistant",
     "kpiCompare",
+    "storeCompare",
     "abcXyz",
     "turnover",
     "deadStock",
@@ -307,6 +310,7 @@ export const sectionCapability: Record<string, Capability> = {
   home: "read",
   products: "read",
   stock: "read",
+  smartmove: "stock",
   sales: "read",
   stores: "read",
   suppliers: "read",

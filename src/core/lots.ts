@@ -145,9 +145,11 @@ export class Lots {
       qty: number;
       expiry: string | null;
     }>(
-      `SELECT l.*,b.qty FROM lots l JOIN lot_balances b ON b.lot=l.id WHERE b.store=? AND l.product=? AND b.qty>0 ORDER BY ${policy === "fefo" ? "(l.expiry IS NULL),l.expiry," : ""}l.received,l.rowid`,
-      store,
+      // CROSS JOIN фиксирует порядок: партии товара по индексу, затем их остаток в магазине по первичному ключу.
+      // Без него SQLite шёл по всем партиям магазина, и каждая строка списания читала весь склад.
+      `SELECT l.*,b.qty FROM lots l CROSS JOIN lot_balances b ON b.lot=l.id WHERE l.product=? AND b.store=? AND b.qty>0 ORDER BY ${policy === "fefo" ? "(l.expiry IS NULL),l.expiry," : ""}l.received,l.rowid`,
       product,
+      store,
     );
     if (batch?.code)
       candidates = candidates.filter((l) => l.code === batch.code);

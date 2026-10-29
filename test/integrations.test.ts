@@ -15,8 +15,11 @@ import { httpPost, type FetchLike } from "../src/core/integrations/http";
 import {
   formatText,
   headerValueOk,
+  telegramFailure,
+  telegramReason,
   telegramTokenOk,
 } from "../src/core/integrations/providers";
+import { localizeError } from "../src/shared/error-i18n";
 import { IntegrationStore, type Cipher } from "../src/core/integrations/store";
 
 const TOKEN = "123456789:AAH-secret_token_value_0123456789abc";
@@ -321,6 +324,56 @@ describe("Telegram", () => {
       expect(result.message).not.toContain(TOKEN);
     }
   });
+  it("explains a refusal by Telegram's own description and names the bot to open", async () => {
+    const cases: [string, RegExp][] = [
+      ["Forbidden: bot can't initiate conversation with a user", /^Бот @store_bot ещё не может вам писать.*нажмите Start/],
+      ["Forbidden: bot was blocked by the user", /^Вы заблокировали бота @store_bot в Telegram/],
+      ["Forbidden: bot can't send messages to bots", /идентификатор бота, а не вашего чата/],
+      ["Forbidden: bot was kicked from the supergroup chat", /^Бот @store_bot не состоит в этой группе/],
+    ];
+    for (const [description, expected] of cases) {
+      const isName = (req: http.IncomingMessage) => req.url?.endsWith("/getMe");
+      const { integrations, srv } = await ready((req, res) => {
+        res.writeHead(isName(req) ? 200 : 403, { "content-type": "application/json" });
+        res.end(
+          JSON.stringify(
+            isName(req)
+              ? { ok: true, result: { username: "store_bot" } }
+              : { ok: false, error_code: 403, description },
+          ),
+        );
+      });
+      const result = await integrations.test("telegram");
+      expect(result.ok).toBe(false);
+      expect(result.message, description).toMatch(expected);
+      expect(result.message).not.toContain(TOKEN);
+      expect(srv.seen.map((s) => s.url)).toEqual([`/bot${TOKEN}/sendMessage`, `/bot${TOKEN}/getMe`]);
+    }
+  });
+  it("still explains the refusal when the bot's name cannot be found, and does not look it up for other failures", async () => {
+    const noName = await ready((_req, res) => {
+      res.writeHead(403, { "content-type": "application/json" });
+      res.end(JSON.stringify({ ok: false, description: "Forbidden: bot can't initiate conversation with a user" }));
+    });
+    const result = await noName.integrations.test("telegram");
+    expect(result.message).toMatch(/^Бот ещё не может вам писать: откройте его в Telegram и нажмите Start/);
+    const badToken = await ready((_req, res) => {
+      res.writeHead(401, { "content-type": "application/json" });
+      res.end(JSON.stringify({ ok: false, description: "Unauthorized" }));
+    });
+    expect((await badToken.integrations.test("telegram")).message).toMatch(/не принял токен/);
+    expect(badToken.srv.seen).toHaveLength(1);
+  });
+  it("never shows the token even if Telegram repeats it in the description", async () => {
+    const { integrations } = await ready((_req, res) => {
+      res.writeHead(403, { "content-type": "application/json" });
+      res.end(JSON.stringify({ ok: false, description: `Forbidden: unexpected ${TOKEN} here` }));
+    });
+    const result = await integrations.test("telegram");
+    expect(result.message).toContain("Telegram запретил боту писать в этот чат");
+    expect(result.message).not.toContain(TOKEN);
+    expect(result.message).not.toContain("AAH-secret");
+  });
   it("needs a chat, a token and an enabled service", async () => {
     const off = await ready(ok, telegram(), false);
     expect((await off.integrations.send("telegram", { level: "info", title: "т", body: "" })).message).toMatch(
@@ -475,6 +528,70 @@ describe("Webhook", () => {
       ok: false,
       message: "Сервер не ответил за 10 секунд",
     });
+  });
+});
+
+describe("telegramFailure: the reason is taken from Telegram's description, not only from the status code", () => {
+  const fail = (status: number, description?: string, bot = "", extra: object = {}) =>
+    telegramFailure(status, { ok: false, description, ...extra }, bot);
+  const reasons: [number, string | undefined, RegExp][] = [
+    [403, "Forbidden: bot can't initiate conversation with a user", /^Бот @b ещё не может вам писать: .*нажмите Start/],
+    [403, "Forbidden: bot was blocked by the user", /^Вы заблокировали бота @b в Telegram: разблокируйте/],
+    [403, "Forbidden: bot can't send messages to bots", /идентификатор бота, а не вашего чата.*@userinfobot/],
+    // дословный ответ живого Telegram, когда в «Идентификаторе чата» указан номер самого бота (проверено 29.10.2026)
+    [403, "Forbidden: the bot can't send messages to the bot", /идентификатор бота, а не вашего чата.*@userinfobot/],
+    [403, "Forbidden: user is deactivated", /Аккаунт получателя удалён или отключён/],
+    [403, "Forbidden: the group chat was deleted", /^Группа удалена/],
+    [403, "Forbidden: bot was kicked from the group chat", /^Бот @b не состоит в этой группе или канале/],
+    [403, "Forbidden: bot is not a member of the channel chat", /^Бот @b не состоит в этой группе или канале/],
+    [400, "Bad Request: not enough rights to send text messages to the chat", /^У бота @b нет права писать в этот чат/],
+    [400, "Bad Request: have no rights to send a message", /^У бота @b нет права писать в этот чат/],
+    [400, "Bad Request: chat not found", /^Чат не найден: напишите боту сообщение \/start/],
+    [400, "Bad Request: PEER_ID_INVALID", /^Неверный идентификатор чата: возьмите число у @userinfobot/],
+    [400, "Bad Request: chat_id is empty", /^Неверный идентификатор чата/],
+    [403, "Forbidden: something new", /^Telegram запретил боту писать в этот чат: Forbidden: something new$/],
+    [403, undefined, /^Бот не может писать в этот чат: он заблокирован или не добавлен$/],
+    [400, "Bad Request: message is too long", /^Telegram ответил ошибкой 400: Bad Request: message is too long$/],
+    [502, undefined, /^Telegram ответил ошибкой 502$/],
+    [401, "Unauthorized", /^Telegram не принял токен бота$/],
+    [429, "Too Many Requests: retry after 5", /^Telegram просит писать реже/],
+  ];
+  it.each(reasons)("%i %s", (status, description, expected) => {
+    const result = fail(status, description, " @b");
+    expect(result.ok).toBe(false);
+    expect(result.message).toMatch(expected);
+  });
+  it("gives the new number of a group that became a supergroup", () => {
+    const result = fail(400, "Bad Request: group chat was upgraded to a supergroup chat", "", {
+      parameters: { migrate_to_chat_id: -1001234567890 },
+    });
+    expect(result.message).toBe("Группа стала супергруппой: укажите её новый идентификатор -1001234567890");
+  });
+  it("omits the bot's name when it is unknown", () => {
+    expect(fail(403, "Forbidden: bot was blocked by the user").message).toMatch(/^Вы заблокировали бота в Telegram/);
+  });
+  it("cleans Telegram's text before showing it: no token, one line, at most 160 characters", () => {
+    expect(telegramReason(undefined)).toBe("");
+    expect(telegramReason(`a ${TOKEN}\n\n  b`)).toBe("a … b");
+    expect(telegramReason("я".repeat(500))).toHaveLength(160);
+  });
+  it("every message has a Ukrainian and an English translation", () => {
+    const sample = [
+      ...reasons.map(([status, description]) => fail(status, description, " @b").message),
+      fail(400, "Bad Request: group chat was upgraded to a supergroup chat", "", { parameters: { migrate_to_chat_id: -100 } }).message,
+    ];
+    for (const message of sample) {
+      expect(localizeError(message, "uk"), message).not.toBe(message);
+      const en = localizeError(message, "en");
+      expect(en, message).not.toBe(message);
+      expect(/[А-Яа-яЁё]/.test(en), en).toBe(false);
+    }
+    expect(localizeError("Бот @b ещё не может вам писать: откройте его в Telegram и нажмите Start (или отправьте /start), затем повторите проверку", "en")).toBe(
+      "The bot @b cannot message you yet: open it in Telegram and press Start (or send /start), then repeat the check",
+    );
+    expect(localizeError("Telegram ответил ошибкой 400: Bad Request: message is too long", "uk")).toBe(
+      "Telegram відповів помилкою 400: Bad Request: message is too long",
+    );
   });
 });
 

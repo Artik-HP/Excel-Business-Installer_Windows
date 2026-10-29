@@ -3,7 +3,7 @@ import type { TradeRecipe, TradePreview } from "./trading.js";
 
 const aliases: Partial<Record<keyof TradeMapping, string[]>> = {
   sku: ["sku", "артикул", "код товара", "product code", "номенклатура.артикул"],
-  store: ["магазин", "склад", "store", "warehouse", "філія", "branch"],
+  store: ["магазин", "склад", "store", "warehouse", "філія", "branch", "точка", "торговая точка", "торгова точка", "магазин/склад"],
   name: [
     "название",
     "наименование",
@@ -17,6 +17,11 @@ const aliases: Partial<Record<keyof TradeMapping, string[]>> = {
   sales: [
     "продажи",
     "продажі",
+    "продано",
+    "реализация",
+    "реалізація",
+    "реализовано",
+    "sold",
     "sales",
     "отчет о розничных продажах",
     "звіт про роздрібні продажі",

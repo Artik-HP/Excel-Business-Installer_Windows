@@ -1,6 +1,7 @@
 import type { Handlers } from "./types.js";
 import type { Service } from "../service.js";
 import { availabilityRows } from "../availability.js";
+import { bulkTransferItems, previewBulkTransfer, postBulkTransfer, selectBulkTransfer } from "../bulk-transfer.js";
 import type {
   MovementPage,
   MovementRow,
@@ -57,6 +58,13 @@ function movements(svc: Service, f: Movements): MovementPage {
 }
 
 export const stockHandlers: Handlers = {
+  bulkTransferItems: (svc,input) => bulkTransferItems(svc,input),
+  bulkTransferPreview: (svc,input) => previewBulkTransfer(svc,input),
+  bulkTransferSelect: (svc,input) => selectBulkTransfer(svc,input.store,input.target,input.selection),
+  bulkTransferPost: (svc,input,ctx) => {
+    if(ctx.callerCapabilities && !ctx.callerCapabilities.includes("stock")) throw new Error("Недостаточно прав для этого действия");
+    return postBulkTransfer(svc,input);
+  },
   lotBalances: (svc, input) => svc.ledger.lots.balances(input),
   lotMovements: (svc, input) =>
     svc.ledger.lots.movements(input.lot, input.limit, input.offset),

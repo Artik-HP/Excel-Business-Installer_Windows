@@ -99,7 +99,7 @@ describe("Request to the model", () => {
       model: string;
       messages: { role: string; content: string }[];
     };
-    expect(body).toMatchObject({ model: "test-model", temperature: 0, max_tokens: 300 });
+    expect(body).toMatchObject({ model: "test-model", temperature: 0, max_tokens: 900 });
     // две реплики: инструкция и текст запроса; других данных в запросе нет
     expect(body.messages.map((m) => m.role)).toEqual(["system", "user"]);
     expect(body.messages[1].content).toBe("Покажи товары, которых осталось меньше пяти");

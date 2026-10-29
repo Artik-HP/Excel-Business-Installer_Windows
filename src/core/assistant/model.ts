@@ -1,7 +1,13 @@
 import { z } from "zod";
 import type { Intent } from "../../shared/assistant.js";
 import type { ParseContext, ParseNote } from "./parser.js";
+import { resolveTransferStore } from "./parser.js";
 import { dayOf, matchName, normalize, tokenize } from "./words.js";
+import { transferSelectionSchema } from "../../shared/bulk-transfer.js";
+import { scaled } from "../numbers.js";
+import { ruleSchema } from "../../shared/rules.js";
+import { dayString } from "../../shared/primitives.js";
+import { missingDataPolicies, strategySchema, type SmartMoveSpecInput } from "../../shared/smart-move.js";
 
 // Ответ внешней модели — недоверенный текст. Из него берётся только JSON строго заданной формы;
 // названия точек и поставщиков ищутся в справочниках программы, а все числа ограничены схемой.
@@ -9,7 +15,54 @@ import { dayOf, matchName, normalize, tokenize } from "./words.js";
 const int = (min: number, max: number) => z.number().int().min(min).max(max);
 const name = z.string().trim().min(1).max(150).optional();
 const days = int(1, 3650);
+const decimal = z.string().regex(/^\d{1,7}(?:[.,]\d{1,3})?$/);
+const storeScopeModel = z.discriminatedUnion("mode", [
+  z.object({ mode: z.literal("all") }).strict(),
+  z
+    .object({
+      mode: z.enum(["only", "except"]),
+      stores: z.array(z.string().trim().min(1).max(150)).min(1).max(50),
+    })
+    .strict(),
+]);
+/** Умное перемещение: модель называет магазины словами, программа сопоставляет их со справочником. */
+const smartMoveModel = z
+  .object({
+    name: z.literal("smartMove"),
+    sources: storeScopeModel.optional(),
+    targets: storeScopeModel.optional(),
+    filter: ruleSchema.optional(),
+    targetFilter: ruleSchema.optional(),
+    days: days.optional(),
+    from: dayString.optional(),
+    to: dayString.optional(),
+    quantity: z
+      .discriminatedUnion("mode", [
+        z.object({ mode: z.literal("all") }).strict(),
+        z.object({ mode: z.literal("fixed"), qty: decimal }).strict(),
+        z.object({ mode: z.literal("percent"), percent: int(1, 100) }).strict(),
+      ])
+      .optional(),
+    keepMin: decimal.optional(),
+    targetStock: decimal.optional(),
+    maxAtTarget: decimal.optional(),
+    minBatch: decimal.optional(),
+    pack: decimal.optional(),
+    maxRecipients: int(1, 500).optional(),
+    coverDays: int(1, 3650).optional(),
+    strategy: strategySchema.optional(),
+    storePriority: z.record(z.string().max(150), int(0, 1000)).optional(),
+    storePercent: z.record(z.string().max(150), int(1, 100)).optional(),
+    missingData: z.enum(missingDataPolicies).optional(),
+    receive: z.boolean().optional(),
+  })
+  .strict();
 export const modelSchema = z.discriminatedUnion("name", [
+  smartMoveModel,
+  z.object({ name: z.literal("explainSmartMove") }),
+  z.object({ name: z.literal("undoSmartMove") }),
+  z.object({ name: z.literal("salesDecline"), days: days.default(30), store: name }),
+  z.object({ name:z.literal("stockTransfer"),from:z.string().trim().min(1).max(150),to:z.string().trim().min(1).max(150),selection:transferSelectionSchema,quantity:z.string().regex(/^\d{1,7}(?:[.,]\d{1,3})?$/).optional() }),
   z.object({
     name: z.literal("findProduct"),
     query: z.string().trim().min(1).max(150),
@@ -95,6 +148,20 @@ export function intentFromModel(answer: string, ctx: ParseContext): ModelResult 
   };
 
   switch (m.name) {
+    case "smartMove": {
+      const spec = smartMoveFromModel(m, ctx, notes);
+      return { intent: spec ? { name: "smartMove", spec: spec as never } : null, notes };
+    }
+    case "explainSmartMove":
+      return { intent: { name: "explainSmartMove" }, notes };
+    case "undoSmartMove":
+      return { intent: { name: "undoSmartMove" }, notes };
+    case "salesDecline":
+      return { intent: { name: "salesDecline", days: m.days, store: store(m.store) }, notes };
+    case "stockTransfer": {
+      const from=resolveTransferStore(m.from,ctx,notes),to=resolveTransferStore(m.to,ctx,notes);
+      return { intent:from && to ? {name:"stockTransfer",store:from,target:to,selection:m.selection,...(m.quantity ? {qty:scaled(m.quantity,3)}:{})}:null,notes };
+    }
     case "findProduct":
       return {
         intent: { name: "findProduct", query: m.query, store: store(m.store) },
@@ -164,4 +231,66 @@ export function intentFromModel(answer: string, ctx: ParseContext): ModelResult 
       };
     }
   }
+}
+
+/** Задание движка из ответа модели. Неизвестное или неоднозначное название магазина — отказ без плана. */
+function smartMoveFromModel(
+  m: Extract<z.output<typeof modelSchema>, { name: "smartMove" }>,
+  ctx: ParseContext,
+  notes: ParseNote[],
+): SmartMoveSpecInput | null {
+  const resolve = (name: string) => resolveTransferStore(name, ctx, notes);
+  const scope = (s: typeof m.sources) => {
+    if (!s || s.mode === "all") return { mode: "all" as const };
+    const ids = s.stores.map(resolve);
+    return ids.every(Boolean) ? { mode: s.mode, stores: [...new Set(ids as string[])] } : null;
+  };
+  const sources = scope(m.sources),
+    targets = scope(m.targets);
+  if (!sources || !targets) return null;
+  const params = (record: Record<string, number> | undefined) => {
+    if (!record) return undefined;
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(record)) {
+      const id = resolve(k);
+      if (!id) return null;
+      out[id] = v;
+    }
+    return out;
+  };
+  const priority = params(m.storePriority),
+    percent = params(m.storePercent);
+  if (priority === null || percent === null) return null;
+  // одна граница периода без второй — не «30 дней по умолчанию», а неоднозначное задание: отказ с пояснением
+  if (Boolean(m.from) !== Boolean(m.to)) {
+    notes.push({ kind: "smartUnclear", detail: String(m.from ?? m.to) });
+    return null;
+  }
+  const q = m.quantity;
+  return {
+    sources,
+    targets,
+    ...(m.filter ? { filter: m.filter } : {}),
+    ...(m.targetFilter ? { targetFilter: m.targetFilter } : {}),
+    period: m.from && m.to ? { from: m.from, to: m.to } : { days: m.days ?? 30 },
+    quantity:
+      !q || q.mode === "all"
+        ? { mode: "all" }
+        : q.mode === "fixed"
+          ? { mode: "fixed", qty: scaled(q.qty, 3) }
+          : { mode: "percent", percent: q.percent },
+    constraints: {
+      ...(m.keepMin ? { keepMin: scaled(m.keepMin, 3) } : {}),
+      ...(m.targetStock ? { targetStock: scaled(m.targetStock, 3) } : {}),
+      ...(m.maxAtTarget ? { maxAtTarget: scaled(m.maxAtTarget, 3) } : {}),
+      ...(m.minBatch ? { minBatch: scaled(m.minBatch, 3) } : {}),
+      ...(m.pack ? { pack: scaled(m.pack, 3) } : {}),
+      ...(m.maxRecipients ? { maxRecipients: m.maxRecipients } : {}),
+      ...(m.coverDays ? { coverDays: m.coverDays } : {}),
+    },
+    strategy: m.strategy ?? { preset: "lowestSales" },
+    ...(m.missingData ? { missingData: m.missingData } : {}),
+    storeParams: { ...(priority ? { priority } : {}), ...(percent ? { percent } : {}) },
+    execution: { receive: m.receive ?? false, lotPolicy: "fefo", note: "" },
+  };
 }

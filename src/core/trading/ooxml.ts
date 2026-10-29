@@ -130,9 +130,12 @@ export async function patchWorkbook(
           const existing = contents.match(pattern);
           if (existing && /<(?:\w+:)?f\b/.test(existing[2] ?? ""))
             throw new Error("Запись поверх формулы запрещена");
+          // `vm` — ссылка на метаданные значения (связанные типы данных Excel 365: «Акции», «География»): ячейка с
+          // новым значением больше не такой тип, и устаревшая ссылка на метаданные остаться в ней не должна.
           const attrs = existing
             ? existing[1]
                 .replace(/\s+t=["'][^"']*["']/g, "")
+                .replace(/\s+vm=["'][^"']*["']/g, "")
                 .replace(/\/\s*$/, "")
             : ' r="' + address + '"';
           const v = edit.value;

@@ -210,6 +210,16 @@ export function FormulaWorkspace({
                 ))}
               </ul>
             )}
+            {!!check.notes.length && (
+              <>
+                <p>{t("fxNotes")}</p>
+                <ul data-testid="formula-notes">
+                  {check.notes.map((note, i) => (
+                    <li key={i}>{note}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
         )}
         <Field label={t("fxCell")}>

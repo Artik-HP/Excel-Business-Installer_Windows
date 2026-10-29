@@ -6,6 +6,8 @@ import { tableActions, encodingChoice, delimiterChoice } from "./table.js";
 import { tradingActions } from "./trading.js";
 import { formulaActions } from "./excel-compatibility.js";
 import { transferActions } from "./transfer.js";
+import { bulkTransferActions } from "./bulk-transfer.js";
+import { smartMoveActions } from "./smart-move.js";
 import { stockActions } from "./stock.js";
 import { purchasingActions } from "./purchasing.js";
 import { pricelistActions } from "./pricelist.js";
@@ -414,6 +416,8 @@ export const actions = {
   ...tradingActions,
   ...formulaActions,
   ...transferActions,
+  ...bulkTransferActions,
+  ...smartMoveActions,
   ...stockActions,
   ...purchasingActions,
   ...pricelistActions,

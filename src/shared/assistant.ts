@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { id, dayString } from "./primitives.js";
 import type { Action } from "./contracts.js";
+import { transferSelectionSchema } from "./bulk-transfer.js";
+import { qty } from "./primitives.js";
+import { smartMoveSpecSchema } from "./smart-move.js";
 
 // Помощник: запрос на естественном языке → «намерение» (строго типизированный объект) → план из
 // шагов, которые вызывают уже существующие действия программы. Из текста (или от внешней модели)
@@ -10,6 +13,15 @@ const range = z.object({ from: dayString, to: dayString });
 const days = z.number().int().min(1).max(3650);
 
 export const intentSchema = z.discriminatedUnion("name", [
+  /** Умное перемещение 5.0: полное задание движка (условия, магазины, стратегия, ограничения). */
+  z.object({ name: z.literal("smartMove"), spec: smartMoveSpecSchema }),
+  /** Объяснение последнего составленного плана: почему выбраны эти магазины. */
+  z.object({ name: z.literal("explainSmartMove") }),
+  /** Отмена последнего умного перемещения (компенсирующие перемещения после подтверждения). */
+  z.object({ name: z.literal("undoSmartMove") }),
+  /** Магазины и товары, где продажи за период снизились по сравнению с предыдущим. */
+  z.object({ name: z.literal("salesDecline"), days, store: id.optional() }),
+  z.object({name:z.literal("stockTransfer"),store:id,target:id,selection:transferSelectionSchema,qty:qty.refine(n=>n>0).optional()}),
   z.object({
     name: z.literal("findProduct"),
     query: z.string().trim().min(1).max(150),
@@ -59,6 +71,11 @@ export const intentSchema = z.discriminatedUnion("name", [
 export type Intent = z.output<typeof intentSchema>;
 export type IntentName = Intent["name"];
 export const intentNames = [
+  "smartMove",
+  "explainSmartMove",
+  "undoSmartMove",
+  "salesDecline",
+  "stockTransfer",
   "findProduct",
   "lowStock",
   "deadStock",

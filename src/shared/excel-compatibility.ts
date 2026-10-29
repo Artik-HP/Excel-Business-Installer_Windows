@@ -7,6 +7,7 @@ export const excelVersions = [
   "2016",
   "2019",
   "2021",
+  "365",
 ] as const;
 export type ExcelVersion = (typeof excelVersions)[number];
 export const excelProfiles: Record<
@@ -19,7 +20,19 @@ export const excelProfiles: Record<
   "2016": { label: "Excel 2016", applicationVersion: "16.0" },
   "2019": { label: "Excel 2019", applicationVersion: "16.0" },
   "2021": { label: "Excel 2021", applicationVersion: "16.0" },
+  // Подписка, а не бессрочный выпуск: получает новые функции по мере выхода, поэтому в справочнике ей доступно всё
+  // известное (см. versionRank). Основной номер тот же, 16.0, что у Excel 2016–2021.
+  "365": { label: "Microsoft 365", applicationVersion: "16.0" },
 };
+/**
+ * Порядковый номер выпуска для сравнения с порогом функции (functionVersions). У бессрочных выпусков это год;
+ * у подписки Microsoft 365 — наибольшее число: «365» нельзя сравнивать как число (365 < 2007).
+ */
+export const versionRank = (version: ExcelVersion): number =>
+  version === "365" ? Number.MAX_SAFE_INTEGER : Number(version);
+/** Порог функции для показа: всё, что новее Excel 2021, в справочнике относится к Microsoft 365. */
+export const sinceLabel = (since: number): string =>
+  since > 2021 ? "Microsoft 365" : `Excel ${since}+`;
 export const formulaProviders = {
   oreate: {
     name: "OreateAI",
@@ -105,8 +118,30 @@ for (const name of [
   "SCAN",
   "BYROW",
   "BYCOL",
+  // Остальные функции динамических массивов и текстовые новинки: в файле хранятся с префиксом _xlfn.
+  "EXPAND",
+  "TOCOL",
+  "TOROW",
+  "WRAPCOLS",
+  "WRAPROWS",
+  "MAKEARRAY",
+  "ISOMITTED",
+  "ARRAYTOTEXT",
+  "VALUETOTEXT",
 ])
   functionVersions[name] = 2024;
+// GROUPBY, PIVOTBY, PERCENTOF, TRIMRANGE и REGEX* в справочник не внесены: по доступным сведениям они выходят
+// поэтапно (сначала бета-канал). Неподтверждённая функция не получает «совместимо» (см. O8).
+/**
+ * Функции, которые возвращают массив: в Excel 2021 и Microsoft 365 такая формула «разливается» на соседние ячейки,
+ * но только если сохранена как формула динамического массива.
+ */
+const spillFunctions = new Set([
+  "FILTER", "SORT", "SORTBY", "UNIQUE", "SEQUENCE", "RANDARRAY", "TEXTSPLIT", "VSTACK", "HSTACK", "TOCOL", "TOROW",
+  "WRAPCOLS", "WRAPROWS", "CHOOSECOLS", "CHOOSEROWS", "TAKE", "DROP", "EXPAND", "MAKEARRAY", "MAP", "SCAN", "BYROW", "BYCOL",
+]);
+/** Функции, которые передают массив из аргумента наружу: формула =IFERROR(FILTER(…),"") тоже возвращает массив. */
+const passThroughFunctions = new Set(["IF", "IFERROR", "IFNA", "IFS", "SWITCH", "CHOOSE"]);
 
 /** Русские имена функций → английские (экспортируется для проверки согласованности таблицы). */
 export const russianFunctionAliases: Record<string, string> = {
@@ -269,7 +304,10 @@ export type FormulaCheck = {
   serialized: string;
   compatible: boolean;
   functions: { name: string; since: number | null }[];
+  /** Блокирует вставку: формула несовместима с выбранной версией или не разобрана. */
   issues: string[];
+  /** Не блокирует вставку: на что обратить внимание (например, формула возвращает массив). */
+  notes: string[];
 };
 type Token = {
   value: string;
@@ -297,7 +335,7 @@ export function inspectFormulaFunctions(
     name,
     since: functionVersions[name] ?? null,
     supported: functionVersions[name]
-      ? functionVersions[name] <= Number(version)
+      ? functionVersions[name] <= versionRank(version)
       : null,
   }));
 }
@@ -376,6 +414,7 @@ export function checkExcelFormula(
   syntax: FormulaSyntax = "en",
 ): FormulaCheck {
   const issues: string[] = [],
+    notes: string[] = [],
     used = new Set<string>();
   const result: FormulaCheck = {
     normalized: "",
@@ -383,6 +422,7 @@ export function checkExcelFormula(
     compatible: false,
     functions: [],
     issues,
+    notes,
   };
   try {
     let text = formula.trim();
@@ -525,11 +565,34 @@ export function checkExcelFormula(
       result.functions.push({ name, since: since ?? null });
       if (!since)
         issues.push("Функция не проверена / Function not verified: " + name);
-      else if (since > Number(version))
+      else if (since > versionRank(version))
         issues.push(
-          `${name}: Excel ${since}+; выбран / selected Excel ${version}`,
+          `${name}: ${sinceLabel(since)}; выбран / selected ${excelProfiles[version].label}`,
         );
     }
+    // Формула, возвращающая массив, записывается обычной, без метаданных динамического массива: Excel 2021 и
+    // Microsoft 365 откроют её с оператором @ и вернут одно значение. Это не ошибка, но результат не тот, что ждут.
+    const call = tokens[0]?.kind === "name" && tokens[1]?.value === "(" ? tokens[0].value : "";
+    let closing = -1;
+    if (call) {
+      let level = 0;
+      for (let i = 1; i < tokens.length; i++) {
+        if (tokens[i].value === "(") level++;
+        else if (tokens[i].value === ")" && --level === 0) {
+          closing = i;
+          break;
+        }
+      }
+    }
+    const wholeFormulaIsOneCall = !!call && closing === tokens.length - 1;
+    const arrayAvailable = (name: string) => spillFunctions.has(name) && (functionVersions[name] ?? Infinity) <= versionRank(version);
+    if (
+      wholeFormulaIsOneCall &&
+      (arrayAvailable(call) || (passThroughFunctions.has(call) && [...used].some(arrayAvailable)))
+    )
+      notes.push(
+        "Формула возвращает массив. StoreFlow сохраняет её как обычную формулу, без метаданных динамического массива: Excel 2021/365 покажет её с оператором @ и вернёт одно значение, без разлива. Чтобы получить разлив, введите эту формулу в ячейку в самом Excel. / The formula returns an array. StoreFlow saves it as an ordinary formula without dynamic-array metadata: Excel 2021/365 shows it with the @ operator and returns a single value, with no spill. To get the spill, enter this formula in the cell in Excel itself.",
+      );
     const columnNumber = (letters: string) =>
       [...letters.toUpperCase()].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0);
     for (let i = 0; i < tokens.length; i++) {
@@ -608,11 +671,18 @@ export function buildFormulaPrompt(input: {
   task: string;
   headers: string[];
 }): string {
+  const profile = excelProfiles[input.version];
+  const subscription = input.version === "365";
   return [
-    `Create one Microsoft ${excelProfiles[input.version].label} worksheet formula.`,
-    `Target: Excel ${input.version}, application version ${excelProfiles[input.version].applicationVersion}, perpetual Windows edition.`,
+    `Create one ${profile.label.startsWith("Microsoft") ? "" : "Microsoft "}${profile.label} worksheet formula.`,
+    `Target: Excel ${input.version}, application version ${profile.applicationVersion}, ${subscription ? "Microsoft 365 subscription for Windows (Current Channel)" : "perpetual Windows edition"}.`,
     "Use English function names, comma argument separators, dot decimal separator and A1 references. Start with =.",
     "Use only functions available in this exact Excel edition. For older versions prefer INDEX/MATCH or VLOOKUP instead of XLOOKUP, and IF/IFERROR instead of IFS/IFNA when unavailable.",
+    ...(subscription
+      ? [
+          "Dynamic array functions (XLOOKUP, FILTER, UNIQUE, SORT, TEXTSPLIT and others) are available, but the formula is saved into ONE cell as an ordinary formula without spill: prefer a formula that returns a single value (wrap array results in TEXTJOIN, SUM, INDEX and the like). Do not use LET or LAMBDA: the checker cannot verify their parameter names.",
+        ]
+      : []),
     "Do not use macros, external workbook links, web/network functions, add-ins or DDE. Return one formula, then explain required input cells and assumptions. Do not invent input values.",
     "Task: " + input.task.trim(),
     input.headers.length

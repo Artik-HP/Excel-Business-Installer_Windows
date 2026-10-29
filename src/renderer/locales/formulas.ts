@@ -34,6 +34,7 @@ export const formulas = {
     fxCompatible: "Несовместимые функции из справочника не найдены",
     fxUnknown: "Непроверенные функции",
     fxBlocked: "Функции недоступны в выбранной версии",
+    fxNotes: "Что учесть (вставке не мешает)",
     fxProfileHint:
       "Профиль проверяет доступность известных функций. Он не заменяет открытие и пересчёт всей книги в нужном Excel.",
   },
@@ -72,6 +73,7 @@ export const formulas = {
     fxCompatible: "Несумісних функцій із довідника не знайдено",
     fxUnknown: "Неперевірені функції",
     fxBlocked: "Функції відсутні у вибраному випуску",
+    fxNotes: "Що врахувати (вставці не заважає)",
     fxProfileHint:
       "Профіль перевіряє доступність відомих функцій. Він не замінює відкриття та перерахунок усієї книги в потрібному Excel.",
   },
@@ -110,6 +112,7 @@ export const formulas = {
     fxCompatible: "No incompatible functions found in the catalogue",
     fxUnknown: "Unverified functions",
     fxBlocked: "Functions unavailable in the selected edition",
+    fxNotes: "Please note (does not block the insert)",
     fxProfileHint:
       "The profile checks known function availability. It does not replace opening and recalculating the entire workbook in the required Excel edition.",
   },

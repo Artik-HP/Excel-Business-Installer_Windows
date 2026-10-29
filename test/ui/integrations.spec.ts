@@ -42,12 +42,15 @@ let inbound: {
 /** Что отвечает «модель» на запрос помощника и с каким статусом. */
 let modelReply = "{}";
 let modelStatus = 200;
+/** Если задан, «Telegram» отвечает на отправку сообщения отказом 403 с таким описанием. */
+let telegramRefusal = "";
 test.beforeEach(async () => {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), "storeflow-ig-"));
   seen = [];
   inbound = [];
   modelReply = "{}";
   modelStatus = 200;
+  telegramRefusal = "";
   server = http.createServer((req, res) => {
     let body = "";
     req.on("data", (c) => (body += c));
@@ -78,6 +81,12 @@ test.beforeEach(async () => {
       } else if (req.url?.endsWith("/answerCallbackQuery")) {
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify({ ok: true, result: true }));
+      } else if (req.url?.endsWith("/getMe")) {
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify({ ok: true, result: { username: "store_flow_bot" } }));
+      } else if (req.url?.includes("/sendMessage") && telegramRefusal) {
+        res.writeHead(403, { "content-type": "application/json" });
+        res.end(JSON.stringify({ ok: false, error_code: 403, description: telegramRefusal }));
       } else if (req.url?.includes("/sendMessage")) {
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify({ ok: true, result: {} }));
@@ -260,6 +269,41 @@ test("the result of «Send a test» is shown in the interface language, not in R
   await expect(tg.getByText("The message was sent to Telegram")).toBeVisible();
   await expect(tg.getByText("Сообщение отправлено в Telegram")).toHaveCount(0);
   expect(seen.filter((s) => s.url?.endsWith("/sendMessage"))).toHaveLength(1);
+});
+
+test("telegram: a refusal says why and names the bot to open, in Russian and in English", async () => {
+  telegramRefusal = "Forbidden: bot can't initiate conversation with a user";
+  await call("integrationSecretSet", { id: "telegram", value: TOKEN });
+  await call("integrationSave", {
+    id: "telegram",
+    enabled: true,
+    config: { chatId: "42", mirror: false, minLevel: "warn" },
+  });
+  await nav("Интеграции");
+  const tg = card("Telegram-уведомления");
+  await tg.getByRole("button", { name: "Отправить тест: Telegram-уведомления" }).click();
+  await expect(
+    tg.getByText("Бот @store_flow_bot ещё не может вам писать: откройте его в Telegram и нажмите Start", { exact: false }),
+  ).toBeVisible();
+  // прежней фразы на любой отказ больше нет, а токен в окне не показывается
+  await expect(tg.getByText("он заблокирован или не добавлен")).toHaveCount(0);
+  await expect(page.locator("body")).not.toContainText("AAH-secret");
+  expect(seen.map((s) => s.url)).toEqual([`/bot${TOKEN}/sendMessage`, `/bot${TOKEN}/getMe`]);
+  // дословный ответ живого Telegram, когда в «Идентификаторе чата» стоит номер самого бота (проверено 29.10.2026)
+  telegramRefusal = "Forbidden: the bot can't send messages to the bot";
+  await tg.getByRole("button", { name: "Отправить тест: Telegram-уведомления" }).click();
+  await expect(
+    tg.getByText("Указан идентификатор бота, а не вашего чата: узнайте свой числовой идентификатор у @userinfobot", { exact: false }),
+  ).toBeVisible();
+  await nav("Настройки");
+  await page.getByLabel(/^(Язык|Language|Мова)$/).first().selectOption("en");
+  await expect.poll(() => page.evaluate(() => document.documentElement.lang)).toBe("en");
+  await page.locator("nav").getByRole("button", { name: /^Integrations$/ }).click();
+  const en = card("Telegram notifications");
+  await en.getByRole("button", { name: "Send a test: Telegram notifications" }).click();
+  await expect(
+    en.getByText("The bot @store_flow_bot cannot message you yet: open it in Telegram and press Start", { exact: false }),
+  ).toBeVisible();
 });
 
 test("a workflow step sends a message and important notifications are mirrored to Telegram", async () => {
