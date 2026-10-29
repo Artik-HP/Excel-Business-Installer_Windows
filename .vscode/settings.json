@@ -1,3 +1,8 @@
 {
-  "debug.internalConsoleOptions": "neverOpen"
+  "debug.internalConsoleOptions": "neverOpen",
+  "azureFunctions.projectSubpath": "local-work\\archives\\20261023-prompt-reconciliation-final\\git-restore-check\\audit-evidence\\20261016-session",
+  "azureFunctions.deploySubpath": "local-work\\archives\\20261023-prompt-reconciliation-final\\git-restore-check\\audit-evidence\\20261016-session",
+  "azureFunctions.projectLanguage": "TypeScript",
+  "azureFunctions.projectRuntime": "~4",
+  "azureFunctions.preDeployTask": "npm prune (functions)"
 }

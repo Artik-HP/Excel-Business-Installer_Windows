@@ -49,7 +49,7 @@ try{
       while($true){
         $bytesText=[string]$record.GetType().InvokeMember("ReadStream","InvokeMethod",$null,$record,@(1,65536,1))
         if(-not $bytesText.Length){break}
-        $bytes=[Text.Encoding]::Latin1.GetBytes($bytesText)
+        $bytes=[Text.Encoding]::GetEncoding(28591).GetBytes($bytesText)
         $writer.Write($bytes,0,$bytes.Length)
       }
     }finally{$writer.Dispose()}
