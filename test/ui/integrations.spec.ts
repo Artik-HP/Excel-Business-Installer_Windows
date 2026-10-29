@@ -300,7 +300,14 @@ test("telegram: a refusal says why and names the bot to open, in Russian and in 
   await expect.poll(() => page.evaluate(() => document.documentElement.lang)).toBe("en");
   await page.locator("nav").getByRole("button", { name: /^Integrations$/ }).click();
   const en = card("Telegram notifications");
-  await en.getByRole("button", { name: "Send a test: Telegram notifications" }).click();
+  const sendTest = () => en.getByRole("button", { name: "Send a test: Telegram notifications" }).click();
+  // сейчас «Telegram» отвечает номером бота (последний шаг выше), затем — прежним отказом «не нажат Start»
+  await sendTest();
+  await expect(
+    en.getByText("A bot ID is specified, not your chat: get your numeric ID from @userinfobot", { exact: false }),
+  ).toBeVisible();
+  telegramRefusal = "Forbidden: bot can't initiate conversation with a user";
+  await sendTest();
   await expect(
     en.getByText("The bot @store_flow_bot cannot message you yet: open it in Telegram and press Start", { exact: false }),
   ).toBeVisible();
