@@ -807,4 +807,6 @@ export const ERROR_CATALOG: readonly (readonly [ru: string, uk: string, en: stri
   ["Достигнут предел 200 схем файлов: удалите ненужные", "Досягнуто ліміту 200 схем файлів: видаліть непотрібні", "The limit of 200 file schemas is reached: delete the unused ones"],
   ["Нарушен инвариант: строка плана отсутствует в таблице", "Порушено інваріант: рядка плану немає в таблиці", "Invariant violated: a plan row is missing from the table"],
   ["Нарушен инвариант: отрицательный остаток в таблице", "Порушено інваріант: від'ємний залишок у таблиці", "Invariant violated: negative stock in the table"],
+  ["Ошибка формулы Excel: {0} (ячейка {1})", "Помилка формули Excel: {0} (клітинка {1})", "Excel formula error: {0} (cell {1})"],
+  ["Формула без сохранённого результата (ячейка {0}): откройте файл в Excel и сохраните его", "Формула без збереженого результату (клітинка {0}): відкрийте файл в Excel і збережіть його", "Formula without a saved result (cell {0}): open the file in Excel and save it"],
 ];

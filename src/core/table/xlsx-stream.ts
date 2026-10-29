@@ -22,6 +22,17 @@ export type WorkbookHooks = {
   progress?: (phase: string, done: number, total: number) => void;
   /** Предел общих строк в памяти (число и символы); больше — индекс на диске. Для проверок. */
   memoryStrings?: { count: number; chars: number };
+  /**
+   * Ячейка, где Excel сохранил ошибку формулы (#N/A, #DIV/0!): по умолчанию ("reject") ошибку не принимают за данные
+   * и читать лист отказываются; "keep" оставляет код ошибки текстом — для чтения «только посмотреть» (вложение чата).
+   * Пометка «ошибка» без значения — пустая ячейка, а не ошибка: её читают всегда.
+   */
+  errorCells?: "reject" | "keep";
+  /**
+   * Объединённые ячейки в области данных: по умолчанию ("reject") отказ — правка и перенос не должны терять структуру;
+   * "ignore" читает такой лист как есть (значение остаётся в верхней левой ячейке) — для чтения «только посмотреть».
+   */
+  mergedCells?: "reject" | "ignore";
 };
 /** Таблица общих строк обычной книги умещается в память: так чтение быстрее запросов к диску в 10 раз. */
 const MEMORY_STRINGS = { count: 500_000, chars: 16_000_000 };
@@ -64,7 +75,10 @@ export class StreamingWorkbook {
   private merges: { start: number; end: number }[] = [];
   checkMerges(start: number) {
     this.dataStartsAt = start;
-    if (this.merges.some((m) => m.end >= start))
+    if (
+      this.hooks.mergedCells !== "ignore" &&
+      this.merges.some((m) => m.end >= start)
+    )
       throw new Error(
         "Объединённые ячейки данных требуют разделения в исходной книге",
       );
@@ -275,6 +289,7 @@ export class StreamingWorkbook {
           this.merges.push({ start: Number(range[1]), end: Number(range[2]) });
         }
         if (
+          this.hooks.mergedCells !== "ignore" &&
           range &&
           Number(range[2]) >= this.dataStartsAt &&
           this.dataStartsAt > 0
@@ -390,10 +405,11 @@ export class StreamingWorkbook {
         while (cells.length < col) cells.push("");
         const value = child(cell, "v");
         let text = value?.text ?? "";
+        const address = cell.attrs.r ?? `R${number}C${col}`;
         // Настоящая дата ячейки: редактор показывает ISO-текст, а книга при сохранении получает дату.
         let when: Date | undefined;
         if (child(cell, "f") && (!value || (!text && cell.attrs.t !== "str")))
-          problem = "Формула без сохранённого результата";
+          problem = `Формула без сохранённого результата (ячейка ${address}): откройте файл в Excel и сохраните его`;
         if (cell.attrs.t === "s") {
           const index = Number(text);
           const found =
@@ -405,8 +421,13 @@ export class StreamingWorkbook {
           text = found;
         } else if (cell.attrs.t === "inlineStr")
           text = textOf(child(cell, "is") ?? cell);
-        else if (cell.attrs.t === "e")
-          problem = "Ошибка формулы Excel: " + text;
+        else if (cell.attrs.t === "e") {
+          // Пометка «ошибка» без значения (так пишут некоторые выгрузки) — пустая ячейка: Excel показывает её пустой.
+          // Настоящий код ошибки остаётся в тексте ячейки, а лист отклоняется, если не выбран режим «keep».
+          text = text.trim();
+          if (text && this.hooks.errorCells !== "keep")
+            problem = `Ошибка формулы Excel: ${text} (ячейка ${address})`;
+        }
         else if (cell.attrs.t === "b") text = text === "1" ? "true" : "false";
         else if (cell.attrs.t === "d" && text) {
           const date = new Date(text);

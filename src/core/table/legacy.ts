@@ -4,12 +4,15 @@ import * as XLSX from "xlsx";
 import type { ExcelSheet } from "../../shared/contracts.js";
 import { LIMITS, buildSheet } from "./sheet.js";
 import { inspectZip } from "./xlsx.js";
+import type { WorkbookHooks } from "./xlsx-stream.js";
 import { nativeDate, rememberCellValues, type NativeCell } from "./cell-values.js";
 
 /** BIFF/XLSB are parsed with SheetJS; cached values only, macros are never executed. */
 export async function readLegacy(
   file: string,
   cancelled: () => boolean,
+  /** Как в потоковом чтении XLSX: что делать с ячейками-ошибками и объединёнными ячейками данных (по умолчанию — отказ). */
+  tolerance: Pick<WorkbookHooks, "errorCells" | "mergedCells"> = {},
 ): Promise<ExcelSheet[]> {
   // SheetJS ESM does not auto-load the legacy BIFF codepage tables (unlike its CJS build).
   XLSX.set_cptable(createRequire(import.meta.url)("xlsx/dist/cpexcel.js"));
@@ -79,20 +82,29 @@ export async function readLegacy(
         const cell = sheet[XLSX.utils.encode_cell({ r, c })] as
           XLSX.CellObject | undefined;
         if (cell?.f && cell.v === undefined)
-          problems.set(r, "Формула без сохранённого результата");
-        if (cell?.t === "e")
-          problems.set(r, "Ошибка формулы Excel: " + (cell.w ?? cell.v));
+          problems.set(
+            r,
+            `Формула без сохранённого результата (ячейка ${XLSX.utils.encode_cell({ r, c })}): откройте файл в Excel и сохраните его`,
+          );
+        // В ячейке с ошибкой SheetJS держит числовой код, а текст («#N/A») — в w: показывается текст.
+        const failure = cell?.t === "e" ? String(cell.w ?? "#ERROR") : "";
+        if (failure && tolerance.errorCells !== "keep")
+          problems.set(
+            r,
+            `Ошибка формулы Excel: ${failure} (ячейка ${XLSX.utils.encode_cell({ r, c })})`,
+          );
         row.push(
-          cell?.v instanceof Date
-            ? cell.v.toISOString()
-            : cell?.v === undefined || cell.v === null
-              ? ""
-              : String(cell.v),
+          failure ||
+            (cell?.v instanceof Date
+              ? cell.v.toISOString()
+              : cell?.v === undefined || cell.v === null
+                ? ""
+                : String(cell.v)),
         );
         typed.push(
           cell?.v instanceof Date
             ? nativeDate(cell.v, typeof cell.z === "string" ? cell.z : undefined)
-            : typeof cell?.v === "number" || typeof cell?.v === "boolean"
+            : !failure && (typeof cell?.v === "number" || typeof cell?.v === "boolean")
               ? cell.v
               : row[c],
         );
@@ -104,7 +116,11 @@ export async function readLegacy(
     const result = buildSheet(name, matrix, [], (r) => {
       if (problems.has(r)) throw new Error(problems.get(r));
       while (mergeIndex < merges.length && merges[mergeIndex].e.r < r) mergeIndex++;
-      if (mergeIndex < merges.length && merges[mergeIndex].s.r <= r)
+      if (
+        tolerance.mergedCells !== "ignore" &&
+        mergeIndex < merges.length &&
+        merges[mergeIndex].s.r <= r
+      )
         throw new Error("Объединённые ячейки данных требуют разделения в исходной книге");
     });
     rememberCellValues(result, values);

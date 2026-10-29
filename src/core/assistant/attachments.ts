@@ -132,7 +132,12 @@ export function sheetText(
 }
 
 async function readTable(file: string, name: string): Promise<ChatAttachment> {
-  const { sheets } = await readTableFile(file);
+  // Файл нужен только как текст для модели: ячейка с ошибкой формулы (#N/A) и объединённые ячейки не повод
+  // отказывать во всём файле (правка и перенос по-прежнему отказывают: им важна структура).
+  const { sheets } = await readTableFile(file, {
+    errorCells: "keep",
+    mergedCells: "ignore",
+  });
   const filled = sheets.filter(
     (s) => s.rows.length > 0 || s.headers.some((h) => h.trim()),
   );

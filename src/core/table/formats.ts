@@ -144,7 +144,11 @@ async function readTableFileRaw(
   const stat = await fsp.stat(file);
   const warnings: string[] = [];
   if (format === "xls" || format === "xlsb") {
-    const sheets = await readLegacy(file, options.cancelled ?? (() => false));
+    const sheets = await readLegacy(
+      file,
+      options.cancelled ?? (() => false),
+      options,
+    );
     warnings.push(
       "XLS/XLSB: читаются значения и сохранённые результаты формул. Макросы и оформление не переносятся; результат сохраняется как XLSX/CSV.",
     );
