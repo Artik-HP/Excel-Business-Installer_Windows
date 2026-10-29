@@ -326,4 +326,6 @@ export const sectionCapability: Record<string, Capability> = {
   history: "read",
   assistant: "assistant",
   settings: "admin",
+  // инструкция открыта всем ролям, как и главная: в ней нет данных, только описание программы
+  help: "read",
 };

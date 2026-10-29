@@ -10,6 +10,19 @@ import type {
 import type { Key } from "./i18n";
 import { scaled, mulDiv } from "../core/numbers";
 import { useUI, Field, Modal, errorText } from "./ui";
+
+/** Пояснения к полям карточки товара: только к тем, где новичку неочевидно, зачем поле нужно. */
+const productHints: Partial<Record<string, Key>> = {
+  sku: "gdHintSku",
+  barcode: "gdHintBarcode",
+  cost: "gdHintCost",
+  price: "gdHintPrice",
+  minimum: "gdHintMinimum",
+};
+const productHint = (t: (key: Key) => string, field: string): string | undefined => {
+  const key = productHints[field];
+  return key ? t(key) : undefined;
+};
 import { ProductExtras } from "./Stock";
 
 export function ProductForm({
@@ -77,7 +90,7 @@ export function ProductForm({
         <div className="form-grid">
           {(["sku", "name", "barcode", "category", "brand"] as const).map(
             (k) => (
-              <Field key={k} label={t(k)}>
+              <Field key={k} label={t(k)} hint={productHint(t, k)}>
                 <input
                   name={k}
                   defaultValue={product?.[k] ?? ""}
@@ -97,7 +110,7 @@ export function ProductForm({
             </select>
           </Field>
           {(["cost", "price", "minimum", "tax"] as const).map((k) => (
-            <Field key={k} label={t(k)}>
+            <Field key={k} label={t(k)} hint={productHint(t, k)}>
               <input
                 name={k}
                 inputMode="decimal"

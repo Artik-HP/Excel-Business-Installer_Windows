@@ -2,6 +2,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -53,6 +54,8 @@ export type UIContext = {
   sessionChanged: (info: SessionInfo) => void;
   /** Заблокировать программу: потребуется новый вход. */
   lock: () => void;
+  /** Сообщение, которое сейчас показывает баннер ошибки вверху страницы: страница не повторяет то же самое у себя. */
+  bannerError: string;
 };
 export const Context = createContext<UIContext | null>(null);
 export function useUI() {
@@ -62,19 +65,29 @@ export function useUI() {
 }
 export function Field({
   label,
+  hint,
   children,
 }: {
   label: string;
+  /** Пояснение под полем: зачем оно нужно. Связано с полем через aria-describedby. */
+  hint?: string;
   children: ReactNode;
 }) {
+  const hintId = useId();
   return (
     <label className="field">
       <span>{label}</span>
       {isValidElement(children)
-        ? cloneElement(children as ReactElement<{ "aria-label"?: string }>, {
-            "aria-label": label,
-          })
+        ? cloneElement(
+            children as ReactElement<{ "aria-label"?: string; "aria-describedby"?: string }>,
+            { "aria-label": label, ...(hint ? { "aria-describedby": hintId } : {}) },
+          )
         : children}
+      {hint && (
+        <small className="field-hint" id={hintId}>
+          {hint}
+        </small>
+      )}
     </label>
   );
 }

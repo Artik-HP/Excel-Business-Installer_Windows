@@ -15,6 +15,7 @@ import { auth } from "./auth";
 import { lots } from "./lots";
 import { connections } from "./connections";
 import { smartMove } from "./smart-move";
+import { guide } from "./guide";
 
 // Новые модули добавляют свои словари сюда: по одному файлу на модуль (ru/uk/en).
 export const modulesRu = {
@@ -36,6 +37,7 @@ export const modulesRu = {
   ...lots.ru,
   ...connections.ru,
   ...smartMove.ru,
+  ...guide.ru,
 };
 export const modulesUk = {
   ...formulas.uk,
@@ -56,6 +58,7 @@ export const modulesUk = {
   ...lots.uk,
   ...connections.uk,
   ...smartMove.uk,
+  ...guide.uk,
 };
 export const modulesEn = {
   ...formulas.en,
@@ -76,6 +79,7 @@ export const modulesEn = {
   ...lots.en,
   ...connections.en,
   ...smartMove.en,
+  ...guide.en,
 };
 export { baseEn } from "./base-en";
 import { remediation } from "./remediation";

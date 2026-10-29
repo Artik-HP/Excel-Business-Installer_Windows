@@ -9,6 +9,10 @@
   /* контраст по WCAG AA (axe-core, проход 3): приглушённый текст ≥ 4,5:1 на белом и на фоне (#748087 давал 4,05:1) */
   --muted: #636f76;
   --line: #e7ecee;
+  /* TODO(human): ваша палитра. Сейчас акцент — спокойный зелёный. Замените --accent (кнопки, полосы), --accent-text
+     (акцентный текст) и --soft (мягкая подсветка) на свои цвета; такие же три значения стоят в блоке
+     [data-theme="dark"] ниже по файлу. Правило контраста: --accent-text на --panel и на --soft — не ниже 4,5:1,
+     белый текст на --accent — тоже (это проверяет test/ui/a11y-axe.spec.ts). */
   --accent: #206e62;
   /* акцент как цвет ТЕКСТА; в тёмной теме он светлее акцента-фона, иначе одно из двух не проходит по контрасту */
   --accent-text: #206e62;
@@ -2097,5 +2101,484 @@ fieldset.trade-workspace { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (max-width: 720px) {
   .sm-facts {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Оформление 5.1. Блок стоит последним: он уточняет прежние правила, а не заменяет их.
+   Цели: читаемый размер текста, спокойные плашки, тонкая прокрутка, группы в меню,
+   «Быстрый старт» и «Справка». Контраст остаётся не ниже 4,5:1 (проверяет axe-core).
+   ========================================================================== */
+:root {
+  --radius: 10px;
+  --warn-bg: #fff6df;
+  --warn-text: #7a5518;
+  --warn-line: #ecd9a8;
+  --danger-bg: #fff0f0;
+  --danger-text: #a43535;
+  --danger-line: #f0c6c6;
+  --scroll-thumb: #b4c0c5;
+  --scroll-thumb-hover: #8b9aa1;
+}
+[data-theme="dark"] {
+  --warn-bg: #3b3321;
+  --warn-text: #efda9f;
+  --warn-line: #5a4b28;
+  --danger-bg: #422628;
+  --danger-text: #ffbabc;
+  --danger-line: #6b3b3e;
+  --scroll-thumb: #4d6068;
+  --scroll-thumb-hover: #6f858d;
+}
+
+/* Тонкая прокрутка без стрелок: прежние широкие полосы со стрелками выглядели устаревшими (меню, страница, списки).
+   Свойства scrollbar-width и scrollbar-color здесь нарочно не заданы: при них Chromium игнорирует правила ниже и
+   оставляет маленькие стрелки на концах полосы. */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+  background-clip: content-box;
+}
+
+/* Читаемость: прежние 9–11 px в таблицах, подписях и кнопках строк трудно читать. Таблицы — 12,5 px: при 13 px
+   в узких столбцах («DEMO-002», «Левый берег • ДЕМО») текст начинал переноситься. */
+body {
+  line-height: 1.45;
+}
+table {
+  font-size: 12.5px;
+}
+th {
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+th,
+td {
+  padding: 12px;
+}
+code {
+  font-size: 12px;
+}
+.badge {
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+.toolbar select,
+.toolbar input,
+.toolbar button {
+  font-size: 13px;
+}
+.field {
+  font-size: 12.5px;
+}
+.field input,
+.field select,
+.field textarea {
+  font-size: 14px;
+}
+.field input[type="checkbox"] {
+  width: auto;
+  align-self: flex-start;
+}
+.field-hint {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.footnote {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.eyebrow {
+  font-size: 11px;
+}
+.breadcrumb {
+  font-size: 13px;
+}
+.workspace {
+  font-size: 12px;
+}
+.sidebar-bottom {
+  font-size: 11px;
+}
+
+/* Кнопки: заметное нажатие, действия в строках таблиц — лёгкие (рамка появляется при наведении на строку). */
+button {
+  font-weight: 500;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.05s;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+main button:not(.primary):not(.link-button):hover:not(:disabled) {
+  border-color: var(--accent);
+}
+button.primary {
+  font-weight: 600;
+  box-shadow: 0 1px 2px #0003;
+}
+.row-actions button {
+  font-size: 12px;
+  padding: 6px 11px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent-text);
+}
+tbody tr:hover .row-actions button {
+  border-color: var(--line);
+}
+.row-actions button:hover:not(:disabled) {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+
+/* Плашки: демо, подсказка и ошибка различаются цветом полосы слева, а не залиты тяжёлым фоном. */
+.demo-banner,
+[data-theme="dark"] .demo-banner {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border: 1px solid var(--warn-line);
+  border-left: 4px solid var(--warn-text);
+  border-radius: var(--radius);
+  padding: 9px 14px;
+  font-size: 12.5px;
+  margin-bottom: 14px;
+}
+.notice {
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+.error-banner,
+[data-theme="dark"] .error-banner {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-line);
+  border-left: 4px solid var(--danger-text);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+}
+.error-text {
+  color: var(--danger-text);
+}
+
+/* Заголовок страницы и строка «зачем этот раздел». */
+.page-heading {
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+h1 {
+  font-size: 28px;
+}
+.page-intro {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 760px;
+}
+
+/* Меню: группы с подписями, компактные пункты, полоса слева у открытого раздела. */
+.sidebar {
+  padding: 22px 14px 14px;
+}
+.brand {
+  margin-bottom: 18px;
+}
+.workspace {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+}
+nav {
+  gap: 0;
+  padding-right: 2px;
+}
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-group + .nav-group {
+  margin-top: 12px;
+}
+.nav-label {
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+nav button {
+  padding: 9px 12px;
+  font-size: 13px;
+  gap: 10px;
+}
+nav button.active {
+  box-shadow: inset 3px 0 0 var(--accent-text);
+}
+.nav-dot {
+  display: none;
+}
+
+/* «Быстрый старт» на главной. */
+.quickstart {
+  margin-bottom: 22px;
+}
+.quickstart h2 {
+  margin-bottom: 4px;
+}
+.qs-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.qs-head .footnote {
+  margin: 0;
+}
+.qs-progress {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--soft);
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.qs-steps {
+  list-style: none;
+  margin: 16px 0 14px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+.qs-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  background: var(--panel);
+}
+.qs-step.done {
+  background: var(--soft);
+}
+.qs-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid var(--line);
+  color: var(--muted);
+}
+.qs-step.done .qs-mark {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.qs-hint {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.qs-path {
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--accent-text);
+  background: var(--soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+.qs-step button,
+.qs-done {
+  margin-top: auto;
+}
+.qs-done {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.qs-foot {
+  margin: 0;
+}
+
+/* «Справка»: оглавление слева, текст справа. */
+.help-page {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.help-side {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 32px);
+}
+.help-toc {
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 8px 12px 14px;
+  background: var(--panel);
+}
+.help-toc-title {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.help-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+.help-toc li {
+  counter-increment: toc;
+}
+.help-toc a {
+  display: block;
+  padding: 6px 8px;
+  border-radius: 7px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.help-toc a::before {
+  content: counter(toc) ". ";
+  color: var(--muted);
+}
+.help-toc a:hover {
+  background: var(--soft);
+  color: var(--accent-text);
+}
+.help-body {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px 34px 34px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  min-width: 0;
+}
+.help-body h2 {
+  font-size: 22px;
+  margin: 38px 0 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+.help-body section:first-of-type h2 {
+  margin-top: 8px;
+  border-top: 0;
+}
+.help-body h3 {
+  font-size: 17px;
+  margin: 26px 0 8px;
+  scroll-margin-top: 16px;
+}
+.help-body h4 {
+  font-size: 15px;
+  margin: 18px 0 6px;
+}
+.help-body p {
+  margin: 0 0 12px;
+}
+.help-body ul,
+.help-body ol {
+  margin: 0 0 14px;
+  padding-left: 24px;
+}
+.help-body li {
+  margin: 4px 0;
+}
+.help-body li > ul,
+.help-body li > ol {
+  margin: 6px 0 4px;
+}
+.help-body code {
+  background: var(--soft);
+  color: var(--accent-text);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.help-body a {
+  color: var(--accent-text);
+  text-underline-offset: 2px;
+}
+.help-body hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 26px 0;
+}
+.help-note {
+  border-left: 4px solid var(--accent-text);
+  background: var(--soft);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  margin: 0 0 14px;
+}
+.help-note.warn {
+  border-left-color: var(--warn-text);
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+.help-note.warn code,
+.help-note.warn a {
+  color: inherit;
+  background: transparent;
+}
+.help-table {
+  margin: 0 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.help-table th,
+.help-table td {
+  font-size: 13px;
+  vertical-align: top;
+}
+@media (max-width: 1100px) {
+  .help-page {
+    grid-template-columns: 1fr;
+  }
+  .help-side {
+    position: static;
+    max-height: none;
   }
 }

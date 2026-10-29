@@ -88,7 +88,7 @@ function AttachmentList({
 }
 
 export function AssistantPage() {
-  const { t, act, busy, money, quantity, confirm, navigate, data, session } =
+  const { t, act, busy, money, quantity, confirm, navigate, data, session, bannerError } =
     useUI();
   const [query, setQuery] = useState("");
   const [plan, setPlan] = useState<Plan | null>(null);
@@ -585,7 +585,7 @@ export function AssistantPage() {
           {hasPreview ? " •" : ""}
         </button>
       </div>
-      {error && (
+      {error && error !== bannerError && (
         <p className="error-text as-workspace-notice" role="alert">
           {error}
         </p>

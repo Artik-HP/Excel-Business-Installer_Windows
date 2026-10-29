@@ -33,6 +33,7 @@ import {
   Workflow,
   Plug,
   Lock,
+  BookOpen,
 } from "lucide-react";
 import type {
   Action,
@@ -58,6 +59,8 @@ import { DocumentsPage } from "./Documents";
 import { AutomationPage } from "./Automation";
 import { IntegrationsPage } from "./Integrations";
 import { AssistantPage } from "./Assistant";
+import { HelpPage } from "./Help";
+import { QuickStart } from "./QuickStart";
 import { LoginScreen, UsersPanel, useIdleLock } from "./Auth";
 import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
 import { BulkTransferForm } from "./BulkTransfer";
@@ -91,10 +94,37 @@ const nav = [
   ["documents", FileText],
   ["automation", Workflow],
   ["integrations", Plug],
-  ["history", History],
   ["assistant", Sparkles],
+  ["history", History],
   ["settings", Settings],
+  ["help", BookOpen],
 ] as const;
+/**
+ * Группа меню каждого раздела: подпись группы стоит перед её первым видимым разделом. Порядок первых девяти разделов
+ * не менять: Ctrl+1…Ctrl+9 открывают разделы по номеру.
+ */
+const navGroup: Record<(typeof nav)[number][0], Key> = {
+  home: "gdG_overview",
+  products: "gdG_stock",
+  stock: "gdG_stock",
+  sales: "gdG_stock",
+  stores: "gdG_stock",
+  suppliers: "gdG_stock",
+  purchasing: "gdG_buy",
+  pricelists: "gdG_buy",
+  excel: "gdG_data",
+  xfer: "gdG_data",
+  smartmove: "gdG_data",
+  analytics: "gdG_insight",
+  reports: "gdG_insight",
+  documents: "gdG_insight",
+  automation: "gdG_auto",
+  integrations: "gdG_auto",
+  assistant: "gdG_auto",
+  history: "gdG_system",
+  settings: "gdG_system",
+  help: "gdG_system",
+};
 /**
  * Ctrl+<буква> независимо от раскладки: на русской и украинской раскладке клавиша F выдаёт «а», поэтому при
  * нелатинском символе берётся положение клавиши (event.code), а на латинских раскладках — сам символ.
@@ -359,7 +389,10 @@ export function App() {
       if (event.repeat || event.isComposing) return;
       if (locked || !session.ready || modal || confirmation || event.altKey) return;
       if (shortcut(event, "f")) {
-        const search = document.querySelector<HTMLInputElement>('input[type="search"]');
+        // Страница со своим поиском («Справка») отмечает его data-page-search: Ctrl+F ведёт туда, а не в общее поле.
+        const search =
+          document.querySelector<HTMLInputElement>('input[data-page-search="true"]') ??
+          document.querySelector<HTMLInputElement>('input[type="search"]');
         if (search) { event.preventDefault(); search.focus(); search.select(); }
       }
       // F5 — как Ctrl+R: перечитать данные (меню приложения отключено, поэтому перезагрузки окна по F5 нет)
@@ -462,6 +495,14 @@ export function App() {
       (session.user !== null &&
         can(session.user.role, sectionCapability[key] ?? "admin")),
   );
+  // Видимые разделы по группам меню (у роли без прав на всю группу её подписи нет).
+  const navGroups: { label: Key; items: (typeof nav)[number][] }[] = [];
+  for (const item of visibleNav) {
+    const label = navGroup[item[0]];
+    const last = navGroups.at(-1);
+    if (last && last.label === label) last.items.push(item);
+    else navGroups.push({ label, items: [item] });
+  }
   // Подтверждения и непрочитанные уведомления — то, что требует внимания пользователя.
   const attention = (automation?.pending ?? 0) + (automation?.unread ?? 0);
   const editProduct = (product?: Product) =>
@@ -477,7 +518,12 @@ export function App() {
   let content: ReactNode;
   switch (section) {
     case "home":
-      content = <Dashboard />;
+      content = (
+        <>
+          <QuickStart />
+          <Dashboard />
+        </>
+      );
       break;
     case "analytics":
       content = <AnalyticsPage key={String(data.demo)} />;
@@ -906,6 +952,9 @@ export function App() {
     case "assistant":
       content = <AssistantPage />;
       break;
+    case "help":
+      content = <HelpPage />;
+      break;
     case "settings":
       content = (
         <>
@@ -1111,6 +1160,7 @@ export function App() {
         session,
         sessionChanged: (info) => setSession({ ready: true, ...info }),
         lock,
+        bannerError: error,
       }}
     >
       <div className="app">
@@ -1127,21 +1177,33 @@ export function App() {
             <span>{t(data.demo ? "demo" : "real")}</span>
           </div>
           <nav aria-label={t("select")}>
-            {visibleNav.map(([key, Icon]) => (
-              <button
-                key={key}
-                className={section === key ? "active" : ""}
-                onClick={() => openSection(key)}
+            {navGroups.map((group) => (
+              <div
+                key={group.label}
+                className="nav-group"
+                role="group"
+                aria-labelledby={`nav-group-${group.label}`}
               >
-                <Icon size={19} />
-                <span>{t(key)}</span>
-                {key === "automation" && attention > 0 && (
-                  <span className="nav-badge" aria-hidden="true">
-                    {attention}
-                  </span>
-                )}
-                {section === key && <span className="nav-dot" />}
-              </button>
+                <div className="nav-label" id={`nav-group-${group.label}`}>
+                  {t(group.label)}
+                </div>
+                {group.items.map(([key, Icon]) => (
+                  <button
+                    key={key}
+                    className={section === key ? "active" : ""}
+                    onClick={() => openSection(key)}
+                  >
+                    <Icon size={19} />
+                    <span>{t(key)}</span>
+                    {key === "automation" && attention > 0 && (
+                      <span className="nav-badge" aria-hidden="true">
+                        {attention}
+                      </span>
+                    )}
+                    {section === key && <span className="nav-dot" />}
+                  </button>
+                ))}
+              </div>
             ))}
           </nav>
           <div className="sidebar-bottom">
@@ -1217,6 +1279,7 @@ export function App() {
                   {t("network")} / {data.demo ? t("demo") : t("real")}
                 </p>
                 <h1>{t(section)}</h1>
+                <p className="page-intro">{t(`gdIntro_${section}` as Key)}</p>
               </div>
               <div className="search-box">
                 <Search size={18} />
@@ -1283,7 +1346,9 @@ export function App() {
             {error && (
               <div className="error-banner" role="alert">
                 <span>
-                  {t("error")}: {error}
+                  {/* «Ошибка формулы Excel…» уже начинается с этого слова: приставка «Ошибка:» дублировала бы его */}
+                  {error.toLowerCase().startsWith(t("error").toLowerCase()) ? "" : `${t("error")}: `}
+                  {error}
                 </span>
                 <button onClick={() => setError("")} aria-label={t("close")}>
                   ×

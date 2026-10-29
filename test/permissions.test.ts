@@ -187,7 +187,7 @@ describe("Roles", () => {
       .map(([section]) => section)
       .sort();
     expect(sections).toEqual(
-      ["documents", "history", "home", "products", "sales", "stock", "stores", "suppliers"].sort(),
+      ["documents", "help", "history", "home", "products", "sales", "stock", "stores", "suppliers"].sort(),
     );
   });
 });

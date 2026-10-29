@@ -164,6 +164,7 @@ test("roles: a seller sees only what the role allows and the program itself refu
   await signIn("Олег", "1111");
   await expect(page.locator(".user-chip")).toHaveText("Олег · Продавец");
   const menu = page.locator("nav button");
+  // порядок — как в группах меню; «Справка» открыта любой роли: это только чтение
   await expect(menu).toHaveText([
     "Главная",
     "Товары",
@@ -173,6 +174,7 @@ test("roles: a seller sees only what the role allows and the program itself refu
     "Поставщики",
     "Документы",
     "История операций",
+    "Справка",
   ]);
   // даже если вызвать запрещённое из консоли окна, main откажет
   const store = uuid();
@@ -231,8 +233,9 @@ test("roles: a viewer can read and print but not change anything", async () => {
     "Аналитика",
     "Отчёты",
     "Документы",
-    "История операций",
     "AI-помощник",
+    "История операций",
+    "Справка",
   ]);
   expect(await attempt("kpiCompare", {})).toBe("ok");
   expect(await attempt("assistantPlan", { query: "Остатки меньше пяти" })).toBe("ok");
