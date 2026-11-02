@@ -10,6 +10,7 @@ import { SSF } from "xlsx";
 import { LIMITS } from "./sheet.js";
 import { nativeDate, type NativeCell } from "./cell-values.js";
 import { assertSafeXml } from "./xml.js";
+import { decodeXstring } from "./xstring.js";
 
 type Node = {
   name: string;
@@ -235,7 +236,7 @@ export class StreamingWorkbook {
       if (limit.count <= 0) spill();
       let id = 0;
       for await (const item of this.items("xl/sharedStrings.xml", "si")) {
-        const text = textOf(item);
+        const text = decodeXstring(textOf(item));
         if (text.length > LIMITS.maxCell)
           throw new Error("Слишком длинное значение ячейки");
         if (memory) {
@@ -424,7 +425,8 @@ export class StreamingWorkbook {
             throw new Error("Повреждённый индекс общей строки XLSX");
           text = found;
         } else if (cell.attrs.t === "inlineStr")
-          text = textOf(child(cell, "is") ?? cell);
+          text = decodeXstring(textOf(child(cell, "is") ?? cell));
+        else if (cell.attrs.t === "str") text = decodeXstring(text);
         else if (cell.attrs.t === "e") {
           // Пометка «ошибка» без значения (так пишут некоторые выгрузки) — пустая ячейка: Excel показывает её пустой.
           // Настоящий код ошибки остаётся в тексте ячейки, а лист отклоняется, если не выбран режим «keep».

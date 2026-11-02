@@ -3,6 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
 const { extractFile, listPackage } = createRequire(import.meta.url)("@electron/asar");
+const { getCurrentFuseWire, FuseV1Options } = createRequire(import.meta.url)("@electron/fuses");
 const build = path.resolve(process.argv[2] || "release");
 const destination = process.argv[3];
 // Local builds with --publish never do not emit updater metadata. Keep the
@@ -11,6 +12,9 @@ const localNoUpdate = process.argv.includes("--local-no-update");
 const version = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
 const unpacked = path.join(build, "win-unpacked");
 const archive = path.join(unpacked, "resources", "app.asar");
+const fuseWire = await getCurrentFuseWire(path.join(unpacked, "StoreFlow Business Manager.exe"));
+if (fuseWire[FuseV1Options.EnableNodeCliInspectArguments] !== 48)
+  throw new Error("Normal production package must disable Node CLI inspector");
 const hash = (bytes) =>
   crypto.createHash("sha256").update(bytes).digest("hex").toUpperCase();
 const fail = (message) => {
@@ -74,6 +78,7 @@ const files = names.map((file) => {
   return { file, absolutePath, bytes: bytes.length, sha256: hash(bytes) };
 });
 const result = {
+  nodeCliInspectorDisabled: true,
   activation: { publicKeyConfigured: Boolean(activation.publicKey), privateKeyShipped: false, verificationEdition: false },
   ok: true,
   version,

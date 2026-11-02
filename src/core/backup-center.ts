@@ -86,9 +86,15 @@ export class BackupCenter {
   }
   private policyState() {
     try {
-      return z.object({ policy: backupPolicy, lastAutomatic: z.number().finite().nonnegative().default(0) }).strict().parse(JSON.parse(fs.readFileSync(this.policyFile, "utf8")));
+      const timestamp = z.number().finite().nonnegative();
+      return z.object({ policy: backupPolicy, lastAutomatic: z.union([
+        z.object({ real: timestamp, demo: timestamp }).strict(),
+        // The legacy scalar has no mode. Schedule one fresh copy of each mode
+        // rather than claiming that an unknown mode was backed up successfully.
+        timestamp.transform(() => ({ real: 0, demo: 0 })),
+      ]).default({ real: 0, demo: 0 }) }).strict().parse(JSON.parse(fs.readFileSync(this.policyFile, "utf8")));
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === "ENOENT") return { policy: backupPolicy.parse({}), lastAutomatic: 0 };
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return { policy: backupPolicy.parse({}), lastAutomatic: { real: 0, demo: 0 } };
       throw new Error("Настройки резервных копий повреждены или недоступны; исходный файл сохранён");
     }
   }
@@ -368,9 +374,11 @@ export class BackupCenter {
   /** Called by the existing background tick. Disabled unless explicitly enabled by the owner. */
   async automatic() {
     const state = this.policyState();
-    if (!state.policy.enabled || this.inFlight || this.now() - state.lastAutomatic < state.policy.intervalHours * 3600000) return null;
+    const kind = this.kind;
+    if (!state.policy.enabled || this.inFlight || this.now() - state.lastAutomatic[kind] < state.policy.intervalHours * 3600000) return null;
     const entry = await this.create([], true);
-    this.writeJson(this.policyFile, { policy: state.policy, lastAutomatic: this.now() });
+    const current = this.policyState();
+    this.writeJson(this.policyFile, { policy: current.policy, lastAutomatic: { ...current.lastAutomatic, [kind]: this.now() } });
     await this.prune();
     return entry;
   }

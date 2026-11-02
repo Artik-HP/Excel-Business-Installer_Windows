@@ -5,6 +5,7 @@ import { createHash, generateKeyPairSync, randomUUID } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Licensing, validateLicense } from "../src/core/licensing";
+import { brand } from "../src/shared/brand";
 const enginePath = pathToFileURL(path.resolve("server/license-manager/engine.mjs")).href;
 const serverPath = pathToFileURL(path.resolve("server/license-manager/server.mjs")).href;
 const { LicenseEngine, plans: rawPlans } = await import(enginePath);
@@ -19,7 +20,7 @@ afterEach(async () => { for (const server of servers.splice(0)) { server.closeAl
 function setup() {
   const directory = fs.mkdtempSync(path.join(root, "state-")); let now = Date.UTC(2026, 10, 2, 12);
   const engine = new LicenseEngine({ directory, privateKey: keys.privateKey, now: () => now }); engines.push(engine);
-  const make = (patch: Record<string, unknown> = {}) => engine.create({ owner: "Тестовый клиент", plan: "monthly", ...(patch.plan === "lifetime" ? { maxVersion: "5.4.0" } : {}), ...patch });
+  const make = (patch: Record<string, unknown> = {}) => engine.create({ owner: "Тестовый клиент", plan: "monthly", ...(patch.plan === "lifetime" ? { maxVersion: brand.version } : {}), ...patch });
   const deviceId = randomUUID();
   const access = new Licensing({ files: [path.join(directory, "client.json")], publicKey, serverUrl: "http://127.0.0.1:17843", clock: () => now, monotonic: () => 0, start: true,
     fetch: async (url, init) => { const input = JSON.parse(String(init?.body)); try { const result = String(url).endsWith("/trial") ? engine.trial(input) : String(url).endsWith("/activate") ? engine.activate(input) : engine.check(input, String(url).endsWith("/deactivate")); return Response.json(result); } catch (e) { const error = e as Error & { status?: number }; return Response.json({ error: error.message }, { status: error.status ?? 500 }); } },

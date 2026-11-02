@@ -59,7 +59,7 @@ Remove-Item Env:\STOREFLOW_BUILD_OUT
 | `enableNodeOptionsEnvironmentVariable` | выключен | переменная `NODE_OPTIONS` игнорируется |
 | `onlyLoadAppFromAsar` | включён | код загружается только из `resources/app.asar`, подмена папкой `resources/app` не действует |
 | `enableEmbeddedAsarIntegrityValidation` | включён | при запуске проверяется целостность `app.asar` |
-| `enableNodeCliInspectArguments` | **включён** | оставлено ради UI-тестов Playwright на собранном EXE (`--inspect`); отключать только вместе с переходом тестов на другой способ подключения |
+| `enableNodeCliInspectArguments` | **выключен в обычной сборке** | Playwright использует `--inspect` только в отдельном verification EXE; его создание требует одновременно `STOREFLOW_VERIFICATION_BUILD=1` и verification-конфигурации с отдельными anchors. Штатный verify-package проверяет выключенный fuse обычного EXE |
 | `grantFileProtocolExtraPrivileges` | включён | интерфейс загружается как `file://` и нуждается в этих правах |
 
 Проверить значения в готовом EXE:

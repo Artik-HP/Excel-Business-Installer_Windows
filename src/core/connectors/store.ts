@@ -6,7 +6,7 @@ import { connectorConfigSchema, connectorIds, type ConnectorId, type ConnectorIn
 import type { Cipher } from "../integrations/store.js";
 
 const logSchema = z.object({ at: z.string(), operation: z.string(), ok: z.boolean(), message: z.string().max(500) }).strict();
-const entrySchema = z.object({ enabled: z.boolean(), config: connectorConfigSchema, secret: z.string().max(16000).optional(), lastCheck: logSchema.nullable(), log: z.array(logSchema).max(200) }).strict();
+const entrySchema = z.object({ enabled: z.boolean(), config: connectorConfigSchema, revision: z.string().uuid().optional(), secret: z.string().max(16000).optional(), lastCheck: logSchema.nullable(), log: z.array(logSchema).max(200) }).strict();
 const storeSchema = z.object({ version: z.literal(1), entries: z.record(z.enum(connectorIds), entrySchema.optional()) }).strict();
 type Entry = z.output<typeof entrySchema>;
 
@@ -49,21 +49,22 @@ export class ConnectorStore {
       lastCheck: entry.lastCheck, log: entry.log.slice(-30).reverse() };
   }
   list() { return { encryption: this.encryption, items: connectorIds.map(id => this.get(id)) }; }
+  revision(id: ConnectorId) { return this.entry(id).revision; }
   save(id: ConnectorId, enabled: boolean, config: ConnectorConfig) {
     const entries = this.read(), old = this.entry(id);
-    entries[id] = { ...old, enabled, config: connectorConfigSchema.parse(config), lastCheck: null };
+    entries[id] = { ...old, enabled, config: connectorConfigSchema.parse(config), revision: randomUUID(), lastCheck: null };
     this.write(entries);
   }
   setSecret(id: ConnectorId, value: string) {
     if (!this.encryption) throw new Error("Шифрование Windows недоступно. Токен не сохранён");
     const entries = this.read();
-    entries[id] = { ...this.entry(id), secret: this.cipher.encrypt(value).toString("base64"), lastCheck: null };
+    entries[id] = { ...this.entry(id), secret: this.cipher.encrypt(value).toString("base64"), revision: randomUUID(), lastCheck: null };
     this.write(entries);
   }
   disconnect(id: ConnectorId) {
     const entries = this.read(), entry = this.entry(id);
     delete entry.secret;
-    entries[id] = { ...entry, enabled: false, lastCheck: null };
+    entries[id] = { ...entry, enabled: false, revision: randomUUID(), lastCheck: null };
     this.write(entries);
   }
   record(id: ConnectorId, event: ConnectorLog) {

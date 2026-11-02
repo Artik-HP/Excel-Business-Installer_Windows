@@ -425,7 +425,7 @@ describe("Attachment contracts and paths", () => {
     ]);
     const note = put("note.md", "# Заметка");
     expect(await validateDroppedPath(note, allowed)).toBe(
-      fs.realpathSync(note),
+      await fs.promises.realpath(note),
     );
     await expect(
       validateDroppedPath("\\\\server\\share\\note.md", allowed),

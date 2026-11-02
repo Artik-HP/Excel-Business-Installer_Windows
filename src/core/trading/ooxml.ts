@@ -3,6 +3,7 @@ import { XMLParser } from "fast-xml-parser";
 import path from "node:path";
 import { utils } from "xlsx";
 import type { TradeCell } from "../../shared/trading.js";
+import { encodeXstring } from "../table/xstring.js";
 
 export type CellEdit = {
   sheet: string;
@@ -151,7 +152,7 @@ export async function patchWorkbook(
                     : "<c" +
                       attrs +
                       ' t="inlineStr"><is><t xml:space="preserve">' +
-                      xmlText(v) +
+                      encodeXstring(v) +
                       "</t></is></c>";
           if (existing) contents = contents.replace(pattern, () => cell);
           else {

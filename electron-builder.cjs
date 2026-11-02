@@ -1,6 +1,9 @@
 const { brand } = require("./dist/main/shared/brand.js");
 const { signingOptions } = require("./scripts/signing.cjs");
 const signing = signingOptions();
+const activation = require("./assets/activation-public-key.json");
+const verificationBuild = process.env.STOREFLOW_VERIFICATION_BUILD === "1" &&
+  activation.edition === "verification" && Boolean(activation.verificationRoot);
 module.exports = {
   forceCodeSigning: signing.forceCodeSigning,
   appId: brand.appId,
@@ -36,8 +39,8 @@ module.exports = {
     enableNodeOptionsEnvironmentVariable: false,
     enableEmbeddedAsarIntegrityValidation: true,
     onlyLoadAppFromAsar: true,
-    // Оставлено включённым: Playwright подключается к собранному EXE через --inspect (UI-набор и приёмка).
-    enableNodeCliInspectArguments: true,
+    // Playwright uses --inspect only in the explicitly isolated verification build.
+    enableNodeCliInspectArguments: verificationBuild,
     // Интерфейс загружается как file://, ему нужны эти права.
     grantFileProtocolExtraPrivileges: true,
   },

@@ -419,7 +419,9 @@ export async function readTradeSession(
         `${i}${path.extname(source.name).toLowerCase()}`,
       );
       await fs.writeFile(target, bytes, { flag: "wx", mode: 0o600 });
-      files.push(target);
+      // openTradeFiles also resolves realpath. Keep provenance comparisons in the
+      // same namespace when TEMP uses an 8.3 name or a Windows junction.
+      files.push(await fs.realpath(target));
     }
     if ((await file.stat()).size !== stat.size) throw invalid();
     const session = await openTradeFiles(files);

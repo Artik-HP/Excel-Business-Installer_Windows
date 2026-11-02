@@ -1,0 +1,19 @@
+{
+  "headRevision": "0158ed7ea0bf8fbdf6e97d4ecee4bb354b7fc461",
+  "checks": [],
+  "statuses": [],
+  "annotations": [],
+  "hasMore": false,
+  "job": null,
+  "jobs": [
+    {
+      "id": 125301235292,
+      "head_sha": "0158ed7ea0bf8fbdf6e97d4ecee4bb354b7fc461",
+      "name": "build",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "log": null,
+  "logTruncated": false
+}

@@ -140,8 +140,12 @@ const call = <T>(action: string, input: unknown) =>
  * прокруткой — без сбоев; разбор — audit-evidence/20261019-pass2-remediation/PROGRESS.md).
  */
 async function clickAfterScroll(button: Locator) {
-  await button.scrollIntoViewIfNeeded();
-  await expect(button).toBeInViewport();
+  // The form may replace a node after the last field change. Retry only the
+  // read-only scrolling/readiness phase; never repeat the posting click.
+  await expect(async () => {
+    await button.scrollIntoViewIfNeeded();
+    await expect(button).toBeInViewport();
+  }).toPass({ timeout: 5000, intervals: [100, 250, 500] });
   await page.evaluate(
     () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
   );

@@ -28,6 +28,35 @@ describe("version comparison", () => {
   it("rejects prerelease / arbitrary tags", () => expect(() => newerVersion("latest", "5.4.0")).toThrow());
 });
 describe("GitHub update discovery and integrity", () => {
+  it("reuses a verified asset in the same session and after restart without another download", async () => {
+    const s = setup([json(release()), new Response(bytes)]);
+    await s.updates.check(); const first = await s.updates.download(1);
+    expect((await s.updates.download(1)).id).toBe(first.id);
+    const restarted = new Updates(s.dir, "5.4.0", async () => json(release()));
+    await restarted.check(); const cached = await restarted.download(1);
+    expect(cached.sha256).toBe(first.sha256);
+    expect((await restarted.installer(cached.id)).info.sha256).toBe(digest);
+    expect(fs.readdirSync(s.dir).filter(f => f.endsWith(".exe"))).toHaveLength(1);
+  });
+  it("bounds its cache across versions and preserves unrelated files", async () => {
+    const s = setup([]); fs.writeFileSync(path.join(s.dir, "personal.exe"), "keep");
+    for (let n = 1; n <= 4; n++) {
+      const body = Buffer.from("version " + n), sha = createHash("sha256").update(body).digest("hex");
+      const data = release({ tag_name: `v5.5.${n}`, assets: [{ id: n, name: `StoreFlow-Setup-5.5.${n}.exe`, size: body.length, digest: "sha256:" + sha, browser_download_url: prefix + `download/v5.5.${n}/StoreFlow-Setup-5.5.${n}.exe` }] });
+      const updates = new Updates(s.dir, "5.4.0", async url => String(url).includes("api.github.com") ? json(data) : new Response(body));
+      await updates.check(); await updates.download(n);
+    }
+    expect(fs.readdirSync(s.dir).filter(f => f.startsWith("sf-update-"))).toHaveLength(2);
+    expect(fs.readFileSync(path.join(s.dir, "personal.exe"), "utf8")).toBe("keep");
+  });
+  it("replaces a damaged cache entry only after re-downloading and validating it", async () => {
+    const s = setup([json(release()), new Response(bytes)]); await s.updates.check();
+    const first = await s.updates.download(1), file = (await s.updates.installer(first.id)).file;
+    fs.writeFileSync(file, Buffer.alloc(bytes.length));
+    const restarted = new Updates(s.dir, "5.4.0", async url => String(url).includes("api.github.com") ? json(release()) : new Response(bytes));
+    await restarted.check(); const verified = await restarted.download(1);
+    expect(fs.readFileSync((await restarted.installer(verified.id)).file)).toEqual(bytes);
+  });
   it("returns release notes and verified metadata without network writes", async () => { const s = setup([json(release())]); const result = await s.updates.check(); expect(result?.available).toBe(true); expect(result?.assets[0].sha256).toBe(digest); expect(s.calls[0].init?.redirect).toBe("manual"); expect(s.calls[0].init?.method).toBe("GET"); });
   it("treats absent release as unavailable", async () => expect(await setup([json({}, 404)]).updates.check()).toBeNull());
   it.each([403, 429, 500])("handles API status %s", async status => expect(setup([json({}, status)]).updates.check()).rejects.toThrow());

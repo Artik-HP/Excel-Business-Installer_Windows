@@ -189,7 +189,10 @@ export class Licensing {
     const payload = validateLicense(result.code, this.options.publicKey, issued, this.data.deviceId);
     if (payload.version !== 2 || !Number.isFinite(issued)) throw new Error("Требуется подписанный серверный сертификат.");
     const previous = this.data;
-    this.data = { ...previous, lastSeen: issued, code: result.code, denied: false };
+    // Repair a future local start as well as lastSeen. Never move an earlier
+    // trial start forward; a signed trial may shorten it further, not reset it.
+    const started = Math.min(previous.started, issued, payload.plan === "trial" && payload.expiresAt ? Date.parse(payload.expiresAt) - TRIAL_MS : Infinity);
+    this.data = { ...previous, started, lastSeen: issued, code: result.code, denied: false };
     this.initialWall = issued; this.initialTick = this.monotonic();
     // A signed online response can repair a local clock review. Clock rollback below signed time
     // still leaves access in review until Windows time is corrected.

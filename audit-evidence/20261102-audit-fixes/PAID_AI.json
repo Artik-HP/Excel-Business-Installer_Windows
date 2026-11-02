@@ -1,0 +1,62 @@
+{
+  "startedAt": "2026-11-02T20:19:20.708Z",
+  "provider": "openrouter.ai",
+  "model": "openai/gpt-6.1-sol",
+  "dailyBudgetUsd": 0.25,
+  "maxCompletionTokensPerRequest": 768,
+  "plannedPaidTurns": 2,
+  "profile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\audit-paid-541-68234fec",
+  "fixture": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\example\\paid-ai-541-68234fec.csv",
+  "syntheticDataOnly": true,
+  "plaintextKeyWritten": false,
+  "tests": [
+    {
+      "name": "paid chat through renderer → main → OpenRouter → validated conversation",
+      "ok": true,
+      "answer": "5",
+      "elapsedMs": 2661,
+      "usage": {
+        "promptTokens": 1661,
+        "completionTokens": 16,
+        "totalTokens": 1677
+      },
+      "planCreated": false,
+      "editCreated": false
+    },
+    {
+      "name": "paid synthetic CSV attachment through the real file reader",
+      "ok": true,
+      "answer": "12",
+      "elapsedMs": 2231,
+      "usage": {
+        "promptTokens": 3239,
+        "completionTokens": 16,
+        "totalTokens": 3255
+      },
+      "planCreated": false,
+      "editCreated": false
+    }
+  ],
+  "ok": true,
+  "configuredModel": "openai/gpt-6.1-sol",
+  "configuredModelAvailableWithPricing": true,
+  "providerPricing": {
+    "model": "openai/gpt-6.1-sol",
+    "promptUsdPerToken": 0.000002,
+    "completionUsdPerToken": 0.00001
+  },
+  "usage": {
+    "day": "2026-11-02",
+    "requests": 2,
+    "promptTokens": 4900,
+    "completionTokens": 32,
+    "costUsd": 0.012566999999999998,
+    "unknownCostRequests": 0,
+    "reservedUsd": 0
+  },
+  "sourceFixtureUnchanged": true,
+  "encryptedCredentialCopyRemoved": true,
+  "encryptedCryptoContextRemoved": true,
+  "sourceConfigurationUnchanged": true,
+  "finishedAt": "2026-11-02T20:19:28.275Z"
+}

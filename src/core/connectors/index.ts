@@ -40,6 +40,9 @@ export class ConnectorHub {
   }
   async run(input: ConnectorRun): Promise<ConnectorResult> {
     const { id, operation } = input;
+    const revision = this.store.revision(id);
+    const changed = () => this.store.revision(id) !== revision;
+    const stale = () => ({ ok: false, message: "Настройки подключения изменились во время запроса. Повторите проверку с текущими настройками" });
     try {
       if (!(connectorOperations[id] as readonly string[]).includes(operation)) throw new Error("Операция не поддерживается выбранным адаптером");
       if (connectorMutationOperations.has(operation) && !input.confirmed) throw new Error("Для этого действия необходимо отдельное подтверждение пользователя");
@@ -61,10 +64,12 @@ export class ConnectorHub {
         case "neon": data = await this.neon(info.config, input, request); break;
         case "docker": data = await this.localDocker(info.config, operation); break;
       }
+      if (changed()) return stale();
       const message = operation === "test" ? "Соединение проверено. Доступ подтверждён текущим ответом сервиса" : connectorMutationOperations.has(operation) ? "Операция выполнена сервисом" : "Данные получены; показано до 100 записей, для полной истории используйте сервис";
       this.store.record(id, { at: new Date(this.now()).toISOString(), operation, ok: true, message });
       return { ok: true, message, data: redactConnectorData(data, secret) };
     } catch (error) {
+      if (changed()) return stale();
       // Our adapters never include server response text or fetch/exec error details.
       const message = error instanceof SyntaxError ? "Ответ сервиса не распознан" : error instanceof Error ? error.message.slice(0, 500) : "Не удалось выполнить запрос";
       this.store.record(id, { at: new Date(this.now()).toISOString(), operation, ok: false, message });
@@ -156,7 +161,12 @@ export class ConnectorHub {
   private async neon(c: ConnectorConfig, p: ConnectorRun, request: (url: string, body?: unknown) => Promise<unknown>) {
     if (!c.baseUrl) throw new Error("Укажите HTTPS адрес вашего Neon backend (не DATABASE_URL)");
     const root = c.baseUrl.replace(/\/+$/, "");
-    if (p.operation === "test") return request(`${root}/health`);
+    if (p.operation === "test") {
+      const health = record(await request(`${root}/health`));
+      if (health.ok !== true || health.service !== "storeflow-neon-bridge" || health.schema !== 1)
+        throw new Error("Neon backend не подтвердил работоспособность и поддерживаемую схему StoreFlow");
+      return select(health, ["ok", "service", "schema"]);
+    }
     if (p.operation === "snapshots") return request(`${root}/snapshots`);
     const id = segment(p.payload.snapshotId ?? c.resourceId, "ID снимка");
     if (p.operation === "export") return request(`${root}/snapshots/${id}`);

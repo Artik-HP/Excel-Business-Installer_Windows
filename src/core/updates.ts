@@ -6,6 +6,7 @@ import type { UpdateDownload, UpdateRelease } from "../shared/updates.js";
 import type { FetchLike } from "./integrations/http.js";
 
 const MAX_INSTALLER = 700 * 1024 * 1024;
+const OWN_CACHE = /^(?:sf-update-[a-f0-9]{64}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})\.exe$/;
 const versionSchema = z.string().regex(/^\d+\.\d+\.\d+$/);
 const assetSchema = z.object({ id: z.number().int().positive().safe(), name: z.string().max(180),
   size: z.number().int().positive().max(MAX_INSTALLER), browser_download_url: z.string().max(2000),
@@ -33,6 +34,28 @@ export class Updates {
   private release: (UpdateRelease & { urls: Map<number, string> }) | null = null;
   private downloads = new Map<string, UpdateDownload & { file: string }>();
   private downloading = false;
+  private async fileHash(file: string) {
+    const hash = createHash("sha256");
+    for await (const chunk of fs.createReadStream(file)) hash.update(chunk);
+    return hash.digest("hex");
+  }
+  /** Only this service's names, regular files and direct children are eligible.
+   * Reserve one slot and the incoming bytes before writing; two installers max. */
+  private pruneCache(reserve: number, keep?: string) {
+    const files = fs.readdirSync(this.directory).filter(name => OWN_CACHE.test(name)).map(name => {
+      const file = path.join(this.directory, name), stat = fs.lstatSync(file);
+      return { file, stat };
+    }).filter(v => v.stat.isFile() && !v.stat.isSymbolicLink()).sort((a, b) =>
+      a.file === keep ? -1 : b.file === keep ? 1 : b.stat.mtimeMs - a.stat.mtimeMs || a.file.localeCompare(b.file));
+    let count = reserve ? 1 : 0, size = reserve;
+    for (const item of files) {
+      if (item.file === keep || (count < 2 && size + item.stat.size <= 2 * MAX_INSTALLER)) {
+        count++; size += item.stat.size; continue;
+      }
+      fs.unlinkSync(item.file);
+      for (const [id, value] of this.downloads) if (value.file === item.file) this.downloads.delete(id);
+    }
+  }
   constructor(private directory: string, private current: string, private fetchImpl: FetchLike,
     private signature: SignatureCheck = async () => ({ signature: "unavailable", publisher: null }),
     private repository = "Artik-HP/Excel-Business-Installer_Windows") {
@@ -71,10 +94,27 @@ export class Updates {
     if (!asset || !release?.available || !asset.sha256) throw new Error("Сначала проверьте релиз: требуется новый установщик с SHA-256 от GitHub");
     this.downloading = true;
     const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 180000);
-    const downloadId = randomUUID(); let file: string | undefined;
+    const cached = path.join(this.directory, `sf-update-${asset.sha256}.exe`);
+    const downloadId = [...this.downloads.values()].find(v => v.file === cached)?.id ?? randomUUID();
+    let file: string | undefined;
     try {
       fs.mkdirSync(this.directory, { recursive: true });
       if (fs.lstatSync(this.directory).isSymbolicLink()) throw new Error("Каталог обновлений не должен быть ссылкой");
+      if (fs.existsSync(cached)) {
+        const stat = fs.lstatSync(cached);
+        if (!stat.isFile() || stat.isSymbolicLink()) throw new Error("Файл кэша обновлений не должен быть ссылкой");
+        if (stat.size === asset.bytes && await this.fileHash(cached) === asset.sha256) {
+          const signature = await this.signature(cached);
+          const result: UpdateDownload = { id: downloadId, name: asset.name, bytes: stat.size, sha256: asset.sha256, ...signature };
+          fs.utimesSync(cached, new Date(), new Date());
+          this.pruneCache(0, cached);
+          this.downloads.set(downloadId, { ...result, file: cached }); return result;
+        }
+        fs.unlinkSync(cached);
+      }
+      this.pruneCache(asset.bytes);
+      const space = fs.statfsSync(this.directory);
+      if (space.bavail * space.bsize < asset.bytes + 16 * 1024 * 1024) throw new Error("Недостаточно места для установщика обновления");
       file = path.join(this.directory, `${downloadId}.exe`);
       let url = release.urls.get(id)!; let response: Response | undefined;
       for (let hop = 0; hop <= 5; hop++) {
@@ -98,7 +138,8 @@ export class Updates {
       if (size !== asset.bytes || sha256 !== asset.sha256) throw new Error("SHA-256 или размер установщика не совпадает: файл удалён");
       const signature = await this.signature(file);
       const result: UpdateDownload = { id: downloadId, name: asset.name, bytes: size, sha256, ...signature };
-      this.downloads.set(downloadId, { ...result, file }); file = undefined; return result;
+      fs.renameSync(file, cached);
+      this.downloads.set(downloadId, { ...result, file: cached }); file = undefined; return result;
     } finally { clearTimeout(timer); this.downloading = false; if (file) fs.rmSync(file, { force: true }); }
   }
   /** Re-check immediately before launching; an invalid signature always blocks execution. */

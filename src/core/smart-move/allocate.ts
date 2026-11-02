@@ -130,12 +130,11 @@ export function sequentialUnits(
 }
 
 const metricValue = (c: Cand, m: Metric) => c.values.get(metricKey(m)) ?? null;
-/** Вес пропорционального деления: отрицательное и неизвестное — 0; дробь масштабируется до целого. */
+/** Исходный вес: отрицательное и неизвестное — 0. Масштаб общий для всех получателей. */
 export function weightOf(c: Cand, m: Metric): number {
   const v = metricValue(c, m);
   if (v === null || !Number.isFinite(v) || v <= 0) return 0;
-  const scaled = Number.isInteger(v) ? v : Math.round(v * 1000);
-  return Math.min(scaled, 1_000_000_000_000);
+  return v;
 }
 
 /** Порядок получателей по базовой стратегии: его же используют отбор «первые N» и объяснения. */
@@ -171,17 +170,23 @@ export function runLeaf(
       units: weightedUnits(total, ordered.map((c) => c.cap), ordered.map(() => 1), minUnits),
       kind: "spread",
     };
-  if (leaf.kind === "proportional")
+  if (leaf.kind === "proportional") {
+    const weights = ordered.map((c) => weightOf(c, leaf.metric));
+    const largest = weights.reduce((max, v) => Math.max(max, v), 0);
+    // A common normalization preserves integer/fractional ratios and avoids
+    // per-recipient clipping of large metrics. allocate uses integer BigInt math.
+    const scaled = weights.map(v => largest ? Math.round((v / largest) * 1e12) : 0);
     return {
       ordered,
       units: weightedUnits(
         total,
         ordered.map((c) => c.cap),
-        ordered.map((c) => weightOf(c, leaf.metric)),
+        scaled,
         minUnits,
       ),
       kind: "proportional",
     };
+  }
   const mode: Fill =
     leaf.fill === "sequential" ? "sequential" : leaf.fill === "spread" ? "spread" : finite ? "sequential" : "spread";
   const caps = ordered.map((c) => c.cap);

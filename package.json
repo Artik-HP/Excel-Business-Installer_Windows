@@ -1,6 +1,6 @@
 {
   "name": "storeflow-desktop",
-  "version": "5.4.0",
+  "version": "5.4.1",
   "private": true,
   "type": "module",
   "description": "Локальный складской и торговый учёт StoreFlow",
@@ -21,6 +21,7 @@
     "test:load": "tsx scripts/load.ts",
     "bench:transfer": "tsx scripts/bench-transfer.ts",
     "bench:smart": "tsx scripts/bench-smart-move.ts",
+    "bench:xlsx": "tsx scripts/bench-xlsx.ts",
     "build:win": "npm run typecheck && npm run lint && npm test && npm run build && npm run licenses && electron-builder --config electron-builder.cjs --win nsis portable --x64",
     "licenses": "node scripts/licenses.mjs",
     "start": "electron .",

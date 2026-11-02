@@ -37,15 +37,10 @@ it("reads shared strings from memory, from disk and across the switch with ident
     expect(other.sheets[0].rows).toEqual(memory.sheets[0].rows);
 });
 
-it("the in-memory path is faster than the disk index", async () => {
+it("reads the larger shared-string fixture identically from memory and disk", async () => {
   const file = await book(20000);
-  const time = async (options: object) => {
-    const started = Date.now();
-    await readTableFile(file, options);
-    return Date.now() - started;
-  };
-  await time({}); // прогрев
-  const fast = await time({});
-  const slow = await time({ memoryStrings: { count: 0, chars: 0 } });
-  expect(fast).toBeLessThan(slow);
+  const memory = await readTableFile(file);
+  const disk = await readTableFile(file, { memoryStrings: { count: 0, chars: 0 } });
+  expect(memory.sheets[0].rows).toHaveLength(20000);
+  expect(disk.sheets[0].rows).toEqual(memory.sheets[0].rows);
 });
