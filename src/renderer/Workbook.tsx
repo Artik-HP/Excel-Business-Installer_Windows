@@ -1,3 +1,6 @@
+import { HelpSelect } from "./HoverHelp";
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput, GuidedTextarea } from "./guidance";
 import { useEffect, useState, useRef } from "react";
 import type { Preview } from "../shared/contracts";
 import { useUI, Field, Modal, errorText } from "./ui";
@@ -95,16 +98,16 @@ export function Workbook({
         <>
           <h2>{t("wbSheets")}</h2>
           <div className="toolbar">
-            <select aria-label={t("sheet")} value={sheet} onChange={e => { change(preview, e.target.value); setOffset(0); }}>
+            <select data-help-id="Workbook.001" aria-label={t("sheet")} value={sheet} onChange={e => { change(preview, e.target.value); setOffset(0); }}>
               {preview.sheets.map(s => <option key={s.name}>{s.name}</option>)}
             </select>
-            <input aria-label={t("wbSheetName")} value={sheetName} maxLength={31} onChange={e => setSheetName(e.target.value)} />
-            <button disabled={busy || !sheetName.trim()} onClick={() => manageSheet("rename")}>{t("wbRename")}</button>
-            <button disabled={busy || !sheetName.trim()} onClick={() => manageSheet("duplicate")}>{t("wbDuplicate")}</button>
-            <button disabled={busy || sheetIndex <= 0} onClick={() => manageSheet("move", sheetIndex - 1)}>{t("wbUp")}</button>
-            <button disabled={busy || sheetIndex >= preview.sheets.length - 1} onClick={() => manageSheet("move", sheetIndex + 1)}>{t("wbDown")}</button>
+            <GuidedInput data-help-id="Workbook.002" aria-label={t("wbSheetName")} value={sheetName} maxLength={31} onChange={e => setSheetName(e.target.value)} />
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!sheetName.trim()) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : ""} data-help-id="Workbook.003" disabled={busy || !sheetName.trim()} onClick={() => manageSheet("rename")}>{t("wbRename")}</HelpButton>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!sheetName.trim()) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : ""} data-help-id="Workbook.004" disabled={busy || !sheetName.trim()} onClick={() => manageSheet("duplicate")}>{t("wbDuplicate")}</HelpButton>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (sheetIndex <= 0) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="Workbook.005" disabled={busy || sheetIndex <= 0} onClick={() => manageSheet("move", sheetIndex - 1)}>{t("wbUp")}</HelpButton>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (sheetIndex >= preview.sheets.length - 1) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="Workbook.006" disabled={busy || sheetIndex >= preview.sheets.length - 1} onClick={() => manageSheet("move", sheetIndex + 1)}>{t("wbDown")}</HelpButton>
           </div>
-          <button disabled={busy} onClick={() => run(() => act("excelExportBook", { token: preview.token }))}>{t("wbExport")}</button>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Workbook.007" disabled={busy} onClick={() => run(() => act("excelExportBook", { token: preview.token }))}>{t("wbExport")}</HelpButton>
           <p className="footnote">{t("wbExportHint")}</p>
           <div className="table-wrap workbook">
             <table>
@@ -122,7 +125,7 @@ export function Workbook({
                     <td>{grid.rowNumbers[i]}</td>
                     {row.map((value, j) => (
                       <td key={j}>
-                        <input
+                        <GuidedInput data-help-id="Workbook.008"
                           aria-label={`${grid.rowNumbers[i]} · ${grid.headers[j]}`}
                           defaultValue={value}
                           key={value}
@@ -154,21 +157,21 @@ export function Workbook({
             <span>
               {grid.count} {t("rows")}
             </span>
-            <button
+            <HelpButton data-help-disabled-reason={(!offset) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="Workbook.009"
               disabled={!offset}
               onClick={() => setOffset((v) => Math.max(0, v - 20))}
             >
               {t("previous")}
-            </button>
-            <button
+            </HelpButton>
+            <HelpButton data-help-disabled-reason={(offset + 20 >= grid.count) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="Workbook.010"
               disabled={offset + 20 >= grid.count}
               onClick={() => setOffset((v) => v + 20)}
             >
               {t("next")}
-            </button>
+            </HelpButton>
           </div>
           <div className="toolbar">
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Workbook.011"
               disabled={busy}
               onClick={() =>
                 run(async () => {
@@ -186,14 +189,14 @@ export function Workbook({
               }
             >
               {t("addRow")}
-            </button>
-            <input
+            </HelpButton>
+            <GuidedInput data-help-id="Workbook.012"
               aria-label={t("addColumn")}
               value={column}
               onChange={(e) => setColumn(e.target.value)}
               placeholder={t("addColumn")}
             />
-            <button
+            <HelpButton data-help-disabled-reason={(!column) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Workbook.013"
               disabled={!column || busy}
               onClick={() =>
                 run(async () => {
@@ -211,37 +214,37 @@ export function Workbook({
               }
             >
               {t("addColumn")}
-            </button>
+            </HelpButton>
           </div>
           <h2>{t("wbRange")}</h2>
           <p className="footnote">{t("wbRangeHint")}</p>
           <div className="form-grid">
-            <Field label={t("wbStartRow")}><input type="number" min={1} max={grid.count} value={rangeRow} onChange={e => setRangeRow(Number(e.target.value))} /></Field>
-            <Field label={t("wbStartColumn")}><select value={rangeColumn} onChange={e => setRangeColumn(Number(e.target.value))}>{grid.headers.map((h, i) => <option key={h} value={i}>{h}</option>)}</select></Field>
-            <Field label={t("wbPaste")}><textarea value={rangeText} onChange={e => setRangeText(e.target.value)} /></Field>
+            <Field label={t("wbStartRow")}><GuidedInput data-help-id="Workbook.014" type="number" min={1} max={grid.count} value={rangeRow} onChange={e => setRangeRow(Number(e.target.value))} /></Field>
+            <Field label={t("wbStartColumn")}><select data-help-id="Workbook.015" value={rangeColumn} onChange={e => setRangeColumn(Number(e.target.value))}>{grid.headers.map((h, i) => <option key={h} value={i}>{h}</option>)}</select></Field>
+            <Field label={t("wbPaste")}><GuidedTextarea data-help-id="Workbook.016" value={rangeText} onChange={e => setRangeText(e.target.value)} /></Field>
           </div>
-          <button disabled={busy || !rangeText || !Number.isInteger(rangeRow) || rangeRow < 1} onClick={() => run(async () => {
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!rangeText) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : (!Number.isInteger(rangeRow)) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (rangeRow < 1) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Workbook.017" disabled={busy || !rangeText || !Number.isInteger(rangeRow) || rangeRow < 1} onClick={() => run(async () => {
             const values = rangeText.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n").map(r => r.split("\t"));
             change(await act<Preview>("excelEditRange", { token: preview.token, sheet, row: rangeRow - 1, column: rangeColumn, values }));
             setRangeText(""); await load();
-          })}>{t("wbApply")}</button>
+          })}>{t("wbApply")}</HelpButton>
           <h2>{t("export")}</h2>
           <div className="form-grid">
             <Field label={t("search")}>
-              <input
+              <GuidedInput data-help-id="Workbook.018"
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
               />
             </Field>
             <Field label={t("deduplicate")}>
-              <input
+              <GuidedInput data-help-id="Workbook.019"
                 type="checkbox"
                 checked={dedup}
                 onChange={(e) => setDedup(e.target.checked)}
               />
             </Field>
             <Field label={t("price")}>
-              <select
+              <select data-help-id="Workbook.020"
                 value={priceColumn}
                 onChange={(e) => setPriceColumn(e.target.value)}
               >
@@ -252,14 +255,14 @@ export function Workbook({
               </select>
             </Field>
             <Field label={t("pricePercent")}>
-              <input
+              <GuidedInput data-help-id="Workbook.021"
                 value={percent}
                 onChange={(e) => setPercent(e.target.value)}
               />
             </Field>
           </div>
           <p className="footnote">{t("newCopy")}</p>
-          <button
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Workbook.022"
             className="primary"
             disabled={busy}
             onClick={() =>
@@ -276,41 +279,41 @@ export function Workbook({
             }
           >
             {t("export")}
-          </button>
+          </HelpButton>
           <h2 className="workbook-subtitle">{t("combineTables")}</h2>
           <Field label={t("compareKey")}>
-            <select disabled={busy} value={key} onChange={(e) => { setKey(e.target.value); setComparison(null); }}>
+            <HelpSelect data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Workbook.023" disabled={busy} value={key} onChange={(e) => { setKey(e.target.value); setComparison(null); }}>
               <option value="">—</option>
               {grid.headers.map((h) => (
                 <option key={h}>{h}</option>
               ))}
-            </select>
+            </HelpSelect>
           </Field>
           <p className="footnote">{t("combineHint")}</p>
           <Field label={t("compareExtraKeys")}>
-            <select multiple disabled={busy} value={extraKeys} onChange={(e) => {
+            <HelpSelect data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Workbook.024" multiple disabled={busy} value={extraKeys} onChange={(e) => {
               setExtraKeys(Array.from(e.target.selectedOptions, (o) => o.value)); setComparison(null);
             }}>
               {grid.headers.filter((h) => h !== key).map((h) => <option key={h}>{h}</option>)}
-            </select>
+            </HelpSelect>
           </Field>
           {secondSheets.length > 0 && <Field label={t("compareSecondSheet")}>
-            <select disabled={busy} value={secondSheet} onChange={(e) => { setSecondSheet(e.target.value); setComparison(null); }}>
+            <HelpSelect data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Workbook.025" disabled={busy} value={secondSheet} onChange={(e) => { setSecondSheet(e.target.value); setComparison(null); }}>
               {secondSheets.map((s) => <option key={s}>{s}</option>)}
-            </select>
+            </HelpSelect>
           </Field>}
-          {rightHeaders.length > 0 && <details><summary>{t("compareMapColumns")}</summary>
-            <Field label={t("compareLeftColumn")}><select value={mappingColumn} disabled={busy} onChange={(e) => setMappingColumn(e.target.value)}>
+          {rightHeaders.length > 0 && <details><summary data-help-id="Workbook.026">{t("compareMapColumns")}</summary>
+            <Field label={t("compareLeftColumn")}><HelpSelect data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Workbook.027" value={mappingColumn} disabled={busy} onChange={(e) => setMappingColumn(e.target.value)}>
               <option value="">—</option>{grid.headers.map((h) => <option key={h}>{h}</option>)}
-            </select></Field>
-            <Field label={t("compareRightColumn")}><select value={mappingTarget} disabled={busy} onChange={(e) => setMappingTarget(e.target.value)}>
+            </HelpSelect></Field>
+            <Field label={t("compareRightColumn")}><HelpSelect data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Workbook.028" value={mappingTarget} disabled={busy} onChange={(e) => setMappingTarget(e.target.value)}>
               <option value="">—</option>{rightHeaders.map((h) => <option key={h}>{h}</option>)}
-            </select></Field>
-            <button disabled={busy || !mappingColumn || !mappingTarget} onClick={() => { setColumnMapping({ ...columnMapping, [mappingColumn]: mappingTarget }); setComparison(null); }}>{t("compareMapAdd")}</button>
-            <ul>{Object.entries(columnMapping).map(([from, to]) => <li key={from}>{from} → {to} <button aria-label={`${t("compareMapRemove")}: ${from}`} disabled={busy} onClick={() => { setColumnMapping(Object.fromEntries(Object.entries(columnMapping).filter(([key]) => key !== from))); setComparison(null); }}>×</button></li>)}</ul>
+            </HelpSelect></Field>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!mappingColumn) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : (!mappingTarget) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : ""} data-help-id="Workbook.029" disabled={busy || !mappingColumn || !mappingTarget} onClick={() => { setColumnMapping({ ...columnMapping, [mappingColumn]: mappingTarget }); setComparison(null); }}>{t("compareMapAdd")}</HelpButton>
+            <ul>{Object.entries(columnMapping).map(([from, to]) => <li key={from}>{from} → {to} <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Workbook.030" aria-label={`${t("compareMapRemove")}: ${from}`} disabled={busy} onClick={() => { setColumnMapping(Object.fromEntries(Object.entries(columnMapping).filter(([key]) => key !== from))); setComparison(null); }}>×</HelpButton></li>)}</ul>
           </details>}
           <div className="toolbar">
-            <button
+            <HelpButton data-help-disabled-reason={(!key) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Workbook.031"
               disabled={!key || busy}
               onClick={() =>
                 run(async () => {
@@ -334,8 +337,8 @@ export function Workbook({
               }
             >
               {t("compareTables")}
-            </button>
-            <button
+            </HelpButton>
+            <HelpButton data-help-disabled-reason={(!key) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Workbook.032"
               disabled={!key || busy}
               onClick={() =>
                 run(() =>
@@ -349,23 +352,23 @@ export function Workbook({
               }
             >
               {t("mergeTables")}
-            </button>
+            </HelpButton>
           </div>
-          {secondToken && <button disabled={busy} onClick={() => { setSecondToken(undefined); setSecondSheet(undefined); setSecondSheets([]); setComparison(null); setRightHeaders([]); setColumnMapping({}); }}>
+          {secondToken && <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Workbook.033" disabled={busy} onClick={() => { setSecondToken(undefined); setSecondSheet(undefined); setSecondSheets([]); setComparison(null); setRightHeaders([]); setColumnMapping({}); }}>
             {t("compareOtherFile")}
-          </button>}
+          </HelpButton>}
           {comparison && <section data-testid="comparison-preview">
             <h3>{t("comparePreview")} ({comparison.rows.length})</h3>
-            <Field label={t("search")}><input value={comparisonFilter} onChange={(e) => setComparisonFilter(e.target.value)} /></Field>
+            <Field label={t("search")}><GuidedInput data-help-id="Workbook.034" value={comparisonFilter} onChange={(e) => setComparisonFilter(e.target.value)} /></Field>
             <div className="table-wrap"><table>
               <thead><tr>{comparison.headers.map((h) => <th key={h}>{h}</th>)}</tr></thead>
               <tbody>{comparison.rows.filter((r) => r.join(" ").toLocaleLowerCase().includes(comparisonFilter.toLocaleLowerCase())).slice(0, 100).map((row, i) =>
                 <tr key={i}>{row.map((value, j) => <td key={j}>{value}</td>)}</tr>)}</tbody>
             </table></div>
             <p className="footnote">{t("comparePreviewLimit")}</p>
-            <button disabled={busy || comparison.rows.length > 50000} onClick={() => run(() => act("excelSave", { headers: comparison.headers, rows: comparison.rows }))}>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (comparison.rows.length > 50000) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="Workbook.035" disabled={busy || comparison.rows.length > 50000} onClick={() => run(() => act("excelSave", { headers: comparison.headers, rows: comparison.rows }))}>
               {t("export")}
-            </button>
+            </HelpButton>
           </section>}
         </>
       )}

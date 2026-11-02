@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-11-02T13:22:45.476Z",
+  "reference": "local-work/stages/20261101-hover-trial/guard-after.json",
+  "checked": 22,
+  "unchanged": true,
+  "differences": [],
+  "note": "Byte comparison against the final guard of the immediately preceding hover/trial stage; no databases opened"
+}

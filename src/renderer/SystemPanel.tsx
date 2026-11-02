@@ -1,7 +1,9 @@
+import { HelpButton } from "./HoverHelp";
 import { useEffect, useState } from "react";
 import type { DbInfo, IntegrityReport } from "../shared/system";
 import { useUI, Modal, errorText } from "./ui";
 import { BackgroundPanel } from "./Background";
+import { UpdatesPanel } from "./UpdatesPanel";
 
 // Версия схемы, сведения о миграциях и проверка целостности базы (read-only).
 export function SystemPanel() {
@@ -26,6 +28,7 @@ export function SystemPanel() {
   return (
     <>
       <BackgroundPanel />
+      <UpdatesPanel />
       <section className="panel" aria-label={t("systemPanel")}>
         <h2>{t("systemPanel")}</h2>
         {error && <p className="error-text">{error}</p>}
@@ -37,7 +40,7 @@ export function SystemPanel() {
           </p>
         )}
         <div className="toolbar">
-          <button
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="SystemPanel.001"
             disabled={busy}
             onClick={() => {
               void act<IntegrityReport>("integrityCheck")
@@ -46,7 +49,7 @@ export function SystemPanel() {
             }}
           >
             {t("integrityCheck")}
-          </button>
+          </HelpButton>
         </div>
         {report && (
           <Modal title={t("integrityCheck")} close={() => setReport(null)}>
@@ -66,7 +69,7 @@ export function SystemPanel() {
             </p>
             {info && (
               <details>
-                <summary>{t("tablesTitle")}</summary>
+                <summary data-help-id="SystemPanel.002">{t("tablesTitle")}</summary>
                 <ul>
                   {info.tables.map((tb) => (
                     <li key={tb.name}>
@@ -77,7 +80,7 @@ export function SystemPanel() {
               </details>
             )}
             <div className="modal-actions">
-              <button className="primary" onClick={() => setReport(null)}>
+              <button data-help-id="SystemPanel.003" className="primary" onClick={() => setReport(null)}>
                 {t("close")}
               </button>
             </div>

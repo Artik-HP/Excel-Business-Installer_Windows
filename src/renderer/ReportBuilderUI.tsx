@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useState } from "react";
 import {
   reportCharts,
@@ -170,7 +172,7 @@ export function ReportBuilderPage() {
       )}
       <div className="form-grid">
         <Field label={t("rbDataset")}>
-          <select
+          <select data-help-id="ReportBuilderUI.001"
             value={dataset}
             onChange={(e) => chooseDataset(e.target.value as ReportDataset)}
           >
@@ -182,7 +184,7 @@ export function ReportBuilderPage() {
           </select>
         </Field>
         <Field label={t("rbChart")}>
-          <select
+          <select data-help-id="ReportBuilderUI.002"
             value={chart}
             onChange={(e) => setChart(e.target.value as typeof chart)}
           >
@@ -200,7 +202,7 @@ export function ReportBuilderPage() {
             <legend>{t("rbGroupBy")}</legend>
             {spec.dimensions.map((d) => (
               <label key={d.key} className="inline-check">
-                <input
+                <GuidedInput data-help-id="ReportBuilderUI.003"
                   type="checkbox"
                   checked={groupBy.includes(d.key)}
                   onChange={() => setGroupBy((g) => toggle(g, d.key, 3))}
@@ -213,7 +215,7 @@ export function ReportBuilderPage() {
             <legend>{t("rbMeasures")}</legend>
             {spec.measures.map((m) => (
               <label key={m.key} className="inline-check">
-                <input
+                <GuidedInput data-help-id="ReportBuilderUI.004"
                   type="checkbox"
                   checked={measures.includes(m.key)}
                   onChange={() => setMeasures((x) => toggle(x, m.key, 6))}
@@ -226,8 +228,8 @@ export function ReportBuilderPage() {
       )}
       <h2>{t("rbFilters")}</h2>
       <div className="form-grid three">
-        <Field label={t("rbFltStore")}>
-          <select
+          <Field label={t("rbFltStore")} help="report">
+          <select data-help-id="ReportBuilderUI.005"
             value={filters.store}
             onChange={(e) => setFilters({ ...filters, store: e.target.value })}
           >
@@ -240,7 +242,7 @@ export function ReportBuilderPage() {
           </select>
         </Field>
         <Field label={t("rbFltSupplier")}>
-          <select
+          <select data-help-id="ReportBuilderUI.006"
             value={filters.supplier}
             onChange={(e) =>
               setFilters({ ...filters, supplier: e.target.value })
@@ -254,8 +256,8 @@ export function ReportBuilderPage() {
             ))}
           </select>
         </Field>
-        <Field label={t("rbFltCategory")}>
-          <select
+          <Field label={t("rbFltCategory")} help="report">
+          <select data-help-id="ReportBuilderUI.007"
             value={filters.category}
             onChange={(e) =>
               setFilters({ ...filters, category: e.target.value })
@@ -269,7 +271,7 @@ export function ReportBuilderPage() {
         </Field>
         {!!kindOptions.length && (
           <Field label={t("rbFltKind")}>
-            <select
+            <select data-help-id="ReportBuilderUI.008"
               value={filters.kind}
               onChange={(e) => setFilters({ ...filters, kind: e.target.value })}
             >
@@ -285,7 +287,7 @@ export function ReportBuilderPage() {
         {dataset !== "stock" && (
           <>
             <Field label={t("rbFltFrom")}>
-              <input
+              <GuidedInput data-help-id="ReportBuilderUI.009"
                 type="date"
                 value={filters.from}
                 onChange={(e) =>
@@ -294,7 +296,7 @@ export function ReportBuilderPage() {
               />
             </Field>
             <Field label={t("rbFltTo")}>
-              <input
+              <GuidedInput data-help-id="ReportBuilderUI.010"
                 type="date"
                 value={filters.to}
                 onChange={(e) => setFilters({ ...filters, to: e.target.value })}
@@ -303,7 +305,7 @@ export function ReportBuilderPage() {
           </>
         )}
         <Field label={t("rbFltSearch")}>
-          <input
+          <GuidedInput data-help-id="ReportBuilderUI.011"
             value={filters.search}
             onChange={(e) => setFilters({ ...filters, search: e.target.value })}
           />
@@ -311,7 +313,7 @@ export function ReportBuilderPage() {
       </div>
       <div className="form-grid three">
         <Field label={t("rbSort")}>
-          <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+          <select data-help-id="ReportBuilderUI.012" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
             <option value="">—</option>
             {[...groupBy, ...measures].map((k) => (
               <option key={k} value={k}>
@@ -320,8 +322,8 @@ export function ReportBuilderPage() {
             ))}
           </select>
         </Field>
-        <Field label={t("rbOrder")}>
-          <select
+          <Field label={t("rbOrder")} help="report">
+          <select data-help-id="ReportBuilderUI.013"
             value={dir}
             onChange={(e) => setDir(e.target.value as typeof dir)}
           >
@@ -330,7 +332,7 @@ export function ReportBuilderPage() {
           </select>
         </Field>
         <Field label={t("rbLimit")}>
-          <input
+          <GuidedInput data-help-id="ReportBuilderUI.014"
             type="number"
             min={1}
             max={5000}
@@ -340,18 +342,18 @@ export function ReportBuilderPage() {
         </Field>
       </div>
       <div className="toolbar">
-        <button className="primary" disabled={busy} onClick={run}>
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="ReportBuilderUI.015" className="primary" disabled={busy} onClick={run}>
           {t("rbRun")}
-        </button>
-        <button
+        </HelpButton>
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!measures.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="ReportBuilderUI.016"
           disabled={busy || !measures.length}
           onClick={() =>
             void act("reportExport", { definition: definition() }).catch(fail)
           }
         >
           {t("rbExport")}
-        </button>
-        <button
+        </HelpButton>
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!measures.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="ReportBuilderUI.017"
           disabled={busy || !measures.length}
           onClick={() =>
             void act("docPdf", {
@@ -365,8 +367,8 @@ export function ReportBuilderPage() {
           }
         >
           {t("docPdf")}
-        </button>
-        <input
+        </HelpButton>
+        <GuidedInput data-help-id="ReportBuilderUI.018"
           className="view-name"
           aria-label={t("rbViewName")}
           placeholder={t("rbViewName")}
@@ -374,7 +376,7 @@ export function ReportBuilderPage() {
           maxLength={200}
           onChange={(e) => setViewName(e.target.value)}
         />
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!viewName.trim()) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : (!measures.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="ReportBuilderUI.019"
           disabled={busy || !viewName.trim() || !measures.length}
           onClick={() =>
             void act<ReportView[]>("reportViewSave", {
@@ -386,14 +388,14 @@ export function ReportBuilderPage() {
           }
         >
           {t("rbSaveView")}
-        </button>
+        </HelpButton>
       </div>
       {!!views.length && (
         <div className="views" role="group" aria-label={t("rbViews")}>
           <strong>{t("rbViews")}:</strong>{" "}
           {views.map((v) => (
             <span key={v.id} className="row-actions">
-              <button
+              <button data-help-id="ReportBuilderUI.020"
                 onClick={() => {
                   const d = v.definition;
                   setDataset(d.dataset);
@@ -410,7 +412,7 @@ export function ReportBuilderPage() {
               >
                 {t("rbLoad")}: {v.name}
               </button>
-              <button
+              <button data-help-id="ReportBuilderUI.021"
                 aria-label={`${t("ruleRemove")}: ${v.name}`}
                 onClick={() =>
                   void act<ReportView[]>("reportViewDelete", { id: v.id })

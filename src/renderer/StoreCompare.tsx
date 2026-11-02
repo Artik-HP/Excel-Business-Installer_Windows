@@ -48,7 +48,7 @@ export function StoreCompareTable() {
         </p>
       )}
       <Field label={t("scSort")}>
-        <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
+        <select data-help-id="StoreCompare.001" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
           {sorts.map(([key, label]) => (
             <option key={key} value={key}>
               {t(label)}

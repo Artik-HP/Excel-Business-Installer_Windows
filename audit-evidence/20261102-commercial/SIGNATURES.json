@@ -1,0 +1,17 @@
+[
+  {
+    "file": "StoreFlow Business Manager 5.4.0.msi",
+    "status": "NotSigned",
+    "publisher": null
+  },
+  {
+    "file": "StoreFlow-Portable-5.4.0.exe",
+    "status": "NotSigned",
+    "publisher": null
+  },
+  {
+    "file": "StoreFlow-Setup-5.4.0.exe",
+    "status": "NotSigned",
+    "publisher": null
+  }
+]

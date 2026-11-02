@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CleanOpInput } from "../shared/clean";
 import type { GroupNode, RuleNode } from "../shared/rules";
@@ -416,7 +418,7 @@ export function TransferPage() {
       <p className="footnote">{t("tfIntro")}</p>
       <div className="tabs" role="tablist">
         {steps.map((k, i) => (
-          <button
+          <button data-help-key={k} data-help-id="Transfer.001"
             key={k}
             role="tab"
             aria-selected={step === i}
@@ -440,7 +442,7 @@ export function TransferPage() {
 
       <section className="panel templates-bar" aria-label={t("tfTemplates")}>
         <strong>{t("tfTemplates")}</strong>
-        <select
+        <select data-help-id="Transfer.002"
           aria-label={t("tfPickTemplate")}
           value={picked}
           onChange={(e) => setPicked(e.target.value)}
@@ -450,7 +452,7 @@ export function TransferPage() {
             <option key={tpl.name}>{tpl.name}</option>
           ))}
         </select>
-        <button
+        <HelpButton data-help-disabled-reason={(!picked) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="Transfer.003"
           disabled={!picked}
           onClick={() => {
             const tpl = templates.find((x) => x.name === picked);
@@ -460,8 +462,8 @@ export function TransferPage() {
           }}
         >
           {t("tfLoadTemplate")}
-        </button>
-        <button
+        </HelpButton>
+        <HelpButton data-help-disabled-reason={(!picked) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : (busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Transfer.004"
           disabled={!picked || busy}
           onClick={() =>
             guard(async () => {
@@ -474,33 +476,33 @@ export function TransferPage() {
           }
         >
           {t("tfDeleteTemplate")}
-        </button>
-        <input
+        </HelpButton>
+        <GuidedInput data-help-id="Transfer.005"
           aria-label={t("tfTemplateName")}
           placeholder={t("tfTemplateName")}
           value={templateName}
           onChange={(e) => setTemplateName(e.target.value)}
         />
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!templateName.trim()) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : ""} data-help-id="Transfer.006"
           disabled={busy || !templateName.trim()}
           onClick={() => guard(saveTemplate)}
         >
           {t("tfSaveTemplate")}
-        </button>
+        </HelpButton>
       </section>
 
       {step === 0 && (
         <section className="panel">
           <div className="toolbar">
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Transfer.007"
               className="primary"
               disabled={busy}
               onClick={() => guard(() => addFiles("source"))}
             >
               {t("tfChooseSources")}
-            </button>
+            </HelpButton>
             {!!sources.length && (
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Transfer.008"
                 disabled={busy}
                 onClick={() => {
                   if (session)
@@ -513,7 +515,7 @@ export function TransferPage() {
                 }}
               >
                 {t("tfClose")}
-              </button>
+              </HelpButton>
             )}
           </div>
           {sources.map((s) => (
@@ -554,7 +556,7 @@ export function TransferPage() {
                   (m === "replace" ? " danger" : "")
                 }
               >
-                <input
+                <GuidedInput data-help-id="Transfer.009"
                   type="radio"
                   name="mode"
                   checked={mode === m}
@@ -569,14 +571,14 @@ export function TransferPage() {
             ))}
           </div>
           <div className="toolbar">
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Transfer.010"
               disabled={busy}
               onClick={() => guard(() => addFiles("target"))}
             >
               {t("tfChooseTarget")}
-            </button>
+            </HelpButton>
             {target ? (
-              <button
+              <button data-help-id="Transfer.011"
                 onClick={() => {
                   setTarget(null);
                   invalidate();
@@ -604,7 +606,7 @@ export function TransferPage() {
               {keys.map((k, i) => (
                 <div className="toolbar" key={i}>
                   <Field label={t("tfKeySource")}>
-                    <select
+                    <select data-help-id="Transfer.012"
                       value={k.source}
                       onChange={(e) =>
                         setKeys(
@@ -621,7 +623,7 @@ export function TransferPage() {
                     </select>
                   </Field>
                   <Field label={t("tfKeyTarget")}>
-                    <select
+                    <select data-help-id="Transfer.013"
                       value={k.target}
                       onChange={(e) =>
                         setKeys(
@@ -637,14 +639,14 @@ export function TransferPage() {
                       ))}
                     </select>
                   </Field>
-                  <button
+                  <button data-help-id="Transfer.014"
                     onClick={() => setKeys(keys.filter((_, j) => j !== i))}
                   >
                     {t("ruleRemove")}
                   </button>
                 </div>
               ))}
-              <button
+              <button data-help-id="Transfer.015"
                 onClick={() =>
                   setKeys([
                     ...keys,
@@ -659,7 +661,7 @@ export function TransferPage() {
               </button>
               <div className="form-grid">
                 <Field label={t("tfConflict")}>
-                  <select
+                  <select data-help-id="Transfer.016"
                     value={conflict}
                     onChange={(e) =>
                       setConflict(e.target.value as typeof conflict)
@@ -676,7 +678,7 @@ export function TransferPage() {
                   </select>
                 </Field>
                 <label className="inline-check">
-                  <input
+                  <GuidedInput data-help-id="Transfer.017"
                     type="checkbox"
                     checked={skipEmpty}
                     onChange={(e) => setSkipEmpty(e.target.checked)}
@@ -688,7 +690,7 @@ export function TransferPage() {
           )}
           <div className="form-grid">
             <Field label={t("tfProvenanceName")}>
-              <input
+              <GuidedInput data-help-id="Transfer.018"
                 placeholder={t("tfProvenance")}
                 value={provenance}
                 onChange={(e) => setProvenance(e.target.value)}
@@ -696,7 +698,7 @@ export function TransferPage() {
             </Field>
             {(mode === "copy" || mode === "replace") && (
               <Field label={t("tfSplit")}>
-                <select
+                <select data-help-id="Transfer.019"
                   value={splitBy}
                   onChange={(e) => setSplitBy(e.target.value)}
                 >
@@ -708,7 +710,7 @@ export function TransferPage() {
               </Field>
             )}
             <Field label={t("tfOnRowError")}>
-              <select
+              <select data-help-id="Transfer.020"
                 value={onRowError}
                 onChange={(e) =>
                   setOnRowError(e.target.value as typeof onRowError)
@@ -725,13 +727,13 @@ export function TransferPage() {
       {step === 2 && (
         <section className="panel">
           <div className="toolbar">
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!sources.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="Transfer.021"
               disabled={busy || !sources.length}
               onClick={() => guard(suggest)}
             >
               {t("tfSuggest")}
-            </button>
-            <button
+            </HelpButton>
+            <button data-help-id="Transfer.022"
               onClick={() =>
                 setRows([
                   ...rows,
@@ -774,14 +776,14 @@ export function TransferPage() {
                   return (
                     <tr key={i}>
                       <td>
-                        <input
+                        <GuidedInput data-help-id="Transfer.023"
                           aria-label={t("tfTargetColumn")}
                           value={r.target}
                           onChange={(e) => set({ target: e.target.value })}
                         />
                       </td>
                       <td>
-                        <select
+                        <select data-help-id="Transfer.024"
                           aria-label={t("tfSourceKind")}
                           value={r.kind}
                           onChange={(e) =>
@@ -805,7 +807,7 @@ export function TransferPage() {
                       </td>
                       <td>
                         {r.kind === "source" ? (
-                          <select
+                          <select data-help-id="Transfer.025"
                             aria-label={t("tfFromColumn")}
                             value={r.value}
                             onChange={(e) => set({ value: e.target.value })}
@@ -816,7 +818,7 @@ export function TransferPage() {
                             ))}
                           </select>
                         ) : (
-                          <input
+                          <GuidedInput data-help-id="Transfer.026"
                             aria-label={t(
                               r.kind === "expression"
                                 ? "tfFromExpression"
@@ -833,7 +835,7 @@ export function TransferPage() {
                         )}
                       </td>
                       <td>
-                        <select
+                        <select data-help-id="Transfer.027"
                           aria-label={t("tfType")}
                           value={r.type}
                           onChange={(e) =>
@@ -845,7 +847,7 @@ export function TransferPage() {
                           <option value="date">{t("o_date")}</option>
                         </select>
                         {r.type === "number" && (
-                          <input
+                          <GuidedInput data-help-id="Transfer.028"
                             aria-label={t("f_decimals")}
                             className="narrow"
                             type="number"
@@ -857,7 +859,7 @@ export function TransferPage() {
                           />
                         )}
                         {r.type === "date" && (
-                          <input
+                          <GuidedInput data-help-id="Transfer.029"
                             aria-label={t("f_format")}
                             className="narrow"
                             placeholder="DD.MM.YYYY"
@@ -889,7 +891,7 @@ export function TransferPage() {
                         )}
                       </td>
                       <td>
-                        <button
+                        <button data-help-id="Transfer.030"
                           onClick={() => {
                             setRows(rows.filter((_, j) => j !== i));
                             invalidate();
@@ -940,13 +942,13 @@ export function TransferPage() {
       {step === 5 && (
         <section className="panel">
           <div className="toolbar">
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Transfer.031"
               className="primary"
               disabled={busy}
               onClick={() => guard(dryRun)}
             >
               {t("tfRunPlan")}
-            </button>
+            </HelpButton>
           </div>
           {!plan && <p className="footnote">{t("tfPlanHint")}</p>}
           {plan && (
@@ -955,7 +957,7 @@ export function TransferPage() {
               <Chips counts={counts} label={t("tfPlanTitle")} />
               {!!plan.warnings.length && (
                 <details open className="notice">
-                  <summary>{t("tfWarnings")}</summary>
+                  <summary data-help-id="Transfer.032">{t("tfWarnings")}</summary>
                   <ul>
                     {plan.warnings.map((w) => (
                       <li key={w}>{w}</li>
@@ -965,7 +967,7 @@ export function TransferPage() {
               )}
               <div className="tabs">
                 {(["changes", "errors", "skipped"] as const).map((k) => (
-                  <button
+                  <button data-help-id="Transfer.033"
                     key={k}
                     className={planTab === k ? "active" : ""}
                     onClick={() => setPlanTab(k)}
@@ -1013,19 +1015,19 @@ export function TransferPage() {
               <div className="run-box">
                 {mode === "replace" && (
                   <Field label={t("tfConfirmWord")}>
-                    <input
+                    <GuidedInput data-help-id="Transfer.034"
                       value={confirmWord}
                       onChange={(e) => setConfirmWord(e.target.value)}
                     />
                   </Field>
                 )}
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (plan.dryRun === false) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : ""} data-help-id="Transfer.035"
                   className="primary"
                   disabled={busy || plan.dryRun === false}
                   onClick={() => guard(run)}
                 >
                   {t("tfRun")}
-                </button>
+                </HelpButton>
               </div>
             </>
           )}
@@ -1069,7 +1071,7 @@ export function TransferPage() {
               r.summary.updated ?? 0,
               r.summary.errors ?? 0,
               <div className="row-actions" key="a">
-                <button
+                <button data-help-id="Transfer.036"
                   onClick={() =>
                     guard(async () => {
                       setLog(await act<RunLog>("transferRunLog", { id: r.id }));
@@ -1079,7 +1081,7 @@ export function TransferPage() {
                   {t("tfLog")}
                 </button>
                 {(r.status === "done" || r.recoveryPending) && (
-                  <button
+                  <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Transfer.037"
                     disabled={busy}
                     onClick={() =>
                       guard(async () => {
@@ -1091,7 +1093,7 @@ export function TransferPage() {
                     }
                   >
                     {t("tfRollback")}
-                  </button>
+                  </HelpButton>
                 )}
                 <ReportButtons id={r.id} />
               </div>,
@@ -1114,16 +1116,16 @@ export function TransferPage() {
       )}
       {step < 7 && (
         <div className="wizard-nav">
-          <button disabled={step === 0} onClick={() => setStep(step - 1)}>
+          <HelpButton data-help-disabled-reason={(step === 0) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="Transfer.038" disabled={step === 0} onClick={() => setStep(step - 1)}>
             {t("previous")}
-          </button>
-          <button
+          </HelpButton>
+          <HelpButton data-help-disabled-reason={(step >= 6) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="Transfer.039"
             className="primary"
             disabled={step >= 6}
             onClick={() => setStep(step + 1)}
           >
             {t("next")}
-          </button>
+          </HelpButton>
         </div>
       )}
       {log && (
@@ -1145,7 +1147,7 @@ export function TransferPage() {
             <p>{t("tfNoChanges")}</p>
           )}
           <div className="modal-actions">
-            <button className="primary" onClick={() => setLog(null)}>
+            <button data-help-id="Transfer.040" className="primary" onClick={() => setLog(null)}>
               {t("close")}
             </button>
           </div>
@@ -1193,7 +1195,7 @@ function FileCard({
       <div className="toolbar">
         {src.info.sheets.length > 1 && (
           <Field label={t("tfSheet")}>
-            <select value={src.sheet} onChange={(e) => onSheet(e.target.value)}>
+            <select data-help-id="Transfer.041" value={src.sheet} onChange={(e) => onSheet(e.target.value)}>
               {src.info.sheets.map((s) => (
                 <option key={s.name}>{s.name}</option>
               ))}
@@ -1203,7 +1205,7 @@ function FileCard({
         {textual && (
           <>
             <Field label={t("tfEncoding")}>
-              <select
+              <select data-help-id="Transfer.042"
                 value={encoding}
                 onChange={(e) => setEncoding(e.target.value)}
               >
@@ -1222,7 +1224,7 @@ function FileCard({
             </Field>
             {["csv", "tsv", "txt"].includes(src.info.format) && (
               <Field label={t("fileDelimiter")}>
-                <select
+                <select data-help-id="Transfer.043"
                   value={delimiter}
                   onChange={(e) => setDelimiter(e.target.value)}
                 >
@@ -1234,19 +1236,19 @@ function FileCard({
                 </select>
               </Field>
             )}
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Transfer.044"
               disabled={busy}
               onClick={() => onReread(encoding, delimiter)}
             >
               {t("tfReread")}
-            </button>
+            </HelpButton>
           </>
         )}
-        {onRemove && <button onClick={onRemove}>{t("tfRemoveFile")}</button>}
+        {onRemove && <button data-help-id="Transfer.045" onClick={onRemove}>{t("tfRemoveFile")}</button>}
       </div>
       {!!src.info.warnings.length && (
         <details className="notice">
-          <summary>
+          <summary data-help-id="Transfer.046">
             {t("previewWarnings")} ({src.info.warnings.length})
           </summary>
           <ul>
@@ -1327,9 +1329,9 @@ function ReportButtons({ id }: { id: string }) {
   ] as const;
   return (
     <details className="report-menu">
-      <summary>{t("tfSaveReport")}</summary>
+      <summary data-help-id="Transfer.047">{t("tfSaveReport")}</summary>
       {kinds.map(([kind, label]) => (
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-key={label} data-help-id="Transfer.048"
           key={kind}
           disabled={busy}
           onClick={() =>
@@ -1337,7 +1339,7 @@ function ReportButtons({ id }: { id: string }) {
           }
         >
           {t(label)}
-        </button>
+        </HelpButton>
       ))}
     </details>
   );
@@ -1370,7 +1372,7 @@ function ResultPanel({
       )}
       {result.runId && !rolled && (
         <div className="toolbar">
-          <button
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Transfer.049"
             disabled={busy}
             onClick={() =>
               void (async () => {
@@ -1382,7 +1384,7 @@ function ResultPanel({
             }
           >
             {t("tfRollback")}
-          </button>
+          </HelpButton>
           <ReportButtons id={result.runId} />
         </div>
       )}

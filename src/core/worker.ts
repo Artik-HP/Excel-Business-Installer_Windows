@@ -6,9 +6,20 @@ import type { SendResult } from "../shared/integrations.js";
 import type { Capability } from "../shared/permissions.js";
 import { releaseTradingRecovery } from "./modules/trading.js";
 import {actions} from "../shared/contracts.js";
+import { Licensing } from "./licensing.js";
 
 const port = parentPort!;
 const service = new Service(workerData.directory);
+service.access = new Licensing({ ...workerData.license, fetch: async (target, init) => {
+  const result = await hostCall<{ status: number; body: string }>({ op: "licenseRequest", target: String(target), body: init?.body });
+  return new Response(result.body, { status: result.status, headers: { "Content-Type": "application/json" } });
+} });
+let licenseWasWritable = service.access.status().writable;
+const licenseTimer = setInterval(() => {
+  const writable = service.access?.status().writable ?? false;
+  if (licenseWasWritable && !writable) void exec(() => service.rescueAccessWork()).catch(() => {});
+  licenseWasWritable = writable;
+}, 1000).unref();
 service.excel.progress = (phase, completed, total) =>
   port.postMessage({ progress: { phase, completed, total } });
 
@@ -83,6 +94,7 @@ port.on(
   ) => {
     if (!("action" in message) && "authorityEpoch" in message) { authorityEpoch=message.authorityEpoch;releaseTradingRecovery(service);service.tradeWorkflowAuthority={epoch:authorityEpoch,allowed:message.tradeWorkflowAllowed===true,principal:message.principal};service.workflow.pump();return; }
     if ("shutdown" in message) {
+      clearInterval(licenseTimer);
       clearInterval(pollTimer);
       service.workflow.dispose();
       service.excel.cancelled = true;

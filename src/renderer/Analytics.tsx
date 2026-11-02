@@ -1,3 +1,4 @@
+import { GuidedInput } from "./guidance";
 import { useState } from "react";
 import type {
   AbcXyzResult,
@@ -31,7 +32,7 @@ export function AnalyticsPage() {
     <div className="analytics-page">
       <div className="tabs" role="tablist">
         {tabs.map(([k, label]) => (
-          <button
+          <button data-help-key={label} data-help-id="Analytics.001"
             key={k}
             role="tab"
             aria-selected={tab === k}
@@ -110,8 +111,8 @@ function AbcTab() {
       <section className="panel">
         <p className="footnote">{t("anAbcHint")}</p>
         <div className="form-grid">
-          <Field label={t("anMetric")}>
-            <select
+          <Field label={t("anMetric")} help="abc">
+            <select data-help-id="Analytics.002"
               value={metric}
               onChange={(e) => setMetric(e.target.value as typeof metric)}
             >
@@ -123,7 +124,7 @@ function AbcTab() {
             </select>
           </Field>
           <Field label={t("anBucket")}>
-            <select
+            <select data-help-id="Analytics.003"
               value={bucket}
               onChange={(e) => setBucket(e.target.value as typeof bucket)}
             >
@@ -132,7 +133,7 @@ function AbcTab() {
             </select>
           </Field>
           <Field label={t("anAShare")}>
-            <input
+            <GuidedInput data-help-id="Analytics.004"
               type="number"
               min={1}
               max={99}
@@ -141,7 +142,7 @@ function AbcTab() {
             />
           </Field>
           <Field label={t("anBShare")}>
-            <input
+            <GuidedInput data-help-id="Analytics.005"
               type="number"
               min={2}
               max={100}
@@ -150,7 +151,7 @@ function AbcTab() {
             />
           </Field>
           <Field label={t("anXCv")}>
-            <input
+            <GuidedInput data-help-id="Analytics.006"
               type="number"
               min={1}
               max={500}
@@ -159,7 +160,7 @@ function AbcTab() {
             />
           </Field>
           <Field label={t("anYCv")}>
-            <input
+            <GuidedInput data-help-id="Analytics.007"
               type="number"
               min={1}
               max={1000}
@@ -317,7 +318,7 @@ function StockTab() {
         </div>
         <div className="toolbar">
           <Field label={t("anDeadDays")}>
-            <input
+            <GuidedInput data-help-id="Analytics.008"
               type="number"
               min={1}
               max={3650}
@@ -369,7 +370,7 @@ function StockTab() {
         <h2>{t("anLowMargin")}</h2>
         <div className="toolbar">
           <Field label={t("anThreshold")}>
-            <input
+            <GuidedInput data-help-id="Analytics.009"
               type="number"
               min={0}
               max={100}
@@ -378,7 +379,7 @@ function StockTab() {
             />
           </Field>
           <Field label={t("anBasis")}>
-            <select
+            <select data-help-id="Analytics.010"
               value={basis}
               onChange={(e) => setBasis(e.target.value as typeof basis)}
             >

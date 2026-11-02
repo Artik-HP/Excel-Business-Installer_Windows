@@ -60,6 +60,7 @@ export const can = (role: Role, capability: Capability) =>
 
 /** Действия без входа: проверка состояния защиты, вход, выход и восстановление доступа. */
 export const publicActions = [
+  "licenseStatus", "licenseActivate", "licenseActivateOnline", "licenseRefresh",
   "session",
   "login",
   "logout",
@@ -67,6 +68,7 @@ export const publicActions = [
 ] as const satisfies readonly Action[];
 /** Только для main: окно вызвать их не может. */
 export const internalActions = [
+  "licenseCheck", "licenseStart",
   "assistantRemember",
   "assistantEditPreview",
   "telegramRead",
@@ -77,6 +79,8 @@ export const internalActions = [
 
 export const actionGroups: Record<Capability, readonly Action[]> = {
   read: [
+    "filePreflight",
+    "licenseDraftSave",
     "lotBalances",
     "lotMovements",
     "snapshot",
@@ -89,6 +93,7 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "productSuppliers",
     "priceHistory",
     "preferences",
+    "manualOpen",
   ],
   sell: [
     "returnSale",
@@ -142,6 +147,7 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "pricelistRollback",
   ],
   data: [
+    "licenseRescue",
     // Умные перемещения по Excel-таблицам работают с сеансом торгового модуля, поэтому нужны права на данные
     "smartMoveTablePlan", "smartMoveTableCatalog", "smartMoveTableSuggest", "smartMoveSchemas", "smartMoveSchemaSave", "smartMoveSchemaDelete",
     "tradeDemand",
@@ -233,6 +239,8 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
   ],
   assistant: ["assistantPlan", "assistantExport", "assistantChat", "assistantHistory", "assistantHistoryClear", "assistantStatus", "assistantAttach", "assistantAttachPath", "assistantEditSave", "assistantEditReview", "assistantEditContinue", "assistantCopy"],
   admin: [
+    "updateCheck", "updateDownload", "diagnosticsExport",
+    "backupCenterList", "backupCenterCreate", "backupCenterVerify", "backupCenterPreview", "backupCenterPolicy",
     "backgroundStatus",
     "backgroundSet",
     "backgroundQuit",
@@ -248,8 +256,10 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "reportViewSave",
     "reportViewDelete",
   ],
-  danger: ["restore", "demo", "demoReset"],
+  danger: ["restore", "demo", "demoReset", "backupCenterRestore", "updateInstall", "licenseDeactivate"],
   integrations: [
+    "integrationModels", "integrationUsage",
+    "connectorList", "connectorSave", "connectorSecretSet", "connectorDisconnect", "connectorRun",
     "connectionSyncSave",
     "connectionSyncRun",
     "connectionList",

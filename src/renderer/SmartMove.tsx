@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useRef, useState } from "react";
 import type { GroupNode } from "../shared/rules";
 import {
@@ -20,9 +22,11 @@ import {
   type SmartTableMapping,
 } from "../shared/smart-move";
 import { smartRoles, type SmartRole } from "../shared/smart-synonyms";
+import { fieldTopics } from "./guidance-data";
 import type { TradeView } from "../shared/trading";
 import { Field, Table, useUI, errorText } from "./ui";
 import { RuleEditor } from "./RuleEditor";
+import { HelpTooltip, OperationReminder } from "./guidance";
 import { smartPresets, type SmartPreset } from "./smart-presets";
 import type { Key } from "./i18n";
 import {
@@ -187,7 +191,7 @@ export function SmartMoveBuilder({
       <div className="row-actions" role="radiogroup" aria-label={title}>
         {(["all", "only", "except"] as const).map((m) => (
           <label className="inline-check" key={m}>
-            <input type="radio" name={title} checked={mode === m} onChange={() => onMode(m)} />
+            <GuidedInput data-help-id="SmartMove.001" type="radio" name={title} checked={mode === m} onChange={() => onMode(m)} />
             {t(m === "all" ? "smScopeAll" : m === "only" ? "smScopeOnly" : "smScopeExcept")}
           </label>
         ))}
@@ -197,7 +201,7 @@ export function SmartMoveBuilder({
           <div className="sm-stores" role="group" aria-label={t("smPickStores")} aria-invalid={invalid || undefined}>
             {stores.map((s) => (
               <label className="inline-check" key={s.id}>
-                <input
+                <GuidedInput data-help-id="SmartMove.002"
                   type="checkbox"
                   checked={list.includes(s.id)}
                   onChange={(e) => onList(e.target.checked ? [...list, s.id] : list.filter((x) => x !== s.id))}
@@ -218,8 +222,8 @@ export function SmartMoveBuilder({
   );
 
   const decimal = (key: keyof Draft, label: Key) => (
-    <Field label={t(label)}>
-      <input
+    <Field label={t(label)} help={fieldTopics[label]}>
+      <GuidedInput data-help-key={label} data-help-id="SmartMove.003"
         inputMode="decimal"
         maxLength={20}
         value={draft[key] as string}
@@ -230,7 +234,7 @@ export function SmartMoveBuilder({
   );
   const metricSelect = (value: string, label: string, onChange: (v: string) => void) => (
     <Field label={label}>
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
+      <select data-help-id="SmartMove.004" value={value} onChange={(e) => onChange(e.target.value)}>
         {metricOptions.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
@@ -242,7 +246,7 @@ export function SmartMoveBuilder({
   );
   const presetSelect = (value: PresetName, label: string, onChange: (v: PresetName) => void) => (
     <Field label={label}>
-      <select value={value} onChange={(e) => onChange(e.target.value as PresetName)}>
+      <select data-help-id="SmartMove.005" value={value} onChange={(e) => onChange(e.target.value as PresetName)}>
         {presetNames.map((p) => (
           <option key={p} value={p}>
             {t(`smPreset_${p}` as Key)}
@@ -274,7 +278,7 @@ export function SmartMoveBuilder({
         <ol className="tabs sm-steps">
           {steps.map((key, i) => (
             <li key={key}>
-              <button
+              <button data-help-key={key} data-help-id="SmartMove.006"
                 type="button"
                 className={step === i ? "active" : ""}
                 aria-current={step === i ? "step" : undefined}
@@ -301,7 +305,7 @@ export function SmartMoveBuilder({
       )}
       <fieldset disabled={busy || calculating} className="sm-panel">
         {step === 0 &&
-          scopeEditor(t("smSourcesTitle"), t("smSourcesHint"), draft.sourceMode, draft.sources, (m) => up({ sourceMode: m }), (l) => up({ sources: l }), !!errors.sources)}
+          <><p className="context-help">{t("smSourcesTitle")} <HelpTooltip id="sources" /></p>{scopeEditor(t("smSourcesTitle"), t("smSourcesHint"), draft.sourceMode, draft.sources, (m) => up({ sourceMode: m }), (l) => up({ sources: l }), !!errors.sources)}</>}
         {step === 1 && (
           <section className="panel">
             <h3>{t("smFilterTitle")}</h3>
@@ -312,9 +316,10 @@ export function SmartMoveBuilder({
         )}
         {step === 2 && (
           <>
+            <p className="context-help">{t("smTargetsTitle")} <HelpTooltip id="targets" /></p>
             {scopeEditor(t("smTargetsTitle"), t("smTargetsHint"), draft.targetMode, draft.targets, (m) => up({ targetMode: m }), (l) => up({ targets: l }), !!errors.targets)}
             <details className="panel">
-              <summary>{t("smTargetFilterTitle")}</summary>
+              <summary data-help-id="SmartMove.007">{t("smTargetFilterTitle")}</summary>
               <RuleEditor extended headers={headers} rule={draft.targetFilter} onChange={(g: GroupNode) => up({ targetFilter: g })} />
             </details>
           </>
@@ -325,7 +330,7 @@ export function SmartMoveBuilder({
               <h3>{t("smStrategyTitle")}</h3>
               <div className="form-grid">
                 <Field label={t("smStrategyKind")}>
-                  <select value={draft.strategyKind} onChange={(e) => up({ strategyKind: e.target.value as Draft["strategyKind"] })}>
+                  <select data-help-id="SmartMove.008" value={draft.strategyKind} onChange={(e) => up({ strategyKind: e.target.value as Draft["strategyKind"] })}>
                     <option value="preset">{t("smKindPreset")}</option>
                     <option value="split">{t("smKindSplit")}</option>
                     <option value="ranked">{t("smKindRanked")}</option>
@@ -339,7 +344,7 @@ export function SmartMoveBuilder({
                   {draft.split.map((part, i) => (
                     <div className="form-grid" key={i}>
                       <Field label={`${t("smSplitShare")} ${i + 1}`}>
-                        <input
+                        <GuidedInput data-help-id="SmartMove.009"
                           inputMode="numeric"
                           maxLength={3}
                           value={part.share}
@@ -350,7 +355,7 @@ export function SmartMoveBuilder({
                         up({ split: draft.split.map((p, j) => (j === i ? { ...p, preset } : p)) }),
                       )}
                       {draft.split.length > 2 && (
-                        <button type="button" onClick={() => up({ split: draft.split.filter((_, j) => j !== i) })}>
+                        <button data-help-id="SmartMove.010" type="button" onClick={() => up({ split: draft.split.filter((_, j) => j !== i) })}>
                           {t("smSplitRemove")}
                         </button>
                       )}
@@ -360,7 +365,7 @@ export function SmartMoveBuilder({
                     {fmt(t("smSplitSum"), { n: splitSum })}
                   </p>
                   {draft.split.length < 4 && (
-                    <button type="button" onClick={() => up({ split: [...draft.split, { share: "", preset: "equal" }] })}>
+                    <button data-help-id="SmartMove.011" type="button" onClick={() => up({ split: [...draft.split, { share: "", preset: "equal" }] })}>
                       {t("smSplitAdd")}
                     </button>
                   )}
@@ -378,14 +383,14 @@ export function SmartMoveBuilder({
                       <div className="form-grid" key={i}>
                         {metricSelect(k.metric, `${t("smMetric")} ${i + 1}`, (metric) => patch({ metric }))}
                         <Field label={`${t("smDir")} ${i + 1}`}>
-                          <select value={k.dir} onChange={(e) => patch({ dir: e.target.value })}>
+                          <select data-help-id="SmartMove.012" value={k.dir} onChange={(e) => patch({ dir: e.target.value })}>
                             <option value="asc">{t("smAsc")}</option>
                             <option value="desc">{t("smDesc")}</option>
                           </select>
                         </Field>
                         {draft.strategyKind === "blend" && (
                           <Field label={`${t("smWeight")} ${i + 1}`}>
-                            <input
+                            <GuidedInput data-help-id="SmartMove.013"
                               inputMode="numeric"
                               maxLength={3}
                               value={(k as Partial<BlendPart>).weight ?? ""}
@@ -397,7 +402,7 @@ export function SmartMoveBuilder({
                     );
                   })}
                   <div className="row-actions">
-                    <button
+                    <HelpButton data-help-disabled-reason={((draft.strategyKind === "ranked" ? draft.ranked : draft.blend).length >= 4) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="SmartMove.014"
                       type="button"
                       disabled={(draft.strategyKind === "ranked" ? draft.ranked : draft.blend).length >= 4}
                       onClick={() =>
@@ -407,9 +412,9 @@ export function SmartMoveBuilder({
                       }
                     >
                       {t("smAddKey")}
-                    </button>
+                    </HelpButton>
                     {(draft.strategyKind === "ranked" ? draft.ranked : draft.blend).length > (draft.strategyKind === "ranked" ? 1 : 2) && (
-                      <button
+                      <button data-help-id="SmartMove.015"
                         type="button"
                         onClick={() =>
                           draft.strategyKind === "ranked"
@@ -422,7 +427,7 @@ export function SmartMoveBuilder({
                     )}
                   </div>
                   <Field label={t("smFill")}>
-                    <select value={draft.fill} onChange={(e) => up({ fill: e.target.value as Draft["fill"] })}>
+                    <select data-help-id="SmartMove.016" value={draft.fill} onChange={(e) => up({ fill: e.target.value as Draft["fill"] })}>
                       <option value="auto">{t("smFillAuto")}</option>
                       <option value="sequential">{t("smFillSeq")}</option>
                       <option value="spread">{t("smFillSpread")}</option>
@@ -437,7 +442,7 @@ export function SmartMoveBuilder({
                   {needs.priority &&
                     stores.map((s) => (
                       <Field key={"p" + s.id} label={`${t("smPriorities")}: ${s.name}`}>
-                        <input
+                        <GuidedInput data-help-id="SmartMove.017"
                           inputMode="numeric"
                           maxLength={4}
                           value={draft.priority[s.id] ?? ""}
@@ -449,7 +454,7 @@ export function SmartMoveBuilder({
                   {needs.percent &&
                     stores.map((s) => (
                       <Field key={"c" + s.id} label={`${t("smPercents")}: ${s.name}`}>
-                        <input
+                        <GuidedInput data-help-id="SmartMove.018"
                           inputMode="numeric"
                           maxLength={3}
                           value={draft.percentByStore[s.id] ?? ""}
@@ -464,7 +469,7 @@ export function SmartMoveBuilder({
               <h3>{t("smQuantityTitle")}</h3>
               <div className="form-grid">
                 <Field label={t("smQuantityTitle")}>
-                  <select value={draft.quantityMode} onChange={(e) => up({ quantityMode: e.target.value as Draft["quantityMode"] })}>
+                  <select data-help-id="SmartMove.019" value={draft.quantityMode} onChange={(e) => up({ quantityMode: e.target.value as Draft["quantityMode"] })}>
                     <option value="all">{t("smQtyAll")}</option>
                     <option value="fixed">{t("smQtyFixed")}</option>
                     <option value="percent">{t("smQtyPercent")}</option>
@@ -474,7 +479,7 @@ export function SmartMoveBuilder({
                 {draft.quantityMode === "percent" && decimal("percent", "smQtyPercentValue")}
                 {draft.quantityMode === "fixed" && (
                   <Field label={t("smShortage")}>
-                    <select value={draft.shortage} onChange={(e) => up({ shortage: e.target.value as Draft["shortage"] })}>
+                    <select data-help-id="SmartMove.020" value={draft.shortage} onChange={(e) => up({ shortage: e.target.value as Draft["shortage"] })}>
                       <option value="clamp">{t("smShortageClamp")}</option>
                       <option value="skip">{t("smShortageSkip")}</option>
                     </select>
@@ -491,16 +496,16 @@ export function SmartMoveBuilder({
                 {decimal("minBatch", "smMinBatch")}
                 {decimal("pack", "smPack")}
                 <Field label={t("smMaxRecipients")}>
-                  <input inputMode="numeric" maxLength={3} value={draft.maxRecipients} onChange={(e) => up({ maxRecipients: e.target.value })} {...bad("maxRecipients")} />
+                  <GuidedInput data-help-id="SmartMove.021" inputMode="numeric" maxLength={3} value={draft.maxRecipients} onChange={(e) => up({ maxRecipients: e.target.value })} {...bad("maxRecipients")} />
                 </Field>
                 <Field label={t("smPeriod")}>
-                  <input inputMode="numeric" maxLength={4} value={draft.periodDays} onChange={(e) => up({ periodDays: e.target.value })} {...bad("periodDays")} />
+                  <GuidedInput data-help-id="SmartMove.022" inputMode="numeric" maxLength={4} value={draft.periodDays} onChange={(e) => up({ periodDays: e.target.value })} {...bad("periodDays")} />
                 </Field>
                 <Field label={t("smCover")}>
-                  <input inputMode="numeric" maxLength={4} value={draft.coverDays} onChange={(e) => up({ coverDays: e.target.value })} {...bad("coverDays")} />
+                  <GuidedInput data-help-id="SmartMove.023" inputMode="numeric" maxLength={4} value={draft.coverDays} onChange={(e) => up({ coverDays: e.target.value })} {...bad("coverDays")} />
                 </Field>
                 <Field label={t("smMissing")}>
-                  <select value={draft.missingData} onChange={(e) => up({ missingData: e.target.value as Draft["missingData"] })}>
+                  <select data-help-id="SmartMove.024" value={draft.missingData} onChange={(e) => up({ missingData: e.target.value as Draft["missingData"] })}>
                     {(["deprioritize", "exclude", "reject", "zero"] as const).map((m) => (
                       <option key={m} value={m}>
                         {t(`smMissing_${m}` as Key)}
@@ -511,38 +516,42 @@ export function SmartMoveBuilder({
               </div>
               <p className="footnote">{t("smMissingHint")}</p>
               <label className="inline-check">
-                <input type="checkbox" checked={draft.respectMin} onChange={(e) => up({ respectMin: e.target.checked })} />
+                <GuidedInput data-help-id="SmartMove.025" type="checkbox" checked={draft.respectMin} onChange={(e) => up({ respectMin: e.target.checked })} />
                 {t("smRespectMin")}
               </label>
+              <HelpTooltip id="keepMin" />
               <label className="inline-check">
-                <input type="checkbox" checked={draft.respectMax} onChange={(e) => up({ respectMax: e.target.checked })} />
+                <GuidedInput data-help-id="SmartMove.026" type="checkbox" checked={draft.respectMax} onChange={(e) => up({ respectMax: e.target.checked })} />
                 {t("smRespectMax")}
               </label>
+              <HelpTooltip id="maxAtTarget" />
               <label className="inline-check">
-                <input type="checkbox" checked={draft.respectPack} onChange={(e) => up({ respectPack: e.target.checked })} />
+                <GuidedInput data-help-id="SmartMove.027" type="checkbox" checked={draft.respectPack} onChange={(e) => up({ respectPack: e.target.checked })} />
                 {t("smRespectPack")}
               </label>
+              <HelpTooltip id="pack" />
             </section>
             <section className="panel">
               <h3>{t("smExecution")}</h3>
               <div className="form-grid">
                 <Field label={t("smName")}>
-                  <input maxLength={200} value={draft.name} onChange={(e) => up({ name: e.target.value })} />
+                  <GuidedInput data-help-id="SmartMove.028" maxLength={200} value={draft.name} onChange={(e) => up({ name: e.target.value })} />
                 </Field>
                 <Field label={t("smNote")}>
-                  <input maxLength={500} value={draft.note} onChange={(e) => up({ note: e.target.value })} />
+                  <GuidedInput data-help-id="SmartMove.029" maxLength={500} value={draft.note} onChange={(e) => up({ note: e.target.value })} />
                 </Field>
                 <Field label={t("lotPolicy")}>
-                  <select value={draft.lotPolicy} onChange={(e) => up({ lotPolicy: e.target.value as Draft["lotPolicy"] })}>
+                  <select data-help-id="SmartMove.030" value={draft.lotPolicy} onChange={(e) => up({ lotPolicy: e.target.value as Draft["lotPolicy"] })}>
                     <option value="fefo">{t("lotFEFO")}</option>
                     <option value="fifo">{t("lotFIFO")}</option>
                   </select>
                 </Field>
               </div>
               <label className="inline-check">
-                <input type="checkbox" checked={draft.receive} onChange={(e) => up({ receive: e.target.checked })} />
+                <GuidedInput data-help-id="SmartMove.031" type="checkbox" checked={draft.receive} onChange={(e) => up({ receive: e.target.checked })} />
                 {t("smReceive")}
               </label>
+              <HelpTooltip id="receive" />
               <p className="footnote">{t("smReceiveHint")}</p>
             </section>
           </>
@@ -573,17 +582,17 @@ export function SmartMoveBuilder({
             ) : (
               <p className="footnote">{t("smRunNothing")}</p>
             )}
-            <button className="primary" disabled={!plan || !runner.canRun(plan)} onClick={() => void run()}>
+            <HelpButton data-help-disabled-reason={(!plan) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : (!runner.canRun(plan)) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : ""} data-help-id="SmartMove.032" className="primary" disabled={!plan || !runner.canRun(plan)} onClick={() => void run()}>
               {runner.runLabel}
-            </button>
+            </HelpButton>
           </section>
         )}
       </fieldset>
       <div className="row-actions">
-        <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>
+        <HelpButton data-help-disabled-reason={(step === 0) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="SmartMove.033" type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>
           {t("smBack")}
-        </button>
-        <button
+        </HelpButton>
+        <HelpButton data-help-disabled-reason={(step === steps.length - 1) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="SmartMove.034"
           type="button"
           disabled={step === steps.length - 1}
           onClick={() => {
@@ -593,7 +602,7 @@ export function SmartMoveBuilder({
           }}
         >
           {t("smNext")}
-        </button>
+        </HelpButton>
       </div>
       <p className="footnote">{t("smKeys")}</p>
     </div>
@@ -614,9 +623,11 @@ function PreviewPanel({
   const { t } = useUI();
   return (
     <section className="panel" aria-label={t("smStep5")}>
-      <button className="primary" disabled={calculating} onClick={onCalculate}>
+      <OperationReminder />
+      <p className="context-help">{t("smStep5")} <HelpTooltip id="preview" /></p>
+      <HelpButton data-help-disabled-reason={(calculating) ? "Дождитесь завершения текущей операции." : ""} data-help-id="SmartMove.035" className="primary" disabled={calculating} onClick={onCalculate}>
         {calculating ? t("smCalculating") : t("smCalculate")}
-      </button>
+      </HelpButton>
       {!plan && !calculating && <p className="footnote">{t("smPreviewEmpty")}</p>}
       {plan && (
         <>
@@ -663,7 +674,7 @@ function PreviewPanel({
             <>
               <h3>{t("smLines")}</h3>
               <Table
-                headers={[t("sku"), t("name"), t("smFrom"), t("smTo"), t("smQty"), t("smSenderAfter"), t("smTargetAfter"), t("smRank"), t("smWhy")]}
+                headers={[t("sku"), t("name"), t("smFrom"), t("smTo"), t("smQty"), t("smSenderAfter"), t("smTargetAfter"), t("smRank"), t("smWhy"), "Подробности"]}
                 rows={plan.lines.map((l) => [
                   l.sku,
                   l.name,
@@ -674,6 +685,11 @@ function PreviewPanel({
                   quantity(l.targetAfter),
                   l.rank ? `${l.rank}/${l.of}` : "—",
                   l.reason,
+                  <details key={`${l.sku}-${l.from}-${l.to}`} className="plan-line-details"><summary data-help-id="SmartMove.036">Расчёт: {l.sku}</summary>
+                    <p>{l.fromName}: {quantity(l.sourceBefore)} → {quantity(l.sourceAfter)}. {l.toName}: {quantity(l.targetBefore)} → {quantity(l.targetAfter)}.</p>
+                    <p>{l.reason}</p>
+                    <dl>{l.factors.map((factor, i) => <div key={i}><dt>{factor.key === "sales" ? "Продажи" : factor.key === "stock" ? "Доступно с ожидаемым приходом" : factor.key === "cap" ? "Вместимость" : factor.key}</dt><dd>{factor.value === null ? "Нет данных" : String(factor.value)}</dd></div>)}</dl>
+                  </details>,
                 ])}
               />
             </>
@@ -781,7 +797,7 @@ function History({ tick }: { tick: number }) {
             quantity(r.summary.quantity),
             t(`smStatus_${r.status}` as Key),
             r.status === "posted" ? (
-              <button key="r" onClick={() => void revert(r)}>
+              <button data-help-id="SmartMove.037" key="r" onClick={() => void revert(r)}>
                 {t("smRevert")}
               </button>
             ) : (
@@ -820,7 +836,7 @@ function Scenarios({ draft, setDraft, presets }: { draft: Draft; setDraft: (d: D
   };
   return (
     <details className="panel">
-      <summary>{t("smScenarios")}</summary>
+      <summary data-help-id="SmartMove.038">{t("smScenarios")}</summary>
       {error && (
         <p role="alert" className="error-text">
           {error}
@@ -829,7 +845,7 @@ function Scenarios({ draft, setDraft, presets }: { draft: Draft; setDraft: (d: D
       {message && <p role="status">{message}</p>}
       <div className="form-grid">
         <Field label={t("smPresetPick")}>
-          <select value={preset} onChange={(e) => setPreset(e.target.value)}>
+          <select data-help-id="SmartMove.039" value={preset} onChange={(e) => setPreset(e.target.value)}>
             <option value="">—</option>
             {presets.map((p) => (
               <option key={p.id} value={p.id}>
@@ -839,7 +855,7 @@ function Scenarios({ draft, setDraft, presets }: { draft: Draft; setDraft: (d: D
           </select>
         </Field>
         <Field label={t("smScenarioPick")}>
-          <select value={pick} onChange={(e) => setPick(e.target.value)}>
+          <select data-help-id="SmartMove.040" value={pick} onChange={(e) => setPick(e.target.value)}>
             <option value="">{list.length ? "—" : t("smScenarioNone")}</option>
             {list.map((s) => (
               <option key={s.name}>{s.name}</option>
@@ -847,12 +863,12 @@ function Scenarios({ draft, setDraft, presets }: { draft: Draft; setDraft: (d: D
           </select>
         </Field>
         <Field label={t("smScenarioName")}>
-          <input maxLength={200} value={name} onChange={(e) => setName(e.target.value)} />
+          <GuidedInput data-help-id="SmartMove.041" maxLength={200} value={name} onChange={(e) => setName(e.target.value)} />
         </Field>
       </div>
       {preset && <p className="footnote">{t(presets.find((p) => p.id === preset)?.hint ?? "smPresets")}</p>}
       <div className="row-actions">
-        <button
+        <HelpButton data-help-disabled-reason={(!preset) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="SmartMove.042"
           disabled={!preset}
           onClick={() => {
             const found = presets.find((p) => p.id === preset);
@@ -860,8 +876,8 @@ function Scenarios({ draft, setDraft, presets }: { draft: Draft; setDraft: (d: D
           }}
         >
           {t("smPresetLoad")}
-        </button>
-        <button
+        </HelpButton>
+        <HelpButton data-help-disabled-reason={(!pick) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="SmartMove.043"
           disabled={!pick}
           onClick={() => {
             const found = list.find((s) => s.name === pick);
@@ -872,8 +888,8 @@ function Scenarios({ draft, setDraft, presets }: { draft: Draft; setDraft: (d: D
           }}
         >
           {t("smScenarioLoad")}
-        </button>
-        <button
+        </HelpButton>
+        <HelpButton data-help-disabled-reason={(!name.trim()) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : ""} data-help-id="SmartMove.044"
           disabled={!name.trim()}
           onClick={() =>
             safe(async () => {
@@ -886,8 +902,8 @@ function Scenarios({ draft, setDraft, presets }: { draft: Draft; setDraft: (d: D
           }
         >
           {t("smScenarioSave")}
-        </button>
-        <button
+        </HelpButton>
+        <HelpButton data-help-disabled-reason={(!pick) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="SmartMove.045"
           disabled={!pick}
           onClick={() =>
             safe(async () => {
@@ -897,7 +913,7 @@ function Scenarios({ draft, setDraft, presets }: { draft: Draft; setDraft: (d: D
           }
         >
           {t("smScenarioDelete")}
-        </button>
+        </HelpButton>
       </div>
     </details>
   );
@@ -915,9 +931,9 @@ function TextCommand({ onParsed }: { onParsed: (spec: SmartMoveSpecInput) => voi
       <p className="footnote">{t("smTextHint")}</p>
       <div className="row-actions">
         <Field label={t("smTextTitle")}>
-          <input maxLength={1000} placeholder={t("smTextPlaceholder")} value={text} onChange={(e) => setText(e.target.value)} />
+          <GuidedInput data-help-id="SmartMove.046" maxLength={1000} placeholder={t("smTextPlaceholder")} value={text} onChange={(e) => setText(e.target.value)} />
         </Field>
-        <button
+        <HelpButton data-help-disabled-reason={(!text.trim()) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : ""} data-help-id="SmartMove.047"
           disabled={!text.trim()}
           onClick={() => {
             setError("");
@@ -931,7 +947,7 @@ function TextCommand({ onParsed }: { onParsed: (spec: SmartMoveSpecInput) => voi
           }}
         >
           {t("smTextParse")}
-        </button>
+        </HelpButton>
       </div>
       {error && (
         <p role="alert" className="error-text">
@@ -1080,7 +1096,7 @@ export function SmartTablePanel({
       : null;
   const roleSelect = (role: SmartRole, required: boolean) => (
     <Field key={role} label={t(`smRole_${role}` as Key)}>
-      <select
+      <select data-help-id="SmartMove.048"
         value={mapping[role] ?? ""}
         onChange={(e) => setMapping({ ...mapping, [role]: e.target.value || undefined })}
         aria-invalid={required && !mapping[role] ? true : undefined}
@@ -1107,7 +1123,7 @@ export function SmartTablePanel({
         {info && <p role="status" className="footnote">{info}</p>}
         <div className="form-grid">
           <Field label={t("smTblStoreFrom")}>
-            <select value={mapping.storeFrom} onChange={(e) => setMapping({ ...mapping, storeFrom: e.target.value as TableMapping["storeFrom"] })}>
+            <select data-help-id="SmartMove.049" value={mapping.storeFrom} onChange={(e) => setMapping({ ...mapping, storeFrom: e.target.value as TableMapping["storeFrom"] })}>
               <option value="column">{t("smTblFromColumn")}</option>
               <option value="sheet">{t("smTblFromSheet")}</option>
               <option value="file">{t("smTblFromFile")}</option>
@@ -1119,14 +1135,14 @@ export function SmartTablePanel({
         </div>
         {!ready && selected.length > 0 && <p className="footnote">{t("smTblNeedMapping")}</p>}
         <label className="inline-check">
-          <input type="checkbox" checked={blank} onChange={(e) => setBlank(e.target.checked)} />
+          <GuidedInput data-help-id="SmartMove.050" type="checkbox" checked={blank} onChange={(e) => setBlank(e.target.checked)} />
           {t("smBlankZero")}
         </label>
         <div className="row-actions">
           <Field label={t("smSchemaName")}>
-            <input maxLength={200} value={schemaName} onChange={(e) => setSchemaName(e.target.value)} />
+            <GuidedInput data-help-id="SmartMove.051" maxLength={200} value={schemaName} onChange={(e) => setSchemaName(e.target.value)} />
           </Field>
-          <button
+          <HelpButton data-help-disabled-reason={(!ready) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (!schemaName.trim()) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : ""} data-help-id="SmartMove.052"
             disabled={!ready || !schemaName.trim()}
             onClick={() =>
               void act<SmartMoveSchema[]>("smartMoveSchemaSave", { name: schemaName.trim(), headers: first?.headers ?? [], mapping: parsed.success ? parsed.data : undefined })
@@ -1135,7 +1151,7 @@ export function SmartTablePanel({
             }
           >
             {t("smSchemaSave")}
-          </button>
+          </HelpButton>
         </div>
       </fieldset>
       {catalog && (

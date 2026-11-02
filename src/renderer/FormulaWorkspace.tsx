@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput, GuidedTextarea } from "./guidance";
 import { useState } from "react";
 import {
   excelVersions,
@@ -48,7 +50,7 @@ export function FormulaWorkspace({
         {message && <p role="status">{message}</p>}
         <div className="form-grid">
           <Field label={t("fxVersion")}>
-            <select
+            <select data-help-id="FormulaWorkspace.001"
               value={version}
               onChange={(e) => {
                 setVersion(e.target.value as ExcelVersion);
@@ -65,7 +67,7 @@ export function FormulaWorkspace({
             </select>
           </Field>
           <Field label={t("fxProvider")}>
-            <select
+            <select data-help-id="FormulaWorkspace.002"
               value={provider}
               onChange={(e) => setProvider(e.target.value as FormulaProvider)}
             >
@@ -79,7 +81,7 @@ export function FormulaWorkspace({
         </div>
         <p className="footnote">{t("fxProfileHint")}</p>
         <Field label={t("fxTask")}>
-          <textarea
+          <GuidedTextarea data-help-id="FormulaWorkspace.003"
             rows={3}
             maxLength={4000}
             value={task}
@@ -91,7 +93,7 @@ export function FormulaWorkspace({
         </Field>
         {preview && (
           <label className="check">
-            <input
+            <GuidedInput data-help-id="FormulaWorkspace.004"
               type="checkbox"
               checked={headers}
               onChange={(e) => {
@@ -104,7 +106,7 @@ export function FormulaWorkspace({
         )}
         <p className="notice">{t("fxPrivacy")}</p>
         <div className="toolbar">
-          <button
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!task.trim()) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="FormulaWorkspace.005"
             disabled={busy || !task.trim()}
             onClick={() =>
               run(async () => {
@@ -128,8 +130,8 @@ export function FormulaWorkspace({
             }
           >
             {t("fxPrepare")}
-          </button>
-          <button
+          </HelpButton>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!prompt) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : ""} data-help-id="FormulaWorkspace.006"
             disabled={busy || !prompt}
             onClick={() =>
               run(async () => {
@@ -139,24 +141,24 @@ export function FormulaWorkspace({
             }
           >
             {t("fxCopy")}
-          </button>
-          <button
+          </HelpButton>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="FormulaWorkspace.007"
             disabled={busy}
             onClick={() =>
               run(() => act("excelFormulaProviderOpen", { provider }))
             }
           >
             {t("fxOpen")} · {formulaProviders[provider].name}
-          </button>
+          </HelpButton>
         </div>
         {prompt && (
           <Field label={t("fxPrompt")}>
-            <textarea rows={7} readOnly value={prompt} />
+            <GuidedTextarea data-help-id="FormulaWorkspace.008" rows={7} readOnly value={prompt} />
           </Field>
         )}
         <p className="footnote">{t("fxExample")}</p>
         <Field label={t("fxSyntax")}>
-          <select
+          <select data-help-id="FormulaWorkspace.009"
             value={syntax}
             onChange={(e) => {
               setSyntax(e.target.value as FormulaSyntax);
@@ -168,7 +170,7 @@ export function FormulaWorkspace({
           </select>
         </Field>
         <Field label={t("fxFormula")}>
-          <textarea
+          <GuidedTextarea data-help-id="FormulaWorkspace.010"
             rows={3}
             maxLength={9000}
             value={formula}
@@ -178,7 +180,7 @@ export function FormulaWorkspace({
             }}
           />
         </Field>
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!formula.trim()) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="FormulaWorkspace.011"
           disabled={busy || !formula.trim()}
           onClick={() =>
             run(async () =>
@@ -193,7 +195,7 @@ export function FormulaWorkspace({
           }
         >
           {t("fxCheck")}
-        </button>
+        </HelpButton>
         <p className="footnote">{t("fxLimit")}</p>
         {check && (
           <section aria-label={t("fxNormalized")} className="notice">
@@ -223,14 +225,14 @@ export function FormulaWorkspace({
           </section>
         )}
         <Field label={t("fxCell")}>
-          <input
+          <GuidedInput data-help-id="FormulaWorkspace.012"
             value={cell}
             maxLength={9}
             onChange={(e) => setCell(e.target.value.toUpperCase())}
           />
         </Field>
         <p className="footnote">{t("fxExportHint")}</p>
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!check?.compatible) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (!/^[A-Z]{1,3}[1-9]\d{0,5}$/.test(cell)) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="FormulaWorkspace.013"
           className="primary"
           disabled={
             busy || !check?.compatible || !/^[A-Z]{1,3}[1-9]\d{0,5}$/.test(cell)
@@ -251,7 +253,7 @@ export function FormulaWorkspace({
           }
         >
           {t("fxExport")}
-        </button>
+        </HelpButton>
       </fieldset>
     </Modal>
   );

@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   isChannelConfig,
@@ -14,6 +16,8 @@ import {
 import type { Key } from "./i18n";
 import { Field, Table, useUI, errorText, localizedMessage } from "./ui";
 import { ConnectionsPanel } from "./Connections";
+import { ModelPolicy } from "./ModelPolicy";
+import { ConnectorCenter } from "./ConnectorCenter";
 
 // Раздел «Интеграции»: необязательные внешние сервисы. Токен принимается один раз и сразу
 // шифруется в main; обратно в окно он не приходит, поэтому поле всегда пустое.
@@ -41,6 +45,7 @@ export function IntegrationsPage() {
     <div className="integrations-page">
       <p className="footnote">{t("igIntro")}</p>
       <ConnectionsPanel />
+      <ConnectorCenter />
       {error && (
         <p className="error-text" role="alert">
           {error}
@@ -123,7 +128,7 @@ function IntegrationCard({
         )}
       </p>
       <label className="inline-check">
-        <input
+        <GuidedInput data-help-id="Integrations.001"
           type="checkbox"
           checked={enabled}
           onChange={(e) => setEnabled(e.target.checked)}
@@ -134,7 +139,7 @@ function IntegrationCard({
         {kind === "telegram" ? (
           field(
             t("igChatId"),
-            <input
+            <GuidedInput data-help-id="Integrations.002"
               value={(config as TelegramConfig).chatId}
               maxLength={40}
               onChange={(e) => patch({ chatId: e.target.value })}
@@ -142,10 +147,10 @@ function IntegrationCard({
           )
         ) : kind === "llm" ? (
           <>
-            <button disabled={busy} onClick={() => patch(OPENROUTER_SOL)}>{t("igSolPreset")}</button>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Integrations.003" disabled={busy} onClick={() => patch(OPENROUTER_SOL)}>{t("igSolPreset")}</HelpButton>
             {field(
               t("igBaseUrl"),
-              <input
+              <GuidedInput data-help-id="Integrations.004"
                 value={(config as LlmConfig).baseUrl}
                 maxLength={300}
                 placeholder={OPENROUTER_SOL.baseUrl}
@@ -154,7 +159,7 @@ function IntegrationCard({
             )}
             {field(
               t("igModelName"),
-              <input
+              <GuidedInput data-help-id="Integrations.005"
                 value={(config as LlmConfig).model}
                 maxLength={100}
                 placeholder={OPENROUTER_SOL.model}
@@ -166,7 +171,7 @@ function IntegrationCard({
           <>
             {field(
               t("igUrl"),
-              <input
+              <GuidedInput data-help-id="Integrations.006"
                 value={(config as WebhookConfig).url}
                 maxLength={500}
                 onChange={(e) => patch({ url: e.target.value })}
@@ -174,7 +179,7 @@ function IntegrationCard({
             )}
             {field(
               t("igHeader"),
-              <input
+              <GuidedInput data-help-id="Integrations.007"
                 value={(config as WebhookConfig).headerName}
                 maxLength={64}
                 onChange={(e) => patch({ headerName: e.target.value })}
@@ -183,6 +188,7 @@ function IntegrationCard({
           </>
         )}
       </div>
+      {kind === "llm" && <ModelPolicy config={config as LlmConfig} patch={patch} dirty={dirty} />}
       <p className="footnote">
         {t(
           kind === "telegram"
@@ -195,7 +201,7 @@ function IntegrationCard({
       {isChannelConfig(config) && (
         <div className="form-grid">
           <label className="inline-check">
-            <input
+            <GuidedInput data-help-id="Integrations.008"
               type="checkbox"
               checked={config.mirror}
               onChange={(e) => patch({ mirror: e.target.checked })}
@@ -204,7 +210,7 @@ function IntegrationCard({
           </label>
           {field(
             t("igMinLevel"),
-            <select
+            <select data-help-id="Integrations.009"
               value={config.minLevel}
               onChange={(e) =>
                 patch({ minLevel: e.target.value as NotifyLevel })
@@ -223,7 +229,7 @@ function IntegrationCard({
       {kind === "telegram" && (
         <>
           <label className="inline-check">
-            <input
+            <GuidedInput data-help-id="Integrations.010"
               type="checkbox"
               checked={Boolean((config as TelegramConfig).receiveCommands)}
               onChange={(e) => patch({ receiveCommands: e.target.checked })}
@@ -242,7 +248,7 @@ function IntegrationCard({
                 ? "igTokenWebhook"
                 : "igKeyModel",
           ),
-          <input
+          <GuidedInput data-help-id="Integrations.011"
             type="password"
             autoComplete="off"
             spellCheck={false}
@@ -251,7 +257,7 @@ function IntegrationCard({
             onChange={(e) => setSecret(e.target.value)}
           />,
         )}
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!encryption) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (!secret.trim()) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Integrations.012"
           disabled={busy || !encryption || !secret.trim()}
           aria-label={`${t("igTokenSave")}: ${title}`}
           onClick={() =>
@@ -264,8 +270,8 @@ function IntegrationCard({
           }
         >
           {t("igTokenSave")}
-        </button>
-        <button
+        </HelpButton>
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!info.secret) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Integrations.013"
           disabled={busy || !info.secret}
           aria-label={`${t("igTokenClear")}: ${title}`}
           onClick={() =>
@@ -275,22 +281,22 @@ function IntegrationCard({
           }
         >
           {t("igTokenClear")}
-        </button>
+        </HelpButton>
       </div>
       <p className="footnote" role="status">
         {info.secret ? t("igTokenSaved") : t("igTokenMissing")}
       </p>
 
       <div className="toolbar">
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Integrations.014"
           className="primary"
           disabled={busy}
           aria-label={`${t("igSave")}: ${title}`}
           onClick={save}
         >
           {t("igSave")}
-        </button>
-        <button
+        </HelpButton>
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (dirty) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Integrations.015"
           disabled={busy || dirty}
           title={dirty ? t("igTestFirst") : undefined}
           aria-label={`${t("igTest")}: ${title}`}
@@ -304,7 +310,7 @@ function IntegrationCard({
           }
         >
           {t("igTest")}
-        </button>
+        </HelpButton>
       </div>
       {status && (
         <p

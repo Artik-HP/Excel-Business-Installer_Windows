@@ -82,6 +82,10 @@ export const llmConfig = z.object({
     }),
   /** Имя модели, как его ждёт сервер. */
   model: z.string().trim().max(100),
+  fallbackModel: z.string().trim().max(100).optional(),
+  maxTokens: z.number().int().min(128).max(32768).optional(),
+  allowFileContent: z.boolean().optional(),
+  dailyBudgetUsd: z.number().finite().min(0).max(10000).optional(),
 });
 export type TelegramConfig = z.output<typeof telegramConfig>;
 export type WebhookConfig = z.output<typeof webhookConfig>;
@@ -93,6 +97,8 @@ export const isChannelConfig = (
 ): c is TelegramConfig | WebhookConfig => "mirror" in c;
 
 export const integrationActions = {
+  integrationModels: z.object({}).strict(),
+  integrationUsage: z.object({}).strict(),
   telegramRead: z.object({ command: z.enum(["help", "report", "stock", "orders", "critical"]), search: z.string().trim().max(100).default("") }),
   /** Список с состоянием; секреты не возвращаются. */
   integrations: z.object({}),
@@ -143,3 +149,5 @@ export type IntegrationList = {
   encryption: boolean;
   items: IntegrationInfo[];
 };
+export type LlmUsage = { day: string; requests: number; promptTokens: number; completionTokens: number; costUsd: number; unknownCostRequests: number; reservedUsd: number };
+export type LlmModel = { id: string; name: string; contextLength: number | null; promptUsdPerToken: number | null; completionUsdPerToken: number | null };

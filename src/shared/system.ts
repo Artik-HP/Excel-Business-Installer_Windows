@@ -2,6 +2,8 @@ import { z } from "zod";
 
 // Служебные действия: версия схемы и проверка целостности базы.
 export const systemActions = {
+  /** Main открывает только включённое в пакет руководство. Путь из окна не принимается. */
+  manualOpen: z.object({}).strict(),
   backgroundStatus: z.object({}),
   backgroundSet: z.object({ enabled: z.boolean() }),
   backgroundQuit: z.object({}),

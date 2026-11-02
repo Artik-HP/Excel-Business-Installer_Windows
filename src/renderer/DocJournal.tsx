@@ -1,3 +1,4 @@
+import { HelpButton } from "./HoverHelp";
 import { useEffect, useState } from "react";
 import {
   numberedKinds,
@@ -62,7 +63,7 @@ export function DocJournal({ reload }: { reload: number }) {
       <div className="toolbar">
         <label className="inline-check">
           {t("docJournalFilter")}
-          <select
+          <select data-help-id="DocJournal.001"
             aria-label={t("docJournalFilter")}
             value={kind}
             onChange={(e) => {
@@ -96,30 +97,30 @@ export function DocJournal({ reload }: { reload: number }) {
             new Date(r.created).toLocaleString(),
             <span
               key="s"
-              className={"badge " + (r.status === "issued" ? "green" : "amber")}
+              data-help-status={r.status} data-help-status-topic="document" tabIndex={0} className={"badge " + (r.status === "issued" ? "green" : "amber")}
             >
               {t(`docStatus_${r.status}` as Key)}
             </span>,
             <span key="a" className="row-actions">
-              <button disabled={busy} onClick={() => show(r)}>
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="DocJournal.002" disabled={busy} onClick={() => show(r)}>
                 {t("docOpen")}
-              </button>
-              <button
+              </HelpButton>
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="DocJournal.003"
                 disabled={busy}
                 aria-label={`${t("docPdf")}: ${r.number}`}
                 onClick={() => file("docPdf", r)}
               >
                 PDF
-              </button>
-              <button
+              </HelpButton>
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="DocJournal.004"
                 disabled={busy}
                 aria-label={`${t("docXlsx")}: ${r.number}`}
                 onClick={() => file("docXlsx", r)}
               >
                 XLSX
-              </button>
+              </HelpButton>
               {r.status === "issued" && (
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="DocJournal.005"
                   disabled={busy}
                   aria-label={`${t("docCancel")}: ${r.number}`}
                   onClick={() =>
@@ -132,7 +133,7 @@ export function DocJournal({ reload }: { reload: number }) {
                   }
                 >
                   {t("docCancel")}
-                </button>
+                </HelpButton>
               )}
             </span>,
           ])}

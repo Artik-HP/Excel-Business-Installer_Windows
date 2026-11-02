@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import type { Key } from "./i18n";
 import { useUI } from "./ui";
+import { useGuidance } from "./guidance";
 
 // «Быстрый старт» на главной: четыре шага, после которых в программе есть что смотреть. Отметки считаются по данным
 // (магазин, товары, остатки, продажи), поэтому не надо ничего ставить вручную. Карточка исчезает, когда все шаги
@@ -9,6 +10,7 @@ import { useUI } from "./ui";
 const HIDDEN = "storeflow.quickstart.hidden";
 
 export function QuickStart() {
+  const guidance = useGuidance();
   const { t, data, navigate } = useUI();
   const [hidden, setHidden] = useState(() => {
     try {
@@ -30,7 +32,7 @@ export function QuickStart() {
     { done: data.metrics.sales > 0, title: "gdQsStep4", hint: "gdQsHint4", path: `${t("sales")} → ${t("newSale")}`, to: "sales" },
   ];
   const done = steps.filter((step) => step.done).length;
-  if (data.demo || hidden || done === steps.length) return null;
+  if (data.demo || hidden || done === steps.length || (guidance && (!guidance.preferences.beginner || guidance.preferences.mode === "advanced"))) return null;
   return (
     <section className="panel quickstart" aria-labelledby="qs-title">
       <div className="qs-head">
@@ -54,7 +56,7 @@ export function QuickStart() {
             {step.done ? (
               <span className="qs-done">{t("gdQsDone")}</span>
             ) : (
-              <button aria-label={`${t("gdQsOpen")}: ${t(step.title)}`} onClick={() => navigate(step.to)}>
+              <button data-help-key={step.title} data-help-id="QuickStart.001" aria-label={`${t("gdQsOpen")}: ${t(step.title)}`} onClick={() => navigate(step.to)}>
                 {t("gdQsOpen")}
               </button>
             )}
@@ -62,9 +64,9 @@ export function QuickStart() {
         ))}
       </ol>
       <div className="toolbar qs-foot">
-        <button onClick={() => navigate("help")}>{t("gdQsGuide")}</button>
-        <button onClick={() => navigate("settings")}>{t("gdQsBackup")}</button>
-        <button
+        <button data-help-id="QuickStart.002" onClick={() => navigate("help")}>{t("gdQsGuide")}</button>
+        <button data-help-id="QuickStart.003" onClick={() => navigate("settings")}>{t("gdQsBackup")}</button>
+        <button data-help-id="QuickStart.004"
           onClick={() => {
             try {
               localStorage.setItem(HIDDEN, "1");

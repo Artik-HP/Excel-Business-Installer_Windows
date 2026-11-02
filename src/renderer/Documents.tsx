@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput, GuidedTextarea } from "./guidance";
 import { useEffect, useMemo, useState } from "react";
 import { scaled } from "../core/numbers";
 import type { Product } from "../shared/contracts";
@@ -95,7 +97,7 @@ export function DocumentsPage() {
       <p className="footnote">{t("docIntro")}</p>
       <div className="tabs" role="tablist">
         {tabs.map(([k, label]) => (
-          <button
+          <button data-help-key={label} data-help-id="Documents.001"
             key={k}
             role="tab"
             aria-selected={tab === k}
@@ -369,7 +371,7 @@ function CreateTab({
       <section className="panel doc-params">
         <div className="form-grid">
           <Field label={t("docKind")}>
-            <select
+            <select data-help-id="Documents.002"
               value={kind}
               onChange={(e) => setKind(e.target.value as Kind)}
             >
@@ -381,7 +383,7 @@ function CreateTab({
             </select>
           </Field>
           <Field label={t("docLang")}>
-            <select
+            <select data-help-id="Documents.003"
               value={lang}
               onChange={(e) => setLang(e.target.value as DocLang)}
             >
@@ -395,7 +397,7 @@ function CreateTab({
         {kind === "posted" && (
           <>
             <Field label={t("docPostedKind")}>
-              <select
+              <select data-help-id="Documents.004"
                 value={postedKind}
                 onChange={(e) => {
                   setPostedKind(e.target.value);
@@ -420,7 +422,7 @@ function CreateTab({
                   return (
                     <li key={r.id}>
                       <label>
-                        <input
+                        <GuidedInput data-help-id="Documents.005"
                           type="radio"
                           name="posted"
                           checked={postedId === r.id}
@@ -473,7 +475,7 @@ function CreateTab({
           ) : (
             <>
               <Field label={t("docPickOrder")}>
-                <select
+                <select data-help-id="Documents.006"
                   value={orderId}
                   onChange={(e) => setOrderId(e.target.value)}
                 >
@@ -501,14 +503,14 @@ function CreateTab({
         {(kind === "offer" || kind === "invoice") && (
           <>
             <Field label={t("docCustomer")}>
-              <input
+              <GuidedInput data-help-id="Documents.007"
                 value={customer}
                 maxLength={300}
                 onChange={(e) => setCustomer(e.target.value)}
               />
             </Field>
             <Field label={t("docCustomerDetails")}>
-              <textarea
+              <GuidedTextarea data-help-id="Documents.008"
                 rows={3}
                 maxLength={1000}
                 value={details}
@@ -517,7 +519,7 @@ function CreateTab({
             </Field>
             {kind === "offer" && (
               <Field label={t("docValidUntil")}>
-                <input
+                <GuidedInput data-help-id="Documents.009"
                   type="date"
                   value={validUntil}
                   onChange={(e) => setValidUntil(e.target.value)}
@@ -537,7 +539,7 @@ function CreateTab({
                 rows={lines.map((l) => [
                   l.sku,
                   l.name,
-                  <input
+                  <GuidedInput data-help-id="Documents.010"
                     key="q"
                     className="num"
                     aria-label={`${t("docQty")}: ${l.sku}`}
@@ -546,7 +548,7 @@ function CreateTab({
                       patchLine(setLines, l.key, { qty: e.target.value })
                     }
                   />,
-                  <input
+                  <GuidedInput data-help-id="Documents.011"
                     key="p"
                     className="num"
                     aria-label={`${t("docPrice")}: ${l.sku}`}
@@ -555,7 +557,7 @@ function CreateTab({
                       patchLine(setLines, l.key, { price: e.target.value })
                     }
                   />,
-                  <button
+                  <button data-help-id="Documents.012"
                     key="x"
                     aria-label={`${t("docRemoveLine")}: ${l.sku}`}
                     onClick={() =>
@@ -568,7 +570,7 @@ function CreateTab({
               />
             )}
             <Field label={t("docNote")}>
-              <textarea
+              <GuidedTextarea data-help-id="Documents.013"
                 rows={2}
                 maxLength={2000}
                 value={note}
@@ -581,7 +583,7 @@ function CreateTab({
         {kind === "priceList" && (
           <div className="form-grid">
             <Field label={t("docPriceKind")}>
-              <select
+              <select data-help-id="Documents.014"
                 value={priceKind}
                 onChange={(e) =>
                   setPriceKind(e.target.value as typeof priceKind)
@@ -592,7 +594,7 @@ function CreateTab({
               </select>
             </Field>
             <Field label={t("docCategory")}>
-              <select
+              <select data-help-id="Documents.015"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
               >
@@ -603,7 +605,7 @@ function CreateTab({
               </select>
             </Field>
             <label className="inline-check">
-              <input
+              <GuidedInput data-help-id="Documents.016"
                 type="checkbox"
                 checked={inStock}
                 onChange={(e) => setInStock(e.target.checked)}
@@ -612,7 +614,7 @@ function CreateTab({
             </label>
             {inStock && (
               <Field label={t("docStore")}>
-                <select
+                <select data-help-id="Documents.017"
                   value={store}
                   onChange={(e) => setStore(e.target.value)}
                 >
@@ -626,7 +628,7 @@ function CreateTab({
               </Field>
             )}
             <label className="inline-check">
-              <input
+              <GuidedInput data-help-id="Documents.018"
                 type="checkbox"
                 checked={barcode}
                 onChange={(e) => setBarcode(e.target.checked)}
@@ -650,7 +652,7 @@ function CreateTab({
                 rows={tags.map((l) => [
                   l.sku,
                   l.name,
-                  <input
+                  <GuidedInput data-help-id="Documents.019"
                     key="q"
                     className="num"
                     aria-label={`${t("docCopies")}: ${l.sku}`}
@@ -659,7 +661,7 @@ function CreateTab({
                       patchLine(setTags, l.key, { qty: e.target.value })
                     }
                   />,
-                  <button
+                  <button data-help-id="Documents.020"
                     key="x"
                     aria-label={`${t("docRemoveLine")}: ${l.sku}`}
                     onClick={() =>
@@ -673,7 +675,7 @@ function CreateTab({
             )}
             <div className="form-grid">
               <Field label={t("docLayout")}>
-                <select
+                <select data-help-id="Documents.021"
                   value={layout}
                   onChange={(e) => setLayout(e.target.value as Layout)}
                 >
@@ -685,7 +687,7 @@ function CreateTab({
                 </select>
               </Field>
               <Field label={t("docCode")}>
-                <select
+                <select data-help-id="Documents.022"
                   value={code}
                   onChange={(e) => setCode(e.target.value as typeof code)}
                 >
@@ -698,7 +700,7 @@ function CreateTab({
               </Field>
             </div>
             <label className="inline-check">
-              <input
+              <GuidedInput data-help-id="Documents.023"
                 type="checkbox"
                 checked={showSku}
                 onChange={(e) => setShowSku(e.target.checked)}
@@ -712,7 +714,7 @@ function CreateTab({
           <div className="form-grid">
             {kind === "report" && (
               <Field label={t("docReport")}>
-                <select
+                <select data-help-id="Documents.024"
                   value={report}
                   onChange={(e) => setReport(e.target.value as typeof report)}
                 >
@@ -725,7 +727,7 @@ function CreateTab({
               </Field>
             )}
             <Field label={t("docStore")}>
-              <select value={store} onChange={(e) => setStore(e.target.value)}>
+              <select data-help-id="Documents.025" value={store} onChange={(e) => setStore(e.target.value)}>
                 <option value="">{t("docAllStores")}</option>
                 {data.stores.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -735,14 +737,14 @@ function CreateTab({
               </select>
             </Field>
             <Field label={t("docFrom")}>
-              <input
+              <GuidedInput data-help-id="Documents.026"
                 type="date"
                 value={from}
                 onChange={(e) => setFrom(e.target.value)}
               />
             </Field>
             <Field label={t("docTo")}>
-              <input
+              <GuidedInput data-help-id="Documents.027"
                 type="date"
                 value={to}
                 onChange={(e) => setTo(e.target.value)}
@@ -758,20 +760,20 @@ function CreateTab({
         )}
         <div className="toolbar">
           {needsIssue && (
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!build) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (!!build.journalId) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Documents.028"
               className="primary"
               disabled={busy || !build || !!build.journalId}
               onClick={issue}
             >
               {t("docIssue")}
-            </button>
+            </HelpButton>
           )}
-          <button disabled={busy || !ready} onClick={() => save("docPdf")}>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!ready) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Documents.029" disabled={busy || !ready} onClick={() => save("docPdf")}>
             {t("docPdf")}
-          </button>
-          <button disabled={busy || !ready} onClick={() => save("docXlsx")}>
+          </HelpButton>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!ready) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Documents.030" disabled={busy || !ready} onClick={() => save("docXlsx")}>
             {t("docXlsx")}
-          </button>
+          </HelpButton>
         </div>
         {needsIssue && build && !build.journalId && (
           <p className="footnote">{t("docDraftHint")}</p>

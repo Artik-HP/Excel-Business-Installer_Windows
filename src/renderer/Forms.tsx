@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput, GuidedTextarea } from "./guidance";
 import { useEffect, useState, type FormEvent } from "react";
 import type {
   Product,
@@ -81,7 +83,7 @@ export function ProductForm({
           </p>
         )}
         <Field label={t("active")}>
-          <input
+          <GuidedInput data-help-id="Forms.001"
             type="checkbox"
             name="active"
             defaultChecked={product?.active ?? true}
@@ -91,7 +93,7 @@ export function ProductForm({
           {(["sku", "name", "barcode", "category", "brand"] as const).map(
             (k) => (
               <Field key={k} label={t(k)} hint={productHint(t, k)}>
-                <input
+                <GuidedInput data-help-key={k} data-help-id="Forms.002"
                   name={k}
                   defaultValue={product?.[k] ?? ""}
                   required={k === "sku" || k === "name"}
@@ -101,7 +103,7 @@ export function ProductForm({
             ),
           )}
           <Field label={t("unit")}>
-            <select name="unit" defaultValue={product?.unit ?? "pcs"}>
+            <select data-help-id="Forms.003" name="unit" defaultValue={product?.unit ?? "pcs"}>
               {(["pcs", "kg", "l"] as const).map((k) => (
                 <option key={k} value={k}>
                   {t(k)}
@@ -111,7 +113,7 @@ export function ProductForm({
           </Field>
           {(["cost", "price", "minimum", "tax"] as const).map((k) => (
             <Field key={k} label={t(k)} hint={productHint(t, k)}>
-              <input
+              <GuidedInput data-help-key={k} data-help-id="Forms.004"
                 name={k}
                 inputMode="decimal"
                 defaultValue={String(
@@ -122,7 +124,7 @@ export function ProductForm({
             </Field>
           ))}
           <Field label={t("supplier")}>
-            <select name="supplier" defaultValue={product?.supplier ?? ""}>
+            <select data-help-id="Forms.005" name="supplier" defaultValue={product?.supplier ?? ""}>
               <option value="">—</option>
               {data.suppliers
                 .filter((s) => s.active || s.id === product?.supplier)
@@ -134,24 +136,24 @@ export function ProductForm({
             </select>
           </Field>
           <Field label={t("description")}>
-            <textarea
+            <GuidedTextarea data-help-id="Forms.006"
               name="description"
               defaultValue={product?.description ?? ""}
             />
           </Field>
         </div>
         <details>
-          <summary>{t("stMoreFields")}</summary>
+          <summary data-help-id="Forms.007">{t("stMoreFields")}</summary>
           <div className="form-grid">
             <Field label={t("stWholesale")}>
-              <input
+              <GuidedInput data-help-id="Forms.008"
                 name="wholesale"
                 inputMode="decimal"
                 defaultValue={String((product?.wholesale ?? 0) / 100)}
               />
             </Field>
             <Field label={t("stManufacturer")}>
-              <input
+              <GuidedInput data-help-id="Forms.009"
                 name="manufacturer"
                 maxLength={150}
                 defaultValue={product?.manufacturer ?? ""}
@@ -168,7 +170,7 @@ export function ProductForm({
                       : "stPack",
                 )}
               >
-                <input
+                <GuidedInput data-help-id="Forms.010"
                   name={k}
                   inputMode="decimal"
                   defaultValue={String((product?.[k] ?? 0) / 1000)}
@@ -176,7 +178,7 @@ export function ProductForm({
               </Field>
             ))}
             <Field label={t("stShelfDays")}>
-              <input
+              <GuidedInput data-help-id="Forms.011"
                 name="shelfDays"
                 type="number"
                 min={0}
@@ -185,14 +187,14 @@ export function ProductForm({
               />
             </Field>
             <Field label={t("stLocation")}>
-              <input
+              <GuidedInput data-help-id="Forms.012"
                 name="location"
                 maxLength={150}
                 defaultValue={product?.location ?? ""}
               />
             </Field>
             <Field label={t("stImage")}>
-              <input
+              <GuidedInput data-help-id="Forms.013"
                 name="image"
                 maxLength={500}
                 defaultValue={product?.image ?? ""}
@@ -201,12 +203,12 @@ export function ProductForm({
           </div>
         </details>
         <div className="modal-actions">
-          <button type="button" onClick={close}>
+          <button data-help-id="Forms.014" type="button" onClick={close}>
             {t("cancel")}
           </button>
-          <button className="primary" disabled={busy}>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Forms.015" className="primary" disabled={busy}>
             {t("save")}
-          </button>
+          </HelpButton>
         </div>
       </form>
       {product ? (
@@ -277,10 +279,10 @@ export function EntityForm({
           </p>
         )}
         <Field label={t("name")}>
-          <input name="name" defaultValue={entity?.name ?? ""} required />
+          <GuidedInput data-help-id="Forms.016" name="name" defaultValue={entity?.name ?? ""} required />
         </Field>
         <Field label={t("active")}>
-          <input
+          <GuidedInput data-help-id="Forms.017"
             name="active"
             type="checkbox"
             defaultChecked={entity ? Boolean(entity.active) : true}
@@ -288,32 +290,32 @@ export function EntityForm({
         </Field>
         {kind === "store" && (
           <Field label={t("stKindLabel")}>
-            <select name="kind" defaultValue={store?.kind ?? "store"}>
+            <select data-help-id="Forms.018" name="kind" defaultValue={store?.kind ?? "store"}>
               <option value="store">{t("stKindStore")}</option>
               <option value="warehouse">{t("stKindWarehouse")}</option>
             </select>
           </Field>
         )}
         <Field label={t("address")}>
-          <input
+          <GuidedInput data-help-id="Forms.019"
             name="address"
             defaultValue={store?.address ?? supplier?.address ?? ""}
           />
         </Field>
         <Field label={t("contact")}>
-          <input name="contact" defaultValue={entity?.contact ?? ""} />
+          <GuidedInput data-help-id="Forms.020" name="contact" defaultValue={entity?.contact ?? ""} />
         </Field>
         {kind === "supplier" && (
           <div className="form-grid">
             <Field label={t("stPhone")}>
-              <input
+              <GuidedInput data-help-id="Forms.021"
                 name="phone"
                 maxLength={60}
                 defaultValue={supplier?.phone ?? ""}
               />
             </Field>
             <Field label={t("stEmail")}>
-              <input
+              <GuidedInput data-help-id="Forms.022"
                 name="email"
                 type="email"
                 maxLength={200}
@@ -321,7 +323,7 @@ export function EntityForm({
               />
             </Field>
             <Field label={t("stCurrency")}>
-              <select name="currency" defaultValue={supplier?.currency ?? ""}>
+              <select data-help-id="Forms.023" name="currency" defaultValue={supplier?.currency ?? ""}>
                 <option value="">{t("stNone")}</option>
                 {(["UAH", "RUB", "EUR", "USD"] as const).map((c) => (
                   <option key={c}>{c}</option>
@@ -329,14 +331,14 @@ export function EntityForm({
               </select>
             </Field>
             <Field label={t("stPaymentTerms")}>
-              <input
+              <GuidedInput data-help-id="Forms.024"
                 name="paymentTerms"
                 maxLength={300}
                 defaultValue={supplier?.paymentTerms ?? ""}
               />
             </Field>
             <Field label={t("stLeadDays")}>
-              <input
+              <GuidedInput data-help-id="Forms.025"
                 name="leadDays"
                 type="number"
                 min={0}
@@ -345,14 +347,14 @@ export function EntityForm({
               />
             </Field>
             <Field label={t("stMinOrder")}>
-              <input
+              <GuidedInput data-help-id="Forms.026"
                 name="minOrder"
                 inputMode="decimal"
                 defaultValue={String((supplier?.minOrder ?? 0) / 100)}
               />
             </Field>
             <Field label={t("stNote")}>
-              <textarea
+              <GuidedTextarea data-help-id="Forms.027"
                 name="note"
                 maxLength={1000}
                 defaultValue={supplier?.note ?? ""}
@@ -361,12 +363,12 @@ export function EntityForm({
           </div>
         )}
         <div className="modal-actions">
-          <button type="button" onClick={close}>
+          <button data-help-id="Forms.028" type="button" onClick={close}>
             {t("cancel")}
           </button>
-          <button className="primary" disabled={busy}>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Forms.029" className="primary" disabled={busy}>
             {t("save")}
-          </button>
+          </HelpButton>
         </div>
       </form>
     </Modal>
@@ -506,7 +508,7 @@ export function DocumentForm({
         )}
         <div className="form-grid">
           <Field label={t("store")}>
-            <select name="store" defaultValue={store} required>
+            <select data-help-id="Forms.030" name="store" defaultValue={store} required>
               <option value="">{t("selectStore")}</option>
               {data.stores
                 .filter((s) => s.active)
@@ -519,7 +521,7 @@ export function DocumentForm({
           </Field>
           {!sale && (
             <Field label={t("operation")}>
-              <select value={kind} onChange={(e) => setKind(e.target.value)}>
+              <select data-help-id="Forms.031" value={kind} onChange={(e) => setKind(e.target.value)}>
                 {(
                   [
                     "receipt",
@@ -538,7 +540,7 @@ export function DocumentForm({
           )}
           {kind === "transfer" && (
             <Field label={t("target")}>
-              <select name="target" required>
+              <select data-help-id="Forms.032" name="target" required>
                 <option value="">—</option>
                 {data.stores
                   .filter((s) => s.active)
@@ -551,14 +553,14 @@ export function DocumentForm({
             </Field>
           )}
           <Field label={t("note")}>
-            <input name="note" required={kind === "adjustment"} />
+            <GuidedInput data-help-id="Forms.033" name="note" required={kind === "adjustment"} />
           </Field>
         </div>
         <Field label={t("search")}>
-          <input value={query} onChange={(e) => setQuery(e.target.value)} />
+          <GuidedInput data-help-id="Forms.034" value={query} onChange={(e) => setQuery(e.target.value)} />
         </Field>
         <Field label={t("lotPolicy")}>
-          <select
+          <select data-help-id="Forms.035"
             value={lotPolicy}
             onChange={(e) => setLotPolicy(e.target.value as "fifo" | "fefo")}
           >
@@ -571,7 +573,7 @@ export function DocumentForm({
           {lines.map((line, i) => (
             <div className="doc-line" key={line.key}>
               <Field label={t("products")}>
-                <select
+                <select data-help-id="Forms.036"
                   required
                   value={line.product}
                   onChange={(e) => {
@@ -593,7 +595,7 @@ export function DocumentForm({
                 </select>
               </Field>
               <Field label={t("quantity")}>
-                <input
+                <GuidedInput data-help-id="Forms.037"
                   required
                   value={line.qty}
                   onChange={(e) => update(i, { qty: e.target.value })}
@@ -601,7 +603,7 @@ export function DocumentForm({
               </Field>
               {(sale || kind === "receipt" || kind === "adjustment") && (
                 <Field label={t(sale ? "price" : "cost")}>
-                  <input
+                  <GuidedInput data-help-id="Forms.038"
                     value={line.price}
                     onChange={(e) => update(i, { price: e.target.value })}
                   />
@@ -609,13 +611,13 @@ export function DocumentForm({
               )}
               {sale && (
                 <Field label={t("discount")}>
-                  <input
+                  <GuidedInput data-help-id="Forms.039"
                     value={line.discount}
                     onChange={(e) => update(i, { discount: e.target.value })}
                   />
                 </Field>
               )}
-              <button
+              <HelpButton data-help-disabled-reason={(lines.length === 1) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="Forms.040"
                 type="button"
                 disabled={lines.length === 1}
                 onClick={() =>
@@ -623,24 +625,24 @@ export function DocumentForm({
                 }
               >
                 {t("remove")}
-              </button>
+              </HelpButton>
               <details>
-                <summary>{t("lotTitle")}</summary>
+                <summary data-help-id="Forms.041">{t("lotTitle")}</summary>
                 <Field label={t("lotCode")}>
-                  <input
+                  <GuidedInput data-help-id="Forms.042"
                     value={line.batch ?? ""}
                     onChange={(e) => update(i, { batch: e.target.value })}
                   />
                 </Field>
                 <Field label={t("lotSerials")}>
-                  <input
+                  <GuidedInput data-help-id="Forms.043"
                     value={line.serials ?? ""}
                     onChange={(e) => update(i, { serials: e.target.value })}
                   />
                 </Field>
                 {(kind === "receipt" || kind === "adjustment") && (
                   <Field label={t("lotExpiry")}>
-                    <input
+                    <GuidedInput data-help-id="Forms.044"
                       type="date"
                       value={line.expiry ?? ""}
                       onChange={(e) => update(i, { expiry: e.target.value })}
@@ -651,7 +653,7 @@ export function DocumentForm({
             </div>
           ))}
         </div>
-        <button
+        <button data-help-id="Forms.045"
           type="button"
           onClick={() =>
             setLines((prev) => [
@@ -671,7 +673,7 @@ export function DocumentForm({
         {sale && (
           <div className="sale-total">
             <Field label={t("discount")}>
-              <input
+              <GuidedInput data-help-id="Forms.046"
                 value={discount}
                 onChange={(e) => setDiscount(e.target.value)}
               />
@@ -682,12 +684,12 @@ export function DocumentForm({
           </div>
         )}
         <div className="modal-actions">
-          <button type="button" onClick={close}>
+          <button data-help-id="Forms.047" type="button" onClick={close}>
             {t("cancel")}
           </button>
-          <button className="primary" disabled={busy}>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Forms.048" className="primary" disabled={busy}>
             {t("post")}
-          </button>
+          </HelpButton>
         </div>
       </form>
     </Modal>
@@ -737,20 +739,21 @@ export function ReturnForm({
             key={l.id}
             label={`${l.name} · ${quantity(l.qty - l.returned)} ${t(l.unit as Key)}`}
           >
-            <input
+            <GuidedInput data-help-disabled-reason={(l.returned === l.qty) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Forms.049"
               name={l.id}
+              placeholder="Например: 1"
               defaultValue="0"
               disabled={l.returned === l.qty}
             />
           </Field>
         ))}
         <div className="modal-actions">
-          <button type="button" onClick={close}>
+          <button data-help-id="Forms.050" type="button" onClick={close}>
             {t("cancel")}
           </button>
-          <button className="primary" disabled={busy}>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Forms.051" className="primary" disabled={busy}>
             {t("post")}
-          </button>
+          </HelpButton>
         </div>
       </form>
     </Modal>

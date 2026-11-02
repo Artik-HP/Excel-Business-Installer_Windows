@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useState } from "react";
 import { Field, useUI, errorText } from "./ui";
 type Status = { enabled: boolean; available: boolean; taskName: string };
@@ -31,7 +33,7 @@ export function BackgroundPanel() {
       {status && (
         <>
           <Field label={t("bgEnable")}>
-            <input
+            <GuidedInput data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!status.available) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Background.001"
               type="checkbox"
               checked={status.enabled}
               disabled={busy || !status.available}
@@ -45,7 +47,7 @@ export function BackgroundPanel() {
           <p>{status.available ? status.taskName : t("bgInstalledOnly")}</p>
         </>
       )}
-      <button
+      <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Background.002"
         disabled={busy}
         onClick={() =>
           void confirm(t("bgQuitConfirm"))
@@ -54,7 +56,7 @@ export function BackgroundPanel() {
         }
       >
         {t("bgQuit")}
-      </button>
+      </HelpButton>
     </section>
   );
 }

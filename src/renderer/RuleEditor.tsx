@@ -1,8 +1,11 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import type { CondNode, CondOp, GroupNode, RuleNode } from "../shared/rules";
 import { condOps } from "../shared/rules";
 import { tradeOps } from "../shared/trading";
 import type { Key } from "./i18n";
 import { useUI } from "./ui";
+import { FieldHint, HelpTooltip } from "./guidance";
 
 // Редактор правил отбора строк: условия, группы И/ИЛИ, инверсия НЕ, вложенность до 5 уровней.
 const withValue: CondOp[] = [
@@ -67,7 +70,7 @@ function Select({
   label: string;
 }) {
   return (
-    <select
+    <select data-help-id="RuleEditor.001"
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
@@ -137,7 +140,7 @@ function ConditionEditor({
           </Select>
         ) : (
           <>
-            <input
+            <GuidedInput data-help-id="RuleEditor.002"
               aria-label={t("f_value")}
               placeholder={
                 wordList.includes(node.op) ? t("ruleWordsHint") : t("f_value")
@@ -146,7 +149,7 @@ function ConditionEditor({
               onChange={(e) => patch({ value: e.target.value })}
             />
             {twoValues.includes(node.op) && (
-              <input
+              <GuidedInput data-help-id="RuleEditor.003"
                 aria-label={t("f_to")}
                 placeholder={t("f_to")}
                 value={node.value2 ?? ""}
@@ -157,7 +160,7 @@ function ConditionEditor({
         ))}
       {comparable.includes(node.op) && (
         <label className="inline-check">
-          <input
+          <GuidedInput data-help-id="RuleEditor.004"
             type="checkbox"
             checked={usesColumn}
             onChange={(e) =>
@@ -211,7 +214,7 @@ function ConditionEditor({
       )}
       {textual.includes(node.op) && (
         <label className="inline-check">
-          <input
+          <GuidedInput data-help-id="RuleEditor.005"
             type="checkbox"
             checked={!!node.matchCase}
             onChange={(e) => patch({ matchCase: e.target.checked })}
@@ -220,14 +223,14 @@ function ConditionEditor({
         </label>
       )}
       <label className="inline-check">
-        <input
+        <GuidedInput data-help-id="RuleEditor.006"
           type="checkbox"
           checked={!!node.not}
           onChange={(e) => patch({ not: e.target.checked || undefined })}
         />
         {t("ruleNot")}
       </label>
-      <button type="button" onClick={onRemove}>
+      <button data-help-id="RuleEditor.007" type="button" onClick={onRemove}>
         {t("ruleRemove")}
       </button>
     </div>
@@ -262,6 +265,8 @@ function GroupEditor({
   return (
     <div className="rule-group" data-depth={depth}>
       <div className="rule-head">
+        <HelpTooltip id="logic" />
+        <HelpTooltip id="empty" />
         <Select
           label={t("f_mode")}
           value={node.op}
@@ -271,7 +276,7 @@ function GroupEditor({
           <option value="or">{t("ruleOr")}</option>
         </Select>
         <label className="inline-check">
-          <input
+          <GuidedInput data-help-id="RuleEditor.008"
             type="checkbox"
             checked={!!node.not}
             onChange={(e) =>
@@ -281,11 +286,12 @@ function GroupEditor({
           {t("ruleNot")}
         </label>
         {onRemove && (
-          <button type="button" onClick={onRemove}>
+          <button data-help-id="RuleEditor.009" type="button" onClick={onRemove}>
             {t("ruleRemove")}
           </button>
         )}
       </div>
+      <FieldHint>{node.not ? "НЕ: исключить результат этой группы. " : ""}{node.op === "and" ? "И: выполняются все условия группы." : "ИЛИ: выполняется хотя бы одно условие группы."}</FieldHint>
       {!node.rules.length && <p className="footnote">{t("ruleNone")}</p>}
       {node.rules.map((rule, i) =>
         rule.type === "group" ? (
@@ -312,7 +318,7 @@ function GroupEditor({
         ),
       )}
       <div className="toolbar">
-        <button
+        <HelpButton data-help-disabled-reason={(!headers.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="RuleEditor.010"
           type="button"
           disabled={!headers.length}
           onClick={() =>
@@ -320,8 +326,8 @@ function GroupEditor({
           }
         >
           {t("ruleAddCond")}
-        </button>
-        <button
+        </HelpButton>
+        <HelpButton data-help-disabled-reason={(depth >= 4) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="RuleEditor.011"
           type="button"
           disabled={depth >= 4}
           onClick={() =>
@@ -329,7 +335,7 @@ function GroupEditor({
           }
         >
           {t("ruleAddGroup")}
-        </button>
+        </HelpButton>
       </div>
     </div>
   );

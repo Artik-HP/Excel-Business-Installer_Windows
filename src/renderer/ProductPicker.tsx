@@ -1,3 +1,4 @@
+import { GuidedInput } from "./guidance";
 import { useEffect, useState } from "react";
 import type { Product } from "../shared/contracts";
 import { useUI, errorText } from "./ui";
@@ -39,7 +40,7 @@ export function ProductPicker({
   return (
     <div className="picker">
       {error && <p role="alert" className="error-text">{error}</p>}
-      <input
+      <GuidedInput data-help-id="ProductPicker.001"
         aria-label={label}
         placeholder={label}
         value={query}
@@ -49,7 +50,7 @@ export function ProductPicker({
         <ul className="picker-list">
           {found.map((p) => (
             <li key={p.id}>
-              <button
+              <button data-help-id="ProductPicker.002"
                 type="button"
                 onClick={() => {
                   onPick(p);

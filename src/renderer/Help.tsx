@@ -1,12 +1,16 @@
+import { GuidedInput } from "./guidance";
 import { Fragment, useMemo, useState } from "react";
 import guideSource from "../../docs/USER_GUIDE_RU.md?raw";
+import manualSource from "../../docs/USER_MANUAL_RU.md?raw";
 import { parseGuide, sectionMatches, type Block, type Inline } from "./markdown";
-import { useUI } from "./ui";
+import { errorText, useUI } from "./ui";
+import { LessonList, useGuidance } from "./guidance";
 
 // Раздел «Справка»: подробная инструкция (docs/USER_GUIDE_RU.md) внутри программы — работает без интернета. Текст
 // превращается в данные разборщиком markdown.ts и рисуется элементами React: в окно он не попадает как разметка.
 // Оглавление — не тег <nav>: так в окне по-прежнему один «nav» — меню разделов.
 const guide = parseGuide(guideSource);
+const manual = parseGuide(manualSource);
 
 function goTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -23,7 +27,7 @@ function Inlines({ parts }: { parts: Inline[] }) {
         ) : part.kind === "code" ? (
           <code key={i}>{part.text}</code>
         ) : (
-          <a
+          <a data-help-id="Help.001"
             key={i}
             href={`#${part.id}`}
             onClick={(e) => {
@@ -112,19 +116,31 @@ function BlockView({ block }: { block: Block }) {
   }
 }
 
-export function HelpPage() {
+export function HelpPage({ allowed }: { allowed: readonly string[] }) {
   const { t } = useUI();
+  const guidance = useGuidance();
   const [query, setQuery] = useState("");
+  const [full, setFull] = useState(false);
+  const [error, setError] = useState("");
+  const book = full ? manual : guide;
   const sections = useMemo(
-    () => (query.trim() ? guide.sections.filter((section) => sectionMatches(section, query)) : guide.sections),
-    [query],
+    () => (query.trim() ? book.sections.filter((section) => sectionMatches(section, query)) : book.sections),
+    [query, book],
   );
   const searching = query.trim() !== "";
   const lang = document.documentElement.lang;
   return (
+    <>
+    <LessonList allowed={allowed} />
+    <div className="toolbar" role="group" aria-label="Вариант справочника">
+      <button data-help-id="Help.002" type="button" aria-pressed={!full} onClick={() => { setFull(false); setQuery(""); }}>Инструкция по разделам</button>
+      <button data-help-id="Help.003" type="button" aria-pressed={full} onClick={() => { setFull(true); setQuery(""); }}>Полное руководство — 14 глав</button>
+      <button data-help-id="Help.004" type="button" onClick={() => { setError(""); void window.storeflow.call("manualOpen").catch(e => setError(errorText(e))); }}>{guidance?.labels.offline}</button>
+    </div>
+    {error && <p className="error-text" role="alert">{error}</p>}
     <div className="help-page">
       <div className="help-side">
-        <input
+        <GuidedInput data-help-id="Help.005"
           type="search"
           data-page-search="true"
           aria-label={t("gdHelpSearch")}
@@ -137,7 +153,7 @@ export function HelpPage() {
           <ol>
             {sections.map((section) => (
               <li key={section.id}>
-                <a
+                <a data-help-id="Help.006"
                   href={`#${section.id}`}
                   onClick={(e) => {
                     e.preventDefault();
@@ -153,7 +169,7 @@ export function HelpPage() {
       </div>
       <article className="help-body">
         {lang && lang !== "ru" && <p className="notice">{t("gdHelpRuOnly")}</p>}
-        {!searching && <Blocks blocks={guide.intro} />}
+        {!searching && <Blocks blocks={book.intro} />}
         {sections.map((section) => (
           // Без aria-labelledby: иначе каждая из 25 глав стала бы отдельной «областью» для программ чтения с экрана.
           <section key={section.id}>
@@ -167,9 +183,10 @@ export function HelpPage() {
           </p>
         )}
         <p>
-          <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>{t("gdHelpTop")}</button>
+          <button data-help-id="Help.007" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>{t("gdHelpTop")}</button>
         </p>
       </article>
     </div>
+    </>
   );
 }

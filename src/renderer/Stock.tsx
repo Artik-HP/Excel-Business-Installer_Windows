@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useState, type FormEvent } from "react";
 import type { Balance, Product, Supplier } from "../shared/contracts";
 import type {
@@ -67,25 +69,25 @@ export function ReserveForm({
         </p>
         <div className="form-grid">
           <Field label={t("quantity")}>
-            <input name="qty" inputMode="decimal" defaultValue="1" required />
+            <GuidedInput data-help-id="Stock.001" name="qty" inputMode="decimal" defaultValue="1" required />
           </Field>
           <Field label={t("stCustomer")}>
-            <input name="customer" maxLength={200} />
+            <GuidedInput data-help-id="Stock.002" name="customer" maxLength={200} />
           </Field>
           <Field label={t("stUntil")}>
-            <input name="until" type="date" />
+            <GuidedInput data-help-id="Stock.003" name="until" type="date" />
           </Field>
           <Field label={t("stNote")}>
-            <input name="note" maxLength={1000} />
+            <GuidedInput data-help-id="Stock.004" name="note" maxLength={1000} />
           </Field>
         </div>
         <div className="modal-actions">
-          <button type="button" onClick={close}>
+          <button data-help-id="Stock.005" type="button" onClick={close}>
             {t("cancel")}
           </button>
-          <button className="primary" disabled={busy}>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Stock.006" className="primary" disabled={busy}>
             {t("stReserve")}
-          </button>
+          </HelpButton>
         </div>
       </form>
     </Modal>
@@ -114,7 +116,7 @@ export function ReservationsPanel() {
       <div className="panel-heading">
         <h2>{t("reservations")}</h2>
         <label className="inline-check">
-          <input
+          <GuidedInput data-help-id="Stock.007"
             type="checkbox"
             checked={all}
             onChange={(e) => {
@@ -165,7 +167,7 @@ export function ReservationsPanel() {
               {t(`stStatus_${r.status}` as Key)}
             </span>,
             r.status === "active" ? (
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Stock.008"
                 key="a"
                 disabled={busy}
                 onClick={() =>
@@ -176,7 +178,7 @@ export function ReservationsPanel() {
                 }
               >
                 {t("stRelease")}
-              </button>
+              </HelpButton>
             ) : (
               "—"
             ),
@@ -243,7 +245,7 @@ export function MovementsPanel() {
       <h2>{t("stMovements")}</h2>
       <p className="footnote">{t("stMovementsHint")}</p>
       <div className="toolbar">
-        <select
+        <select data-help-id="Stock.009"
           aria-label={t("store")}
           value={store}
           onChange={(e) => {
@@ -258,7 +260,7 @@ export function MovementsPanel() {
             </option>
           ))}
         </select>
-        <select
+        <select data-help-id="Stock.010"
           aria-label={t("operation")}
           value={kind}
           onChange={(e) => {
@@ -273,13 +275,13 @@ export function MovementsPanel() {
             </option>
           ))}
         </select>
-        <input
+        <GuidedInput data-help-id="Stock.011"
           aria-label={t("stFindProduct")}
           placeholder={t("stFindProduct")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <select
+        <select data-help-id="Stock.012"
           aria-label={t("products")}
           value={product}
           onChange={(e) => {
@@ -329,7 +331,7 @@ export function MovementsPanel() {
         <span>
           {page.rows.length} / {page.total} {t("stRecords")}
         </span>
-        <button
+        <HelpButton data-help-disabled-reason={(page.rows.length >= page.total) ? "Достигнута граница текущего списка или шага." : (limit >= MOVEMENT_ROWS_LIMIT) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="Stock.013"
           disabled={
             page.rows.length >= page.total || limit >= MOVEMENT_ROWS_LIMIT
           }
@@ -338,7 +340,7 @@ export function MovementsPanel() {
           }
         >
           {t("stMore")}
-        </button>
+        </HelpButton>
         {/* Предел окна: кнопка выше на нём не работает, поэтому он назван явно, а не молчаливо отключает показ. */}
         {limit >= MOVEMENT_ROWS_LIMIT && page.rows.length < page.total && (
           <span className="footnote" role="status">
@@ -421,7 +423,7 @@ export function ProductExtras({ product }: { product: Product }) {
             r.leadDays || "—",
             <div className="row-actions" key="a">
               {!r.primary && (
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Stock.014"
                   type="button"
                   disabled={busy}
                   onClick={() =>
@@ -441,9 +443,9 @@ export function ProductExtras({ product }: { product: Product }) {
                   }
                 >
                   {t("stMakePrimary")}
-                </button>
+                </HelpButton>
               )}
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Stock.015"
                 type="button"
                 disabled={busy}
                 onClick={() =>
@@ -456,7 +458,7 @@ export function ProductExtras({ product }: { product: Product }) {
                 }
               >
                 {t("stRemove")}
-              </button>
+              </HelpButton>
             </div>,
           ])}
         />
@@ -472,7 +474,7 @@ export function ProductExtras({ product }: { product: Product }) {
       >
         <div className="form-grid">
           <Field label={t("supplier")}>
-            <select name="supplier" required defaultValue="">
+            <select data-help-id="Stock.016" name="supplier" required defaultValue="">
               <option value="" disabled>
                 —
               </option>
@@ -484,28 +486,28 @@ export function ProductExtras({ product }: { product: Product }) {
             </select>
           </Field>
           <Field label={t("stSupplierCode")}>
-            <input name="code" maxLength={100} />
+            <GuidedInput data-help-id="Stock.017" name="code" maxLength={100} />
           </Field>
           <Field label={t("stSupplierPrice")}>
-            <input name="price" inputMode="decimal" />
+            <GuidedInput data-help-id="Stock.018" name="price" inputMode="decimal" />
           </Field>
           <Field label={t("stMoq")}>
-            <input name="moq" inputMode="decimal" />
+            <GuidedInput data-help-id="Stock.019" name="moq" inputMode="decimal" />
           </Field>
           <Field label={t("stLeadDays")}>
-            <input name="leadDays" type="number" min={0} max={3650} />
+            <GuidedInput data-help-id="Stock.020" name="leadDays" type="number" min={0} max={3650} />
           </Field>
           <label className="inline-check">
-            <input name="primary" type="checkbox" />
+            <GuidedInput data-help-id="Stock.021" name="primary" type="checkbox" />
             {t("stPrimary")}
           </label>
         </div>
-        <button disabled={busy || !suppliers.length}>
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!suppliers.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="Stock.022" disabled={busy || !suppliers.length}>
           {t("stSaveSupplier")}
-        </button>
+        </HelpButton>
       </form>
       <details>
-        <summary>{t("stPriceHistory")}</summary>
+        <summary data-help-id="Stock.023">{t("stPriceHistory")}</summary>
         {!history.length ? (
           <p className="footnote">{t("stNoHistory")}</p>
         ) : (

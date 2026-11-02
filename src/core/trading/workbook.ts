@@ -77,7 +77,7 @@ export type TradeSession = {
   used: Set<string>;
   busy?: boolean;
   document?: { path: string; savedAt: string };
-  recovery?: { owner: string; demo: boolean; id: string; fingerprint?: string; savedAt?: string };
+  recovery?: { owner: string; demo: boolean; id: string; fingerprint?: string; savedAt?: string; draft?: import("../../shared/trading.js").TradeDraft };
 };
 const hash = (buffer: Buffer) =>
   createHash("sha256").update(buffer).digest("hex");

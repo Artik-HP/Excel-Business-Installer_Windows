@@ -41,8 +41,8 @@ function RecentOperations() {
         ])}
       />
       <div className="row-actions">
-        <button onClick={() => navigate("history")}>{t("history")}</button>
-        <button onClick={() => navigate("smartmove")}>{t("smartmove")}</button>
+        <button data-help-id="Dashboard.001" onClick={() => navigate("history")}>{t("history")}</button>
+        <button data-help-id="Dashboard.002" onClick={() => navigate("smartmove")}>{t("smartmove")}</button>
       </div>
     </section>
   );
@@ -90,7 +90,7 @@ export function Dashboard({ extended = false }: { extended?: boolean }) {
     <>
       <div className="kpis">
         {cards.map((c, i) => (
-          <article className={"kpi kpi-" + i} key={c.label}>
+          <article className={"kpi kpi-" + i} key={c.label} tabIndex={0} data-help-metric={["revenue", "profit", "sales", "inventory"][i]}>
             <p>{c.label}</p>
             <strong>{c.value}</strong>
             <span>{c.hint}</span>

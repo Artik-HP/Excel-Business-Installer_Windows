@@ -18,6 +18,8 @@ type Node = {
   children: Node[];
 };
 export type WorkbookHooks = {
+  /** Read-only provenance observer; never changes parsed values or validation policy. */
+  cellInfo?: (info: { sheet: string; address: string; kind: "formula-empty" | "formula-no-cache" | "excel-error"; value: string }) => void;
   cancelled?: () => boolean;
   progress?: (phase: string, done: number, total: number) => void;
   /** Предел общих строк в памяти (число и символы); больше — индекс на диске. Для проверок. */
@@ -406,6 +408,8 @@ export class StreamingWorkbook {
         const value = child(cell, "v");
         let text = value?.text ?? "";
         const address = cell.attrs.r ?? `R${number}C${col}`;
+        if (child(cell, "f") && !text) this.hooks.cellInfo?.({ sheet: sheetName, address, kind: value && cell.attrs.t === "str" ? "formula-empty" : "formula-no-cache", value: text });
+        if (cell.attrs.t === "e" && text.trim()) this.hooks.cellInfo?.({ sheet: sheetName, address, kind: "excel-error", value: text.trim() });
         // Настоящая дата ячейки: редактор показывает ISO-текст, а книга при сохранении получает дату.
         let when: Date | undefined;
         if (child(cell, "f") && (!value || (!text && cell.attrs.t !== "str")))

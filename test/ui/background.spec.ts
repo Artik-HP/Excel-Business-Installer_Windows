@@ -6,6 +6,8 @@ import { randomUUID } from "node:crypto";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { Service } from "../../src/core/service";
+import { Licensing } from "../../src/core/licensing";
+import { createHash } from "node:crypto";
 test("background: scheduled reports execute without a BrowserWindow, one instance, then UI can reopen", async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "sf-bg-ui-"));
   const data = path.join(root, "data");
@@ -40,6 +42,11 @@ test("background: scheduled reports execute without a BrowserWindow, one instanc
   svc.db.run("INSERT OR REPLACE INTO settings VALUES('autoBackup','daily')");
   svc.workflow.dispose();
   svc.db.close();
+  // Fixture represents a profile whose user already started the trial.
+  // A background-only first launch intentionally must not grant a new trial.
+  const accessRoot = process.env.STOREFLOW_PACKAGED_EXE
+    ? path.join(process.env.STOREFLOW_VERIFICATION_ROOT!, createHash("sha256").update(data).digest("hex")) : data;
+  new Licensing({ files: process.env.STOREFLOW_PACKAGED_EXE ? [path.join(accessRoot, "a.json"), path.join(accessRoot, "b.json")] : [path.join(data, "access-primary.json"), path.join(data, "access-mirror.json")], publicKey: "", start: true });
   const env: Record<string, string> = {
     ...Object.fromEntries(
       Object.entries(process.env).filter(

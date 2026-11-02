@@ -2,6 +2,11 @@ import { z } from "zod";
 import { WORKING_TABLE_COLUMNS } from "./table-limits.js";
 import { id, text, amount, qty, exportReports } from "./primitives.js";
 import { systemActions } from "./system.js";
+import { licenseActions } from "./licensing.js";
+import { updateActions } from "./updates.js";
+import { backupCenterActions } from "./backups.js";
+import { connectorActions } from "./connectors.js";
+import { fileCheckActions } from "./file-check.js";
 import { tableActions, encodingChoice, delimiterChoice } from "./table.js";
 import { tradingActions } from "./trading.js";
 import { formulaActions } from "./excel-compatibility.js";
@@ -412,6 +417,11 @@ const coreActions = {
 export const actions = {
   ...coreActions,
   ...systemActions,
+  ...licenseActions,
+  ...updateActions,
+  ...backupCenterActions,
+  ...connectorActions,
+  ...fileCheckActions,
   ...tableActions,
   ...tradingActions,
   ...formulaActions,

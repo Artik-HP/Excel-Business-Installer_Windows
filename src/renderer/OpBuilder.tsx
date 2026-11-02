@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useState } from "react";
 import type { CleanOpInput, CleanOpName } from "../shared/clean";
 import { cleanOpNames } from "../shared/clean";
@@ -325,7 +327,7 @@ export function OpBuilder({
   return (
     <div className="op-builder">
       <div className="toolbar">
-        <select
+        <select data-help-id="OpBuilder.001"
           aria-label={t("dtAddStep")}
           value={next}
           onChange={(e) => setNext(e.target.value as CleanOpName)}
@@ -336,7 +338,7 @@ export function OpBuilder({
             </option>
           ))}
         </select>
-        <button
+        <button data-help-id="OpBuilder.002"
           type="button"
           className="primary"
           onClick={() => onChange([...ops, make(next)])}
@@ -355,23 +357,23 @@ export function OpBuilder({
                 {i + 1}. {t(`op_${raw.op}` as Key)}
               </h3>
               <span className="row-actions">
-                <button
+                <HelpButton data-help-disabled-reason={(i === 0) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="OpBuilder.003"
                   type="button"
                   disabled={i === 0}
                   onClick={() => move(i, -1)}
                   aria-label={t("dtMoveUp")}
                 >
                   ↑
-                </button>
-                <button
+                </HelpButton>
+                <HelpButton data-help-disabled-reason={(i === ops.length - 1) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="OpBuilder.004"
                   type="button"
                   disabled={i === ops.length - 1}
                   onClick={() => move(i, 1)}
                   aria-label={t("dtMoveDown")}
                 >
                   ↓
-                </button>
-                <button
+                </HelpButton>
+                <button data-help-id="OpBuilder.005"
                   type="button"
                   onClick={() => onChange(ops.filter((_, j) => j !== i))}
                 >
@@ -397,7 +399,7 @@ export function OpBuilder({
                           </legend>
                           {headers.map((h) => (
                             <label key={h} className="inline-check">
-                              <input
+                              <GuidedInput data-help-id="OpBuilder.006"
                                 type="checkbox"
                                 checked={selected.includes(h)}
                                 onChange={(e) => {
@@ -420,7 +422,7 @@ export function OpBuilder({
                       return (
                         <label className="field" key={f.name}>
                           <span>{t(f.label)}</span>
-                          <select
+                          <select data-help-key={f.label} data-help-id="OpBuilder.007"
                             aria-label={t(f.label)}
                             value={(value as string) ?? ""}
                             onChange={(e) =>
@@ -437,7 +439,7 @@ export function OpBuilder({
                       return (
                         <label className="field" key={f.name}>
                           <span>{t(f.label)}</span>
-                          <select
+                          <select data-help-key={f.label} data-help-id="OpBuilder.008"
                             aria-label={t(f.label)}
                             value={(value as string) ?? f.options[0][0]}
                             onChange={(e) =>
@@ -455,7 +457,7 @@ export function OpBuilder({
                     case "bool":
                       return (
                         <label className="inline-check" key={f.name}>
-                          <input
+                          <GuidedInput data-help-key={f.label} data-help-id="OpBuilder.009"
                             type="checkbox"
                             checked={!!value}
                             onChange={(e) =>
@@ -469,9 +471,10 @@ export function OpBuilder({
                       return (
                         <label className="field" key={f.name}>
                           <span>{t(f.label)}</span>
-                          <input
+                          <GuidedInput data-help-key={f.label} data-help-id="OpBuilder.010"
                             aria-label={t(f.label)}
                             type="number"
+                            placeholder="Например: 1"
                             value={value === undefined ? "" : String(value)}
                             onChange={(e) =>
                               set(i, {
@@ -489,9 +492,10 @@ export function OpBuilder({
                       return (
                         <label className="field" key={f.name}>
                           <span>{t(f.label)}</span>
-                          <input
+                          <GuidedInput data-help-key={f.label} data-help-id="OpBuilder.011"
                             aria-label={t(f.label)}
                             value={Array.isArray(value) ? value.join(", ") : ""}
+                            placeholder={f.kind === "numlist" ? "Например: 1, 2, 3" : "Значения через запятую"}
                             onChange={(e) => {
                               const parts = e.target.value
                                 .split(",")
@@ -521,7 +525,7 @@ export function OpBuilder({
                       return (
                         <label className="field" key={f.name}>
                           <span>{t(f.label)}</span>
-                          <input
+                          <GuidedInput data-help-key={f.label} data-help-id="OpBuilder.012"
                             aria-label={t(f.label)}
                             placeholder={
                               f.kind === "text" ? f.placeholder : undefined

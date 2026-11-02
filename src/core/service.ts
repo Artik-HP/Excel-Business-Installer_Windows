@@ -1,6 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import type { Licensing } from "./licensing.js";
+import { rescueWork } from "./license-recovery.js";
+import { checkFile } from "./file-check.js";
 import {
   actions,
   type Action,
@@ -35,6 +38,7 @@ import { humanizeDbError } from "./errors.js";
 import { likePattern } from "./search-fold.js";
 import { TRANSIT_LIST_LIMIT } from "../shared/limits.js";
 import { parseDecimalSetting, resolveDecimal } from "./table/csv.js";
+import { BackupCenter } from "./backup-center.js";
 
 const catalogFilter =
   "(storeflow_fold(name) LIKE ? ESCAPE '\\' OR storeflow_fold(sku) LIKE ? ESCAPE '\\' OR storeflow_fold(barcode) LIKE ? ESCAPE '\\') AND (?='' OR category=?)";
@@ -43,6 +47,13 @@ const catalogFilter =
 export const AUTO_BACKUPS_KEPT = 30;
 
 export class Service {
+  readonly backupCenter = new BackupCenter(this);
+  access?: Licensing;
+  assertLicensed(action: string, input?: unknown) { this.access?.assert(action, input); }
+  get licensed() { return this.access?.status().writable ?? true; }
+  accessRecovery?: Awaited<ReturnType<typeof rescueWork>>;
+  private accessDraftFiles = new Map<string, string>();
+  async rescueAccessWork() { return this.accessRecovery = await rescueWork(this); }
   db!: Database;
   ledger!: Ledger;
   analytics!: Analytics;
@@ -307,6 +318,37 @@ export class Service {
     const schema = actions[action];
     if (!schema) throw new Error("Неизвестная операция");
     const parsed = schema.parse(input);
+    this.assertLicensed(action, parsed);
+    if (action === "filePreflight") return checkFile(this, actions.filePreflight.parse(parsed), file);
+    if (action === "licenseStatus") return { ...this.access?.status(), recovery: this.accessRecovery };
+    if (action === "licenseStart") return this.access?.start();
+    if (action === "licenseRescue") return this.rescueAccessWork();
+    if (action === "licenseDraftSave") {
+      const p = parsed as { fields: { id: string; value: string }[]; section: string };
+      const directory = path.join(this.directory, "access-recovery");
+      fs.mkdirSync(directory, { recursive: true });
+      const file = this.accessDraftFiles.get(p.section) ?? path.join(directory, "form-" + Date.now() + "-" + randomUUID().slice(0, 8) + ".json");
+      const temporary = file + "." + randomUUID() + ".tmp";
+      try { fs.writeFileSync(temporary, JSON.stringify(p, null, 2), { flag: "wx", mode: 0o600 }); fs.renameSync(temporary, file); this.accessDraftFiles.set(p.section, file); }
+      finally { fs.rmSync(temporary, { force: true }); }
+      return { file };
+    }
+    if (action === "licenseActivate") { const status = this.access?.activate((parsed as { code: string }).code); this.workflow.pump(); return status; }
+    if (action === "licenseActivateOnline") { const status = await this.access?.activateOnline(actions.licenseActivateOnline.parse(parsed).key); this.workflow.pump(); return status; }
+    if (action === "licenseRefresh") { const status = await this.access?.refresh(); this.workflow.pump(); return status; }
+    if (action === "licenseDeactivate") return this.access?.deactivateOnline();
+    if (action === "licenseCheck") {
+      const p = parsed as { action: string; input?: unknown };
+      this.assertLicensed(p.action, p.input);
+      return true;
+    }
+    if (action === "backupCenterList") return this.backupCenter.list();
+    if (action === "backupCenterCreate") return this.backupCenter.create(actions.backupCenterCreate.parse(parsed).includeFiles ? files : []);
+    if (action === "backupCenterVerify") return this.backupCenter.verify(actions.backupCenterVerify.parse(parsed).id);
+    if (action === "backupCenterPreview") return this.backupCenter.preview(actions.backupCenterPreview.parse(parsed).id);
+    if (action === "backupCenterRestore") { const p = actions.backupCenterRestore.parse(parsed); return this.backupCenter.restore(p.token, p.components, p.confirmed); }
+    if (action === "backupCenterPolicy") return this.backupCenter.policy(actions.backupCenterPolicy.parse(parsed).policy);
+    await this.backupCenter.beforeBulk(action, parsed);
     const handle = moduleHandlers[action] as
       ((svc: Service, value: unknown, ctx: Ctx) => unknown) | undefined;
     if (handle) {
@@ -618,6 +660,7 @@ export class Service {
     }
   }
   async automaticBackup() {
+    await this.backupCenter.automatic();
     const auto = this.db.one<{ value: string }>(
       "SELECT value FROM settings WHERE key='autoBackup'",
     )?.value;

@@ -28,7 +28,7 @@ function safeArchiveDirectory(relative, mustExist) {
 }
 
 function sourceFiles() {
-  const allowedRoots = new Set(['src', 'test', 'scripts', 'docs', 'prompts', 'build', 'assets', '.github', '.vscode']);
+  const allowedRoots = new Set(['src', 'test', 'scripts', 'docs', 'prompts', 'build', 'assets', 'server', '.github', '.vscode']);
   const excluded = [];
   const included = [];
   const names = [...new Set(git(['ls-files', '--cached', '--others', '--exclude-standard', '-z']).split('\0').filter(Boolean))].sort();

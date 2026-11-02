@@ -5,7 +5,7 @@ import ExcelJS from "exceljs";
 import {appendTradePlan} from "../trading/plan-report.js";
 import type { Handlers, Ctx } from "./types.js";
 import type { Service } from "../service.js";
-import { tradeRecipeSchema } from "../../shared/trading.js";
+import { tradeRecipeSchema, tradeDraftSchema, allocationRuleSchema } from "../../shared/trading.js";
 import {
   openTradeFiles,
   inspectTradeCompatibility,
@@ -138,6 +138,7 @@ export const tradingHandlers: Handlers = {
   tradeRecoveryList: (svc,_input,ctx) => recoveryStore(svc).list(recoveryAccess(svc,ctx),svc.demo),
   tradeRecoveryWrite: async(svc,input,ctx)=>{
     const s=owned(svc,input.session,ctx), owner=recoveryAccess(svc,ctx,s);
+    s.recovery!.draft = input.draft;
     if(s.revision!==input.revision) throw new Error("Сеанс изменился: повторите операцию");
     const fingerprint=JSON.stringify({revision:s.revision,structure:[...s.raw].map(([id,t])=>[id,t.headerRow,t.grouped]),draft:input.draft});
     if(s.recovery!.fingerprint===fingerprint && s.recovery!.savedAt) return {id:s.recovery!.id,savedAt:s.recovery!.savedAt};
@@ -495,3 +496,12 @@ export const tradingHandlers: Handlers = {
 
 /** Для модуля умных перемещений: те же сеансы и проверка выбранных листов. */
 export { get as getTradeSession, selected as selectTradeTables };
+
+/** Internal expiry checkpoint; preserves each session under its original authenticated owner. */
+export async function rescueTrading(svc: Service, directory: string) {
+  for (const s of all(svc).values()) {
+    if (!s.tables.length) continue;
+    const draft = s.recovery?.draft ?? tradeDraftSchema.parse({ selected: s.tables.map(t => t.id), table: s.tables[0].id, mapping: {}, rules: [allocationRuleSchema.parse({ name: "Восстановленная рабочая копия — проверьте правила" })], blankNumbers: "reject", scope: "network", excelVersion: "2007" });
+    await writeTradeSession(s, draft, path.join(directory, `trade-${s.id}.sftsession`));
+  }
+}

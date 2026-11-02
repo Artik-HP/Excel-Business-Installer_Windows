@@ -1,3 +1,6 @@
+import { HelpSelect } from "./HoverHelp";
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import type { MonthHistory, TradeDemandResult } from "../shared/trading";
 import { Field, useUI, localizedMessage } from "./ui";
 
@@ -21,17 +24,17 @@ export function TradeHistory({
   const { t } = useUI();
   return (
     <details data-testid="trade-history">
-      <summary>{t("tradeHistoryTitle")}</summary>
+      <summary data-help-id="TradeHistory.001">{t("tradeHistoryTitle")}</summary>
       <p>{t("tradeHistoryHint")}</p>
       <details>
-        <summary>{t("tradeHistoryExample")}</summary>
+        <summary data-help-id="TradeHistory.002">{t("tradeHistoryExample")}</summary>
         <pre>
           {"SKU;Store;Stock;2025-01;2025-02;2025-03\n001;A;10;20;10;10"}
         </pre>
         <p>{t("tradeHistoryExampleHint")}</p>
       </details>
       <div className="toolbar">
-        <button
+        <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="TradeHistory.003"
           disabled={disabled}
           onClick={() =>
             change(
@@ -44,18 +47,18 @@ export function TradeHistory({
           }
         >
           {t("tradeHistorySuggest")}
-        </button>
-        <button
+        </HelpButton>
+        <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (history.length >= 60) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeHistory.004"
           disabled={disabled || history.length >= 60}
           onClick={() => change([...history, { month: "", column: "" }])}
         >
           {t("tradeHistoryAdd")}
-        </button>
+        </HelpButton>
       </div>
       {history.map((period, index) => (
         <div className="trade-grid" key={index}>
           <Field label={`${t("tradeHistoryMonth")} ${index + 1}`}>
-            <input
+            <GuidedInput data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="TradeHistory.005"
               type="month"
               value={period.month}
               disabled={disabled}
@@ -69,7 +72,7 @@ export function TradeHistory({
             />
           </Field>
           <Field label={`${t("tradeHistoryColumn")} ${index + 1}`}>
-            <select
+            <HelpSelect data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="TradeHistory.006"
               value={period.column}
               disabled={disabled}
               onChange={(event) =>
@@ -84,19 +87,19 @@ export function TradeHistory({
               {headers.map((header) => (
                 <option key={header}>{header}</option>
               ))}
-            </select>
+            </HelpSelect>
           </Field>
-          <button
+          <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="TradeHistory.007"
             disabled={disabled}
             onClick={() => change(history.filter((_, i) => i !== index))}
           >
             {t("tradeHistoryRemove")} {index + 1}
-          </button>
+          </HelpButton>
         </div>
       ))}
-      <button disabled={disabled || !history.length} onClick={calculate}>
+      <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (!history.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeHistory.008" disabled={disabled || !history.length} onClick={calculate}>
         {t("tradeHistoryCalculate")}
-      </button>
+      </HelpButton>
       {result ? (
         <section data-testid="trade-history-result">
           <p>{localizedMessage(result.model)}</p>
@@ -129,9 +132,9 @@ export function TradeHistory({
           <p>
             {t("tradeHistoryLimit")} ({result.products.length})
           </p>
-          <button disabled={disabled} onClick={exportResult}>
+          <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="TradeHistory.009" disabled={disabled} onClick={exportResult}>
             {t("tradeHistoryExport")}
-          </button>
+          </HelpButton>
         </section>
       ) : null}
     </details>

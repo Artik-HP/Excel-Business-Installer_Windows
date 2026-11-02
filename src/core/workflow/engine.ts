@@ -454,6 +454,7 @@ export class WorkflowEngine {
     kind: TriggerKind,
     vars: RunVars,
   ): string {
+    this.svc.assertLicensed("workflowEnqueue");
     const queued = this.db.one<{ n: number }>(
       "SELECT COUNT(*) n FROM workflow_runs WHERE status='queued'",
     )!.n;
@@ -762,6 +763,7 @@ export class WorkflowEngine {
    * вместе с отменённым импортом, а уже отправленные копии уведомлений ушли бы повторно.
    */
   tick(now: Date = this.clock()): void {
+    if (!this.svc.licensed) return;
     if (this.disposed || this.svc.demo || this.db.pending) return;
     this.expire(now);
     this.fireSchedules(now);
@@ -978,6 +980,7 @@ export class WorkflowEngine {
   // ---------- выполнение ----------
   /** Берёт следующий запуск, которому пора; одновременно идёт только один. */
   pump(now: Date = this.clock()) {
+    if (!this.svc.licensed) return;
     // при открытой транзакции импорта очередь продолжит ближайший такт (см. tick)
     if (this.active || this.disposed || this.svc.demo || this.db.pending) return;
     const next = this.db.all<{ id: string;def:string }>(
@@ -1011,6 +1014,7 @@ export class WorkflowEngine {
       exec: (fn) =>
         this.svc.host.exec(() => {
           if (this.disposed) throw new Error(this.text("stopped"));
+          this.svc.assertLicensed("workflowStep");
           return fn();
         }),
       now,
@@ -1053,6 +1057,10 @@ export class WorkflowEngine {
     this.changed();
     for (let i = run.row.step; i < def.steps.length; i++) {
       if (this.disposed) return;
+      if (!this.svc.licensed) {
+        this.db.run("UPDATE workflow_runs SET status='queued',step=? WHERE id=?", i, id);
+        this.changed(); return;
+      }
       if(trade&&(!this.svc.tradeWorkflowAuthority.allowed||epoch!==this.svc.tradeWorkflowAuthority.epoch)){
         this.db.run("UPDATE workflow_runs SET status='queued',step=? WHERE id=?",i,id);this.changed();return;
       }

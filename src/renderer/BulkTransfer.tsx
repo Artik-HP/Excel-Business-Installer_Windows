@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useRef, useState } from "react";
 import type { Document } from "../shared/contracts";
 import {
@@ -190,7 +192,7 @@ export function BulkTransferForm({
             {t("btSent")} <code>{sent.id.slice(0, 8)}</code>
           </p>
           <p>{t("btHint")}</p>
-          <button onClick={close}>{t("close")}</button>
+          <button data-help-id="BulkTransfer.001" onClick={close}>{t("close")}</button>
         </>
       ) : (
         <>
@@ -200,7 +202,7 @@ export function BulkTransferForm({
           <fieldset disabled={busy} className="bt-fields">
             <div className="form-grid">
               <Field label={t("btFrom")}>
-                <select
+                <select data-help-id="BulkTransfer.002"
                   value={store}
                   onChange={(e) => {
                     change();
@@ -220,7 +222,7 @@ export function BulkTransferForm({
                 </select>
               </Field>
               <Field label={t("btTo")}>
-                <select
+                <select data-help-id="BulkTransfer.003"
                   value={target}
                   onChange={(e) => {
                     change();
@@ -238,7 +240,7 @@ export function BulkTransferForm({
                 </select>
               </Field>
               <Field label={t("search")}>
-                <input
+                <GuidedInput data-help-id="BulkTransfer.004"
                   value={search}
                   maxLength={150}
                   onChange={(e) => {
@@ -249,7 +251,7 @@ export function BulkTransferForm({
                 />
               </Field>
               <Field label={t("category")}>
-                <select
+                <select data-help-id="BulkTransfer.005"
                   value={category}
                   onChange={(e) => {
                     change();
@@ -264,7 +266,7 @@ export function BulkTransferForm({
                 </select>
               </Field>
               <Field label={t("lotPolicy")}>
-                <select
+                <select data-help-id="BulkTransfer.006"
                   value={lotPolicy}
                   onChange={(e) => {
                     change();
@@ -276,7 +278,7 @@ export function BulkTransferForm({
                 </select>
               </Field>
               <Field label={t("note")}>
-                <input
+                <GuidedInput data-help-id="BulkTransfer.007"
                   value={note}
                   maxLength={2000}
                   onChange={(e) => {
@@ -288,23 +290,24 @@ export function BulkTransferForm({
             </div>
             {loading && <p role="status">{t("loading")}</p>}
             <div className="row-actions">
-              <button
+              <HelpButton data-help-disabled-reason={(!page.rows.length) ? "Достигнута граница текущего списка или шага." : (loading) ? "Дождитесь завершения текущей операции." : ""} data-help-id="BulkTransfer.008"
                 disabled={!page.rows.length || loading}
                 onClick={() => choose(page.rows)}
               >
                 {t("btChoosePage")}
-              </button>
-              <button
+              </HelpButton>
+              <HelpButton data-help-disabled-reason={(!store) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : (!target) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : (loading) ? "Дождитесь завершения текущей операции." : ""} data-help-id="BulkTransfer.009"
                 disabled={!store || !target || loading}
                 onClick={() => safe(chooseAll)}
               >
                 {t("btChooseAll")}
-              </button>
+              </HelpButton>
             </div>
             <Table
               headers={[t("btPick"), t("sku"), t("name"), t("stAvailable")]}
               rows={page.rows.map((item) => [
-                <input
+                <GuidedInput data-help-disabled-reason={(loading) ? "Дождитесь завершения текущей операции." : ((!selected.has(item.product) &&
+                      selected.size >= BULK_TRANSFER_LIMIT)) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="BulkTransfer.010"
                   key="p"
                   type="checkbox"
                   aria-label={`${t("btPick")} ${item.sku}`}
@@ -332,21 +335,21 @@ export function BulkTransferForm({
               ])}
             />
             <div className="pagination">
-              <button
+              <HelpButton data-help-disabled-reason={(offset === 0) ? "Достигнута граница текущего списка или шага." : (loading) ? "Дождитесь завершения текущей операции." : ""} data-help-id="BulkTransfer.011"
                 disabled={offset === 0 || loading}
                 onClick={() => setOffset((n) => Math.max(0, n - 50))}
               >
                 {t("btPrevious")}
-              </button>
+              </HelpButton>
               <span>
                 {offset + page.rows.length} / {page.total}
               </span>
-              <button
+              <HelpButton data-help-disabled-reason={(offset + page.rows.length >= page.total) ? "Достигнута граница текущего списка или шага." : (loading) ? "Дождитесь завершения текущей операции." : ""} data-help-id="BulkTransfer.012"
                 disabled={offset + page.rows.length >= page.total || loading}
                 onClick={() => setOffset((n) => n + 50)}
               >
                 {t("btNext")}
-              </button>
+              </HelpButton>
             </div>
             <h3>
               {t("btSelected")}: {selected.size}
@@ -363,7 +366,7 @@ export function BulkTransferForm({
                 p.item.sku,
                 p.item.name,
                 `${quantity(p.item.available)} ${t(p.item.unit as Key)}`,
-                <input
+                <GuidedInput data-help-id="BulkTransfer.013"
                   key="q"
                   aria-label={`${t("btSending")} ${p.item.sku}`}
                   inputMode="decimal"
@@ -377,7 +380,7 @@ export function BulkTransferForm({
                     );
                   }}
                 />,
-                <button
+                <button data-help-id="BulkTransfer.014"
                   key="r"
                   onClick={() => {
                     change();
@@ -392,12 +395,12 @@ export function BulkTransferForm({
                 </button>,
               ])}
             />
-            <button
+            <HelpButton data-help-disabled-reason={(!store) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : (!target) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : (selected.size === 0) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="BulkTransfer.015"
               disabled={!store || !target || selected.size === 0}
               onClick={() => safe(prepare)}
             >
               {t("btPreview")}
-            </button>
+            </HelpButton>
           </fieldset>
           {preview && (
             <section aria-label={t("btPreview")} className="panel">
@@ -429,13 +432,13 @@ export function BulkTransferForm({
                 ])}
               />
               <p className="footnote">{t("btBeforeSend")}</p>
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="BulkTransfer.016"
                 className="primary"
                 disabled={busy}
                 onClick={() => safe(send)}
               >
                 {t("btSend")}
-              </button>
+              </HelpButton>
             </section>
           )}
         </>

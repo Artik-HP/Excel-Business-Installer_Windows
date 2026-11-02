@@ -2,7 +2,7 @@ name: build-windows
 
 on:
   push:
-    branches: [main, "feature/**"]
+    branches: [main, "feature/**", "codex/**"]
   pull_request:
   workflow_dispatch:
 
@@ -26,6 +26,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Install optional Neon backend dependencies
+        run: npm ci --prefix server/neon-bridge --ignore-scripts
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
@@ -33,14 +35,23 @@ jobs:
         run: npm run test:ui
       - name: Dependency audit (runtime)
         run: npm audit --omit=dev --audit-level=high
+      - name: Optional Neon backend dependency audit
+        run: npm audit --prefix server/neon-bridge --omit=dev --audit-level=high
       - name: Build installers (NSIS + Portable)
         run: npm run build:win
       - name: Verify packaged files (asar contents, version, bundled documents)
         run: node scripts/verify-package.mjs release
+      - name: Build an isolated verification artifact for license mutation tests
+        shell: pwsh
+        run: |
+          $env:STOREFLOW_VERIFICATION_CANDIDATE = Join-Path $PWD 'release'
+          node scripts/build-verification.mjs ci-verification
       - name: Packaged Electron tests
         shell: pwsh
         run: |
-          $env:STOREFLOW_PACKAGED_EXE = Join-Path $PWD 'release\win-unpacked\StoreFlow Business Manager.exe'
+          $env:STOREFLOW_PACKAGED_EXE = Join-Path $PWD 'local-work\stages\20261102-commercial\ci-verification\win-unpacked\StoreFlow Business Manager.exe'
+          $env:STOREFLOW_VERIFICATION_ROOT = Join-Path $PWD 'local-work\stages\20261102-commercial\ci-verification-anchors'
+          $env:STOREFLOW_ACTIVATION_CODE_FILE = Join-Path $PWD 'local-work\stages\20261102-commercial\ci-verification-license.txt'
           $env:PLAYWRIGHT_JSON_OUTPUT_NAME = 'playwright-report/packaged.json'
           npx playwright test --reporter=list,json
       - name: Build MSI with standard WiX validation

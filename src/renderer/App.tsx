@@ -1,8 +1,14 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
+import { LicensePanel, saveAccessDraft } from "./License";
+import { FileCheckButton } from "./FileCheck";
 import {
   useCallback,
   useEffect,
   useRef,
   useState,
+  lazy,
+  Suspense,
   type ReactNode,
 } from "react";
 import { prepareTradingLeave } from "./trade-lifecycle";
@@ -59,8 +65,9 @@ import { DocumentsPage } from "./Documents";
 import { AutomationPage } from "./Automation";
 import { IntegrationsPage } from "./Integrations";
 import { AssistantPage } from "./Assistant";
-import { HelpPage } from "./Help";
 import { QuickStart } from "./QuickStart";
+import { ErrorAdvice, HelpProvider, HelpSettings, HelpWelcome } from "./guidance";
+import { helpLabels } from "./guidance-data";
 import { LoginScreen, UsersPanel, useIdleLock } from "./Auth";
 import { MovementsPanel, ReservationsPanel, ReserveForm } from "./Stock";
 import { BulkTransferForm } from "./BulkTransfer";
@@ -68,6 +75,7 @@ import { SmartMovePage } from "./SmartMove";
 import { StoreCompareTable } from "./StoreCompare";
 import { LotsPanel } from "./Lots";
 import { SystemPanel } from "./SystemPanel";
+import { BackupCenter } from "./BackupCenter";
 import { quietActions } from "../shared/quiet";
 import {
   BALANCE_ROWS_LIMIT,
@@ -76,6 +84,7 @@ import {
   TRANSIT_LIST_LIMIT,
 } from "../shared/limits";
 import { scaled } from "../core/numbers";
+const HelpPage = lazy(() => import("./Help").then(module => ({ default: module.HelpPage })));
 
 const nav = [
   ["home", LayoutDashboard],
@@ -379,7 +388,7 @@ export function App() {
       await refresh();
     });
   };
-  useEffect(()=>window.storeflow.onPrepareClose(()=>prepareTradingLeave("quit")),[]);
+  useEffect(()=>window.storeflow.onPrepareClose(async()=>await saveAccessDraft() && prepareTradingLeave("quit")),[]);
   // Последняя версия openSection: обработчик клавиш живёт дольше одного рендера (иначе он обновлял бы данные со старыми фильтрами).
   const openSectionRef = useRef(openSection);
   openSectionRef.current = openSection;
@@ -438,11 +447,12 @@ export function App() {
       <div className="boot">
         <h1>StoreFlow</h1>
         <p role={sessionError ? "alert" : "status"}>{sessionError || t("loading")}</p>
-        {sessionError && <button onClick={() => setSessionRetry(n => n + 1)}>{t("retryLoad")}</button>}
+        {sessionError && <button data-help-id="App.001" onClick={() => setSessionRetry(n => n + 1)}>{t("retryLoad")}</button>}
       </div>
     );
   if (locked)
     return (
+      <HelpProvider lang={lang} section="login" allowed={[]} navigate={() => {}}>
       <LoginScreen
         t={t}
         brandName="StoreFlow"
@@ -450,6 +460,7 @@ export function App() {
           setSession({ ready: true, protected: true, user })
         }
       />
+      </HelpProvider>
     );
   if (!data)
     return (
@@ -478,9 +489,9 @@ export function App() {
             .replace("{shown}", String(shown))
             .replace("{total}", String(total))}
         </span>
-        <button disabled={limit >= LIST_LIMIT_MAX} onClick={more}>
+        <HelpButton data-help-disabled-reason={(limit >= LIST_LIMIT_MAX) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="App.002" disabled={limit >= LIST_LIMIT_MAX} onClick={more}>
           {t("stMore")}
-        </button>
+        </HelpButton>
         {limit >= LIST_LIMIT_MAX && (
           <span className="footnote" role="status">
             {t("listMax").replace("{n}", String(LIST_LIMIT_MAX))}
@@ -541,13 +552,13 @@ export function App() {
       content = (
         <>
           <div className="toolbar">
-            <button className="primary" onClick={() => editProduct()}>
+            <button data-help-id="App.003" className="primary" onClick={() => editProduct()}>
               {t("newProduct")}
             </button>
-            <button onClick={() => exportReport("catalog")}>
+            <button data-help-id="App.004" onClick={() => exportReport("catalog")}>
               {t("export")}
             </button>
-            <select
+            <select data-help-id="App.005"
               aria-label={t("category")}
               value={category}
               onChange={(e) => {
@@ -560,7 +571,7 @@ export function App() {
                 <option key={c}>{c}</option>
               ))}
             </select>
-            <select
+            <select data-help-id="App.006"
               aria-label={t("select")}
               value={sort}
               onChange={(e) => setSort(e.target.value)}
@@ -571,7 +582,7 @@ export function App() {
                 </option>
               ))}
             </select>
-            <button
+            <HelpButton data-help-disabled-reason={(!selected.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : (busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="App.007"
               disabled={!selected.length || busy}
               onClick={() =>
                 setModal(
@@ -586,7 +597,7 @@ export function App() {
               }
             >
               {t("bulkPrice")} ({selected.length})
-            </button>
+            </HelpButton>
           </div>
           <section className="panel no-padding">
             <Table
@@ -601,7 +612,7 @@ export function App() {
                 t("actions"),
               ]}
               rows={data.products.map((p) => [
-                <input
+                <GuidedInput data-help-id="App.008"
                   type="checkbox"
                   aria-label={p.sku}
                   checked={selected.includes(p.id)}
@@ -618,12 +629,12 @@ export function App() {
                 p.category,
                 money(p.price),
                 money(p.cost),
-                <span className={"badge " + (p.active ? "green" : "")}>
+                <span data-help-status={p.active ? "active" : "archived"} data-help-status-topic="catalog" tabIndex={0} className={"badge " + (p.active ? "green" : "")}>
                   {t(p.active ? "active" : "archived")}
                 </span>,
                 <div className="row-actions">
-                  <button onClick={() => editProduct(p)}>{t("edit")}</button>
-                  <button
+                  <button data-help-id="App.009" onClick={() => editProduct(p)}>{t("edit")}</button>
+                  <HelpButton data-help-disabled-reason={(!p.active) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="App.010"
                     disabled={!p.active || busy}
                     onClick={() =>
                       safe(async () => {
@@ -633,7 +644,7 @@ export function App() {
                     }
                   >
                     {t("archive")}
-                  </button>
+                  </HelpButton>
                 </div>,
               ])}
             />
@@ -642,15 +653,15 @@ export function App() {
             <span>
               {data.productCount} · {t("page")} {page + 1}
             </span>
-            <button disabled={!page} onClick={() => setPage((p) => p - 1)}>
+            <HelpButton data-help-disabled-reason={(!page) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="App.011" disabled={!page} onClick={() => setPage((p) => p - 1)}>
               {t("previous")}
-            </button>
-            <button
+            </HelpButton>
+            <HelpButton data-help-disabled-reason={((page + 1) * 100 >= data.productCount) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="App.012"
               disabled={(page + 1) * 100 >= data.productCount}
               onClick={() => setPage((p) => p + 1)}
             >
               {t("next")}
-            </button>
+            </HelpButton>
           </div>
         </>
       );
@@ -663,7 +674,7 @@ export function App() {
         <>
           {section === "stores" && <StoreCompareTable />}
           <div className="toolbar">
-            <button className="primary" onClick={() => editEntity(kind)}>
+            <button data-help-id="App.013" className="primary" onClick={() => editEntity(kind)}>
               {t(kind === "store" ? "newStore" : "newSupplier")}
             </button>
           </div>
@@ -675,13 +686,13 @@ export function App() {
                 {"kind" in e && e.kind === "warehouse" && (
                   <span className="badge">{t("stKindWarehouse")}</span>
                 )}
-                {!e.active && <span className="badge">{t("archived")}</span>}
+                {!e.active && <span data-help-status="archived" data-help-status-topic="catalog" tabIndex={0} className="badge">{t("archived")}</span>}
                 {"address" in e && <p>{String(e.address || "—")}</p>}
                 <p>{e.contact || "—"}</p>
                 {"phone" in e && (e.phone || e.email) && (
                   <p>{[e.phone, e.email].filter(Boolean).join(" · ")}</p>
                 )}
-                <button onClick={() => editEntity(kind, e)}>
+                <button data-help-id="App.014" onClick={() => editEntity(kind, e)}>
                   {t("edit")} <ChevronRight size={14} />
                 </button>
               </article>
@@ -701,7 +712,7 @@ export function App() {
       content = (
         <>
           <div className="toolbar">
-            <button
+            <button data-help-id="App.015"
               className="primary"
               onClick={() =>
                 setModal(
@@ -711,8 +722,8 @@ export function App() {
             >
               {t("stockOperation")}
             </button>
-            <button onClick={() => exportReport("stock")}>{t("export")}</button>
-            {(!session.protected || (session.user && can(session.user.role,"stock"))) && <button onClick={()=>setModal(<BulkTransferForm store={store} close={close}/>)}>{t("btTitle")}</button>}
+            <button data-help-id="App.016" onClick={() => exportReport("stock")}>{t("export")}</button>
+            {(!session.protected || (session.user && can(session.user.role,"stock"))) && <button data-help-id="App.017" onClick={()=>setModal(<BulkTransferForm store={store} close={close}/>)}>{t("btTitle")}</button>}
           </div>
           <section className="panel no-padding">
             <Table
@@ -738,11 +749,11 @@ export function App() {
                 b.incoming ? quantity(b.incoming) : "—",
                 money(b.value),
                 b.qty <= b.minimum ? (
-                  <span className="badge amber">{t("low")}</span>
+                  <span data-help-status="low" data-help-status-topic="minimum" tabIndex={0} className="badge amber">{t("low")}</span>
                 ) : (
                   "—"
                 ),
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (b.available <= 0) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="App.018"
                   key="r"
                   disabled={busy || b.available <= 0}
                   onClick={() =>
@@ -750,7 +761,7 @@ export function App() {
                   }
                 >
                   {t("stReserve")}
-                </button>,
+                </HelpButton>,
               ])}
             />
           </section>
@@ -777,7 +788,7 @@ export function App() {
                   data.stores.find((s) => s.id === d.target)?.name,
                   t(d.status as Key),
                   d.status === "transit" ? (
-                    <button
+                    <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="App.019"
                       disabled={busy}
                       onClick={() =>
                         safe(async () => {
@@ -787,7 +798,7 @@ export function App() {
                       }
                     >
                       {t("receive")}
-                    </button>
+                    </HelpButton>
                   ) : (
                     "—"
                   ),
@@ -811,7 +822,7 @@ export function App() {
       content = (
         <>
           <div className="toolbar">
-            <button
+            <button data-help-id="App.020"
               className="primary"
               onClick={() =>
                 setModal(<DocumentForm sale store={store} close={close} />)
@@ -819,7 +830,7 @@ export function App() {
             >
               {t("newSale")}
             </button>
-            <button onClick={() => exportReport("sales")}>{t("export")}</button>
+            <button data-help-id="App.021" onClick={() => exportReport("sales")}>{t("export")}</button>
           </div>
           <section className="panel no-padding">
             <Table
@@ -841,7 +852,7 @@ export function App() {
                 money(d.total),
                 money(d.discount),
                 d.kind === "sale" ? (
-                  <button
+                  <button data-help-id="App.022"
                     onClick={() =>
                       safe(async () => {
                         const lines = await act<Line[]>("lines", { id: d.id });
@@ -904,7 +915,7 @@ export function App() {
             ] as const
           ).map((k) => (
             <div className="report-item" key={k}>
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-key={k} data-help-id="App.023"
                 className="panel report-card"
                 onClick={() => exportReport(k)}
                 disabled={busy}
@@ -914,15 +925,15 @@ export function App() {
                 <span>
                   {t("export")} <ArrowUpRight size={15} />
                 </span>
-              </button>
-              <button
+              </HelpButton>
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-key={k} data-help-id="App.024"
                 className="report-pdf"
                 aria-label={`${t("docPdf")}: ${t(k)}`}
                 onClick={() => printReport(k)}
                 disabled={busy}
               >
                 PDF
-              </button>
+              </HelpButton>
             </div>
           ))}
         </div>
@@ -938,7 +949,7 @@ export function App() {
               a.action,
               a.entity.slice(0, 8),
               <details>
-                <summary>{t("description")}</summary>
+                <summary data-help-id="App.025">{t("description")}</summary>
                 <pre>{JSON.stringify(JSON.parse(a.details), null, 2)}</pre>
               </details>,
             ])}
@@ -953,16 +964,17 @@ export function App() {
       content = <AssistantPage />;
       break;
     case "help":
-      content = <HelpPage />;
+      content = <Suspense fallback={<p role="status">{t("loading")}</p>}><HelpPage allowed={visibleNav.map(([key]) => key)} /></Suspense>;
       break;
     case "settings":
       content = (
         <>
+          <HelpSettings />
           <section className="panel settings-panel">
             <h2>{t("settings")}</h2>
             <div className="form-grid">
               <Field label={t("language")}>
-                <select
+                <select data-help-id="App.026"
                   value={lang}
                   onChange={(e) =>
                     safe(() => changeSettings({ language: e.target.value }))
@@ -974,7 +986,7 @@ export function App() {
                 </select>
               </Field>
               <Field label={t("theme")}>
-                <select
+                <select data-help-id="App.027"
                   value={theme}
                   onChange={(e) =>
                     safe(() => changeSettings({ theme: e.target.value }))
@@ -985,7 +997,7 @@ export function App() {
                 </select>
               </Field>
               <Field label={t("currency")}>
-                <select
+                <select data-help-id="App.028"
                   value={currency}
                   onChange={(e) =>
                     safe(() => changeSettings({ currency: e.target.value }))
@@ -997,7 +1009,7 @@ export function App() {
                 </select>
               </Field>
               <Field label={t("autoBackup")}>
-                <select
+                <select data-help-id="App.029"
                   value={data.settings.autoBackup ?? "off"}
                   onChange={(e) =>
                     safe(() => changeSettings({ autoBackup: e.target.value }))
@@ -1008,7 +1020,7 @@ export function App() {
                 </select>
               </Field>
               <Field label={t("csvDelimiterSetting")}>
-                <select
+                <select data-help-id="App.030"
                   value={data.settings.csvDelimiter ?? ";"}
                   onChange={(e) =>
                     safe(() => changeSettings({ csvDelimiter: e.target.value }))
@@ -1021,7 +1033,7 @@ export function App() {
                 </select>
               </Field>
               <Field label={t("csvEncodingSetting")}>
-                <select
+                <select data-help-id="App.031"
                   value={data.settings.csvEncoding ?? "utf-8-bom"}
                   onChange={(e) =>
                     safe(() => changeSettings({ csvEncoding: e.target.value }))
@@ -1033,7 +1045,7 @@ export function App() {
                 </select>
               </Field>
               <Field label={t("csvDecimalSetting")}>
-                <select
+                <select data-help-id="App.032"
                   value={data.settings.csvDecimal ?? "auto"}
                   onChange={(e) =>
                     safe(() => changeSettings({ csvDecimal: e.target.value }))
@@ -1047,8 +1059,8 @@ export function App() {
             </div>
             <p className="footnote">{t("hotkeysHint")}</p>
           </section>
-          <section className="panel">
-            <h2>{t("backup")}</h2>
+          <BackupCenter>
+            <h3>Отдельная копия SQLite</h3>
             <p>{t("backupInfo")}</p>
             <p>
               {t("lastBackup")}:{" "}
@@ -1057,20 +1069,20 @@ export function App() {
                 : "—"}
             </p>
             <div className="toolbar">
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="App.033"
                 className="primary"
                 disabled={busy}
                 onClick={() => safe(() => act("backup"))}
               >
                 {t("backup")}
-              </button>
-              <button
+              </HelpButton>
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="App.034"
                 disabled={busy}
                 onClick={() => safe(() => act("restore"))}
               >
                 {t("restore")}
-              </button>
-              <button
+              </HelpButton>
+              <button data-help-id="App.035"
                 onClick={() =>
                   safe(async () => {
                     const copies = await act<string[]>("backups");
@@ -1089,11 +1101,11 @@ export function App() {
                 {t("backups")}
               </button>
             </div>
-          </section>
+          </BackupCenter>
           <section className="panel">
             <h2>{t("demo")}</h2>
             <p>{t("demoHint")}</p>
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="App.036"
               disabled={busy}
               onClick={() =>
                 safe(async () => {
@@ -1108,9 +1120,9 @@ export function App() {
               }
             >
               {t(data.demo ? "exitDemo" : "startDemo")}
-            </button>
+            </HelpButton>
             {data.demo && (
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="App.037"
                 disabled={busy}
                 onClick={() =>
                   safe(async () => {
@@ -1126,7 +1138,7 @@ export function App() {
                 }
               >
                 {t("resetDemo")}
-              </button>
+              </HelpButton>
             )}
           </section>
           <SystemPanel />
@@ -1163,6 +1175,7 @@ export function App() {
         bannerError: error,
       }}
     >
+      <HelpProvider lang={lang} section={section} allowed={visibleNav.map(([key]) => key)} navigate={key => openSection(key as Key)}>
       <div className="app">
         <aside className="sidebar">
           <div className="brand">
@@ -1188,7 +1201,7 @@ export function App() {
                   {t(group.label)}
                 </div>
                 {group.items.map(([key, Icon]) => (
-                  <button
+                  <button data-help-key={key} data-help-id="App.038" data-help-section={key}
                     key={key}
                     className={section === key ? "active" : ""}
                     onClick={() => openSection(key)}
@@ -1220,7 +1233,9 @@ export function App() {
               <b>{t(section)}</b>
             </div>
             <div className="header-controls">
-              <select
+              <FileCheckButton />
+              <button data-help-id="App.039" type="button" className="icon-button" aria-label={helpLabels[lang].help} title={helpLabels[lang].help} onClick={() => openSection("help")}>?</button>
+              <select data-help-id="App.040"
                 aria-label={t("store")}
                 value={store}
                 onChange={(e) => {const next=e.target.value;safe(async()=>{if(next!==store && !(await prepareTradingLeave("navigate")))return;setStore(next);});}}
@@ -1233,7 +1248,7 @@ export function App() {
                   </option>
                 ))}
               </select>
-              <button
+              <button data-help-id="App.041"
                 className="icon-button"
                 aria-label={t("theme")}
                 onClick={() =>
@@ -1252,7 +1267,7 @@ export function App() {
                     {session.user.name} ·{" "}
                     {t(`auRole_${session.user.role}` as Key)}
                   </span>
-                  <button
+                  <button data-help-id="App.042"
                     className="icon-button"
                     aria-label={t("auLock")}
                     title={t("auLock")}
@@ -1262,7 +1277,7 @@ export function App() {
                   </button>
                 </>
               )}
-              <button
+              <button data-help-id="App.043"
                 className="icon-button"
                 aria-label={t("notifications")}
                 onClick={() => setNotification((v) => !v)}
@@ -1273,6 +1288,7 @@ export function App() {
             </div>
           </header>
           <main>
+            <LicensePanel section={section} preserve />
             <div className="page-heading">
               <div>
                 <p className="eyebrow">
@@ -1283,7 +1299,7 @@ export function App() {
               </div>
               <div className="search-box">
                 <Search size={18} />
-                <input
+                <GuidedInput data-help-id="App.044"
                   aria-label={t("search")}
                     type="search"
                   placeholder={t("search")}
@@ -1296,13 +1312,14 @@ export function App() {
               </div>
             </div>
             {data.demo && <div className="demo-banner">{t("demoHint")}</div>}
+            {section === "home" && <HelpWelcome />}
             {notification && (
               <div className="notice">
                 {data.metrics.low > 0
                   ? `${t("low")}: ${data.metrics.low} `
                   : attention === 0 && t("noNotifications")}
                 {attention > 0 && (
-                  <button
+                  <button data-help-id="App.045"
                     className="link-button"
                     onClick={() => openSection("automation")}
                   >
@@ -1317,17 +1334,17 @@ export function App() {
               section,
             ) && (
               <div className="period">
-                <button aria-pressed={selectedPeriod === "all"} onClick={() => preset("all")}>{t("allTime")}</button>
-                <button aria-pressed={selectedPeriod === "today"} onClick={() => preset("today")}>{t("periodToday")}</button>
-                <button aria-pressed={selectedPeriod === "yesterday"} onClick={() => preset("yesterday")}>
+                <button data-help-id="App.046" aria-pressed={selectedPeriod === "all"} onClick={() => preset("all")}>{t("allTime")}</button>
+                <button data-help-id="App.047" aria-pressed={selectedPeriod === "today"} onClick={() => preset("today")}>{t("periodToday")}</button>
+                <button data-help-id="App.048" aria-pressed={selectedPeriod === "yesterday"} onClick={() => preset("yesterday")}>
                   {t("yesterday")}
                 </button>
-                <button aria-pressed={selectedPeriod === 7} onClick={() => preset(7)}>{t("days7")}</button>
-                <button aria-pressed={selectedPeriod === 30} onClick={() => preset(30)}>{t("days30")}</button>
-                <button aria-pressed={selectedPeriod === "month"} onClick={() => preset("month")}>{t("month")}</button>
+                <button data-help-id="App.049" aria-pressed={selectedPeriod === 7} onClick={() => preset(7)}>{t("days7")}</button>
+                <button data-help-id="App.050" aria-pressed={selectedPeriod === 30} onClick={() => preset(30)}>{t("days30")}</button>
+                <button data-help-id="App.051" aria-pressed={selectedPeriod === "month"} onClick={() => preset("month")}>{t("month")}</button>
                 <label>
                   {t("from")}{" "}
-                  <input
+                  <GuidedInput data-help-id="App.052"
                     type="date"
                     value={from}
                     onChange={(e) => { setSelectedPeriod(null); setFrom(e.target.value); }}
@@ -1335,7 +1352,7 @@ export function App() {
                 </label>
                 <label>
                   {t("to")}{" "}
-                  <input
+                  <GuidedInput data-help-id="App.053"
                     type="date"
                     value={to}
                     onChange={(e) => { setSelectedPeriod(null); setTo(e.target.value); }}
@@ -1349,8 +1366,9 @@ export function App() {
                   {/* «Ошибка формулы Excel…» уже начинается с этого слова: приставка «Ошибка:» дублировала бы его */}
                   {error.toLowerCase().startsWith(t("error").toLowerCase()) ? "" : `${t("error")}: `}
                   {error}
+                  <ErrorAdvice message={error} />
                 </span>
-                <button onClick={() => setError("")} aria-label={t("close")}>
+                <button data-help-id="App.054" onClick={() => setError("")} aria-label={t("close")}>
                   ×
                 </button>
               </div>
@@ -1364,7 +1382,7 @@ export function App() {
               <div className="busy" role="status">
                 {t("loading")}{" "}
                 {progress ? `${progress.completed} / ${progress.total}` : ""}{" "}
-                <button
+                <button data-help-id="App.055"
                   onClick={() => safe(() => window.storeflow.call("cancel"))}
                 >
                   {t("cancel")}
@@ -1386,7 +1404,7 @@ export function App() {
         >
           <p>{confirmation.message}</p>
           <div className="modal-actions">
-            <button
+            <button data-help-id="App.056"
               onClick={() => {
                 confirmation.resolve(false);
                 setConfirmation(null);
@@ -1394,7 +1412,7 @@ export function App() {
             >
               {t("cancel")}
             </button>
-            <button
+            <button data-help-id="App.057"
               className="primary"
               autoFocus
               onClick={() => {
@@ -1407,6 +1425,7 @@ export function App() {
           </div>
         </Modal>
       )}
+      </HelpProvider>
     </Context.Provider>
   );
 }
@@ -1444,11 +1463,11 @@ function PriceInner({
   return (
     <Modal title={t("bulkPrice")} close={close}>
       <Field label={t("changePrices")}>
-        <input value={price} onChange={(e) => setPrice(e.target.value)} />
+        <GuidedInput data-help-id="App.058" value={price} onChange={(e) => setPrice(e.target.value)} />
       </Field>
       {error && <p role="alert">{error}</p>}
       <div className="modal-actions">
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="App.059"
           disabled={busy}
           className="primary"
           onClick={() => {
@@ -1459,7 +1478,7 @@ function PriceInner({
           }}
         >
           {t("save")}
-        </button>
+        </HelpButton>
       </div>
     </Modal>
   );
