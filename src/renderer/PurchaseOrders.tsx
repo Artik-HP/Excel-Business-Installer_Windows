@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useState } from "react";
 import type { Action, Preview, Product } from "../shared/contracts";
 import type {
@@ -58,10 +60,10 @@ export function OrdersTab({
   return (
     <>
       <div className="toolbar">
-        <button className="primary" onClick={() => setView({ kind: "editor" })}>
+        <button data-help-id="PurchaseOrders.001" className="primary" onClick={() => setView({ kind: "editor" })}>
           {t("poNew")}
         </button>
-        <select
+        <select data-help-id="PurchaseOrders.002"
           aria-label={t("status")}
           value={status}
           onChange={(e) => {
@@ -77,7 +79,7 @@ export function OrdersTab({
             </option>
           ))}
         </select>
-        <select
+        <select data-help-id="PurchaseOrders.003"
           aria-label={t("supplier")}
           value={supplier}
           onChange={(e) => {
@@ -124,7 +126,7 @@ export function OrdersTab({
               o.total
                 ? `${Math.round((o.receivedValue * 100) / o.total)}%`
                 : "—",
-              <button
+              <button data-help-id="PurchaseOrders.004"
                 key="o"
                 onClick={() => setView({ kind: "detail", id: o.id })}
               >
@@ -245,7 +247,7 @@ function PurchaseEditor({
       )}
       <div className="form-grid">
         <Field label={t("supplier")}>
-          <select
+          <select data-help-id="PurchaseOrders.005"
             value={supplier}
             onChange={(e) => setSupplier(e.target.value)}
           >
@@ -257,7 +259,7 @@ function PurchaseEditor({
           </select>
         </Field>
         <Field label={t("store")}>
-          <select value={store} onChange={(e) => setStore(e.target.value)}>
+          <select data-help-id="PurchaseOrders.006" value={store} onChange={(e) => setStore(e.target.value)}>
             {stores.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}
@@ -266,14 +268,14 @@ function PurchaseEditor({
           </select>
         </Field>
         <Field label={t("poExpectedDate")}>
-          <input
+          <GuidedInput data-help-id="PurchaseOrders.007"
             type="date"
             value={expected}
             onChange={(e) => setExpected(e.target.value)}
           />
         </Field>
         <Field label={t("poNote")}>
-          <input
+          <GuidedInput data-help-id="PurchaseOrders.008"
             maxLength={2000}
             value={note}
             onChange={(e) => setNote(e.target.value)}
@@ -281,13 +283,13 @@ function PurchaseEditor({
         </Field>
       </div>
       <div className="toolbar">
-        <input
+        <GuidedInput data-help-id="PurchaseOrders.009"
           aria-label={t("stFindProduct")}
           placeholder={t("stFindProduct")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <select
+        <select data-help-id="PurchaseOrders.010"
           aria-label={t("products")}
           value={pick}
           onChange={(e) => setPick(e.target.value)}
@@ -299,7 +301,7 @@ function PurchaseEditor({
             </option>
           ))}
         </select>
-        <button
+        <HelpButton data-help-disabled-reason={(!pick) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : (lines.some((l) => l.product === pick)) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="PurchaseOrders.011"
           type="button"
           disabled={!pick || lines.some((l) => l.product === pick)}
           onClick={() => {
@@ -320,7 +322,7 @@ function PurchaseEditor({
           }}
         >
           {t("poAddLine")}
-        </button>
+        </HelpButton>
       </div>
       {!!lines.length && (
         <Table
@@ -334,7 +336,7 @@ function PurchaseEditor({
           rows={lines.map((l, i) => [
             <code key="s">{l.sku}</code>,
             l.name,
-            <input
+            <GuidedInput data-help-id="PurchaseOrders.012"
               key="q"
               className="narrow"
               inputMode="decimal"
@@ -342,7 +344,7 @@ function PurchaseEditor({
               value={l.qty}
               onChange={(e) => set(i, { qty: e.target.value })}
             />,
-            <input
+            <GuidedInput data-help-id="PurchaseOrders.013"
               key="p"
               className="narrow"
               inputMode="decimal"
@@ -351,7 +353,7 @@ function PurchaseEditor({
               value={l.price}
               onChange={(e) => set(i, { price: e.target.value })}
             />,
-            <button
+            <button data-help-id="PurchaseOrders.014"
               key="r"
               type="button"
               onClick={() => setLines((x) => x.filter((_, j) => j !== i))}
@@ -362,10 +364,10 @@ function PurchaseEditor({
         />
       )}
       <div className="modal-actions">
-        <button type="button" onClick={close}>
+        <button data-help-id="PurchaseOrders.015" type="button" onClick={close}>
           {t("cancel")}
         </button>
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.016"
           className="primary"
           disabled={busy}
           onClick={() =>
@@ -375,7 +377,7 @@ function PurchaseEditor({
           }
         >
           {t("poSaveDraft")}
-        </button>
+        </HelpButton>
       </div>
     </Modal>
   );
@@ -498,30 +500,30 @@ function PurchaseDetailModal({
       <div className="modal-actions wrap">
         {s === "draft" && (
           <>
-            <button disabled={busy} onClick={() => onEdit(d)}>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.017" disabled={busy} onClick={() => onEdit(d)}>
               {t("poEdit")}
-            </button>
-            <button
+            </HelpButton>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.018"
               disabled={busy}
               onClick={() => step("purchaseDelete", "poDeleteConfirm")}
             >
               {t("poDelete")}
-            </button>
-            <button
+            </HelpButton>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!o.lines) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="PurchaseOrders.019"
               className="primary"
               disabled={busy || !o.lines}
               onClick={() => step("purchaseApprove")}
             >
               {t("poApprove")}
-            </button>
+            </HelpButton>
           </>
         )}
         {s === "approved" && (
           <>
-            <button disabled={busy} onClick={() => step("purchaseReopen")}>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.020" disabled={busy} onClick={() => step("purchaseReopen")}>
               {t("poReopen")}
-            </button>
-            <button
+            </HelpButton>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.021"
               className="primary"
               disabled={busy}
               onClick={() =>
@@ -529,43 +531,43 @@ function PurchaseDetailModal({
               }
             >
               {t("poSend")}
-            </button>
+            </HelpButton>
           </>
         )}
         {canReceive && (
-          <button
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.022"
             className={s === "approved" ? "" : "primary"}
             disabled={busy}
             onClick={() => setSub("receive")}
           >
             {t("poReceive")}
-          </button>
+          </HelpButton>
         )}
         {s === "partial" && (
-          <button
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.023"
             disabled={busy}
             onClick={() => step("purchaseClose", "poCloseConfirm")}
           >
             {t("poClose")}
-          </button>
+          </HelpButton>
         )}
         {(s === "draft" || s === "approved" || s === "sent") && (
-          <button
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.024"
             disabled={busy}
             onClick={() => step("purchaseCancel", "poCancelConfirm")}
           >
             {t("poCancel")}
-          </button>
+          </HelpButton>
         )}
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!o.lines) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="PurchaseOrders.025"
           disabled={busy || !o.lines}
           onClick={() =>
             void act("purchaseExport", { id }).catch((e) => fail(e))
           }
         >
           {t("poExport")}
-        </button>
-        <button
+        </HelpButton>
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!o.lines) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="PurchaseOrders.026"
           disabled={busy || !o.lines}
           onClick={() =>
             void act("docPdf", {
@@ -579,10 +581,10 @@ function PurchaseDetailModal({
           }
         >
           {t("docPdf")}
-        </button>
-        <button disabled={busy || !o.lines} onClick={() => setSub("reconcile")}>
+        </HelpButton>
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!o.lines) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="PurchaseOrders.027" disabled={busy || !o.lines} onClick={() => setSub("reconcile")}>
           {t("poReconcile")}
-        </button>
+        </HelpButton>
       </div>
       {sub === "receive" && (
         <ReceiveForm
@@ -651,7 +653,7 @@ function ReceiveForm({
       )}
       <p className="footnote">{t("poReceiveHint")}</p>
       <Field label={t("poInvoice")}>
-        <input
+        <GuidedInput data-help-id="PurchaseOrders.028"
           maxLength={100}
           value={invoice}
           onChange={(e) => setInvoice(e.target.value)}
@@ -669,7 +671,7 @@ function ReceiveForm({
           <code key="s">{l.sku}</code>,
           l.name,
           `${quantity(l.qty - l.received)} ${t(l.unit as Key)}`,
-          <input
+          <GuidedInput data-help-id="PurchaseOrders.029"
             key="q"
             className="narrow"
             inputMode="decimal"
@@ -679,7 +681,7 @@ function ReceiveForm({
               setQtys((m) => ({ ...m, [l.product]: e.target.value }))
             }
           />,
-          <input
+          <GuidedInput data-help-id="PurchaseOrders.030"
             key="p"
             className="narrow"
             inputMode="decimal"
@@ -692,10 +694,10 @@ function ReceiveForm({
         ])}
       />
       <div className="modal-actions">
-        <button type="button" onClick={close}>
+        <button data-help-id="PurchaseOrders.031" type="button" onClick={close}>
           {t("cancel")}
         </button>
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.032"
           className="primary"
           disabled={busy}
           onClick={() =>
@@ -705,7 +707,7 @@ function ReceiveForm({
           }
         >
           {t("poReceiveBtn")}
-        </button>
+        </HelpButton>
       </div>
     </Modal>
   );
@@ -757,7 +759,7 @@ function ReconcileForm({
   }
   const column = (label: Key, key: keyof typeof map, optional = false) => (
     <Field label={t(label)}>
-      <select
+      <select data-help-key={label} data-help-id="PurchaseOrders.033"
         value={map[key]}
         onChange={(e) => setMap((m) => ({ ...m, [key]: e.target.value }))}
       >
@@ -778,9 +780,9 @@ function ReconcileForm({
       )}
       <p className="footnote">{t("poRecHint")}</p>
       <div className="toolbar">
-        <button disabled={busy} onClick={() => void choose().catch(fail)}>
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.034" disabled={busy} onClick={() => void choose().catch(fail)}>
           {t("poRecChoose")}
-        </button>
+        </HelpButton>
         {preview && <span>{preview.fileName}</span>}
       </div>
       {preview && (
@@ -788,7 +790,7 @@ function ReconcileForm({
           <div className="form-grid">
             {preview.sheets.length > 1 && (
               <Field label={t("poRecSheet")}>
-                <select
+                <select data-help-id="PurchaseOrders.035"
                   value={sheet}
                   onChange={(e) => {
                     setSheet(e.target.value);
@@ -810,20 +812,20 @@ function ReconcileForm({
             {column("poRecMapPrice", "price", true)}
           </div>
           <div className="toolbar">
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!map.sku) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (!map.quantity) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="PurchaseOrders.036"
               className="primary"
               disabled={busy || !map.sku || !map.quantity}
               onClick={() => void run(false).catch(fail)}
             >
               {t("poRecRun")}
-            </button>
+            </HelpButton>
             {result && (
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.037"
                 disabled={busy}
                 onClick={() => void run(true).catch(fail)}
               >
                 {t("poRecSave")}
-              </button>
+              </HelpButton>
             )}
           </div>
         </>

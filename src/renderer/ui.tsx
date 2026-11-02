@@ -1,3 +1,4 @@
+import { HelpButton } from "./HoverHelp";
 import {
   createContext,
   useContext,
@@ -17,6 +18,8 @@ import type { SessionInfo } from "../shared/auth";
 import type { Key } from "./i18n";
 import { stripIpcErrorPrefix } from "../shared/ipc-error";
 import { localizeError, type ErrorLanguage } from "../shared/error-i18n";
+import { FieldHint, HelpTooltip, useGuidance } from "./guidance";
+import { fieldTopics, helpTopics, type HelpId } from "./guidance-data";
 /** Язык, на котором окно показывает сообщения ядра (их создаёт ядро по-русски). Задаёт App при смене языка интерфейса. */
 let errorLanguage: ErrorLanguage = "ru";
 export const setErrorLanguage = (lang: ErrorLanguage) => {
@@ -66,29 +69,40 @@ export function useUI() {
 export function Field({
   label,
   hint,
+  help,
   children,
 }: {
   label: string;
   /** Пояснение под полем: зачем оно нужно. Связано с полем через aria-describedby. */
   hint?: string;
+  help?: HelpId;
   children: ReactNode;
 }) {
   const hintId = useId();
+  const fieldId = useId();
+  const ctx = useContext(Context);
+  const guide = useGuidance();
+  const topicId = help ?? (ctx ? Object.entries(fieldTopics).find(([key]) => {
+    const translated = ctx.t(key as Key);
+    return label === translated || label.startsWith(translated + ": ") || (label.startsWith(translated + " ") && /^\d+$/.test(label.slice(translated.length + 1)));
+  })?.[1] : undefined);
+  const entry = topicId ? helpTopics[topicId] : undefined;
+  const text = hint ?? (guide?.lang === "ru" ? entry?.short : undefined);
+  const showHint = text && (!guide || (guide.preferences.fieldHints && guide.preferences.mode === "simple"));
+  type Control = { id?: string; type?: string; placeholder?: string; "aria-label"?: string; "aria-describedby"?: string };
+  const control = isValidElement(children) ? children as ReactElement<Control> : null;
+  const id = control?.props.id ?? fieldId;
+  const editable = control && ["input", "textarea"].includes(String(control.type)) && !["checkbox", "radio", "file", "date", "datetime-local", "color", "range", "password"].includes(control.props.type ?? "text");
+  const describedBy = [control?.props["aria-describedby"], showHint ? hintId : undefined].filter(Boolean).join(" ");
   return (
-    <label className="field">
-      <span>{label}</span>
-      {isValidElement(children)
-        ? cloneElement(
-            children as ReactElement<{ "aria-label"?: string; "aria-describedby"?: string }>,
-            { "aria-label": label, ...(hint ? { "aria-describedby": hintId } : {}) },
-          )
+    <div className="field">
+      <span className="field-caption"><label htmlFor={id}>{label}</label>{topicId && <HelpTooltip id={topicId} />}</span>
+      {control
+        ? cloneElement(control, { id, "aria-label": label, ...(describedBy ? { "aria-describedby": describedBy } : {}),
+            ...(editable && !control.props.placeholder && guide?.lang === "ru" && entry?.placeholder ? { placeholder: entry.placeholder } : {}) })
         : children}
-      {hint && (
-        <small className="field-hint" id={hintId}>
-          {hint}
-        </small>
-      )}
-    </label>
+      {text && <FieldHint id={hintId}>{text}</FieldHint>}
+    </div>
   );
 }
 export function Modal({
@@ -122,9 +136,9 @@ export function Modal({
     >
       <div className="modal-head">
         <h2>{title}</h2>
-        <button type="button" onClick={close} aria-label="×" disabled={closeDisabled}>
+        <HelpButton data-help-disabled-reason={(closeDisabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="ui.001" type="button" onClick={close} aria-label="×" disabled={closeDisabled}>
           ×
-        </button>
+        </HelpButton>
       </div>
       {children}
     </dialog>
@@ -165,9 +179,9 @@ export function MoreRows({
         {t("moreMayBe").replace("{n}", String(shown))}
       </span>
       {onMore && (
-        <button disabled={atMax} onClick={onMore}>
+        <HelpButton data-help-disabled-reason={(atMax) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="ui.002" disabled={atMax} onClick={onMore}>
           {t("stMore")}
-        </button>
+        </HelpButton>
       )}
       {atMax && (
         <span className="footnote" role="status">

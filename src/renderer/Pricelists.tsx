@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useState } from "react";
 import type { Product } from "../shared/contracts";
 import {
@@ -41,7 +43,7 @@ export function PricelistsPage() {
     <div className="pricelists-page">
       <div className="tabs" role="tablist">
         {tabs.map(([k, label]) => (
-          <button
+          <button data-help-key={label} data-help-id="Pricelists.001"
             key={k}
             role="tab"
             aria-selected={tab === k}
@@ -112,7 +114,7 @@ function RatesTab() {
       )}
       <div className="form-grid">
         <Field label={t("plRateCurrency")}>
-          <select
+          <select data-help-id="Pricelists.002"
             value={currency}
             onChange={(e) => setCurrency(e.target.value as PriceCurrency)}
           >
@@ -124,21 +126,21 @@ function RatesTab() {
           </select>
         </Field>
         <Field label={t("plRateDay")}>
-          <input
+          <GuidedInput data-help-id="Pricelists.003"
             type="date"
             value={day}
             onChange={(e) => setDay(e.target.value)}
           />
         </Field>
         <Field label={t("plRateValue")}>
-          <input
+          <GuidedInput data-help-id="Pricelists.004"
             inputMode="decimal"
             value={value}
             onChange={(e) => setValue(e.target.value)}
           />
         </Field>
         <Field label={t("plNote")}>
-          <input
+          <GuidedInput data-help-id="Pricelists.005"
             value={note}
             maxLength={200}
             onChange={(e) => setNote(e.target.value)}
@@ -146,7 +148,7 @@ function RatesTab() {
         </Field>
       </div>
       <div className="toolbar">
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!value.trim()) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : (!day) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Pricelists.006"
           className="primary"
           disabled={busy || !value.trim() || !day}
           onClick={() => {
@@ -166,7 +168,7 @@ function RatesTab() {
           }}
         >
           {t("plRateAdd")}
-        </button>
+        </HelpButton>
       </div>
       {!rows.length ? (
         <p>{t("plRateNone")}</p>
@@ -184,7 +186,7 @@ function RatesTab() {
             r.currency,
             fmtRate(r.rate),
             r.note || "—",
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Pricelists.007"
               key="d"
               disabled={busy}
               aria-label={`${t("ruleRemove")} ${r.currency} ${r.day}`}
@@ -198,7 +200,7 @@ function RatesTab() {
               }
             >
               {t("ruleRemove")}
-            </button>,
+            </HelpButton>,
           ])}
         />
       )}
@@ -253,7 +255,7 @@ function MarkupTab() {
     scope === "all" ? null : (
       <Field label={t("plTarget")}>
         {scope === "supplier" ? (
-          <select value={target} onChange={(e) => setTarget(e.target.value)}>
+          <select data-help-id="Pricelists.008" value={target} onChange={(e) => setTarget(e.target.value)}>
             <option value="">—</option>
             {data.suppliers.map((s) => (
               <option key={s.id} value={s.id}>
@@ -262,7 +264,7 @@ function MarkupTab() {
             ))}
           </select>
         ) : scope === "category" ? (
-          <select value={target} onChange={(e) => setTarget(e.target.value)}>
+          <select data-help-id="Pricelists.009" value={target} onChange={(e) => setTarget(e.target.value)}>
             <option value="">—</option>
             {data.categories.map((c) => (
               <option key={c}>{c}</option>
@@ -270,12 +272,12 @@ function MarkupTab() {
           </select>
         ) : (
           <>
-            <input
+            <GuidedInput data-help-id="Pricelists.010"
               placeholder={t("stFindProduct")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
-            <select value={target} onChange={(e) => setTarget(e.target.value)}>
+            <select data-help-id="Pricelists.011" value={target} onChange={(e) => setTarget(e.target.value)}>
               <option value="">—</option>
               {found.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -297,7 +299,7 @@ function MarkupTab() {
       )}
       <div className="form-grid">
         <Field label={t("plScope")}>
-          <select
+          <select data-help-id="Pricelists.012"
             value={scope}
             onChange={(e) => {
               setScope(e.target.value as MarkupScope);
@@ -313,14 +315,14 @@ function MarkupTab() {
         </Field>
         {targetField}
         <Field label={t("plPercent")}>
-          <input
+          <GuidedInput data-help-id="Pricelists.013"
             inputMode="decimal"
             value={percent}
             onChange={(e) => setPercent(e.target.value)}
           />
         </Field>
         <Field label={t("plRounding")}>
-          <select
+          <select data-help-id="Pricelists.014"
             value={rounding}
             onChange={(e) => setRounding(e.target.value as Rounding)}
           >
@@ -332,7 +334,7 @@ function MarkupTab() {
           </select>
         </Field>
         <Field label={t("plNote")}>
-          <input
+          <GuidedInput data-help-id="Pricelists.015"
             value={note}
             maxLength={200}
             onChange={(e) => setNote(e.target.value)}
@@ -341,7 +343,7 @@ function MarkupTab() {
       </div>
       <p className="footnote">{t("plMarkupExample").replace("{n}", example)}</p>
       <div className="toolbar">
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ((scope !== "all" && !target)) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="Pricelists.016"
           className="primary"
           disabled={busy || (scope !== "all" && !target)}
           onClick={() => {
@@ -358,7 +360,7 @@ function MarkupTab() {
           }}
         >
           {t("plMarkupAdd")}
-        </button>
+        </HelpButton>
       </div>
       {!rows.length ? (
         <p>{t("plMarkupNone")}</p>
@@ -378,7 +380,7 @@ function MarkupTab() {
             `${(r.percent / 100).toLocaleString(document.documentElement.lang || undefined)}%`,
             t(roundingKey(r.rounding)),
             r.note || "—",
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Pricelists.017"
               key="d"
               disabled={busy}
               onClick={() =>
@@ -388,7 +390,7 @@ function MarkupTab() {
               }
             >
               {t("ruleRemove")}
-            </button>,
+            </HelpButton>,
           ])}
         />
       )}
@@ -444,7 +446,7 @@ function RunsTab() {
               {t(r.status === "applied" ? "plAppliedStatus" : "plRolledBack")}
             </span>,
             r.status === "applied" ? (
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Pricelists.018"
                 key="b"
                 disabled={busy}
                 onClick={() =>
@@ -468,7 +470,7 @@ function RunsTab() {
                 }
               >
                 {t("plRollback")}
-              </button>
+              </HelpButton>
             ) : (
               "—"
             ),

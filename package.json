@@ -1,6 +1,6 @@
 {
   "name": "storeflow-desktop",
-  "version": "5.1.0",
+  "version": "5.4.0",
   "private": true,
   "type": "module",
   "description": "Локальный складской и торговый учёт StoreFlow",
@@ -11,7 +11,8 @@
   "main": "dist/main/main.js",
   "scripts": {
     "dev": "npm run build && electron .",
-    "build": "tsc -p tsconfig.main.json && esbuild src/preload.ts --bundle --platform=node --external:electron --format=cjs --outfile=dist/main/preload.cjs && vite build",
+    "build": "node scripts/check-activation-key.mjs && npm run docs:manual && tsc -p tsconfig.main.json && esbuild src/preload.ts --bundle --platform=node --external:electron --format=cjs --outfile=dist/main/preload.cjs && vite build",
+    "docs:manual": "tsx scripts/build-user-manual.ts",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.main.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
@@ -22,7 +23,10 @@
     "bench:smart": "tsx scripts/bench-smart-move.ts",
     "build:win": "npm run typecheck && npm run lint && npm test && npm run build && npm run licenses && electron-builder --config electron-builder.cjs --win nsis portable --x64",
     "licenses": "node scripts/licenses.mjs",
-    "start": "electron ."
+    "start": "electron .",
+    "license:owner": "node scripts/activation-owner.mjs",
+    "license:manager": "node server/license-manager/server.mjs",
+    "license:manager:setup": "node server/license-manager/setup.mjs"
   },
   "dependencies": {
     "exceljs": "^4.4.0",

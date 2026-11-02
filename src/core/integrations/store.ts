@@ -9,6 +9,7 @@ import {
   type IntegrationConfig,
   type IntegrationId,
   type IntegrationInfo,
+  type LlmUsage,
 } from "../../shared/integrations.js";
 
 /**
@@ -30,6 +31,7 @@ const entrySchema = z.object({
     .object({ at: z.string(), ok: z.boolean(), message: z.string().max(500) })
     .nullable()
     .optional(),
+  usage: z.object({ day: z.string(), requests: z.number().nonnegative(), promptTokens: z.number().nonnegative(), completionTokens: z.number().nonnegative(), costUsd: z.number().nonnegative(), unknownCostRequests: z.number().nonnegative(), reservedUsd: z.number().nonnegative() }).optional(),
 });
 const fileSchema = z.object({
   version: z.literal(1),
@@ -101,7 +103,13 @@ export class IntegrationStore {
         encoding: "utf8",
         mode: 0o600,
       });
-      fs.renameSync(temp, this.file);
+      for (let attempt = 0; ; attempt++) {
+        try { fs.renameSync(temp, this.file); break; }
+        catch (error) {
+          if (attempt === 4 || !["EPERM", "EACCES", "EBUSY"].includes((error as NodeJS.ErrnoException).code ?? "")) throw error;
+          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10 * 2 ** attempt);
+        }
+      }
     } finally {
       fs.rmSync(temp, { force: true });
     }
@@ -170,8 +178,20 @@ export class IntegrationStore {
       enabled: items[id]?.enabled ?? false,
       config: items[id]?.config ?? defaultConfig(id),
       secret: items[id]?.secret,
+      usage: items[id]?.usage,
       lastTest: { at: at.toISOString(), ok, message: message.slice(0, 500) },
     };
+    this.write(items);
+  }
+  usage(day: string): LlmUsage { const usage = this.read().llm?.usage; return usage?.day === day ? usage : { day, requests: 0, promptTokens: 0, completionTokens: 0, costUsd: 0, unknownCostRequests: 0, reservedUsd: 0 }; }
+  reserve(day: string, amount: number) {
+    const items = this.read(), entry = items.llm;
+    items.llm = { ...entry, enabled: entry?.enabled ?? false, config: entry?.config ?? defaultConfig("llm"), usage: { ...this.usage(day), reservedUsd: this.usage(day).reservedUsd + amount } };
+    this.write(items);
+  }
+  recordUsage(day: string, usage: { promptTokens?: number; completionTokens?: number; costUsd?: number }, reserved: number) {
+    const items = this.read(), prior = this.usage(day), entry = items.llm;
+    items.llm = { ...entry, enabled: entry?.enabled ?? false, config: entry?.config ?? defaultConfig("llm"), usage: { day, requests: prior.requests + 1, promptTokens: prior.promptTokens + (usage.promptTokens ?? 0), completionTokens: prior.completionTokens + (usage.completionTokens ?? 0), costUsd: prior.costUsd + (usage.costUsd ?? 0), unknownCostRequests: prior.unknownCostRequests + (usage.costUsd === undefined ? 1 : 0), reservedUsd: Math.max(0, prior.reservedUsd - (usage.costUsd === undefined ? 0 : reserved)) } };
     this.write(items);
   }
 }

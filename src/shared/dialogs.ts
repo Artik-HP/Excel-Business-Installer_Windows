@@ -1,6 +1,7 @@
 import type { Action } from "./contracts.js";
 import type { FileFilter } from "./filters.js";
 import { transferDialogs } from "./transfer-dialogs.js";
+import { tableOpenFilters } from "./filters.js";
 import { documentDialogs } from "./documents-dialogs.js";
 import { workflowDialogs } from "./workflow-dialogs.js";
 import { assistantDialogs } from "./assistant-dialogs.js";
@@ -35,6 +36,8 @@ export type DialogSpecs = Partial<
 
 // Модули добавляют свои записи через spread (src/shared/<модуль>-dialogs.ts).
 export const dialogSpecs: DialogSpecs = {
+  backupCenterCreate: (input: { includeFiles: boolean }) => input.includeFiles ? { open: { title: "Выбрать таблицы для резервной копии", multi: true, filters: [{ name: "Таблицы", extensions: ["xlsx", "xls", "xlsm", "xlsb", "ods", "csv", "tsv"] }] } } : undefined,
+  filePreflight: (input: { token?: string }) => input.token ? undefined : { open: { title: "Проверить файл без изменения", filters: [...tableOpenFilters, { name: "Текст", extensions: ["md", "log"] }] } },
   tradeSessionOpen: () => ({ open: { filters: [{ name: "StoreFlow session", extensions: ["sftsession"] }] } }),
   tradeSessionSave: (input: { saveAs: boolean }) => input.saveAs ? { save: { defaultName: "StoreFlow-session.sftsession", filters: [{ name: "StoreFlow session", extensions: ["sftsession"] }] } } : undefined,
   tradeSessionSource: () => ({ open: { filters: [{ name: "Excel / CSV", extensions: ["xlsx", "xls", "xlsb", "csv", "tsv"] }] } }),

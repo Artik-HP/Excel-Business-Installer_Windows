@@ -1,3 +1,7 @@
+import { HelpSelect } from "./HoverHelp";
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
+import { LicensePanel } from "./License";
 import { useEffect, useRef, useState } from "react";
 import type {
   CreateUserResult,
@@ -76,6 +80,7 @@ export function LoginScreen({
 
   return (
     <div className="login-screen">
+      <LicensePanel />
       <form
         className="panel login-card"
         aria-label={t("auSignInTitle")}
@@ -91,7 +96,7 @@ export function LoginScreen({
         {mode === "login" && (
           <>
             <Field label={t("auName")}>
-              <input
+              <GuidedInput data-help-id="Auth.001"
                 autoFocus
                 autoComplete="username"
                 value={name}
@@ -100,7 +105,7 @@ export function LoginScreen({
               />
             </Field>
             <Field label={t("auPin")}>
-              <input
+              <GuidedInput data-help-id="Auth.002"
                 type="password"
                 inputMode="numeric"
                 autoComplete="current-password"
@@ -115,7 +120,7 @@ export function LoginScreen({
           <>
             <p className="footnote">{t("auRecoverIntro")}</p>
             <Field label={t("auRecoverCode")}>
-              <input
+              <GuidedInput data-help-id="Auth.003"
                 autoFocus
                 autoComplete="off"
                 spellCheck={false}
@@ -125,7 +130,7 @@ export function LoginScreen({
               />
             </Field>
             <Field label={t("auNewPin")}>
-              <input
+              <GuidedInput data-help-id="Auth.004"
                 type="password"
                 inputMode="numeric"
                 autoComplete="new-password"
@@ -153,7 +158,7 @@ export function LoginScreen({
         )}
         <div className="toolbar">
           {mode === "recovered" ? (
-            <button
+            <button data-help-id="Auth.005"
               type="button"
               className="primary"
               onClick={() => issued && onSignedIn(issued.user)}
@@ -161,7 +166,9 @@ export function LoginScreen({
               {t("auRecoveryDone")}
             </button>
           ) : (
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ((mode === "login"
+                  ? !name.trim() || !pin
+                  : !code.trim() || !pinOk(pin))) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : ""} data-help-id="Auth.006"
               type="submit"
               className="primary"
               disabled={
@@ -172,10 +179,10 @@ export function LoginScreen({
               }
             >
               {t(mode === "login" ? "auSignIn" : "auRecoverGo")}
-            </button>
+            </HelpButton>
           )}
           {mode !== "recovered" && (
-            <button
+            <button data-help-id="Auth.007"
               type="button"
               className="link-button"
               onClick={() => {
@@ -301,7 +308,7 @@ export function UsersPanel() {
           ]}
           rows={users.map((u) => [
             <strong key="n">{u.name}</strong>,
-            <select
+            <HelpSelect data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Auth.008"
               key="r"
               aria-label={`${t("auRole")}: ${u.name}`}
               value={u.role}
@@ -315,13 +322,13 @@ export function UsersPanel() {
                   {t(`auRole_${r}` as Key)}
                 </option>
               ))}
-            </select>,
+            </HelpSelect>,
             <span key="s" className={"badge " + (u.active ? "green" : "")}>
               {t(u.active ? "auActive" : "auDisabled")}
             </span>,
             u.lastLogin ? new Date(u.lastLogin).toLocaleString() : t("auNever"),
             <span key="a" className="row-actions">
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Auth.009"
                 disabled={busy}
                 aria-label={`${t("auSetPin")}: ${u.name}`}
                 onClick={() => {
@@ -332,8 +339,8 @@ export function UsersPanel() {
                 }}
               >
                 {t("auSetPin")}
-              </button>
-              <button
+              </HelpButton>
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Auth.010"
                 disabled={busy}
                 aria-label={`${t(u.active ? "auDeactivate" : "auActivate")}: ${u.name}`}
                 onClick={() =>
@@ -341,8 +348,8 @@ export function UsersPanel() {
                 }
               >
                 {t(u.active ? "auDeactivate" : "auActivate")}
-              </button>
-              <button
+              </HelpButton>
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Auth.011"
                 disabled={busy}
                 aria-label={`${t("auRemove")}: ${u.name}`}
                 onClick={() =>
@@ -352,7 +359,7 @@ export function UsersPanel() {
                 }
               >
                 {t("auRemove")}
-              </button>
+              </HelpButton>
             </span>,
           ])}
         />
@@ -361,7 +368,7 @@ export function UsersPanel() {
       <h3>{t(session.protected ? "auAddUser" : "auEnable")}</h3>
       <div className="form-grid">
         <Field label={t(session.protected ? "auName" : "auOwnerName")}>
-          <input
+          <GuidedInput data-help-id="Auth.012"
             value={name}
             maxLength={40}
             autoComplete="off"
@@ -370,7 +377,7 @@ export function UsersPanel() {
         </Field>
         {session.protected && (
           <Field label={t("auRole")}>
-            <select value={role} onChange={(e) => setRole(e.target.value as Role)}>
+            <select data-help-id="Auth.013" value={role} onChange={(e) => setRole(e.target.value as Role)}>
               {roles.map((r) => (
                 <option key={r} value={r}>
                   {t(`auRole_${r}` as Key)}
@@ -380,7 +387,7 @@ export function UsersPanel() {
           </Field>
         )}
         <Field label={t("auPin")}>
-          <input
+          <GuidedInput data-help-id="Auth.014"
             type="password"
             inputMode="numeric"
             autoComplete="new-password"
@@ -390,7 +397,7 @@ export function UsersPanel() {
           />
         </Field>
         <Field label={t("auPinRepeat")}>
-          <input
+          <GuidedInput data-help-id="Auth.015"
             type="password"
             inputMode="numeric"
             autoComplete="new-password"
@@ -402,15 +409,15 @@ export function UsersPanel() {
       </div>
       <p className="footnote">{t("auPinRule")}</p>
       <div className="toolbar">
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (name.trim().length < 2) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : (!pin) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : ""} data-help-id="Auth.016"
           className="primary"
           disabled={busy || name.trim().length < 2 || !pin}
           onClick={create}
         >
           {t(session.protected ? "auAddUser" : "auEnable")}
-        </button>
+        </HelpButton>
         {session.protected && (
-          <button
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Auth.017"
             disabled={busy}
             onClick={() => {
               setOff(true);
@@ -419,7 +426,7 @@ export function UsersPanel() {
             }}
           >
             {t("auProtectionOff")}
-          </button>
+          </HelpButton>
         )}
       </div>
       <h3>{t("auRolesTitle")}</h3>
@@ -435,7 +442,7 @@ export function UsersPanel() {
       {pinFor && (
         <Modal title={`${t("auSetPin")}: ${pinFor.name}`} close={() => setPinFor(null)}>
           <Field label={t("auNewPin")}>
-            <input
+            <GuidedInput data-help-id="Auth.018"
               type="password"
               inputMode="numeric"
               autoComplete="new-password"
@@ -446,7 +453,7 @@ export function UsersPanel() {
             />
           </Field>
           <Field label={t("auPinRepeat")}>
-            <input
+            <GuidedInput data-help-id="Auth.019"
               type="password"
               inputMode="numeric"
               autoComplete="new-password"
@@ -462,8 +469,8 @@ export function UsersPanel() {
             </p>
           )}
           <div className="modal-actions">
-            <button onClick={() => setPinFor(null)}>{t("auCancel")}</button>
-            <button
+            <button data-help-id="Auth.020" onClick={() => setPinFor(null)}>{t("auCancel")}</button>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Auth.021"
               className="primary"
               disabled={busy}
               onClick={() => {
@@ -475,7 +482,7 @@ export function UsersPanel() {
               }}
             >
               {t("auSave")}
-            </button>
+            </HelpButton>
           </div>
         </Modal>
       )}
@@ -484,7 +491,7 @@ export function UsersPanel() {
         <Modal title={t("auProtectionOff")} close={() => setOff(false)}>
           <p>{t("auProtectionOffHint")}</p>
           <Field label={t("auPin")}>
-            <input
+            <GuidedInput data-help-id="Auth.022"
               type="password"
               inputMode="numeric"
               autoComplete="current-password"
@@ -500,8 +507,8 @@ export function UsersPanel() {
             </p>
           )}
           <div className="modal-actions">
-            <button onClick={() => setOff(false)}>{t("auCancel")}</button>
-            <button
+            <button data-help-id="Auth.023" onClick={() => setOff(false)}>{t("auCancel")}</button>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!modalPin) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : ""} data-help-id="Auth.024"
               className="primary"
               disabled={busy || !modalPin}
               onClick={() =>
@@ -515,7 +522,7 @@ export function UsersPanel() {
               }
             >
               {t("auProtectionOff")}
-            </button>
+            </HelpButton>
           </div>
         </Modal>
       )}
@@ -527,7 +534,7 @@ export function UsersPanel() {
           </p>
           <p className="footnote">{t("auRecoveryHint")}</p>
           <div className="modal-actions">
-            <button className="primary" onClick={() => setRecovery(null)}>
+            <button data-help-id="Auth.025" className="primary" onClick={() => setRecovery(null)}>
               {t("auRecoveryDone")}
             </button>
           </div>

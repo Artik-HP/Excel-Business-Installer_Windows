@@ -1,3 +1,6 @@
+import { HelpSelect } from "./HoverHelp";
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput, GuidedTextarea } from "./guidance";
 import { useEffect, useRef, useState } from "react";
 import { Paperclip, X } from "lucide-react";
 import type {
@@ -21,6 +24,7 @@ import {
 } from "../shared/assistant-chat";
 import type { Key } from "./i18n";
 import { Table, useUI, errorText } from "./ui";
+import { ErrorAdvice, HelpTooltip, OperationReminder, useGuidance } from "./guidance";
 
 type WorkbookMode = "preserve" | "values";
 
@@ -72,7 +76,7 @@ function AttachmentList({
             </small>
           )}
           {remove && (
-            <button
+            <button data-help-id="Assistant.001"
               type="button"
               className="as-attachment-remove"
               aria-label={`${t("asAttachRemove")}: ${a.name}`}
@@ -88,6 +92,7 @@ function AttachmentList({
 }
 
 export function AssistantPage() {
+  const guidance = useGuidance();
   const { t, act, busy, money, quantity, confirm, navigate, data, session, bannerError } =
     useUI();
   const [query, setQuery] = useState("");
@@ -457,7 +462,7 @@ export function AssistantPage() {
         <div className="as-mode-row">
           <label className="field">
             <span>{t("asMode")}</span>
-            <select
+            <HelpSelect data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (sending) ? "Дождитесь завершения текущей операции." : (reviewing) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Assistant.002"
               aria-label={t("asMode")}
               value={mode}
               disabled={busy || sending || reviewing}
@@ -479,14 +484,14 @@ export function AssistantPage() {
                 {t("asModeChat")}
               </option>
               <option value="plan">{t("asModePlan")}</option>
-            </select>
+            </HelpSelect>
           </label>
-          <button
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (sending) ? "Дождитесь завершения текущей операции." : (reviewing) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Assistant.003"
             disabled={busy || sending || reviewing}
             onClick={() => void clearChat()}
           >
             {t("asNewChat")}
-          </button>
+          </HelpButton>
         </div>
         {/* Одна строка: закрытые блоки — ссылки рядом с режимом, открытый занимает всю ширину ниже. */}
         <details
@@ -494,16 +499,16 @@ export function AssistantPage() {
           open={mode === "plan"}
           key={mode}
         >
-          <summary>{t("asExamples")}</summary>
+          <summary data-help-id="Assistant.004">{t("asExamples")}</summary>
           <div className="as-examples">
             {examples.map((k) => (
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (sending) ? "Дождитесь завершения текущей операции." : (reviewing) ? "Дождитесь завершения текущей операции." : ""} data-help-key={k} data-help-id="Assistant.005"
                 key={k}
                 disabled={busy || sending || reviewing}
                 onClick={() => ask(t(k))}
               >
                 {t(k)}
-              </button>
+              </HelpButton>
             ))}
           </div>
           {history.length > 0 && (
@@ -511,13 +516,13 @@ export function AssistantPage() {
               <h2 className="as-heading">{t("asHistory")}</h2>
               <div className="as-examples">
                 {history.map((h) => (
-                  <button
+                  <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (sending) ? "Дождитесь завершения текущей операции." : (reviewing) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Assistant.006"
                     key={h}
                     disabled={busy || sending || reviewing}
                     onClick={() => ask(h)}
                   >
                     {h}
-                  </button>
+                  </HelpButton>
                 ))}
               </div>
             </>
@@ -525,13 +530,13 @@ export function AssistantPage() {
         </details>
         {chatMode && (
           <details className="as-support as-file-examples">
-            <summary>{t("asFileExamples")}</summary>
+            <summary data-help-id="Assistant.007">{t("asFileExamples")}</summary>
             <p className="footnote">{t("asAttachHint")}</p>
             <div className="as-examples">
               {(
                 ["asFileExample1", "asFileExample2", "asFileExample3"] as const
               ).map((key) => (
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (sending) ? "Дождитесь завершения текущей операции." : (reviewing) ? "Дождитесь завершения текущей операции." : ""} data-help-key={key} data-help-id="Assistant.008"
                   key={key}
                   disabled={busy || sending || reviewing}
                   onClick={() => {
@@ -540,13 +545,13 @@ export function AssistantPage() {
                   }}
                 >
                   {t(key)}
-                </button>
+                </HelpButton>
               ))}
             </div>
           </details>
         )}
         <details className="as-privacy" open={!modelReady}>
-          <summary>{t("asPrivacy")}</summary>
+          <summary data-help-id="Assistant.009">{t("asPrivacy")}</summary>
           <p className="footnote">{t("asIntro")}</p>
           <p className="footnote">
             {t(
@@ -565,7 +570,7 @@ export function AssistantPage() {
         role="group"
         aria-label={t("asWorkspaceView")}
       >
-        <button
+        <button data-help-id="Assistant.010"
           aria-pressed={workspaceView === "chat" || !hasPreview}
           aria-controls="as-chat-workspace"
           onClick={() => {
@@ -575,7 +580,7 @@ export function AssistantPage() {
         >
           {t("asWorkspaceChat")}
         </button>
-        <button
+        <HelpButton data-help-disabled-reason={(!hasPreview) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : ""} data-help-id="Assistant.011"
           aria-pressed={workspaceView === "preview" && hasPreview}
           aria-controls="as-preview-workspace"
           disabled={!hasPreview}
@@ -583,12 +588,13 @@ export function AssistantPage() {
         >
           {t("asWorkspaceResult")}
           {hasPreview ? " •" : ""}
-        </button>
+        </HelpButton>
       </div>
       {error && error !== bannerError && (
-        <p className="error-text as-workspace-notice" role="alert">
+        <div className="error-text as-workspace-notice" role="alert">
           {error}
-        </p>
+          <ErrorAdvice message={error} />
+        </div>
       )}
       {outcome && (
         <p className="notice as-workspace-notice" role="status">
@@ -623,7 +629,7 @@ export function AssistantPage() {
                   </strong>
                   <p>{m.content}</p>
                   {m.role === "assistant" && (
-                    <button
+                    <button data-help-id="Assistant.012"
                       type="button"
                       className="as-copy"
                       onClick={() => {
@@ -697,7 +703,7 @@ export function AssistantPage() {
               <span className="as-sr">
                 {t(mode === "plan" ? "asQuery" : "asMessage")}
               </span>
-              <textarea
+              <GuidedTextarea data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (sending) ? "Дождитесь завершения текущей операции." : (reviewing) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Assistant.013"
                 ref={queryInput}
                 aria-label={t(mode === "plan" ? "asQuery" : "asMessage")}
                 rows={2}
@@ -722,7 +728,7 @@ export function AssistantPage() {
             </label>
             <div className="as-composer-actions">
               {chatMode && (
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (sending) ? "Дождитесь завершения текущей операции." : (reviewing) ? "Дождитесь завершения текущей операции." : (attachments.length >= CHAT_ATTACHMENTS) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="Assistant.014"
                   disabled={
                     busy ||
                     sending ||
@@ -737,11 +743,11 @@ export function AssistantPage() {
                 >
                   <Paperclip size={16} aria-hidden />
                   {t("asAttach")}
-                </button>
+                </HelpButton>
               )}
               {modelReady && mode === "plan" && (
                 <label className="inline-check">
-                  <input
+                  <GuidedInput data-help-id="Assistant.015"
                     type="checkbox"
                     checked={useModel}
                     onChange={(e) => setUseModel(e.target.checked)}
@@ -756,7 +762,7 @@ export function AssistantPage() {
                   t("asSendHint")
                 )}
               </span>
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (sending) ? "Дождитесь завершения текущей операции." : (reviewing) ? "Дождитесь завершения текущей операции." : ((!query.trim() && !(chatMode && attachments.length))) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : ""} data-help-id="Assistant.016"
                 className="primary"
                 disabled={
                   busy ||
@@ -767,7 +773,7 @@ export function AssistantPage() {
                 onClick={() => ask(query)}
               >
                 {t(mode === "plan" ? "asMake" : "asSend")}
-              </button>
+              </HelpButton>
             </div>
           </section>
         </div>
@@ -792,6 +798,17 @@ export function AssistantPage() {
                     {w}
                   </p>
                 ))}
+                <OperationReminder />
+                <details className="as-explanation">
+                  <summary data-help-id="Assistant.017">{guidance?.labels.explain ?? "Объяснить решение AI"}</summary>
+                  <p>Показаны сведения сформированного плана и проверок программы. Это не скрытые рассуждения модели.</p>
+                  <p><strong>{plan.title}</strong></p>
+                  <dl>{plan.params.map((p, i) => <div key={i}><dt>{p.label}</dt><dd>{p.value}</dd></div>)}</dl>
+                  {plan.facts.length > 0 && <ul>{plan.facts.map((f, i) => <li key={i}>{f.label}: {fmt(f.value, f.kind)}</li>)}</ul>}
+                  <p>{plan.preview ? `В предпросмотре строк: ${plan.preview.rows.length} из ${plan.preview.total}. Количества и ограничения смотрите в таблице и подробностях действий.` : "Табличного расчёта для этого плана нет. Неуказанные данные и причины исключения неизвестны."}</p>
+                  {plan.warnings.length > 0 && <p>Предупреждений в плане: {plan.warnings.length}. Они приведены выше полностью; проверьте их перед выполнением.</p>}
+                  <HelpTooltip id="ai" />
+                </details>
                 {plan.params.length > 0 && (
                   <>
                     <h3 className="as-heading">{t("asUnderstood")}</h3>
@@ -848,8 +865,11 @@ export function AssistantPage() {
                             )}
                           </span>
                           <span className="as-step-label">{s.label}</span>
+                          <details className="as-action-details"><summary data-help-id="Assistant.018">{guidance?.labels.details ?? "Подробности действия"}</summary>
+                            <p>{s.detail ?? (s.kind === "read" ? "Результат чтения уже показан в плане; данные не изменены." : s.kind === "navigate" ? "Откроется указанный раздел программы." : s.kind === "file" ? "Откроется сохранение результата. Проверьте имя и место нового файла." : "Этот шаг изменяет данные. Сначала проверьте параметры плана и отдельное подтверждение.")}</p>
+                          </details>
                           {s.kind !== "read" && (
-                            <button
+                            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Assistant.019"
                               className={s.kind === "write" ? "primary" : ""}
                               disabled={busy}
                               aria-label={`${
@@ -866,7 +886,7 @@ export function AssistantPage() {
                                 : s.kind === "write"
                                   ? t("asRun")
                                   : t("asSave")}
-                            </button>
+                            </HelpButton>
                           )}
                         </li>
                       ))}
@@ -892,7 +912,7 @@ export function AssistantPage() {
                   <div className="as-export-mode">
                     <label className="field">
                       <span>{t("asEditMode")}</span>
-                      <select
+                      <HelpSelect data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (sending) ? "Дождитесь завершения текущей операции." : (reviewing) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Assistant.020"
                         aria-label={t("asEditMode")}
                         value={workbookMode}
                         disabled={busy || sending || reviewing}
@@ -904,7 +924,7 @@ export function AssistantPage() {
                           {t("asEditModePreserve")}
                         </option>
                         <option value="values">{t("asEditModeValues")}</option>
-                      </select>
+                      </HelpSelect>
                     </label>
                     {reviewing && (
                       <p className="footnote" role="status">
@@ -914,12 +934,12 @@ export function AssistantPage() {
                     {reviewError && (
                       <div className="as-review-error" role="alert">
                         <p>{reviewError}</p>
-                        <button
+                        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (sending) ? "Дождитесь завершения текущей операции." : (reviewing) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Assistant.021"
                           disabled={busy || sending || reviewing}
                           onClick={() => void reviewEdit(edit, workbookMode)}
                         >
                           {t("asEditReviewRetry")}
-                        </button>
+                        </HelpButton>
                       </div>
                     )}
                   </div>
@@ -957,7 +977,7 @@ export function AssistantPage() {
                     <h3 className="as-heading">{t("asEditPreview")}</h3>
                     {!!edit.preview.examples?.length && (
                       <details className="as-edit-sheet">
-                        <summary>{t("asEditExamples")}</summary>
+                        <summary data-help-id="Assistant.022">{t("asEditExamples")}</summary>
                         <Table
                           headers={[
                             t("asRows"),
@@ -987,7 +1007,7 @@ export function AssistantPage() {
                     {edit.preview.sheets?.length ? (
                       edit.preview.sheets.map((sheet, i) => (
                         <details key={i} open className="as-edit-sheet">
-                          <summary>
+                          <summary data-help-id="Assistant.023">
                             {sheet.name} · {t(`asSheet_${sheet.action}`)} ·{" "}
                             {sheet.before} → {sheet.after}
                           </summary>
@@ -1018,7 +1038,7 @@ export function AssistantPage() {
                         </p>
                       )}
                     <details className="as-edit-notes">
-                      <summary>{t("asEditNotes")}</summary>
+                      <summary data-help-id="Assistant.024">{t("asEditNotes")}</summary>
                       <p className="footnote">{t("asEditHint")}</p>
                       {/\.xlsx$/i.test(edit.name) && (
                         <p className="footnote">{t("asEditOriginalKept")}</p>
@@ -1028,19 +1048,19 @@ export function AssistantPage() {
                       )}
                     </details>
                     <div className="toolbar as-edit-actions">
-                      <button
+                      <HelpButton data-help-disabled-reason={(editBlocked) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Assistant.025"
                         disabled={editBlocked}
                         onClick={() => void continueEdit(edit)}
                       >
                         {t("asEditContinue")}
-                      </button>
-                      <button
+                      </HelpButton>
+                      <HelpButton data-help-disabled-reason={(editBlocked) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Assistant.026"
                         className="primary"
                         disabled={editBlocked}
                         onClick={() => void saveEdit(edit)}
                       >
                         {t("asEditSave")}
-                      </button>
+                      </HelpButton>
                     </div>
                   </>
                 )}

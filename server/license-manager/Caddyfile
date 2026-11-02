@@ -1,0 +1,5 @@
+{$STOREFLOW_LICENSE_DOMAIN} {
+  @client path /v1/* /health
+  reverse_proxy @client 127.0.0.1:17843
+  respond 404
+}

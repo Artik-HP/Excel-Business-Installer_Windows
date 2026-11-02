@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput, GuidedTextarea } from "./guidance";
 import { useEffect, useRef, useState } from "react";
 import { exportReports } from "../shared/primitives";
 import { integrationIds } from "../shared/integrations";
@@ -45,7 +47,7 @@ function SyncProfileField({
   }, []);
   return (
     <Field label={t("cxSyncProfile")}>
-      <select value={value} onChange={(e) => onChange(e.target.value)} required>
+      <select data-help-id="WorkflowEditor.001" value={value} onChange={(e) => onChange(e.target.value)} required>
         <option value="">—</option>
         {rows.map((r) => (
           <option key={r.id} value={r.id}>
@@ -120,8 +122,8 @@ function TradeRecipeField({step,onChange}:{step:Extract<Step,{kind:"tradePlan"}>
   useEffect(()=>{let active=true;void window.storeflow.call<{name:string;recipe:TradeRecipe}[]>("tradeTemplates").then(rows=>{if(active)setItems(rows);}).catch(e=>{if(active)setError(errorText(e));});return()=>{active=false;};},[]);
   const choose=(name:string)=>{const found=items.find(i=>i.name===name);if(found)onChange({recipeName:name,recipe:found.recipe});};
   return <>
-    <Field label={t("wfTradeRecipe")}><select value={step.recipeName} onChange={e=>choose(e.target.value)}><option value="">—</option>{step.recipeName&&!items.some(i=>i.name===step.recipeName)&&<option value={step.recipeName}>{step.recipeName}</option>}{items.map(i=><option key={i.name} value={i.name}>{i.name}</option>)}</select></Field>
-    <button type="button" disabled={!items.some(i=>i.name===step.recipeName)} onClick={()=>choose(step.recipeName)}>{t("wfTradeRefresh")}</button>
+    <Field label={t("wfTradeRecipe")}><select data-help-id="WorkflowEditor.002" value={step.recipeName} onChange={e=>choose(e.target.value)}><option value="">—</option>{step.recipeName&&!items.some(i=>i.name===step.recipeName)&&<option value={step.recipeName}>{step.recipeName}</option>}{items.map(i=><option key={i.name} value={i.name}>{i.name}</option>)}</select></Field>
+    <HelpButton data-help-disabled-reason={(!items.some(i=>i.name===step.recipeName)) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="WorkflowEditor.003" type="button" disabled={!items.some(i=>i.name===step.recipeName)} onClick={()=>choose(step.recipeName)}>{t("wfTradeRefresh")}</HelpButton>
     <p>{t("wfTradeRules")}: {step.recipe?.rules.length??0}</p><p className="footnote">{t("wfTradeSnapshot")}</p>{error&&<p role="alert">{error}</p>}
   </>;
 }
@@ -159,7 +161,7 @@ function FolderField({
   return (
     <div className="wf-folder">
       <Field label={label}>
-        <select
+        <select data-help-id="WorkflowEditor.004"
           value={value ?? ""}
           onChange={(e) => {
             request.current++;
@@ -174,14 +176,14 @@ function FolderField({
           ))}
         </select>
       </Field>
-      <button
+      <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="WorkflowEditor.005"
         type="button"
         disabled={busy}
         aria-label={`${t("wfPickFolder")}: ${label}`}
         onClick={pick}
       >
         {t("wfPickFolder")}
-      </button>
+      </HelpButton>
     </div>
   );
 }
@@ -282,7 +284,7 @@ export function WorkflowEditor({
           </p>
         )}
         <Field label={t("wfName")}>
-          <input
+          <GuidedInput data-help-id="WorkflowEditor.006"
             value={def.name}
             maxLength={120}
             onChange={(e) => {
@@ -292,7 +294,7 @@ export function WorkflowEditor({
           />
         </Field>
         <label className="inline-check">
-          <input
+          <GuidedInput data-help-id="WorkflowEditor.007"
             type="checkbox"
             checked={def.enabled}
             onChange={(e) => {
@@ -306,7 +308,7 @@ export function WorkflowEditor({
         <fieldset className="wf-block">
           <legend>{t("wfTrigger")}</legend>
           <Field label={t("wfTriggerType")}>
-            <select
+            <select data-help-id="WorkflowEditor.008"
               value={trigger.kind}
               onChange={(e) =>
                 setTrigger(blankTrigger(e.target.value as Trigger["kind"]))
@@ -321,7 +323,7 @@ export function WorkflowEditor({
           </Field>
           {trigger.kind === "interval" && (
             <Field label={t("wfMinutes")}>
-              <input
+              <GuidedInput data-help-id="WorkflowEditor.009"
                 type="number"
                 min={5}
                 max={10080}
@@ -335,7 +337,7 @@ export function WorkflowEditor({
           {trigger.kind === "daily" && (
             <>
               <Field label={t("wfTime")}>
-                <input
+                <GuidedInput data-help-id="WorkflowEditor.010"
                   type="time"
                   value={trigger.time}
                   onChange={(e) =>
@@ -347,7 +349,7 @@ export function WorkflowEditor({
                 <legend>{t("wfWeekdays")}</legend>
                 {weekdayOrder.map((d) => (
                   <label key={d} className="inline-check">
-                    <input
+                    <GuidedInput data-help-id="WorkflowEditor.011"
                       type="checkbox"
                       checked={trigger.weekdays.includes(d)}
                       onChange={(e) =>
@@ -381,7 +383,7 @@ export function WorkflowEditor({
                 }
               />
               <Field label={t("wfPattern")}>
-                <input
+                <GuidedInput data-help-id="WorkflowEditor.012"
                   value={trigger.pattern}
                   maxLength={60}
                   onChange={(e) => {
@@ -421,7 +423,7 @@ export function WorkflowEditor({
           />
         ))}
         <Field label={t("wfStepAdd")}>
-          <select
+          <select data-help-id="WorkflowEditor.013"
             value=""
             onChange={(e) => {
               if (!e.target.value) return;
@@ -439,10 +441,10 @@ export function WorkflowEditor({
         </Field>
 
         <div className="toolbar">
-          <button className="primary" disabled={busy} onClick={save}>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="WorkflowEditor.014" className="primary" disabled={busy} onClick={save}>
             {t("wfSave")}
-          </button>
-          <button type="button" onClick={close}>
+          </HelpButton>
+          <button data-help-id="WorkflowEditor.015" type="button" onClick={close}>
             {t("wfCancel")}
           </button>
         </div>
@@ -478,23 +480,23 @@ function StepCard({
       <div className="wf-step-head">
         <strong>{title}</strong>
         <span className="row-actions">
-          <button
+          <HelpButton data-help-disabled-reason={(index === 0) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="WorkflowEditor.016"
             type="button"
             disabled={index === 0}
             aria-label={`${t("wfStepUp")}: ${title}`}
             onClick={() => onMove(-1)}
           >
             ↑
-          </button>
-          <button
+          </HelpButton>
+          <HelpButton data-help-disabled-reason={(last) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="WorkflowEditor.017"
             type="button"
             disabled={last}
             aria-label={`${t("wfStepDown")}: ${title}`}
             onClick={() => onMove(1)}
           >
             ↓
-          </button>
-          <button
+          </HelpButton>
+          <button data-help-id="WorkflowEditor.018"
             type="button"
             aria-label={`${t("wfStepRemove")}: ${title}`}
             onClick={onRemove}
@@ -506,18 +508,18 @@ function StepCard({
 
       {step.kind === "tradePlan" && <>
         <TradeRecipeField step={step} onChange={onChange}/>
-        <div className="form-grid"><Field label={t("wfTradeSheet")}><input value={step.sheet} maxLength={31} onChange={e=>onChange({sheet:e.target.value})}/></Field><Field label={t("wfTradeHeader")}><input type="number" min={1} max={10000} value={step.headerRow} onChange={e=>onChange({headerRow:Number(e.target.value)})}/></Field></div>
-        <label className="check"><input type="checkbox" checked={step.grouped} onChange={e=>onChange({grouped:e.target.checked})}/>{t("wfTradeGrouped")}</label>
+        <div className="form-grid"><Field label={t("wfTradeSheet")}><GuidedInput data-help-id="WorkflowEditor.019" value={step.sheet} maxLength={31} onChange={e=>onChange({sheet:e.target.value})}/></Field><Field label={t("wfTradeHeader")}><GuidedInput data-help-id="WorkflowEditor.020" type="number" min={1} max={10000} value={step.headerRow} onChange={e=>onChange({headerRow:Number(e.target.value)})}/></Field></div>
+        <label className="check"><GuidedInput data-help-id="WorkflowEditor.021" type="checkbox" checked={step.grouped} onChange={e=>onChange({grouped:e.target.checked})}/>{t("wfTradeGrouped")}</label>
         <FolderField label={t("wfTradeOutput")} value={step.folder} folders={folders} onPicked={onPicked} onChange={folder=>onChange({folder})}/>
-        <Field label={t("wfFileName")}><input value={step.name} maxLength={80} onChange={e=>onChange({name:e.target.value})}/></Field>
+        <Field label={t("wfFileName")}><GuidedInput data-help-id="WorkflowEditor.022" value={step.name} maxLength={80} onChange={e=>onChange({name:e.target.value})}/></Field>
         <p className="footnote">{t("wfTradeExample")}</p>
-        <Field label={t("wfTradeExampleTable")}><textarea readOnly rows={3} value={"SKU\tStore\tStock\n001\tA\t20\n001\tB\t0"}/></Field>
+        <Field label={t("wfTradeExampleTable")}><GuidedTextarea data-help-id="WorkflowEditor.023" readOnly rows={3} value={"SKU\tStore\tStock\n001\tA\t20\n001\tB\t0"}/></Field>
       </>}
       {step.kind === "export" && (
         <>
           <div className="form-grid">
             <Field label={t("wfWhat")}>
-              <select
+              <select data-help-id="WorkflowEditor.024"
                 value={step.what.kind}
                 onChange={(e) => {
                   const k = e.target.value;
@@ -546,7 +548,7 @@ function StepCard({
             </Field>
             {step.what.kind === "report" && (
               <Field label={t("wfReport")}>
-                <select
+                <select data-help-id="WorkflowEditor.025"
                   value={step.what.report}
                   onChange={(e) =>
                     onChange({
@@ -568,7 +570,7 @@ function StepCard({
             )}
             {step.what.kind === "priceList" && (
               <Field label={t("wfPriceKind")}>
-                <select
+                <select data-help-id="WorkflowEditor.026"
                   value={step.what.priceKind}
                   onChange={(e) =>
                     onChange({
@@ -585,7 +587,7 @@ function StepCard({
               </Field>
             )}
             <Field label={t("wfFormat")}>
-              <select
+              <select data-help-id="WorkflowEditor.027"
                 value={step.format}
                 onChange={(e) =>
                   onChange({ format: e.target.value as "xlsx" | "csv" | "pdf" })
@@ -600,7 +602,7 @@ function StepCard({
             </Field>
             {step.what.kind !== "priceList" && (
               <Field label={t("wfDays")}>
-                <input
+                <GuidedInput data-help-id="WorkflowEditor.028"
                   type="number"
                   min={0}
                   max={3650}
@@ -618,7 +620,7 @@ function StepCard({
             onChange={(folder) => onChange({ folder })}
           />
           <Field label={t("wfFileName")}>
-            <input
+            <GuidedInput data-help-id="WorkflowEditor.029"
               value={step.name}
               maxLength={80}
               onChange={(e) => onChange({ name: e.target.value })}
@@ -642,7 +644,7 @@ function StepCard({
         <>
           <div className="form-grid">
             <Field label={t("wfStore")}>
-              <select
+              <select data-help-id="WorkflowEditor.030"
                 value={step.store}
                 onChange={(e) => onChange({ store: e.target.value })}
               >
@@ -657,7 +659,7 @@ function StepCard({
               </select>
             </Field>
             <Field label={t("wfWindow")}>
-              <select
+              <select data-help-id="WorkflowEditor.031"
                 value={step.windowDays}
                 onChange={(e) =>
                   onChange({
@@ -673,7 +675,7 @@ function StepCard({
               </select>
             </Field>
             <Field label={t("wfCover")}>
-              <input
+              <GuidedInput data-help-id="WorkflowEditor.032"
                 type="number"
                 min={0}
                 max={365}
@@ -684,7 +686,7 @@ function StepCard({
               />
             </Field>
             <Field label={t("wfChoice")}>
-              <select
+              <select data-help-id="WorkflowEditor.033"
                 value={step.supplierChoice}
                 onChange={(e) =>
                   onChange({
@@ -704,7 +706,7 @@ function StepCard({
       {step.kind === "priceListAnalyze" && (
         <>
           <Field label={t("wfSupplier")}>
-            <select
+            <select data-help-id="WorkflowEditor.034"
               value={step.supplier}
               onChange={(e) => onChange({ supplier: e.target.value })}
             >
@@ -730,7 +732,7 @@ function StepCard({
         <>
           <div className="form-grid three">
             <Field label={t("wfMetric")}>
-              <select
+              <select data-help-id="WorkflowEditor.035"
                 value={step.metric}
                 onChange={(e) =>
                   onChange({
@@ -746,7 +748,7 @@ function StepCard({
               </select>
             </Field>
             <Field label={t("wfCompare")}>
-              <select
+              <select data-help-id="WorkflowEditor.036"
                 value={step.op}
                 onChange={(e) =>
                   onChange({
@@ -762,7 +764,7 @@ function StepCard({
               </select>
             </Field>
             <Field label={t("wfValue")}>
-              <input
+              <GuidedInput data-help-id="WorkflowEditor.037"
                 type="number"
                 min={0}
                 value={step.value}
@@ -777,7 +779,7 @@ function StepCard({
       {step.kind === "notify" && (
         <>
           <Field label={t("wfMessage")}>
-            <textarea
+            <GuidedTextarea data-help-id="WorkflowEditor.038"
               rows={2}
               maxLength={300}
               value={step.message}
@@ -785,7 +787,7 @@ function StepCard({
             />
           </Field>
           <Field label={t("wfLevel")}>
-            <select
+            <select data-help-id="WorkflowEditor.039"
               value={step.level}
               onChange={(e) =>
                 onChange({ level: e.target.value as "info" | "warn" })
@@ -803,7 +805,7 @@ function StepCard({
         <>
           <div className="form-grid">
             <Field label={t("wfChannel")}>
-              <select
+              <select data-help-id="WorkflowEditor.040"
                 value={step.channel}
                 onChange={(e) =>
                   onChange({
@@ -819,7 +821,7 @@ function StepCard({
               </select>
             </Field>
             <Field label={t("wfLevel")}>
-              <select
+              <select data-help-id="WorkflowEditor.041"
                 value={step.level}
                 onChange={(e) =>
                   onChange({
@@ -834,7 +836,7 @@ function StepCard({
             </Field>
           </div>
           <Field label={t("wfMessage")}>
-            <textarea
+            <GuidedTextarea data-help-id="WorkflowEditor.042"
               rows={2}
               maxLength={1000}
               value={step.message}
@@ -857,7 +859,7 @@ function StepCard({
       {retryable && step.kind !== "priceListApply" && (
         <div className="form-grid">
           <Field label={t("wfRetries")}>
-            <input
+            <GuidedInput data-help-id="WorkflowEditor.043"
               type="number"
               min={0}
               max={5}
@@ -866,7 +868,7 @@ function StepCard({
             />
           </Field>
           <Field label={t("wfRetryDelay")}>
-            <input
+            <GuidedInput data-help-id="WorkflowEditor.044"
               type="number"
               min={5}
               max={3600}

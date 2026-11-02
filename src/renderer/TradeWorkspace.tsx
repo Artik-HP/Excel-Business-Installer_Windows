@@ -1,3 +1,6 @@
+import { HelpSelect } from "./HoverHelp";
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useState, useRef, useMemo } from "react";
 import {
   allocationModes,
@@ -151,6 +154,12 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   const dirty = Boolean(view && fingerprint !== savedFingerprint);
   live.current=view?{session:view.session,fingerprint}:null;
   const recoveryTask=()=>view?{key:`${view.session}|${fingerprint}`,save:()=>window.storeflow.call<{id:string;savedAt:string}>("tradeRecoveryWrite",{session:view.session,revision:view.revision,draft:workspaceDraft})}:null;
+  const expirySave = useRef(recoveryTask); expirySave.current = recoveryTask;
+  useEffect(() => {
+    const preserve = () => { const task = expirySave.current(); if (task) void task.save().catch(e => setMessage(errorText(e))); };
+    window.document.addEventListener("storeflow:license-expired", preserve);
+    return () => window.document.removeEventListener("storeflow:license-expired", preserve);
+  }, []);
   useEffect(()=>{
     autosaver.change(autosave && dirty && !busy && !operating?recoveryTask():null);
   },[autosave,dirty,fingerprint,busy,operating,autosaver]);
@@ -374,7 +383,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   };
   const numeric = (key: keyof AllocationRule, title: Key, optional = false) => (
     <Field label={t(title)}>
-      <input
+      <GuidedInput data-help-key={title} data-help-id="TradeWorkspace.001"
         type="number"
         min={0}
         step={["priority", "periodDays", "coverDays"].includes(key) ? 1 : 0.001}
@@ -415,11 +424,11 @@ export function TradeWorkspace({ close }: { close: () => void }) {
       <fieldset className="trade-workspace" disabled={busy || operating || closing}>
         <p className="notice">{t("tradeHint")}</p>
         <p className="footnote">{t("tradeSessionHint")}</p>
-        <label className="check"><input type="checkbox" checked={autosave} onChange={e=>{setAutosave(e.target.checked);if(!e.target.checked)autosaver.change(null);}} />{t("tradeAutosave")}</label>
+        <label className="check"><GuidedInput data-help-id="TradeWorkspace.002" type="checkbox" checked={autosave} onChange={e=>{setAutosave(e.target.checked);if(!e.target.checked)autosaver.change(null);}} />{t("tradeAutosave")}</label>
         <p className="footnote">{t("tradeRecoveryHint")}</p>
         <p data-testid="trade-recovery-status" aria-live="polite">{t(!autosave?"tradeAutosaveOff":recoverySaved?"tradeRecoverySaved":view && dirty?"tradeRecoveryPending":"tradeAutosaveReady")}{recoverySaved && <> · {new Date(recoverySaved.savedAt).toLocaleString()}{recoverySaved.key!==`${view?.session}|${fingerprint}` && <> · {t("tradeRecoveryPending")}</>}</>}</p>
-        {recoveryError && <p role="alert" className="error-text">{recoveryError} <button onClick={()=>{autosaver.change(recoveryTask());autosaver.retry();}}>{t("tradeRecoveryRetry")}</button></p>}
-        <button onClick={()=>run(async()=>{setRecoveryItems(await window.storeflow.call<TradeRecoveryItem[]>("tradeRecoveryList"));setRecoveryOpen(true);})}>{t("tradeRecoveryList")} ({recoveryItems.length})</button>
+        {recoveryError && <p role="alert" className="error-text">{recoveryError} <button data-help-id="TradeWorkspace.003" onClick={()=>{autosaver.change(recoveryTask());autosaver.retry();}}>{t("tradeRecoveryRetry")}</button></p>}
+        <button data-help-id="TradeWorkspace.004" onClick={()=>run(async()=>{setRecoveryItems(await window.storeflow.call<TradeRecoveryItem[]>("tradeRecoveryList"));setRecoveryOpen(true);})}>{t("tradeRecoveryList")} ({recoveryItems.length})</button>
         {recoveryItems.length>0 && <p className="notice">{t("tradeRecoveryAvailable")}</p>}
         <TradeLedger view={view} plan={tab==="planning"?plan:null} run={run} disabled={busy||operating||closing}/>
         {view && <p data-testid="trade-session-status" aria-live="polite">
@@ -438,18 +447,18 @@ export function TradeWorkspace({ close }: { close: () => void }) {
           </p>
         )}
         <div className="toolbar">
-          <button onClick={() => run(restoreWorkspace)}>{t("tradeSessionOpen")}</button>
-          <button disabled={!view} onClick={() => run(() => saveWorkspace())}>{t("tradeSessionSave")}</button>
-          <button disabled={!view} onClick={() => run(() => saveWorkspace(true))}>{t("tradeSessionSaveAs")}</button>
-          <button disabled={!view || !tableId} onClick={() => run(async () => {
+          <button data-help-id="TradeWorkspace.005" onClick={() => run(restoreWorkspace)}>{t("tradeSessionOpen")}</button>
+          <HelpButton data-help-disabled-reason={(!view) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.006" disabled={!view} onClick={() => run(() => saveWorkspace())}>{t("tradeSessionSave")}</HelpButton>
+          <HelpButton data-help-disabled-reason={(!view) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.007" disabled={!view} onClick={() => run(() => saveWorkspace(true))}>{t("tradeSessionSaveAs")}</HelpButton>
+          <HelpButton data-help-disabled-reason={(!view) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : (!tableId) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.008" disabled={!view || !tableId} onClick={() => run(async () => {
             if (await act("tradeSessionSource", { session: view!.session, table: tableId })) {
               setSavedFingerprint(null); setMessage(t("tradeSessionSourceVerified"));
             }
-          })}>{t("tradeSessionSource")}</button>
-          <button className="primary" disabled={busy} onClick={() => run(open)}>
+          })}>{t("tradeSessionSource")}</HelpButton>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="TradeWorkspace.009" className="primary" disabled={busy} onClick={() => run(open)}>
             {t("tradeOpen")}
-          </button>
-          <button
+          </HelpButton>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!view?.canUndo) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.010"
             disabled={busy || !view?.canUndo}
             onClick={() =>
               run(async () =>
@@ -460,12 +469,12 @@ export function TradeWorkspace({ close }: { close: () => void }) {
             }
           >
             {t("tradeUndo")}
-          </button>
+          </HelpButton>
         </div>
         {view && table && (
           <>
             <Field label={t("sheet")}>
-              <select
+              <select data-help-id="TradeWorkspace.011"
                 value={tableId}
                 onChange={(e) => selectTable(e.target.value)}
               >
@@ -479,7 +488,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
             <div className="tabs" role="tablist">
               {(["structure", "quality", "planning", "analysis", "smart"] as const).map(
                 (k) => (
-                  <button
+                  <button data-help-id="TradeWorkspace.012"
                     key={k}
                     role="tab"
                     className={tab === k ? "active" : ""}
@@ -508,7 +517,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
               <>
                 <div className="trade-grid">
                   <Field label={t("tradeHeader")}>
-                    <input
+                    <GuidedInput data-help-id="TradeWorkspace.013"
                       type="number"
                       min={1}
                       max={100}
@@ -517,14 +526,14 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                     />
                   </Field>
                   <label className="inline-check">
-                    <input
+                    <GuidedInput data-help-id="TradeWorkspace.014"
                       type="checkbox"
                       checked={grouped}
                       onChange={(e) => setGrouped(e.target.checked)}
                     />
                     {t("tradeGrouped")}
                   </label>
-                  <button
+                  <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (view.revision > 0) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.015"
                     disabled={busy || view.revision > 0}
                     onClick={() =>
                       run(async () => {
@@ -544,7 +553,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                     }
                   >
                     {t("tradeRead")}
-                  </button>
+                  </HelpButton>
                 </div>
                 {table.warnings.map((w) => (
                   <p className="notice" key={w}>
@@ -556,23 +565,23 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                 </h3>
                 {allVisible.length > 40 && (
                   <div className="pagination">
-                    <button
+                    <HelpButton data-help-disabled-reason={(!columnPage) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="TradeWorkspace.016"
                       disabled={!columnPage}
                       onClick={() => setColumnPage(columnPage - 1)}
                     >
                       {t("previous")}
-                    </button>
+                    </HelpButton>
                     <span>
                       {t("tradeColumn")}: {columnPage * 40 + 1}–
                       {Math.min((columnPage + 1) * 40, allVisible.length)} /{" "}
                       {allVisible.length}
                     </span>
-                    <button
+                    <HelpButton data-help-disabled-reason={((columnPage + 1) * 40 >= allVisible.length) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="TradeWorkspace.017"
                       disabled={(columnPage + 1) * 40 >= allVisible.length}
                       onClick={() => setColumnPage(columnPage + 1)}
                     >
                       {t("next")}
-                    </button>
+                    </HelpButton>
                   </div>
                 )}
                 <div className="table-wrap trade-preview">
@@ -608,7 +617,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                 </div>
                 <div className="trade-grid">
                   <Field label={t("tradeOp")}>
-                    <select
+                    <select data-help-id="TradeWorkspace.018"
                       value={operation}
                       onChange={(e) =>
                         setOperation(e.target.value as typeof operation)
@@ -622,7 +631,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                     </select>
                   </Field>
                   <Field label={t("tradeColumn")}>
-                    <select
+                    <select data-help-id="TradeWorkspace.019"
                       value={column}
                       onChange={(e) => setColumn(e.target.value)}
                     >
@@ -635,7 +644,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                     operation,
                   ) && (
                     <Field label={t("tradeName")}>
-                      <input
+                      <GuidedInput data-help-id="TradeWorkspace.020"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                       />
@@ -644,7 +653,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   {["add", "fill"].includes(operation) && (
                     <>
                       <Field label={t("tradeFillType")}>
-                        <select
+                        <select data-help-id="TradeWorkspace.021"
                           value={valueType}
                           onChange={(e) => setValueType(e.target.value)}
                         >
@@ -655,7 +664,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       </Field>
                       {valueType !== "blank" && (
                         <Field label={t("tradeValue")}>
-                          <input
+                          <GuidedInput data-help-id="TradeWorkspace.022"
                             value={value}
                             onChange={(e) => setValue(e.target.value)}
                           />
@@ -665,7 +674,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   )}
                   {operation === "move" && (
                     <Field label={t("tradePosition")}>
-                      <input
+                      <GuidedInput data-help-id="TradeWorkspace.023"
                         type="number"
                         min={1}
                         max={headers.length}
@@ -676,7 +685,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   )}
                   {operation === "calculate" && (
                     <Field label={t("tradeExpression")}>
-                      <input
+                      <GuidedInput data-help-id="TradeWorkspace.024"
                         placeholder="ROUND([Цена] * [Остаток], 2)"
                         value={expression}
                         onChange={(e) => setExpression(e.target.value)}
@@ -684,7 +693,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                     </Field>
                   )}
                 </div>
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="TradeWorkspace.025"
                   disabled={busy}
                   onClick={() =>
                     run(async () => {
@@ -721,41 +730,41 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   }
                 >
                   {t("tradeColumnApply")}
-                </button>
+                </HelpButton>
                 <p className="footnote">{t("tradeExportHint")}</p>
                 <Field label={t("fxVersion")}>
-                  <select disabled={busy} value={excelVersion} onChange={e => { setExcelVersion(e.target.value as ExcelVersion); setCompatibility(null); }}>
+                  <HelpSelect data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="TradeWorkspace.026" disabled={busy} value={excelVersion} onChange={e => { setExcelVersion(e.target.value as ExcelVersion); setCompatibility(null); }}>
                     {excelVersions.map(v => <option key={v} value={v}>{excelProfiles[v].label} · {excelProfiles[v].applicationVersion}</option>)}
-                  </select>
+                  </HelpSelect>
                 </Field>
                 <p className="footnote">{t("fxProfileHint")}</p>
-                <button disabled={busy} onClick={() => run(async () => setCompatibility(await act<WorkbookCompatibility>("tradeCompatibility", { session: view!.session, table: tableId, version: excelVersion })))}>{t("fxCompatibility")}</button>
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="TradeWorkspace.027" disabled={busy} onClick={() => run(async () => setCompatibility(await act<WorkbookCompatibility>("tradeCompatibility", { session: view!.session, table: tableId, version: excelVersion })))}>{t("fxCompatibility")}</HelpButton>
                 {compatibility && <section className="notice" data-testid="excel-compatibility" aria-live="polite">
                   <p>{compatibility.unsupported.length ? t("fxBlocked") : t("fxCompatible")}</p>
                   <ul>{compatibility.unsupported.slice(0, 20).map((f, i) => <li key={i}>{f.sheet}!{f.cell}: {f.name} · {sinceLabel(f.since)}</li>)}</ul>
                   {!!compatibility.unknown.length && <p>{t("fxUnknown")}: {compatibility.unknown.join(", ")}</p>}
                 </section>}
                 <div className="toolbar">
-                  <button
+                  <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="TradeWorkspace.028"
                     disabled={busy}
                     onClick={() => run(() => exportFile("tables"))}
                   >
                     {t("tradeExport")}
-                  </button>
-                  <button
+                  </HelpButton>
+                  <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="TradeWorkspace.029"
                     disabled={busy}
                     onClick={() => run(() => exportFile("tables", tableId))}
                   >
                     {t("tradeTableExport")}
-                  </button>
-                  <button
+                  </HelpButton>
+                  <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!table.file.toLowerCase().endsWith(".xlsx")) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.030"
                     disabled={
                       busy || !table.file.toLowerCase().endsWith(".xlsx")
                     }
                     onClick={() => run(() => exportFile("original", tableId))}
                   >
                     {t("tradeOriginal")}
-                  </button>
+                  </HelpButton>
                 </div>
               </>
             )}
@@ -765,7 +774,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   <legend>{t("tradeSelect")}</legend>
                   {view.tables.map((s) => (
                     <label className="inline-check" key={s.id}>
-                      <input
+                      <GuidedInput data-help-id="TradeWorkspace.031"
                         type="checkbox"
                         checked={selected.includes(s.id)}
                         onChange={(e) => {
@@ -782,11 +791,11 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   ))}
                 </fieldset>
                 <details open>
-                  <summary>{t("tradeMapping")}</summary>
+                  <summary data-help-id="TradeWorkspace.032">{t("tradeMapping")}</summary>
                   <div className="trade-grid">
                     {fields.map((field) => (
                       <Field label={t(("tf_" + field) as Key)} key={field}>
-                        <select
+                        <select data-help-id="TradeWorkspace.033"
                           value={mapping[field] ?? ""}
                           onChange={(e) => {
                             setMapping({
@@ -806,7 +815,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   </div>
                 </details>
                 <label className="inline-check">
-                  <input
+                  <GuidedInput data-help-id="TradeWorkspace.034"
                     type="checkbox"
                     checked={blank}
                     onChange={(e) => {
@@ -823,7 +832,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
               <>
                 <div className="toolbar">
                   <Field label={t("tradeRule")}>
-                    <select
+                    <select data-help-id="TradeWorkspace.035"
                       value={ruleIndex}
                       onChange={(e) => setRuleIndex(Number(e.target.value))}
                     >
@@ -834,7 +843,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       ))}
                     </select>
                   </Field>
-                  <button
+                  <HelpButton data-help-disabled-reason={(rules.length >= 30) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.036"
                     disabled={rules.length >= 30}
                     onClick={() => {
                       setRules([...rules, makeRule(String(rules.length + 1))]);
@@ -843,8 +852,8 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                     }}
                   >
                     {t("tradeAddRule")}
-                  </button>
-                  <button
+                  </HelpButton>
+                  <HelpButton data-help-disabled-reason={(rules.length >= 30) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.037"
                     disabled={rules.length >= 30}
                     onClick={() => {
                       setRules([
@@ -856,8 +865,8 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                     }}
                   >
                     {t("tradeCopyRule")}
-                  </button>
-                  <button
+                  </HelpButton>
+                  <HelpButton data-help-disabled-reason={(rules.length <= 1) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.038"
                     disabled={rules.length <= 1}
                     onClick={() => {
                       setRules(rules.filter((_, i) => i !== ruleIndex));
@@ -866,18 +875,18 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                     }}
                   >
                     {t("tradeRemoveRule")}
-                  </button>
+                  </HelpButton>
                 </div>
                 <div className="trade-grid">
                   <Field label={t("tradeRuleName")}>
-                    <input
+                    <GuidedInput data-help-id="TradeWorkspace.039"
                       value={rule.name}
                       onChange={(e) => patch({ name: e.target.value })}
                     />
                   </Field>
                   {numeric("priority", "tradePriority")}
                   <Field label={t("tradeSources")}>
-                    <input
+                    <GuidedInput data-help-id="TradeWorkspace.040"
                       value={rule.sources.join("|")}
                       onChange={(e) =>
                         patch({ sources: e.target.value.split("|") })
@@ -885,15 +894,15 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                     />
                   </Field>
                   <Field label={t("tradeTargets")}>
-                    <input
+                    <GuidedInput data-help-id="TradeWorkspace.041"
                       value={rule.targets.join("|")}
                       onChange={(e) =>
                         patch({ targets: e.target.value.split("|") })
                       }
                     />
                   </Field>
-                  <Field label={t("tradeMode")}>
-                    <select
+                  <Field label={t("tradeMode")} help="legacy">
+                    <select data-help-id="TradeWorkspace.042"
                       value={rule.mode}
                       onChange={(e) =>
                         patch({
@@ -917,7 +926,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   {numeric("coverDays", "tradeCover")}
                 </div>
                 <label className="inline-check">
-                  <input
+                  <GuidedInput data-help-id="TradeWorkspace.043"
                     type="checkbox"
                     checked={rule.useDemand}
                     onChange={(e) => patch({ useDemand: e.target.checked })}
@@ -938,7 +947,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   rule={rule.targetFilter ?? emptyGroup()}
                   onChange={(r) => patch({ targetFilter: r })}
                 />
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!selected.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.044"
                   className="primary"
                   disabled={busy || !selected.length}
                   onClick={() =>
@@ -946,15 +955,15 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   }
                 >
                   {t("tradeCalculate")}
-                </button>
+                </HelpButton>
                 {plan && (
                   <section className="panel" data-testid="trade-plan">
                     {previousPlan?.revision === plan.revision && <details data-testid="trade-variants">
-                      <summary>{t("tradeVariantComparison")} ({variantRows.length})</summary>
+                      <summary data-help-id="TradeWorkspace.045">{t("tradeVariantComparison")} ({variantRows.length})</summary>
                       <div className="table-wrap"><table><thead><tr>{variantHeaders.map((h) => <th key={h}>{h}</th>)}</tr></thead>
                         <tbody>{variantRows.slice(0, 100).map((r) => <tr key={JSON.stringify([r.sku, r.from, r.to])}><td>{r.sku}</td><td>{r.from}</td><td>{r.to}</td><td>{r.before}</td><td>{r.after}</td></tr>)}</tbody></table></div>
                       <p className="footnote">{t("tradeVariantHint")}</p>
-                      <button disabled={busy || variantRows.length > 50000} onClick={() => run(() => act("excelSave", { headers: variantHeaders, rows: variantRows.map((r) => [r.sku, r.from, r.to, r.before, r.after]) }))}>{t("export")}</button>
+                      <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (variantRows.length > 50000) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : ""} data-help-id="TradeWorkspace.046" disabled={busy || variantRows.length > 50000} onClick={() => run(() => act("excelSave", { headers: variantHeaders, rows: variantRows.map((r) => [r.sku, r.from, r.to, r.before, r.after]) }))}>{t("export")}</HelpButton>
                     </details>}
                     <p>
                       {t("tradeBefore")}: <strong>{plan.before}</strong> ·{" "}
@@ -1009,31 +1018,31 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       </table>
                     </div>
                     <div className="pagination">
-                      <button
+                      <HelpButton data-help-disabled-reason={(!page) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="TradeWorkspace.047"
                         disabled={!page}
                         onClick={() => setPage(page - 1)}
                       >
                         {t("previous")}
-                      </button>
+                      </HelpButton>
                       <span>
                         {page + 1} /{" "}
                         {Math.max(1, Math.ceil(plan.lines.length / 100))}
                       </span>
-                      <button
+                      <HelpButton data-help-disabled-reason={((page + 1) * 100 >= plan.lines.length) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="TradeWorkspace.048"
                         disabled={(page + 1) * 100 >= plan.lines.length}
                         onClick={() => setPage(page + 1)}
                       >
                         {t("next")}
-                      </button>
+                      </HelpButton>
                     </div>
                     <div className="toolbar">
-                      <button
+                      <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="TradeWorkspace.049"
                         disabled={busy}
                         onClick={() => run(() => exportFile("plan"))}
                       >
                         {t("tradePlanExport")}
-                      </button>
-                      <button
+                      </HelpButton>
+                      <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!plan.lines.length) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : ""} data-help-id="TradeWorkspace.050"
                         disabled={busy || !plan.lines.length}
                         onClick={() =>
                           run(async () => {
@@ -1051,21 +1060,21 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                         }
                       >
                         {t("tradeConfirm")}
-                      </button>
+                      </HelpButton>
                     </div>
                   </section>
                 )}
                 <details>
-                  <summary>{t("tradeTemplate")}</summary>
+                  <summary data-help-id="TradeWorkspace.051">{t("tradeTemplate")}</summary>
                   <div className="trade-grid">
-                    <button disabled={busy || !selected.length} onClick={() => run(() => calculatePlan(true))}>{t("tradeReviewAndPlan")}</button>
+                    <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!selected.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.052" disabled={busy || !selected.length} onClick={() => run(() => calculatePlan(true))}>{t("tradeReviewAndPlan")}</HelpButton>
                     <Field label={t("tradeTemplate")}>
-                      <input
+                      <GuidedInput data-help-id="TradeWorkspace.053"
                         value={templateName}
                         onChange={(e) => setTemplateName(e.target.value)}
                       />
                     </Field>
-                    <button
+                    <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!templateName.trim()) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : ""} data-help-id="TradeWorkspace.054"
                       disabled={busy || !templateName.trim()}
                       onClick={() =>
                         run(async () => {
@@ -1078,9 +1087,9 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       }
                     >
                       {t("tradeSaveTemplate")}
-                    </button>
+                    </HelpButton>
                     <Field label={t("tradeLoadTemplate")}>
-                      <select
+                      <select data-help-id="TradeWorkspace.055"
                         value={template}
                         onChange={(e) => setTemplate(e.target.value)}
                       >
@@ -1090,7 +1099,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                         ))}
                       </select>
                     </Field>
-                    <button
+                    <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!template) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="TradeWorkspace.056"
                       disabled={busy || !template}
                       onClick={() => {
                         const item = templates.find((p) => p.name === template);
@@ -1098,8 +1107,8 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       }}
                     >
                       {t("tradeLoadTemplate")}
-                    </button>
-                    <button
+                    </HelpButton>
+                    <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!template) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="TradeWorkspace.057"
                       disabled={busy || !template}
                       onClick={() =>
                         run(async () => {
@@ -1114,8 +1123,8 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       }
                     >
                       {t("tradeDeleteTemplate")}
-                    </button>
-                    <button
+                    </HelpButton>
+                    <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="TradeWorkspace.058"
                       disabled={busy}
                       onClick={() =>
                         run(async () => {
@@ -1127,8 +1136,8 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       }
                     >
                       {t("tradeImportTemplate")}
-                    </button>
-                    <button
+                    </HelpButton>
+                    <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="TradeWorkspace.059"
                       disabled={busy}
                       onClick={() =>
                         run(() =>
@@ -1137,7 +1146,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       }
                     >
                       {t("tradeExportTemplate")}
-                    </button>
+                    </HelpButton>
                   </div>
                 </details>
               </>
@@ -1148,7 +1157,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
             {tab === "quality" && (
               <>
                 <p className="notice">{t("tradeQualityHint")}</p>
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!selected.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.060"
                   disabled={busy || !selected.length}
                   onClick={() =>
                     run(async () => {
@@ -1167,7 +1176,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   }
                 >
                   {t("tradeQualityRun")}
-                </button>
+                </HelpButton>
                 {quality && (
                   <section data-testid="trade-quality">
                     <p>
@@ -1188,7 +1197,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       <p className="notice">{t("tradeQualityTruncated")}</p>
                     )}
                     <div className="toolbar">
-                      <button
+                      <button data-help-id="TradeWorkspace.061"
                         onClick={() =>
                           setExcluded([
                             ...new Set([
@@ -1202,10 +1211,10 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       >
                         {t("tradeQualitySelect")}
                       </button>
-                      <button onClick={() => setExcluded([])}>
+                      <button data-help-id="TradeWorkspace.062" onClick={() => setExcluded([])}>
                         {t("tradeQualityClear")}
                       </button>
-                      <button disabled={busy} onClick={() => run(() => exportFile("quality"))}>{t("tradeQualityExport")}</button>
+                      <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="TradeWorkspace.063" disabled={busy} onClick={() => run(() => exportFile("quality"))}>{t("tradeQualityExport")}</HelpButton>
                     </div>
                     <div className="table-wrap">
                       <table>
@@ -1233,7 +1242,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                               return (
                                 <tr key={i}>
                                   <td>
-                                    <input
+                                    <GuidedInput data-help-id="TradeWorkspace.064"
                                       type="checkbox"
                                       aria-label={
                                         issue.sheet +
@@ -1275,24 +1284,24 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       </table>
                     </div>
                     <div className="pagination">
-                      <button
+                      <HelpButton data-help-disabled-reason={(!page) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="TradeWorkspace.065"
                         disabled={!page}
                         onClick={() => setPage(page - 1)}
                       >
                         {t("previous")}
-                      </button>
+                      </HelpButton>
                       <span>
                         {page + 1} /{" "}
                         {Math.max(1, Math.ceil(quality.issues.length / 100))}
                       </span>
-                      <button
+                      <HelpButton data-help-disabled-reason={((page + 1) * 100 >= quality.issues.length) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="TradeWorkspace.066"
                         disabled={(page + 1) * 100 >= quality.issues.length}
                         onClick={() => setPage(page + 1)}
                       >
                         {t("next")}
-                      </button>
+                      </HelpButton>
                     </div>
-                    <button
+                    <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!excluded.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.067"
                       disabled={busy || !excluded.length}
                       onClick={() =>
                         run(async () => {
@@ -1323,7 +1332,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       }
                     >
                       {t("tradeExclude")} ({excluded.length})
-                    </button>
+                    </HelpButton>
                   </section>
                 )}
               </>
@@ -1334,7 +1343,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   {numeric("periodDays", "tradePeriod")}
                   {numeric("coverDays", "tradeCover")}
                   <Field label={t("tradeAnalysisScope")}>
-                    <select value={analysisScope} onChange={(e) => { setAnalysisScope(e.target.value as TradeAnalysis["scope"]); invalidate(); }}>
+                    <select data-help-id="TradeWorkspace.068" value={analysisScope} onChange={(e) => { setAnalysisScope(e.target.value as TradeAnalysis["scope"]); invalidate(); }}>
                       <option value="network">{t("tradeScopeNetwork")}</option>
                       <option value="store">{t("tradeScopeStore")}</option>
                     </select>
@@ -1343,18 +1352,18 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                 <p className="footnote">{t(analysisScope === "store" ? "tradeScopeStoreHint" : "tradeScopeNetworkHint")}</p>
                 <p className="footnote">{t("tradeIncomingHint")}</p>
                 <p className="footnote">{t("tradeDatedHint")}</p>
-                {mapping.incomingDate?<Field label={t("tradeAsOf")}><input type="date" value={analysisDate} onChange={event=>{setAnalysisDate(event.target.value);invalidate();}}/></Field>:null}
+                {mapping.incomingDate?<Field label={t("tradeAsOf")}><GuidedInput data-help-id="TradeWorkspace.069" type="date" value={analysisDate} onChange={event=>{setAnalysisDate(event.target.value);invalidate();}}/></Field>:null}
                 <TradeHistory headers={headers} history={history} change={value=>{setHistory(value);invalidate();}} result={demand} disabled={busy||operating||!selected.length} calculate={()=>run(async()=>{
                   const captured=generation.current;setDemand(null);
                   const result=await act<TradeDemandResult>("tradeDemand",{session:view.session,tables:selected,mapping,history,scope:analysisScope,blankNumbers:blank?"zero":"reject"});
                   if(captured===generation.current)setDemand(result);
                 })} exportResult={()=>run(()=>exportFile("demand"))}/>
                 <details>
-                  <summary>{t("tradeProcurementExample")}</summary>
+                  <summary data-help-id="TradeWorkspace.070">{t("tradeProcurementExample")}</summary>
                   <pre>{"SKU;Store;Stock;Sales;Reserve;Pack;Incoming\n001;A;8;10;7;5;5"}</pre>
                   <p>{t("tradeProcurementExampleHint")}</p>
                 </details>
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!selected.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.071"
                   disabled={busy || !selected.length}
                   onClick={() =>
                     run(async () => {
@@ -1377,7 +1386,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                   }
                 >
                   {t("tradeAnalyze")}
-                </button>
+                </HelpButton>
                 {analysis && (
                   <section data-testid="trade-analysis">
                     <p>{analysis.model}</p>
@@ -1395,7 +1404,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       label={t(mapping.sales ? "tradeSales" : "tradeStock")}
                     />
                     <Field label={t("tradeAnalysisSearch")}>
-                      <input
+                      <GuidedInput data-help-id="TradeWorkspace.072"
                         type="search"
                         value={search}
                         onChange={(e) => {
@@ -1405,7 +1414,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                       />
                     </Field>
                     <label className="inline-check">
-                      <input type="checkbox" checked={onlyPurchase} onChange={(e) => { setOnlyPurchase(e.target.checked); setPage(0); }} />
+                      <GuidedInput data-help-id="TradeWorkspace.073" type="checkbox" checked={onlyPurchase} onChange={(e) => { setOnlyPurchase(e.target.checked); setPage(0); }} />
                       {t("tradeOnlyPurchase")}
                     </label>
                     <p className="footnote">{t("tradeAnalysisExportHint")}</p>
@@ -1449,7 +1458,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                                 <td>{p.incomingReceived??0}</td><td>{p.incomingOverdue??0}</td><td>{p.incomingLater??0}</td>
                                 <td>
                                   <details>
-                                    <summary>{t("tradeCalculation")}</summary>
+                                    <summary data-help-id="TradeWorkspace.074">{t("tradeCalculation")}</summary>
                                     <p>{p.explanation ?? "—"}</p>
                                   </details>
                                 </td>
@@ -1460,29 +1469,29 @@ export function TradeWorkspace({ close }: { close: () => void }) {
                     </div>
                     {!products.length && <p role="status">{t("tradeNoAnalysisRows")}</p>}
                     <div className="pagination">
-                      <button
+                      <HelpButton data-help-disabled-reason={(!page) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="TradeWorkspace.075"
                         disabled={!page}
                         onClick={() => setPage(page - 1)}
                       >
                         {t("previous")}
-                      </button>
+                      </HelpButton>
                       <span>
                         {page + 1} /{" "}
                         {Math.max(1, Math.ceil(products.length / 100))}
                       </span>
-                      <button
+                      <HelpButton data-help-disabled-reason={((page + 1) * 100 >= products.length) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="TradeWorkspace.076"
                         disabled={(page + 1) * 100 >= products.length}
                         onClick={() => setPage(page + 1)}
                       >
                         {t("next")}
-                      </button>
+                      </HelpButton>
                     </div>
-                    <button
+                    <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="TradeWorkspace.077"
                       disabled={busy}
                       onClick={() => run(() => exportFile("analysis"))}
                     >
                       {t("tradeAnalysisExport")}
-                    </button>
+                    </HelpButton>
                   </section>
                 )}
               </>
@@ -1496,17 +1505,17 @@ export function TradeWorkspace({ close }: { close: () => void }) {
         {!recoveryItems.length && <p>{t("tradeRecoveryEmpty")}</p>}
         {recoveryItems.map(item=><div key={item.id} className="panel">
           <p>{t("tradeRecoveryWork")} · {new Date(item.savedAt).toLocaleString()} · {item.id.slice(0,8)}</p>
-          <button onClick={()=>run(()=>restoreRecovery(item.id))}>{t("tradeRecoveryRestore")}</button>{" "}
-          <button onClick={()=>run(async()=>{if(await confirm(t("tradeRecoveryDeleteConfirm"))){await window.storeflow.call("tradeRecoveryDelete",{id:item.id});setRecoveryItems(await window.storeflow.call<TradeRecoveryItem[]>("tradeRecoveryList"));if(recoveryRef.current?.id===item.id){recoveryRef.current=null;setRecoverySaved(null);autosaver.forget();setAutosave(false);}}})}>{t("tradeRecoveryDelete")}</button>
+          <button data-help-id="TradeWorkspace.078" onClick={()=>run(()=>restoreRecovery(item.id))}>{t("tradeRecoveryRestore")}</button>{" "}
+          <button data-help-id="TradeWorkspace.079" onClick={()=>run(async()=>{if(await confirm(t("tradeRecoveryDeleteConfirm"))){await window.storeflow.call("tradeRecoveryDelete",{id:item.id});setRecoveryItems(await window.storeflow.call<TradeRecoveryItem[]>("tradeRecoveryList"));if(recoveryRef.current?.id===item.id){recoveryRef.current=null;setRecoverySaved(null);autosaver.forget();setAutosave(false);}}})}>{t("tradeRecoveryDelete")}</button>
         </div>)}
-        <button onClick={()=>setRecoveryOpen(false)}>{t("tradeRecoveryLater")}</button>
+        <button data-help-id="TradeWorkspace.080" onClick={()=>setRecoveryOpen(false)}>{t("tradeRecoveryLater")}</button>
       </Modal>}
       {leaving && <Modal title={t("tradeSessionLeaveTitle")} close={() => answerLeaving("cancel")}>
         <p>{t(leaving.recovery?"tradeRecoveryQuitFailed":"tradeSessionLeaveMessage")}</p>
         <div className="toolbar">
-          <button className="primary" onClick={() => answerLeaving("save")}>{t(leaving.recovery?"tradeRecoveryRetry":"tradeSessionSave")}</button>
-          <button onClick={() => answerLeaving("discard")}>{t(leaving.recovery?"tradeRecoveryExit":"tradeSessionLeaveDiscard")}</button>
-          <button onClick={() => answerLeaving("cancel")}>{t("cancel")}</button>
+          <button data-help-id="TradeWorkspace.081" className="primary" onClick={() => answerLeaving("save")}>{t(leaving.recovery?"tradeRecoveryRetry":"tradeSessionSave")}</button>
+          <button data-help-id="TradeWorkspace.082" onClick={() => answerLeaving("discard")}>{t(leaving.recovery?"tradeRecoveryExit":"tradeSessionLeaveDiscard")}</button>
+          <button data-help-id="TradeWorkspace.083" onClick={() => answerLeaving("cancel")}>{t("cancel")}</button>
         </div>
       </Modal>}
     </Modal>

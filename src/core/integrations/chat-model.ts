@@ -45,7 +45,7 @@ const editPrompt = [
 ];
 export type ChatAnswer = z.output<typeof chatAnswerSchema>;
 export type ChatModelResult =
-  | { ok: true; answer: ChatAnswer; usage?: ChatUsage }
+  | { ok: true; answer: ChatAnswer; usage?: ChatUsage; costUsd?: number }
   | { ok: false; message: string };
 
 const tokenCount = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
@@ -153,6 +153,7 @@ export async function askChatModel(
   const problem = webhookUrlProblem(config.baseUrl);
   if (problem) return fail(problem);
   if (!config.model) return fail("Не указано имя модели");
+  if (config.allowFileContent === false && messages.some(message => message.attachments?.length)) return fail("Отправка содержимого файлов модели отключена. Удалите вложения или измените настройку конфиденциальности");
   const loopback = ["localhost", "127.0.0.1", "[::1]"].includes(
     new URL(config.baseUrl).hostname,
   );
@@ -171,7 +172,7 @@ export async function askChatModel(
       JSON.stringify({
         model: config.model,
         // Новый текст файла целиком занимает больше места, чем обычный ответ.
-        max_tokens: files ? 8192 : 4096,
+        max_tokens: config.maxTokens ?? (files ? 8192 : 4096),
         response_format: { type: "json_object" },
         ...(config.model.startsWith("openai/gpt-6")
           ? { reasoning: { effort: "low" } }
@@ -222,6 +223,7 @@ export async function askChatModel(
     return {
       ok: true,
       answer: parsed.data,
+      ...(data.usage && typeof data.usage === "object" && typeof (data.usage as { cost?: unknown }).cost === "number" && Number.isFinite((data.usage as { cost: number }).cost) && (data.usage as { cost: number }).cost >= 0 ? { costUsd: (data.usage as { cost: number }).cost } : {}),
       ...(usage.success
         ? {
             usage: {

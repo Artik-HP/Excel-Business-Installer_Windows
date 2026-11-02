@@ -1,0 +1,19 @@
+{
+  "scanId": "c87da907-f10c-42e0-9c4b-898b4cdb1ab3",
+  "coverage": "partial",
+  "snapshot": "aaea811a0ef300618a58d4b9f08243b99876df95",
+  "warnings": [
+    "Working-tree contents changed while the scan was running; results were saved for the original snapshot."
+  ],
+  "usage": {
+    "cacheWriteInputTokens": 0,
+    "cachedInputTokens": 23401216,
+    "coverage": "complete",
+    "inputTokens": 23761267,
+    "outputTokens": 72633,
+    "reasoningOutputTokens": 20059,
+    "source": "codex_rollout",
+    "threadCount": 2,
+    "totalTokens": 23833900
+  }
+}

@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput, GuidedTextarea } from "./guidance";
 import { useState } from "react";
 import { Workbook } from "./Workbook";
 import { TradeWorkspace } from "./TradeWorkspace";
@@ -109,7 +111,7 @@ export function ExcelPage({ store }: { store: string }) {
       }}
     >
       <div className="toolbar">
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Excel.001"
           className="primary"
           onClick={() => {
             void open().catch(() => {});
@@ -117,10 +119,10 @@ export function ExcelPage({ store }: { store: string }) {
           disabled={busy}
         >
           {t("openExcel")}
-        </button>
-        <button onClick={() => setScratch(true)}>{t("newWorkbook")}</button>
-        <button onClick={() => setTrading(true)}>{t("tradeTitle")}</button>
-        <button onClick={() => setFormulas(true)}>{t("fxTitle")}</button>
+        </HelpButton>
+        <button data-help-id="Excel.002" onClick={() => setScratch(true)}>{t("newWorkbook")}</button>
+        <button data-help-id="Excel.003" onClick={() => setTrading(true)}>{t("tradeTitle")}</button>
+        <button data-help-id="Excel.004" onClick={() => setFormulas(true)}>{t("fxTitle")}</button>
       </div>
       <div className="steps">
         {(
@@ -145,10 +147,10 @@ export function ExcelPage({ store }: { store: string }) {
         <>
           <section className="panel">
             <div className="toolbar">
-              <button onClick={() => setEditor(true)}>
+              <button data-help-id="Excel.005" onClick={() => setEditor(true)}>
                 {t("editWorkbook")}
               </button>
-              <button onClick={() => setTools(true)}>{t("dataTools")}</button>
+              <button data-help-id="Excel.006" onClick={() => setTools(true)}>{t("dataTools")}</button>
             </div>
             <div className="panel-heading">
               <h2>{preview.fileName}</h2>
@@ -167,7 +169,7 @@ export function ExcelPage({ store }: { store: string }) {
             )}
             {!!preview.warnings?.length && (
               <details className="notice">
-                <summary>
+                <summary data-help-id="Excel.007">
                   {t("previewWarnings")} ({preview.warnings.length})
                 </summary>
                 <ul>
@@ -180,7 +182,7 @@ export function ExcelPage({ store }: { store: string }) {
             {textual && (
               <div className="toolbar">
                 <Field label={t("fileEncoding")}>
-                  <select
+                  <select data-help-id="Excel.008"
                     value={encoding}
                     onChange={(e) => setEncoding(e.target.value)}
                   >
@@ -201,7 +203,7 @@ export function ExcelPage({ store }: { store: string }) {
                 </Field>
                 {["csv", "tsv", "txt"].includes(preview.format ?? "") && (
                   <Field label={t("fileDelimiter")}>
-                    <select
+                    <select data-help-id="Excel.009"
                       value={delimiter}
                       onChange={(e) => setDelimiter(e.target.value)}
                     >
@@ -213,19 +215,19 @@ export function ExcelPage({ store }: { store: string }) {
                     </select>
                   </Field>
                 )}
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Excel.010"
                   disabled={busy}
                   onClick={() => {
                     void reread().catch(() => {});
                   }}
                 >
                   {t("reread")}
-                </button>
+                </HelpButton>
               </div>
             )}
             <div className="form-grid">
               <Field label={t("sheet")}>
-                <select
+                <select data-help-id="Excel.011"
                   value={sheetName}
                   onChange={(e) => chooseSheet(preview, e.target.value)}
                 >
@@ -235,7 +237,7 @@ export function ExcelPage({ store }: { store: string }) {
                 </select>
               </Field>
               <Field label={t("operation")}>
-                <select
+                <select data-help-id="Excel.012"
                   value={mode}
                   onChange={(e) => {
                     setMode(e.target.value);
@@ -248,7 +250,7 @@ export function ExcelPage({ store }: { store: string }) {
                 </select>
               </Field>
               <Field label={t("status")}>
-                <select
+                <select data-help-id="Excel.013"
                   value={policy}
                   onChange={(e) => {
                     setPolicy(e.target.value);
@@ -260,7 +262,7 @@ export function ExcelPage({ store }: { store: string }) {
                 </select>
               </Field>
               <Field label={t("template")}>
-                <select
+                <select data-help-id="Excel.014"
                   defaultValue=""
                   onChange={(e) => {
                     const temp = data.templates.find(
@@ -286,7 +288,7 @@ export function ExcelPage({ store }: { store: string }) {
             <div className="mapping-grid">
               {Object.keys(labels).map((k) => (
                 <Field key={k} label={t(k as Key)}>
-                  <select
+                  <select data-help-id="Excel.015"
                     value={mapping[k] ?? ""}
                     onChange={(e) => {
                       setMapping({ ...mapping, [k]: e.target.value });
@@ -302,13 +304,13 @@ export function ExcelPage({ store }: { store: string }) {
               ))}
             </div>
             <div className="toolbar">
-              <input
+              <GuidedInput data-help-id="Excel.016"
                 aria-label={t("template")}
                 placeholder={t("template")}
                 value={template}
                 onChange={(e) => setTemplate(e.target.value)}
               />
-              <button
+              <HelpButton data-help-disabled-reason={(!template) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Excel.017"
                 disabled={!template || busy}
                 onClick={() => {
                   void act("templateSave", { name: template, mapping }).catch(
@@ -317,8 +319,8 @@ export function ExcelPage({ store }: { store: string }) {
                 }}
               >
                 {t("saveTemplate")}
-              </button>
-              <button
+              </HelpButton>
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Excel.018"
                 className="primary"
                 disabled={busy}
                 onClick={() => {
@@ -328,7 +330,7 @@ export function ExcelPage({ store }: { store: string }) {
                 }}
               >
                 {t("validate")}
-              </button>
+              </HelpButton>
             </div>
           </section>
           {validation && (
@@ -353,7 +355,7 @@ export function ExcelPage({ store }: { store: string }) {
               )}
               <div className="toolbar">
                 {!!validation.errors.length && (
-                  <button
+                  <button data-help-id="Excel.019"
                     onClick={() => {
                       void act("excelSave", {
                         headers: ["#", t("errors")],
@@ -367,7 +369,7 @@ export function ExcelPage({ store }: { store: string }) {
                     {t("export")}
                   </button>
                 )}
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!!validation.errors.length) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : (validation.duplicate) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : ""} data-help-id="Excel.020"
                   className="primary"
                   disabled={
                     busy || !!validation.errors.length || validation.duplicate
@@ -385,7 +387,7 @@ export function ExcelPage({ store }: { store: string }) {
                   }}
                 >
                   {t("commit")}
-                </button>
+                </HelpButton>
               </div>
             </section>
           )}
@@ -438,20 +440,20 @@ export function ExcelPage({ store }: { store: string }) {
       {scratch && (
         <Modal title={t("newWorkbook")} close={() => setScratch(false)}>
           <Field label={t("headers")}>
-            <textarea
+            <GuidedTextarea data-help-id="Excel.021"
               value={headers}
               onChange={(e) => setHeaders(e.target.value)}
             />
           </Field>
           <Field label={t("dataRows")}>
-            <textarea
+            <GuidedTextarea data-help-id="Excel.022"
               rows={10}
               value={rows}
               onChange={(e) => setRows(e.target.value)}
             />
           </Field>
           <div className="modal-actions">
-            <button
+            <button data-help-id="Excel.023"
               className="primary"
               onClick={() => {
                 void act("excelSave", {

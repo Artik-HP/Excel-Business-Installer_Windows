@@ -1,3 +1,5 @@
+import { HelpSelect } from "./HoverHelp";
+import { HelpButton } from "./HoverHelp";
 import { useState } from "react";
 import type {
   TradePlan,
@@ -14,7 +16,7 @@ function Group({ group }: { group: TradeTransferGroup }) {
   const [open, setOpen] = useState(false);
   return (
     <details onToggle={(event) => setOpen(event.currentTarget.open)}>
-      <summary>
+      <summary data-help-id="TradeLedger.001">
         {group.from} → {group.to} · {t("tradeLedgerLines")}:{" "}
         {group.lines.length}
         {group.id ? ` · ${group.id}` : ""}
@@ -114,7 +116,7 @@ export function TradeLedger({
   if (!allowed) return null;
   return (
     <details data-testid="trade-ledger">
-      <summary>{t("tradeLedgerTitle")}</summary>
+      <summary data-help-id="TradeLedger.002">{t("tradeLedgerTitle")}</summary>
       <p>{t("tradeLedgerHint")}</p>
       {view && plan?.lines.length ? (
         <>
@@ -124,7 +126,7 @@ export function TradeLedger({
                 key={binding.label}
                 label={`${t("tradeLedgerStore")} «${binding.label}»`}
               >
-                <select
+                <HelpSelect data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="TradeLedger.003"
                   value={binding.store}
                   disabled={disabled}
                   onChange={(event) =>
@@ -142,11 +144,11 @@ export function TradeLedger({
                         {store.name}
                       </option>
                     ))}
-                </select>
+                </HelpSelect>
               </Field>
             ))}
           </div>
-          <button
+          <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (stores.some((x) => !x.store)) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeLedger.004"
             disabled={disabled || stores.some((x) => !x.store)}
             onClick={() =>
               run(async () => {
@@ -159,7 +161,7 @@ export function TradeLedger({
             }
           >
             {t("tradeLedgerPreview")}
-          </button>
+          </HelpButton>
         </>
       ) : null}
       {preview ? (
@@ -173,7 +175,7 @@ export function TradeLedger({
           {preview.groups.map((group) => (
             <Group key={`${group.store}:${group.target}`} group={group} />
           ))}
-          <button
+          <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="TradeLedger.005"
             disabled={disabled}
             onClick={() =>
               run(async () => {
@@ -195,18 +197,18 @@ export function TradeLedger({
             }
           >
             {t("tradeLedgerCreate")}
-          </button>
+          </HelpButton>
         </section>
       ) : null}
-      <button disabled={disabled} onClick={() => run(load)}>
+      <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="TradeLedger.006" disabled={disabled} onClick={() => run(load)}>
         {t("tradeLedgerList")}
-      </button>
+      </HelpButton>
       {!batches.length && batchState?.identity === identity ? (
         <p>{t("tradeLedgerEmpty")}</p>
       ) : (
         batches.map((batch) => (
           <details key={batch.id} data-testid="trade-ledger-batch">
-            <summary>
+            <summary data-help-id="TradeLedger.007">
               {t(
                 batch.status === "draft"
                   ? "tradeLedgerDraft"
@@ -221,7 +223,7 @@ export function TradeLedger({
             ))}
             {batch.status === "draft" ? (
               <div className="toolbar">
-                <button
+                <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="TradeLedger.008"
                   disabled={disabled}
                   onClick={() =>
                     run(async () => {
@@ -236,8 +238,8 @@ export function TradeLedger({
                   }
                 >
                   {t("tradeLedgerPost")}
-                </button>
-                <button
+                </HelpButton>
+                <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="TradeLedger.009"
                   disabled={disabled}
                   onClick={() =>
                     run(async () => {
@@ -252,7 +254,7 @@ export function TradeLedger({
                   }
                 >
                   {t("tradeLedgerCancel")}
-                </button>
+                </HelpButton>
               </div>
             ) : null}
           </details>

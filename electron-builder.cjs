@@ -21,10 +21,11 @@ module.exports = {
     "docs/*.md",
     "!docs/FINAL_REPORT.md",
     "docs/*.txt",
+    "docs/*.html",
   ],
   asar: true,
   extraFiles: [
-    { from: "docs", to: "docs", filter: ["*.md", "*.txt", "!FINAL_REPORT.md"] },
+    { from: "docs", to: "docs", filter: ["*.md", "*.txt", "*.html", "!FINAL_REPORT.md"] },
     { from: "README.md", to: "README.md" },
   ],
   // «Предохранители» Electron: по умолчанию собранный EXE умеет работать как обычный Node (ELECTRON_RUN_AS_NODE),

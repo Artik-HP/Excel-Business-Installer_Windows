@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useState, type ReactNode } from "react";
 import type { Preview, Product } from "../shared/contracts";
 import {
@@ -197,7 +199,7 @@ export function ImportTab({
   );
   const candidates = (r: PricelistRow) => (
     <span key="p" className="pick">
-      <select
+      <select data-help-id="PricelistImport.001"
         aria-label={`${t("plPick")} ${r.row}`}
         value={r.product?.id ?? ""}
         onChange={(e) =>
@@ -214,13 +216,13 @@ export function ImportTab({
           </option>
         ))}
       </select>
-      <button type="button" onClick={() => setPicking(r.row)}>
+      <button data-help-id="PricelistImport.002" type="button" onClick={() => setPicking(r.row)}>
         {t("plPickFind")}
       </button>
     </span>
   );
   const tick = (r: PricelistRow, on: "apply" | "create", enabled: boolean) => (
-    <input
+    <GuidedInput data-help-disabled-reason={(!enabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="PricelistImport.003"
       key="t"
       type="checkbox"
       aria-label={`${t(on === "apply" ? "plApplyRow" : "plCreateRow")} ${r.row}`}
@@ -234,7 +236,7 @@ export function ImportTab({
   const status = (r: PricelistRow) => (
     <span
       key="s"
-      className={"badge " + (r.status === "exact" ? "green" : "amber")}
+      data-help-status={r.status} data-help-status-topic="pricelist" tabIndex={0} className={"badge " + (r.status === "exact" ? "green" : "amber")}
     >
       {t(`plStatus_${r.status}` as Key)}
     </span>
@@ -390,7 +392,7 @@ export function ImportTab({
         )}
         <div className="toolbar">
           <Field label={t("supplier")}>
-            <select
+            <select data-help-id="PricelistImport.004"
               value={supplier}
               onChange={(e) => {
                 setSupplier(e.target.value);
@@ -406,13 +408,13 @@ export function ImportTab({
               ))}
             </select>
           </Field>
-          <button
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!supplier) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="PricelistImport.005"
             className="primary"
             disabled={busy || !supplier}
             onClick={() => void chooseFile().catch(fail)}
           >
             {t("plChooseFile")}
-          </button>
+          </HelpButton>
           {preview && <span>{preview.fileName}</span>}
         </div>
         {preview && (
@@ -421,7 +423,7 @@ export function ImportTab({
             <div className="form-grid">
               {preview.sheets.length > 1 && (
                 <Field label={t("tfSheet")}>
-                  <select
+                  <select data-help-id="PricelistImport.006"
                     value={sheet}
                     onChange={(e) => {
                       setSheet(e.target.value);
@@ -439,7 +441,7 @@ export function ImportTab({
               )}
               {mappingFields.map(([key, label]) => (
                 <Field key={key} label={t(label)}>
-                  <select
+                  <select data-help-key={label} data-help-id="PricelistImport.007"
                     value={map[key]}
                     onChange={(e) =>
                       setMap((m) => ({ ...m, [key]: e.target.value }))
@@ -453,7 +455,7 @@ export function ImportTab({
                 </Field>
               ))}
               <Field label={t("plCurrency")}>
-                <select
+                <select data-help-id="PricelistImport.008"
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value)}
                 >
@@ -464,21 +466,21 @@ export function ImportTab({
                 </select>
               </Field>
               <Field label={t("plRateDate")}>
-                <input
+                <GuidedInput data-help-id="PricelistImport.009"
                   type="date"
                   value={rateDate}
                   onChange={(e) => setRateDate(e.target.value)}
                 />
               </Field>
               <Field label={t("plRateManual")}>
-                <input
+                <GuidedInput data-help-id="PricelistImport.010"
                   inputMode="decimal"
                   value={rate}
                   onChange={(e) => setRate(e.target.value)}
                 />
               </Field>
               <Field label={t("plSuspicious")}>
-                <input
+                <GuidedInput data-help-id="PricelistImport.011"
                   type="number"
                   min={1}
                   max={1000}
@@ -487,7 +489,7 @@ export function ImportTab({
                 />
               </Field>
               <Field label={t("plCostMode")}>
-                <select
+                <select data-help-id="PricelistImport.012"
                   value={costMode}
                   onChange={(e) => setCostMode(e.target.value)}
                 >
@@ -498,7 +500,7 @@ export function ImportTab({
               </Field>
               {createNew && (
                 <Field label={t("plNewCategory")}>
-                  <input
+                  <GuidedInput data-help-id="PricelistImport.013"
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value)}
                   />
@@ -507,7 +509,7 @@ export function ImportTab({
             </div>
             <div className="toolbar">
               <label className="inline-check">
-                <input
+                <GuidedInput data-help-id="PricelistImport.014"
                   type="checkbox"
                   checked={recalc}
                   onChange={(e) => setRecalc(e.target.checked)}
@@ -515,20 +517,20 @@ export function ImportTab({
                 {t("plRecalc")}
               </label>
               <label className="inline-check">
-                <input
+                <GuidedInput data-help-id="PricelistImport.015"
                   type="checkbox"
                   checked={createNew}
                   onChange={(e) => setCreateNew(e.target.checked)}
                 />
                 {t("plCreateNew")}
               </label>
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!map.price) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="PricelistImport.016"
                 className="primary"
                 disabled={busy || !map.price}
                 onClick={() => void analyze().catch(fail)}
               >
                 {t("plAnalyze")}
-              </button>
+              </HelpButton>
             </div>
           </>
         )}
@@ -553,7 +555,7 @@ export function ImportTab({
           </div>
           <div className="tabs" role="tablist">
             {pricelistTabs.map((k) => (
-              <button
+              <button data-help-id="PricelistImport.017"
                 key={k}
                 role="tab"
                 aria-selected={tab === k}
@@ -568,20 +570,20 @@ export function ImportTab({
             ))}
           </div>
           <div className="toolbar">
-            <input
+            <GuidedInput data-help-id="PricelistImport.018"
               aria-label={t("search")}
               placeholder={t("search")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PricelistImport.019"
               disabled={busy}
               onClick={() =>
                 void act("pricelistExport", { id: summary.id, tab }).catch(fail)
               }
             >
               {t("plExport")}
-            </button>
+            </HelpButton>
           </div>
           {!page?.rows.length ? (
             <p>{t("plNoRows")}</p>
@@ -598,19 +600,19 @@ export function ImportTab({
                   .replace("{a}", String(page.rows.length))
                   .replace("{b}", String(page.total))}
               </span>
-              <button onClick={() => setLimit((n) => Math.min(n + 100, 500))}>
+              <button data-help-id="PricelistImport.020" onClick={() => setLimit((n) => Math.min(n + 100, 500))}>
                 {t("stMore")}
               </button>
             </div>
           )}
           <div className="modal-actions">
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!totals.selected) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="PricelistImport.021"
               className="primary"
               disabled={busy || !totals.selected}
               onClick={() => void apply().catch(fail)}
             >
               {t("plApply")} ({totals.selected})
-            </button>
+            </HelpButton>
           </div>
         </section>
       )}
@@ -653,14 +655,14 @@ function PickProduct({
   return (
     <Modal title={t("plPickTitle")} close={close}>
       <Field label={t("stFindProduct")}>
-        <input
+        <GuidedInput data-help-id="PricelistImport.022"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           autoFocus
         />
       </Field>
       <Field label={t("products")}>
-        <select value={choice} onChange={(e) => setChoice(e.target.value)}>
+        <select data-help-id="PricelistImport.023" value={choice} onChange={(e) => setChoice(e.target.value)}>
           <option value="">—</option>
           {found.map((p) => (
             <option key={p.id} value={p.id}>
@@ -670,14 +672,14 @@ function PickProduct({
         </select>
       </Field>
       <div className="modal-actions">
-        <button onClick={close}>{t("cancel")}</button>
-        <button
+        <button data-help-id="PricelistImport.024" onClick={close}>{t("cancel")}</button>
+        <HelpButton data-help-disabled-reason={(!choice) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : ""} data-help-id="PricelistImport.025"
           className="primary"
           disabled={!choice}
           onClick={() => onPick(choice)}
         >
           {t("plPick")}
-        </button>
+        </HelpButton>
       </div>
     </Modal>
   );

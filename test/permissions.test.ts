@@ -41,11 +41,12 @@ describe("Every action has exactly one owner", () => {
     for (const action of internalActions) expect(seen.has(action)).toBe(false);
   });
   it("keeps public actions to the bare minimum", () => {
-    expect([...publicActions].sort()).toEqual(["login", "logout", "session", "userRecover"]);
+    expect([...publicActions].sort()).toEqual(["licenseActivate", "licenseActivateOnline", "licenseRefresh", "licenseStatus", "login", "logout", "session", "userRecover"]);
     // Служебные действия — только для main. `textWriteOptions` добавлен 19.10.2026 (D-9): main запрашивает у
     // рабочего потока параметры записи CSV, чтобы писать файл загрузки из облака по настройкам программы.
     // Окну он недоступен, а ответ содержит четыре параметра записи, а не настройки целиком (см. test/connections-write-options.test.ts).
     expect([...internalActions]).toEqual([
+      "licenseCheck", "licenseStart",
       // Историю пишет только main после проверенного ответа модели; renderer не может её подменить.
       "assistantRemember",
       // Предпросмотр изменения файла запрашивает только main по ответу модели.

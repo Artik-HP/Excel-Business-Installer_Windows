@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
-const { extractFile } = createRequire(import.meta.url)("@electron/asar");
+const { extractFile, listPackage } = createRequire(import.meta.url)("@electron/asar");
 const build = path.resolve(process.argv[2] || "release");
 const destination = process.argv[3];
 // Local builds with --publish never do not emit updater metadata. Keep the
@@ -21,6 +21,14 @@ const packed = JSON.parse(
 );
 if (packed.version !== version)
   fail("Packaged version differs from source version");
+const activation = JSON.parse(extractFile(archive, "assets/activation-public-key.json").toString("utf8"));
+compareActivation();
+function compareActivation() {
+  if (!fs.readFileSync("assets/activation-public-key.json").equals(extractFile(archive, "assets/activation-public-key.json"))) fail("Activation configuration differs");
+  if (/PRIVATE KEY/.test(JSON.stringify(activation))) fail("Private activation key in package");
+  if (activation.edition || activation.verificationRoot) fail("Verification configuration in a normal release");
+  if (listPackage(archive).some(f => /^[/\\](?:local-work|test|scripts|server)[/\\]/.test(f))) fail("Owner tooling, server source or local test material in package");
+}
 function compare(source, bytes) {
   if (!fs.readFileSync(source).equals(bytes))
     fail("Packaged content differs: " + source);
@@ -36,7 +44,7 @@ for (const file of compiled)
 let documents = 0;
 let sourceDocuments = 0;
 for (const file of fs.readdirSync("docs")) {
-  if (!/\.(md|txt)$/.test(file) || file === "FINAL_REPORT.md") continue;
+  if (!/\.(md|txt|html)$/.test(file) || file === "FINAL_REPORT.md") continue;
   const source = path.join("docs", file);
   const bytes = extractFile(archive, source);
   // The development plan records acceptance results after packaging. Its packaged
@@ -66,6 +74,7 @@ const files = names.map((file) => {
   return { file, absolutePath, bytes: bytes.length, sha256: hash(bytes) };
 });
 const result = {
+  activation: { publicKeyConfigured: Boolean(activation.publicKey), privateKeyShipped: false, verificationEdition: false },
   ok: true,
   version,
   checkedAt: new Date().toISOString(),

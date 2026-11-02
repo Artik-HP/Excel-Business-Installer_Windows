@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useState } from "react";
 import type { LotRow, LotMovement } from "../shared/lots";
 import { useQuery } from "./useQuery";
@@ -34,7 +36,7 @@ export function LotsPanel() {
         </p>
       )}
       <Field label={t("lotSearch")}>
-        <input
+        <GuidedInput data-help-id="Lots.001"
           type="search"
           value={search}
           maxLength={100}
@@ -43,9 +45,9 @@ export function LotsPanel() {
           }}
         />
       </Field>
-      <Field label={t("lotIncludeEmpty")}><input type="checkbox" checked={includeEmpty} onChange={e => setIncludeEmpty(e.target.checked)} /></Field>
+      <Field label={t("lotIncludeEmpty")}><GuidedInput data-help-id="Lots.002" type="checkbox" checked={includeEmpty} onChange={e => setIncludeEmpty(e.target.checked)} /></Field>
       <Field label={t("lotAlerts")}>
-        <input
+        <GuidedInput data-help-id="Lots.003"
           type="checkbox"
           checked={expiring}
           onChange={(e) => setExpiring(e.target.checked)}
@@ -80,15 +82,15 @@ export function LotsPanel() {
                 : ""}
           </span>,
           quantity(r.qty),
-          <button key="history" onClick={() => setSelected(r.id)}>
+          <button data-help-id="Lots.004" key="history" onClick={() => setSelected(r.id)}>
             {t("lotHistory")}
           </button>,
         ])}
       />
       <div className="pagination">
-        <button disabled={!offset || !rows} onClick={() => setOffset(v => Math.max(0,v - PAGE))}>{t("previous")}</button>
+        <HelpButton data-help-disabled-reason={(!offset) ? "Достигнута граница текущего списка или шага." : (!rows) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Lots.005" disabled={!offset || !rows} onClick={() => setOffset(v => Math.max(0,v - PAGE))}>{t("previous")}</HelpButton>
         <span>{t("page")} {Math.floor(offset / PAGE) + 1}</span>
-        <button disabled={!rows || rows.length < PAGE} onClick={() => setOffset(v => v + PAGE)}>{t("next")}</button>
+        <HelpButton data-help-disabled-reason={(!rows) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (rows.length < PAGE) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="Lots.006" disabled={!rows || rows.length < PAGE} onClick={() => setOffset(v => v + PAGE)}>{t("next")}</HelpButton>
       </div>
       {selected && (
         <Modal
@@ -115,9 +117,9 @@ export function LotsPanel() {
             ])}
           />
           <div className="pagination">
-            <button disabled={!historyOffset || !history} onClick={() => setHistoryOffset(v => Math.max(0,v - HISTORY_PAGE))}>{t("previous")}</button>
+            <HelpButton data-help-disabled-reason={(!historyOffset) ? "Достигнута граница текущего списка или шага." : (!history) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Lots.007" disabled={!historyOffset || !history} onClick={() => setHistoryOffset(v => Math.max(0,v - HISTORY_PAGE))}>{t("previous")}</HelpButton>
             <span>{t("page")} {Math.floor(historyOffset / HISTORY_PAGE) + 1}</span>
-            <button disabled={!history || history.length < HISTORY_PAGE} onClick={() => setHistoryOffset(v => v + HISTORY_PAGE)}>{t("next")}</button>
+            <HelpButton data-help-disabled-reason={(!history) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (history.length < HISTORY_PAGE) ? "Достигнута граница текущего списка или шага." : ""} data-help-id="Lots.008" disabled={!history || history.length < HISTORY_PAGE} onClick={() => setHistoryOffset(v => v + HISTORY_PAGE)}>{t("next")}</HelpButton>
           </div>
         </Modal>
       )}

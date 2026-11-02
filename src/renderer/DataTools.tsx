@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useState } from "react";
 import type { Preview } from "../shared/contracts";
 import type { CheckResult, CheckSpec, CleanOpInput } from "../shared/clean";
@@ -57,7 +59,7 @@ export function DataTools({
     <Modal title={t("dataTools")} close={close}>
       <div className="tabs" role="tablist">
         {(["clean", "checks"] as const).map((k) => (
-          <button
+          <button data-help-id="DataTools.001"
             key={k}
             role="tab"
             aria-selected={tab === k}
@@ -78,36 +80,36 @@ export function DataTools({
           <p className="footnote">{t("dtNote")}</p>
           <OpBuilder headers={headers} ops={ops} onChange={setOps} />
           <details>
-            <summary>{t("dtFunctions")}</summary>
+            <summary data-help-id="DataTools.002">{t("dtFunctions")}</summary>
             <p className="footnote">{t("dtExprHint")}</p>
             <p className="functions">{functionNames.join(", ")}</p>
           </details>
           <div className="modal-actions">
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="DataTools.003"
               disabled={busy}
               onClick={() => guard(() => history("excelUndo"))}
             >
               {t("dtUndo")}
-            </button>
-            <button
+            </HelpButton>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="DataTools.004"
               disabled={busy}
               onClick={() => guard(() => history("excelRedo"))}
             >
               {t("dtRedo")}
-            </button>
-            <button
+            </HelpButton>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!ops.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="DataTools.005"
               disabled={busy || !ops.length}
               onClick={() => guard(() => run(false))}
             >
               {t("dtPreview")}
-            </button>
-            <button
+            </HelpButton>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!ops.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="DataTools.006"
               className="primary"
               disabled={busy || !ops.length}
               onClick={() => guard(() => run(true))}
             >
               {t("dtApply")}
-            </button>
+            </HelpButton>
           </div>
           {result && <CleanResult result={result} applied={applied} />}
         </>
@@ -154,7 +156,7 @@ function CleanResult({
             ))}
             {!!r.examples.length && (
               <details>
-                <summary>{t("dtExamples")}</summary>
+                <summary data-help-id="DataTools.007">{t("dtExamples")}</summary>
                 <Table
                   headers={[
                     t("dtRow"),
@@ -226,7 +228,7 @@ function Checks({
       <legend>{label}</legend>
       {headers.map((h) => (
         <label key={h} className="inline-check">
-          <input
+          <GuidedInput data-help-id="DataTools.008"
             type="checkbox"
             checked={list.includes(h)}
             onChange={(e) => toggle(list, set, h, e.target.checked)}
@@ -243,7 +245,7 @@ function Checks({
         {picker(t("dtCheckRequired"), required, setRequired)}
         <div className="field">
           <span>{t("dtCheckId")}</span>
-          <select
+          <select data-help-id="DataTools.009"
             aria-label={t("f_column")}
             value={idColumn}
             onChange={(e) => setIdColumn(e.target.value)}
@@ -253,7 +255,7 @@ function Checks({
               <option key={h}>{h}</option>
             ))}
           </select>
-          <select
+          <select data-help-id="DataTools.010"
             aria-label={t("f_kind")}
             value={idKind}
             onChange={(e) => setIdKind(e.target.value as typeof idKind)}
@@ -268,7 +270,7 @@ function Checks({
           </select>
         </div>
         <label className="inline-check">
-          <input
+          <GuidedInput data-help-id="DataTools.011"
             type="checkbox"
             checked={anomalies}
             onChange={(e) => setAnomalies(e.target.checked)}
@@ -277,7 +279,7 @@ function Checks({
         </label>
       </div>
       <div className="modal-actions">
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!checks.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="DataTools.012"
           className="primary"
           disabled={busy || !checks.length}
           onClick={() => {
@@ -294,7 +296,7 @@ function Checks({
           }}
         >
           {t("dtRunChecks")}
-        </button>
+        </HelpButton>
       </div>
       {results?.map((r, i) => (
         <section className="panel" key={i}>

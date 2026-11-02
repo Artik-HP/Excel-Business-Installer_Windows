@@ -229,7 +229,7 @@ export async function askModel(
   config: LlmConfig,
   query: string,
   today: string,
-): Promise<SendResult & { text: string }> {
+): Promise<SendResult & { text: string; costUsd?: number; promptTokens?: number; completionTokens?: number }> {
   const fail = (message: string) => ({ ok: false, message, text: "" });
   if (!config.baseUrl) return fail("Не указан адрес сервера модели");
   const problem = webhookUrlProblem(config.baseUrl);
@@ -252,7 +252,7 @@ export async function askModel(
       JSON.stringify({
         model: config.model,
         ...(config.model.startsWith("openai/gpt-6") ? { reasoning: { effort: "low" } } : { temperature: 0 }),
-        max_tokens: config.model.startsWith("openai/gpt-6") ? 2048 : 900,
+        max_tokens: config.maxTokens ?? (config.model.startsWith("openai/gpt-6") ? 2048 : 900),
         messages: [
           { role: "system", content: llmSystemPrompt(today) },
           { role: "user", content: query },
@@ -268,18 +268,21 @@ export async function askModel(
       return fail("Слишком много запросов к модели: повторите позже");
     if (res.status >= 300) return fail(`Сервер модели ответил ошибкой ${res.status}`);
     let text: unknown;
+    let usage: { cost?: unknown; prompt_tokens?: unknown; completion_tokens?: unknown } = {};
     try {
-      text = (
-        JSON.parse(res.text) as {
+      const data = JSON.parse(res.text) as {
           choices?: { message?: { content?: unknown } }[];
-        }
-      ).choices?.[0]?.message?.content;
+          usage?: typeof usage;
+        };
+      text = data.choices?.[0]?.message?.content;
+      usage = data.usage ?? {};
     } catch {
       /* ниже: ответ не в ожидаемом виде */
     }
     if (typeof text !== "string" || !text.trim())
       return fail("Ответ модели не похож на ожидаемый");
-    return { ok: true, message: "Модель ответила", text: text.slice(0, 4000) };
+    const safeNumber = (value: unknown) => typeof value === "number" && Number.isFinite(value) && value >= 0;
+    return { ok: true, message: "Модель ответила", text: text.slice(0, 4000), ...(safeNumber(usage.cost) ? { costUsd: usage.cost as number } : {}), ...(safeNumber(usage.prompt_tokens) ? { promptTokens: usage.prompt_tokens as number } : {}), ...(safeNumber(usage.completion_tokens) ? { completionTokens: usage.completion_tokens as number } : {}) };
   } catch (e) {
     return fail(networkMessage(e).replace("10 секунд", "30 секунд"));
   }

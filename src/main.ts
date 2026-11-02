@@ -15,7 +15,7 @@ import { Worker } from "node:worker_threads";
 import path from "node:path";
 import fs from "node:fs";
 import os from "node:os";
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHash } from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { actions, type Action, type Progress } from "./shared/contracts.js";
 import { formulaProviders, type FormulaProvider } from "./shared/excel-compatibility.js";
@@ -51,6 +51,15 @@ import { ConnectionStore } from "./core/connections/store.js";
 import { assertConnectionFile } from "./core/connections/paths.js";
 import type { ConnectionConfig } from "./shared/connections.js";
 import { BackgroundSettings } from "./core/background.js";
+import { Licensing } from "./core/licensing.js";
+import { Updates } from "./core/updates.js";
+import { diagnosticReport } from "./core/diagnostics.js";
+import { ConnectorHub } from "./core/connectors/index.js";
+import { ConnectorStore } from "./core/connectors/store.js";
+import { connectorActions } from "./shared/connectors.js";
+import type { DbInfo } from "./shared/system.js";
+import type { LicenseStatus } from "./shared/licensing.js";
+import { execFile } from "node:child_process";
 import { humanizeDbError, humanizeStartupError } from "./core/errors.js";
 import { parseTextWriteOptions } from "./shared/system.js";
 import { SyncProfiles } from "./core/connections/sync.js";
@@ -106,6 +115,7 @@ const closeMessages={
   en:{message:"Could not prepare shutdown. Recent changes may be lost.",buttons:["Retry","Stay","Exit with possible loss of changes"]},
 };
 let rendererCloseReady = false;
+let preparedCloseToken: string | undefined;
 let closeRequest: {token:string;resolve:(ok:boolean)=>void;sent:boolean} | undefined;
 function sendCloseRequest() {
   if (!rendererCloseReady || !closeRequest || closeRequest.sent || !win || win.isDestroyed() || win.webContents.isDestroyed()) return;
@@ -133,7 +143,7 @@ async function prepareUIQuit():Promise<boolean> {
     sendCloseRequest();
   });
   clearTimeout(timeout!);closeRequest=undefined;
-  if(answer!==undefined) {if(!answer && !win.isDestroyed())win.webContents.send("storeflow:resumeClose",token);return answer;}
+  if(answer!==undefined) {if(answer)preparedCloseToken=token;else if(!win.isDestroyed())win.webContents.send("storeflow:resumeClose",token);return answer;}
   logError("quit","Timed out preparing trading recovery; previous checkpoints retained");
   if(win.isDestroyed()) return true;
   win.show();
@@ -186,6 +196,7 @@ function ensureWindow() {
 async function revealUI() {
   await app.whenReady();
   backgroundMode = false;
+  if (worker) await callWorker("licenseStart");
   ensureWindow();
   if (win && !win.isDestroyed()) {
     if (
@@ -296,6 +307,30 @@ else if (
 let win: BrowserWindow;
 let worker: Worker;
 let integrations: Integrations;
+let connectorHub: ConnectorHub;
+let connectorStore: ConnectorStore;
+let updates: Updates;
+async function installerSignature(file: string): Promise<{ signature: "valid" | "unsigned" | "invalid" | "unavailable"; publisher: string | null }> {
+  if (process.platform !== "win32") return { signature: "unavailable", publisher: null };
+  return new Promise(resolve => {
+    const executable = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
+    // The file is our own UUID name; never interpolate renderer text into PowerShell code.
+    execFile(executable, ["-NoProfile", "-NonInteractive", "-Command", "$s=Get-AuthenticodeSignature -LiteralPath $env:STOREFLOW_INSTALLER_FILE; @{status=$s.Status.ToString();publisher=$s.SignerCertificate.Subject}|ConvertTo-Json -Compress"],
+      { windowsHide: true, timeout: 15000, maxBuffer: 16000, env: { ...process.env, STOREFLOW_INSTALLER_FILE: file } }, (error, output) => {
+        if (error) { resolve({ signature: "unavailable", publisher: null }); return; }
+        try { const value = JSON.parse(output); resolve({ signature: value.status === "Valid" ? "valid" : value.status === "NotSigned" ? "unsigned" : "invalid", publisher: typeof value.publisher === "string" ? value.publisher.slice(0, 300) : null }); }
+        catch { resolve({ signature: "unavailable", publisher: null }); }
+      });
+  });
+}
+let licenseFiles: string[] = [];
+let licensePublicKey = "";
+let licenseServerUrl = "";
+let startupFailureShown = false;
+const licenseMainWall = Date.now(), licenseMainTick = performance.now();
+function assertLicensed(action: string, input?: unknown) {
+  new Licensing({ files: licenseFiles, publicKey: licensePublicKey, serverUrl: licenseServerUrl, readOnly: true, minimumTime: () => licenseMainWall + performance.now() - licenseMainTick }).assert(action, input);
+}
 /** Пользователи этого компьютера и вошедший пользователь (только в памяти main). */
 let users: UserStore;
 let current: SessionUser | null = null;
@@ -478,6 +513,23 @@ function externalMessage(value: unknown): ExternalMessage | null {
   };
 }
 async function hostRequest(request: HostRequest) {
+  if (request.op === "licenseRequest") {
+    try {
+      const base = licenseServerUrl.replace(/\/$/, "");
+      if (!base || typeof request.target !== "string" || !["activate", "trial", "check", "deactivate"].some(route => request.target === `${base}/v1/${route}`) || typeof request.body !== "string" || request.body.length > 18000) throw new Error("Недопустимый запрос лицензирования");
+      const response = await net.fetch(request.target, { method: "POST", redirect: "manual", headers: { "Content-Type": "application/json" }, body: request.body, signal: AbortSignal.timeout(10000) });
+      const reader = response.body?.getReader(); const chunks: Uint8Array[] = []; let size = 0;
+      if (reader) try { for (;;) { const part = await reader.read(); if (part.done) break; size += part.value.byteLength; if (size > 24000) throw new Error("Ответ сервера лицензирования слишком велик."); chunks.push(part.value); } }
+      finally { await reader.cancel().catch(() => {}); }
+      worker.postMessage({ hostResult: { id: request.id, result: { status: response.status, body: Buffer.concat(chunks).toString("utf8") } } });
+    } catch { worker.postMessage({ hostResult: { id: request.id, error: "Сервер лицензирования недоступен или вернул некорректный ответ" } }); }
+    return;
+  }
+  try { assertLicensed(request.op === "pdf" ? "docPdf" : "externalRequest"); }
+  catch (error) {
+    if (request.id) worker.postMessage({ hostResult: { id: request.id, error: error instanceof Error ? error.message : "Доступ ограничен" } });
+    return;
+  }
   if (request.op === "sync") {
     try {
       if (typeof request.profile !== "string")
@@ -526,6 +578,8 @@ async function hostRequest(request: HostRequest) {
 /** Действия раздела «Интеграции»: выполняет только main, потому что секреты не покидают его. */
 function integrationAction(key: Action, input: unknown) {
   switch (key) {
+    case "integrationModels": return integrations.models();
+    case "integrationUsage": return integrations.usage();
     case "integrations":
       return integrations.list();
     case "integrationSave": {
@@ -615,7 +669,8 @@ function auditAuth(
 function authorize(key: Action, input: unknown) {
   if ((internalActions as readonly string[]).includes(key))
     throw new Error("Недопустимая операция");
-  if ((publicActions as readonly string[]).includes(key)) return;
+  assertLicensed(key, input);
+  if (key === "manualOpen" || (publicActions as readonly string[]).includes(key)) return;
   if (!protectedOn) return;
   if (!current) throw new Error("Требуется вход в программу");
   const need = capabilityOf(key, input);
@@ -711,6 +766,7 @@ function authAction(key: Action, input: unknown) {
   }
 }
 const integrationKeys = new Set<Action>([
+  "integrationModels", "integrationUsage",
   "integrations",
   "integrationSave",
   "integrationSecretSet",
@@ -794,6 +850,22 @@ else {
       const testMode =
         (!app.isPackaged || process.argv.includes("--verify")) &&
         Boolean(process.env.STOREFLOW_TEST_DATA);
+      const activationConfig = JSON.parse(fs.readFileSync(path.join(app.getAppPath(), "assets", "activation-public-key.json"), "utf8")) as { publicKey: string; serverUrl?: string; edition?: string; verificationRoot?: string };
+      // A separate, visibly marked verification artifact may embed its own fixed anchor root.
+      // Production packages never relocate access state through --verify or STOREFLOW_TEST_DATA.
+      const verificationRoot = activationConfig.edition === "verification" && activationConfig.verificationRoot;
+      licenseFiles = verificationRoot
+        ? [path.join(verificationRoot, createHash("sha256").update(app.getPath("userData")).digest("hex"), "a.json"), path.join(verificationRoot, createHash("sha256").update(app.getPath("userData")).digest("hex"), "b.json")]
+        : (!app.isPackaged && testMode) || smoke
+        ? [path.join(app.getPath("userData"), "access-primary.json"), path.join(app.getPath("userData"), "access-mirror.json")]
+        : [path.join(app.getPath("appData"), "StoreFlowAccess", "access.json"), path.join(process.env.LOCALAPPDATA || app.getPath("appData"), "StoreFlowAccess", "access.json")];
+      licensePublicKey = activationConfig.publicKey;
+      licenseServerUrl = activationConfig.serverUrl ?? "";
+      connectorStore = new ConnectorStore(path.join(app.getPath("userData"), "connectors.json"), {
+        available: () => safeStorage.isEncryptionAvailable(), encrypt: value => safeStorage.encryptString(value), decrypt: value => safeStorage.decryptString(value),
+      });
+      connectorHub = new ConnectorHub(connectorStore, (target, init) => { assertLicensed("externalRequest"); return net.fetch(target, init); });
+      updates = new Updates(path.join(app.getPath("userData"), "updates"), brand.version, (target, init) => net.fetch(target, init), installerSignature);
       const integrationStore = new IntegrationStore(
         path.join(app.getPath("userData"), "integrations.json"),
         {
@@ -804,7 +876,7 @@ else {
       );
       integrations = new Integrations(
         integrationStore,
-        (target, init) => net.fetch(target, init),
+        (target, init) => { assertLicensed("externalRequest"); return net.fetch(target, init); },
         {
           telegramBase: testMode
             ? process.env.STOREFLOW_TELEGRAM_API
@@ -821,7 +893,7 @@ else {
             decrypt: (bytes) => safeStorage.decryptString(bytes),
           },
         ),
-        (target, init) => net.fetch(target, init),
+        (target, init) => { assertLicensed("externalRequest"); return net.fetch(target, init); },
         async (url) => {
           await shell.openExternal(url);
         },
@@ -835,7 +907,7 @@ else {
       syncProfiles = new SyncProfiles(app.getPath("userData"), connections);
       protectedOn = users.protected;
       worker = new Worker(path.join(here, "core/worker.js"), {
-        workerData: { directory: app.getPath("userData") },
+        workerData: { directory: app.getPath("userData"), license: { files: licenseFiles, publicKey: licensePublicKey, serverUrl: activationConfig.serverUrl, start: !headlessMode && !smoke, verification: Boolean(verificationRoot) } },
         // Ускоренный опрос автоматизации — только в режиме проверки, как и подмена каталога данных:
         // в обычной работе переменные окружения не меняют периоды.
         env: testMode
@@ -883,6 +955,7 @@ else {
         },
       );
       worker.on("error", (e) => {
+        startupFailureShown = true;
         for (const p of pending.values()) p.reject(e);
         pending.clear();
         logError("worker", e.message);
@@ -911,12 +984,13 @@ else {
       telegramCommands = new TelegramCommands(
         app.getPath("userData"),
         integrationStore,
-        (target, init) => net.fetch(target, init),
+        (target, init) => { assertLicensed("externalRequest"); return net.fetch(target, init); },
         async (command) => String(await callWorker("telegramRead", command)),
         (message) => logError("telegram.commands", message),
         testMode ? process.env.STOREFLOW_TELEGRAM_API : undefined,
       );
-      telegramCommands.start();
+      await callWorker("licenseStatus");
+      if (new Licensing({ files: licenseFiles, publicKey: licensePublicKey, serverUrl: licenseServerUrl, readOnly: true }).status().writable) telegramCommands.start();
       if (backgroundMode)
         logError(
           "background.start",
@@ -959,6 +1033,58 @@ else {
                 ].join(", "),
             );
           const parsed = result.data;
+          if (Object.hasOwn(connectorActions, key)) {
+            const epoch = authorityEpoch;
+            const response = await connectorHub.handle(key as keyof typeof connectorActions, parsed);
+            authorize(key, parsed);
+            if (epoch !== authorityEpoch) throw new Error("Недостаточно прав для этого действия");
+            return response;
+          }
+          if (key === "updateCheck") return updates.check();
+          if (key === "updateDownload") return updates.download((parsed as { asset: number }).asset);
+          if (key === "updateInstall") {
+            let prepared = false;
+            try {
+            const epoch = authorityEpoch;
+            const installer = await updates.installer((parsed as { download: string }).download);
+            const answer = await dialog.showMessageBox(win, { type: "warning", title: "Установка обновления", buttons: ["Отмена", "Создать копию и установить"], defaultId: 0, cancelId: 0,
+              message: `${installer.info.name}. Перед установкой сохраните открытые рабочие сеансы. ${installer.info.signature === "valid" ? "Цифровая подпись действительна." : "Издатель не подтверждён цифровой подписью. Продолжайте только если доверяете релизу."}` });
+            if (answer.response !== 1) return null;
+            authorize(key, parsed); if (epoch !== authorityEpoch) throw new Error("Недостаточно прав для этого действия");
+            const copy = await callWorker("backupCenterCreate", { includeFiles: false });
+            if (!copy) throw new Error("Не удалось создать проверенную копию: установка отменена");
+            if (!await prepareUIQuit()) return null;
+            prepared = true;
+            authorize(key, parsed); if (epoch !== authorityEpoch) throw new Error("Недостаточно прав для этого действия");
+            const verified = await updates.installer((parsed as { download: string }).download);
+            const error = await shell.openPath(verified.file);
+            if (error) throw new Error("Не удалось запустить установщик. Проверенная резервная копия сохранена.");
+            uiQuitApproved = true; setImmediate(() => app.quit()); return { launched: true };
+            } catch (error) {
+              // A failed installer must return the still-running window to an editable state.
+              if (prepared && preparedCloseToken && !win.isDestroyed()) win.webContents.send("storeflow:resumeClose", preparedCloseToken);
+              preparedCloseToken = undefined;
+              throw error;
+            }
+          }
+          if (key === "diagnosticsExport") {
+            const epoch = authorityEpoch;
+            const [database, license, backups] = await Promise.all([callWorker("dbInfo"), callWorker("licenseStatus"), callWorker("backupCenterList")]);
+            const report = diagnosticReport({ version: brand.version, platform: process.platform, arch: process.arch,
+              database: database as DbInfo, license: license as LicenseStatus, integrations: integrations.list(),
+              connectorIds: connectorStore.list().items.filter(item => item.enabled).map(item => item.id), backups: (backups as { items: unknown[] }).items.length });
+            const saved = await dialog.showSaveDialog(win, { defaultPath: "StoreFlow-diagnostics.json", filters: [{ name: "JSON", extensions: ["json"] }] });
+            if (saved.canceled || !saved.filePath) return null;
+            authorize(key, parsed); if (epoch !== authorityEpoch) throw new Error("Недостаточно прав для этого действия");
+            fs.writeFileSync(saved.filePath, JSON.stringify(report, null, 2), { flag: "wx", mode: 0o600 }); return { saved: true };
+          }
+          if (key === "manualOpen") {
+            // В разработке appPath — корень проекта; в поставке HTML лежит рядом с EXE, за пределами ASAR.
+            const base = app.isPackaged ? path.dirname(path.dirname(app.getAppPath())) : app.getAppPath();
+            const failure = await shell.openPath(path.join(base, "docs", "USER_MANUAL_RU.html"));
+            if (failure) throw new Error("Не удалось открыть автономную справку. Откройте раздел «Справка» в программе.");
+            return null;
+          }
           if (key === "assistantStatus") {
             const info = integrations.list().items.find(i => i.id === "llm")!;
             const cfg = info.config as { baseUrl: string; model: string };
@@ -1148,6 +1274,7 @@ else {
               files,
               callerCapabilities,
             );
+            if (key === "licenseActivate" || key === "licenseActivateOnline" || key === "licenseRefresh") telegramCommands?.start();
             if(key.startsWith("assistantEdit")||key.startsWith("tradeRecovery")||key.startsWith("tradeTransfer")||key.startsWith("bulkTransfer")||key==="tradeDemand"||(key==="tradeExport"&&(parsed as {kind?:string}).kind==="demand")||key.startsWith("workflow")||key==="notifications"||key==="notificationsRead") { authorize(key,parsed); if(epoch!==authorityEpoch) throw new Error("Недостаточно прав для этого действия"); }
             const language=key==="settings"?(parsed as {language:string}).language:key==="snapshot"?(response as {settings?:Record<string,string>})?.settings?.language:undefined;
             if(language==="ru" || language==="uk" || language==="en") closeLanguage=language;
@@ -1190,6 +1317,7 @@ else {
       }
     })
     .catch((e) => {
+      if (startupFailureShown) return;
       // Текст ошибки без «Error: » от String(e): окно ОС читает пользователь, а не журнал.
       dialog.showErrorBox(brand.name, e instanceof Error ? e.message : String(e));
       app.exit(1);

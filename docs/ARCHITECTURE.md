@@ -156,3 +156,18 @@ DATA_DIR и Telegram-файлов, поэтому прямой импорт runt
 пустые строки-распорки, высота строки и ширина столбцов снимаются с первых строк, у таблицы заданы
 `aria-rowcount` и `aria-rowindex`. Интерфейс таблицы не изменился, поэтому все экраны получили
 виртуализацию без правок.
+## Дополнение 5.4.0 — 02.11.2026
+
+Renderer остаётся без SQL/FS и вызывает только проверяемые actions через preload. Main выполняет авторизацию сотрудника, лицензионный контроль, DPAPI, сетевые запросы и native dialogs; worker последовательно применяет складские операции и резервное восстановление.
+
+- `core/connectors` / `shared/connectors`: восемь адаптеров, строгие schemas, fixed routes/commands, bounded HTTP, encrypted vault и безопасный журнал. Их включение не переносит секреты в renderer.
+- `core/integrations/model-catalog` и существующие providers: модели, резервная попытка, токены, privacy и консервативное резервирование расходов. AI планирует, а общие исполнители проверяют и применяют.
+- `core/backup-center`: verified SQLite + manifest + allowlist metadata + выбранные таблицы. Одноразовый ticket связывает restore с SHA/режимом/TTL; existing Service.restore выполняет безопасную замену. Предмассовая копия завершается до бизнес-транзакции.
+- `core/updates`: только известный GitHub repository; stable SemVer, разрешённые HTTPS hosts, bounded download и SHA256. Native main проверяет Authenticode и требует копию перед запуском installer. SHA подтверждает совпадение с GitHub metadata, а не независимость от компрометации репозитория.
+- `core/diagnostics`: экспорт по разрешённым полям, без произвольных логов, путей и секретов.
+- `server/license-manager`: отдельный административный Node сервис/интерфейс, signing key вне client/repo, hash admin token, signed SF2 lease. Тарифы и device policy задаёт администратор; общедоступная выдача trial ограничена числом/скоростью.
+- `server/neon-bridge`: отдельный optional backend и своя миграция PostgreSQL. DATABASE_URL не включается в Windows package. Локальная складская SQLite не реплицируется автоматически.
+
+Новых runtime-зависимостей основному desktop не добавлено. Optional Neon backend имеет собственные package/lock и `@neondatabase/serverless`; они не входят в клиентский ASAR. Source snapshot теперь включает серверные исходники и продолжает исключать credentials, node_modules и живые профили. Схема локальной базы остаётся 12. Подробные ограничения и операции — LICENSE_SYSTEM, INTEGRATIONS, BACKUP_AND_RECOVERY.
+
+---

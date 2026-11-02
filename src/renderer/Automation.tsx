@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { createContext, useContext, useEffect, useState } from "react";
 import type { Action } from "../shared/contracts";
 import type {
@@ -91,14 +93,14 @@ export function AutomationPage() {
       {loadError && (
         <p className="error-text" role="alert">
           {t("wfLoadFailed")}: {loadError}{" "}
-          <button type="button" onClick={automationChanged}>
+          <button data-help-id="Automation.001" type="button" onClick={automationChanged}>
             {t("wfRetry")}
           </button>
         </p>
       )}
       <div className="tabs" role="tablist">
         {tabs.map(([k, label]) => (
-          <button
+          <button data-help-key={label} data-help-id="Automation.002"
             key={k}
             role="tab"
             aria-selected={tab === k}
@@ -253,7 +255,7 @@ function Scenarios({ showRuns }: { showRuns: () => void }) {
       )}
       {info && <p className="notice">{info}</p>}
       <div className="toolbar">
-        <button
+        <button data-help-id="Automation.003"
           className="primary"
           onClick={() =>
             setEditor({
@@ -270,7 +272,7 @@ function Scenarios({ showRuns }: { showRuns: () => void }) {
         </button>
         <label className="inline-check">
           {t("wfFromTemplate")}
-          <select
+          <select data-help-id="Automation.004"
             aria-label={t("wfFromTemplate")}
             value=""
             onChange={(e) => {
@@ -286,7 +288,7 @@ function Scenarios({ showRuns }: { showRuns: () => void }) {
             ))}
           </select>
         </label>
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Automation.005"
           disabled={busy}
           onClick={() =>
             void act<WorkflowRow | null>("workflowImport", {})
@@ -299,7 +301,7 @@ function Scenarios({ showRuns }: { showRuns: () => void }) {
           }
         >
           {t("wfImport")}
-        </button>
+        </HelpButton>
       </div>
       {!workflows || workflows.length === 0 ? (
         <p>{t("wfNone")}</p>
@@ -314,7 +316,7 @@ function Scenarios({ showRuns }: { showRuns: () => void }) {
             "",
           ]}
           rows={workflows.map((w) => [
-            <input
+            <GuidedInput data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Automation.006"
               key="e"
               type="checkbox"
               checked={w.enabled}
@@ -333,14 +335,14 @@ function Scenarios({ showRuns }: { showRuns: () => void }) {
             triggerText(w.def),
             String(w.def.steps.length),
             w.lastRun ? (
-              <span key="l" className={"badge " + statusBadge(w.lastRun.status)}>
+              <span key="l" data-help-status={w.lastRun.status} tabIndex={0} className={"badge " + statusBadge(w.lastRun.status)}>
                 {t(`wfRunStatus_${w.lastRun.status}` as Key)}
               </span>
             ) : (
               t("wfNever")
             ),
             <span key="a" className="row-actions">
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Automation.007"
                 disabled={busy}
                 aria-label={`${t(w.def.steps.some(s=>s.kind==="tradePlan")?"wfTradeTest":"wfRun")}: ${w.name}`}
                 onClick={() =>
@@ -354,14 +356,14 @@ function Scenarios({ showRuns }: { showRuns: () => void }) {
                 }
               >
                 {t(w.def.steps.some(s=>s.kind==="tradePlan")?"wfTradeTest":"wfRun")}
-              </button>
-              <button
+              </HelpButton>
+              <button data-help-id="Automation.008"
                 aria-label={`${t("wfEdit")}: ${w.name}`}
                 onClick={() => setEditor({ id: w.id, def: w.def })}
               >
                 {t("wfEdit")}
               </button>
-              <button
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Automation.009"
                 disabled={busy}
                 aria-label={`${t("wfExport")}: ${w.name}`}
                 onClick={() =>
@@ -371,8 +373,8 @@ function Scenarios({ showRuns }: { showRuns: () => void }) {
                 }
               >
                 {t("wfExport")}
-              </button>
-              <button
+              </HelpButton>
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Automation.010"
                 disabled={busy}
                 aria-label={`${t("wfDelete")}: ${w.name}`}
                 onClick={() =>
@@ -385,7 +387,7 @@ function Scenarios({ showRuns }: { showRuns: () => void }) {
                 }
               >
                 {t("wfDelete")}
-              </button>
+              </HelpButton>
             </span>,
           ])}
         />
@@ -440,7 +442,7 @@ function Runs() {
       <div className="toolbar">
         <label className="inline-check">
           {t("wfFilter")}
-          <select
+          <select data-help-id="Automation.011"
             aria-label={t("wfFilter")}
             value={filter}
             onChange={(e) => {
@@ -470,12 +472,12 @@ function Runs() {
             new Date(r.created).toLocaleString(),
             <strong key="n">{r.name}</strong>,
             r.file || "—",
-            <span key="s" className={"badge " + statusBadge(r.status)}>
+            <span key="s" data-help-status={r.status} tabIndex={0} className={"badge " + statusBadge(r.status)}>
               {t(`wfRunStatus_${r.status}` as Key)}
             </span>,
             duration(r, t("wfSeconds")),
             <span key="a" className="row-actions">
-              <button
+              <button data-help-id="Automation.012"
                 aria-label={`${t("wfDetails")}: ${r.name}`}
                 onClick={() =>
                   void window.storeflow
@@ -486,9 +488,9 @@ function Runs() {
               >
                 {t("wfDetails")}
               </button>
-              {r.trade&&r.status==="failed"&&<button disabled={busy} onClick={()=>void act("workflowRetryTrade",{id:r.id,confirm:true}).then(automationChanged).catch(fail)}>{t("wfTradeRetry")}</button>}
+              {r.trade&&r.status==="failed"&&<HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Automation.013" disabled={busy} onClick={()=>void act("workflowRetryTrade",{id:r.id,confirm:true}).then(automationChanged).catch(fail)}>{t("wfTradeRetry")}</HelpButton>}
               {(r.status === "queued" || r.status === "awaiting" || (r.trade&&r.status==="running")) && (
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Automation.014"
                   disabled={busy}
                   aria-label={`${t("wfCancelRun")}: ${r.name}`}
                   onClick={() =>
@@ -498,7 +500,7 @@ function Runs() {
                   }
                 >
                   {t("wfCancelRun")}
-                </button>
+                </HelpButton>
               )}
             </span>,
           ])}
@@ -520,7 +522,7 @@ function Runs() {
       {detail && (
         <Modal title={detail.name} close={() => setDetail(null)}>
           <p>
-            <span className={"badge " + statusBadge(detail.status)}>
+            <span data-help-status={detail.status} tabIndex={0} className={"badge " + statusBadge(detail.status)}>
               {t(`wfRunStatus_${detail.status}` as Key)}
             </span>{" "}
             {detail.file && <code>{detail.file}</code>}
@@ -535,7 +537,7 @@ function Runs() {
             <p>{detail.tradeResult.recipeName} · {detail.tradeResult.input} · {detail.tradeResult.sheet}</p>
             <p>{detail.tradeResult.output}</p>
             <dl><dt>{t("wfTradeRows")}</dt><dd>{detail.tradeResult.rows}</dd><dt>{t("wfTradeLines")}</dt><dd>{detail.tradeResult.lines}</dd><dt>{t("wfTradeQuantity")}</dt><dd>{detail.tradeResult.quantity}</dd></dl>
-            <details><summary>SHA-256</summary><p>{t("wfRunFile")}: {detail.tradeResult.inputHash}</p><p>{t("wfTradeRecipe")}: {detail.tradeResult.recipeHash}</p><p>{t("wfTradeResult")}: {detail.tradeResult.outputHash}</p></details>
+            <details><summary data-help-id="Automation.015">SHA-256</summary><p>{t("wfRunFile")}: {detail.tradeResult.inputHash}</p><p>{t("wfTradeRecipe")}: {detail.tradeResult.recipeHash}</p><p>{t("wfTradeResult")}: {detail.tradeResult.outputHash}</p></details>
             {detail.tradeResult.warnings.map((warning,i)=><p key={i}>{warning}</p>)}
           </section>}
           <Table
@@ -613,7 +615,7 @@ function Approvals() {
             </>
           )}
           <div className="toolbar">
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Automation.016"
               className="primary"
               disabled={busy}
               aria-label={`${t("wfApprove")}: ${r.name}`}
@@ -627,8 +629,8 @@ function Approvals() {
               }
             >
               {t("wfApprove")}
-            </button>
-            <button
+            </HelpButton>
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Automation.017"
               disabled={busy}
               aria-label={`${t("wfReject")}: ${r.name}`}
               onClick={() =>
@@ -638,7 +640,7 @@ function Approvals() {
               }
             >
               {t("wfReject")}
-            </button>
+            </HelpButton>
           </div>
         </article>
       ))}
@@ -659,7 +661,7 @@ function Notices() {
         </p>
       )}
       <div className="toolbar">
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!list?.some((n) => !n.read)) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Automation.018"
           disabled={busy || !list?.some((n) => !n.read)}
           onClick={() =>
             void act("notificationsRead", {})
@@ -668,7 +670,7 @@ function Notices() {
           }
         >
           {t("wfMarkAllRead")}
-        </button>
+        </HelpButton>
       </div>
       {!list || list.length === 0 ? (
         <p>{t("wfNoNotices")}</p>

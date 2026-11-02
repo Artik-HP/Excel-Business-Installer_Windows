@@ -1,3 +1,6 @@
+import { HelpSelect } from "./HoverHelp";
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useState } from "react";
 import type {
   ConnectionInfo,
@@ -110,7 +113,7 @@ export function ConnectionsPanel() {
       )}
       {message && <p role="status">{message}</p>}
       <Field label={t("cxTitle")}>
-        <select
+        <HelpSelect data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Connections.001"
           disabled={disabled}
           value={config.id ?? ""}
           onChange={(e) => {
@@ -128,7 +131,7 @@ export function ConnectionsPanel() {
               {v.name} · {v.connected ? t("cxConnected") : t("cxDisconnected")}
             </option>
           ))}
-        </select>
+        </HelpSelect>
       </Field>
       <form
         onSubmit={(e) => {
@@ -141,7 +144,7 @@ export function ConnectionsPanel() {
       >
         <div className="form-grid">
           <Field label={t("cxName")}>
-            <input
+            <GuidedInput data-help-id="Connections.002"
               required
               maxLength={150}
               value={config.name}
@@ -149,7 +152,7 @@ export function ConnectionsPanel() {
             />
           </Field>
           <Field label={t("cxKind")}>
-            <select
+            <select data-help-id="Connections.003"
               value={config.provider}
               onChange={(e) =>
                 setConfig({
@@ -165,7 +168,7 @@ export function ConnectionsPanel() {
           </Field>
           {config.provider === "rest" ? (
             <Field label={t("cxBase")}>
-              <input
+              <GuidedInput data-help-id="Connections.004"
                 required
                 value={config.baseUrl}
                 onChange={(e) =>
@@ -175,7 +178,7 @@ export function ConnectionsPanel() {
             </Field>
           ) : (
             <Field label={t("cxClient")}>
-              <input
+              <GuidedInput data-help-id="Connections.005"
                 required
                 value={config.clientId}
                 onChange={(e) =>
@@ -186,7 +189,7 @@ export function ConnectionsPanel() {
           )}
           {config.provider === "rest" && (
             <Field label={t("cxAdapter")}>
-              <select
+              <select data-help-id="Connections.006"
                 value={config.adapter ?? "rest"}
                 onChange={(e) =>
                   setConfig({
@@ -206,7 +209,7 @@ export function ConnectionsPanel() {
           )}
           {config.provider === "oneDrive" && (
             <Field label={t("cxTenant")}>
-              <input
+              <GuidedInput data-help-id="Connections.007"
                 value={config.tenant}
                 onChange={(e) =>
                   setConfig({ ...config, tenant: e.target.value })
@@ -215,9 +218,9 @@ export function ConnectionsPanel() {
             </Field>
           )}
         </div>
-        <button className="primary" disabled={disabled}>
+        <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Connections.008" className="primary" disabled={disabled}>
           {t("save")}
-        </button>
+        </HelpButton>
       </form>
       {config.id && (
         <>
@@ -226,7 +229,7 @@ export function ConnectionsPanel() {
             {current?.lastError ? " · " + current.lastError : ""}
           </p>
           <Field label={t("cxSecret")}>
-            <input
+            <GuidedInput data-help-id="Connections.009"
               type="password"
               autoComplete="new-password"
               value={secret}
@@ -234,7 +237,7 @@ export function ConnectionsPanel() {
             />
           </Field>
           <div className="toolbar">
-            <button
+            <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Connections.010"
               disabled={disabled}
               onClick={() =>
                 void run(async () => {
@@ -247,39 +250,39 @@ export function ConnectionsPanel() {
               }
             >
               {t("cxSecretSave")}
-            </button>
+            </HelpButton>
             {config.provider !== "rest" && (
-              <button
+              <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Connections.011"
                 disabled={disabled}
                 onClick={() =>
                   void run(() => act("connectionAuthorize", { id: config.id }))
                 }
               >
                 {t("cxSignIn")}
-              </button>
+              </HelpButton>
             )}
-            <button
+            <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Connections.012"
               disabled={disabled}
               onClick={() =>
                 void run(() => act("connectionDisconnect", { id: config.id }))
               }
             >
               {t("cxDisconnect")}
-            </button>
+            </HelpButton>
           </div>
           <Field label={t("cxResource")}>
-            <input
+            <GuidedInput data-help-id="Connections.013"
               value={resource}
               onChange={(e) => setResource(e.target.value)}
             />
           </Field>
           {config.provider === "googleSheets" && (
             <Field label={t("cxRange")}>
-              <input value={range} onChange={(e) => setRange(e.target.value)} />
+              <GuidedInput data-help-id="Connections.014" value={range} onChange={(e) => setRange(e.target.value)} />
             </Field>
           )}
           <div className="toolbar">
-            <button
+            <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Connections.015"
               disabled={disabled}
               onClick={() =>
                 void run(async () => {
@@ -294,9 +297,9 @@ export function ConnectionsPanel() {
               }
             >
               {t("cxInspect")}
-            </button>
-            {config.provider === "oneDrive" && <button disabled={disabled} onClick={()=>void run(async()=>setRows(await act<RemoteInfo[]>("connectionChanges",{id:config.id,resource,range})))}>{t("cxChanges")}</button>}
-            <button
+            </HelpButton>
+            {config.provider === "oneDrive" && <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Connections.016" disabled={disabled} onClick={()=>void run(async()=>setRows(await act<RemoteInfo[]>("connectionChanges",{id:config.id,resource,range})))}>{t("cxChanges")}</HelpButton>}
+            <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Connections.017"
               disabled={disabled}
               onClick={() =>
                 void run(() =>
@@ -305,8 +308,8 @@ export function ConnectionsPanel() {
               }
             >
               {t("cxDownload")}
-            </button>
-            <button
+            </HelpButton>
+            <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Connections.018"
               disabled={disabled}
               onClick={() =>
                 void run(async () => {
@@ -321,7 +324,7 @@ export function ConnectionsPanel() {
               }
             >
               {t("cxUpload")}
-            </button>
+            </HelpButton>
           </div>
           <Table
             headers={["ID", t("name"), t("cxKind")]}
@@ -330,7 +333,7 @@ export function ConnectionsPanel() {
           <h3>{t("cxSyncTitle")}</h3>
           <p className="footnote">{t("cxSyncHint")}</p>
           <Field label={t("cxSyncDirection")}>
-            <select
+            <select data-help-id="Connections.019"
               value={direction}
               onChange={(e) =>
                 setDirection(e.target.value as "download" | "upload")
@@ -340,7 +343,7 @@ export function ConnectionsPanel() {
               <option value="upload">{t("cxUpload")}</option>
             </select>
           </Field>
-          <button
+          <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Connections.020"
             disabled={disabled}
             onClick={() =>
               void run(async () => {
@@ -356,7 +359,7 @@ export function ConnectionsPanel() {
             }
           >
             {t("cxSyncSave")}
-          </button>
+          </HelpButton>
           <Table
             headers={[
               t("name"),
@@ -372,7 +375,7 @@ export function ConnectionsPanel() {
                 p.fileName,
                 p.direction === "download" ? t("cxDownload") : t("cxUpload"),
                 p.lastRun ? (p.lastRun.ok ? "OK" : localizedMessage(p.lastRun.message)) : "—",
-                <button
+                <HelpButton data-help-disabled-reason={(disabled) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="Connections.021"
                   key="run"
                   disabled={disabled}
                   onClick={() =>
@@ -386,7 +389,7 @@ export function ConnectionsPanel() {
                   }
                 >
                   {t("cxSyncNow")}
-                </button>,
+                </HelpButton>,
               ])}
           />
         </>

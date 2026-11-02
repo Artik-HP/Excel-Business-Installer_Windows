@@ -1711,6 +1711,7 @@ main:has(.assistant-page) > .page-heading {
 .as-workspace.has-preview {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
 }
+.assistant-page:has(.as-request-examples[open]) .as-workspace { min-height: 320px; flex-shrink: 0; }
 .assistant-page .as-chat-panel {
   display: flex;
   flex-direction: column;
@@ -2582,3 +2583,51 @@ nav button.active {
     max-height: none;
   }
 }
+
+/* Контекстная справка: спокойные подписи и popover в верхнем слое, включая модальные формы. */
+input::placeholder, textarea::placeholder { color: var(--text); opacity: .68; }
+.field-caption { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.field-caption > label { color: inherit; font-weight: inherit; }
+.help-trigger { display: inline-flex; flex: 0 0 24px; width: 24px; height: 24px; min-height: 24px; padding: 0; border-radius: 50%; color: var(--accent-text); background: var(--panel); border: 1px solid var(--line); font-weight: 700; }
+.help-tooltip-wrap { display: inline-flex; vertical-align: middle; }
+.help-tooltip { position: fixed; inset: auto; margin: 0; width: 360px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); box-shadow: 0 8px 32px #0003; overflow: auto; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; text-align: left; font-weight: 400; }
+.help-tooltip p { margin: 8px 0; }
+.help-tooltip button { white-space: normal; }
+.help-caution { border-left: 3px solid var(--accent); padding-left: 10px; }
+.help-article { width: min(680px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; overflow-wrap: anywhere; }
+.help-article p { line-height: 1.6; }
+.help-settings .inline-check { display: flex; margin: 12px 0; }
+.lesson-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.lesson-list button { white-space: normal; text-align: left; }
+.lesson-card { position: fixed; bottom: 16px; right: 16px; width: min(460px, calc(100vw - 32px)); max-height: min(55dvh, 470px); overflow: auto; padding: 20px; background: var(--panel); color: var(--text); border: 2px solid var(--accent); border-radius: 14px; box-shadow: 0 8px 35px #0003; z-index: 90; line-height: 1.5; }
+.lesson-card h2 { font-size: 18px; margin: 0; }
+.lesson-card .row-actions, .help-welcome .row-actions { flex-wrap: wrap; }
+.lesson-target { outline: 3px solid var(--accent-text); outline-offset: 4px; }
+.help-reminder { border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--soft); color: var(--text); line-height: 1.5; }
+.plan-line-details { min-width: 170px; max-width: 420px; white-space: normal; }
+.plan-line-details summary, .as-explanation summary, .as-action-details summary { cursor: pointer; color: var(--accent-text); }
+.plan-line-details dl > div, .as-explanation dl > div { margin-bottom: 8px; }
+.plan-line-details dd, .as-explanation dd { margin: 0; }
+.as-explanation { margin: 10px 0; padding: 12px; background: var(--soft); color: var(--text); border-radius: 8px; line-height: 1.5; }
+.as-action-details { width: 100%; line-height: 1.5; }
+.as-step { flex-wrap: wrap; }
+.error-advice { color: var(--text); margin-top: 8px; line-height: 1.5; }
+.error-advice p { margin: 6px 0; }
+.context-help { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 650px) { .lesson-card { bottom: 8px; right: 8px; width: calc(100vw - 16px); padding: 14px; } }
+@media (prefers-reduced-motion: reduce) { .help-page * { scroll-behavior: auto; } }
+/* Shared hover help and access status. One popover is rendered for the entire window. */
+.help-disabled-shell { display: inline-flex; max-width: 100%; vertical-align: middle; }
+.help-disabled-shell > button { flex: 1; }
+.help-disabled-shell > input, .help-disabled-shell > select, .help-disabled-shell > textarea { flex: 1; width: 100%; min-width: 0; }
+.help-disabled-shell:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 3px; border-radius: 6px; }
+.help-tooltip { overflow: auto; overscroll-behavior: contain; pointer-events: auto; white-space: normal; overflow-wrap: anywhere; z-index: 10000; }
+.license-panel { position: relative; padding: 10px 14px; margin-bottom: 16px; border: 1px solid var(--border, #bbb); border-radius: 8px; background: var(--panel, #fff); color: var(--text, #17212b); }
+.license-panel .verification-badge { position: absolute; top: -8px; left: 12px; padding: 1px 5px; max-width: calc(100% - 24px); background: var(--panel); color: var(--text); font-size: 10px; line-height: 12px; border: 1px solid #a46d0d; border-radius: 3px; pointer-events: none; }
+main > .license-panel { flex-shrink: 0; }
+.license-panel .row-actions { justify-content: space-between; align-items: center; }
+.license-panel p { margin: 8px 0; }
+.license-panel textarea { display: block; min-height: 80px; width: 100%; box-sizing: border-box; }
+.license-restricted { border-color: #b67811; }
+.login-screen > .license-panel { max-width: 620px; }
+[data-theme="dark"] .license-panel { background: #202830; color: #ecf0f3; }

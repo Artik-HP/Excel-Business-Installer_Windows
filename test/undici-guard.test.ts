@@ -71,7 +71,7 @@ describe("undici advisory GHSA-xjj6-f33q-929c", () => {
 
   it("the HTTP transport handed to core is Electron's net.fetch", () => {
     const main = fs.readFileSync(path.join(root, "src", "main.ts"), "utf8");
-    const transports = main.match(/\(target, init\) => net\.fetch\(target, init\)/g) ?? [];
+    const transports = main.match(/\(target, init\) => \{ assertLicensed\("externalRequest"\); return net\.fetch\(target, init\); \}/g) ?? [];
     expect(transports.length).toBeGreaterThanOrEqual(3);
   });
 });

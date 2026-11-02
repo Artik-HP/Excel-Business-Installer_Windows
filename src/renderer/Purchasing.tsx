@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput } from "./guidance";
 import { useEffect, useState } from "react";
 import type {
   PriceCompareRow,
@@ -29,7 +31,7 @@ export function PurchasingPage() {
     <div className="purchasing-page">
       <div className="tabs" role="tablist">
         {tabs.map(([k, label]) => (
-          <button
+          <button data-help-key={label} data-help-id="Purchasing.001"
             key={k}
             role="tab"
             aria-selected={tab === k}
@@ -121,7 +123,7 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
     setCreated((c) => [...c, { id: d.order.id, number: d.order.number }]);
   }
   const lineRow = (l: ReorderLine) => [
-    <input
+    <GuidedInput data-help-id="Purchasing.002"
       key="i"
       type="checkbox"
       aria-label={`${t("poInclude")} ${l.sku}`}
@@ -154,7 +156,7 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
     l.supplier === null ? (
       quantity(l.qty)
     ) : (
-      <input
+      <GuidedInput data-help-id="Purchasing.003"
         key="q"
         className="narrow"
         inputMode="decimal"
@@ -198,7 +200,7 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
         <p className="footnote">{t("poPlanHint")}</p>
         <div className="form-grid">
           <Field label={t("store")}>
-            <select value={store} onChange={(e) => setStore(e.target.value)}>
+            <select data-help-id="Purchasing.004" value={store} onChange={(e) => setStore(e.target.value)}>
               {stores.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.name}
@@ -207,7 +209,7 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
             </select>
           </Field>
           <Field label={t("poWindow")}>
-            <select
+            <select data-help-id="Purchasing.005"
               value={windowDays}
               onChange={(e) =>
                 setWindowDays(
@@ -223,7 +225,7 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
             </select>
           </Field>
           <Field label={t("poCoverDays")}>
-            <input
+            <GuidedInput data-help-id="Purchasing.006"
               type="number"
               min={0}
               max={365}
@@ -232,7 +234,7 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
             />
           </Field>
           <Field label={t("poLeadDefault")}>
-            <input
+            <GuidedInput data-help-id="Purchasing.007"
               type="number"
               min={0}
               max={365}
@@ -241,7 +243,7 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
             />
           </Field>
           <Field label={t("poChoice")}>
-            <select
+            <select data-help-id="Purchasing.008"
               value={choice}
               onChange={(e) => setChoice(e.target.value as typeof choice)}
             >
@@ -250,7 +252,7 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
             </select>
           </Field>
           <Field label={t("poBudget")}>
-            <input
+            <GuidedInput data-help-id="Purchasing.009"
               inputMode="decimal"
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
@@ -258,13 +260,13 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
           </Field>
         </div>
         <div className="toolbar">
-          <button
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!store) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="Purchasing.010"
             className="primary"
             disabled={busy || !store}
             onClick={() => void calculate().catch(fail)}
           >
             {t("poCalculate")}
-          </button>
+          </HelpButton>
         </div>
         {error && (
           <p className="error-text" role="alert">
@@ -276,7 +278,7 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
         <div className="notice" role="status">
           {t("poDraftCreated")}:{" "}
           {created.map((c) => (
-            <button key={c.id} onClick={() => onOpen(c.id)}>
+            <button data-help-id="Purchasing.011" key={c.id} onClick={() => onOpen(c.id)}>
               {c.number}
             </button>
           ))}
@@ -301,19 +303,19 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
           )}
           <Table headers={headers} rows={g.lines.map(lineRow)} />
           <div className="toolbar">
-            <button
+            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!included(g).length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="Purchasing.012"
               className="primary"
               disabled={busy || !included(g).length}
               onClick={() => void create(g).catch(fail)}
             >
               {t("poCreateDraft")}
-            </button>
+            </HelpButton>
           </div>
         </section>
       ))}
       {plan && plan.groups.length > 1 && (
         <div className="toolbar">
-          <button
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Purchasing.013"
             disabled={busy}
             onClick={() =>
               void (async () => {
@@ -322,7 +324,7 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
             }
           >
             {t("poCreateAll")}
-          </button>
+          </HelpButton>
         </div>
       )}
       {!!plan?.unassigned.length && (
@@ -357,7 +359,7 @@ function CompareTab() {
     <section className="panel no-padding">
       <div className="pad">
         <p className="footnote">{t("poCmpHint")}</p>
-        <input
+        <GuidedInput data-help-id="Purchasing.014"
           aria-label={t("search")}
           placeholder={t("search")}
           value={search}

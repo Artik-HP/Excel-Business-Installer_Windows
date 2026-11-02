@@ -1,3 +1,5 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput, GuidedTextarea } from "./guidance";
 import { useEffect, useState } from "react";
 import type { CompanyFields, CompanyProfile } from "../shared/documents";
 import { Field, useUI, errorText } from "./ui";
@@ -65,7 +67,7 @@ export function CompanyForm() {
       <div className="form-grid">
         {fields.map(([key, label]) => (
           <Field key={key} label={t(label)}>
-            <input
+            <GuidedInput data-help-key={label} data-help-id="CompanyForm.001"
               value={form[key]}
               maxLength={400}
               onChange={(e) => setForm({ ...form, [key]: e.target.value })}
@@ -74,7 +76,7 @@ export function CompanyForm() {
         ))}
       </div>
       <Field label={t("docFooter")}>
-        <textarea
+        <GuidedTextarea data-help-id="CompanyForm.002"
           rows={2}
           maxLength={500}
           value={form.footer}
@@ -88,23 +90,23 @@ export function CompanyForm() {
         ) : (
           <span className="footnote">{t("docLogoHint")}</span>
         )}
-        <button disabled={busy} onClick={() => run("companyLogo", {})}>
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="CompanyForm.003" disabled={busy} onClick={() => run("companyLogo", {})}>
           {t("docLogoPick")}
-        </button>
+        </HelpButton>
         {profile.logo && (
-          <button disabled={busy} onClick={() => run("companyLogoClear", {})}>
+          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="CompanyForm.004" disabled={busy} onClick={() => run("companyLogoClear", {})}>
             {t("docLogoClear")}
-          </button>
+          </HelpButton>
         )}
       </div>
       <div className="toolbar">
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="CompanyForm.005"
           className="primary"
           disabled={busy}
           onClick={() => run("companySave", form)}
         >
           {t("docCompanySave")}
-        </button>
+        </HelpButton>
       </div>
     </section>
   );
