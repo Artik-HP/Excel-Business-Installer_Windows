@@ -112,7 +112,10 @@ test("tooltip stays inside light/dark windows at 100%, 125%, 150%; accessible by
       await app.evaluate(({ BrowserWindow }, z) => BrowserWindow.getAllWindows()[0].webContents.setZoomFactor(z), zoom);
       const button = page.getByRole("button", { name: "Справка и обучение: Минимальный остаток отправителя", exact: true }).first();
       await button.scrollIntoViewIfNeeded();
-      await button.hover();
+      // Keyboard activation keeps the anchor stable while Electron changes zoom.
+      // Pointer-hover delay and popup entry have separate acceptance coverage.
+      await button.focus();
+      await page.keyboard.press("F1");
       const popup = page.locator(".help-tooltip");
       await expect(popup).toBeVisible();
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));

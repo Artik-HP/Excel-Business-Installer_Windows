@@ -4,6 +4,7 @@
 // Полноту проверяет test/error-i18n.test.ts: русское сообщение в new Error(...) без строки здесь — красный тест
 // (список недостающих печатает `node scripts/error-messages.cjs`).
 export const ERROR_CATALOG: readonly (readonly [ru: string, uk: string, en: string])[] = [
+  ["Не удалось сохранить деактивацию. Проверьте доступ к папке лицензии.", "Не вдалося зберегти деактивацію. Перевірте доступ до папки ліцензії.", "Could not save deactivation. Check access to the license directory."],
   ["Каталог резервных копий не должен быть ссылкой", "Каталог резервних копій не повинен бути посиланням", "The backup directory must not be a link"],
   ["Недостаточно свободного места для проверенной копии и безопасного восстановления", "Недостатньо вільного місця для перевіреної копії та безпечного відновлення", "Not enough free space for a verified backup and safe restoration"],
   ["Неверный идентификатор резервной копии", "Неправильний ідентифікатор резервної копії", "Invalid backup identifier"],

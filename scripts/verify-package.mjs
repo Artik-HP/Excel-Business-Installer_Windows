@@ -31,7 +31,7 @@ function compareActivation() {
   if (!fs.readFileSync("assets/activation-public-key.json").equals(extractFile(archive, "assets/activation-public-key.json"))) fail("Activation configuration differs");
   if (/PRIVATE KEY/.test(JSON.stringify(activation))) fail("Private activation key in package");
   if (activation.edition || activation.verificationRoot) fail("Verification configuration in a normal release");
-  if (listPackage(archive).some(f => /^[/\\](?:local-work|test|scripts|server)[/\\]/.test(f))) fail("Owner tooling, server source or local test material in package");
+  if (listPackage(archive).some(f => /^[/\\](?:local-work|test|scripts|server|license-manager)[/\\]/.test(f))) fail("Owner tooling, server source or local test material in package");
 }
 function compare(source, bytes) {
   if (!fs.readFileSync(source).equals(bytes))

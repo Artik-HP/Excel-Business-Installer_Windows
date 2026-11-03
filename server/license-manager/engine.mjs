@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash, createPublicKey, randomBytes, randomUUID, sign, verify } from "node:crypto";
 
-export const plans = ["trial", "monthly", "quarterly", "annual", "lifetime", "business", "enterprise", "internal"];
+export const plans = ["trial", "monthly", "quarterly", "annual", "lifetime", "custom", "business", "enterprise", "internal"];
 const DAY = 86400000;
 const hash = value => createHash("sha256").update(value).digest("hex");
 const clone = value => structuredClone(value);
@@ -13,11 +13,9 @@ const timestamp = value => { if (typeof value !== "string" || !Number.isFinite(D
 function expiry(plan, now) {
   if (plan === "trial") return new Date(now + 3 * DAY).toISOString();
   if (plan === "monthly") return new Date(now + 30 * DAY).toISOString();
-  if (!["quarterly", "annual"].includes(plan)) return null;
-  const result = new Date(now), day = result.getUTCDate();
-  result.setUTCDate(1); result.setUTCMonth(result.getUTCMonth() + (plan === "quarterly" ? 3 : 12));
-  const end = new Date(Date.UTC(result.getUTCFullYear(), result.getUTCMonth() + 1, 0)).getUTCDate();
-  result.setUTCDate(Math.min(day, end)); return result.toISOString();
+  if (plan === "quarterly") return new Date(now + 90 * DAY).toISOString();
+  if (plan === "annual") return new Date(now + 365 * DAY).toISOString();
+  return null;
 }
 
 /** One process owns the state. Atomic replacements, fsync, exclusive process lock and an audit
@@ -77,6 +75,7 @@ export class LicenseEngine {
     const features = input.features ?? ["all"];
     if (!Array.isArray(features) || features.length > 50 || features.some(f => typeof f !== "string" || !/^[a-z][a-z0-9.-]{0,49}$/u.test(f))) fail("INVALID_FEATURES");
     const now = this.now(), key = "SFK-" + randomBytes(32).toString("base64url");
+    if (plan === "custom" && (input.expiresAt === undefined || input.expiresAt === null)) fail("EXPLICIT_TERM_REQUIRED");
     const expiresAt = input.expiresAt === undefined ? expiry(plan, now) : input.expiresAt === null ? null : timestamp(input.expiresAt);
     if (plan === "trial" && expiresAt !== new Date(now + 3 * DAY).toISOString()) fail("TRIAL_MUST_BE_72_HOURS");
     if (["business", "enterprise", "internal"].includes(plan) && input.expiresAt === undefined) fail("EXPLICIT_TERM_REQUIRED");

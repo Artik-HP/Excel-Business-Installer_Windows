@@ -65,7 +65,7 @@ describe("administrative license policies", () => {
     expect(JSON.parse(fs.readFileSync(path.join(directory, "licenses.json"), "utf8")).droppedAuditRecords).toBe(2);
   });
   it.each(plans)("issues the %s plan with explicit terms and no plaintext key in state", plan => {
-    const t = setup(), issued = t.make({ plan, ...(["business", "enterprise", "internal"].includes(plan) ? { expiresAt: null } : {}) });
+    const t = setup(), issued = t.make({ plan, ...(["business", "enterprise", "internal"].includes(plan) ? { expiresAt: null } : {}), ...(plan === "custom" ? { expiresAt: "2027-01-02T12:00:00Z" } : {}) });
     expect(issued.key).toMatch(/^SFK-[A-Za-z0-9_-]{43}$/);
     expect(issued.license.plan).toBe(plan);
     expect(fs.readFileSync(path.join(t.directory, "licenses.json"), "utf8")).not.toContain(issued.key);
@@ -73,7 +73,7 @@ describe("administrative license policies", () => {
   });
   it("trial expires at exactly 72 continuous hours", () => { const t = setup(), { key } = t.make({ plan: "trial" }); t.advance(72 * 3600000 - 1); expect(t.engine.activate({ key, deviceId: t.deviceId }).code).toMatch(/^SF2\./); t.advance(1); expect(() => t.engine.activate({ key, deviceId: t.deviceId })).toThrow("EXPIRED"); });
   it("monthly is exactly 30 days", () => { const t = setup(), { license } = t.make(); expect(Date.parse(license.expiresAt) - t.now()).toBe(30 * 86400000); });
-  it("quarterly clamps month end rather than overflowing", () => { const t = setup(); t.advance(Date.UTC(2027, 0, 31, 12) - t.now()); const { license } = t.make({ plan: "quarterly" }); expect(license.expiresAt).toBe("2027-04-30T12:00:00.000Z"); });
+  it("quarterly is exactly 90 days even across month ends", () => { const t = setup(); t.advance(Date.UTC(2027, 0, 31, 12) - t.now()); const { license } = t.make({ plan: "quarterly" }); expect(Date.parse(license.expiresAt) - t.now()).toBe(90 * 86400000); });
   it("annual clamps leap-day to next February", () => { const t = setup(); t.advance(Date.UTC(2028, 1, 29, 12) - t.now()); const { license } = t.make({ plan: "annual" }); expect(license.expiresAt).toBe("2029-02-28T12:00:00.000Z"); });
   it("business requires an explicit subscription/perpetual decision", () => { const t = setup(); expect(() => t.make({ plan: "business" })).toThrow("EXPLICIT_TERM"); });
   it.each([{ plan: "unknown" }, { seats: 0 }, { seats: 1.5 }, { owner: "" }, { owner: "a\nb" }, { expiresAt: "invalid" }, { features: ["../secret"] }, { maxVersion: "latest" }])("rejects invalid policy %j without state writes", patch => { const t = setup(); expect(() => t.make(patch)).toThrow(); expect(t.engine.list().items).toHaveLength(0); });

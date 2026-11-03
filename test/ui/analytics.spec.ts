@@ -10,6 +10,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { Product, Store } from "../../src/shared/contracts";
+import { closeFixture } from "./close-fixture";
 
 // Аналитика в реальном окне: сравнение с прошлым периодом, ABC/XYZ, склад и оборачиваемость,
 // финансы, конструктор отчётов (построение, диаграмма, экспорт, сохранённые представления).
@@ -38,7 +39,7 @@ test.beforeEach(async () => {
   ).toBeVisible();
 });
 test.afterEach(async () => {
-  await app?.close();
+  await closeFixture(app, page);
   if (dir) fs.rmSync(dir, { recursive: true, force: true });
 });
 

@@ -1988,7 +1988,7 @@ fieldset.trade-workspace { border: 0; padding: 0; margin: 0; min-width: 0; }
 .assistant-page .as-settings > details[open] { flex-basis: 100%; order: 1; color: var(--text); }
 .assistant-page .as-settings > details[open] > summary { margin-bottom: 8px; }
 .assistant-page .as-settings > details > .footnote { margin: 0 0 6px; }
-.assistant-page .as-conversation { min-height: 140px; padding: 10px 14px 0; }
+.assistant-page .as-conversation { min-height: 0; padding: 10px 14px 0; }
 .assistant-page .as-message { max-width: 88%; margin: 6px 0; padding: 7px 12px; border-radius: 12px; }
 .assistant-page .as-message.user { margin-left: auto; border-color: transparent; }
 .assistant-page .as-message > strong { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }

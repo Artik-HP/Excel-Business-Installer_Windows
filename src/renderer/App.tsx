@@ -1,6 +1,6 @@
 import { HelpButton } from "./HoverHelp";
 import { GuidedInput } from "./guidance";
-import { LicensePanel, saveAccessDraft } from "./License";
+import { LicensePanel, LicenseSummary, saveAccessDraft } from "./License";
 import { FileCheckButton } from "./FileCheck";
 import {
   useCallback,
@@ -970,6 +970,7 @@ export function App() {
       content = (
         <>
           <HelpSettings />
+          <LicenseSummary />
           <section className="panel settings-panel">
             <h2>{t("settings")}</h2>
             <div className="form-grid">

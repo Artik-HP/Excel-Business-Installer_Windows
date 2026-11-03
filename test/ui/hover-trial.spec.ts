@@ -67,6 +67,7 @@ test("trial persists, expires while editing, rescues typed work and blocks direc
   const first = await call<{ startedAt: string }>("licenseStatus"); await app.close(); await launch();
   expect((await call<{ startedAt: string }>("licenseStatus")).startedAt).toBe(first.startedAt);
   await app.close(); nearExpiry(9000); await launch();
+  await expect(page.getByRole("region", { name: "Доступ StoreFlow" })).toContainText("Срок скоро закончится");
   await nav("Товары"); await page.getByRole("button", { name: "Добавить товар", exact: true }).click();
   await page.getByLabel("Артикул", { exact: true }).fill("UNSAVED-72"); await page.getByLabel("Название", { exact: true }).fill("Незаписанный труд");
   await expect.poll(async () => (await call<{ status: string }>("licenseStatus")).status, { timeout: 14000 }).toBe("expired");
@@ -77,7 +78,6 @@ test("trial persists, expires while editing, rescues typed work and blocks direc
   const failures = await page.evaluate(async () => { const results = []; for (const [a, input] of [["productSave", { sku: "BLOCK", name: "Blocked" }], ["assistantChat", { message: "Hello", mode: "auto" }], ["backgroundSet", { enabled: true }]] as const) { try { await window.storeflow.call(a, input); results.push("allowed"); } catch (e) { results.push(String(e)); } } return results; });
   expect(failures.every(s => s.includes("Пробный период завершён"))).toBe(true);
   expect(await call("snapshot")).toBeDefined();
-  await page.keyboard.press("Escape");
   await page.getByRole("dialog", { name: "Добавить товар", exact: true }).getByRole("button", { name: "Отмена", exact: true }).click();
   await page.getByRole("button", { name: "Активировать", exact: true }).click(); await page.getByLabel("Код активации", { exact: true }).fill("1234");
   await page.getByRole("button", { name: "Проверить и активировать", exact: true }).click();
@@ -85,7 +85,7 @@ test("trial persists, expires while editing, rescues typed work and blocks direc
   expect((await call<{ status: string }>("licenseStatus")).status).toBe("expired");
 });
 for (const expired of [false, true]) test(`signed code activates ${expired ? "after" : "before"} expiry and survives restart`, async () => {
-  test.skip(!process.env.STOREFLOW_ACTIVATION_CODE_FILE, "Signed-key acceptance uses a separate verification artifact; production public key remains unconfigured");
+  test.skip(!process.env.STOREFLOW_ACTIVATION_CODE_FILE, "Signed-key acceptance requires the matching isolated verification artifact");
   if (expired) { await app.close(); nearExpiry(-1); await launch(); }
   const code = fs.readFileSync(process.env.STOREFLOW_ACTIVATION_CODE_FILE!, "utf8").trim();
   await page.getByRole("button", { name: "Активировать", exact: true }).click(); await page.getByLabel("Код активации", { exact: true }).fill(code);

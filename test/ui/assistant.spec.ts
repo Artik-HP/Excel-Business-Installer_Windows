@@ -11,6 +11,7 @@ import os from "node:os";
 import path from "node:path";
 import type { Product, Store, Supplier } from "../../src/shared/contracts";
 import type { PurchaseOrderRow } from "../../src/shared/purchasing";
+import { closeFixture } from "./close-fixture";
 
 // Помощник в реальном окне: запрос → план → предпросмотр → файл Excel; меняющий шаг только после
 // подтверждения; примеры из задания; непонятный запрос ничего не делает; английский интерфейс.
@@ -39,7 +40,7 @@ test.beforeEach(async () => {
   ).toBeVisible();
 });
 test.afterEach(async () => {
-  await app?.close();
+  await closeFixture(app, page);
   if (dir) fs.rmSync(dir, { recursive: true, force: true });
 });
 

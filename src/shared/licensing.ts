@@ -14,6 +14,7 @@ export const licenseActions = {
   licenseCheck: z.object({ action: z.string().max(100), input: z.unknown().optional() }).strict(),
 };
 export type LicenseStatus = {
+  deviceId?: string | null;
   status: "trial" | "activated" | "expired" | "review" | "firstRun";
   writable: boolean;
   startedAt: string | null;

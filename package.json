@@ -1,6 +1,6 @@
 {
   "name": "storeflow-desktop",
-  "version": "5.4.1",
+  "version": "5.5.0",
   "private": true,
   "type": "module",
   "description": "Локальный складской и торговый учёт StoreFlow",
@@ -26,6 +26,9 @@
     "licenses": "node scripts/licenses.mjs",
     "start": "electron .",
     "license:owner": "node scripts/activation-owner.mjs",
+    "license:desktop": "electron license-manager",
+    "build:license-manager": "node scripts/build-license-manager.mjs",
+    "test:manager-ui": "playwright test --config playwright.manager.config.ts",
     "license:manager": "node server/license-manager/server.mjs",
     "license:manager:setup": "node server/license-manager/setup.mjs"
   },
