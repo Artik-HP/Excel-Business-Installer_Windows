@@ -1,0 +1,7 @@
+﻿{
+    "reason":  "C2 retained after the late F06 ODS row-allowance fix; C2 rejects a sheet with a header and exactly 250000 data rows",
+    "oldAsarSHA256":  "34E2746B0ACF932C29FAF1440DD25C04221BC555BAAA0D89E610AC44D0466C39",
+    "preserved":  "local-work/stages/20261103-full-audit/artifacts-release",
+    "next":  "local-work/stages/20261103-c3/artifacts-release",
+    "ownerLicenseGuardPathNote":  "C2 PROFILE_GUARD row for owner-license.txt used the Codex MSIX-virtualized view of %LOCALAPPDATA%; physical file is under Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/ExcelBusinessLicenseManager"
+}

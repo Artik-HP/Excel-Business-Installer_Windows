@@ -168,7 +168,7 @@ async function normalQuit() {
 test("reverting settings before debounce restores the final draft after a crash", async () => {
   let {modal} = await openStock();
   await modal.getByRole("tab",{name:"Анализ запасов и продаж",exact:true}).click();
-  const coverage=modal.getByLabel("Дней покрытия",{exact:true});
+  const coverage=modal.getByRole("spinbutton", { name: "Дней покрытия",exact:true});
   await coverage.fill("10");
   await saved(modal);
   await coverage.fill("20");
@@ -182,7 +182,7 @@ test("reverting settings before debounce restores the final draft after a crash"
   const recovery=await list(modal);
   await recovery.getByRole("button",{name:"Восстановить",exact:true}).click();
   await modal.getByRole("tab",{name:"Анализ запасов и продаж",exact:true}).click();
-  await expect(modal.getByLabel("Дней покрытия",{exact:true})).toHaveValue("10");
+  await expect(modal.getByRole("spinbutton", { name: "Дней покрытия",exact:true})).toHaveValue("10");
 });
 
 test("abrupt kill restores settings without sources, recalculates procurement and requires Save As", async () => {
@@ -192,8 +192,8 @@ test("abrupt kill restores settings without sources, recalculates procurement an
   await modal
     .getByRole("tab", { name: "Анализ запасов и продаж", exact: true })
     .click();
-  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("10");
-  await modal.getByLabel("Дней покрытия", { exact: true }).fill("10");
+  await modal.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }).fill("10");
+  await modal.getByRole("spinbutton", { name: "Дней покрытия", exact: true }).fill("10");
   await modal
     .getByLabel("Режим расчёта закупки", { exact: true })
     .selectOption("store");
@@ -225,7 +225,7 @@ test("abrupt kill restores settings without sources, recalculates procurement an
     modal.getByLabel("Режим расчёта закупки", { exact: true }),
   ).toHaveValue("store");
   await expect(
-    modal.getByLabel("Дней в периоде продаж", { exact: true }),
+    modal.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }),
   ).toHaveValue("10");
   await modal
     .getByRole("button", { name: "Рассчитать аналитику", exact: true })
@@ -286,7 +286,7 @@ test("normal close before debounce captures the final UI draft before worker shu
   await modal
     .getByRole("tab", { name: "Анализ запасов и продаж", exact: true })
     .click();
-  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("37");
+  await modal.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }).fill("37");
   await normalQuit();
   await start();
   const next = await workspace(),
@@ -298,7 +298,7 @@ test("normal close before debounce captures the final UI draft before worker shu
     .getByRole("tab", { name: "Анализ запасов и продаж", exact: true })
     .click();
   await expect(
-    next.getByLabel("Дней в периоде продаж", { exact: true }),
+    next.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }),
   ).toHaveValue("37");
 });
 test("disabled autosave allows cancelling quit and cancelled Save; explicit discard leaves no recovery", async () => {
@@ -373,9 +373,9 @@ test("damaged latest generation explicitly falls back to the previous draft", as
   await modal
     .getByRole("tab", { name: "Анализ запасов и продаж", exact: true })
     .click();
-  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("10");
+  await modal.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }).fill("10");
   await saved(modal);
-  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("20");
+  await modal.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }).fill("20");
   await saved(modal);
   kill();
   fs.writeFileSync(generations().at(-1)!, "corrupt");
@@ -393,7 +393,7 @@ test("damaged latest generation explicitly falls back to the previous draft", as
     .getByRole("tab", { name: "Анализ запасов и продаж", exact: true })
     .click();
   await expect(
-    modal.getByLabel("Дней в периоде продаж", { exact: true }),
+    modal.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }),
   ).toHaveValue("10");
 });
 test("failed final checkpoint offers stay; fixing storage permits a verified quit and restore", async () => {
@@ -406,7 +406,7 @@ test("failed final checkpoint offers stay; fixing storage permits a verified qui
     backup = recoveryRoot + "-fault-fixture";
   fs.renameSync(recoveryRoot, backup);
   fs.writeFileSync(recoveryRoot, "blocked");
-  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("47");
+  await modal.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }).fill("47");
   await app.evaluate(({ BrowserWindow }) =>
     BrowserWindow.getAllWindows()[0].close(),
   );
@@ -431,7 +431,7 @@ test("failed final checkpoint offers stay; fixing storage permits a verified qui
     .getByRole("tab", { name: "Анализ запасов и продаж", exact: true })
     .click();
   await expect(
-    restored.getByLabel("Дней в периоде продаж", { exact: true }),
+    restored.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }),
   ).toHaveValue("47");
 });
 test("background hide/show keeps the workspace and backgroundQuit flushes before a new process", async () => {
@@ -459,7 +459,7 @@ test("background hide/show keeps the workspace and backgroundQuit flushes before
   await modal
     .getByRole("tab", { name: "Анализ запасов и продаж", exact: true })
     .click();
-  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("31");
+  await modal.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }).fill("31");
   const closed = app.waitForEvent("close");
   await page.evaluate(() => window.storeflow.call("backgroundQuit", {}));
   await closed;
@@ -474,7 +474,7 @@ test("background hide/show keeps the workspace and backgroundQuit flushes before
     .getByRole("tab", { name: "Анализ запасов и продаж", exact: true })
     .click();
   await expect(
-    next.getByLabel("Дней в периоде продаж", { exact: true }),
+    next.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }),
   ).toHaveValue("31");
 });
 test("recovery stays private across anonymous protection, lock, users and a role without data", async () => {
@@ -640,11 +640,11 @@ test("a crash before the next checkpoint restores the acknowledged draft, withou
     .getByRole("tab", { name: "Анализ запасов и продаж", exact: true })
     .click();
   await opened.modal
-    .getByLabel("Дней в периоде продаж", { exact: true })
+    .getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true })
     .fill("10");
   await saved(opened.modal);
   await opened.modal
-    .getByLabel("Дней в периоде продаж", { exact: true })
+    .getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true })
     .fill("99");
   kill();
   await start();
@@ -658,7 +658,7 @@ test("a crash before the next checkpoint restores the acknowledged draft, withou
     .getByRole("tab", { name: "Анализ запасов и продаж", exact: true })
     .click();
   await expect(
-    next.getByLabel("Дней в периоде продаж", { exact: true }),
+    next.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }),
   ).toHaveValue("10");
 });
 test("confirmed deletion affects the selected work and disables its automatic recreation", async () => {
@@ -845,7 +845,7 @@ test("restoring the current logical work with autosave off retains its confirmed
   await modal
     .getByRole("tab", { name: "Анализ запасов и продаж", exact: true })
     .click();
-  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("10");
+  await modal.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }).fill("10");
   await saved(modal);
   await modal
     .getByRole("checkbox", {
@@ -853,7 +853,7 @@ test("restoring the current logical work with autosave off retains its confirmed
       exact: true,
     })
     .uncheck();
-  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("77");
+  await modal.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }).fill("77");
   const before = generations();
   await (
     await list(modal)
@@ -865,7 +865,7 @@ test("restoring the current logical work with autosave off retains its confirmed
     .getByRole("button", { name: "Продолжить без сохранения", exact: true })
     .click();
   await expect(
-    modal.getByLabel("Дней в периоде продаж", { exact: true }),
+    modal.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }),
   ).toHaveValue("10");
   expect(generations()).toEqual(before);
   await expect(
@@ -886,6 +886,6 @@ test("restoring the current logical work with autosave off retains its confirmed
     .getByRole("tab", { name: "Анализ запасов и продаж", exact: true })
     .click();
   await expect(
-    next.getByLabel("Дней в периоде продаж", { exact: true }),
+    next.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }),
   ).toHaveValue("10");
 });

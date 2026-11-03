@@ -27,7 +27,9 @@ export const formulas = {
     fxExport: "Вставить в копию и сохранить XLSX",
     fxSaved: "XLSX сохранён. Откройте его в Excel для пересчёта.",
     fxExportHint:
-      "Для XLSX создаётся копия исходной книги с новой формулой, оформлением и прежними формулами. Несохранённые правки редактора в неё не включаются. Для других форматов сохраняется таблица данных. Выбранная обычная ячейка заменяется в копии; существующие формулы защищены. Без книги создаётся Sheet1.",
+      "Для неизменённого XLSX сохраняется копия исходной книги с оформлением и прежними формулами. После правок редактора и для других форматов сохраняются текущие значения рабочей таблицы с новой формулой. Исходник не меняется. Без книги создаётся Sheet1.",
+    fxWorkingExport: "В книге есть правки. В копию войдут текущие данные и имена листов. Исходное оформление и прежние формулы заменяются значениями; заголовки будут в строке 1. Проверьте адрес новой формулы.",
+    fxExportWorking: "Сохранить рабочие данные с формулой в XLSX",
     fxExample:
       "Рабочий пример для всех версий: =IFERROR(ROUNDUP(MAX(0,10-3),0),0). Ожидаемый результат в Excel: 7.",
     fxCompatibility: "Проверить совместимость книги",
@@ -66,7 +68,9 @@ export const formulas = {
     fxExport: "Вставити в копію та зберегти XLSX",
     fxSaved: "XLSX збережено. Відкрийте його в Excel для перерахунку.",
     fxExportHint:
-      "Для XLSX створюється копія початкової книги з новою формулою, оформленням та попередніми формулами. Незбережені правки редактора не додаються. Для інших форматів зберігається таблиця даних. Вибрана звичайна комірка замінюється в копії; наявні формули захищені. Без книги створюється Sheet1.",
+      "Для незміненого XLSX зберігається копія початкової книги з оформленням і попередніми формулами. Після правок редактора та для інших форматів зберігаються поточні значення робочої таблиці з новою формулою. Початковий файл не змінюється. Без книги створюється Sheet1.",
+    fxWorkingExport: "Книга містить правки. До копії увійдуть поточні дані й назви аркушів. Початкове оформлення та попередні формули замінюються значеннями; заголовки будуть у рядку 1. Перевірте адресу нової формули.",
+    fxExportWorking: "Зберегти робочі дані з формулою в XLSX",
     fxExample:
       "Робочий приклад для всіх випусків: =IFERROR(ROUNDUP(MAX(0,10-3),0),0). Очікуваний результат в Excel: 7.",
     fxCompatibility: "Перевірити сумісність книги",
@@ -105,7 +109,9 @@ export const formulas = {
     fxExport: "Insert into a copy and save XLSX",
     fxSaved: "XLSX saved. Open it in Excel to recalculate.",
     fxExportHint:
-      "For XLSX, creates a copy of the source workbook retaining formatting and existing formulas. Unsaved editor changes are not included. Other formats export a data table. The selected ordinary cell is replaced in the copy; existing formulas are protected. Without a workbook, Sheet1 is created.",
+      "An unedited XLSX is copied with its formatting and existing formulas. After editor changes, and for other formats, exports current working table values with the new formula. The source stays unchanged. Without a workbook, Sheet1 is created.",
+    fxWorkingExport: "This workbook has edits. The copy includes current data and sheet names. Original formatting and earlier formulas are replaced by values; headers start in row 1. Check the new formula address.",
+    fxExportWorking: "Save working data with formula as XLSX",
     fxExample:
       "Working example for every edition: =IFERROR(ROUNDUP(MAX(0,10-3),0),0). Expected Excel result: 7.",
     fxCompatibility: "Check workbook compatibility",

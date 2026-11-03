@@ -230,7 +230,7 @@ async function readTableFileRaw(
     const data = await fsp.readFile(file);
     if (data.length < 4 || data[0] !== 0x50 || data[1] !== 0x4b)
       throw new Error("Повреждённый ODS");
-    const tables = await readOdsTables(data);
+    const tables = await readOdsTables(data, { cancelled: options.cancelled });
     return {
       format,
       sheets: tables.map((t) => buildSheet(t.name, t.matrix, warnings)),

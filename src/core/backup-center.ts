@@ -210,7 +210,7 @@ export class BackupCenter {
     return new Promise((resolve, reject) => {
       yauzl.fromBuffer(bytes, { lazyEntries: true, validateEntrySizes: true, strictFileNames: true }, (error, zip) => {
         if (error || !zip) { reject(new Error("Резервная копия повреждена: неверный ZIP")); return; }
-        let size = 0, count = 0, settled = false;
+        let size = 0, actualTotal = 0, count = 0, settled = false;
         const names = new Set<string>();
         const fail = (message: string) => { if (settled) return; settled = true; zip.close(); reject(new Error(message)); };
         zip.on("error", () => fail("Резервная копия повреждена: ошибка ZIP"));
@@ -221,7 +221,24 @@ export class BackupCenter {
           const name = entry.fileName;
           if (names.has(name) || !/^(?:manifest\.json|data\.sqlite|preferences\.json|templates\.json|files\/\d{3}\.bin|files\/)$/.test(name)) return fail("Резервная копия содержит неожиданный или повторный путь");
           if ((entry.generalPurposeBitFlag & 1) || ((entry.externalFileAttributes >>> 16) & 0xf000) === 0xa000) return fail("Зашифрованные файлы и ссылки в резервной копии запрещены");
-          names.add(name); zip.readEntry();
+          names.add(name);
+          const limit = name === "manifest.json" ? MiB : name.startsWith("files/") ? MAX_FILE : MAX_EXPANDED;
+          if (entry.uncompressedSize > limit) return fail("Резервная копия превышает предел распаковки отдельного файла");
+          if (name.endsWith("/")) { zip.readEntry(); return; }
+          // Check actual inflation before JSZip allocates whole entries for CRC/manifest
+          // validation. ZIP directory sizes alone are controlled by the input file.
+          zip.openReadStream(entry, (error, stream) => {
+            if (error || !stream) return fail("Резервная копия повреждена: чтение ZIP");
+            let actual = 0;
+            stream.on("data", (chunk: Buffer) => {
+              actual += chunk.length; actualTotal += chunk.length;
+              if (actual > limit || actualTotal > MAX_EXPANDED) {
+                stream.destroy(); fail("Резервная копия превышает предел распаковки");
+              }
+            });
+            stream.on("error", () => fail("Резервная копия повреждена: размер распакованного файла"));
+            stream.on("end", () => { if (!settled) zip.readEntry(); });
+          });
         });
         zip.on("end", () => { if (!settled) { settled = true; resolve(); } });
         zip.readEntry();

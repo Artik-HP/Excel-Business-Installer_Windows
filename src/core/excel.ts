@@ -22,9 +22,11 @@ import { compareSheets } from "./table/compare.js";
 import {
   readTableFile,
   writeTableFile,
+  detectFormat,
   type ReadOptions,
   type WriteOptions,
 } from "./table/formats.js";
+import { LIMITS } from "./table/sheet.js";
 
 // Словарь заголовков вынесен в table/aliases; экспорт сохранён для совместимости.
 export { autoMapping } from "./table/aliases.js";
@@ -38,6 +40,9 @@ type Planned = {
 };
 type OpenFile = {
   hash: string;
+  /** Identity of the source bytes; hash changes when the working table is edited. */
+  sourceHash: string;
+  sourceWorkingHash: string;
   fileName: string;
   source: string;
   sheets: ExcelSheet[];
@@ -47,10 +52,17 @@ type OpenFile = {
   warnings?: string[];
 };
 /** SHA-256 содержимого файла потоком (совпадает с прежним хешем XLSX — идентичность импортов сохраняется). */
-async function hashFile(file: string): Promise<string> {
+async function hashFile(file: string, cancelled: () => boolean = () => false): Promise<string> {
+  if ((await fs.stat(file)).size > LIMITS.maxTextBytes)
+    throw new Error("Файл изменился или превышает безопасный размер 200 МБ. Откройте его повторно.");
   const hash = createHash("sha256");
-  for await (const chunk of createReadStream(file))
+  let bytes = 0;
+  for await (const chunk of createReadStream(file)) {
+    if (cancelled()) throw new Error("Операция отменена");
+    bytes += (chunk as Buffer).length;
+    if (bytes > LIMITS.maxTextBytes) throw new Error("Файл изменился или превышает безопасный размер 200 МБ");
     hash.update(chunk as Buffer);
+  }
   return hash.digest("hex");
 }
 export class ExcelEngine {
@@ -71,6 +83,12 @@ export class ExcelEngine {
   ): Promise<Preview> {
     this.cancelled = false;
     this.progress("read", 0, 1);
+    detectFormat(file);
+    const source = await fs.realpath(file);
+    const before = await fs.stat(source);
+    if (!before.isFile()) throw new Error("Выберите обычный файл таблицы");
+    if (before.size > LIMITS.maxTextBytes) throw new Error("Максимальный размер файла — 200 МБ");
+    const hash = await hashFile(source, () => this.cancelled);
     const result = await readTableFile(file, {
       ...options,
       cancelled: () => this.cancelled,
@@ -79,15 +97,26 @@ export class ExcelEngine {
     if (this.cancelled) throw new Error("Операция отменена");
     if (!result.sheets.some((s) => s.rows.length))
       throw new Error("В книге нет строк данных");
+    const afterHash = await hashFile(source, () => this.cancelled);
+    const after = await fs.stat(source);
+    if (hash !== afterHash || before.size !== after.size ||
+        before.mtimeMs !== after.mtimeMs || before.ctimeMs !== after.ctimeMs ||
+        source !== await fs.realpath(file))
+      throw new Error("Исходный файл изменился во время чтения. Откройте его повторно.");
+    if (this.cancelled) throw new Error("Операция отменена");
+    const sourceWorkingHash = fingerprint(result.sheets);
     const token = randomUUID();
+    // Commit only after every fallible read: a failed open must retain existing work.
     if (this.files.size >= 3)
       this.files.delete(
         [...this.files.keys()].find((key) => key !== preserveToken)!,
       );
     this.files.set(token, {
-      hash: await hashFile(file),
+      hash,
+      sourceHash: hash,
+      sourceWorkingHash,
       fileName: path.basename(file),
-      source: await fs.realpath(file),
+      source,
       sheets: result.sheets,
       format: result.format,
       encoding: result.encoding,
@@ -370,6 +399,17 @@ export class ExcelEngine {
     if (!file || !sheet) throw new Error("Выберите файл и лист повторно");
     return { file, sheet };
   }
+  async assertSourceUnchanged(token: string) {
+    const file = this.files.get(token);
+    if (!file) throw new Error("Выберите файл повторно");
+    if (await hashFile(file.source) !== file.sourceHash)
+      throw new Error("Исходный файл изменился после открытия. Откройте его повторно или сохраните рабочие данные отдельной копией.");
+  }
+  updateWorkingIdentity(file: OpenFile) {
+    const working = fingerprint(file.sheets);
+    // Undo to original values restores import idempotency and styled source export.
+    file.hash = working === file.sourceWorkingHash ? file.sourceHash : working;
+  }
   preview(token: string): Preview {
     const file = this.files.get(token)!;
     return {
@@ -379,6 +419,7 @@ export class ExcelEngine {
       encoding: file.encoding,
       delimiter: file.delimiter,
       warnings: file.warnings,
+      modified: file.hash !== file.sourceHash,
       sheets: file.sheets.map((s) => ({
         ...s,
         count: s.rows.length,
@@ -391,7 +432,7 @@ export class ExcelEngine {
     if (!sheet.rows[p.row] || p.column >= sheet.headers.length)
       throw new Error("Ячейка вне таблицы");
     sheet.rows[p.row][p.column] = p.value;
-    file.hash = fingerprint(file.sheets);
+    this.updateWorkingIdentity(file);
     return this.preview(p.token);
   }
   append(p: z.infer<typeof actions.excelAppend>) {
@@ -412,7 +453,7 @@ export class ExcelEngine {
       sheet.headers.push(p.name);
       sheet.rows.forEach((r) => r.push(""));
     }
-    file.hash = fingerprint(file.sheets);
+    this.updateWorkingIdentity(file);
     return this.preview(p.token);
   }
   transform(p: z.infer<typeof actions.excelExport>) {

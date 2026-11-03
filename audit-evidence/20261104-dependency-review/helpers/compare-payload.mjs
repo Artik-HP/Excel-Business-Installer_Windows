@@ -1,0 +1,25 @@
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
+const { extractFile } = createRequire(import.meta.url)("@electron/asar");
+const stage = path.dirname(fileURLToPath(import.meta.url));
+const roots = ["artifacts-release/win-unpacked", "verification-c4/win-unpacked"].map(p => path.join(stage, p));
+const asars = roots.map(p => path.join(p, "resources/app.asar"));
+const sha = b => createHash("sha256").update(b).digest("hex");
+const compare = file => {
+  const bytes = fs.readFileSync(file);
+  for (const asar of asars) if (!bytes.equals(extractFile(asar, file))) throw Error("Packaged payload differs: " + file);
+};
+const compiled = fs.readdirSync("dist", { recursive: true }).filter(f => fs.statSync(path.join("dist", f)).isFile());
+compiled.forEach(f => compare(path.join("dist", f)));
+const documents = fs.readdirSync("docs").filter(f => /\.(md|txt|html)$/.test(f) && f !== "FINAL_REPORT.md");
+documents.forEach(f => compare(path.join("docs", f)));
+const readme = fs.readFileSync("README.md");
+for (const root of roots) if (!readme.equals(fs.readFileSync(path.join(root, "README.md")))) throw Error("External README differs");
+const original = fs.readFileSync("assets/activation-public-key.json");
+if (!original.equals(extractFile(asars[0], "assets/activation-public-key.json"))) throw Error("Production configuration differs");
+const receipt = { ok: true, compiledFiles: compiled.length, sourceDocuments: documents.length, readmeExternalFilesMatch: true, normalPublicConfigurationUnchanged: true, normalAsarSHA256: sha(fs.readFileSync(asars[0])), verificationAsarSHA256: sha(fs.readFileSync(asars[1])), privateKeyRead: false };
+fs.writeFileSync(path.join(stage, "PAYLOAD.json"), JSON.stringify(receipt, null, 2) + "\n");
+console.log(JSON.stringify(receipt));

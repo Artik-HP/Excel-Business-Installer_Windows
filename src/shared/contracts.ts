@@ -210,6 +210,8 @@ export type ExcelSheet = {
 export type Preview = {
   token: string;
   fileName: string;
+  /** Unsaved changes in the in-memory editor, including sheet operations. */
+  modified?: boolean;
   /** Формат источника: xlsx, csv, json … (для подсказок в интерфейсе). */
   format?: string;
   encoding?: string;

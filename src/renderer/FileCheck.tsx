@@ -10,20 +10,27 @@ export function FileCheckButton() {
   const [result, setResult] = useState<FileCheck | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState("");
   const [sheet, setSheet] = useState(""), [store, setStore] = useState(""), [policy, setPolicy] = useState("create");
   const [mapping, setMapping] = useState<Record<string, string>>({}), [encoding, setEncoding] = useState("auto"), [delimiter, setDelimiter] = useState("auto");
+  const [checkedParameters, setCheckedParameters] = useState("");
+  const parameters = (selectedSheet = sheet, selectedMapping = mapping) => JSON.stringify([operation, selectedSheet, store, policy, encoding, delimiter, Object.entries(selectedMapping).sort(([a], [b]) => a.localeCompare(b))]);
   const check = async (other = false) => {
-    setBusy(true); setError(""); setResult(null);
+    setBusy(true); setError("");
     try {
       const next = await window.storeflow.call<FileCheck | null>("filePreflight", { operation, token: other ? undefined : result?.token, sheet: other ? undefined : sheet || undefined, mapping: other || !Object.keys(mapping).length ? undefined : mapping, store: store || undefined, policy, encoding, delimiter });
-      if (next) { setResult(next); setSheet(next.sheets.some(s => s.name === sheet) ? sheet : next.sheets[0]?.name ?? ""); setMapping(next.mapping); }
-    } catch (e) { setError(errorText(e)); }
+      if (next) {
+        const selectedSheet = !other && next.sheets.some(s => s.name === sheet) ? sheet : next.sheets[0]?.name ?? "";
+        setResult(next); setSheet(selectedSheet); setMapping(next.mapping);
+        setCheckedParameters(parameters(selectedSheet, next.mapping));
+      }
+    } catch (e) { setError(errorText(e)); setCheckedParameters(""); }
     finally { setBusy(false); }
   };
   const current = result?.sheets.find(s => s.name === sheet);
-  const stale = result && result.operation !== operation;
+  const stale = result && checkedParameters !== parameters();
   return <>
     <button data-help-id="FileCheck.001" type="button" onClick={() => setOpen(true)}>Проверить файл</button>
     {open && <Modal title="Проверка файла для операции" close={() => setOpen(false)} closeDisabled={busy}>
       <p>Проверка читает файл локально. Она не изменяет файл и базу, не отправляет содержимое модели.</p>
+      <fieldset disabled={busy} className="formula-fields">
       <Field label="Операция проверки" help="fileCheck"><select data-help-id="FileCheck.002" value={operation} onChange={e => setOperation(e.target.value as FileOperation)}>{Object.entries(fileOperations).map(([id, text]) => <option key={id} value={id}>{text}</option>)}</select></Field>
       {!["attachment", "trade", "preserve"].includes(operation) && <div className="form-grid"><Field label="Кодировка текстового файла" help="csv"><select data-help-id="FileCheck.003" value={encoding} onChange={e => setEncoding(e.target.value)}>{["auto", "utf-8", "windows-1251", "utf-16le", "koi8-u"].map(x => <option key={x} value={x}>{x === "auto" ? "Определить автоматически" : x}</option>)}</select></Field>
         <Field label="Разделитель текстового файла" help="csv"><select data-help-id="FileCheck.004" value={delimiter} onChange={e => setDelimiter(e.target.value)}>{["auto", ";", ",", "\t", "|"].map(x => <option key={x} value={x}>{x === "auto" ? "Определить автоматически" : x === "\t" ? "Табуляция" : x}</option>)}</select></Field></div>}
@@ -35,9 +42,10 @@ export function FileCheckButton() {
       {["stock", "sales"].includes(operation) && <Field label="Магазин для импорта" help="sources"><select data-help-id="FileCheck.007" value={store} onChange={e => setStore(e.target.value)}><option value="">Выберите магазин</option>{data.stores.filter(s => s.active).map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>}
       {operation === "catalog" && <Field label="Политика каталога" help="column"><select data-help-id="FileCheck.008" value={policy} onChange={e => setPolicy(e.target.value)}><option value="create">Создание новых товаров</option><option value="update">Подтверждённое обновление существующих</option></select></Field>}
       <div className="row-actions"><HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="FileCheck.009" disabled={busy} onClick={() => void check()}>{result ? "Проверить выбранные параметры" : "Выбрать и проверить файл"}</HelpButton>{result && <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="FileCheck.010" disabled={busy} onClick={() => void check(true)}>Выбрать другой файл</HelpButton>}</div>
+      </fieldset>
       {error && <p role="alert">{error}</p>}
       {result && <section aria-label="Результат проверки файла" aria-live="polite">
-        <h3>{stale ? "Изменены параметры — повторите проверку" : result.status === "ready" ? "Проверенные требования выполнены" : result.status === "conditional" ? "Чтение прошло; требуется проверка полного плана" : "Для этой операции нужны исправления"}</h3>
+        <h3>{busy ? "Выполняется проверка файла" : stale ? "Изменены параметры — повторите проверку" : result.status === "ready" ? "Проверенные требования выполнены" : result.status === "conditional" ? "Чтение прошло; требуется проверка полного плана" : "Для этой операции нужны исправления"}</h3>
         <p className="footnote">Результат для операции: {fileOperations[result.operation]}. При изменении любых параметров повторите проверку.</p>
         <ul>{result.checks.map((c, i) => <li key={i}><strong>{c.ok ? "✓" : "Требует исправления:"} {c.text}</strong>{(c.sheet || c.row || c.cell) && <p>{c.sheet ? `Лист: ${c.sheet}. ` : ""}{c.row ? `Строка: ${c.row}. ` : ""}{c.cell ? `Ячейка: ${c.cell}.` : ""}</p>}<p>{c.next}</p><button data-help-id="FileCheck.011" onClick={() => guide?.topic(c.topic)}>Подробнее в справке</button></li>)}</ul>
         <p className="footnote">{result.scope}</p>

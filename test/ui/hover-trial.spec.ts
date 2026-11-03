@@ -13,6 +13,10 @@ async function launch() {
   env.STOREFLOW_TEST_DATA = profile;
   app = await _electron.launch({ executablePath: process.env.STOREFLOW_PACKAGED_EXE, args: process.env.STOREFLOW_PACKAGED_EXE ? ["--verify"] : ["."], env });
   page = await app.firstWindow(); await expect(page.getByRole("heading", { name: "Главная", exact: true })).toBeVisible();
+  // DOM visibility alone does not establish native input focus in headful Electron.
+  const window = await app.browserWindow(page); await window.evaluate(win => win.focus());
+  await expect.poll(() => page.evaluate(() => document.hasFocus())).toBe(true);
+  await page.mouse.move(1, 1);
 }
 function anchorFiles() { const root = process.env.STOREFLOW_PACKAGED_EXE ? path.join(process.env.STOREFLOW_VERIFICATION_ROOT!, createHash("sha256").update(profile).digest("hex")) : profile; return process.env.STOREFLOW_PACKAGED_EXE ? [path.join(root, "a.json"), path.join(root, "b.json")] : [path.join(root, "access-primary.json"), path.join(root, "access-mirror.json")]; }
 function nearExpiry(remainingMs: number) {
@@ -46,6 +50,28 @@ test("disabled action has a keyboard-focusable explanation and never executes", 
   await expect(page.locator(".help-tooltip")).toContainText("Почему недоступно");
   const before = await call("snapshot"); await page.keyboard.press("Enter"); expect(await call("snapshot")).toEqual(before);
   await page.keyboard.press("Escape"); await expect(page.locator(".help-tooltip")).toHaveCount(0);
+});
+
+test("pointer transitions inside a focused disabled control retain its pending keyboard explanation", async () => {
+  await nav("Товары");
+  const next = page.locator('[data-help-id="App.012"]').filter({ has: page.locator("button:disabled") });
+  await next.focus();
+  await expect(page.locator(".help-tooltip")).toHaveCount(0);
+  await next.evaluate(shell => {
+    shell.querySelector("button")!.dispatchEvent(new PointerEvent("pointerout", { bubbles: true, relatedTarget: shell }));
+  });
+  await expect(page.locator(".help-tooltip")).toBeVisible();
+  await expect(page.locator(".help-tooltip")).toContainText("Почему недоступно");
+});
+test("a blur from another control does not cancel the pending hovered explanation", async () => {
+  await nav("Товары");
+  await page.getByRole("button", { name: "Добавить товар", exact: true }).hover();
+  await expect(page.locator(".help-tooltip")).toHaveCount(0);
+  await page.locator("nav").getByRole("button", { name: "Главная", exact: true }).evaluate(button => {
+    button.dispatchEvent(new FocusEvent("focusout", { bubbles: true, relatedTarget: document.body }));
+  });
+  await expect(page.locator(".help-tooltip")).toBeVisible();
+  await expect(page.locator(".help-tooltip")).toContainText("уникальный артикул");
 });
 test("file preflight reads locally, explains different operation results and opens its article", async () => {
   const file = path.join(profile, "merged.xlsx"), b = new ExcelJS.Workbook(), sheet = b.addWorksheet("Товары");

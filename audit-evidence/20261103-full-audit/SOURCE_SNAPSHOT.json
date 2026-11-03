@@ -1,0 +1,17 @@
+﻿{
+    "status":  "PASS",
+    "directory":  "local-work/archives/20261103-c3-final",
+    "files":  681,
+    "archive":  {
+                    "file":  "SOURCE.zip",
+                    "bytes":  3395616,
+                    "sha256":  "cb7b46bc7ae77913c56c8406c63b6c7812e0066bdf3ee62f1489da20cfed0504"
+                },
+    "zipCrcValid":  true,
+    "allHashesMatch":  true,
+    "bundleValid":  true,
+    "restored":  true,
+    "currentSourceMatches":  true,
+    "headUnchanged":  true,
+    "containsLateF06Fix":  true
+}

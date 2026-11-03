@@ -126,8 +126,9 @@ export class Licensing {
           const payload = validateLicense(data.code, this.options.publicKey, issued, data.deviceId);
           const deadline = Math.min(payload.expiresAt ? Date.parse(payload.expiresAt) : Infinity, payload.leaseUntil ? Date.parse(payload.leaseUntil) : Infinity);
           if (raw >= data.lastSeen - 300000 && now >= deadline) {
-            data.lastSeen = Math.floor(Math.max(now, data.lastSeen)); this.flush();
-            if (!this.problem) return { ...base, status: "expired", writable: false, remainingMs: 0, owner: payload.owner, plan: payload.plan, licenseId: payload.id, endsAt: payload.expiresAt ?? payload.leaseUntil ?? null, message: "Срок лицензии или подписанного офлайн-периода завершён. Введите продлённый код. Просмотр и выгрузка данных доступны." };
+            data.lastSeen = Math.floor(Math.max(now, data.lastSeen));
+            if (now - this.lastFlush >= 30000) this.flush();
+            if (!this.problem) return { ...base, status: "expired", writable: false, remainingMs: 0, owner: payload.owner, plan: payload.plan, seats: payload.seats, features: payload.features, licenseId: payload.id, activatedAt: new Date(data.activatedAt ?? Date.parse(payload.issuedAt)).toISOString(), leaseUntil: payload.leaseUntil, maxVersion: payload.maxVersion, endsAt: payload.expiresAt ?? payload.leaseUntil ?? null, message: "Срок лицензии или подписанного офлайн-периода завершён. Введите продлённый код. Просмотр и выгрузка данных доступны." };
           }
         } catch { /* An invalid signature or damaged certificate remains a review condition. */ }
         this.problem = true;

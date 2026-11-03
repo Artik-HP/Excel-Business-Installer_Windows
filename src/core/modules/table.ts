@@ -4,7 +4,6 @@ import type { CleanReport } from "../../shared/clean.js";
 import type { ExcelSheet, Preview } from "../../shared/contracts.js";
 import { applyClean } from "../table/clean.js";
 import { runChecks } from "../table/validate.js";
-import { fingerprint } from "../ledger.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
@@ -54,7 +53,7 @@ function commit(
   entry: ReturnType<typeof entryOf>,
 ): Preview {
   // Идентичность содержимого изменилась: повторный импорт не будет принят за прежний.
-  entry.hash = fingerprint(entry.sheets);
+  svc.excel.updateWorkingIdentity(entry);
   return svc.excel.preview(token);
 }
 export type CleanResponse = {

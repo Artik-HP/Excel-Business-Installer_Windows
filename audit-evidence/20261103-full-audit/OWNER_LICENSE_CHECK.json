@@ -1,0 +1,10 @@
+{
+  "format": "SF1",
+  "signatureValid": true,
+  "productMatches": true,
+  "unexpired": true,
+  "deviceBound": false,
+  "versionAllowed": true,
+  "privateKeyRead": false,
+  "codePrinted": false
+}

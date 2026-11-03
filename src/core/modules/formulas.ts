@@ -42,8 +42,10 @@ export const formulaHandlers: Handlers = {
       throw new Error("Выберите файл повторно / Reopen the file");
     if (entry && !entry.sheets.some((s) => s.name === input.sheet))
       throw new Error("Выберите лист / Select a worksheet");
-    if (entry?.format === "xlsx") {
+    if (entry?.format === "xlsx" && entry.hash === entry.sourceHash) {
+      await svc.excel.assertSourceUnchanged(input.token!);
       const source = await openTradeFiles([entry.source]);
+      await svc.excel.assertSourceUnchanged(input.token!);
       const table = source.tables.find((t) => t.sheet === input.sheet);
       if (!table)
         throw new Error(

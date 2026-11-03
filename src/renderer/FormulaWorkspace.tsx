@@ -232,6 +232,7 @@ export function FormulaWorkspace({
           />
         </Field>
         <p className="footnote">{t("fxExportHint")}</p>
+        {preview?.modified && <p role="note">{t("fxWorkingExport")}</p>}
         <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!check?.compatible) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (!/^[A-Z]{1,3}[1-9]\d{0,5}$/.test(cell)) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="FormulaWorkspace.013"
           className="primary"
           disabled={
@@ -252,7 +253,7 @@ export function FormulaWorkspace({
             })
           }
         >
-          {t("fxExport")}
+          {t(preview?.modified ? "fxExportWorking" : "fxExport")}
         </HelpButton>
       </fieldset>
     </Modal>

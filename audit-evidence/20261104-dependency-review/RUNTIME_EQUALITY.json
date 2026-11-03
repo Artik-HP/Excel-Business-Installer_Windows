@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "comparedFiles": 6849,
+  "compiledFiles": 202,
+  "runtimeDependencyFiles": 6647,
+  "everyRuntimeFileIdentical": true,
+  "productionPublicConfigurationIdentical": true,
+  "archiveFilesCompared": 6905,
+  "changedPayloadFiles": [
+    "docs/RELEASE_NOTES.md",
+    "docs/TEST_REPORT.md",
+    "package.json"
+  ],
+  "c3AsarSHA256": "e5f5e4d7ec61a58cfbb5b382c3a0e290b85b384dc0452cf5bcd5aaac1497d4cf",
+  "c4AsarSHA256": "b555eca84facd60918a87d6255fa6a9a04f2f1096f869f43aacdfa4414977791"
+}

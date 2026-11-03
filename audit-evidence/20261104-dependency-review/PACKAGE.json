@@ -1,0 +1,55 @@
+{
+  "nodeCliInspectorDisabled": true,
+  "activation": {
+    "publicKeyConfigured": true,
+    "privateKeyShipped": false,
+    "verificationEdition": false
+  },
+  "ok": true,
+  "version": "5.5.1",
+  "checkedAt": "2026-11-03T22:16:43.350Z",
+  "compiledFilesMatch": 202,
+  "documentsMatch": 52,
+  "sourceDocumentsMatch": 51,
+  "postBuildNote": "COMMERCIAL_PLAN.md contains post-build acceptance results; its packaged snapshot is retained",
+  "readmeMatches": true,
+  "updaterMetadata": "CHECKED",
+  "files": [
+    {
+      "file": "StoreFlow-Setup-5.5.1.exe",
+      "absolutePath": "D:\\PROGECT_VS_CODE\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261104-dependency-review\\artifacts-release\\StoreFlow-Setup-5.5.1.exe",
+      "bytes": 122083950,
+      "sha256": "681F4C190BA715DCC7202653D13B9FBD6CE31830163D3F36DA4D01EA1018DB21"
+    },
+    {
+      "file": "StoreFlow-Portable-5.5.1.exe",
+      "absolutePath": "D:\\PROGECT_VS_CODE\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261104-dependency-review\\artifacts-release\\StoreFlow-Portable-5.5.1.exe",
+      "bytes": 121946309,
+      "sha256": "15F89277A760AC1C822D6D6852CFD935A6E86B21B19B7813C0C6502215482B49"
+    },
+    {
+      "file": "StoreFlow-Setup-5.5.1.exe.blockmap",
+      "absolutePath": "D:\\PROGECT_VS_CODE\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261104-dependency-review\\artifacts-release\\StoreFlow-Setup-5.5.1.exe.blockmap",
+      "bytes": 129013,
+      "sha256": "7F12E471AA38EE11749A80B6397DAC86B19397E0F3C7094CD7B535267D0541CD"
+    },
+    {
+      "file": "latest.yml",
+      "absolutePath": "D:\\PROGECT_VS_CODE\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261104-dependency-review\\artifacts-release\\latest.yml",
+      "bytes": 347,
+      "sha256": "0B55F5460A18F983B8C7A23CD3E2DFFC7BD564007EB2F9013E9C5B0CD956D5C1"
+    },
+    {
+      "file": "win-unpacked/resources/app.asar",
+      "absolutePath": "D:\\PROGECT_VS_CODE\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261104-dependency-review\\artifacts-release\\win-unpacked\\resources\\app.asar",
+      "bytes": 85159752,
+      "sha256": "B555ECA84FACD60918A87D6255FA6A9A04F2F1096F869F43AACDFA4414977791"
+    },
+    {
+      "file": "win-unpacked/StoreFlow Business Manager.exe",
+      "absolutePath": "D:\\PROGECT_VS_CODE\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261104-dependency-review\\artifacts-release\\win-unpacked\\StoreFlow Business Manager.exe",
+      "bytes": 246823936,
+      "sha256": "49B7DB4E705B985C9A43B01D4042A9FEC24661CF2DCC33AEA03959A5D3D05E34"
+    }
+  ]
+}

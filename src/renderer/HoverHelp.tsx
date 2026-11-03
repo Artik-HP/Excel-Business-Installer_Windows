@@ -53,7 +53,8 @@ export function HoverHelp() {
   useEffect(() => {
     if (!enabled) return;
     let timer: ReturnType<typeof setTimeout> | undefined, dismiss: ReturnType<typeof setTimeout> | undefined;
-    const clear = () => { clearTimeout(timer); clearTimeout(dismiss); };
+    let pending: Popup | null = null;
+    const clear = () => { clearTimeout(timer); clearTimeout(dismiss); pending = null; };
     const close = () => { clear(); setCurrent(null); active.current = null; };
     const resolve = (target: EventTarget | null) => {
       if (!(target instanceof Element) || target.closest(".help-tooltip")) return null;
@@ -76,7 +77,8 @@ export function HoverHelp() {
       clear();
       if (active.current?.anchor === next.anchor) return;
       if (active.current) close();
-      const open = () => { if (next.anchor.isConnected) { active.current = next; setCurrent(next); } };
+      pending = next;
+      const open = () => { if (pending !== next) return; pending = null; if (next.anchor.isConnected) { active.current = next; setCurrent(next); } };
       if (immediately) open(); else timer = setTimeout(open, HOVER_DELAY_MS);
     };
     const over = (e: PointerEvent) => {
@@ -85,9 +87,13 @@ export function HoverHelp() {
       suppressed.current = null; show(e.target);
     };
     const out = (e: PointerEvent) => {
+      const shown = pending ?? active.current;
+      if (!shown || !(e.target instanceof Node) || (!shown.anchor.contains(e.target) && !popup.current?.contains(e.target))) return;
       const to = e.relatedTarget;
-      if (to instanceof Node && (popup.current?.contains(to) || active.current?.anchor.contains(to))) { clear(); return; }
+      if (to instanceof Node && (popup.current?.contains(to) || shown.anchor.contains(to))) return;
+      if (document.activeElement && shown.anchor.contains(document.activeElement)) return;
       clearTimeout(timer); clearTimeout(dismiss);
+      pending = null;
       dismiss = setTimeout(close, HOVER_LEAVE_MS);
     };
     const focus = (e: FocusEvent) => {
@@ -95,8 +101,10 @@ export function HoverHelp() {
       show(e.target, e.target instanceof Element && Boolean(e.target.closest("[data-help-trigger]")));
     };
     const blur = (e: FocusEvent) => {
-      if (e.relatedTarget instanceof Node && (popup.current?.contains(e.relatedTarget) || active.current?.anchor.contains(e.relatedTarget))) return;
-      close();
+      const shown = pending ?? active.current;
+      if (!shown) return;
+      if (e.relatedTarget instanceof Node && (popup.current?.contains(e.relatedTarget) || shown.anchor.contains(e.relatedTarget))) return;
+      if (e.target instanceof Node && (shown.anchor.contains(e.target) || popup.current?.contains(e.target))) close();
     };
     const keys = (e: KeyboardEvent) => {
       if (e.key === "Escape" && active.current) {

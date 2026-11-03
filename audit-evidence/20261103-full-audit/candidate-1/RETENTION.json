@@ -1,0 +1,6 @@
+{
+  "reason": "First frozen package retained after deterministic tooltip regression was found",
+  "oldAsarSHA256": "064B42E4BF8CFF7D1EE4032F318AB8A639B8A17894E4F3ED59CEADCCB9A9B669",
+  "preserved": "artifacts-before-hover-fix",
+  "previous": "artifacts-release"
+}

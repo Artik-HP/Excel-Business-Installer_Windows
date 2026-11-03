@@ -14,3 +14,8 @@ load-results.json
 bench-results.json
 # Шаблон расширения Terminal Keeper запускает команды при открытии папки: в репозитории ему не место.
 .vscode/sessions.json
+# Environment secrets
+.env
+**/.env
+.env.local
+.env.production
