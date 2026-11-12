@@ -1,6 +1,7 @@
 import type { Handlers } from "./types.js";
 import { reportCatalog } from "../reportbuilder.js";
 import { storeCompare } from "../store-compare.js";
+import { reportLabels } from "../../shared/reportlabels.js";
 
 // Обработчики аналитики и конструктора отчётов (только чтение, кроме сохранения представлений).
 export const analysisHandlers: Handlers = {
@@ -21,6 +22,8 @@ export const analysisHandlers: Handlers = {
   reportExport: async (svc, input, ctx) => {
     if (!ctx.file) return null;
     const result = svc.reports.run(input.definition);
+    const language = svc.db.one<{ value: string }>("SELECT value FROM settings WHERE key='language'")?.value;
+    const labels = reportLabels[language === "uk" || language === "en" ? language : "ru"];
     const grouped = result.definition.groupBy.length > 0;
     // Без группировок отчёт — одна строка итогов: отдельную строку «Итого» не дублируем.
     const table = grouped ? [...result.rows, result.totals] : result.rows;
@@ -30,7 +33,7 @@ export const analysisHandlers: Handlers = {
         if (kind === "dim")
           return grouped && r === result.rows.length
             ? i === 0
-              ? "Итого"
+              ? result.truncated ? labels.rbTotalAll : labels.rbTotal
               : ""
             : (v ?? "");
         if (v === null) return "";
@@ -44,7 +47,7 @@ export const analysisHandlers: Handlers = {
     );
     await svc.excel.write(
       ctx.file,
-      result.columns.map((c) => c.label),
+      result.columns.map(c => (labels as Record<string, string>)[`${c.kind === "dim" ? "rbDim" : "rbM"}_${c.key}`] ?? c.label),
       rows,
     );
     return ctx.file;

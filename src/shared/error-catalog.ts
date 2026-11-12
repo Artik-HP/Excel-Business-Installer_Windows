@@ -4,6 +4,11 @@
 // Полноту проверяет test/error-i18n.test.ts: русское сообщение в new Error(...) без строки здесь — красный тест
 // (список недостающих печатает `node scripts/error-messages.cjs`).
 export const ERROR_CATALOG: readonly (readonly [ru: string, uk: string, en: string])[] = [
+  ["Повторно читает данные текущей аналитики с выбранными параметрами после ошибки. Не проводит документы, не повторяет записи в учёте и не меняет исходные файлы.", "Повторно читає дані поточної аналітики з вибраними параметрами після помилки. Не проводить документи, не повторює записи в обліку та не змінює вихідні файли.", "Reads the current analytics again with the selected parameters after an error. It does not post documents, repeat accounting writes or change source files."],
+  ["Доля A должна быть меньше доли A+B", "Частка A має бути меншою за частку A+B", "The A share must be less than the A+B share"],
+  ["Порог X не может превышать порог Y", "Поріг X не може перевищувати поріг Y", "The X threshold cannot exceed the Y threshold"],
+  ["Начало периода не может быть позже окончания", "Початок періоду не може бути пізніше завершення", "The period start cannot be later than its end"],
+  ["Укажите существующую календарную дату", "Укажіть наявну календарну дату", "Enter a valid calendar date"],
   ["Резервная копия превышает предел распаковки отдельного файла", "Резервна копія перевищує межу розпакування окремого файлу", "The backup exceeds the expanded size limit for one file"],
   ["Резервная копия повреждена: чтение ZIP", "Резервну копію пошкоджено: читання ZIP", "The backup is damaged: ZIP read failure"],
   ["Резервная копия повреждена: размер распакованного файла", "Резервну копію пошкоджено: розмір розпакованого файлу", "The backup is damaged: expanded file size mismatch"],

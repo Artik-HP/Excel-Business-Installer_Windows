@@ -6,6 +6,9 @@ import {
 } from "../../shared/reportlabels";
 const ru = {
   anTabOverview: "Обзор",
+  anRetry: "Повторить загрузку",
+  anInvalidParameters: "Проверьте числовые параметры и указанные возле полей пределы.",
+  anInvalidAbc: "Граница A должна быть меньше A+B, порог X — не выше Y. Введите целые значения в указанных пределах.",
   anTabAbc: "ABC / XYZ",
   anTabStock: "Склад и оборачиваемость",
   anTabFinance: "Финансы",
@@ -122,7 +125,6 @@ const ru = {
   rbViewName: "Название представления",
   rbViews: "Сохранённые представления",
   rbLoad: "Открыть",
-  rbTotal: "Итого",
   rbTruncated: "Группировок слишком много: показана часть данных.",
   rbPickMeasure: "Выберите хотя бы один показатель",
   rbNoViews: "Сохранённых представлений нет",
@@ -131,6 +133,9 @@ const ru = {
 };
 const uk: Record<keyof typeof ru, string> = {
   anTabOverview: "Огляд",
+  anRetry: "Повторити завантаження",
+  anInvalidParameters: "Перевірте числові параметри та зазначені біля полів межі.",
+  anInvalidAbc: "Межа A має бути меншою за A+B, поріг X — не вищим за Y. Укажіть цілі значення в зазначених межах.",
   anTabAbc: "ABC / XYZ",
   anTabStock: "Склад і оборотність",
   anTabFinance: "Фінанси",
@@ -244,7 +249,6 @@ const uk: Record<keyof typeof ru, string> = {
   rbViewName: "Назва подання",
   rbViews: "Збережені подання",
   rbLoad: "Відкрити",
-  rbTotal: "Разом",
   rbTruncated: "Групувань забагато: показано частину даних.",
   rbPickMeasure: "Оберіть щонайменше один показник",
   rbNoViews: "Збережених подань немає",
@@ -253,6 +257,9 @@ const uk: Record<keyof typeof ru, string> = {
 };
 const en: Record<keyof typeof ru, string> = {
   anTabOverview: "Overview",
+  anRetry: "Retry loading",
+  anInvalidParameters: "Check the numeric parameters and the bounds stated next to each field.",
+  anInvalidAbc: "The A threshold must be less than A+B, and X cannot exceed Y. Enter whole numbers within the stated bounds.",
   anTabAbc: "ABC / XYZ",
   anTabStock: "Stock and turnover",
   anTabFinance: "Finance",
@@ -364,7 +371,6 @@ const en: Record<keyof typeof ru, string> = {
   rbViewName: "View name",
   rbViews: "Saved views",
   rbLoad: "Open",
-  rbTotal: "Total",
   rbTruncated: "Too many groups: only part of the data is shown.",
   rbPickMeasure: "Choose at least one measure",
   rbNoViews: "No saved views",

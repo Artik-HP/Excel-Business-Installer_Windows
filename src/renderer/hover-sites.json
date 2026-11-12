@@ -5253,5 +5253,15 @@
     "owner": "License",
     "label": "Закрывает приветствие о 72 часах доступа. Отсчёт срока продолжается; п",
     "handler": ""
+  },
+  "QueryStatus.001": {
+    "file": "QueryStatus.tsx",
+    "tag": "button",
+    "disabled": "busy",
+    "topic": "report",
+    "text": "Повторно читает данные текущей аналитики с выбранными параметрами после ошибки. Не проводит документы, не повторяет записи в учёте и не меняет исходные файлы.",
+    "owner": "QueryStatus",
+    "label": "anRetry",
+    "handler": "query.retry"
   }
 }

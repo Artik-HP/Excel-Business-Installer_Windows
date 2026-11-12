@@ -23,7 +23,7 @@
 Прежние семь файлов сохранены побайтно. Они описывают последовательные завершённые этапы; их заголовки «следующий этап» и старые числа тестов не делают их новым поручением. Не запускайте семь документов подряд и не применяйте уже применённые патчи.
 
 | Исходный промпт | Роль сейчас | Подтверждение прежнего этапа |
-|---|---|---|
+| --- | --- | --- |
 | [StoreFlow_PASS5_PROMPT.md](StoreFlow_PASS5_PROMPT.md) | История прохода 5, проверок сохранности и установочной изоляции | [pass5](../../audit-evidence/20261021-pass5-audit/) |
 | [STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md](STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md) | Спецификация incoming и закупки по магазинам; функции уже в проекте | [procurement](../../audit-evidence/20261022-storeflow-procurement/HANDOFF.md) |
 | [STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md](STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md) | Спецификация ручного .sftsession; это уже реализованный этап | [sessions](../../audit-evidence/20261022-storeflow-sessions/HANDOFF.md) |

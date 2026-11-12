@@ -754,6 +754,7 @@ export function builderReport(
     return c.kind === "dim" ? left(text) : right(text);
   });
   const cutRows = result.rows.length > maxRows;
+  const incomplete = cutRows || result.truncated;
   const rows = result.rows
     .slice(0, maxRows)
     .map((r) => r.map((v, i) => cell(result.columns[i], v)));
@@ -761,7 +762,7 @@ export function builderReport(
   const totals: DocCell[] | undefined = grouped
     ? result.totals.map((v, i) =>
         i === 0
-          ? t(ctx, "total")
+          ? incomplete ? labels.rbTotalAll : t(ctx, "total")
           : result.columns[i].kind === "dim"
             ? ""
             : cell(result.columns[i], v),
@@ -793,7 +794,7 @@ export function builderReport(
     meta.push({ label: t(ctx, "filterCategory"), value: f.category });
   return base(ctx, "builder", {
     title: t(ctx, "kind_report"),
-    notes: cutRows ? rowsCutNote(ctx) : "",
+    notes: incomplete ? `${labels.rbRowsSummary.replace("{shown}", String(rows.length)).replace("{total}", String(result.totalRows))} ${labels.rbTotalsHint}` : "",
     meta,
     blocks: [{ type: "table", table: table(columns, rows, totals) }],
     page: pageFor(columns.length),

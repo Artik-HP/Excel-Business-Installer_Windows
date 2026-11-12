@@ -1,9 +1,10 @@
 import { HelpButton } from "./HoverHelp";
 import { GuidedInput } from "./guidance";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   reportCharts,
   reportDatasets,
+  reportDefinition,
   type ReportCatalog,
   type ReportColumn,
   type ReportDataset,
@@ -55,6 +56,7 @@ const noFilters: Filters = {
 
 export function ReportBuilderPage() {
   const { t, act, busy, data, money, quantity } = useUI();
+  const owner = data.revision ?? data;
   const [catalog, setCatalog] = useState<ReportCatalog | null>(null);
   const [dataset, setDataset] = useState<ReportDataset>("sales");
   const [groupBy, setGroupBy] = useState<string[]>(["month"]);
@@ -64,7 +66,11 @@ export function ReportBuilderPage() {
   const [dir, setDir] = useState<"desc" | "asc">("desc");
   const [limit, setLimit] = useState("500");
   const [chart, setChart] = useState<(typeof reportCharts)[number]>("table");
-  const [result, setResult] = useState<ReportResult | null>(null);
+  const [preview, setPreview] = useState<{ value: ReportResult; key: string; owner: typeof owner } | null>(null);
+  const [running, setRunning] = useState(false);
+  const [attempted, setAttempted] = useState(false);
+  const request = useRef(0);
+  useEffect(() => () => { request.current++; }, []);
   const [views, setViews] = useState<ReportView[]>([]);
   const [viewName, setViewName] = useState("");
   const [error, setError] = useState("");
@@ -103,21 +109,33 @@ export function ReportBuilderPage() {
       groupBy,
       measures,
       filters: clean,
-      sort: sortBy
+      sort: sortBy && [...groupBy, ...measures].includes(sortBy)
         ? { by: sortBy, dir }
         : chart === "line" && groupBy[0]
           ? { by: groupBy[0], dir: "asc" }
           : undefined,
-      limit: Math.min(Math.max(Number(limit) || 500, 1), 5000),
+      limit: Number(limit),
       chart,
     };
   };
+  const currentDefinition = definition();
+  const validDefinition = reportDefinition.safeParse(currentDefinition).success && (!filters.from || !filters.to || filters.from <= filters.to);
+  const key = JSON.stringify(currentDefinition);
+  const latest = useRef({ key, owner });
+  latest.current = { key, owner };
+  const result = preview?.key === key && preview.owner === owner ? preview.value : null;
   const run = () => {
     setError("");
     if (!measures.length) return setError(t("rbPickMeasure"));
-    void act<ReportResult>("reportRun", { definition: definition() })
-      .then(setResult)
-      .catch(fail);
+    if (!validDefinition) return setError(t("rbInvalidDefinition"));
+    const ticket = ++request.current;
+    setAttempted(true); setRunning(true); setPreview(null);
+    void act<ReportResult>("reportRun", { definition: currentDefinition })
+      .then(value => {
+        if (request.current === ticket && latest.current.key === key && latest.current.owner === owner) setPreview({ value, key, owner });
+      })
+      .catch(error => { if (request.current === ticket && latest.current.key === key && latest.current.owner === owner) fail(error); })
+      .finally(() => { if (request.current === ticket) setRunning(false); });
   };
   /** Значение ячейки с учётом вида столбца и словаря интерфейса. */
   const cell = (c: ReportColumn, v: string | number | null): string => {
@@ -313,7 +331,7 @@ export function ReportBuilderPage() {
       </div>
       <div className="form-grid three">
         <Field label={t("rbSort")}>
-          <select data-help-id="ReportBuilderUI.012" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+          <select data-help-id="ReportBuilderUI.012" value={[...groupBy, ...measures].includes(sortBy) ? sortBy : ""} onChange={(e) => setSortBy(e.target.value)}>
             <option value="">—</option>
             {[...groupBy, ...measures].map((k) => (
               <option key={k} value={k}>
@@ -345,16 +363,16 @@ export function ReportBuilderPage() {
         <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="ReportBuilderUI.015" className="primary" disabled={busy} onClick={run}>
           {t("rbRun")}
         </HelpButton>
-        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!measures.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="ReportBuilderUI.016"
-          disabled={busy || !measures.length}
+        <HelpButton data-help-disabled-reason={busy ? "Дождитесь завершения текущей операции." : !validDefinition ? t("rbInvalidDefinition") : ""} data-help-id="ReportBuilderUI.016"
+          disabled={busy || !validDefinition}
           onClick={() =>
             void act("reportExport", { definition: definition() }).catch(fail)
           }
         >
           {t("rbExport")}
         </HelpButton>
-        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!measures.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="ReportBuilderUI.017"
-          disabled={busy || !measures.length}
+        <HelpButton data-help-disabled-reason={busy ? "Дождитесь завершения текущей операции." : !validDefinition ? t("rbInvalidDefinition") : ""} data-help-id="ReportBuilderUI.017"
+          disabled={busy || !validDefinition}
           onClick={() =>
             void act("docPdf", {
               source: { kind: "builder", definition: definition() },
@@ -377,7 +395,7 @@ export function ReportBuilderPage() {
           onChange={(e) => setViewName(e.target.value)}
         />
         <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!viewName.trim()) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : (!measures.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="ReportBuilderUI.019"
-          disabled={busy || !viewName.trim() || !measures.length}
+          disabled={busy || !viewName.trim() || !validDefinition}
           onClick={() =>
             void act<ReportView[]>("reportViewSave", {
               name: viewName.trim(),
@@ -407,7 +425,7 @@ export function ReportBuilderPage() {
                   setLimit(String(d.limit));
                   setChart(d.chart);
                   setViewName(v.name);
-                  setResult(null);
+                  setPreview(null);
                 }}
               >
                 {t("rbLoad")}: {v.name}
@@ -426,9 +444,14 @@ export function ReportBuilderPage() {
           ))}
         </div>
       )}
+      {running && <p role="status">{t("loading")}</p>}
+      {attempted && !running && !result && !error && <p role="status" className="notice">{t("rbStale")}</p>}
       {result && (
         <section aria-label={t("anTabBuilder")}>
-          {result.truncated && <p className="notice">{t("rbTruncated")}</p>}
+          <p role="status" className={result.truncated ? "notice" : "footnote"}>
+            {t("rbRowsSummary").replace("{shown}", String(result.rows.length)).replace("{total}", String(result.totalRows))}
+            {result.truncated && <> {t("rbTotalsHint")}</>}
+          </p>
           {result.definition.chart !== "table" &&
             result.definition.groupBy.length > 0 && (
               <>
@@ -467,7 +490,7 @@ export function ReportBuilderPage() {
                 ? [
                     result.totals.map((v, i) =>
                       i === 0 ? (
-                        <strong key="t">{t("rbTotal")}</strong>
+                        <strong key="t">{t(result.truncated ? "rbTotalAll" : "rbTotal")}</strong>
                       ) : result.columns[i].kind === "dim" ? (
                         ""
                       ) : (

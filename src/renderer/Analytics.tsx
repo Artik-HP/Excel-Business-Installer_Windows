@@ -1,5 +1,5 @@
 import { GuidedInput } from "./guidance";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type {
   AbcXyzResult,
   DeadStockResult,
@@ -12,8 +12,12 @@ import { BarChart, Heatmap, ParetoChart, PieChart, type Point } from "./Charts";
 import { Dashboard } from "./Dashboard";
 import { ReportBuilderPage } from "./ReportBuilderUI";
 import type { Key } from "./i18n";
-import { Field, Table, useUI } from "./ui";
-import { useQuery } from "./useQuery";
+import { Field, MoreRows, Table, useUI } from "./ui";
+import { useQueryState } from "./useQuery";
+import { QueryStatus } from "./QueryStatus";
+
+const ANALYSIS_PAGE = 100;
+const ANALYSIS_MAX = 5000;
 
 // Раздел «Аналитика»: обзор, ABC/XYZ, склад и оборачиваемость, финансы, конструктор отчётов.
 type Tab = "overview" | "abc" | "stock" | "finance" | "builder";
@@ -59,8 +63,10 @@ export function AnalyticsPage() {
 
 function HeatmapPanel() {
   const { t } = useUI();
-  const r = useQuery<HeatmapResult>("heatmap", {}, []);
-  if (!r || !r.max) return null;
+  const query = useQueryState<HeatmapResult>("heatmap", {});
+  const r = query.data;
+  if (!r) return <QueryStatus query={query} />;
+  if (!r.max) return null;
   // Неделя начинается с понедельника.
   const order = [1, 2, 3, 4, 5, 6, 0];
   return (
@@ -84,27 +90,31 @@ const share = (bp: number) =>
   `${(bp / 100).toLocaleString(document.documentElement.lang || undefined, { maximumFractionDigits: 1 })}%`;
 
 function AbcTab() {
-  const { t, money, quantity } = useUI();
+  const { t, money, quantity, period } = useUI();
   const [metric, setMetric] = useState<"revenue" | "profit" | "qty">("revenue");
   const [aShare, setA] = useState("80");
   const [bShare, setB] = useState("95");
   const [bucket, setBucket] = useState<"month" | "week">("month");
   const [xCv, setX] = useState("10");
   const [yCv, setY] = useState("25");
-  const a = Math.min(Math.max(Number(aShare) || 80, 1), 99);
-  const b = Math.min(Math.max(Number(bShare) || 95, a + 1), 100);
-  const r = useQuery<AbcXyzResult>(
+  const [limit, setLimit] = useState(300);
+  const a = Number(aShare), b = Number(bShare), x = Number(xCv), y = Number(yCv);
+  const valid = [a, b, x, y].every(Number.isInteger) && a >= 1 && a <= 99 && b > a && b <= 100 && x >= 1 && x <= 500 && y >= x && y <= 1000;
+  useEffect(() => setLimit(300), [metric, a, b, bucket, x, y, period.store, period.from, period.to]);
+  const query = useQueryState<AbcXyzResult>(
     "abcXyz",
     {
       metric,
       aShare: a,
       bShare: b,
       bucket,
-      xCv: Math.max(Number(xCv) || 10, 1),
-      yCv: Math.max(Number(yCv) || 25, 1),
+      xCv: x,
+      yCv: y,
+      limit,
     },
-    [metric, a, b, bucket, xCv, yCv],
+    [], valid,
   );
+  const r = query.data;
   const fmt = (v: number) => (metric === "qty" ? quantity(v) : money(v));
   return (
     <>
@@ -170,6 +180,8 @@ function AbcTab() {
           </Field>
         </div>
       </section>
+      {!valid && <p role="alert" className="error-text">{t("anInvalidAbc")}</p>}
+      <QueryStatus query={query} />
       {r && !r.rows.length && <p>{t("anNoRows")}</p>}
       {r && !!r.rows.length && (
         <>
@@ -214,7 +226,7 @@ function AbcTab() {
                 t("anCumulative"),
                 t("anCv"),
               ]}
-              rows={r.rows.slice(0, 300).map((x) => [
+              rows={r.rows.map((x) => [
                 <span
                   key="c"
                   className={
@@ -234,6 +246,7 @@ function AbcTab() {
                 x.cvBp === null ? "—" : share(x.cvBp),
               ])}
             />
+            <MoreRows shown={r.rows.length} limit={limit} max={ANALYSIS_MAX} onMore={() => setLimit(value => Math.min(value + 300, ANALYSIS_MAX))} />
           </section>
         </>
       )}
@@ -242,25 +255,32 @@ function AbcTab() {
 }
 
 function StockTab() {
-  const { t, money, quantity } = useUI();
+  const { t, money, quantity, period } = useUI();
   const [days, setDays] = useState("90");
   const [threshold, setThreshold] = useState("15");
   const [basis, setBasis] = useState<"sales" | "catalog">("sales");
-  const turnover = useQuery<TurnoverResult>("turnover", { limit: 200 }, []);
-  const dead = useQuery<DeadStockResult>(
+  const [turnLimit, setTurnLimit] = useState(ANALYSIS_PAGE);
+  const [deadLimit, setDeadLimit] = useState(ANALYSIS_PAGE);
+  const [lowLimit, setLowLimit] = useState(ANALYSIS_PAGE);
+  useEffect(() => { setTurnLimit(ANALYSIS_PAGE); setDeadLimit(ANALYSIS_PAGE); setLowLimit(ANALYSIS_PAGE); }, [period.store, period.from, period.to]);
+  const daysValue = Number(days), thresholdValue = Number(threshold);
+  const validDays = Number.isInteger(daysValue) && daysValue >= 1 && daysValue <= 3650;
+  const validThreshold = threshold.trim() !== "" && Number.isFinite(thresholdValue) && thresholdValue >= 0 && thresholdValue <= 100;
+  const turnQuery = useQueryState<TurnoverResult>("turnover", { limit: turnLimit });
+  const deadQuery = useQueryState<DeadStockResult>(
     "deadStock",
-    { days: Math.max(Number(days) || 90, 1), limit: 300 },
-    [days],
+    { days: daysValue, limit: deadLimit }, [], validDays,
   );
-  const low = useQuery<LowMarginRow[]>(
+  const lowQuery = useQueryState<LowMarginRow[]>(
     "lowMargin",
     {
-      thresholdBp: Math.round((Number(threshold) || 0) * 100),
+      thresholdBp: Math.round(thresholdValue * 100),
       basis,
-      limit: 300,
+      limit: lowLimit,
     },
-    [threshold, basis],
+    [], validThreshold,
   );
+  const turnover = turnQuery.data, dead = deadQuery.data, low = lowQuery.data;
   const turns = (v: number | null) =>
     v === null ? "—" : quantity(Math.round(v * 1000));
   const buckets = (["30", "60", "90", "180", "more", "never"] as const).filter(
@@ -279,6 +299,7 @@ function StockTab() {
           )}
         </div>
         <p className="footnote">{t("anTurnoverHint")}</p>
+        <QueryStatus query={turnQuery} />
         {turnover && !turnover.rows.length && <p>{t("anNoRows")}</p>}
         {turnover && !!turnover.rows.length && (
           <Table
@@ -292,9 +313,7 @@ function StockTab() {
               t("anTurns"),
               t("anDaysStock"),
             ]}
-            rows={turnover.rows
-              .slice(0, 100)
-              .map((x) => [
+            rows={turnover.rows.map((x) => [
                 <code key="s">{x.sku}</code>,
                 x.name,
                 money(x.openingValue),
@@ -306,6 +325,7 @@ function StockTab() {
               ])}
           />
         )}
+        {turnover && <MoreRows shown={turnover.rows.length} limit={turnLimit} max={ANALYSIS_MAX} onMore={() => setTurnLimit(value => Math.min(value + ANALYSIS_PAGE, ANALYSIS_MAX))} />}
       </section>
       <section className="panel">
         <div className="panel-heading">
@@ -323,7 +343,7 @@ function StockTab() {
               min={1}
               max={3650}
               value={days}
-              onChange={(e) => setDays(e.target.value)}
+              onChange={(e) => { setDays(e.target.value); setDeadLimit(ANALYSIS_PAGE); }}
             />
           </Field>
         </div>
@@ -338,6 +358,8 @@ function StockTab() {
             }))}
           />
         )}
+        {!validDays && <p role="alert" className="error-text">{t("anInvalidParameters")}</p>}
+        <QueryStatus query={deadQuery} />
         {dead && !dead.rows.length && <p>{t("anNoRows")}</p>}
         {dead && !!dead.rows.length && (
           <Table
@@ -350,9 +372,7 @@ function StockTab() {
               t("anLastSale"),
               t("anDeadDays"),
             ]}
-            rows={dead.rows
-              .slice(0, 100)
-              .map((x) => [
+            rows={dead.rows.map((x) => [
                 <code key="s">{x.sku}</code>,
                 x.name,
                 x.category || "—",
@@ -365,6 +385,7 @@ function StockTab() {
               ])}
           />
         )}
+        {dead && <MoreRows shown={dead.rows.length} limit={deadLimit} max={ANALYSIS_MAX} onMore={() => setDeadLimit(value => Math.min(value + ANALYSIS_PAGE, ANALYSIS_MAX))} />}
       </section>
       <section className="panel">
         <h2>{t("anLowMargin")}</h2>
@@ -375,19 +396,21 @@ function StockTab() {
               min={0}
               max={100}
               value={threshold}
-              onChange={(e) => setThreshold(e.target.value)}
+              onChange={(e) => { setThreshold(e.target.value); setLowLimit(ANALYSIS_PAGE); }}
             />
           </Field>
           <Field label={t("anBasis")}>
             <select data-help-id="Analytics.010"
               value={basis}
-              onChange={(e) => setBasis(e.target.value as typeof basis)}
+              onChange={(e) => { setBasis(e.target.value as typeof basis); setLowLimit(ANALYSIS_PAGE); }}
             >
               <option value="sales">{t("anBasis_sales")}</option>
               <option value="catalog">{t("anBasis_catalog")}</option>
             </select>
           </Field>
         </div>
+        {!validThreshold && <p role="alert" className="error-text">{t("anInvalidParameters")}</p>}
+        <QueryStatus query={lowQuery} />
         {low && !low.length && <p>{t("anNoRows")}</p>}
         {low && !!low.length && (
           <Table
@@ -399,7 +422,7 @@ function StockTab() {
               t("cost"),
               t("anMargin"),
             ]}
-            rows={low.slice(0, 100).map((x) => [
+            rows={low.map((x) => [
               <code key="s">{x.sku}</code>,
               x.name,
               x.category || "—",
@@ -411,6 +434,7 @@ function StockTab() {
             ])}
           />
         )}
+        {low && <MoreRows shown={low.length} limit={lowLimit} max={ANALYSIS_MAX} onMore={() => setLowLimit(value => Math.min(value + ANALYSIS_PAGE, ANALYSIS_MAX))} />}
       </section>
     </>
   );
@@ -418,8 +442,9 @@ function StockTab() {
 
 function FinanceTab() {
   const { t, money, quantity } = useUI();
-  const f = useQuery<FinancialResult>("financial", {}, []);
-  if (!f) return null;
+  const query = useQueryState<FinancialResult>("financial", {});
+  const f = query.data;
+  if (!f) return <QueryStatus query={query} />;
   return (
     <>
       <div className="dashboard-grid equal">

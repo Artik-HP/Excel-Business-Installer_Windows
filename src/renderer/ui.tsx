@@ -179,7 +179,7 @@ export function MoreRows({
         {t("moreMayBe").replace("{n}", String(shown))}
       </span>
       {onMore && (
-        <HelpButton data-help-disabled-reason={(atMax) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="ui.002" disabled={atMax} onClick={onMore}>
+        <HelpButton data-help-disabled-reason={atMax ? t("moreMax").replace("{n}", String(max)) : ""} data-help-id="ui.002" disabled={atMax} onClick={onMore}>
           {t("stMore")}
         </HelpButton>
       )}

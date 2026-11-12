@@ -274,6 +274,7 @@ export class Service {
         "SELECT id,created,count FROM imports ORDER BY created DESC LIMIT 100",
       ),
       templates: this.db.all("SELECT * FROM templates"),
+      revision: this.db.revision,
     };
   }
   async execute(

@@ -2,7 +2,8 @@ import type { KpiCompare, KpiDelta } from "../shared/analysis";
 import { PieChart } from "./Charts";
 import { useUI, Empty, Table } from "./ui";
 import type { Key } from "./i18n";
-import { useQuery } from "./useQuery";
+import { useQueryState } from "./useQuery";
+import { QueryStatus } from "./QueryStatus";
 
 /** Изменение показателя к предыдущему периоду: стрелка и процент (при нулевой базе — прочерк). */
 function Delta({ d }: { d?: KpiDelta }) {
@@ -51,7 +52,8 @@ function RecentOperations() {
 export function Dashboard({ extended = false }: { extended?: boolean }) {
   const { data, t, money, quantity } = useUI();
   const m = data.metrics;
-  const cmp = useQuery<KpiCompare>("kpiCompare", {});
+  const query = useQueryState<KpiCompare>("kpiCompare", {});
+  const cmp = query.data;
   const deltas = cmp?.deltas ?? null;
   const cards = [
     {
@@ -88,6 +90,7 @@ export function Dashboard({ extended = false }: { extended?: boolean }) {
     .join(" ");
   return (
     <>
+      <QueryStatus query={query} />
       <div className="kpis">
         {cards.map((c, i) => (
           <article className={"kpi kpi-" + i} key={c.label} tabIndex={0} data-help-metric={["revenue", "profit", "sales", "inventory"][i]}>

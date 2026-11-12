@@ -63,7 +63,8 @@ export const analysisActions = {
     xCv: z.number().int().min(1).max(500).default(10),
     yCv: z.number().int().min(1).max(1000).default(25),
     limit,
-  }),
+  }).refine(value => value.aShare < value.bShare, "Доля A должна быть меньше доли A+B")
+    .refine(value => value.xCv <= value.yCv, "Порог X не может превышать порог Y"),
   turnover: z.object({ ...period, limit }),
   deadStock: z.object({
     store: id.optional(),
@@ -247,6 +248,8 @@ export type ReportResult = {
   rows: (string | number | null)[][];
   /** Итоги по измерениям-величинам (для долей пересчитываются, а не суммируются). */
   totals: (string | number | null)[];
+  /** Число групп до ограничения; итоги относятся ко всему отбору. */
+  totalRows: number;
   truncated: boolean;
   definition: ReportDefinition;
 };

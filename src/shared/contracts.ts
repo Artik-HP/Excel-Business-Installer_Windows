@@ -169,6 +169,8 @@ export type Metrics = {
   categories: { name: string; revenue: number }[];
 };
 export type Snapshot = {
+  /** Непрозрачная версия БД для актуальности чтений; фильтр или повторное чтение её не меняют. */
+  revision?: string;
   brand: {
     name: string;
     fullName: string;

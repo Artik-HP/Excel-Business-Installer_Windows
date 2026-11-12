@@ -55,7 +55,14 @@ const liveWording: Wording = {
 };
 
 export class Database {
+  private readonly connectionId = randomUUID();
   db: DatabaseSync;
+  /** Меняется при записи, внешнем commit или замене соединения; чтение не меняет версию. */
+  get revision(): string {
+    const changes = this.one<{ n: number }>("SELECT total_changes() AS n")!.n;
+    const external = this.one<{ data_version: number }>("PRAGMA data_version")!.data_version;
+    return `${this.connectionId}:${changes}:${external}`;
+  }
   /** Версия базы до миграции, если при открытии выполнялась миграция существующей базы. */
   migratedFrom?: number;
   /** Копия, сделанная перед миграцией. */
@@ -152,6 +159,10 @@ export class Database {
   }
   all<T>(sql: string, ...params: (string | number | null)[]): T[] {
     return this.statement(sql).all(...params) as unknown as T[];
+  }
+  /** Потоковое чтение: большой результат не материализуется целиком в JavaScript. */
+  iterate<T>(sql: string, ...params: (string | number | null)[]): IterableIterator<T> {
+    return this.statement(sql).iterate(...params) as unknown as IterableIterator<T>;
   }
   one<T>(sql: string, ...params: (string | number | null)[]): T | undefined {
     return this.all<T>(sql, ...params)[0];

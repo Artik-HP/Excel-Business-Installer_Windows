@@ -248,7 +248,6 @@ const SPECS: Record<ReportDataset, Spec> = {
   },
 };
 const isRatio = (m: Measure): m is Ratio => "num" in m;
-const SAFETY_LIMIT = 100_000;
 /** Начало и конец местного дня в UTC (даты отчёта — местные). */
 const dayStart = (day: string) => new Date(`${day}T00:00:00`).toISOString();
 const dayEnd = (day: string) => new Date(`${day}T23:59:59.999`).toISOString();
@@ -277,12 +276,12 @@ export function validateDefinition(input: unknown): ReportDefinition {
   const def = reportDefinition.parse(input);
   const spec = SPECS[def.dataset];
   for (const g of def.groupBy)
-    if (!(g in spec.dims))
+    if (!Object.hasOwn(spec.dims, g))
       throw new Error(`Недопустимая группировка отчёта: ${g}`);
   if (new Set(def.groupBy).size !== def.groupBy.length)
     throw new Error("Группировки не должны повторяться");
   for (const m of def.measures)
-    if (!(m in spec.measures))
+    if (!Object.hasOwn(spec.measures, m))
       throw new Error(`Недопустимая величина отчёта: ${m}`);
   if (new Set(def.measures).size !== def.measures.length)
     throw new Error("Величины не должны повторяться");
@@ -292,6 +291,8 @@ export function validateDefinition(input: unknown): ReportDefinition {
     !def.measures.includes(def.sort.by)
   )
     throw new Error("Сортировка возможна только по выбранным полям");
+  if (def.filters.from && def.filters.to && def.filters.from > def.filters.to)
+    throw new Error("Начало периода не может быть позже окончания");
   return def;
 }
 
@@ -355,10 +356,10 @@ export class ReportBuilder {
     ].join(",");
     const base = `${spec.from} WHERE ${where.join(" AND ")}`;
     const fetch = (grouped: boolean) =>
-      this.db.all<Record<string, string | number | null>>(
+      this.db.iterate<Record<string, string | number | null>>(
         `SELECT ${grouped ? select : additive.map((k, i) => `${(spec.measures[k] as Additive).sql} AS m${i}`).join(",")} ${base}${
           grouped && def.groupBy.length
-            ? ` GROUP BY ${def.groupBy.map((_, i) => `g${i}`).join(",")} LIMIT ${SAFETY_LIMIT + 1}`
+            ? ` GROUP BY ${def.groupBy.map((_, i) => `g${i}`).join(",")}`
             : ""
         }`,
         ...params,
@@ -375,17 +376,6 @@ export class ReportBuilder {
           : null;
       });
     };
-    const raw = fetch(true);
-    const truncated = raw.length > SAFETY_LIMIT;
-    let rows: (string | number | null)[][] = raw
-      .slice(0, SAFETY_LIMIT)
-      .map((r) => [
-        ...def.groupBy.map((_, i) => {
-          const v = r[`g${i}`];
-          return v === null || v === undefined ? "—" : v;
-        }),
-        ...compute(r),
-      ]);
     const columns: ReportColumn[] = [
       ...def.groupBy.map((g): ReportColumn => ({
         key: g,
@@ -403,24 +393,56 @@ export class ReportBuilder {
       (def.groupBy.length
         ? { by: def.measures[0], dir: "desc" as const }
         : null);
-    if (sort) {
-      const index = columns.findIndex((c) => c.key === sort.by);
-      const direction = sort.dir === "asc" ? 1 : -1;
-      rows.sort((a, b) => {
-        const x = a[index];
-        const y = b[index];
+    const index = sort ? columns.findIndex((c) => c.key === sort.by) : -1;
+    const direction = sort?.dir === "asc" ? 1 : -1;
+    type Entry = { row: (string | number | null)[]; ordinal: number };
+    const compare = (a: Entry, b: Entry) => {
+      const primary = (() => {
+        if (!sort) return 0;
+        const x = a.row[index], y = b.row[index];
         if (x === y) return 0;
         if (x === null) return 1;
         if (y === null) return -1;
         return typeof x === "number" && typeof y === "number"
           ? (x - y) * direction
           : String(x).localeCompare(String(y)) * direction;
-      });
+      })();
+      return primary || a.ordinal - b.ordinal;
+    };
+    // В памяти только лучшие limit строк; корень кучи — худшая из сохранённых.
+    // Просматриваем все группы, поэтому поздняя крупная группа не теряется за старым cutoff.
+    const heap: Entry[] = [];
+    let totalRows = 0;
+    let aggregateRow: Record<string, string | number | null> | undefined;
+    for (const raw of fetch(true)) {
+      if (!def.groupBy.length) aggregateRow = raw;
+      const row = [...def.groupBy.map((_, i) => raw[`g${i}`] ?? "—"), ...compute(raw)];
+      const entry = { row, ordinal: totalRows++ };
+      if (heap.length < def.limit) {
+        heap.push(entry);
+        let child = heap.length - 1;
+        while (child > 0) {
+          const parent = (child - 1) >> 1;
+          if (compare(heap[child], heap[parent]) <= 0) break;
+          [heap[child], heap[parent]] = [heap[parent], heap[child]];
+          child = parent;
+        }
+      } else if (compare(entry, heap[0]) < 0) {
+        heap[0] = entry;
+        let parent = 0;
+        while (parent * 2 + 1 < heap.length) {
+          let child = parent * 2 + 1;
+          if (child + 1 < heap.length && compare(heap[child + 1], heap[child]) > 0) child++;
+          if (compare(heap[child], heap[parent]) <= 0) break;
+          [heap[child], heap[parent]] = [heap[parent], heap[child]];
+          parent = child;
+        }
+      }
     }
-    rows = rows.slice(0, def.limit);
-    const totalRow = def.groupBy.length ? fetch(false)[0] : (raw[0] ?? {});
+    const rows = heap.sort(compare).map(entry => entry.row);
+    const totalRow = def.groupBy.length ? [...fetch(false)][0] : aggregateRow;
     const totals = [...def.groupBy.map(() => null), ...compute(totalRow ?? {})];
-    return { columns, rows, totals, truncated, definition: def };
+    return { columns, rows, totals, totalRows, truncated: totalRows > rows.length, definition: def };
   }
 
   // ---------- сохранённые представления ----------

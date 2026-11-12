@@ -1,6 +1,12 @@
 // Подписи группировок и показателей конструктора отчётов. Общие для окна программы
 // (ключи rbDim_* / rbM_*) и для печатных форм, которые строятся в worker.
 export const reportLabelsRu = {
+  rbTotal: "Итого",
+  rbTotalAll: "Итого по всему отбору",
+  rbTotalsHint: "Итоги рассчитаны по всему отбору.",
+  rbRowsSummary: "Показано {shown} из {total} строк.",
+  rbStale: "Параметры или данные изменились. Постройте отчёт заново.",
+  rbInvalidDefinition: "Проверьте показатели, число строк и порядок дат периода.",
   rbDim_day: "День",
   rbDim_month: "Месяц",
   rbDim_weekday: "День недели",
@@ -39,6 +45,12 @@ export const reportLabelsRu = {
   rbM_fulfilment: "Выполнение, %",
 } as const;
 export const reportLabelsUk = {
+  rbTotal: "Разом",
+  rbTotalAll: "Разом за всією вибіркою",
+  rbTotalsHint: "Підсумки розраховано за всією вибіркою.",
+  rbRowsSummary: "Показано {shown} із {total} рядків.",
+  rbStale: "Параметри або дані змінилися. Побудуйте звіт знову.",
+  rbInvalidDefinition: "Перевірте показники, кількість рядків і порядок дат періоду.",
   rbDim_day: "День",
   rbDim_month: "Місяць",
   rbDim_weekday: "День тижня",
@@ -77,6 +89,12 @@ export const reportLabelsUk = {
   rbM_fulfilment: "Виконання, %",
 } as const;
 export const reportLabelsEn = {
+  rbTotal: "Total",
+  rbTotalAll: "Total for the entire selection",
+  rbTotalsHint: "Totals cover the entire selection.",
+  rbRowsSummary: "Showing {shown} of {total} rows.",
+  rbStale: "Parameters or data changed. Build the report again.",
+  rbInvalidDefinition: "Check the measures, row limit and date interval.",
   rbDim_day: "Day",
   rbDim_month: "Month",
   rbDim_weekday: "Weekday",
