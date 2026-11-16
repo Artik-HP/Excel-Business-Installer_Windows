@@ -1,0 +1,216 @@
+[
+  {
+    "name": "repair-20261022",
+    "files": 22642,
+    "bytes": 2905611793,
+    "executables": [
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\repair-20261022\\artifacts\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121146394
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\repair-20261022\\artifacts\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121284034
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\repair-20261022\\artifacts\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\repair-20261022\\artifacts\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\repair-20261022\\artifacts-final\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121146390
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\repair-20261022\\artifacts-final\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121284033
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\repair-20261022\\artifacts-final\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\repair-20261022\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\repair-20261022\\artifacts-reviewed\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121146447
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\repair-20261022\\artifacts-reviewed\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121284089
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\repair-20261022\\artifacts-reviewed\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\repair-20261022\\artifacts-reviewed\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "manifests": []
+  },
+  {
+    "name": "storeflow-autosave-recovery-20261022",
+    "files": 3298,
+    "bytes": 760246277,
+    "executables": [
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-autosave-recovery-20261022\\artifacts-final\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121188261
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-autosave-recovery-20261022\\artifacts-final\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121325897
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-autosave-recovery-20261022\\artifacts-final\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-autosave-recovery-20261022\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "manifests": [
+      "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-autosave-recovery-20261022\\artifacts.json"
+    ]
+  },
+  {
+    "name": "storeflow-next-20261022",
+    "files": 2002,
+    "bytes": 1448549766,
+    "executables": [
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-next-20261022\\artifacts\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121157327
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-next-20261022\\artifacts\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121294966
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-next-20261022\\artifacts\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-next-20261022\\artifacts\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-next-20261022\\artifacts-reviewed\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121158587
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-next-20261022\\artifacts-reviewed\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121296221
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-next-20261022\\artifacts-reviewed\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-next-20261022\\artifacts-reviewed\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "manifests": []
+  },
+  {
+    "name": "storeflow-recheck-20261022",
+    "files": 1485,
+    "bytes": 731272809,
+    "executables": [
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-recheck-20261022\\artifacts-final\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121187540
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-recheck-20261022\\artifacts-final\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121325180
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-recheck-20261022\\artifacts-final\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-recheck-20261022\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "manifests": [
+      "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-recheck-20261022\\artifacts.json"
+    ]
+  },
+  {
+    "name": "storeflow-sessions-20261022",
+    "files": 3720,
+    "bytes": 776197188,
+    "executables": [
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-sessions-20261022\\artifacts-final\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121169182
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-sessions-20261022\\artifacts-final\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121306826
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-sessions-20261022\\artifacts-final\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-sessions-20261022\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "manifests": []
+  },
+  {
+    "name": "storeflow-trade-workflow-20261023",
+    "files": 2657,
+    "bytes": 1473335697,
+    "executables": [
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121201728
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121339364
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final-before-notice-guard\\StoreFlow-Portable-0.4.2.exe",
+        "bytes": 121201644
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final-before-notice-guard\\StoreFlow-Setup-0.4.2.exe",
+        "bytes": 121339281
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final-before-notice-guard\\win-unpacked\\resources\\elevate.exe",
+        "bytes": 107520
+      },
+      {
+        "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final-before-notice-guard\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304
+      }
+    ],
+    "manifests": [
+      "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts.json"
+    ]
+  }
+]

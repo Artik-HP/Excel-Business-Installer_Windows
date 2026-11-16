@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "label": "portable",
+  "executable": "D:\\PROGECT_VS_CODE\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261104-dependency-review\\artifacts-release\\StoreFlow-Portable-5.5.1.exe",
+  "exitCode": 0,
+  "runId": "a456a13f-b29f-4d82-bc26-2dbbceca8015",
+  "receipt": "D:\\PROGECT_VS_CODE\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261104-dependency-review\\smoke-portable\\storeflow-smoke-uHRXIP\\smoke.json",
+  "isolatedTemp": "D:\\PROGECT_VS_CODE\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261104-dependency-review\\smoke-portable"
+}

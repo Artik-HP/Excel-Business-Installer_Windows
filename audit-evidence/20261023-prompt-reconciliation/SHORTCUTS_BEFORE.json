@@ -1,0 +1,23 @@
+[
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\Запустить StoreFlow.lnk",
+    "sha256": "46e7d548724b360193fa1e0f7d94dcb11f13a1597de72f329b6443a88abddf19",
+    "target": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "arguments": "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \".\\OPEN_STOREFLOW.ps1\"",
+    "cwd": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows"
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\StoreFlow — пример.lnk",
+    "sha256": "12a6c1f14ef67ed368ca883f3c42c3b2c6f0e7683177b78d6bc73407c25eced7",
+    "target": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "arguments": "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \".\\OPEN_STOREFLOW.ps1\" -Example",
+    "cwd": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows"
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\StoreFlow Business Manager.lnk",
+    "sha256": "2f7f9b8fd0386ac3c18bcc9c910af9de37ad131348f88c747d0aaf18a3e953e0",
+    "target": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-claude-verify-20261018\\win-unpacked\\StoreFlow Business Manager.exe",
+    "arguments": "",
+    "cwd": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-claude-verify-20261018\\win-unpacked"
+  }
+]

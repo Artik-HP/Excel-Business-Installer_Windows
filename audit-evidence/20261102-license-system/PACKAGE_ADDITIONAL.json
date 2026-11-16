@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "checkedAt": "2026-11-03T12:09:49.933Z",
+  "publicKeySHA256": "30058039ee2fb96a59c026613370c8959fa1905163ddc0b68db8a7a079eea14b",
+  "clientCompiledFilesIdentical": 202,
+  "clientGeneratorExcluded": true,
+  "managerResults": [
+    {
+      "label": "manager-complete",
+      "qa": false,
+      "sourceFilesIdentical": 7,
+      "documentsIdentical": 3,
+      "bundledFiles": [
+        "docs/LICENSE_MANAGER_GUIDE.md",
+        "docs/LICENSE_SECURITY.md",
+        "docs/LICENSE_SYSTEM_CHANGELOG.md",
+        "license-manager/client-public.json",
+        "license-manager/main.cjs",
+        "license-manager/package.json",
+        "license-manager/preload.cjs",
+        "license-manager/store.mjs",
+        "license-manager/ui/app.js",
+        "license-manager/ui/index.html",
+        "license-manager/ui/styles.css",
+        "package.json"
+      ],
+      "privateProfileBundled": false,
+      "inspectorEnabled": false
+    },
+    {
+      "label": "manager-complete-qa",
+      "qa": true,
+      "sourceFilesIdentical": 7,
+      "documentsIdentical": 3,
+      "bundledFiles": [
+        "docs/LICENSE_MANAGER_GUIDE.md",
+        "docs/LICENSE_SECURITY.md",
+        "docs/LICENSE_SYSTEM_CHANGELOG.md",
+        "license-manager/client-public.json",
+        "license-manager/main.cjs",
+        "license-manager/package.json",
+        "license-manager/preload.cjs",
+        "license-manager/store.mjs",
+        "license-manager/ui/app.js",
+        "license-manager/ui/index.html",
+        "license-manager/ui/styles.css",
+        "package.json"
+      ],
+      "privateProfileBundled": false,
+      "inspectorEnabled": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "typecheck",
+  "command": [
+    "node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit"
+  ],
+  "started": "2026-10-16T19:26:20.718Z",
+  "finished": "2026-10-16T19:26:26.694Z",
+  "exitCode": 2
+}

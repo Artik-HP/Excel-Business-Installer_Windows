@@ -1,0 +1,8 @@
+Inventory D:\Проекты\AI_BOT\storeflow-autosave-recovery-20261022
+Inventory D:\Проекты\AI_BOT\storeflow-next-20261022
+Inventory D:\Проекты\AI_BOT\storeflow-recheck-20261022
+[Error: EBUSY: resource busy or locked, read] {
+  errno: -4082,
+  code: 'EBUSY',
+  syscall: 'read'
+}

@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "sourceSnapshot": "local-work/archives/20261104-dependency-review-initial",
+  "oldLockSHA256": "033213bc828608d23b22365d2d6907d9fc2eba7863eb535123387471c0efbd28",
+  "newLockSHA256": "11b3b27a5baca49e50fb4bf1caa1fb2c2e41263101ecf999090b125eef4d438c",
+  "runtimeGraphUnchanged": true,
+  "changes": [
+    {
+      "path": "node_modules/@electron/universal/node_modules/balanced-match",
+      "before": "1.0.2",
+      "after": null,
+      "devBefore": true,
+      "devAfter": null
+    },
+    {
+      "path": "node_modules/@electron/universal/node_modules/brace-expansion",
+      "before": "2.1.7",
+      "after": null,
+      "devBefore": true,
+      "devAfter": null
+    },
+    {
+      "path": "node_modules/@electron/universal/node_modules/minimatch",
+      "before": "9.0.9",
+      "after": null,
+      "devBefore": true,
+      "devAfter": null
+    },
+    {
+      "path": "node_modules/@isaacs/nonrecursive-glob-match",
+      "before": null,
+      "after": "1.0.3",
+      "devBefore": null,
+      "devAfter": true
+    },
+    {
+      "path": "node_modules/minimatch",
+      "before": "10.2.6",
+      "after": "11.0.3",
+      "devBefore": true,
+      "devAfter": true
+    }
+  ],
+  "minimatch": [
+    {
+      "path": "node_modules/@electron/asar/node_modules/minimatch",
+      "version": "3.1.5",
+      "dev": true
+    },
+    {
+      "path": "node_modules/dir-compare/node_modules/minimatch",
+      "version": "3.1.5",
+      "dev": true
+    },
+    {
+      "path": "node_modules/filelist/node_modules/minimatch",
+      "version": "5.1.9",
+      "dev": true
+    },
+    {
+      "path": "node_modules/glob/node_modules/minimatch",
+      "version": "3.1.5",
+      "dev": false
+    },
+    {
+      "path": "node_modules/minimatch",
+      "version": "11.0.3",
+      "dev": true
+    },
+    {
+      "path": "node_modules/readdir-glob/node_modules/minimatch",
+      "version": "5.1.9",
+      "dev": false
+    }
+  ]
+}

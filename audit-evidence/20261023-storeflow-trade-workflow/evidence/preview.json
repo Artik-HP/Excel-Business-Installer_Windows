@@ -1,0 +1,10 @@
+{
+  "profile": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\preview-profile",
+  "input": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\preview-input",
+  "output": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\preview-output",
+  "file": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\preview-input\\Пример-остатков.xlsx",
+  "workflow": "07c1732e-ae28-4ff6-8124-6c14b82f3de6",
+  "enabled": false,
+  "sourceSha256": "7f7e4fcd6db8c21562b162be290d6d001fecf34e40966f88c7ee09a8013abd41",
+  "realUserData": false
+}

@@ -1,0 +1,638 @@
+[
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\bot.js",
+    "sha256": "b251ac1fd86a4220a3e5d092364d18dbfdf741c5965b6b56fc69692df3b1f2cc",
+    "actual": "b251ac1fd86a4220a3e5d092364d18dbfdf741c5965b6b56fc69692df3b1f2cc",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\commands.js",
+    "sha256": "9569a33e2a7e6fcaba7c3fe0e54dd2f7ffea2921ed1b8a6cac743a5edb475f62",
+    "actual": "9569a33e2a7e6fcaba7c3fe0e54dd2f7ffea2921ed1b8a6cac743a5edb475f62",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\config.js",
+    "sha256": "520264dd0000f7978ff6b394374221c2e5d6c14470eff7b8d3ac41590a1f91d1",
+    "actual": "520264dd0000f7978ff6b394374221c2e5d6c14470eff7b8d3ac41590a1f91d1",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\handlers\\guard.js",
+    "sha256": "96ca177f46459607647ecd6cc221c96716ba3f509d104c3cb2c30e7964fdf9fc",
+    "actual": "96ca177f46459607647ecd6cc221c96716ba3f509d104c3cb2c30e7964fdf9fc",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\handlers\\photo.js",
+    "sha256": "cef0c3be4d9199c2e3f8f4b83555417de550a7c1b6d36048374d86aaeebd0d66",
+    "actual": "cef0c3be4d9199c2e3f8f4b83555417de550a7c1b6d36048374d86aaeebd0d66",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\handlers\\text.js",
+    "sha256": "8bc49be36abedb56817740e5348d6347aa94030c6b81e72bea4c7a06f66d3617",
+    "actual": "8bc49be36abedb56817740e5348d6347aa94030c6b81e72bea4c7a06f66d3617",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\handlers\\voice.js",
+    "sha256": "9ae5891a282bd2f1a11e0e448a5531c80966b593931e2c6597faa17ee8375413",
+    "actual": "9ae5891a282bd2f1a11e0e448a5531c80966b593931e2c6597faa17ee8375413",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\services\\access.js",
+    "sha256": "1572cbba67652696f0c4617a2524bacf65205bb02491f5e27cad1369bdb78e0a",
+    "actual": "1572cbba67652696f0c4617a2524bacf65205bb02491f5e27cad1369bdb78e0a",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\services\\accountAssistant.js",
+    "sha256": "06621bc6ce3413106ca4322161beb6622e494846ac2c0b6d8a709d166b79e170",
+    "actual": "06621bc6ce3413106ca4322161beb6622e494846ac2c0b6d8a709d166b79e170",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\services\\memory.js",
+    "sha256": "ec4ae93754bd7ffbd38d5ba88709fc7ae36ec77123604dee978fef9a76d7333c",
+    "actual": "ec4ae93754bd7ffbd38d5ba88709fc7ae36ec77123604dee978fef9a76d7333c",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\services\\openrouter.js",
+    "sha256": "29ea35d51818a8ba2f9084306b5697cb902309327d644fde84ec1070f7a7fba2",
+    "actual": "29ea35d51818a8ba2f9084306b5697cb902309327d644fde84ec1070f7a7fba2",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\services\\telegram.js",
+    "sha256": "c146904fa7b7e27c60ad04e20205fe2fc14bb50235b042f8cf54e1bfbd4a7ae0",
+    "actual": "c146904fa7b7e27c60ad04e20205fe2fc14bb50235b042f8cf54e1bfbd4a7ae0",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\utils\\errors.js",
+    "sha256": "d2e3cfa13fada0d08df7293d732b65c69dfde4f6f66f7b5ce5d8dbec6b2c6d71",
+    "actual": "d2e3cfa13fada0d08df7293d732b65c69dfde4f6f66f7b5ce5d8dbec6b2c6d71",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\utils\\logger.js",
+    "sha256": "88e9ea25fb76a40a4fd1d252d08269d09f7b8eccb13da807ff4bc8de0bf62fb8",
+    "actual": "88e9ea25fb76a40a4fd1d252d08269d09f7b8eccb13da807ff4bc8de0bf62fb8",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\utils\\parse.js",
+    "sha256": "5fd8c8292ea280f0e5aa9d730282dd9229991b8018e1496a8902e7dca1a82b93",
+    "actual": "5fd8c8292ea280f0e5aa9d730282dd9229991b8018e1496a8902e7dca1a82b93",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\utils\\queue.js",
+    "sha256": "576105b2d894450b1757e01ad5859218781aa7457b1b24d07c10af15a7ccedc7",
+    "actual": "576105b2d894450b1757e01ad5859218781aa7457b1b24d07c10af15a7ccedc7",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\utils\\redact.js",
+    "sha256": "d22e45f37b6b559ecb24ed418ef119bc0e842fe6d085354ad2eaaed50bb0a41c",
+    "actual": "d22e45f37b6b559ecb24ed418ef119bc0e842fe6d085354ad2eaaed50bb0a41c",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\utils\\safe.js",
+    "sha256": "518c08314a2b3780141f5c9a4ce7f043d75443ec1d0b39b5ea7f3365850691c3",
+    "actual": "518c08314a2b3780141f5c9a4ce7f043d75443ec1d0b39b5ea7f3365850691c3",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\utils\\text.js",
+    "sha256": "cd61b8c7d702036f2bd54a98985d5b6bb32353a6ab11ffedb46e996ca408839a",
+    "actual": "cd61b8c7d702036f2bd54a98985d5b6bb32353a6ab11ffedb46e996ca408839a",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\src\\utils\\ttlSet.js",
+    "sha256": "ec223cdb3fea83cb962b65353c5d0afd9e39007325f68505b8541145f2af4c9b",
+    "actual": "ec223cdb3fea83cb962b65353c5d0afd9e39007325f68505b8541145f2af4c9b",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\scripts\\create-telegram-session.js",
+    "sha256": "734594252d9143d58c597955bae5e37e3436af522b274ba1c5ce1c194db8d67d",
+    "actual": "734594252d9143d58c597955bae5e37e3436af522b274ba1c5ce1c194db8d67d",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\scripts\\userbot.js",
+    "sha256": "6de51db525a2d5341cdc6be33cd24ddc396df4279c3e321c1fed55915239f272",
+    "actual": "6de51db525a2d5341cdc6be33cd24ddc396df4279c3e321c1fed55915239f272",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\helpers\\app.js",
+    "sha256": "69095d2d7a163c51e5af71894351b058abc11cfbaa7199a3f12a438b8403d042",
+    "actual": "69095d2d7a163c51e5af71894351b058abc11cfbaa7199a3f12a438b8403d042",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\helpers\\fakeBot.js",
+    "sha256": "a7ba0467280f49bfe4fc1bea89df647c6e2681bc179a91c0658a27c15d59e672",
+    "actual": "a7ba0467280f49bfe4fc1bea89df647c6e2681bc179a91c0658a27c15d59e672",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\helpers\\fakeOpenRouter.js",
+    "sha256": "90a5aa1b43e28e6c341467420204363b37a49da6eb6b817546a0f1bed646c3a4",
+    "actual": "90a5aa1b43e28e6c341467420204363b37a49da6eb6b817546a0f1bed646c3a4",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\helpers\\fakeTelegram.js",
+    "sha256": "203427f22014325cf35642cccf1b6a6231ff57182eaa48143be66902431ec550",
+    "actual": "203427f22014325cf35642cccf1b6a6231ff57182eaa48143be66902431ec550",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\helpers\\freshModules.js",
+    "sha256": "a582f6232ff131c6c3ed2bf472b4474081fec9f6e53b221cea90e5ab55880917",
+    "actual": "a582f6232ff131c6c3ed2bf472b4474081fec9f6e53b221cea90e5ab55880917",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\helpers\\githubReporter.js",
+    "sha256": "b516eec34277685b8c6c528c1d887b91138863bad506a0e4c49ad58890dfb66b",
+    "actual": "b516eec34277685b8c6c528c1d887b91138863bad506a0e4c49ad58890dfb66b",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\integration\\account-assistant.test.js",
+    "sha256": "e076f127d5f5c028948dc2767583590165eac8db0175fe91ad72c06ac39eeaa7",
+    "actual": "e076f127d5f5c028948dc2767583590165eac8db0175fe91ad72c06ac39eeaa7",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\integration\\bot-commands.test.js",
+    "sha256": "0643abcba2fb14d0a106bab1c1b6c35bfebbfb36f9d15b7d0660d01da130c61f",
+    "actual": "0643abcba2fb14d0a106bab1c1b6c35bfebbfb36f9d15b7d0660d01da130c61f",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\integration\\bot-edge-cases.test.js",
+    "sha256": "831ba95bbf66d2d57794ade6d51e933e303bdd09c91437202b2b00ac03561a8a",
+    "actual": "831ba95bbf66d2d57794ade6d51e933e303bdd09c91437202b2b00ac03561a8a",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\integration\\bot-flow.test.js",
+    "sha256": "bbd1bc3d01c95fbac25e7eafbe1e1eef389a960585850e72b872fda15eb30160",
+    "actual": "bbd1bc3d01c95fbac25e7eafbe1e1eef389a960585850e72b872fda15eb30160",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\integration\\bot-fuzz.test.js",
+    "sha256": "b8a1029aaaae3a9e3524a9e2a4e584105f67468713854f6afa4558c34e055a89",
+    "actual": "b8a1029aaaae3a9e3524a9e2a4e584105f67468713854f6afa4558c34e055a89",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\integration\\bot-resilience.test.js",
+    "sha256": "c741a6c5fa8835b4c199658f098a4a55d71eee3d475b70d783493eb0928d57c6",
+    "actual": "c741a6c5fa8835b4c199658f098a4a55d71eee3d475b70d783493eb0928d57c6",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\integration\\harness-port-collision.test.js",
+    "sha256": "8353505a7f9bd378d2c5e10dfb6c359895afde3166dc3e8010c923f8543cde63",
+    "actual": "8353505a7f9bd378d2c5e10dfb6c359895afde3166dc3e8010c923f8543cde63",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\integration\\service-errors.test.js",
+    "sha256": "2c288264690aebedb5729a034a7816d048c9d6877b9a055e37b30037ab5f846f",
+    "actual": "2c288264690aebedb5729a034a7816d048c9d6877b9a055e37b30037ab5f846f",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\integration\\userbot.test.js",
+    "sha256": "ceb6cfc3874c7674d5fa8877370a8d185701825148889fb0485f65b4ea72fd15",
+    "actual": "ceb6cfc3874c7674d5fa8877370a8d185701825148889fb0485f65b4ea72fd15",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\unit\\config.test.js",
+    "sha256": "0b7304163c8cf3fd6e24c527aeae5d8e83ad2c7cf5337be73f50859459751a4b",
+    "actual": "0b7304163c8cf3fd6e24c527aeae5d8e83ad2c7cf5337be73f50859459751a4b",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\unit\\errors-logger.test.js",
+    "sha256": "0edb97da3e2b4974c307495f15bba96df979c577f5e43a4caf7d70bda76c43e6",
+    "actual": "0edb97da3e2b4974c307495f15bba96df979c577f5e43a4caf7d70bda76c43e6",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\unit\\github-reporter.test.js",
+    "sha256": "e56d5f09c9242c769eb0d8651266681bd35504a4cd6d101b5923d9b4901c961e",
+    "actual": "e56d5f09c9242c769eb0d8651266681bd35504a4cd6d101b5923d9b4901c961e",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\unit\\memory.test.js",
+    "sha256": "e2ee9364ea3a8e7674c92798f0204e346249d7d4ed3959c5782728208ad7b25e",
+    "actual": "e2ee9364ea3a8e7674c92798f0204e346249d7d4ed3959c5782728208ad7b25e",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\unit\\polling-log.test.js",
+    "sha256": "88eb7b57f93dd1cdd48ec8bf5814e253b3026ce902131a68c3a780a04c389507",
+    "actual": "88eb7b57f93dd1cdd48ec8bf5814e253b3026ce902131a68c3a780a04c389507",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\unit\\queue-ttl.test.js",
+    "sha256": "f9eedba8b2043270a7b77f65f1e81beb601ee73e0222211024e4a87993aef0b3",
+    "actual": "f9eedba8b2043270a7b77f65f1e81beb601ee73e0222211024e4a87993aef0b3",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\unit\\source-hygiene.test.js",
+    "sha256": "123bbabb8a9f9762f4f3af9d421ca5fddbce4b53ce5db43a0202c798cb194d51",
+    "actual": "123bbabb8a9f9762f4f3af9d421ca5fddbce4b53ce5db43a0202c798cb194d51",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\tests\\unit\\text.test.js",
+    "sha256": "d179cc82914e5809122d87f6c907635dd54f0cff827f11388e90abf7a1e1c419",
+    "actual": "d179cc82914e5809122d87f6c907635dd54f0cff827f11388e90abf7a1e1c419",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\package.json",
+    "sha256": "abd10097e15c547205b546a7a95be97bb8847c2f9f6b17ca79b16f82dba12b7b",
+    "actual": "abd10097e15c547205b546a7a95be97bb8847c2f9f6b17ca79b16f82dba12b7b",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\package-lock.json",
+    "sha256": "e95d80e7d35e7de0358049d898a0005b85d5fe1b63a0fa556f71ba79fb296619",
+    "actual": "e95d80e7d35e7de0358049d898a0005b85d5fe1b63a0fa556f71ba79fb296619",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\AGENTS.md",
+    "sha256": "28732bbf45f7d38ee1532e1049c88746e55acf9b76e783fea47682ac1a7a543a",
+    "actual": "28732bbf45f7d38ee1532e1049c88746e55acf9b76e783fea47682ac1a7a543a",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\AI_BOT\\.gitignore",
+    "sha256": "9c42942d185c98dd4596996feba749bc109bbfde6ee387e8d837452634f20414",
+    "actual": "9c42942d185c98dd4596996feba749bc109bbfde6ee387e8d837452634f20414",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\bot.js",
+    "sha256": "09532222b309481984111f5b5d9578ab1cc4482a6466836d1b2c19531e0a5a35",
+    "actual": "09532222b309481984111f5b5d9578ab1cc4482a6466836d1b2c19531e0a5a35",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\commands.js",
+    "sha256": "453e18ecb44b32775d3f4a3c866530ce505ae3a505152a64ea395d9afd5b1741",
+    "actual": "453e18ecb44b32775d3f4a3c866530ce505ae3a505152a64ea395d9afd5b1741",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\config.js",
+    "sha256": "7aff44a9e5caa7e078b8596d97bd378c12cda30528b13e4764da650be39290c4",
+    "actual": "7aff44a9e5caa7e078b8596d97bd378c12cda30528b13e4764da650be39290c4",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\handlers\\guard.js",
+    "sha256": "96ca177f46459607647ecd6cc221c96716ba3f509d104c3cb2c30e7964fdf9fc",
+    "actual": "96ca177f46459607647ecd6cc221c96716ba3f509d104c3cb2c30e7964fdf9fc",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\handlers\\photo.js",
+    "sha256": "cef0c3be4d9199c2e3f8f4b83555417de550a7c1b6d36048374d86aaeebd0d66",
+    "actual": "cef0c3be4d9199c2e3f8f4b83555417de550a7c1b6d36048374d86aaeebd0d66",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\handlers\\text.js",
+    "sha256": "8bc49be36abedb56817740e5348d6347aa94030c6b81e72bea4c7a06f66d3617",
+    "actual": "8bc49be36abedb56817740e5348d6347aa94030c6b81e72bea4c7a06f66d3617",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\handlers\\voice.js",
+    "sha256": "454d80361276baf3ee46f95eb24800b02c6b3297f16c15bff911a09d4b86dd36",
+    "actual": "454d80361276baf3ee46f95eb24800b02c6b3297f16c15bff911a09d4b86dd36",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\services\\access.js",
+    "sha256": "0eebf22d47592c6edfaf5bee21bec0523eac19e7dc9577438a388d8be4c503a0",
+    "actual": "0eebf22d47592c6edfaf5bee21bec0523eac19e7dc9577438a388d8be4c503a0",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\services\\accountAssistant.js",
+    "sha256": "de9adc91a50ad3d9bbed869ce36a2c57dab217e87e1384e7bbb5bf4f871d9968",
+    "actual": "de9adc91a50ad3d9bbed869ce36a2c57dab217e87e1384e7bbb5bf4f871d9968",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\services\\accountState.js",
+    "sha256": "410601bc4f34233dcddf783f30b218f5b73efd3d212243ba51e49228a964ea24",
+    "actual": "410601bc4f34233dcddf783f30b218f5b73efd3d212243ba51e49228a964ea24",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\services\\memory.js",
+    "sha256": "d6599342984f792be9c8ffd2225e877dd5496fbd58389346857d18dd28c5e1c9",
+    "actual": "d6599342984f792be9c8ffd2225e877dd5496fbd58389346857d18dd28c5e1c9",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\services\\openrouter.js",
+    "sha256": "239d5be46637e50096ca1e57197e52d05548d17a1b5f2644caade086174f598c",
+    "actual": "239d5be46637e50096ca1e57197e52d05548d17a1b5f2644caade086174f598c",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\services\\telegram.js",
+    "sha256": "c146904fa7b7e27c60ad04e20205fe2fc14bb50235b042f8cf54e1bfbd4a7ae0",
+    "actual": "c146904fa7b7e27c60ad04e20205fe2fc14bb50235b042f8cf54e1bfbd4a7ae0",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\utils\\errors.js",
+    "sha256": "c399127ef386a54777160280e8d034a6367ac5660ee1a384c7aae061dfb568a6",
+    "actual": "c399127ef386a54777160280e8d034a6367ac5660ee1a384c7aae061dfb568a6",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\utils\\logger.js",
+    "sha256": "e462038b6a20f07dfb3a045ab4b0a16d8b429e936fde8b0f728c19d35e2cd205",
+    "actual": "e462038b6a20f07dfb3a045ab4b0a16d8b429e936fde8b0f728c19d35e2cd205",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\utils\\parse.js",
+    "sha256": "5fd8c8292ea280f0e5aa9d730282dd9229991b8018e1496a8902e7dca1a82b93",
+    "actual": "5fd8c8292ea280f0e5aa9d730282dd9229991b8018e1496a8902e7dca1a82b93",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\utils\\queue.js",
+    "sha256": "7d836df7a03d2864f629b98c83f20719eb45e62af318fae69cb980277bce6cf2",
+    "actual": "7d836df7a03d2864f629b98c83f20719eb45e62af318fae69cb980277bce6cf2",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\utils\\redact.js",
+    "sha256": "d22e45f37b6b559ecb24ed418ef119bc0e842fe6d085354ad2eaaed50bb0a41c",
+    "actual": "d22e45f37b6b559ecb24ed418ef119bc0e842fe6d085354ad2eaaed50bb0a41c",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\utils\\safe.js",
+    "sha256": "518c08314a2b3780141f5c9a4ce7f043d75443ec1d0b39b5ea7f3365850691c3",
+    "actual": "518c08314a2b3780141f5c9a4ce7f043d75443ec1d0b39b5ea7f3365850691c3",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\utils\\storageOwner.js",
+    "sha256": "fb50a8c9fb7267629dd76d9e832e31fd97cb8b97b5a8c0a435ac379c4c16624f",
+    "actual": "fb50a8c9fb7267629dd76d9e832e31fd97cb8b97b5a8c0a435ac379c4c16624f",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\utils\\text.js",
+    "sha256": "3a1636b071689c89822575438877fe13aa44a99c033e10ce5be7d06fd0c1d8e0",
+    "actual": "3a1636b071689c89822575438877fe13aa44a99c033e10ce5be7d06fd0c1d8e0",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\src\\utils\\ttlSet.js",
+    "sha256": "ec223cdb3fea83cb962b65353c5d0afd9e39007325f68505b8541145f2af4c9b",
+    "actual": "ec223cdb3fea83cb962b65353c5d0afd9e39007325f68505b8541145f2af4c9b",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\scripts\\create-telegram-session.js",
+    "sha256": "734594252d9143d58c597955bae5e37e3436af522b274ba1c5ce1c194db8d67d",
+    "actual": "734594252d9143d58c597955bae5e37e3436af522b274ba1c5ce1c194db8d67d",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\scripts\\userbot.js",
+    "sha256": "229cc1ec693fd3c3cfcc257e8cb18cbb6331b007121dfe746f8ac7db0235c6d5",
+    "actual": "229cc1ec693fd3c3cfcc257e8cb18cbb6331b007121dfe746f8ac7db0235c6d5",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\helpers\\app.js",
+    "sha256": "eb7274db7a347e30d5a187410af58ba222a5fd97650d4f7045c198fd506374d7",
+    "actual": "eb7274db7a347e30d5a187410af58ba222a5fd97650d4f7045c198fd506374d7",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\helpers\\fakeBot.js",
+    "sha256": "a7ba0467280f49bfe4fc1bea89df647c6e2681bc179a91c0658a27c15d59e672",
+    "actual": "a7ba0467280f49bfe4fc1bea89df647c6e2681bc179a91c0658a27c15d59e672",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\helpers\\fakeOpenRouter.js",
+    "sha256": "90a5aa1b43e28e6c341467420204363b37a49da6eb6b817546a0f1bed646c3a4",
+    "actual": "90a5aa1b43e28e6c341467420204363b37a49da6eb6b817546a0f1bed646c3a4",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\helpers\\fakeTelegram.js",
+    "sha256": "203427f22014325cf35642cccf1b6a6231ff57182eaa48143be66902431ec550",
+    "actual": "203427f22014325cf35642cccf1b6a6231ff57182eaa48143be66902431ec550",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\helpers\\freshModules.js",
+    "sha256": "20f4f0d73b971bb86118901faac1b57e7a54e51359007e6bd028493dc47b5a79",
+    "actual": "20f4f0d73b971bb86118901faac1b57e7a54e51359007e6bd028493dc47b5a79",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\helpers\\githubReporter.js",
+    "sha256": "7740b4b44f1a327a1efc7dd460899ab0ebf29f66253d8c3217b88964c9f23794",
+    "actual": "7740b4b44f1a327a1efc7dd460899ab0ebf29f66253d8c3217b88964c9f23794",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\helpers\\signalApp.js",
+    "sha256": "a5db57ab6dd7f9b0da326173aef01ab9379abbacc2d7161e0199e5d41e621053",
+    "actual": "a5db57ab6dd7f9b0da326173aef01ab9379abbacc2d7161e0199e5d41e621053",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\integration\\account-assistant.test.js",
+    "sha256": "d6352a1e987bc56b394705aad0f7777551cbfd7a10f12f85a3f90b64b635964b",
+    "actual": "d6352a1e987bc56b394705aad0f7777551cbfd7a10f12f85a3f90b64b635964b",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\integration\\bot-commands.test.js",
+    "sha256": "2c8c4779a1d737a7b81191ce52c77b8bb5388c72ce64b151acafa137204e894e",
+    "actual": "2c8c4779a1d737a7b81191ce52c77b8bb5388c72ce64b151acafa137204e894e",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\integration\\bot-edge-cases.test.js",
+    "sha256": "831ba95bbf66d2d57794ade6d51e933e303bdd09c91437202b2b00ac03561a8a",
+    "actual": "831ba95bbf66d2d57794ade6d51e933e303bdd09c91437202b2b00ac03561a8a",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\integration\\bot-flow.test.js",
+    "sha256": "998052f0e9fb6c7e87722ec6a66fbfa18c0993eed2a3345e26237baad83026e7",
+    "actual": "998052f0e9fb6c7e87722ec6a66fbfa18c0993eed2a3345e26237baad83026e7",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\integration\\bot-fuzz.test.js",
+    "sha256": "b8a1029aaaae3a9e3524a9e2a4e584105f67468713854f6afa4558c34e055a89",
+    "actual": "b8a1029aaaae3a9e3524a9e2a4e584105f67468713854f6afa4558c34e055a89",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\integration\\bot-resilience.test.js",
+    "sha256": "d5dc551aff51b3571af8a5737106759602e5cce210fa2ab90c64ce5b767ee4fd",
+    "actual": "d5dc551aff51b3571af8a5737106759602e5cce210fa2ab90c64ce5b767ee4fd",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\integration\\harness-port-collision.test.js",
+    "sha256": "88efaff276b2ca8dc054a21e9f8e6f2195e29a7b9c607f322f98bb0cfca7a632",
+    "actual": "88efaff276b2ca8dc054a21e9f8e6f2195e29a7b9c607f322f98bb0cfca7a632",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\integration\\service-errors.test.js",
+    "sha256": "1931c41e96af42920389df36162482215ef1081797a52d8e12289695be069fcc",
+    "actual": "1931c41e96af42920389df36162482215ef1081797a52d8e12289695be069fcc",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\integration\\stt-fallback.test.js",
+    "sha256": "987857545356e4e471602953acd0195f60b2e55b525576648c0187d6f675e39c",
+    "actual": "987857545356e4e471602953acd0195f60b2e55b525576648c0187d6f675e39c",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\integration\\userbot.test.js",
+    "sha256": "3ec16db9822998d124cb935ea5d2c88018eba240284d54350cf23a143db9a0e7",
+    "actual": "3ec16db9822998d124cb935ea5d2c88018eba240284d54350cf23a143db9a0e7",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\unit\\account-state.test.js",
+    "sha256": "ec493b9bf07c0b0ca2f799ffcbd5a96dea4e0793c4ab7fb850619159fdad9389",
+    "actual": "ec493b9bf07c0b0ca2f799ffcbd5a96dea4e0793c4ab7fb850619159fdad9389",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\unit\\audio-recovery.test.js",
+    "sha256": "d31526af4b60cb0169a732e9cdfed712595318e2a30e5b9856f38bb920a48696",
+    "actual": "d31526af4b60cb0169a732e9cdfed712595318e2a30e5b9856f38bb920a48696",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\unit\\config.test.js",
+    "sha256": "f631988c936b9e971d3af3a022ca2df38ad8596ed0004d0e84668b85ee576c35",
+    "actual": "f631988c936b9e971d3af3a022ca2df38ad8596ed0004d0e84668b85ee576c35",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\unit\\errors-logger.test.js",
+    "sha256": "11ed12d668bca67ab8f8830bdf8d9a7b3da83949fa334f8d3fa7cda50071392e",
+    "actual": "11ed12d668bca67ab8f8830bdf8d9a7b3da83949fa334f8d3fa7cda50071392e",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\unit\\github-reporter.test.js",
+    "sha256": "e56d5f09c9242c769eb0d8651266681bd35504a4cd6d101b5923d9b4901c961e",
+    "actual": "e56d5f09c9242c769eb0d8651266681bd35504a4cd6d101b5923d9b4901c961e",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\unit\\memory.test.js",
+    "sha256": "8ba87a0139390d556f284159ec8b2915d340bacc1489faee1c05678558eb42db",
+    "actual": "8ba87a0139390d556f284159ec8b2915d340bacc1489faee1c05678558eb42db",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\unit\\polling-log.test.js",
+    "sha256": "4170b164ea513d1caae01795a45a123262182ae95856155c4539431388ff6448",
+    "actual": "4170b164ea513d1caae01795a45a123262182ae95856155c4539431388ff6448",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\unit\\queue-ttl.test.js",
+    "sha256": "f9eedba8b2043270a7b77f65f1e81beb601ee73e0222211024e4a87993aef0b3",
+    "actual": "f9eedba8b2043270a7b77f65f1e81beb601ee73e0222211024e4a87993aef0b3",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\unit\\source-hygiene.test.js",
+    "sha256": "123bbabb8a9f9762f4f3af9d421ca5fddbce4b53ce5db43a0202c798cb194d51",
+    "actual": "123bbabb8a9f9762f4f3af9d421ca5fddbce4b53ce5db43a0202c798cb194d51",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\unit\\storage-owner.test.js",
+    "sha256": "30fc0707bc8dae131c1d194e0c2057554477d45a7baad3dcb360ce33fb2d47f1",
+    "actual": "30fc0707bc8dae131c1d194e0c2057554477d45a7baad3dcb360ce33fb2d47f1",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\unit\\storage-ownership.test.js",
+    "sha256": "079e284a644a140c86a1a1286906b4aa25c61459628642a7ceb4e60a4dd93c43",
+    "actual": "079e284a644a140c86a1a1286906b4aa25c61459628642a7ceb4e60a4dd93c43",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\tests\\unit\\text.test.js",
+    "sha256": "ce47146c40152d4d58ebaa6df4e64ccf809d8306c8905877b3c8a323afef1beb",
+    "actual": "ce47146c40152d4d58ebaa6df4e64ccf809d8306c8905877b3c8a323afef1beb",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\package.json",
+    "sha256": "abd10097e15c547205b546a7a95be97bb8847c2f9f6b17ca79b16f82dba12b7b",
+    "actual": "abd10097e15c547205b546a7a95be97bb8847c2f9f6b17ca79b16f82dba12b7b",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\package-lock.json",
+    "sha256": "e95d80e7d35e7de0358049d898a0005b85d5fe1b63a0fa556f71ba79fb296619",
+    "actual": "e95d80e7d35e7de0358049d898a0005b85d5fe1b63a0fa556f71ba79fb296619",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\AGENTS.md",
+    "sha256": "0ef3182aa04d8bc6642fc49834ba445f04d874ee3713994969435afbdb17fa9a",
+    "actual": "0ef3182aa04d8bc6642fc49834ba445f04d874ee3713994969435afbdb17fa9a",
+    "status": "SAME"
+  },
+  {
+    "file": "D:\\Проекты\\AI_BOT\\ai-bot-control-audit\\.gitignore",
+    "sha256": "b45d4d43752f7425ce583e454f8dfc4d4ba2a2b38e19e0f900f8e63893fa4f45",
+    "actual": "b45d4d43752f7425ce583e454f8dfc4d4ba2a2b38e19e0f900f8e63893fa4f45",
+    "status": "SAME"
+  }
+]

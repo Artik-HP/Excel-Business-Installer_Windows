@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "sourceFrozenFiles": 470,
+  "sourceMatchesFrozen": true,
+  "allDocumentsIncludingCommercialPlanMatch": true,
+  "documents": 28,
+  "readmeMatches": true,
+  "readmePlacement": "external payload; default electron-builder README exclusion in ASAR",
+  "asarSha256": "156ff0bb3d44f85f20e2dceacbd097541440f27a4e0dd3d3f06e07770c1ee8aa",
+  "exeSha256": "604daacb791891fc857ac831f80ef224729152a2c1c4135a90aa99c8236b167b"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "file": "THIRD_PARTY_LICENSES.md",
+    "textUnchanged": true,
+    "exactBaselineBytes": true,
+    "baselineSha256": "5eaf65e1feb6454ca3a551f9c2d58ca7767041de17d2f306c318b60d783b61cc",
+    "generatedSha256": "5eaf65e1feb6454ca3a551f9c2d58ca7767041de17d2f306c318b60d783b61cc",
+    "generatedEolOnly": false
+  },
+  {
+    "file": "THIRD_PARTY_NOTICES.txt",
+    "textUnchanged": true,
+    "exactBaselineBytes": true,
+    "baselineSha256": "9df66cea83d142a2a22233049ad67392eb0439fadae467697604ff5c931f044a",
+    "generatedSha256": "9df66cea83d142a2a22233049ad67392eb0439fadae467697604ff5c931f044a",
+    "generatedEolOnly": false
+  }
+]

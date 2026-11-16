@@ -1,0 +1,2 @@
+JSON report written to D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261024-continuation-audit-175440/logs/quarantine-refusal-mutation.json
+

@@ -1,0 +1,9 @@
+{
+  "requiredReportArtifacts": 13,
+  "acceptanceRows": 24,
+  "finalScreenshotMatches": true,
+  "previewSyntax": "PASS - not launched",
+  "ownVerificationProcesses": 0,
+  "diffCheckExitCode": 0,
+  "checkedAtUtc": "2026-10-22T17:49:46.2621207Z"
+}

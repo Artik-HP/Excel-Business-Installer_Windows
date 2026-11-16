@@ -1,0 +1,20 @@
+[
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\AGENTS.md",
+    "baselineSHA256": "4B7A90CE39053B019E3754039DDB15EF6103D6B4D87038ABA2DE657053B64784",
+    "finalSHA256": "4B7A90CE39053B019E3754039DDB15EF6103D6B4D87038ABA2DE657053B64784",
+    "unchanged": true
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Roaming\\storeflow-desktop\\storeflow.sqlite",
+    "baselineSHA256": "C6EFA571673D35579603F400883112513C5AFB5C839397819DD6B0A11C11BD71",
+    "finalSHA256": "C6EFA571673D35579603F400883112513C5AFB5C839397819DD6B0A11C11BD71",
+    "unchanged": true
+  },
+  {
+    "path": "D:\\Program Files (x86)\\StoreFlow Business Manager\\StoreFlow Business Manager.exe",
+    "baselineSHA256": "9807C717C3CA086A09044888810BE83204CB4285A3B46C7BB54CA8C7653778F8",
+    "finalSHA256": "9807C717C3CA086A09044888810BE83204CB4285A3B46C7BB54CA8C7653778F8",
+    "unchanged": true
+  }
+]

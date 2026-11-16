@@ -1,0 +1,20 @@
+{
+  "name": "focused-core-2",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "test/remediation.test.ts",
+    "test/table-transfer.test.ts",
+    "test/transfer-module.test.ts",
+    "test/table-formats.test.ts",
+    "test/safe-regex.test.ts",
+    "test/xlsx-shared-strings.test.ts",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=audit-remediation/evidence/focused-core-2-results.json"
+  ],
+  "started": "2026-10-16T19:22:05.480Z",
+  "finished": "2026-10-16T19:22:09.618Z",
+  "exitCode": 0
+}

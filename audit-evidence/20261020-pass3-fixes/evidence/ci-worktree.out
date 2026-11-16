@@ -1,0 +1,14 @@
+[04:22:41] export exit=0 seconds=4
+[04:23:08] npm-ci exit=0 seconds=27
+[04:23:23] typecheck exit=0 seconds=14
+[04:23:30] lint exit=0 seconds=8
+[04:24:15] unit exit=0 seconds=44
+[04:31:45] ui-dev exit=0 seconds=450
+[04:31:46] audit-runtime exit=0 seconds=1
+[04:34:17] build-win exit=0 seconds=151
+[04:34:18] verify-package exit=0 seconds=1
+[04:40:28] ui-packaged exit=0 seconds=370
+[04:43:53] audit-msi exit=0 seconds=206
+CLEAN EXPORT DONE (worktree) 04:43:53
+ci exit=0
+04:43:53 ci end

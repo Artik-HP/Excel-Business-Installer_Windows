@@ -1,0 +1,42 @@
+[
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\.vscode\\extensions.json",
+    "sha256": "3a6ec8b66b916990999a21782f13aecd59128b670f20b9a6e78bb1bb2e173ff4",
+    "content": "{\n  \"recommendations\": [\n    \"ms-azuretools.vscode-azurefunctions\"\n  ]\n}"
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\.vscode\\launch.json",
+    "sha256": "53fb236fed90d4d24386075980cf31aaf2804af9ddda06db4deab26d18b74b56",
+    "content": "{\r\n    \"version\": \"0.2.0\",\r\n    \"configurations\": [\r\n        {\r\n            \"name\": \"Attach to Node Functions\",\r\n            \"type\": \"node\",\r\n            \"request\": \"attach\",\r\n            \"restart\": true,\r\n            \"port\": 9229,\r\n            \"preLaunchTask\": \"func: host start\"\r\n        }\r\n    ]\r\n}"
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\.vscode\\settings.json",
+    "sha256": "812b0cf208f0c0757b590fc08e117ad245253b5d48a15164a124769fe8cb67c8",
+    "content": "{\r\n    \"azureFunctions.deploySubpath\": \"audit-evidence\\\\20261016-session\",\r\n    \"azureFunctions.projectLanguage\": \"JavaScript\",\r\n    \"azureFunctions.projectRuntime\": \"~4\",\r\n    \"debug.internalConsoleOptions\": \"neverOpen\"\r\n}"
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\.vscode\\tasks.json",
+    "sha256": "82ace5b406475824afe40f2bf6bf786c517081bf9176d42e1b83d27bd253cb5c",
+    "content": "{\n\t\"version\": \"2.0.0\",\n\t\"tasks\": [\n\t\t{\n\t\t\t\"type\": \"func\",\n\t\t\t\"label\": \"func: host start\",\n\t\t\t\"command\": \"host start\",\n\t\t\t\"problemMatcher\": \"$func-node-watch\",\n\t\t\t\"isBackground\": true,\n\t\t\t\"options\": {\n\t\t\t\t\"cwd\": \"${workspaceFolder}/audit-evidence\\\\20261016-session\"\n\t\t\t}\n\t\t}\n\t]\n}"
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\.vscode\\extensions.json",
+    "sha256": "3a6ec8b66b916990999a21782f13aecd59128b670f20b9a6e78bb1bb2e173ff4",
+    "content": "{\n  \"recommendations\": [\n    \"ms-azuretools.vscode-azurefunctions\"\n  ]\n}"
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\.vscode\\launch.json",
+    "sha256": "53fb236fed90d4d24386075980cf31aaf2804af9ddda06db4deab26d18b74b56",
+    "content": "{\r\n    \"version\": \"0.2.0\",\r\n    \"configurations\": [\r\n        {\r\n            \"name\": \"Attach to Node Functions\",\r\n            \"type\": \"node\",\r\n            \"request\": \"attach\",\r\n            \"restart\": true,\r\n            \"port\": 9229,\r\n            \"preLaunchTask\": \"func: host start\"\r\n        }\r\n    ]\r\n}"
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\.vscode\\settings.json",
+    "sha256": "252365d60e0fa0a1105a1ad72b5839ec7c495ffbb15e3143bb5dee16f27550ff",
+    "content": "{\r\n    \"azureFunctions.deploySubpath\": \"Excel-Business-Installer_Windows\\\\audit-evidence\\\\20261016-session\",\r\n    \"azureFunctions.projectLanguage\": \"JavaScript\",\r\n    \"azureFunctions.projectRuntime\": \"~4\",\r\n    \"debug.internalConsoleOptions\": \"neverOpen\"\r\n}"
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\.vscode\\tasks.json",
+    "sha256": "f4579d048b9b7e818c87f330d1699ceabd82f6694f9758ca4fd06dd8118b8052",
+    "content": "{\n\t\"version\": \"2.0.0\",\n\t\"tasks\": [\n\t\t{\n\t\t\t\"type\": \"func\",\n\t\t\t\"label\": \"func: host start\",\n\t\t\t\"command\": \"host start\",\n\t\t\t\"problemMatcher\": \"$func-node-watch\",\n\t\t\t\"isBackground\": true,\n\t\t\t\"options\": {\n\t\t\t\t\"cwd\": \"${workspaceFolder}/Excel-Business-Installer_Windows\\\\audit-evidence\\\\20261016-session\"\n\t\t\t}\n\t\t}\n\t]\n}"
+  }
+]

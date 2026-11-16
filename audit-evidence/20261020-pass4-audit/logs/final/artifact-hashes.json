@@ -1,0 +1,38 @@
+﻿[
+    {
+        "Name":  "builder-debug.yml",
+        "Bytes":  6441,
+        "Modified":  "2026-10-20 18:57:59",
+        "SHA256":  "5F2117365701145746DC2C71CF275B203D8E466AC3677D6E64141CEBEA4002A5"
+    },
+    {
+        "Name":  "latest.yml",
+        "Bytes":  347,
+        "Modified":  "2026-10-20 18:57:59",
+        "SHA256":  "36D2A824AF1D1ADB179AD9115A89AAF256C93E5C35E1695D63AAC7E4CBA4E6D9"
+    },
+    {
+        "Name":  "StoreFlow Business Manager 0.4.2.msi",
+        "Bytes":  135581696,
+        "Modified":  "2026-10-20 18:56:37",
+        "SHA256":  "CC8B811899DED322FE7312980E98A3F754A9C3E7993A747A2D889A295CF2A6AB"
+    },
+    {
+        "Name":  "StoreFlow-Portable-0.4.2.exe",
+        "Bytes":  121136448,
+        "Modified":  "2026-10-20 18:57:59",
+        "SHA256":  "0CD0657B1D646580EF9F8F65BCCF828E406783585948338BFACD6A655F1F2AFB"
+    },
+    {
+        "Name":  "StoreFlow-Setup-0.4.2.exe",
+        "Bytes":  121273874,
+        "Modified":  "2026-10-20 18:57:46",
+        "SHA256":  "F9A2DC22B8F05CCAEA748B6986EEE49F26F9027364C37FE006B8B876F27B5514"
+    },
+    {
+        "Name":  "StoreFlow-Setup-0.4.2.exe.blockmap",
+        "Bytes":  126914,
+        "Modified":  "2026-10-20 18:57:58",
+        "SHA256":  "8E9CD2D2C1C7155E65646DDC02001D7CDA2E190B3A7CCDF72E6F888D5E0B5DBC"
+    }
+]

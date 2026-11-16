@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "version": "0.4.10",
+  "status": "IMPLEMENTED_AND_VERIFIED_LOCALLY",
+  "units": 1920,
+  "unitFiles": 121,
+  "packagedUI": {
+    "passed": 200,
+    "skipped": 2
+  },
+  "priorDevUI": {
+    "passed": 202,
+    "skipped": 0
+  },
+  "artifacts": [
+    {
+      "file": "StoreFlow Business Manager 0.4.10.msi",
+      "bytes": 135925760,
+      "sha256": "5F2753B9E1A7A40D5E6E028CEB222198A5A63705024D01264DDC5FE9CD8868C9",
+      "signature": "NotSigned",
+      "Manufacturer": "StoreFlow",
+      "ProductName": "StoreFlow Business Manager",
+      "ProductVersion": "0.4.10.0"
+    },
+    {
+      "file": "StoreFlow-Portable-0.4.10.exe",
+      "bytes": 121475004,
+      "sha256": "BE2A611CB0B1D0219036715D996B0B4A1E2BE474D39BEA546462117E18C0F0A7",
+      "signature": "NotSigned",
+      "fileVersion": "0.4.10",
+      "productVersion": "0.4.10",
+      "productName": "StoreFlow Business Manager"
+    },
+    {
+      "file": "StoreFlow-Setup-0.4.10.exe",
+      "bytes": 121612614,
+      "sha256": "79BE3C77D107DE6FF826FF67BD1FB54A0C907D04148CF81C752A995BD80684D9",
+      "signature": "NotSigned",
+      "fileVersion": "0.4.10",
+      "productVersion": "0.4.10",
+      "productName": "StoreFlow Business Manager"
+    }
+  ],
+  "asarSha256": "e80cf729b3cb6af51a9c62ca6ef000feae905f6c79b19775ac3a82784e6f3f68",
+  "signature": "NotSigned",
+  "installed": false,
+  "selectionChanged": false,
+  "commitCreated": false,
+  "pushPerformed": false,
+  "deferredLimits": "../deferred-chat-limits",
+  "sourceSnapshot": {
+    "path": "local-work/archives/20261026-bulk-stock-transfer-final",
+    "files": 513,
+    "sha256": "886b019370a427928aee70f95f5e83ef31622ce1b3cf31494f96d2d807dca06a"
+  },
+  "ownChangedFiles": 32,
+  "allBoundariesUnchanged": true,
+  "allFrozenInputsUnchanged": true
+}

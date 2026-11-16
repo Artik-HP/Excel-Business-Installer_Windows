@@ -1,5 +1,10 @@
+import { HelpButton } from "./HoverHelp";
+import { GuidedInput, GuidedTextarea } from "./guidance";
 import { useState } from "react";
 import { Workbook } from "./Workbook";
+import { TradeWorkspace } from "./TradeWorkspace";
+import { FormulaWorkspace } from "./FormulaWorkspace";
+import { DataTools } from "./DataTools";
 import type { Preview, Validation, Mapping } from "../shared/contracts";
 import type { Key } from "./i18n";
 import { useUI, Table, Field, Modal } from "./ui";
@@ -18,6 +23,8 @@ const labels: Record<string, string[]> = {
   date: ["дата", "date"],
 };
 export function ExcelPage({ store }: { store: string }) {
+  const [trading, setTrading] = useState(false);
+  const [formulas, setFormulas] = useState(false);
   const { t, act, data, busy, confirm } = useUI();
   const [preview, setPreview] = useState<Preview | null>(null);
   const [sheetName, setSheet] = useState("");
@@ -31,7 +38,18 @@ export function ExcelPage({ store }: { store: string }) {
   const [headers, setHeaders] = useState("SKU\tНазвание\tЦена");
   const [rows, setRows] = useState("");
   const [editor, setEditor] = useState(false);
+  const [tools, setTools] = useState(false);
+  const [encoding, setEncoding] = useState("auto");
+  const [delimiter, setDelimiter] = useState("auto");
   const sheet = preview?.sheets.find((s) => s.name === sheetName);
+  const textual = ["csv", "tsv", "txt", "json", "xml", "html", "sql"].includes(
+    preview?.format ?? "",
+  );
+  function show(p: Preview) {
+    setPreview(p);
+    chooseSheet(p, p.sheets[0].name);
+    setMessage("");
+  }
   function chooseSheet(p: Preview, name: string) {
     setSheet(name);
     const s = p.sheets.find((s) => s.name === name)!;
@@ -48,9 +66,30 @@ export function ExcelPage({ store }: { store: string }) {
   async function open() {
     const p = await act<Preview | null>("excelOpen");
     if (p) {
-      setPreview(p);
-      chooseSheet(p, p.sheets[0].name);
-      setMessage("");
+      show(p);
+      setEncoding("auto");
+      setDelimiter("auto");
+    }
+  }
+  async function reread() {
+    if (!preview) return;
+    show(
+      await act<Preview>("excelReopen", {
+        token: preview.token,
+        encoding,
+        delimiter,
+      }),
+    );
+  }
+  // Перетащенный файл: путь выдаёт браузерный слой Electron, проверяет main.
+  async function openDropped(file: File) {
+    const p = await act<Preview | null>("excelOpenPath", {
+      path: window.storeflow.pathForFile(file),
+    });
+    if (p) {
+      show(p);
+      setEncoding("auto");
+      setDelimiter("auto");
     }
   }
   const input = {
@@ -62,9 +101,17 @@ export function ExcelPage({ store }: { store: string }) {
     store: store || undefined,
   };
   return (
-    <>
+    <div
+      className="drop-area"
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => {
+        e.preventDefault();
+        const file = e.dataTransfer.files[0];
+        if (file && !busy) void openDropped(file).catch(() => {});
+      }}
+    >
       <div className="toolbar">
-        <button
+        <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Excel.001"
           className="primary"
           onClick={() => {
             void open().catch(() => {});
@@ -72,8 +119,10 @@ export function ExcelPage({ store }: { store: string }) {
           disabled={busy}
         >
           {t("openExcel")}
-        </button>
-        <button onClick={() => setScratch(true)}>{t("newWorkbook")}</button>
+        </HelpButton>
+        <button data-help-id="Excel.002" onClick={() => setScratch(true)}>{t("newWorkbook")}</button>
+        <button data-help-id="Excel.003" onClick={() => setTrading(true)}>{t("tradeTitle")}</button>
+        <button data-help-id="Excel.004" onClick={() => setFormulas(true)}>{t("fxTitle")}</button>
       </div>
       <div className="steps">
         {(
@@ -97,16 +146,88 @@ export function ExcelPage({ store }: { store: string }) {
       {preview && sheet ? (
         <>
           <section className="panel">
-            <button onClick={() => setEditor(true)}>{t("editWorkbook")}</button>
+            <div className="toolbar">
+              <button data-help-id="Excel.005" onClick={() => setEditor(true)}>
+                {t("editWorkbook")}
+              </button>
+              <button data-help-id="Excel.006" onClick={() => setTools(true)}>{t("dataTools")}</button>
+            </div>
             <div className="panel-heading">
               <h2>{preview.fileName}</h2>
               <span>
                 {sheet.count} {t("rows")}
               </span>
             </div>
+            {preview.format && (
+              <p className="footnote" data-testid="file-info">
+                {t("fileFormat")}: {preview.format.toUpperCase()}
+                {preview.encoding &&
+                  ` · ${t("fileEncoding")}: ${preview.encoding}`}
+                {preview.delimiter &&
+                  ` · ${t("fileDelimiter")}: ${preview.delimiter === "\t" ? t("tabChar") : preview.delimiter}`}
+              </p>
+            )}
+            {!!preview.warnings?.length && (
+              <details className="notice">
+                <summary data-help-id="Excel.007">
+                  {t("previewWarnings")} ({preview.warnings.length})
+                </summary>
+                <ul>
+                  {preview.warnings.slice(0, 20).map((w) => (
+                    <li key={w}>{w}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            {textual && (
+              <div className="toolbar">
+                <Field label={t("fileEncoding")}>
+                  <select data-help-id="Excel.008"
+                    value={encoding}
+                    onChange={(e) => setEncoding(e.target.value)}
+                  >
+                    <option value="auto">{t("autoDetect")}</option>
+                    {[
+                      "utf-8",
+                      "windows-1251",
+                      "utf-16le",
+                      "utf-16be",
+                      "ibm866",
+                      "koi8-u",
+                    ].map((e) => (
+                      <option key={e} value={e}>
+                        {e}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                {["csv", "tsv", "txt"].includes(preview.format ?? "") && (
+                  <Field label={t("fileDelimiter")}>
+                    <select data-help-id="Excel.009"
+                      value={delimiter}
+                      onChange={(e) => setDelimiter(e.target.value)}
+                    >
+                      <option value="auto">{t("autoDetect")}</option>
+                      <option value=";">{t("semicolon")}</option>
+                      <option value=",">{t("comma")}</option>
+                      <option value={"\t"}>{t("tabChar")}</option>
+                      <option value="|">{t("pipe")}</option>
+                    </select>
+                  </Field>
+                )}
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Excel.010"
+                  disabled={busy}
+                  onClick={() => {
+                    void reread().catch(() => {});
+                  }}
+                >
+                  {t("reread")}
+                </HelpButton>
+              </div>
+            )}
             <div className="form-grid">
               <Field label={t("sheet")}>
-                <select
+                <select data-help-id="Excel.011"
                   value={sheetName}
                   onChange={(e) => chooseSheet(preview, e.target.value)}
                 >
@@ -116,7 +237,7 @@ export function ExcelPage({ store }: { store: string }) {
                 </select>
               </Field>
               <Field label={t("operation")}>
-                <select
+                <select data-help-id="Excel.012"
                   value={mode}
                   onChange={(e) => {
                     setMode(e.target.value);
@@ -129,7 +250,7 @@ export function ExcelPage({ store }: { store: string }) {
                 </select>
               </Field>
               <Field label={t("status")}>
-                <select
+                <select data-help-id="Excel.013"
                   value={policy}
                   onChange={(e) => {
                     setPolicy(e.target.value);
@@ -141,7 +262,7 @@ export function ExcelPage({ store }: { store: string }) {
                 </select>
               </Field>
               <Field label={t("template")}>
-                <select
+                <select data-help-id="Excel.014"
                   defaultValue=""
                   onChange={(e) => {
                     const temp = data.templates.find(
@@ -167,7 +288,7 @@ export function ExcelPage({ store }: { store: string }) {
             <div className="mapping-grid">
               {Object.keys(labels).map((k) => (
                 <Field key={k} label={t(k as Key)}>
-                  <select
+                  <select data-help-id="Excel.015"
                     value={mapping[k] ?? ""}
                     onChange={(e) => {
                       setMapping({ ...mapping, [k]: e.target.value });
@@ -183,13 +304,13 @@ export function ExcelPage({ store }: { store: string }) {
               ))}
             </div>
             <div className="toolbar">
-              <input
+              <GuidedInput data-help-id="Excel.016"
                 aria-label={t("template")}
                 placeholder={t("template")}
                 value={template}
                 onChange={(e) => setTemplate(e.target.value)}
               />
-              <button
+              <HelpButton data-help-disabled-reason={(!template) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Excel.017"
                 disabled={!template || busy}
                 onClick={() => {
                   void act("templateSave", { name: template, mapping }).catch(
@@ -198,8 +319,8 @@ export function ExcelPage({ store }: { store: string }) {
                 }}
               >
                 {t("saveTemplate")}
-              </button>
-              <button
+              </HelpButton>
+              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Excel.018"
                 className="primary"
                 disabled={busy}
                 onClick={() => {
@@ -209,7 +330,7 @@ export function ExcelPage({ store }: { store: string }) {
                 }}
               >
                 {t("validate")}
-              </button>
+              </HelpButton>
             </div>
           </section>
           {validation && (
@@ -234,10 +355,10 @@ export function ExcelPage({ store }: { store: string }) {
               )}
               <div className="toolbar">
                 {!!validation.errors.length && (
-                  <button
+                  <button data-help-id="Excel.019"
                     onClick={() => {
                       void act("excelSave", {
-                        headers: ["Строка", "Ошибка"],
+                        headers: ["#", t("errors")],
                         rows: validation.errors.map((r) => [
                           String(r.row),
                           r.message,
@@ -248,7 +369,7 @@ export function ExcelPage({ store }: { store: string }) {
                     {t("export")}
                   </button>
                 )}
-                <button
+                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!!validation.errors.length) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : (validation.duplicate) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : ""} data-help-id="Excel.020"
                   className="primary"
                   disabled={
                     busy || !!validation.errors.length || validation.duplicate
@@ -266,7 +387,7 @@ export function ExcelPage({ store }: { store: string }) {
                   }}
                 >
                   {t("commit")}
-                </button>
+                </HelpButton>
               </div>
             </section>
           )}
@@ -274,8 +395,9 @@ export function ExcelPage({ store }: { store: string }) {
       ) : (
         <div className="empty">
           <div className="empty-icon">▤</div>
-          <h3>{t("openExcel")}</h3>
-          <p>XLSX · 50 000 {t("rows")} · 30 МБ</p>
+          <h2>{t("openExcel")}</h2>
+          <p>{t("openLimits")}</p>
+          <p>{t("dropHint")}</p>
         </div>
       )}
       {message && <div className="notice">{message}</div>}
@@ -290,34 +412,48 @@ export function ExcelPage({ store }: { store: string }) {
           ])}
         />
       </section>
-      {editor && preview && (
-        <Workbook
+      {tools && preview && (
+        <DataTools
           preview={preview}
           sheet={sheetName}
           change={(p) => {
             setPreview(p);
             setValidation(null);
           }}
+          close={() => setTools(false)}
+        />
+      )}
+      {editor && preview && (
+        <Workbook
+          preview={preview}
+          sheet={sheetName}
+          change={(p, nextSheet) => {
+            setPreview(p);
+            if (nextSheet) chooseSheet(p, nextSheet);
+            setValidation(null);
+          }}
           close={() => setEditor(false)}
         />
       )}{" "}
+      {trading && <TradeWorkspace close={() => setTrading(false)} />}
+      {formulas && <FormulaWorkspace preview={preview} sheet={sheetName} close={() => setFormulas(false)} />}
       {scratch && (
         <Modal title={t("newWorkbook")} close={() => setScratch(false)}>
           <Field label={t("headers")}>
-            <textarea
+            <GuidedTextarea data-help-id="Excel.021"
               value={headers}
               onChange={(e) => setHeaders(e.target.value)}
             />
           </Field>
           <Field label={t("dataRows")}>
-            <textarea
+            <GuidedTextarea data-help-id="Excel.022"
               rows={10}
               value={rows}
               onChange={(e) => setRows(e.target.value)}
             />
           </Field>
           <div className="modal-actions">
-            <button
+            <button data-help-id="Excel.023"
               className="primary"
               onClick={() => {
                 void act("excelSave", {
@@ -336,6 +472,6 @@ export function ExcelPage({ store }: { store: string }) {
           </div>
         </Modal>
       )}
-    </>
+    </div>
   );
 }

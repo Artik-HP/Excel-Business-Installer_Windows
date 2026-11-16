@@ -1,0 +1,38 @@
+﻿{
+    "typecheck":  {
+                      "exit":  0,
+                      "seconds":  15
+                  },
+    "lint":  {
+                 "exit":  0,
+                 "seconds":  7
+             },
+    "unit":  {
+                 "exit":  0,
+                 "seconds":  40
+             },
+    "build":  {
+                  "exit":  0,
+                  "seconds":  11
+              },
+    "e2e-dev":  {
+                    "exit":  0,
+                    "seconds":  329
+                },
+    "electron-builder":  {
+                             "exit":  0,
+                             "seconds":  449
+                         },
+    "verify-package":  {
+                           "exit":  0,
+                           "seconds":  1
+                       },
+    "smoke":  {
+                  "exit":  0,
+                  "seconds":  5
+              },
+    "e2e-packaged":  {
+                         "exit":  0,
+                         "seconds":  245
+                     }
+}

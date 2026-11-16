@@ -1,0 +1,1832 @@
+{
+  "score": 80,
+  "featureCount": 133,
+  "count": {
+    "pass": 108,
+    "partial": 3,
+    "fail": 3,
+    "unverified": 14,
+    "missing": 5
+  },
+  "checked": 114,
+  "functionality": 96.05263157894737,
+  "coverage": 85.71428571428571,
+  "implementation": 91.42857142857143,
+  "requirements": [
+    {
+      "id": "I1",
+      "name": "Чекбокс «Создать ярлык на рабочем столе» в мастере, по умолчанию вкл.",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "I2",
+      "name": "Ярлык в «Пуск»",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "I3",
+      "name": "Иконка приложения, ярлык → установленный EXE",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "I4",
+      "name": "Удаление убирает ярлыки; данные не удаляются без согласия",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "I5",
+      "name": "Обновление поверх без потери данных и ярлыка",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "I6",
+      "name": "Установка без прав администратора",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "I7",
+      "name": "Языки установщика RU/UK/EN",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "I8",
+      "name": "MSI",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "I9",
+      "name": "Воспроизводимая сборка через CI",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "partial",
+      "credit": 0.5
+    },
+    {
+      "id": "T1",
+      "name": "XLSX читать/писать",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "T2",
+      "name": "CSV/TSV/TXT, кодировки UTF-8/BOM/1251, разделители, кавычки, ведущие нули",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "T3",
+      "name": "JSON, XML, HTML-таблицы",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "T4",
+      "name": "ODS",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "partial",
+      "credit": 0.5
+    },
+    {
+      "id": "T5",
+      "name": "XLSM",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "T6",
+      "name": "XLS, XLSB",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "T7",
+      "name": "SQL-данные (импорт/экспорт)",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "T8",
+      "name": "PDF-экспорт отчётов",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "T9",
+      "name": "Редактирование: ячейки, диапазоны, строки/столбцы, undo/redo, поиск/замена, сортировка, фильтр",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "partial",
+      "credit": 0.5
+    },
+    {
+      "id": "T10",
+      "name": "Несколько листов, переименование/дублирование/порядок",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "missing",
+      "credit": 0
+    },
+    {
+      "id": "T11",
+      "name": "Форматирование, формулы, валидация, условное форм., закрепление",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "missing",
+      "credit": 0
+    },
+    {
+      "id": "T12",
+      "name": "Очистка: дубликаты, пустые, пробелы, регистр, спецсимволы, типы, split/merge столбцов, вычисляемые, пропуски, аномалии, проверка артикулов/штрихкодов",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "T13",
+      "name": "Защита от formula injection при экспорте CSV/XLSX",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "X1",
+      "name": "Перенос между форматами (20 вариантов)",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "partial",
+      "credit": 0.5
+    },
+    {
+      "id": "X2",
+      "name": "Условия: =,>,<,диапазон,пусто,содержит,начинается,regex,даты,нет во второй, цена изменилась, остаток<минимума; AND/OR/NOT, вложенные группы, шаблоны",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "X3",
+      "name": "Mapping: авто (точное/нормализованное/нечёткое с оценкой), ручной",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "X4",
+      "name": "Dry run, предпросмотр до/после, конфликты, резервная копия оригинала, откат, лог, отчёт пропусков/ошибок",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "X5",
+      "name": "Операции: copy / move / merge / update / replace — разные последствия",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "G1",
+      "name": "Поля товара: оптовая цена, производитель, макс./страховой запас, упаковка, срок годности, местоположение, изображение",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "G2",
+      "name": "Доп. поставщики товара, цена поставщика, код поставщика",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "G3",
+      "name": "Резервирование/снятие резерва",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "G4",
+      "name": "Товар в пути, ожидаемые поставки, прогнозируемый остаток",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "G5",
+      "name": "Недостача/излишек, частичная приёмка/отгрузка",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "partial",
+      "credit": 0.5
+    },
+    {
+      "id": "G6",
+      "name": "Неизменяемая история, корректирующие операции",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "G7",
+      "name": "Склады vs магазины, места хранения",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "partial",
+      "credit": 0.5
+    },
+    {
+      "id": "G8",
+      "name": "Партии, серийные номера, сроки годности",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "Z1",
+      "name": "Карточка поставщика (телефон, email, адрес, валюта, условия, срок, минимум заказа и т.д.)",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "Z2",
+      "name": "Расчёт заказа: ROP, позиция запаса, цель, продажи 7/30/60/90, срок, страховой запас, MOQ, кратность, бюджет",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "Z3",
+      "name": "Заказ поставщику: черновик, статусы, экспорт XLSX/CSV/PDF",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "Z4",
+      "name": "Сравнение цен, разбивка между поставщиками, частичные поставки, сверка с накладной",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "Z5",
+      "name": "Отправка требует подтверждения; без внешних сервисов",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "R1",
+      "name": "Массовая загрузка, определение структуры/заголовков",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "R2",
+      "name": "Сопоставление, новые/отсутствующие, изменение цен %, лучшая цена",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "R3",
+      "name": "Правила наценки, пересчёт розницы, валюта и курс на дату",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "R4",
+      "name": "История цен, файл обновления",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "A1",
+      "name": "ABC, XYZ, матрица, оборачиваемость, неликвид, без движения, топ, низкая маржа, сроки",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "A2",
+      "name": "Продажи по периодам/категориям/брендам/магазинам, сравнение периодов",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "A3",
+      "name": "Финансы: стоимость остатков, рентабельность, динамика цен, план-факт закупок",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "A4",
+      "name": "Конструктор отчётов",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "A5",
+      "name": "Dashboard: КПИ, дельта к прошлому периоду, графики (линия/столбцы/круг/комбо/тепловая/Парето)",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "W1",
+      "name": "Workflow: триггеры (время, файл в папке, вручную), шаги, условия, retry, очередь, история, уведомления, импорт/экспорт",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "W2",
+      "name": "Опасные шаги — только после подтверждения",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "B1",
+      "name": "Потоковая обработка CSV до 1 млн строк, прогресс, отмена",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "B2",
+      "name": "Виртуализация таблицы",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "D1",
+      "name": "Миграции",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "D2",
+      "name": "Новые сущности: заказы, история цен, правила, автоматизации, отчёты, пользователи, настройки",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "D3",
+      "name": "Backup/restore/integrity",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "D4",
+      "name": "Экспорт/импорт БД",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "M1",
+      "name": "Заказ, накладная, приход, акт списания, акт инвентаризации, перемещение, прайс, КП, счёт, ценники, этикетки, отчёт руководству",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "M2",
+      "name": "Реквизиты, логотип, нумерация, штрихкод/QR",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "M3",
+      "name": "Юридическое соответствие",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "N1",
+      "name": "Каркас интеграций; Telegram, REST (опционально); Google/OneDrive/CRM/POS — экран настройки, отключены",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "N2",
+      "name": "AI: локальный планировщик запросов → проверяемый план → предпросмотр → применение",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "U1",
+      "name": "17 разделов, тёмная/светлая, горячие клавиши, drag&drop",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "partial",
+      "credit": 0.5
+    },
+    {
+      "id": "U2",
+      "name": "RU/UK/EN",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "S1",
+      "name": "Пути, XML, CSV-инъекции, лимиты, секреты",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "S2",
+      "name": "Пользователи/роли",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "Q1",
+      "name": "Тесты A–I",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "Q2",
+      "name": "README, CHANGELOG, руководства, ограничения",
+      "source": "docs/REQUIREMENTS_MATRIX.md",
+      "implementation": "partial",
+      "credit": 0.5
+    },
+    {
+      "id": "BG1",
+      "name": "Отдельный фоновый процесс и Task Scheduler",
+      "source": "docs/COMMERCIAL_PLAN.md:пункт 4; src/core/background.ts",
+      "implementation": "full",
+      "credit": 1
+    },
+    {
+      "id": "SG1",
+      "name": "Конфигурация настоящей подписи и timestamping",
+      "source": "docs/COMMERCIAL_PLAN.md:пункт 5; scripts/signing.cjs",
+      "implementation": "full",
+      "credit": 1
+    }
+  ],
+  "implementedCredit": 64,
+  "scoring": [
+    {
+      "category": "Основные функции программы",
+      "max": 35,
+      "earned": 33,
+      "checks": [
+        [
+          "Каталог, точки и поставщики",
+          4,
+          4
+        ],
+        [
+          "Проводки и возвраты",
+          8,
+          8
+        ],
+        [
+          "Партии, серии, резервы",
+          4,
+          4
+        ],
+        [
+          "Закупки и прайс-листы",
+          6,
+          6
+        ],
+        [
+          "Аналитика и документы",
+          7,
+          7
+        ],
+        [
+          "Автоматизация, помощник и внешние контуры",
+          6,
+          4
+        ]
+      ],
+      "reason": "Локальные сценарии подтверждены. Из 6 баллов последнего блока подтверждены workflow 2, локальный помощник 1, локальные реализации протоколов 1; ещё 2 требуют настоящих внешних сервисов."
+    },
+    {
+      "category": "Стабильность и целостность данных",
+      "max": 20,
+      "earned": 15.5,
+      "checks": [
+        [
+          "Атомарность SQLite и идемпотентность",
+          7,
+          7
+        ],
+        [
+          "Backup/restore и миграции",
+          5,
+          5
+        ],
+        [
+          "Многофайловый перенос при позднем сбое",
+          4,
+          0.5
+        ],
+        [
+          "Аварийное восстановление",
+          2,
+          1
+        ],
+        [
+          "Ротация логов и автокопий",
+          2,
+          2
+        ]
+      ],
+      "reason": "−3.5: отказавший split может оставить перезаписанный файл без штатного отката; копии на диске дают только ручной путь восстановления. −1: проверено завершение процесса, но не питание/диск/долгая эксплуатация."
+    },
+    {
+      "category": "Импорт, экспорт и обработка данных",
+      "max": 15,
+      "earned": 12.5,
+      "checks": [
+        [
+          "Форматы и корректность значений",
+          5,
+          4.5
+        ],
+        [
+          "Очистка, качество и выражения",
+          3,
+          3
+        ],
+        [
+          "Редактор и расширенные операции с книгой",
+          3,
+          1.5
+        ],
+        [
+          "Шесть режимов переноса и сопоставление",
+          3,
+          2.5
+        ],
+        [
+          "Нагрузочные операции",
+          1,
+          1
+        ]
+      ],
+      "reason": "−0.5: XML теряет поля родителя. −1.5: диапазоны, управление листами, пользовательское форматирование и пересчёт формул отсутствуют; обычный редактор работает. −0.5: перенос в БД ограничен мастером каталога/остатков/продаж, а не произвольной схемой. Сбой многофайловой записи учтён в целостности повторно не штрафуется."
+    },
+    {
+      "category": "Интерфейс и удобство использования",
+      "max": 10,
+      "earned": 8,
+      "checks": [
+        [
+          "Навигация, темы, локализация",
+          4,
+          4
+        ],
+        [
+          "Формы, предупреждения и управление",
+          3,
+          2.5
+        ],
+        [
+          "Компактный экран и клавиатура",
+          2,
+          1.5
+        ],
+        [
+          "Полная приёмка доступности",
+          1,
+          0
+        ]
+      ],
+      "reason": "−0.5: отсутствуют заявленные горячие клавиши. −0.5: проверены ограниченные размеры/масштаб, не все DPI и долгие переводы. −1: нет проверки реальным экранным диктором и полной ручной клавиатурной приёмки всех 550 JSX-мест."
+    },
+    {
+      "category": "Установка, запуск и обновление",
+      "max": 10,
+      "earned": 5,
+      "checks": [
+        [
+          "Electron/упакованный EXE/Portable: реальный запуск",
+          3,
+          3
+        ],
+        [
+          "NSIS, Portable, MSI и проверка пакета",
+          2,
+          2
+        ],
+        [
+          "Стандартная release-команда",
+          1,
+          0
+        ],
+        [
+          "Установка, обновление, удаление и данные",
+          3,
+          0
+        ],
+        [
+          "Windows 10 и перезагрузка чистой ОС",
+          1,
+          0
+        ]
+      ],
+      "reason": "−1: build:win падает на lint; прямой packaging это не исправляет. −3: полный жизненный цикл установки 0.3.0 в этой сессии не выполнен. −1: нет нужных чистых ОС. Наличие EXE/MSI не доказывает эти сценарии."
+    },
+    {
+      "category": "Безопасность и конфигурация",
+      "max": 5,
+      "earned": 3,
+      "checks": [
+        [
+          "Живой npm audit зависимостей",
+          1,
+          1
+        ],
+        [
+          "Sandbox/IPC/роли/валидация/Windows vault",
+          2,
+          2
+        ],
+        [
+          "Независимый специализированный security scan",
+          1,
+          0
+        ],
+        [
+          "Подписанный выпуск и доверие ОС",
+          1,
+          0
+        ]
+      ],
+      "reason": "−1: сканер завершил старт ошибкой, полного security-заключения нет. −1: реальные артефакты NotSigned; конфигурация подписи есть, сертификат отсутствует. Это дефициты приёмки, а не доказанные эксплуатируемые уязвимости."
+    },
+    {
+      "category": "Тесты и техническая документация",
+      "max": 5,
+      "earned": 3,
+      "checks": [
+        [
+          "Модульные/интеграционные/E2E и воспроизводимые пробы",
+          2,
+          2
+        ],
+        [
+          "Глубина покрытия",
+          1,
+          0.5
+        ],
+        [
+          "Актуальность документации",
+          1,
+          0.5
+        ],
+        [
+          "Успешный удалённый release CI",
+          1,
+          0
+        ]
+      ],
+      "reason": "−0.5: функции 49.27%, ветви 58.64% по unit V8; E2E не объединены с этим покрытием. −0.5: README/матрица содержат противоречащие текущему коду сведения. −1: удалённый CI текущего состояния не выполнялся и локальный gate красный."
+    }
+  ],
+  "unit": {
+    "total": 945,
+    "passed": 945
+  },
+  "ui": {
+    "startTime": "2026-10-16T18:46:02.162Z",
+    "duration": 193486.135,
+    "expected": 83,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "packaged": {
+    "startTime": "2026-10-16T18:52:35.981Z",
+    "duration": 185387.332,
+    "expected": 83,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "independent": {
+    "total": 11,
+    "pass": 7,
+    "fail": 4
+  },
+  "helpers": {
+    "total": 72,
+    "pass": 72,
+    "fail": 0
+  },
+  "ipc": {
+    "total": 168,
+    "observed": 157,
+    "successful": 156
+  },
+  "features": [
+    {
+      "id": "F001",
+      "group": "Каталог и справочники",
+      "name": "Создание и редактирование товара, расширенная карточка",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/ui/stock.spec.ts; test/ui/app.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F002",
+      "group": "Каталог и справочники",
+      "name": "Архивирование товара и запрет операций с архивным товаром",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/ui/stock.spec.ts; test/ui/app.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F003",
+      "group": "Каталог и справочники",
+      "name": "Проверка пустого названия, дубликата артикула и неверной цены",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/ui/stock.spec.ts; test/ui/app.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F004",
+      "group": "Каталог и справочники",
+      "name": "Поиск по названию, SKU и штрихкоду; фильтр категории, сортировка, страницы",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/ui/stock.spec.ts; test/ui/app.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F005",
+      "group": "Каталог и справочники",
+      "name": "Массовое изменение розничных цен",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/ui/stock.spec.ts; test/ui/app.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F006",
+      "group": "Каталог и справочники",
+      "name": "Создание, редактирование и отключение магазина или склада",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/ui/stock.spec.ts; test/ui/app.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F007",
+      "group": "Каталог и справочники",
+      "name": "Карточка поставщика и проверка её полей",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/ui/stock.spec.ts; test/ui/app.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F008",
+      "group": "Каталог и справочники",
+      "name": "Несколько поставщиков товара, цена и код поставщика",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/ui/stock.spec.ts; test/ui/app.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F009",
+      "group": "Каталог и справочники",
+      "name": "История цен товара и поставщика",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/ui/stock.spec.ts; test/ui/app.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F010",
+      "group": "Учёт и проводки",
+      "name": "Остатки отдельно по точкам; средневзвешенная себестоимость",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F011",
+      "group": "Учёт и проводки",
+      "name": "Поступление нескольких позиций",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F012",
+      "group": "Учёт и проводки",
+      "name": "Многопозиционная продажа и контроль доступного остатка",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F013",
+      "group": "Учёт и проводки",
+      "name": "Скидки и проверка превышения стоимости позиции",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F014",
+      "group": "Учёт и проводки",
+      "name": "Списание и возврат поставщику",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F015",
+      "group": "Учёт и проводки",
+      "name": "Инвентаризация, излишек/недостача и обязательная причина",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F016",
+      "group": "Учёт и проводки",
+      "name": "Перемещение между точками и товар в пути",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F017",
+      "group": "Учёт и проводки",
+      "name": "Подтверждение приёмки перемещения, защита от повторной приёмки",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F018",
+      "group": "Учёт и проводки",
+      "name": "Частичный возврат продажи с исходной себестоимостью",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F019",
+      "group": "Учёт и проводки",
+      "name": "Запрет возврата сверх проданного",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F020",
+      "group": "Учёт и проводки",
+      "name": "Идемпотентность UUID и отказ при том же UUID с другими данными",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F021",
+      "group": "Учёт и проводки",
+      "name": "Атомарность документа при ошибке второй позиции",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F022",
+      "group": "Учёт и проводки",
+      "name": "Неизменяемость проведённой истории",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F023",
+      "group": "Учёт и проводки",
+      "name": "Резервирование, свободный остаток, снятие резерва",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F024",
+      "group": "Учёт и проводки",
+      "name": "Журнал движений и остаток после движения",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F025",
+      "group": "Учёт и проводки",
+      "name": "Учёт партий и физический отбор FIFO",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F026",
+      "group": "Учёт и проводки",
+      "name": "FEFO и запрет продажи просроченной партии",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F027",
+      "group": "Учёт и проводки",
+      "name": "Уникальные серийные номера и контроль количества",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F028",
+      "group": "Учёт и проводки",
+      "name": "Возврат и перемещение исходных партий/серий",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F029",
+      "group": "Учёт и проводки",
+      "name": "Поиск партий, сроки годности и история партии",
+      "status": "pass",
+      "evidence": "test/ledger.test.ts; test/stock.test.ts; test/lots*.test.ts; test/ui/stock.spec.ts; independent-probes.json:R06",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F030",
+      "group": "Закупки и прайсы",
+      "name": "Расчёт заказа по продажам, запасам, резервам, пути и ожидаемым поставкам",
+      "status": "pass",
+      "evidence": "test/reorder.test.ts; test/purchasing.test.ts; test/pricelist.test.ts; test/ui/purchasing.spec.ts; test/ui/pricelist.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F031",
+      "group": "Закупки и прайсы",
+      "name": "Минимальная партия, упаковка, срок поставки и бюджет",
+      "status": "pass",
+      "evidence": "test/reorder.test.ts; test/purchasing.test.ts; test/pricelist.test.ts; test/ui/purchasing.spec.ts; test/ui/pricelist.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F032",
+      "group": "Закупки и прайсы",
+      "name": "Заказ поставщику: черновик, утверждение, отметка отправки с подтверждением",
+      "status": "pass",
+      "evidence": "test/reorder.test.ts; test/purchasing.test.ts; test/pricelist.test.ts; test/ui/purchasing.spec.ts; test/ui/pricelist.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F033",
+      "group": "Закупки и прайсы",
+      "name": "Частичная приёмка заказа, цена накладной и закрытие",
+      "status": "pass",
+      "evidence": "test/reorder.test.ts; test/purchasing.test.ts; test/pricelist.test.ts; test/ui/purchasing.spec.ts; test/ui/pricelist.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F034",
+      "group": "Закупки и прайсы",
+      "name": "Сверка заказа с накладной из файла",
+      "status": "pass",
+      "evidence": "test/reorder.test.ts; test/purchasing.test.ts; test/pricelist.test.ts; test/ui/purchasing.spec.ts; test/ui/pricelist.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F035",
+      "group": "Закупки и прайсы",
+      "name": "Сравнение цен и выбор поставщика",
+      "status": "pass",
+      "evidence": "test/reorder.test.ts; test/purchasing.test.ts; test/pricelist.test.ts; test/ui/purchasing.spec.ts; test/ui/pricelist.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F036",
+      "group": "Закупки и прайсы",
+      "name": "Импорт прайса: анализ, сопоставление, подтверждение похожего товара",
+      "status": "pass",
+      "evidence": "test/reorder.test.ts; test/purchasing.test.ts; test/pricelist.test.ts; test/ui/purchasing.spec.ts; test/ui/pricelist.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F037",
+      "group": "Закупки и прайсы",
+      "name": "Ручные курсы валют, правила наценки и округление",
+      "status": "pass",
+      "evidence": "test/reorder.test.ts; test/purchasing.test.ts; test/pricelist.test.ts; test/ui/purchasing.spec.ts; test/ui/pricelist.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F038",
+      "group": "Закупки и прайсы",
+      "name": "Применение прайса, история и откат импорта",
+      "status": "pass",
+      "evidence": "test/reorder.test.ts; test/purchasing.test.ts; test/pricelist.test.ts; test/ui/purchasing.spec.ts; test/ui/pricelist.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F039",
+      "group": "Аналитика и документы",
+      "name": "KPI, сравнение периодов, выручка, категории и магазины",
+      "status": "pass",
+      "evidence": "test/analysis.test.ts; test/reportbuilder.test.ts; test/documents.test.ts; test/barcode.test.ts; test/ui/analytics.spec.ts; test/ui/documents.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F040",
+      "group": "Аналитика и документы",
+      "name": "Стандартные отчёты каталога, продаж, остатков и движений",
+      "status": "pass",
+      "evidence": "test/analysis.test.ts; test/reportbuilder.test.ts; test/documents.test.ts; test/barcode.test.ts; test/ui/analytics.spec.ts; test/ui/documents.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F041",
+      "group": "Аналитика и документы",
+      "name": "ABC/XYZ, Парето и матрица классификации",
+      "status": "pass",
+      "evidence": "test/analysis.test.ts; test/reportbuilder.test.ts; test/documents.test.ts; test/barcode.test.ts; test/ui/analytics.spec.ts; test/ui/documents.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F042",
+      "group": "Аналитика и документы",
+      "name": "Оборачиваемость, неликвид, низкая маржа и стоимость запасов",
+      "status": "pass",
+      "evidence": "test/analysis.test.ts; test/reportbuilder.test.ts; test/documents.test.ts; test/barcode.test.ts; test/ui/analytics.spec.ts; test/ui/documents.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F043",
+      "group": "Аналитика и документы",
+      "name": "Финансы, динамика цен и план-факт закупок",
+      "status": "pass",
+      "evidence": "test/analysis.test.ts; test/reportbuilder.test.ts; test/documents.test.ts; test/barcode.test.ts; test/ui/analytics.spec.ts; test/ui/documents.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F044",
+      "group": "Аналитика и документы",
+      "name": "Конструктор отчётов: группировки, показатели, отбор, диаграммы",
+      "status": "pass",
+      "evidence": "test/analysis.test.ts; test/reportbuilder.test.ts; test/documents.test.ts; test/barcode.test.ts; test/ui/analytics.spec.ts; test/ui/documents.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F045",
+      "group": "Аналитика и документы",
+      "name": "Сохранённые представления, повторное открытие и экспорт",
+      "status": "pass",
+      "evidence": "test/analysis.test.ts; test/reportbuilder.test.ts; test/documents.test.ts; test/barcode.test.ts; test/ui/analytics.spec.ts; test/ui/documents.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F046",
+      "group": "Аналитика и документы",
+      "name": "Профиль компании и логотип в документах",
+      "status": "pass",
+      "evidence": "test/analysis.test.ts; test/reportbuilder.test.ts; test/documents.test.ts; test/barcode.test.ts; test/ui/analytics.spec.ts; test/ui/documents.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F047",
+      "group": "Аналитика и документы",
+      "name": "Накладные, акты, заказ, КП, счёт, прайс, ценники и отчёт руководству",
+      "status": "pass",
+      "evidence": "test/analysis.test.ts; test/reportbuilder.test.ts; test/documents.test.ts; test/barcode.test.ts; test/ui/analytics.spec.ts; test/ui/documents.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F048",
+      "group": "Аналитика и документы",
+      "name": "Выпуск с номером, неизменяемый журнал и защита от устаревшего превью",
+      "status": "pass",
+      "evidence": "test/analysis.test.ts; test/reportbuilder.test.ts; test/documents.test.ts; test/barcode.test.ts; test/ui/analytics.spec.ts; test/ui/documents.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F049",
+      "group": "Аналитика и документы",
+      "name": "PDF офлайн: извлечение текста, колонтитулы, страницы и размеры этикеток",
+      "status": "pass",
+      "evidence": "test/analysis.test.ts; test/reportbuilder.test.ts; test/documents.test.ts; test/barcode.test.ts; test/ui/analytics.spec.ts; test/ui/documents.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F050",
+      "group": "Аналитика и документы",
+      "name": "Экспорт печатных документов в XLSX",
+      "status": "pass",
+      "evidence": "test/analysis.test.ts; test/reportbuilder.test.ts; test/documents.test.ts; test/barcode.test.ts; test/ui/analytics.spec.ts; test/ui/documents.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F051",
+      "group": "Аналитика и документы",
+      "name": "EAN-13, EAN-8, UPC-A, Code 128 и QR; проверка кодирования/декодирования",
+      "status": "pass",
+      "evidence": "test/analysis.test.ts; test/reportbuilder.test.ts; test/documents.test.ts; test/barcode.test.ts; test/ui/analytics.spec.ts; test/ui/documents.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F052",
+      "group": "Файлы и инструменты данных",
+      "name": "XLSX: чтение/запись, листы, даты, cached results и нативные типы ячеек",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F053",
+      "group": "Файлы и инструменты данных",
+      "name": "Потоковый XLSX: разреженные строки, shared strings, прогресс и лимиты",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F054",
+      "group": "Файлы и инструменты данных",
+      "name": "XLSM: чтение значений с предупреждением о макросах",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F055",
+      "group": "Файлы и инструменты данных",
+      "name": "XLS/BIFF и XLSB: действительное чтение бинарных книг",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F056",
+      "group": "Файлы и инструменты данных",
+      "name": "CSV/TSV/TXT: кодировки, разделители, кавычки, пустые поля и ведущие нули",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F057",
+      "group": "Файлы и инструменты данных",
+      "name": "JSON: чтение/запись с точными длинными значениями",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F058",
+      "group": "Файлы и инструменты данных",
+      "name": "HTML-таблицы: чтение/запись и экранирование",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F059",
+      "group": "Файлы и инструменты данных",
+      "name": "SQL INSERT: безопасный импорт и экспорт без исполнения запросов",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F060",
+      "group": "Файлы и инструменты данных",
+      "name": "ODS: чтение табличных данных",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F061",
+      "group": "Файлы и инструменты данных",
+      "name": "Редактор: постраничные ячейки, добавление строк/столбцов и удаление строк",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F062",
+      "group": "Файлы и инструменты данных",
+      "name": "Сохранение рабочей копии без изменения исходного файла",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F063",
+      "group": "Файлы и инструменты данных",
+      "name": "Отмена/повтор с сохранением типов ячеек",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F064",
+      "group": "Файлы и инструменты данных",
+      "name": "20 операций очистки; чистый preview, применение и история",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F065",
+      "group": "Файлы и инструменты данных",
+      "name": "Проверки качества: обязательные, уникальность, идентификаторы и аномалии",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F066",
+      "group": "Файлы и инструменты данных",
+      "name": "52 функции выражений, десятичные расчёты и календарные даты",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F067",
+      "group": "Файлы и инструменты данных",
+      "name": "Фильтры И/ИЛИ/НЕ, сравнения и регулярные выражения с ограничениями",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F068",
+      "group": "Файлы и инструменты данных",
+      "name": "Автосопоставление столбцов и ручное подтверждение сомнительных совпадений",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F069",
+      "group": "Файлы и инструменты данных",
+      "name": "Шесть режимов переноса: copy, move, merge, update, appendNew, replace",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F070",
+      "group": "Файлы и инструменты данных",
+      "name": "Проверка без записи и отчёт было → стало",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F071",
+      "group": "Файлы и инструменты данных",
+      "name": "Обычный откат завершённого переноса с проверкой изменённых результатов",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F072",
+      "group": "Файлы и инструменты данных",
+      "name": "Шаблоны импорта/переноса и журнал результатов",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F073",
+      "group": "Файлы и инструменты данных",
+      "name": "Отмена обработки и следующие операции после отмены",
+      "status": "pass",
+      "evidence": "test/table-*.test.ts; test/xlsx-*.test.ts; test/excel*.test.ts; test/ui/legacy.spec.ts; test/ui/transfer.spec.ts; helper-probes.json",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F074",
+      "group": "Файлы и инструменты данных",
+      "name": "XML: обычные таблицы читаются, один родитель с повторяющимися детьми теряет его поля",
+      "status": "partial",
+      "evidence": "independent-probes.json:R01,R02; src/core/table/xml.ts:21,145",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F075",
+      "group": "Файлы и инструменты данных",
+      "name": "Разбиение по столбцу: обычный запуск работает; поздний I/O-сбой оставляет часть результатов",
+      "status": "partial",
+      "evidence": "independent-probes.json:R03,R04,R05; src/core/table/transfer.ts:345,765",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F076",
+      "group": "Сохранность",
+      "name": "Восстановление перезаписанных файлов через журнал после неуспешного split-переноса",
+      "status": "fail",
+      "evidence": "independent-probes.json:R11; src/core/modules/transfer.ts:215,264",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F077",
+      "group": "Планируемые табличные возможности",
+      "name": "Запись в ODS",
+      "status": "missing",
+      "evidence": "docs/REQUIREMENTS_MATRIX.md:T4,T9,T10,T11; src/core/table/formats.ts:507",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F078",
+      "group": "Планируемые табличные возможности",
+      "name": "Редактирование прямоугольного диапазона ячеек",
+      "status": "missing",
+      "evidence": "docs/REQUIREMENTS_MATRIX.md:T4,T9,T10,T11; src/core/table/formats.ts:507",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F079",
+      "group": "Планируемые табличные возможности",
+      "name": "Переименование, дублирование и перестановка листов в книге",
+      "status": "missing",
+      "evidence": "docs/REQUIREMENTS_MATRIX.md:T4,T9,T10,T11; src/core/table/formats.ts:507",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F080",
+      "group": "Планируемые табличные возможности",
+      "name": "Пользовательские стили, пересчёт формул и условное форматирование книги",
+      "status": "missing",
+      "evidence": "docs/REQUIREMENTS_MATRIX.md:T4,T9,T10,T11; src/core/table/formats.ts:507",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F081",
+      "group": "Автоматизация и помощник",
+      "name": "Сценарии вручную, по интервалу и ежедневному расписанию",
+      "status": "pass",
+      "evidence": "test/workflow*.test.ts; test/assistant*.test.ts; test/ui/automation.spec.ts; test/ui/assistant.spec.ts; test/ui/background.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F082",
+      "group": "Автоматизация и помощник",
+      "name": "Новый файл в папке, ожидание окончания копирования и пропуск старых файлов",
+      "status": "pass",
+      "evidence": "test/workflow*.test.ts; test/assistant*.test.ts; test/ui/automation.spec.ts; test/ui/assistant.spec.ts; test/ui/background.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F083",
+      "group": "Автоматизация и помощник",
+      "name": "Очередь, повтор ошибки, отмена и пошаговый журнал",
+      "status": "pass",
+      "evidence": "test/workflow*.test.ts; test/assistant*.test.ts; test/ui/automation.spec.ts; test/ui/assistant.spec.ts; test/ui/background.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F084",
+      "group": "Автоматизация и помощник",
+      "name": "Подтверждение/отклонение меняющих цены шагов",
+      "status": "pass",
+      "evidence": "test/workflow*.test.ts; test/assistant*.test.ts; test/ui/automation.spec.ts; test/ui/assistant.spec.ts; test/ui/background.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F085",
+      "group": "Автоматизация и помощник",
+      "name": "Отчёт/backup/черновики закупки/анализ прайса/условие/уведомление как шаги",
+      "status": "pass",
+      "evidence": "test/workflow*.test.ts; test/assistant*.test.ts; test/ui/automation.spec.ts; test/ui/assistant.spec.ts; test/ui/background.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F086",
+      "group": "Автоматизация и помощник",
+      "name": "Импорт/экспорт workflow, шаблоны и уведомления",
+      "status": "pass",
+      "evidence": "test/workflow*.test.ts; test/assistant*.test.ts; test/ui/automation.spec.ts; test/ui/assistant.spec.ts; test/ui/background.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F087",
+      "group": "Автоматизация и помощник",
+      "name": "Фоновый процесс без видимого окна, один экземпляр и повторное открытие UI",
+      "status": "pass",
+      "evidence": "test/workflow*.test.ts; test/assistant*.test.ts; test/ui/automation.spec.ts; test/ui/assistant.spec.ts; test/ui/background.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F088",
+      "group": "Автоматизация и помощник",
+      "name": "Локальный помощник RU/UK/EN: запрос → план → preview",
+      "status": "pass",
+      "evidence": "test/workflow*.test.ts; test/assistant*.test.ts; test/ui/automation.spec.ts; test/ui/assistant.spec.ts; test/ui/background.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F089",
+      "group": "Автоматизация и помощник",
+      "name": "Действие помощника после подтверждения, защита от повторного применения",
+      "status": "pass",
+      "evidence": "test/workflow*.test.ts; test/assistant*.test.ts; test/ui/automation.spec.ts; test/ui/assistant.spec.ts; test/ui/background.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F090",
+      "group": "Автоматизация и помощник",
+      "name": "Неизвестный/опасный запрос без изменения данных",
+      "status": "pass",
+      "evidence": "test/workflow*.test.ts; test/assistant*.test.ts; test/ui/automation.spec.ts; test/ui/assistant.spec.ts; test/ui/background.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F091",
+      "group": "Внешние контуры",
+      "name": "REST download/upload и сохранённая синхронизация через реальный loopback HTTP",
+      "status": "pass",
+      "evidence": "test/connections.test.ts; test/integrations*.test.ts; test/ui/connections.spec.ts; test/ui/integrations.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F092",
+      "group": "Внешние контуры",
+      "name": "Шифрование тестовых токенов Windows safeStorage и отсутствие plaintext в UI",
+      "status": "pass",
+      "evidence": "test/connections.test.ts; test/integrations*.test.ts; test/ui/connections.spec.ts; test/ui/integrations.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F093",
+      "group": "Внешние контуры",
+      "name": "Telegram/webhook: локальный тестовый сервер, payload, ошибки и workflow",
+      "status": "pass",
+      "evidence": "test/connections.test.ts; test/integrations*.test.ts; test/ui/connections.spec.ts; test/ui/integrations.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F094",
+      "group": "Внешние контуры",
+      "name": "OpenAI-совместимый протокол: локальный сервер, схема ответа и выбор модели",
+      "status": "pass",
+      "evidence": "test/connections.test.ts; test/integrations*.test.ts; test/ui/connections.spec.ts; test/ui/integrations.spec.ts",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F095",
+      "group": "Внешние контуры",
+      "name": "Google Sheets / OneDrive / OAuth PKCE на настоящих аккаунтах",
+      "status": "unverified",
+      "evidence": "test/connections.test.ts; test/integrations.test.ts; docs/CONNECTIONS.md; живые аккаунты не использовались",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F096",
+      "group": "Внешние контуры",
+      "name": "Фактическая доставка сообщения через настоящий Telegram",
+      "status": "unverified",
+      "evidence": "test/connections.test.ts; test/integrations.test.ts; docs/CONNECTIONS.md; живые аккаунты не использовались",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F097",
+      "group": "Внешние контуры",
+      "name": "Платная/внешняя AI-модель и её реальные ответы",
+      "status": "unverified",
+      "evidence": "test/connections.test.ts; test/integrations.test.ts; docs/CONNECTIONS.md; живые аккаунты не использовались",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F098",
+      "group": "Сохранность и доступ",
+      "name": "Создание владельца, вход по PIN и сохранение входного барьера после перезапуска",
+      "status": "pass",
+      "evidence": "test/users.test.ts; test/permissions.test.ts; test/migrations.test.ts; test/backup-retention.test.ts; test/ui/auth.spec.ts; test/ui/app.spec.ts; independent-probes.json:R07,R08",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F099",
+      "group": "Сохранность и доступ",
+      "name": "Роли продавца/наблюдателя/менеджера и запрет IPC за пределами прав",
+      "status": "pass",
+      "evidence": "test/users.test.ts; test/permissions.test.ts; test/migrations.test.ts; test/backup-retention.test.ts; test/ui/auth.spec.ts; test/ui/app.spec.ts; independent-probes.json:R07,R08",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F100",
+      "group": "Сохранность и доступ",
+      "name": "Восстановление PIN, защита последнего владельца и автоблокировка",
+      "status": "pass",
+      "evidence": "test/users.test.ts; test/permissions.test.ts; test/migrations.test.ts; test/backup-retention.test.ts; test/ui/auth.spec.ts; test/ui/app.spec.ts; independent-probes.json:R07,R08",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F101",
+      "group": "Сохранность и доступ",
+      "name": "Повреждённый users.json закрывает доступ",
+      "status": "pass",
+      "evidence": "test/users.test.ts; test/permissions.test.ts; test/migrations.test.ts; test/backup-retention.test.ts; test/ui/auth.spec.ts; test/ui/app.spec.ts; independent-probes.json:R07,R08",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F102",
+      "group": "Сохранность и доступ",
+      "name": "Backup открытой SQLite и восстановление с сохранением предыдущего состояния",
+      "status": "pass",
+      "evidence": "test/users.test.ts; test/permissions.test.ts; test/migrations.test.ts; test/backup-retention.test.ts; test/ui/auth.spec.ts; test/ui/app.spec.ts; independent-probes.json:R07,R08",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F103",
+      "group": "Сохранность и доступ",
+      "name": "Отказ от повреждённой копии без потери текущего каталога",
+      "status": "pass",
+      "evidence": "test/users.test.ts; test/permissions.test.ts; test/migrations.test.ts; test/backup-retention.test.ts; test/ui/auth.spec.ts; test/ui/app.spec.ts; independent-probes.json:R07,R08",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F104",
+      "group": "Сохранность и доступ",
+      "name": "Миграции старой синтетической базы и копия перед миграцией",
+      "status": "pass",
+      "evidence": "test/users.test.ts; test/permissions.test.ts; test/migrations.test.ts; test/backup-retention.test.ts; test/ui/auth.spec.ts; test/ui/app.spec.ts; independent-probes.json:R07,R08",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F105",
+      "group": "Сохранность и доступ",
+      "name": "Проверка целостности SQLite и связности учётных данных",
+      "status": "pass",
+      "evidence": "test/users.test.ts; test/permissions.test.ts; test/migrations.test.ts; test/backup-retention.test.ts; test/ui/auth.spec.ts; test/ui/app.spec.ts; independent-probes.json:R07,R08",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F106",
+      "group": "Сохранность и доступ",
+      "name": "Отдельная демо-база без изменения рабочей синтетической базы",
+      "status": "pass",
+      "evidence": "test/users.test.ts; test/permissions.test.ts; test/migrations.test.ts; test/backup-retention.test.ts; test/ui/auth.spec.ts; test/ui/app.spec.ts; independent-probes.json:R07,R08",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F107",
+      "group": "Сохранность и доступ",
+      "name": "Данные и настройки после штатного перезапуска",
+      "status": "pass",
+      "evidence": "test/users.test.ts; test/permissions.test.ts; test/migrations.test.ts; test/backup-retention.test.ts; test/ui/auth.spec.ts; test/ui/app.spec.ts; independent-probes.json:R07,R08",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F108",
+      "group": "Сохранность и доступ",
+      "name": "Сохранённый COMMIT и откат незавершённой транзакции после process.exit",
+      "status": "pass",
+      "evidence": "test/users.test.ts; test/permissions.test.ts; test/migrations.test.ts; test/backup-retention.test.ts; test/ui/auth.spec.ts; test/ui/app.spec.ts; independent-probes.json:R07,R08",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F109",
+      "group": "Сохранность и доступ",
+      "name": "Ротация errors.log и ограничение ежедневных резервных копий",
+      "status": "pass",
+      "evidence": "test/users.test.ts; test/permissions.test.ts; test/migrations.test.ts; test/backup-retention.test.ts; test/ui/auth.spec.ts; test/ui/app.spec.ts; independent-probes.json:R07,R08",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F110",
+      "group": "UI и запуск",
+      "name": "18 разделов меню, доступность навигации на низком экране",
+      "status": "pass",
+      "evidence": "test/ui/app.spec.ts; test/ui/bigtable.spec.ts; test/ui/purchasing.spec.ts; scaling.png; portable-smoke.log; package-verification.json",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F111",
+      "group": "UI и запуск",
+      "name": "Светлая/тёмная тема и RU/UK/EN",
+      "status": "pass",
+      "evidence": "test/ui/app.spec.ts; test/ui/bigtable.spec.ts; test/ui/purchasing.spec.ts; scaling.png; portable-smoke.log; package-verification.json",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F112",
+      "group": "UI и запуск",
+      "name": "Виртуализация тысячи строк и прокрутка с клавиатуры",
+      "status": "pass",
+      "evidence": "test/ui/app.spec.ts; test/ui/bigtable.spec.ts; test/ui/purchasing.spec.ts; scaling.png; portable-smoke.log; package-verification.json",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F113",
+      "group": "UI и запуск",
+      "name": "Отсутствие общего горизонтального overflow при 1024 px и zoom 125%",
+      "status": "pass",
+      "evidence": "test/ui/app.spec.ts; test/ui/bigtable.spec.ts; test/ui/purchasing.spec.ts; scaling.png; portable-smoke.log; package-verification.json",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F114",
+      "group": "UI и запуск",
+      "name": "Перетаскивание таблицы и подтверждения опасных действий",
+      "status": "pass",
+      "evidence": "test/ui/app.spec.ts; test/ui/bigtable.spec.ts; test/ui/purchasing.spec.ts; scaling.png; portable-smoke.log; package-verification.json",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F115",
+      "group": "UI и запуск",
+      "name": "Запуск текущей сборки Electron и сохранение состояния",
+      "status": "pass",
+      "evidence": "test/ui/app.spec.ts; test/ui/bigtable.spec.ts; test/ui/purchasing.spec.ts; scaling.png; portable-smoke.log; package-verification.json",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F116",
+      "group": "UI и запуск",
+      "name": "Сборка NSIS/Portable/MSI прямым electron-builder",
+      "status": "pass",
+      "evidence": "test/ui/app.spec.ts; test/ui/bigtable.spec.ts; test/ui/purchasing.spec.ts; scaling.png; portable-smoke.log; package-verification.json",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F117",
+      "group": "UI и запуск",
+      "name": "Состав app.asar и совпадение 126 compiled-файлов с текущим dist",
+      "status": "pass",
+      "evidence": "test/ui/app.spec.ts; test/ui/bigtable.spec.ts; test/ui/purchasing.spec.ts; scaling.png; portable-smoke.log; package-verification.json",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F118",
+      "group": "UI и запуск",
+      "name": "Реальный запуск Portable в режиме smoke с отдельной временной базой",
+      "status": "pass",
+      "evidence": "test/ui/app.spec.ts; test/ui/bigtable.spec.ts; test/ui/purchasing.spec.ts; scaling.png; portable-smoke.log; package-verification.json",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F119",
+      "group": "UI и запуск",
+      "name": "Глобальные пользовательские горячие клавиши заявленного плана",
+      "status": "missing",
+      "evidence": "docs/REQUIREMENTS_MATRIX.md:U1; src/renderer",
+      "criticality": "Низкая"
+    },
+    {
+      "id": "F120",
+      "group": "Непроверенные условия",
+      "name": "Мастер NSIS: выбор пути, флажок ярлыка и ярлык Пуск",
+      "status": "unverified",
+      "evidence": "В данном аудите нет чистой VM/сертификата/оборудования; это отсутствие подтверждения, а не установленная поломка",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F121",
+      "group": "Непроверенные условия",
+      "name": "Установка и удаление MSI на чистой системе",
+      "status": "unverified",
+      "evidence": "В данном аудите нет чистой VM/сертификата/оборудования; это отсутствие подтверждения, а не установленная поломка",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F122",
+      "group": "Непроверенные условия",
+      "name": "Обновление старой установленной версии до текущей без потери данных",
+      "status": "unverified",
+      "evidence": "В данном аудите нет чистой VM/сертификата/оборудования; это отсутствие подтверждения, а не установленная поломка",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F123",
+      "group": "Непроверенные условия",
+      "name": "Удаление с сохранением данных и очисткой ярлыков",
+      "status": "unverified",
+      "evidence": "В данном аудите нет чистой VM/сертификата/оборудования; это отсутствие подтверждения, а не установленная поломка",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F124",
+      "group": "Непроверенные условия",
+      "name": "Запуск после перезагрузки Windows и регистрация Task Scheduler установленной версии",
+      "status": "unverified",
+      "evidence": "В данном аудите нет чистой VM/сертификата/оборудования; это отсутствие подтверждения, а не установленная поломка",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F125",
+      "group": "Непроверенные условия",
+      "name": "Windows 10 и другая чистая Windows 11",
+      "status": "unverified",
+      "evidence": "В данном аудите нет чистой VM/сертификата/оборудования; это отсутствие подтверждения, а не установленная поломка",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F126",
+      "group": "Непроверенные условия",
+      "name": "Подписанный сертификатом выпуск, timestamp и проверка доверия Windows",
+      "status": "unverified",
+      "evidence": "В данном аудите нет чистой VM/сертификата/оборудования; это отсутствие подтверждения, а не установленная поломка",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F127",
+      "group": "Непроверенные условия",
+      "name": "Реальный принтер, сканер и экранный диктор",
+      "status": "unverified",
+      "evidence": "В данном аудите нет чистой VM/сертификата/оборудования; это отсутствие подтверждения, а не установленная поломка",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F128",
+      "group": "Непроверенные условия",
+      "name": "Потеря питания/отказ диска и длительный непрерывный прогон",
+      "status": "unverified",
+      "evidence": "В данном аудите нет чистой VM/сертификата/оборудования; это отсутствие подтверждения, а не установленная поломка",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F129",
+      "group": "Непроверенные условия",
+      "name": "Полный успешный удалённый CI именно для текущего рабочего дерева",
+      "status": "unverified",
+      "evidence": "В данном аудите нет чистой VM/сертификата/оборудования; это отсутствие подтверждения, а не установленная поломка",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F130",
+      "group": "Непроверенные условия",
+      "name": "Завершённый специализированный Codex Security scan",
+      "status": "unverified",
+      "evidence": "В данном аудите нет чистой VM/сертификата/оборудования; это отсутствие подтверждения, а не установленная поломка",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F131",
+      "group": "Команды и документация",
+      "name": "Стандартная команда npm run build:win и её lint-gate",
+      "status": "fail",
+      "evidence": "lint.log; build-win-gate.log; eslint.config.mjs",
+      "criticality": "Высокая"
+    },
+    {
+      "id": "F132",
+      "group": "Команды и документация",
+      "name": "Полный стандартный benchmark 10k/100k/500k/1M с записью итогового JSON",
+      "status": "fail",
+      "evidence": "bench-transfer.log; scripts/bench-transfer.ts:135",
+      "criticality": "Средняя"
+    },
+    {
+      "id": "F133",
+      "group": "Команды и документация",
+      "name": "Согласованная документация возможностей текущей 0.3.0",
+      "status": "partial",
+      "evidence": "README.md:37; docs/REQUIREMENTS_MATRIX.md:T1,T6; COMMERCIAL_RELEASE.md",
+      "criticality": "Средняя"
+    }
+  ]
+}

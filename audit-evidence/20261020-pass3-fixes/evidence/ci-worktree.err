@@ -1,0 +1,9 @@
+Test-Path : Путь содержит недопустимые знаки.
+D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\audit-evidence\20261020-pass3-fixes\evidence\clean-ex
+port-ci.ps1:41 знак:17
++       if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { contin ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (D:\Проекты\bisn...ws\357\200\276":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 

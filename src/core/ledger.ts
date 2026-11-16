@@ -10,15 +10,40 @@ import {
   type Document,
   type Line,
 } from "../shared/contracts.js";
+import type {
+  PriceHistoryRow,
+  ProductSupplierRow,
+  ReservationRow,
+} from "../shared/stock.js";
+import { BALANCE_ROWS_LIMIT } from "../shared/limits.js";
 import { Database } from "./database.js";
+import { Lots } from "./lots.js";
 import { add, mulDiv } from "./numbers.js";
+import { INCOMING_SQL, RESERVED_SQL } from "./availability.js";
 import type { z } from "zod";
+
+/** Ссылка на изображение хранится как текст и не загружается: допускаются имена файлов и http(s). */
+function checkImageRef(value: string) {
+  if (/[\u0000-\u001f]/.test(value))
+    throw new Error("Ссылка на изображение содержит управляющие символы");
+  // Схема из двух и более символов — URL; одна буква — диск Windows (C:\...).
+  const scheme = /^([a-z][a-z0-9+.-]+):/i.exec(value)?.[1]?.toLowerCase();
+  if (scheme && scheme !== "http" && scheme !== "https")
+    throw new Error("Изображение: укажите имя файла или ссылку http(s)");
+}
+const localDay = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
 
 export function fingerprint(value: unknown): string {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 export class Ledger {
   constructor(public db: Database) {}
+  get lots() {
+    return new Lots(this.db);
+  }
   audit(action: string, entity: string, details: unknown) {
     this.db.run(
       "INSERT INTO audit(created,action,entity,details) VALUES(?,?,?,?)",
@@ -38,28 +63,46 @@ export class Ledger {
       active: Boolean(p.active),
     };
   }
-  saveProduct(input: ProductInput): Product {
-    return this.db.transaction(() => this.saveProductInside(input));
+  saveProduct(input: ProductInput, source = "manual"): Product {
+    return this.db.transaction(() => this.saveProductInside(input, source));
   }
-  saveProductInside(input: ProductInput): Product {
+  saveProductInside(input: ProductInput, source = "manual"): Product {
     const p = productSchema.parse(input);
     const id = p.id ?? randomUUID();
     const now = new Date().toISOString();
-    if (p.id) {
-      const old = this.product(p.id);
-      if (
-        old.unit !== p.unit &&
-        this.db.one("SELECT id FROM lines WHERE product=? LIMIT 1", id)
-      )
-        throw new Error("Нельзя менять единицу измерения товара с историей");
-    }
+    const old = p.id ? this.product(p.id) : undefined;
+    if (
+      old &&
+      old.unit !== p.unit &&
+      this.db.one("SELECT id FROM lines WHERE product=? LIMIT 1", id)
+    )
+      throw new Error("Нельзя менять единицу измерения товара с историей");
+    // Не переданные поля расширенной карточки сохраняют прежние значения.
+    const next = {
+      wholesale: p.wholesale ?? old?.wholesale ?? 0,
+      manufacturer: p.manufacturer ?? old?.manufacturer ?? "",
+      maximum: p.maximum ?? old?.maximum ?? 0,
+      safety: p.safety ?? old?.safety ?? 0,
+      pack: p.pack ?? old?.pack ?? 0,
+      shelfDays: p.shelfDays ?? old?.shelfDays ?? 0,
+      location: p.location ?? old?.location ?? "",
+      image: p.image ?? old?.image ?? "",
+    };
+    if (next.maximum > 0 && next.maximum < p.minimum)
+      throw new Error("Максимальный запас не может быть меньше минимального");
+    if (next.image) checkImageRef(next.image);
+    if (
+      p.supplier &&
+      !this.db.one("SELECT id FROM suppliers WHERE id=?", p.supplier)
+    )
+      throw new Error("Поставщик не найден");
     if (p.category)
       this.db.run(
         "INSERT OR IGNORE INTO categories(name) VALUES(?)",
         p.category,
       );
     this.db.run(
-      `INSERT INTO products VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET sku=excluded.sku,barcode=excluded.barcode,name=excluded.name,category=excluded.category,brand=excluded.brand,description=excluded.description,unit=excluded.unit,cost=excluded.cost,price=excluded.price,minimum=excluded.minimum,supplier=excluded.supplier,active=excluded.active,tax=excluded.tax,updated=excluded.updated`,
+      `INSERT INTO products(id,sku,barcode,name,category,brand,description,unit,cost,price,minimum,supplier,active,tax,created,updated,wholesale,manufacturer,maximum,safety,pack,shelfDays,location,image) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET sku=excluded.sku,barcode=excluded.barcode,name=excluded.name,category=excluded.category,brand=excluded.brand,description=excluded.description,unit=excluded.unit,cost=excluded.cost,price=excluded.price,minimum=excluded.minimum,supplier=excluded.supplier,active=excluded.active,tax=excluded.tax,updated=excluded.updated,wholesale=excluded.wholesale,manufacturer=excluded.manufacturer,maximum=excluded.maximum,safety=excluded.safety,pack=excluded.pack,shelfDays=excluded.shelfDays,location=excluded.location,image=excluded.image`,
       id,
       p.sku,
       p.barcode || null,
@@ -76,28 +119,80 @@ export class Ledger {
       p.tax,
       now,
       now,
+      next.wholesale,
+      next.manufacturer,
+      next.maximum,
+      next.safety,
+      next.pack,
+      next.shelfDays,
+      next.location,
+      next.image,
     );
+    if (old)
+      for (const [kind, before, after] of [
+        ["price", old.price, p.price],
+        ["cost", old.cost, p.cost],
+        ["wholesale", old.wholesale, next.wholesale],
+      ] as const)
+        if (before !== after)
+          this.recordPrice(id, kind, null, before, after, source);
     this.audit(p.id ? "product.update" : "product.create", id, p);
     return this.product(id);
+  }
+  /** Запись в неизменяемую историю цен (розничная, закупочная, оптовая, цена поставщика). */
+  recordPrice(
+    product: string,
+    kind: "price" | "cost" | "wholesale" | "supplier",
+    ref: string | null,
+    before: number,
+    after: number,
+    source: string,
+  ) {
+    this.db.run(
+      "INSERT INTO price_history(product,kind,ref,oldValue,newValue,created,source) VALUES(?,?,?,?,?,?,?)",
+      product,
+      kind,
+      ref,
+      before,
+      after,
+      new Date().toISOString(),
+      source,
+    );
   }
   bulkPrice(ids: string[], price: number) {
     this.db.transaction(() => {
       for (const id of ids) {
         const p = this.product(id);
-        this.saveProductInside({ ...p, price });
+        this.saveProductInside({ ...p, price }, "bulk");
       }
     });
   }
   saveStore(input: z.infer<typeof actions.storeSave>): Store {
     const id = input.id ?? randomUUID();
     this.db.transaction(() => {
+      const old = input.id
+        ? this.db.one<Store>("SELECT * FROM stores WHERE id=?", id)
+        : undefined;
+      // Отключённую точку нельзя выбрать получателем, поэтому груз, идущий в её адрес, застрял бы
+      // «в пути»: сначала нужно принять перемещения или оставить точку включённой.
+      if (old && old.active && !input.active) {
+        const incoming = this.db.one<{ n: number }>(
+          "SELECT COUNT(*) n FROM documents WHERE kind='transfer' AND status='transit' AND target=?",
+          id,
+        )!.n;
+        if (incoming)
+          throw new Error(
+            `Нельзя отключить «${old.name}»: в её адрес идут перемещения (${incoming}). Сначала подтвердите получение`,
+          );
+      }
       this.db.run(
-        "INSERT INTO stores VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,address=excluded.address,contact=excluded.contact,active=excluded.active",
+        "INSERT INTO stores(id,name,address,contact,active,kind) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,address=excluded.address,contact=excluded.contact,active=excluded.active,kind=excluded.kind",
         id,
         input.name,
         input.address,
         input.contact,
         Number(input.active),
+        input.kind ?? old?.kind ?? "store",
       );
       this.audit("store.save", id, input);
     });
@@ -106,15 +201,45 @@ export class Ledger {
   saveSupplier(input: z.infer<typeof actions.supplierSave>): Supplier {
     const id = input.id ?? randomUUID();
     this.db.transaction(() => {
+      const old = input.id
+        ? this.db.one<Supplier>("SELECT * FROM suppliers WHERE id=?", id)
+        : undefined;
       this.db.run(
-        "INSERT INTO suppliers VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,contact=excluded.contact",
+        "INSERT INTO suppliers(id,name,contact,phone,email,address,currency,paymentTerms,leadDays,minOrder,note,active) VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,contact=excluded.contact,phone=excluded.phone,email=excluded.email,address=excluded.address,currency=excluded.currency,paymentTerms=excluded.paymentTerms,leadDays=excluded.leadDays,minOrder=excluded.minOrder,note=excluded.note,active=excluded.active",
         id,
         input.name,
         input.contact,
+        input.phone ?? old?.phone ?? "",
+        input.email ?? old?.email ?? "",
+        input.address ?? old?.address ?? "",
+        input.currency ?? old?.currency ?? "",
+        input.paymentTerms ?? old?.paymentTerms ?? "",
+        input.leadDays ?? old?.leadDays ?? 0,
+        input.minOrder ?? old?.minOrder ?? 0,
+        input.note ?? old?.note ?? "",
+        input.active === undefined ? (old?.active ?? 1) : Number(input.active),
       );
       this.audit("supplier.save", id, input);
     });
     return this.db.one<Supplier>("SELECT * FROM suppliers WHERE id=?", id)!;
+  }
+  /**
+   * Сквозная нумерация документов: PREFIX-ГГГГ-0001. Счётчик растёт в той же транзакции, что и
+   * документ, поэтому при откате номер не теряется (номера идут без пропусков).
+   */
+  nextNumber(series: string, prefix: string, at = new Date()): string {
+    const year = at.getFullYear();
+    this.db.run(
+      "INSERT INTO numbering(series,year,value) VALUES(?,?,1) ON CONFLICT(series,year) DO UPDATE SET value=value+1",
+      series,
+      year,
+    );
+    const value = this.db.one<{ value: number }>(
+      "SELECT value FROM numbering WHERE series=? AND year=?",
+      series,
+      year,
+    )!.value;
+    return `${prefix}-${year}-${String(value).padStart(4, "0")}`;
   }
   checkStore(id: string) {
     if (!this.db.one("SELECT id FROM stores WHERE id=? AND active=1", id))
@@ -213,6 +338,15 @@ export class Ledger {
       const quantity = p.kind === "adjustment" ? Math.abs(diff) : l.qty;
       if (outgoing && quantity > current.qty)
         throw new Error("Недостаточно товара: " + product.name);
+      // Резервы уменьшают свободный остаток. Инвентаризация отражает фактическое наличие,
+      // поэтому её резервы не ограничивают.
+      if (outgoing && p.kind !== "adjustment") {
+        const free = current.qty - this.reserved(p.store, l.product);
+        if (quantity > free)
+          throw new Error(
+            `Товар в резерве: ${product.name}. Свободно ${free / 1000}, нужно ${quantity / 1000}`,
+          );
+      }
       const cost = outgoing
         ? quantity === current.qty
           ? current.value
@@ -270,9 +404,10 @@ export class Ledger {
     );
     for (const l of lines) {
       if (!l.quantity) continue;
+      const lineId = randomUUID();
       this.db.run(
         "INSERT INTO lines VALUES(?,?,?,?,?,?,?,?)",
-        randomUUID(),
+        lineId,
         p.id,
         l.product,
         l.quantity,
@@ -288,6 +423,28 @@ export class Ledger {
         l.outgoing ? -l.quantity : l.quantity,
         l.outgoing ? -l.cost : l.cost,
       );
+      if (l.batch?.serials.length && this.product(l.product).unit !== "pcs")
+        throw new Error("Серийные номера доступны только для штучного товара");
+      if (l.outgoing)
+        this.lots.outgoing(
+          p.id,
+          lineId,
+          p.store,
+          l.product,
+          l.quantity,
+          p.lotPolicy ?? "fefo",
+          l.batch,
+          p.kind !== "sale",
+        );
+      else
+        this.lots.receipt(
+          p.id,
+          lineId,
+          p.store,
+          l.product,
+          l.quantity,
+          l.batch,
+        );
     }
     this.audit("document." + p.kind, p.id, p);
     return this.document(p.id);
@@ -347,9 +504,10 @@ export class Ledger {
         hash,
       );
       for (const l of lines) {
+        const lineId = randomUUID();
         this.db.run(
           "INSERT INTO lines VALUES(?,?,?,?,?,?,?,?)",
-          randomUUID(),
+          lineId,
           p.id,
           l.product,
           l.qty,
@@ -359,30 +517,234 @@ export class Ledger {
           l.line,
         );
         this.move(p.id, sale.store, l.product, l.qty, l.cost);
+        this.lots.returnLine(
+          p.id,
+          lineId,
+          sale.store,
+          l.line,
+          l.qty,
+          l.product,
+        );
       }
       this.audit("document.return", p.id, p);
       return this.document(p.id);
     });
   }
   receiveTransfer(id: string) {
+    return this.db.transaction(() => this.receiveTransferInside(id));
+  }
+  /** Приёмка внутри уже открытой транзакции (атомарные пакеты: умные перемещения и их отмена). */
+  receiveTransferInside(id: string) {
+    const doc = this.document(id);
+    if (doc.kind !== "transfer" || !doc.target)
+      throw new Error("Это не перемещение");
+    if (doc.status === "received") return doc;
+    const target = this.db.one<{ name: string; active: number }>(
+      "SELECT name,active FROM stores WHERE id=?",
+      doc.target,
+    );
+    if (!target?.active)
+      throw new Error(
+        `Точка-получатель «${target?.name ?? "—"}» отключена. Включите её в разделе «Магазины», чтобы принять перемещение: товар остаётся «в пути» и не потерян`,
+      );
+    for (const l of this.lines(id))
+      this.move(id, doc.target, l.product, l.qty, l.cost);
+    this.lots.receiveTransfer(id, doc.target);
+    this.db.run("UPDATE documents SET status='received' WHERE id=?", id);
+    this.audit("transfer.receive", id, {});
+    return this.document(id);
+  }
+  /**
+   * Остатки по точкам. `pattern` — готовый LIKE-шаблон (`%текст%`) для названия, артикула и штрихкода;
+   * по умолчанию подходит всё. Строк не больше BALANCE_ROWS_LIMIT.
+   */
+  balances(store?: string, pattern = "%"): Balance[] {
+    return this.db.all<Balance>(
+      `SELECT b.*,p.name,p.sku,p.unit,p.minimum,s.name storeName,COALESCE(r.qty,0) reserved,b.qty-COALESCE(r.qty,0) available,COALESCE(i.qty,0) incoming FROM balances b JOIN products p ON p.id=b.product JOIN stores s ON s.id=b.store LEFT JOIN ${RESERVED_SQL} r ON r.store=b.store AND r.product=b.product LEFT JOIN ${INCOMING_SQL} i ON i.store=b.store AND i.product=b.product WHERE (? IS NULL OR b.store=?) AND (storeflow_fold(p.name) LIKE ? ESCAPE '\\' OR storeflow_fold(p.sku) LIKE ? ESCAPE '\\' OR storeflow_fold(p.barcode) LIKE ? ESCAPE '\\') ORDER BY storeflow_sortkey(p.name),p.name,b.store LIMIT ${BALANCE_ROWS_LIMIT}`,
+      store ?? null,
+      store ?? null,
+      pattern,
+      pattern,
+      pattern,
+    );
+  }
+  /** Сумма действующих резервов товара в точке. */
+  reserved(store: string, product: string): number {
+    return this.db.one<{ n: number }>(
+      "SELECT COALESCE(SUM(qty),0) n FROM reservations WHERE store=? AND product=? AND status='active'",
+      store,
+      product,
+    )!.n;
+  }
+  /** Свободный остаток: физический минус резервы. */
+  available(store: string, product: string): number {
+    return this.balance(store, product).qty - this.reserved(store, product);
+  }
+  reservation(id: string): ReservationRow {
+    const row = this.db.one<Omit<ReservationRow, "overdue">>(
+      "SELECT r.id,r.store,s.name storeName,r.product,p.sku,p.name,p.unit,r.qty,r.status,r.customer,r.note,r.until,r.created,r.closed FROM reservations r JOIN stores s ON s.id=r.store JOIN products p ON p.id=r.product WHERE r.id=?",
+      id,
+    );
+    if (!row) throw new Error("Резерв не найден");
+    return {
+      ...row,
+      overdue: row.status === "active" && !!row.until && row.until < localDay(),
+    };
+  }
+  reserve(input: z.output<typeof actions.reservationCreate>): ReservationRow {
     return this.db.transaction(() => {
-      const doc = this.document(id);
-      if (doc.kind !== "transfer" || !doc.target)
-        throw new Error("Это не перемещение");
-      if (doc.status === "received") return doc;
-      this.checkStore(doc.target);
-      for (const l of this.lines(id))
-        this.move(id, doc.target, l.product, l.qty, l.cost);
-      this.db.run("UPDATE documents SET status='received' WHERE id=?", id);
-      this.audit("transfer.receive", id, {});
-      return this.document(id);
+      const id = input.id ?? randomUUID();
+      const hash = fingerprint({ ...input, id });
+      const existing = this.db.one<{ fingerprint: string }>(
+        "SELECT fingerprint FROM reservations WHERE id=?",
+        id,
+      );
+      if (existing) {
+        if (existing.fingerprint !== hash)
+          throw new Error(
+            "Идентификатор резерва уже использован с другими данными",
+          );
+        return this.reservation(id);
+      }
+      this.checkStore(input.store);
+      const product = this.product(input.product);
+      if (!product.active)
+        throw new Error("Товар архивирован: " + product.name);
+      if (product.unit === "pcs" && input.qty % 1000 !== 0)
+        throw new Error("Штучный товар требует целого количества");
+      if (input.until && input.until < localDay())
+        throw new Error("Срок резерва уже прошёл");
+      const free = this.available(input.store, input.product);
+      if (input.qty > free)
+        throw new Error(
+          `Недостаточно свободного товара: ${product.name} (доступно ${Math.max(free, 0) / 1000})`,
+        );
+      this.db.run(
+        "INSERT INTO reservations(id,store,product,qty,status,customer,note,until,created,closed,document,fingerprint) VALUES(?,?,?,?,'active',?,?,?,?,NULL,NULL,?)",
+        id,
+        input.store,
+        input.product,
+        input.qty,
+        input.customer,
+        input.note,
+        input.until ?? null,
+        new Date().toISOString(),
+        hash,
+      );
+      this.audit("reservation.create", id, input);
+      return this.reservation(id);
     });
   }
-  balances(store?: string): Balance[] {
-    return this.db.all<Balance>(
-      `SELECT b.*,p.name,p.sku,p.unit,p.minimum,s.name storeName FROM balances b JOIN products p ON p.id=b.product JOIN stores s ON s.id=b.store WHERE (? IS NULL OR b.store=?) ORDER BY p.name LIMIT 1000`,
-      store ?? null,
-      store ?? null,
+  releaseReservation(id: string): ReservationRow {
+    return this.db.transaction(() => {
+      const row = this.reservation(id);
+      if (row.status === "released") return row;
+      if (row.status !== "active")
+        throw new Error("Исполненный резерв нельзя снять");
+      this.db.run(
+        "UPDATE reservations SET status='released',closed=? WHERE id=?",
+        new Date().toISOString(),
+        id,
+      );
+      this.audit("reservation.release", id, {});
+      return this.reservation(id);
+    });
+  }
+  productSuppliers(product: string): ProductSupplierRow[] {
+    this.product(product);
+    const rows = this.db.all<Omit<ProductSupplierRow, "primary">>(
+      `SELECT ps.product,ps.supplier,s.name supplierName,ps.code,ps.price,ps.moq,ps.pack,ps.leadDays,ps.note FROM product_suppliers ps JOIN suppliers s ON s.id=ps.supplier WHERE ps.product=? ORDER BY storeflow_sortkey(s.name),s.name,s.id`,
+      product,
+    );
+    const main = this.db.one<{ supplier: string | null; name: string | null }>(
+      "SELECT p.supplier,s.name FROM products p LEFT JOIN suppliers s ON s.id=p.supplier WHERE p.id=?",
+      product,
+    );
+    const result: ProductSupplierRow[] = rows.map((r) => ({
+      ...r,
+      primary: r.supplier === main?.supplier,
+    }));
+    // Основной поставщик из карточки товара показываем всегда, даже без цены и кода.
+    if (main?.supplier && !rows.some((r) => r.supplier === main.supplier))
+      result.unshift({
+        product,
+        supplier: main.supplier,
+        supplierName: main.name ?? "",
+        code: "",
+        price: 0,
+        moq: 0,
+        pack: 0,
+        leadDays: 0,
+        note: "",
+        primary: true,
+      });
+    return result;
+  }
+  saveProductSupplier(
+    input: z.output<typeof actions.productSupplierSave>,
+    source = "manual",
+  ): ProductSupplierRow[] {
+    return this.db.transaction(() => {
+      this.product(input.product);
+      const supplier = this.db.one<{ id: string }>(
+        "SELECT id FROM suppliers WHERE id=?",
+        input.supplier,
+      );
+      if (!supplier) throw new Error("Поставщик не найден");
+      const old = this.db.one<{ price: number }>(
+        "SELECT price FROM product_suppliers WHERE product=? AND supplier=?",
+        input.product,
+        input.supplier,
+      );
+      this.db.run(
+        "INSERT INTO product_suppliers(product,supplier,code,price,moq,pack,leadDays,note,updated) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(product,supplier) DO UPDATE SET code=excluded.code,price=excluded.price,moq=excluded.moq,pack=excluded.pack,leadDays=excluded.leadDays,note=excluded.note,updated=excluded.updated",
+        input.product,
+        input.supplier,
+        input.code,
+        input.price,
+        input.moq,
+        input.pack,
+        input.leadDays,
+        input.note,
+        new Date().toISOString(),
+      );
+      if (old && old.price !== input.price)
+        this.recordPrice(
+          input.product,
+          "supplier",
+          input.supplier,
+          old.price,
+          input.price,
+          source,
+        );
+      if (input.primary)
+        this.db.run(
+          "UPDATE products SET supplier=?,updated=? WHERE id=?",
+          input.supplier,
+          new Date().toISOString(),
+          input.product,
+        );
+      this.audit("productSupplier.save", input.product, input);
+      return this.productSuppliers(input.product);
+    });
+  }
+  deleteProductSupplier(product: string, supplier: string) {
+    return this.db.transaction(() => {
+      this.db.run(
+        "DELETE FROM product_suppliers WHERE product=? AND supplier=?",
+        product,
+        supplier,
+      );
+      this.audit("productSupplier.delete", product, { supplier });
+      return this.productSuppliers(product);
+    });
+  }
+  priceHistory(product: string | undefined, limit: number): PriceHistoryRow[] {
+    return this.db.all<PriceHistoryRow>(
+      `SELECT h.id,h.product,p.sku,p.name,h.kind,h.ref,s.name refName,h.oldValue,h.newValue,h.created,h.source FROM price_history h JOIN products p ON p.id=h.product LEFT JOIN suppliers s ON s.id=h.ref WHERE (? IS NULL OR h.product=?) ORDER BY h.id DESC LIMIT ?`,
+      product ?? null,
+      product ?? null,
+      limit,
     );
   }
 }

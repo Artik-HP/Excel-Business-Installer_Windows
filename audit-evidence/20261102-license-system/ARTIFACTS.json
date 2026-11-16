@@ -1,0 +1,20 @@
+[
+  {
+    "file": "local-work/stages/20261102-license-system/client-release/StoreFlow-Setup-5.5.0.exe",
+    "bytes": 122971135,
+    "sha256": "C8DFA01B808D16F43BC85D3A3A0D9445296F6603BD5FC67866269F2326BAE3F7",
+    "authenticode": "NotSigned"
+  },
+  {
+    "file": "local-work/stages/20261102-license-system/client-release/StoreFlow-Portable-5.5.0.exe",
+    "bytes": 122227567,
+    "sha256": "F17259609F4662D895BC1EEB3960AF273DEC134126C771B6DE24E044CDB6C562",
+    "authenticode": "NotSigned"
+  },
+  {
+    "file": "local-work/stages/20261102-license-system/manager-complete-artifacts/Excel Business License Manager.exe",
+    "bytes": 386793384,
+    "sha256": "E9D435C5928FD68865AF883A660174D4A2B7EECF52FFAF5A52FCEFEE4764D7BE",
+    "authenticode": "NotSigned"
+  }
+]

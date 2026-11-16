@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "version": "0.4.2",
+  "checkedAt": "2026-10-23T00:45:19.027Z",
+  "compiledFilesMatch": 157,
+  "documentsMatch": 28,
+  "sourceDocumentsMatch": 27,
+  "postBuildNote": "COMMERCIAL_PLAN.md contains post-build acceptance results; its packaged snapshot is retained",
+  "readmeMatches": true,
+  "updaterMetadata": "CHECKED",
+  "files": [
+    {
+      "file": "StoreFlow-Setup-0.4.2.exe",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\artifacts-final\\StoreFlow-Setup-0.4.2.exe",
+      "bytes": 121339364,
+      "sha256": "F89C9DB2091899C352A999D15C705A2ECB68904101695621B335F68E0D31891C"
+    },
+    {
+      "file": "StoreFlow-Portable-0.4.2.exe",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\artifacts-final\\StoreFlow-Portable-0.4.2.exe",
+      "bytes": 121201728,
+      "sha256": "B87A7B65EFD3074832D69C9BEFE482945AFE79C692725A74C8C3DA5DE8007AF0"
+    },
+    {
+      "file": "StoreFlow-Setup-0.4.2.exe.blockmap",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\artifacts-final\\StoreFlow-Setup-0.4.2.exe.blockmap",
+      "bytes": 126810,
+      "sha256": "79AA88C6A1F09B4FB7C552A75B5D85388325D885C8CC60772682A2D8F8FD0214"
+    },
+    {
+      "file": "latest.yml",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\artifacts-final\\latest.yml",
+      "bytes": 347,
+      "sha256": "5E123D14056970B20CFA723F3813E98380534B38DAB364C5E29627B34A03EC0C"
+    },
+    {
+      "file": "win-unpacked/resources/app.asar",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\resources\\app.asar",
+      "bytes": 82707788,
+      "sha256": "AD62D6A1499ADA3796A27EBF9B6BDBFA1511E862440CEB016659FBCB16C38A85"
+    },
+    {
+      "file": "win-unpacked/StoreFlow Business Manager.exe",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+      "bytes": 246306304,
+      "sha256": "BAC6C28EBB4F91C54D0DEC81892D7E302BC952C216A8905B95199F6BFE5CA068"
+    }
+  ]
+}

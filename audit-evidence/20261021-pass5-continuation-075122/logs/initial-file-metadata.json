@@ -1,0 +1,2142 @@
+[
+  {
+    "path": ".vscode/extensions.json",
+    "bytes": 72,
+    "modified": "2026-10-21T07:28:56.1263612+03:00"
+  },
+  {
+    "path": ".vscode/launch.json",
+    "bytes": 301,
+    "modified": "2026-10-21T07:28:55.4374666+03:00"
+  },
+  {
+    "path": ".vscode/settings.json",
+    "bytes": 223,
+    "modified": "2026-10-21T07:28:55.9928054+03:00"
+  },
+  {
+    "path": ".vscode/tasks.json",
+    "bytes": 278,
+    "modified": "2026-10-21T07:28:55.1390266+03:00"
+  },
+  {
+    "path": "HANDOFF.md",
+    "bytes": 28366,
+    "modified": "2026-10-20T22:52:24.9126632+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/01-MATRIX.md",
+    "bytes": 25977,
+    "modified": "2026-10-20T00:10:37.4218847+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/02-FIXES.md",
+    "bytes": 15732,
+    "modified": "2026-10-19T23:11:00.9729109+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/03-VERIFICATION.md",
+    "bytes": 41236,
+    "modified": "2026-10-20T00:12:47.7088079+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/04-OWNER-DECISIONS.md",
+    "bytes": 26775,
+    "modified": "2026-10-19T23:44:36.8707568+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/05-BLOCKERS-AND-MISSING-FEATURES.md",
+    "bytes": 16018,
+    "modified": "2026-10-19T23:44:31.3493004+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/06-READINESS.md",
+    "bytes": 18794,
+    "modified": "2026-10-19T23:46:00.8096702+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/PROGRESS.md",
+    "bytes": 54892,
+    "modified": "2026-10-20T00:11:04.0396851+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/bench-ab.sh",
+    "bytes": 2411,
+    "modified": "2026-10-20T00:04:50.5087276+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/ci-followup.err",
+    "bytes": 0,
+    "modified": "2026-10-19T23:23:05.6758890+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/ci-followup.out",
+    "bytes": 374,
+    "modified": "2026-10-19T23:24:14.0750906+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/ci-followup.started",
+    "bytes": 24,
+    "modified": "2026-10-19T23:23:05.6553471+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/ci-head-full.err",
+    "bytes": 0,
+    "modified": "2026-10-19T23:24:35.1734326+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/ci-head-full.out",
+    "bytes": 514,
+    "modified": "2026-10-19T23:42:10.3187823+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/ci-head-full.started",
+    "bytes": 28,
+    "modified": "2026-10-19T23:24:35.1579798+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/ci-head.err",
+    "bytes": 0,
+    "modified": "2026-10-19T23:00:19.2938476+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/ci-head.out",
+    "bytes": 297,
+    "modified": "2026-10-19T23:02:08.9600317+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/ci-head.started",
+    "bytes": 23,
+    "modified": "2026-10-19T23:00:19.2728448+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/ci-worktree.err",
+    "bytes": 569,
+    "modified": "2026-10-19T23:02:25.9697351+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/ci-worktree.out",
+    "bytes": 515,
+    "modified": "2026-10-19T23:22:44.4116874+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/ci-worktree.started",
+    "bytes": 27,
+    "modified": "2026-10-19T23:02:25.2986006+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/clean-export-ci.ps1",
+    "bytes": 5116,
+    "modified": "2026-10-19T23:23:22.5536426+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/clean-export-followup.ps1",
+    "bytes": 2465,
+    "modified": "2026-10-19T23:23:00.4476707+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/clean-export-head-quick-gates/export-info.txt",
+    "bytes": 56,
+    "modified": "2026-10-19T23:23:29.2800521+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/clean-export-head-quick-gates/summary.json",
+    "bytes": 788,
+    "modified": "2026-10-19T23:23:29.2785718+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/clean-export-head/export-info.txt",
+    "bytes": 178,
+    "modified": "2026-10-19T23:25:00.3752582+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/clean-export-head/summary.json",
+    "bytes": 1390,
+    "modified": "2026-10-19T23:42:10.1877895+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/clean-export-worktree/export-info.txt",
+    "bytes": 56,
+    "modified": "2026-10-19T23:02:29.3468049+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/clean-export-worktree/followup-summary.json",
+    "bytes": 223,
+    "modified": "2026-10-19T23:24:14.0032075+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/clean-export-worktree/summary.json",
+    "bytes": 1394,
+    "modified": "2026-10-19T23:22:44.3367138+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/cleanup-own-temp.ps1",
+    "bytes": 2300,
+    "modified": "2026-10-20T00:11:37.0048840+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/compare-manifests.cjs",
+    "bytes": 991,
+    "modified": "2026-10-19T22:56:05.8343433+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/dist-manifest.cjs",
+    "bytes": 1548,
+    "modified": "2026-10-19T22:55:43.4807873+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final-boundary-check.ps1",
+    "bytes": 3402,
+    "modified": "2026-10-19T23:42:36.9792685+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final-run.ps1",
+    "bytes": 6671,
+    "modified": "2026-10-19T12:42:02.6883780+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/artifact-hashes.json",
+    "bytes": 1338,
+    "modified": "2026-10-19T22:41:39.8432855+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/new-1.err",
+    "bytes": 0,
+    "modified": "2026-10-20T00:00:17.4625492+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/new-1.json",
+    "bytes": 903,
+    "modified": "2026-10-20T00:01:20.4960961+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/new-1.out",
+    "bytes": 647,
+    "modified": "2026-10-20T00:01:20.4356901+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/new-2.err",
+    "bytes": 0,
+    "modified": "2026-10-20T00:02:20.4339701+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/new-2.json",
+    "bytes": 902,
+    "modified": "2026-10-20T00:03:21.4821841+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/new-2.out",
+    "bytes": 646,
+    "modified": "2026-10-20T00:03:21.4406566+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/old-1.err",
+    "bytes": 957,
+    "modified": "2026-10-20T00:02:20.1636519+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/old-1.out",
+    "bytes": 452,
+    "modified": "2026-10-20T00:02:20.2947770+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/old-2.err",
+    "bytes": 957,
+    "modified": "2026-10-20T00:04:20.1479269+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/old-2.out",
+    "bytes": 452,
+    "modified": "2026-10-20T00:04:20.2671166+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-1c1edc2/run.out",
+    "bytes": 115,
+    "modified": "2026-10-20T00:04:50.4766054+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/new-1.err",
+    "bytes": 0,
+    "modified": "2026-10-20T00:05:22.3491340+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/new-1.json",
+    "bytes": 903,
+    "modified": "2026-10-20T00:06:24.6640059+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/new-1.out",
+    "bytes": 647,
+    "modified": "2026-10-20T00:06:24.6122617+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/new-2.err",
+    "bytes": 0,
+    "modified": "2026-10-20T00:07:25.9469904+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/new-2.json",
+    "bytes": 902,
+    "modified": "2026-10-20T00:08:27.4585536+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/new-2.out",
+    "bytes": 646,
+    "modified": "2026-10-20T00:08:27.4079734+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/old-1.err",
+    "bytes": 0,
+    "modified": "2026-10-20T00:06:24.7826649+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/old-1.json",
+    "bytes": 902,
+    "modified": "2026-10-20T00:07:25.8170883+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/old-1.out",
+    "bytes": 646,
+    "modified": "2026-10-20T00:07:25.7375961+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/old-2.err",
+    "bytes": 0,
+    "modified": "2026-10-20T00:08:27.5694657+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/old-2.json",
+    "bytes": 903,
+    "modified": "2026-10-20T00:09:27.9288133+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-43c7e91/old-2.out",
+    "bytes": 647,
+    "modified": "2026-10-20T00:09:27.8703799+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/new-1.err",
+    "bytes": 0,
+    "modified": "2026-10-19T23:55:11.6443812+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/new-1.json",
+    "bytes": 902,
+    "modified": "2026-10-19T23:56:12.9055614+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/new-1.out",
+    "bytes": 646,
+    "modified": "2026-10-19T23:56:12.8493106+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/new-2.err",
+    "bytes": 0,
+    "modified": "2026-10-19T23:56:13.3730109+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/new-2.json",
+    "bytes": 899,
+    "modified": "2026-10-19T23:57:15.5579200+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/new-2.out",
+    "bytes": 643,
+    "modified": "2026-10-19T23:57:15.5139292+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/old-1.err",
+    "bytes": 177,
+    "modified": "2026-10-19T23:56:13.1222441+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/old-1.out",
+    "bytes": 9,
+    "modified": "2026-10-19T23:56:13.1232767+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/old-2.err",
+    "bytes": 177,
+    "modified": "2026-10-19T23:57:15.6631234+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/old-2.out",
+    "bytes": 9,
+    "modified": "2026-10-19T23:57:15.6641333+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-first-attempt/run.out",
+    "bytes": 114,
+    "modified": "2026-10-19T23:57:41.6260163+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/new-1.err",
+    "bytes": 0,
+    "modified": "2026-10-19T23:57:43.2068831+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/new-1.json",
+    "bytes": 903,
+    "modified": "2026-10-19T23:58:45.3395815+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/new-1.out",
+    "bytes": 647,
+    "modified": "2026-10-19T23:58:45.2912503+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/new-2.err",
+    "bytes": 0,
+    "modified": "2026-10-19T23:58:45.5655656+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/new-2.json",
+    "bytes": 902,
+    "modified": "2026-10-19T23:59:46.2437316+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/new-2.out",
+    "bytes": 646,
+    "modified": "2026-10-19T23:59:46.1999195+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/old-1.err",
+    "bytes": 177,
+    "modified": "2026-10-19T23:58:45.4471603+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/old-1.out",
+    "bytes": 9,
+    "modified": "2026-10-19T23:58:45.4481623+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/old-2.err",
+    "bytes": 177,
+    "modified": "2026-10-19T23:59:46.3545440+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/old-2.out",
+    "bytes": 9,
+    "modified": "2026-10-19T23:59:46.3565444+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-second-attempt/run.out",
+    "bytes": 115,
+    "modified": "2026-10-19T23:59:49.1371698+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab-summary.txt",
+    "bytes": 900,
+    "modified": "2026-10-20T00:10:07.4586921+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab.err",
+    "bytes": 148,
+    "modified": "2026-10-19T23:55:08.9563705+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab.out",
+    "bytes": 114,
+    "modified": "2026-10-19T23:57:15.7758716+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab.started",
+    "bytes": 18,
+    "modified": "2026-10-19T23:55:08.6344415+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab2.err",
+    "bytes": 148,
+    "modified": "2026-10-19T23:57:41.9172265+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab2.out",
+    "bytes": 115,
+    "modified": "2026-10-19T23:59:46.4627653+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab2.started",
+    "bytes": 19,
+    "modified": "2026-10-19T23:57:41.6974707+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab3.err",
+    "bytes": 0,
+    "modified": "2026-10-19T23:59:49.2455703+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab3.out",
+    "bytes": 115,
+    "modified": "2026-10-20T00:04:20.3873930+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab3.started",
+    "bytes": 19,
+    "modified": "2026-10-19T23:59:49.2044961+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab4.err",
+    "bytes": 0,
+    "modified": "2026-10-20T00:04:50.6754692+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab4.out",
+    "bytes": 115,
+    "modified": "2026-10-20T00:09:28.0211064+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-ab4.started",
+    "bytes": 19,
+    "modified": "2026-10-20T00:04:50.6321798+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-final.err",
+    "bytes": 0,
+    "modified": "2026-10-19T23:48:49.4657696+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-final.out",
+    "bytes": 2462,
+    "modified": "2026-10-19T23:50:39.1616965+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-final.started",
+    "bytes": 21,
+    "modified": "2026-10-19T23:48:49.4101489+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/bench-results-FINAL.json",
+    "bytes": 3250,
+    "modified": "2026-10-19T23:50:47.4124676+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/cleanup-own-temp-2.json",
+    "bytes": 652,
+    "modified": "2026-10-20T00:11:46.9433896+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/cleanup-own-temp.err",
+    "bytes": 0,
+    "modified": "2026-10-19T23:47:33.0366869+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/cleanup-own-temp.json",
+    "bytes": 2553,
+    "modified": "2026-10-19T23:47:55.2899513+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/dist-compare.json",
+    "bytes": 83,
+    "modified": "2026-10-19T22:56:08.9221315+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/dist-manifest-AFTER-rebuild.json",
+    "bytes": 14545,
+    "modified": "2026-10-19T22:56:01.4035574+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/dist-manifest-BEFORE-rebuild.json",
+    "bytes": 14545,
+    "modified": "2026-10-19T22:55:46.1190687+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/final-boundary-check-last.json",
+    "bytes": 2026,
+    "modified": "2026-10-20T00:13:00.4055381+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/final-boundary-check.err",
+    "bytes": 0,
+    "modified": "2026-10-19T23:48:09.2060876+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/final-boundary-check.json",
+    "bytes": 2026,
+    "modified": "2026-10-19T23:48:10.4132255+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/final-run-summary.json",
+    "bytes": 1143,
+    "modified": "2026-10-19T22:41:39.2721566+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/final-run.err",
+    "bytes": 0,
+    "modified": "2026-10-19T22:23:24.3690103+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/final-run.out",
+    "bytes": 478,
+    "modified": "2026-10-19T22:41:40.7728782+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/final-run.started",
+    "bytes": 25,
+    "modified": "2026-10-19T22:23:24.3468454+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/packaged-smoke.png",
+    "bytes": 96804,
+    "modified": "2026-10-19T22:36:37.0618057+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/portable-smoke.json",
+    "bytes": 317,
+    "modified": "2026-10-19T22:47:52.4036350+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/portable-smoke.out",
+    "bytes": 318,
+    "modified": "2026-10-19T22:47:52.4171518+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/portable-smoke.png",
+    "bytes": 96804,
+    "modified": "2026-10-19T22:47:52.0354431+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/probes-final-2.err",
+    "bytes": 0,
+    "modified": "2026-10-19T23:53:07.4009849+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/probes-final-2.out",
+    "bytes": 1313,
+    "modified": "2026-10-19T23:54:51.7445195+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/probes-final-2.started",
+    "bytes": 23,
+    "modified": "2026-10-19T23:53:07.3551254+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/probes-final.err",
+    "bytes": 0,
+    "modified": "2026-10-19T23:50:47.6658390+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/probes-final.out",
+    "bytes": 1453,
+    "modified": "2026-10-19T23:52:32.6423696+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/probes-final.started",
+    "bytes": 22,
+    "modified": "2026-10-19T23:50:47.6263101+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/run-info.txt",
+    "bytes": 495,
+    "modified": "2026-10-19T22:41:40.6729911+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/final/unpacked-exe-hash.json",
+    "bytes": 207,
+    "modified": "2026-10-19T22:41:40.1844270+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/electron-builder.install-test-msi.cjs",
+    "bytes": 1266,
+    "modified": "2026-10-19T12:37:52.3151718+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/electron-builder.install-test.cjs",
+    "bytes": 1990,
+    "modified": "2026-10-19T12:37:52.3140655+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/install-test-default.json",
+    "bytes": 15584,
+    "modified": "2026-10-19T22:46:49.6852367+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/install-test-msi.json",
+    "bytes": 12616,
+    "modified": "2026-10-19T22:54:58.0853980+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/install-test-msi.ps1",
+    "bytes": 9587,
+    "modified": "2026-10-19T12:37:52.3131534+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/install-test-nodesktop.json",
+    "bytes": 11008,
+    "modified": "2026-10-19T22:47:17.3275234+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/install-test.ps1",
+    "bytes": 11364,
+    "modified": "2026-10-19T12:37:52.3131534+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/msi-inspect-final.json",
+    "bytes": 2008,
+    "modified": "2026-10-19T22:43:43.6052796+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/msi-inspect.ps1",
+    "bytes": 1857,
+    "modified": "2026-10-19T12:37:52.3140655+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/msi-test-run.err",
+    "bytes": 0,
+    "modified": "2026-10-19T22:48:00.5066590+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/msi-test-run.out",
+    "bytes": 310,
+    "modified": "2026-10-19T22:54:58.1743499+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/msi-test-run.ps1",
+    "bytes": 1945,
+    "modified": "2026-10-19T12:37:52.3121376+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/msi-test.started",
+    "bytes": 24,
+    "modified": "2026-10-19T22:48:00.4826567+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/post-run-summary.json",
+    "bytes": 1364,
+    "modified": "2026-10-19T22:47:17.3822494+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/post-run.err",
+    "bytes": 0,
+    "modified": "2026-10-19T22:43:42.4803478+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/post-run.out",
+    "bytes": 468,
+    "modified": "2026-10-19T22:47:17.4636287+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/post-run.ps1",
+    "bytes": 4490,
+    "modified": "2026-10-19T12:37:52.3100621+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/install/post-run.started",
+    "bytes": 24,
+    "modified": "2026-10-19T22:43:42.4632670+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/bench-transfer-1M/bench-results-OLD-16.10.json",
+    "bytes": 3263,
+    "modified": "2026-10-19T11:40:39.2325379+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/bench-transfer-1M/bench.err",
+    "bytes": 0,
+    "modified": "2026-10-19T11:40:39.4171067+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/bench-transfer-1M/bench.out",
+    "bytes": 2361,
+    "modified": "2026-10-19T11:42:16.4598632+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/bench-transfer-1M/bench.time",
+    "bytes": 92,
+    "modified": "2026-10-19T11:42:16.6903052+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/final-probes-first-attempt/summary.json",
+    "bytes": 1826,
+    "modified": "2026-10-19T23:52:56.7491875+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/final-probes/summary.json",
+    "bytes": 1671,
+    "modified": "2026-10-19T23:54:51.7055116+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/o13-batch.time",
+    "bytes": 230,
+    "modified": "2026-10-19T12:51:22.0532253+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/o15-native-dialog-DEV-trial.json",
+    "bytes": 1517,
+    "modified": "2026-10-19T12:45:58.1331559+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/o15-native-dialog-PACKAGED.json",
+    "bytes": 1514,
+    "modified": "2026-10-19T22:42:25.7532845+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/preserved-probes/summary.json",
+    "bytes": 1898,
+    "modified": "2026-10-19T22:43:15.5284027+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-final.err",
+    "bytes": 175,
+    "modified": "2026-10-19T22:59:48.1787622+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-final.out",
+    "bytes": 835,
+    "modified": "2026-10-19T22:59:57.0053316+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-final.started",
+    "bytes": 27,
+    "modified": "2026-10-19T22:56:25.8367876+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-long-1.err",
+    "bytes": 4246,
+    "modified": "2026-10-19T11:39:15.9810694+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-long-1.out",
+    "bytes": 0,
+    "modified": "2026-10-19T11:26:16.5726343+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-long-1.time",
+    "bytes": 40,
+    "modified": "2026-10-19T11:39:16.0706289+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-long-2.err",
+    "bytes": 6015,
+    "modified": "2026-10-19T12:51:14.2007065+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-long-2.out",
+    "bytes": 7075,
+    "modified": "2026-10-19T12:51:14.4391792+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-sales-1.err",
+    "bytes": 175,
+    "modified": "2026-10-19T12:21:04.1911293+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-sales-1.out",
+    "bytes": 864,
+    "modified": "2026-10-19T12:21:04.3730991+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-sales-2.err",
+    "bytes": 175,
+    "modified": "2026-10-19T12:24:34.8510843+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-sales-2.out",
+    "bytes": 808,
+    "modified": "2026-10-19T12:24:35.1104344+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-sales-3.err",
+    "bytes": 175,
+    "modified": "2026-10-19T12:28:05.9482941+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/sales-stall-sales-3.out",
+    "bytes": 808,
+    "modified": "2026-10-19T12:28:06.1798643+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/logs/ui-affected-limits2.time",
+    "bytes": 59,
+    "modified": "2026-10-19T11:55:25.4414326+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/o15-packaged-native-dialog.ps1",
+    "bytes": 5463,
+    "modified": "2026-10-19T12:45:48.7062636+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/portable-smoke-runid.mjs",
+    "bytes": 2763,
+    "modified": "2026-10-19T22:45:11.0962520+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/core-message-inventory.mjs",
+    "bytes": 3051,
+    "modified": "2026-10-19T10:35:06.0463077+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/crash-ledger-probe.mjs",
+    "bytes": 7563,
+    "modified": "2026-10-19T21:49:33.8567367+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/crash-transfer-child.mts",
+    "bytes": 1567,
+    "modified": "2026-10-19T12:24:26.3302569+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/crash-transfer-probe.mts",
+    "bytes": 5546,
+    "modified": "2026-10-19T12:24:26.3597039+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/d9-cloud-csv-repro.mts",
+    "bytes": 8125,
+    "modified": "2026-10-19T10:06:48.6691754+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/d9-locked-destination-probe.mts",
+    "bytes": 5869,
+    "modified": "2026-10-19T10:18:04.1969452+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/decision-probes.mts",
+    "bytes": 13250,
+    "modified": "2026-10-19T12:20:00.2187577+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/error-prefix-probe.mjs",
+    "bytes": 2120,
+    "modified": "2026-10-19T12:08:15.2485436+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/list-limits-probe.mts",
+    "bytes": 4525,
+    "modified": "2026-10-19T11:17:32.8001379+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/metrics-after-probe.mts",
+    "bytes": 4196,
+    "modified": "2026-10-19T10:33:09.9018380+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/metrics-query-variants.mts",
+    "bytes": 6863,
+    "modified": "2026-10-19T10:28:28.1286219+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/metrics-scale-probe.mts",
+    "bytes": 6612,
+    "modified": "2026-10-19T10:26:57.5003603+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/o15-after-dialog-probe.mjs",
+    "bytes": 4894,
+    "modified": "2026-10-19T12:05:39.0820366+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/o15-dialog-stub.cjs",
+    "bytes": 1388,
+    "modified": "2026-10-19T11:53:56.6647429+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/o15-startup-dialog-probe.mjs",
+    "bytes": 7581,
+    "modified": "2026-10-19T12:16:57.4885137+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/o15-startup-dialog-result.json",
+    "bytes": 15002,
+    "modified": "2026-10-20T04:17:29.6602690+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/regex-guard-child.mts",
+    "bytes": 2548,
+    "modified": "2026-10-19T10:19:48.7457974+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/regex-guard-probe.mts",
+    "bytes": 8457,
+    "modified": "2026-10-19T10:20:48.5983256+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/regex-long-cell-probe.mts",
+    "bytes": 2859,
+    "modified": "2026-10-19T10:22:04.3791992+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl-long-1.json",
+    "bytes": 141719,
+    "modified": "2026-10-19T11:39:11.3129760+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl-long-2.json",
+    "bytes": 252451,
+    "modified": "2026-10-19T12:51:14.4361795+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl-sales-1.json",
+    "bytes": 43279,
+    "modified": "2026-10-19T12:21:04.3710980+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl-sales-2.json",
+    "bytes": 43279,
+    "modified": "2026-10-19T12:24:35.1084310+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl-sales-3.json",
+    "bytes": 43279,
+    "modified": "2026-10-19T12:28:06.1778648+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl-sales-final.json",
+    "bytes": 43279,
+    "modified": "2026-10-19T22:59:48.4559088+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/sales-stall-crawl.mjs",
+    "bytes": 16310,
+    "modified": "2026-10-19T11:39:51.6300323+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/snapshot-cost-probe.mts",
+    "bytes": 2074,
+    "modified": "2026-10-19T12:28:56.8609135+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/probes/table-read-limits-probe.mts",
+    "bytes": 3678,
+    "modified": "2026-10-19T12:48:59.4572353+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/run-pass2-probes.mjs",
+    "bytes": 4580,
+    "modified": "2026-10-19T23:52:59.2472555+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/evidence/run-preserved-probes.mjs",
+    "bytes": 3915,
+    "modified": "2026-10-19T12:39:48.8066253+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/PROGRESS.md",
+    "bytes": 28247,
+    "modified": "2026-10-20T07:46:38.1709126+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/REPORT.md",
+    "bytes": 25266,
+    "modified": "2026-10-20T07:49:54.6479650+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/callers-cpuprofile.cjs",
+    "bytes": 1605,
+    "modified": "2026-10-20T02:51:42.1198763+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/ci-worktree.err",
+    "bytes": 563,
+    "modified": "2026-10-20T04:22:38.1771948+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/ci-worktree.out",
+    "bytes": 497,
+    "modified": "2026-10-20T04:43:53.9369485+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/ci-worktree.started",
+    "bytes": 18,
+    "modified": "2026-10-20T04:22:36.9882670+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/clean-export-ci.ps1",
+    "bytes": 5143,
+    "modified": "2026-10-20T04:17:10.7410332+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/clean-export-worktree/export-info.txt",
+    "bytes": 178,
+    "modified": "2026-10-20T04:22:41.9440564+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/clean-export-worktree/summary.json",
+    "bytes": 1394,
+    "modified": "2026-10-20T04:43:53.8443644+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final-boundary-check.ps1",
+    "bytes": 3524,
+    "modified": "2026-10-20T07:42:39.2949111+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final-run.ps1",
+    "bytes": 6717,
+    "modified": "2026-10-20T03:47:11.9788117+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/artifact-hashes.json",
+    "bytes": 1338,
+    "modified": "2026-10-20T04:05:43.1045461+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/bench.out",
+    "bytes": 2391,
+    "modified": "2026-10-20T04:21:44.0136011+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/final-boundary-check.json",
+    "bytes": 2029,
+    "modified": "2026-10-20T07:42:44.6023929+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/final-run-summary.json",
+    "bytes": 1144,
+    "modified": "2026-10-20T04:05:42.4719222+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/final-run.err",
+    "bytes": 0,
+    "modified": "2026-10-20T03:47:25.6420915+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/final-run.out",
+    "bytes": 478,
+    "modified": "2026-10-20T04:05:44.0565460+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/final-run.started",
+    "bytes": 25,
+    "modified": "2026-10-20T03:47:25.6278490+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/packaged-smoke.png",
+    "bytes": 96762,
+    "modified": "2026-10-20T03:59:45.5599139+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/portable-smoke.json",
+    "bytes": 311,
+    "modified": "2026-10-20T04:16:47.9469561+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/portable-smoke.png",
+    "bytes": 96762,
+    "modified": "2026-10-20T04:16:47.5294019+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/preserved.out",
+    "bytes": 1384,
+    "modified": "2026-10-20T04:20:10.2500395+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/probes.out",
+    "bytes": 1624,
+    "modified": "2026-10-20T04:19:26.8414000+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/probes.started",
+    "bytes": 22,
+    "modified": "2026-10-20T04:16:59.2348812+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/run-info.txt",
+    "bytes": 506,
+    "modified": "2026-10-20T04:05:43.9770377+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/final/unpacked-exe-hash.json",
+    "bytes": 207,
+    "modified": "2026-10-20T04:05:43.4441416+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/i18n/build-catalog.cjs",
+    "bytes": 4430,
+    "modified": "2026-10-20T03:20:14.7808589+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/i18n/tr-1.tsv",
+    "bytes": 24496,
+    "modified": "2026-10-20T03:16:53.5133165+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/i18n/tr-2.tsv",
+    "bytes": 23975,
+    "modified": "2026-10-20T03:17:41.1193000+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/i18n/tr-3.tsv",
+    "bytes": 26538,
+    "modified": "2026-10-20T03:18:39.5584146+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/i18n/tr-4.tsv",
+    "bytes": 33907,
+    "modified": "2026-10-20T03:19:58.3800730+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/electron-builder.install-test-msi.cjs",
+    "bytes": 1266,
+    "modified": "2026-10-20T04:06:03.7630388+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/electron-builder.install-test.cjs",
+    "bytes": 1990,
+    "modified": "2026-10-20T04:06:03.7164538+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/install-test-default.json",
+    "bytes": 15584,
+    "modified": "2026-10-20T04:09:19.2243453+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/install-test-msi.json",
+    "bytes": 12616,
+    "modified": "2026-10-20T04:16:26.0718857+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/install-test-msi.ps1",
+    "bytes": 9587,
+    "modified": "2026-10-20T04:06:03.5799293+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/install-test-nodesktop.json",
+    "bytes": 11008,
+    "modified": "2026-10-20T04:09:45.9791799+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/install-test.ps1",
+    "bytes": 11364,
+    "modified": "2026-10-20T04:06:03.5264745+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/install.started",
+    "bytes": 23,
+    "modified": "2026-10-20T04:06:13.9204891+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/msi-inspect-final.json",
+    "bytes": 2008,
+    "modified": "2026-10-20T04:06:15.0057918+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/msi-inspect.ps1",
+    "bytes": 1857,
+    "modified": "2026-10-20T04:06:03.6719812+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/msi-test-run.err",
+    "bytes": 0,
+    "modified": "2026-10-20T04:09:46.0826685+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/msi-test-run.out",
+    "bytes": 309,
+    "modified": "2026-10-20T04:16:26.1563156+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/msi-test-run.ps1",
+    "bytes": 1939,
+    "modified": "2026-10-20T04:06:03.6287176+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/post-run-summary.json",
+    "bytes": 1364,
+    "modified": "2026-10-20T04:09:46.0212407+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/post-run.err",
+    "bytes": 0,
+    "modified": "2026-10-20T04:06:13.9474172+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/post-run.out",
+    "bytes": 446,
+    "modified": "2026-10-20T04:09:46.0704060+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/install/post-run.ps1",
+    "bytes": 4484,
+    "modified": "2026-10-20T04:06:03.4383246+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/axe-final.json",
+    "bytes": 2,
+    "modified": "2026-10-20T03:40:52.2806609+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/axe-first.json",
+    "bytes": 37780,
+    "modified": "2026-10-20T03:34:49.0018801+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/axe-second.json",
+    "bytes": 1126,
+    "modified": "2026-10-20T03:37:23.7764190+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/axe-tabs.json",
+    "bytes": 446,
+    "modified": "2026-10-20T03:39:37.7588731+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/axe-third.json",
+    "bytes": 2,
+    "modified": "2026-10-20T03:38:16.9216244+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/error-inventory.json",
+    "bytes": 105555,
+    "modified": "2026-10-20T03:11:46.1206386+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/error-messages-list.tsv",
+    "bytes": 52870,
+    "modified": "2026-10-20T03:13:26.0608973+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/error-messages-missing-2.json",
+    "bytes": 82194,
+    "modified": "2026-10-20T03:14:45.9859134+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/error-messages-missing.json",
+    "bytes": 77286,
+    "modified": "2026-10-20T03:13:12.7464140+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/final-probes/summary.json",
+    "bytes": 2095,
+    "modified": "2026-10-20T04:19:26.8189803+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/preserved-probes/summary.json",
+    "bytes": 1898,
+    "modified": "2026-10-20T04:20:10.2306769+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/profile-new-copy.txt",
+    "bytes": 3717,
+    "modified": "2026-10-20T02:50:10.6558343+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/profile-new-filter.txt",
+    "bytes": 2103,
+    "modified": "2026-10-20T02:52:15.8473284+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/profile-old-copy.txt",
+    "bytes": 3693,
+    "modified": "2026-10-20T02:50:30.6330836+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/profile-old-filter.txt",
+    "bytes": 2091,
+    "modified": "2026-10-20T02:52:15.9817176+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/profiles/new-copy/CPU.20261020.024959.34880.0.001.cpuprofile",
+    "bytes": 1006707,
+    "modified": "2026-10-20T02:50:10.4473572+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/profiles/new-filter/CPU.20261020.025202.35664.0.001.cpuprofile",
+    "bytes": 1007862,
+    "modified": "2026-10-20T02:52:09.1856864+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/profiles/old-copy/CPU.20261020.025021.26384.0.001.cpuprofile",
+    "bytes": 1131340,
+    "modified": "2026-10-20T02:50:30.3978308+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/profiles/old-filter/CPU.20261020.025209.23844.0.001.cpuprofile",
+    "bytes": 1075055,
+    "modified": "2026-10-20T02:52:15.6265866+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/screenshots-after.sha",
+    "bytes": 1094,
+    "modified": "2026-10-20T03:03:58.4966808+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/logs/screenshots-before.sha",
+    "bytes": 1094,
+    "modified": "2026-10-20T03:02:54.2661651+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/probes/crash-transfer-child.mts",
+    "bytes": 1567,
+    "modified": "2026-10-20T02:48:11.1382602+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/probes/crash-transfer-cleanup-probe.mts",
+    "bytes": 5330,
+    "modified": "2026-10-20T02:48:29.6005309+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/probes/error-message-inventory.cjs",
+    "bytes": 2784,
+    "modified": "2026-10-20T03:11:37.4118720+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/probes/parse-loose-equivalence.mts",
+    "bytes": 2359,
+    "modified": "2026-10-20T02:54:07.9189505+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/probes/profile-transfer.mts",
+    "bytes": 3834,
+    "modified": "2026-10-20T02:55:10.8560905+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/run-preserved-probes.mjs",
+    "bytes": 4019,
+    "modified": "2026-10-20T04:07:57.9313281+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/run-probes.mjs",
+    "bytes": 4345,
+    "modified": "2026-10-20T04:07:47.9508309+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass3-fixes/evidence/summarize-cpuprofile.cjs",
+    "bytes": 2231,
+    "modified": "2026-10-20T02:49:53.1563755+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/REPORT.md",
+    "bytes": 23880,
+    "modified": "2026-10-20T19:05:09.5826815+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/logs/final-boundary-check.json",
+    "bytes": 2029,
+    "modified": "2026-10-20T19:04:52.1697119+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/logs/final/artifact-hashes.json",
+    "bytes": 1338,
+    "modified": "2026-10-20T19:04:03.5807128+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/logs/final/final-run-summary.json",
+    "bytes": 727,
+    "modified": "2026-10-20T19:04:02.9308068+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/logs/final/packaged-smoke.png",
+    "bytes": 96762,
+    "modified": "2026-10-20T18:58:02.5011833+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/logs/final/run-info.txt",
+    "bytes": 509,
+    "modified": "2026-10-20T19:04:04.4155382+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/logs/final/unpacked-exe-hash.json",
+    "bytes": 207,
+    "modified": "2026-10-20T19:04:03.9157738+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/logs/package-run.out",
+    "bytes": 312,
+    "modified": "2026-10-20T19:04:04.4792503+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/probes/final-boundary-check.ps1",
+    "bytes": 3709,
+    "modified": "2026-10-20T18:51:16.7661425+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/probes/final-snapshot.sh",
+    "bytes": 3735,
+    "modified": "2026-10-20T22:52:00.8100451+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/probes/mutate-ui.cjs",
+    "bytes": 1863,
+    "modified": "2026-10-20T18:50:02.7243729+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/probes/mutate.cjs",
+    "bytes": 1799,
+    "modified": "2026-10-20T18:40:43.0356425+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/probes/mutations.json",
+    "bytes": 3913,
+    "modified": "2026-10-20T18:50:02.6843461+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/probes/package-run.ps1",
+    "bytes": 6428,
+    "modified": "2026-10-20T18:42:11.0874542+03:00"
+  },
+  {
+    "path": "audit-evidence/20261020-pass4-audit/probes/store-wipe-probe.mts",
+    "bytes": 1992,
+    "modified": "2026-10-20T18:40:43.0336421+03:00"
+  },
+  {
+    "path": "audit-evidence/20261021-pass5-continuation-075122/logs/initial-diff-stat.txt",
+    "bytes": 6619,
+    "modified": "2026-10-21T07:51:22.7841012+03:00"
+  },
+  {
+    "path": "audit-evidence/20261021-pass5-continuation-075122/logs/initial-git-status.txt",
+    "bytes": 27661,
+    "modified": "2026-10-21T07:51:22.5710295+03:00"
+  },
+  {
+    "path": "scripts/error-messages.cjs",
+    "bytes": 8443,
+    "modified": "2026-10-20T18:50:41.0635317+03:00"
+  },
+  {
+    "path": "src/core/table/stale-temps.ts",
+    "bytes": 4206,
+    "modified": "2026-10-20T02:45:44.7165455+03:00"
+  },
+  {
+    "path": "src/shared/error-catalog.ts",
+    "bytes": 125805,
+    "modified": "2026-10-20T18:45:42.0746493+03:00"
+  },
+  {
+    "path": "src/shared/error-i18n.ts",
+    "bytes": 3517,
+    "modified": "2026-10-20T03:24:35.0423230+03:00"
+  },
+  {
+    "path": "src/shared/ipc-error.ts",
+    "bytes": 992,
+    "modified": "2026-10-19T12:08:58.9054813+03:00"
+  },
+  {
+    "path": "src/shared/text-fit.ts",
+    "bytes": 820,
+    "modified": "2026-10-19T12:53:09.0966817+03:00"
+  },
+  {
+    "path": "test/backup-atomic.test.ts",
+    "bytes": 3293,
+    "modified": "2026-10-20T18:36:54.1664876+03:00"
+  },
+  {
+    "path": "test/connections-write-options.test.ts",
+    "bytes": 17435,
+    "modified": "2026-10-19T10:13:38.9740326+03:00"
+  },
+  {
+    "path": "test/document-row-cut.test.ts",
+    "bytes": 6029,
+    "modified": "2026-10-19T11:59:33.7379392+03:00"
+  },
+  {
+    "path": "test/error-i18n.test.ts",
+    "bytes": 7659,
+    "modified": "2026-10-20T18:46:12.1837587+03:00"
+  },
+  {
+    "path": "test/formula-not-verified.test.ts",
+    "bytes": 3078,
+    "modified": "2026-10-19T11:14:34.5267853+03:00"
+  },
+  {
+    "path": "test/helpers/csv-oracle.ts",
+    "bytes": 2437,
+    "modified": "2026-10-19T10:13:08.9674677+03:00"
+  },
+  {
+    "path": "test/helpers/dialog-stub.cjs",
+    "bytes": 1388,
+    "modified": "2026-10-19T12:10:53.7819957+03:00"
+  },
+  {
+    "path": "test/ipc-error.test.ts",
+    "bytes": 3903,
+    "modified": "2026-10-19T12:14:17.0465336+03:00"
+  },
+  {
+    "path": "test/list-limits-journals.test.ts",
+    "bytes": 10994,
+    "modified": "2026-10-19T11:48:42.2549860+03:00"
+  },
+  {
+    "path": "test/list-limits.test.ts",
+    "bytes": 9496,
+    "modified": "2026-10-19T12:34:58.4203427+03:00"
+  },
+  {
+    "path": "test/local-registry.test.ts",
+    "bytes": 2185,
+    "modified": "2026-10-20T18:31:22.8441688+03:00"
+  },
+  {
+    "path": "test/metrics-top-categories.test.ts",
+    "bytes": 8928,
+    "modified": "2026-10-19T10:32:33.4543910+03:00"
+  },
+  {
+    "path": "test/onedrive-size-limits.test.ts",
+    "bytes": 9887,
+    "modified": "2026-10-19T11:32:05.7472236+03:00"
+  },
+  {
+    "path": "test/perf-equivalence.test.ts",
+    "bytes": 7261,
+    "modified": "2026-10-20T02:53:10.6862769+03:00"
+  },
+  {
+    "path": "test/stale-temps.test.ts",
+    "bytes": 9946,
+    "modified": "2026-10-20T02:47:26.5013579+03:00"
+  },
+  {
+    "path": "test/table-aliases.test.ts",
+    "bytes": 3944,
+    "modified": "2026-10-19T10:36:06.0004964+03:00"
+  },
+  {
+    "path": "test/telegram-text-limit.test.ts",
+    "bytes": 3738,
+    "modified": "2026-10-19T12:50:22.4395705+03:00"
+  },
+  {
+    "path": "test/text-fit.test.ts",
+    "bytes": 3320,
+    "modified": "2026-10-19T12:52:22.1787577+03:00"
+  },
+  {
+    "path": "test/ui/a11y-axe.spec.ts",
+    "bytes": 5857,
+    "modified": "2026-10-20T03:43:49.8043215+03:00"
+  },
+  {
+    "path": "test/ui/a11y-structure.spec.ts",
+    "bytes": 12140,
+    "modified": "2026-10-19T12:57:19.3047241+03:00"
+  },
+  {
+    "path": "test/ui/doc-screenshot.ts",
+    "bytes": 1241,
+    "modified": "2026-10-20T02:59:45.9492880+03:00"
+  },
+  {
+    "path": "test/ui/error-text.spec.ts",
+    "bytes": 6673,
+    "modified": "2026-10-20T03:23:45.7228344+03:00"
+  },
+  {
+    "path": "test/ui/list-limits.spec.ts",
+    "bytes": 13729,
+    "modified": "2026-10-19T12:55:54.8193314+03:00"
+  },
+  {
+    "path": "test/ui/settings-buttons.spec.ts",
+    "bytes": 5272,
+    "modified": "2026-10-19T11:24:58.8009236+03:00"
+  },
+  {
+    "path": "test/ui/startup-failure.spec.ts",
+    "bytes": 5603,
+    "modified": "2026-10-19T12:11:06.1851376+03:00"
+  },
+  {
+    "path": "test/workflow-isolation.test.ts",
+    "bytes": 7634,
+    "modified": "2026-10-20T18:29:58.4016842+03:00"
+  },
+  {
+    "path": ".github/workflows/build-windows.yml",
+    "bytes": 3051,
+    "modified": "2026-10-20T03:10:34.7342875+03:00"
+  },
+  {
+    "path": "AUDIT_REPORT.md",
+    "bytes": 235704,
+    "modified": "2026-10-20T18:50:45.1465444+03:00"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "bytes": 37687,
+    "modified": "2026-10-20T18:50:47.6963713+03:00"
+  },
+  {
+    "path": "README.md",
+    "bytes": 16257,
+    "modified": "2026-10-20T03:02:01.2498539+03:00"
+  },
+  {
+    "path": "audit-evidence/20261019-pass2-remediation/00-STATE-AND-SAFETY.md",
+    "bytes": 11780,
+    "modified": "2026-10-19T23:12:49.5012861+03:00"
+  },
+  {
+    "path": "docs/CONNECTIONS.md",
+    "bytes": 11858,
+    "modified": "2026-10-19T12:28:08.6677926+03:00"
+  },
+  {
+    "path": "docs/PERFORMANCE.md",
+    "bytes": 14315,
+    "modified": "2026-10-19T22:27:28.2214691+03:00"
+  },
+  {
+    "path": "docs/USER_GUIDE_RU.md",
+    "bytes": 37953,
+    "modified": "2026-10-20T03:31:00.0842020+03:00"
+  },
+  {
+    "path": "package-lock.json",
+    "bytes": 287016,
+    "modified": "2026-10-20T03:33:37.3714943+03:00"
+  },
+  {
+    "path": "package.json",
+    "bytes": 2347,
+    "modified": "2026-10-20T03:33:37.1279024+03:00"
+  },
+  {
+    "path": "scripts/audit-runtime.mjs",
+    "bytes": 2665,
+    "modified": "2026-10-20T07:45:19.7126544+03:00"
+  },
+  {
+    "path": "scripts/smoke.mjs",
+    "bytes": 3224,
+    "modified": "2026-10-20T07:45:12.6670056+03:00"
+  },
+  {
+    "path": "scripts/verify-trading-ui.ps1",
+    "bytes": 3036,
+    "modified": "2026-10-20T03:01:25.9199695+03:00"
+  },
+  {
+    "path": "src/core/analytics.ts",
+    "bytes": 16167,
+    "modified": "2026-10-19T10:30:59.1140053+03:00"
+  },
+  {
+    "path": "src/core/connections/http.ts",
+    "bytes": 3472,
+    "modified": "2026-10-19T11:33:44.1641909+03:00"
+  },
+  {
+    "path": "src/core/connections/index.ts",
+    "bytes": 11648,
+    "modified": "2026-10-20T02:43:36.6082378+03:00"
+  },
+  {
+    "path": "src/core/connections/providers.ts",
+    "bytes": 12425,
+    "modified": "2026-10-19T11:33:50.9278189+03:00"
+  },
+  {
+    "path": "src/core/database.ts",
+    "bytes": 18494,
+    "modified": "2026-10-20T18:50:36.7360140+03:00"
+  },
+  {
+    "path": "src/core/documents/builders.ts",
+    "bytes": 30151,
+    "modified": "2026-10-19T12:00:46.9252489+03:00"
+  },
+  {
+    "path": "src/core/documents/strings.ts",
+    "bytes": 17858,
+    "modified": "2026-10-19T12:00:59.3590908+03:00"
+  },
+  {
+    "path": "src/core/documents/xlsx.ts",
+    "bytes": 6228,
+    "modified": "2026-10-20T02:43:36.6072370+03:00"
+  },
+  {
+    "path": "src/core/excel.ts",
+    "bytes": 22178,
+    "modified": "2026-10-20T02:43:36.6052364+03:00"
+  },
+  {
+    "path": "src/core/integrations/index.ts",
+    "bytes": 7098,
+    "modified": "2026-10-20T18:50:14.3107692+03:00"
+  },
+  {
+    "path": "src/core/integrations/providers.ts",
+    "bytes": 9689,
+    "modified": "2026-10-19T12:52:08.5124949+03:00"
+  },
+  {
+    "path": "src/core/integrations/store.ts",
+    "bytes": 6350,
+    "modified": "2026-10-20T18:50:12.9979049+03:00"
+  },
+  {
+    "path": "src/core/integrations/telegram-commands.ts",
+    "bytes": 9334,
+    "modified": "2026-10-20T18:50:11.7030074+03:00"
+  },
+  {
+    "path": "src/core/local-registry.ts",
+    "bytes": 2752,
+    "modified": "2026-10-20T18:50:15.0682878+03:00"
+  },
+  {
+    "path": "src/core/modules/stock.ts",
+    "bytes": 3923,
+    "modified": "2026-10-19T11:48:57.6315428+03:00"
+  },
+  {
+    "path": "src/core/modules/system.ts",
+    "bytes": 5037,
+    "modified": "2026-10-20T18:50:39.3071417+03:00"
+  },
+  {
+    "path": "src/core/modules/table.ts",
+    "bytes": 10579,
+    "modified": "2026-10-20T02:43:36.6092383+03:00"
+  },
+  {
+    "path": "src/core/modules/trading.ts",
+    "bytes": 10669,
+    "modified": "2026-10-20T02:43:36.6102362+03:00"
+  },
+  {
+    "path": "src/core/service.ts",
+    "bytes": 30325,
+    "modified": "2026-10-19T12:34:29.1993567+03:00"
+  },
+  {
+    "path": "src/core/table/aliases.ts",
+    "bytes": 2294,
+    "modified": "2026-10-19T10:35:26.2517586+03:00"
+  },
+  {
+    "path": "src/core/table/clean.ts",
+    "bytes": 25997,
+    "modified": "2026-10-19T10:23:07.8414429+03:00"
+  },
+  {
+    "path": "src/core/table/dates.ts",
+    "bytes": 6904,
+    "modified": "2026-10-20T02:58:19.1288738+03:00"
+  },
+  {
+    "path": "src/core/table/decimal.ts",
+    "bytes": 9703,
+    "modified": "2026-10-20T02:58:24.2752389+03:00"
+  },
+  {
+    "path": "src/core/table/formats.ts",
+    "bytes": 26927,
+    "modified": "2026-10-20T02:46:17.4799301+03:00"
+  },
+  {
+    "path": "src/core/table/json.ts",
+    "bytes": 4566,
+    "modified": "2026-10-20T03:07:23.7159551+03:00"
+  },
+  {
+    "path": "src/core/table/safe-regex.ts",
+    "bytes": 10929,
+    "modified": "2026-10-19T10:24:38.6954445+03:00"
+  },
+  {
+    "path": "src/core/table/xlsx.ts",
+    "bytes": 1445,
+    "modified": "2026-10-20T03:06:36.3909434+03:00"
+  },
+  {
+    "path": "src/core/trading/workbook.ts",
+    "bytes": 34474,
+    "modified": "2026-10-20T02:43:36.6092383+03:00"
+  },
+  {
+    "path": "src/core/workflow/engine.ts",
+    "bytes": 40240,
+    "modified": "2026-10-20T18:50:31.7828506+03:00"
+  },
+  {
+    "path": "src/main.ts",
+    "bytes": 41156,
+    "modified": "2026-10-19T12:26:26.1596383+03:00"
+  },
+  {
+    "path": "src/preload.ts",
+    "bytes": 1719,
+    "modified": "2026-10-19T12:15:53.7549786+03:00"
+  },
+  {
+    "path": "src/renderer/Analytics.tsx",
+    "bytes": 16339,
+    "modified": "2026-10-19T12:55:25.4376240+03:00"
+  },
+  {
+    "path": "src/renderer/App.tsx",
+    "bytes": 48607,
+    "modified": "2026-10-20T03:30:29.2429929+03:00"
+  },
+  {
+    "path": "src/renderer/Assistant.tsx",
+    "bytes": 9182,
+    "modified": "2026-10-20T03:21:33.0930212+03:00"
+  },
+  {
+    "path": "src/renderer/Auth.tsx",
+    "bytes": 17256,
+    "modified": "2026-10-20T18:45:52.9700274+03:00"
+  },
+  {
+    "path": "src/renderer/Automation.tsx",
+    "bytes": 21840,
+    "modified": "2026-10-20T03:21:33.1060238+03:00"
+  },
+  {
+    "path": "src/renderer/Background.tsx",
+    "bytes": 1741,
+    "modified": "2026-10-19T12:09:46.2492092+03:00"
+  },
+  {
+    "path": "src/renderer/CompanyForm.tsx",
+    "bytes": 3552,
+    "modified": "2026-10-20T03:21:33.0950206+03:00"
+  },
+  {
+    "path": "src/renderer/Connections.tsx",
+    "bytes": 12047,
+    "modified": "2026-10-20T03:21:33.1080284+03:00"
+  },
+  {
+    "path": "src/renderer/Dashboard.tsx",
+    "bytes": 7087,
+    "modified": "2026-10-20T03:36:13.1701139+03:00"
+  },
+  {
+    "path": "src/renderer/DataTools.tsx",
+    "bytes": 9703,
+    "modified": "2026-10-20T03:21:33.0960215+03:00"
+  },
+  {
+    "path": "src/renderer/DocJournal.tsx",
+    "bytes": 5048,
+    "modified": "2026-10-20T03:21:33.0970209+03:00"
+  },
+  {
+    "path": "src/renderer/Documents.tsx",
+    "bytes": 25076,
+    "modified": "2026-10-20T03:21:33.0980216+03:00"
+  },
+  {
+    "path": "src/renderer/Forms.tsx",
+    "bytes": 22881,
+    "modified": "2026-10-20T03:21:33.0980216+03:00"
+  },
+  {
+    "path": "src/renderer/FormulaWorkspace.tsx",
+    "bytes": 7528,
+    "modified": "2026-10-19T12:09:46.2511802+03:00"
+  },
+  {
+    "path": "src/renderer/Integrations.tsx",
+    "bytes": 9925,
+    "modified": "2026-10-20T18:49:42.2624681+03:00"
+  },
+  {
+    "path": "src/renderer/PricelistImport.tsx",
+    "bytes": 20973,
+    "modified": "2026-10-20T03:21:33.1100265+03:00"
+  },
+  {
+    "path": "src/renderer/Pricelists.tsx",
+    "bytes": 14833,
+    "modified": "2026-10-20T03:21:33.1010279+03:00"
+  },
+  {
+    "path": "src/renderer/ProductPicker.tsx",
+    "bytes": 1963,
+    "modified": "2026-10-20T03:21:33.1020271+03:00"
+  },
+  {
+    "path": "src/renderer/PurchaseOrders.tsx",
+    "bytes": 26161,
+    "modified": "2026-10-20T03:21:33.1020271+03:00"
+  },
+  {
+    "path": "src/renderer/Purchasing.tsx",
+    "bytes": 12178,
+    "modified": "2026-10-20T03:21:33.1030266+03:00"
+  },
+  {
+    "path": "src/renderer/ReportBuilderUI.tsx",
+    "bytes": 15682,
+    "modified": "2026-10-20T03:21:33.1040280+03:00"
+  },
+  {
+    "path": "src/renderer/Stock.tsx",
+    "bytes": 17381,
+    "modified": "2026-10-20T03:21:33.1040280+03:00"
+  },
+  {
+    "path": "src/renderer/SystemPanel.tsx",
+    "bytes": 2942,
+    "modified": "2026-10-19T12:09:46.2521243+03:00"
+  },
+  {
+    "path": "src/renderer/TradeWorkspace.tsx",
+    "bytes": 47661,
+    "modified": "2026-10-19T12:09:46.2531245+03:00"
+  },
+  {
+    "path": "src/renderer/Transfer.tsx",
+    "bytes": 46452,
+    "modified": "2026-10-20T03:21:33.1110267+03:00"
+  },
+  {
+    "path": "src/renderer/Workbook.tsx",
+    "bytes": 11281,
+    "modified": "2026-10-19T12:09:46.2531245+03:00"
+  },
+  {
+    "path": "src/renderer/WorkflowEditor.tsx",
+    "bytes": 26184,
+    "modified": "2026-10-20T03:21:33.1050254+03:00"
+  },
+  {
+    "path": "src/renderer/i18n.ts",
+    "bytes": 17670,
+    "modified": "2026-10-20T03:27:20.6880249+03:00"
+  },
+  {
+    "path": "src/renderer/locales/base-en.ts",
+    "bytes": 5729,
+    "modified": "2026-10-20T03:27:20.6895104+03:00"
+  },
+  {
+    "path": "src/renderer/locales/stock.ts",
+    "bytes": 12920,
+    "modified": "2026-10-19T11:42:30.6704515+03:00"
+  },
+  {
+    "path": "src/renderer/styles.css",
+    "bytes": 32306,
+    "modified": "2026-10-20T03:46:11.8786227+03:00"
+  },
+  {
+    "path": "src/renderer/ui.tsx",
+    "bytes": 10124,
+    "modified": "2026-10-20T03:24:56.8803546+03:00"
+  },
+  {
+    "path": "src/shared/contracts.ts",
+    "bytes": 14539,
+    "modified": "2026-10-19T12:34:29.1953568+03:00"
+  },
+  {
+    "path": "src/shared/documents.ts",
+    "bytes": 10865,
+    "modified": "2026-10-19T11:49:14.3267036+03:00"
+  },
+  {
+    "path": "src/shared/limits.ts",
+    "bytes": 2470,
+    "modified": "2026-10-19T11:49:25.7789802+03:00"
+  },
+  {
+    "path": "src/shared/permissions.ts",
+    "bytes": 9390,
+    "modified": "2026-10-19T10:08:14.4769008+03:00"
+  },
+  {
+    "path": "src/shared/purchasing.ts",
+    "bytes": 9405,
+    "modified": "2026-10-19T11:49:20.0078294+03:00"
+  },
+  {
+    "path": "src/shared/stock.ts",
+    "bytes": 4795,
+    "modified": "2026-10-19T11:41:57.9694333+03:00"
+  },
+  {
+    "path": "src/shared/system.ts",
+    "bytes": 3195,
+    "modified": "2026-10-19T10:08:12.8168948+03:00"
+  },
+  {
+    "path": "test/background.test.ts",
+    "bytes": 5209,
+    "modified": "2026-10-19T10:09:19.0194546+03:00"
+  },
+  {
+    "path": "test/connections.test.ts",
+    "bytes": 12955,
+    "modified": "2026-10-19T10:09:17.0124644+03:00"
+  },
+  {
+    "path": "test/graph-sync.test.ts",
+    "bytes": 7747,
+    "modified": "2026-10-19T10:09:23.9809870+03:00"
+  },
+  {
+    "path": "test/integrations.test.ts",
+    "bytes": 22770,
+    "modified": "2026-10-20T18:20:10.4500663+03:00"
+  },
+  {
+    "path": "test/metrics-cache.test.ts",
+    "bytes": 6666,
+    "modified": "2026-10-19T10:33:45.4077663+03:00"
+  },
+  {
+    "path": "test/permissions.test.ts",
+    "bytes": 7583,
+    "modified": "2026-10-19T10:09:27.6597010+03:00"
+  },
+  {
+    "path": "test/safe-regex.test.ts",
+    "bytes": 6628,
+    "modified": "2026-10-19T10:24:07.5359845+03:00"
+  },
+  {
+    "path": "test/table-rules.test.ts",
+    "bytes": 13459,
+    "modified": "2026-10-19T10:24:30.7877414+03:00"
+  },
+  {
+    "path": "test/telegram-commands.test.ts",
+    "bytes": 10581,
+    "modified": "2026-10-20T18:33:03.5654066+03:00"
+  },
+  {
+    "path": "test/ui/app.spec.ts",
+    "bytes": 34099,
+    "modified": "2026-10-20T03:28:15.0876910+03:00"
+  },
+  {
+    "path": "test/ui/auth.spec.ts",
+    "bytes": 18447,
+    "modified": "2026-10-19T10:14:57.6138017+03:00"
+  },
+  {
+    "path": "test/ui/connections.spec.ts",
+    "bytes": 11233,
+    "modified": "2026-10-19T10:14:29.8633334+03:00"
+  },
+  {
+    "path": "test/ui/integrations.spec.ts",
+    "bytes": 22104,
+    "modified": "2026-10-20T18:47:16.6305414+03:00"
+  },
+  {
+    "path": "test/ui/remediation.spec.ts",
+    "bytes": 6348,
+    "modified": "2026-10-20T03:00:13.8771485+03:00"
+  },
+  {
+    "path": "test/ui/stock.spec.ts",
+    "bytes": 21032,
+    "modified": "2026-10-19T22:19:28.8483999+03:00"
+  },
+  {
+    "path": "test/ui/trading.spec.ts",
+    "bytes": 10571,
+    "modified": "2026-10-20T03:00:13.8771485+03:00"
+  },
+  {
+    "path": "test/workflow.test.ts",
+    "bytes": 58802,
+    "modified": "2026-10-20T18:23:21.7114061+03:00"
+  }
+]

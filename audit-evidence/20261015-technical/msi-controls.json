@@ -1,0 +1,27 @@
+﻿{
+    "Tables":  [
+                   "FeatureComponents",
+                   "Component",
+                   "CustomAction",
+                   "Directory",
+                   "Feature",
+                   "File",
+                   "Icon",
+                   "LaunchCondition",
+                   "Media",
+                   "MsiShortcutProperty",
+                   "Property",
+                   "Shortcut",
+                   "Upgrade",
+                   "AdminUISequence",
+                   "AdminExecuteSequence",
+                   "AdvtExecuteSequence",
+                   "InstallUISequence",
+                   "InstallExecuteSequence",
+                   "MsiFileHash",
+                   "_Validation"
+               ],
+    "ControlTablePresent":  false,
+    "Note":  "Read-only MSI database inspection; does not validate ICE or installation",
+    "DialogTablePresent":  false
+}

@@ -1,0 +1,127 @@
+Нельзя отключить «{0}»: в её адрес идут перемещения ({1}). Сначала подтвердите получение	Не можна вимкнути «{0}»: на її адресу йдуть переміщення ({1}). Спочатку підтвердьте отримання	«{0}» cannot be disabled: transfers are on their way to it ({1}). Confirm their receipt first
+Выберите активный магазин	Виберіть активний магазин	Choose an active store
+Недостаточно товара или некорректная стоимость остатка	Недостатньо товару або некоректна вартість залишку	Not enough stock or an invalid stock value
+Ссылка на изображение содержит управляющие символы	Посилання на зображення містить керівні символи	The image link contains control characters
+Документ не найден	Документ не знайдено	Document not found
+Идентификатор операции уже использован с другими данными	Ідентифікатор операції вже використано з іншими даними	The operation ID has already been used with different data
+Магазины перемещения должны отличаться	Магазини переміщення мають відрізнятися	The stores of a transfer must be different
+Изображение: укажите имя файла или ссылку http(s)	Зображення: вкажіть ім'я файлу або посилання http(s)	Image: enter a file name or an http(s) link
+Объедините повторяющиеся товары в одну позицию	Об'єднайте повторювані товари в одну позицію	Merge repeated products into one line
+Скидки доступны только для продажи	Знижки доступні лише для продажу	Discounts are available only for sales
+Для инвентаризации нужна причина корректировки	Для інвентаризації потрібна причина коригування	A stock count needs an adjustment reason
+Количество должно быть положительным	Кількість має бути додатною	The quantity must be positive
+Товар в резерве: {0}. Свободно {1}, нужно {2}	Товар у резерві: {0}. Вільно {1}, потрібно {2}	The product is reserved: {0}. Free {1}, needed {2}
+Скидка превышает сумму позиции	Знижка перевищує суму позиції	The discount exceeds the line amount
+Скидка превышает сумму документа	Знижка перевищує суму документа	The discount exceeds the document total
+Серийные номера доступны только для штучного товара	Серійні номери доступні лише для штучного товару	Serial numbers are available only for piece-counted products
+Идентификатор возврата занят	Ідентифікатор повернення зайнятий	The return ID is already taken
+Возврат должен ссылаться на продажу	Повернення має посилатися на продаж	A return must refer to a sale
+Повторная позиция возврата	Повторна позиція повернення	Duplicate return line
+Количество возврата превышает проданное	Кількість повернення перевищує продану	The return quantity exceeds the quantity sold
+Это не перемещение	Це не переміщення	This is not a transfer
+Точка-получатель «{0}» отключена. Включите её в разделе «Магазины», чтобы принять перемещение: товар остаётся «в пути» и не потерян	Точку-отримувача «{0}» вимкнено. Увімкніть її в розділі «Магазини», щоб прийняти переміщення: товар залишається «у дорозі» й не втрачений	The receiving point «{0}» is disabled. Enable it in Stores to receive the transfer: the goods stay in transit and are not lost
+Товар не найден	Товар не знайдено	Product not found
+Резерв не найден	Резерв не знайдено	Reservation not found
+Идентификатор резерва уже использован с другими данными	Ідентифікатор резерву вже використано з іншими даними	The reservation ID has already been used with different data
+Срок резерва уже прошёл	Строк резерву вже минув	The reservation has already expired
+Недостаточно свободного товара: {0} (доступно {1})	Недостатньо вільного товару: {0} (доступно {1})	Not enough free stock: {0} (available {1})
+Исполненный резерв нельзя снять	Виконаний резерв не можна зняти	A fulfilled reservation cannot be released
+Максимальный запас не может быть меньше минимального	Максимальний запас не може бути меншим за мінімальний	The maximum stock cannot be less than the minimum
+Поставщик не найден	Постачальника не знайдено	Supplier not found
+Серийный номер уже зарегистрирован; используйте возврат исходной продажи	Серійний номер уже зареєстровано; використайте повернення вихідного продажу	The serial number is already registered; use a return of the original sale
+У существующей партии другой срок годности	В існуючої партії інший термін придатності	The existing batch has a different expiry date
+Срок годности задаётся при поступлении	Термін придатності задається при надходженні	The expiry date is set on receipt
+Проверьте количество и уникальность серийных номеров	Перевірте кількість і унікальність серійних номерів	Check the quantity and uniqueness of the serial numbers
+Недостаточно подходящих партий: проверьте срок годности, партию и серийные номера	Недостатньо відповідних партій: перевірте термін придатності, партію й серійні номери	Not enough matching batches: check the expiry date, batch and serial numbers
+Возврат превышает исходные партии продажи	Повернення перевищує вихідні партії продажу	The return exceeds the original batches of the sale
+Недостаточный остаток партии	Недостатній залишок партії	Not enough stock in the batch
+Серийный номер соответствует одной штуке	Серійний номер відповідає одній штуці	A serial number corresponds to one piece
+Этот серийный номер уже есть в наличии	Цей серійний номер уже є в наявності	This serial number is already in stock
+Число уникальных серийных номеров должно совпадать с количеством штук	Кількість унікальних серійних номерів має збігатися з кількістю штук	The number of unique serial numbers must equal the number of pieces
+Для формулы выберите XLSX / Choose XLSX for a formula	Для формули виберіть XLSX / Choose XLSX for a formula	Choose XLSX for a formula
+Лимит экспорта: 100 000 строк, 200 столбцов / Export limit: 100,000 rows, 200 columns	Ліміт експорту: 100 000 рядків, 200 стовпців / Export limit: 100,000 rows, 200 columns	Export limit: 100,000 rows, 200 columns
+Выберите файл повторно / Reopen the file	Виберіть файл повторно / Reopen the file	Reopen the file
+Выберите лист / Select a worksheet	Виберіть аркуш / Select a worksheet	Select a worksheet
+Лист переименован в редакторе; откройте исходник повторно / Reopen the source after renaming sheets	Аркуш перейменовано в редакторі; відкрийте вихідний файл повторно / Reopen the source after renaming sheets	Reopen the source after renaming sheets
+Укажите уникальное допустимое имя листа (до 31 символа)	Вкажіть унікальне допустиме ім'я аркуша (до 31 символу)	Enter a unique valid worksheet name (up to 31 characters)
+Лимит: 100 листов	Ліміт: 100 аркушів	Limit: 100 worksheets
+Для всей книги выберите XLSX или ODS	Для всієї книги виберіть XLSX або ODS	Choose XLSX or ODS for the whole workbook
+Строка вне таблицы	Рядок поза таблицею	The row is outside the table
+Нечего отменять	Нічого скасовувати	Nothing to undo
+Нечего повторять	Нічого повторювати	Nothing to redo
+Диапазон вне таблицы	Діапазон поза таблицею	The range is outside the table
+Позиция листа вне книги	Позиція аркуша поза книгою	The worksheet position is outside the workbook
+План устарел: рассчитайте заново	План застарів: розрахуйте знову	The plan is out of date: calculate it again
+План не содержит перемещений	План не містить переміщень	The plan contains no transfers
+Выберите исходную книгу	Виберіть вихідну книгу	Choose the source workbook
+Для отчёта выберите XLSX	Для звіту виберіть XLSX	Choose XLSX for the report
+Сначала рассчитайте актуальный план	Спочатку розрахуйте актуальний план	Calculate an up-to-date plan first
+Сначала рассчитайте аналитику	Спочатку розрахуйте аналітику	Calculate the analytics first
+Для правил выберите JSON	Для правил виберіть JSON	Choose JSON for the rules
+Файл правил превышает 100 КБ	Файл правил перевищує 100 КБ	The rules file exceeds 100 KB
+Сеанс закрыт: откройте торговые файлы заново	Сеанс закрито: відкрийте торгові файли знову	The session is closed: open the trading files again
+Один лист выбран дважды	Один аркуш вибрано двічі	The same worksheet is selected twice
+Выбранный лист не найден	Вибраний аркуш не знайдено	The selected worksheet was not found
+Этот план уже применён; повторное списание запрещено	Цей план уже застосовано; повторне списання заборонено	This plan has already been applied; writing it off again is not allowed
+Режим «Заменить» необратимо подменяет данные результата: введите слово {0} (или REPLACE) для подтверждения	Режим «Замінити» безповоротно підміняє дані результату: введіть слово {0} (або REPLACE) для підтвердження	Replace mode irreversibly overwrites the result data: type the word {0} (or REPLACE) to confirm
+Запуск не найден	Запуск не знайдено	Run not found
+Этот перенос выполнен не на этом компьютере: откат недоступен	Це перенесення виконано не на цьому комп'ютері: відкат недоступний	This transfer was run on another computer: rollback is not available
+Откатить можно только завершённый перенос или перенос с журналом восстановления	Відкотити можна лише завершене перенесення або перенесення з журналом відновлення	Only a completed transfer or one with a recovery log can be rolled back
+Файл «{0}» изменён после переноса: откат остановлен, ничего не удалено и не восстановлено	Файл «{0}» змінено після перенесення: відкат зупинено, нічого не видалено й не відновлено	The file «{0}» changed after the transfer: rollback stopped, nothing was deleted or restored
+Резервная копия оригинала не найдена: откат невозможен	Резервну копію оригіналу не знайдено: відкат неможливий	The backup of the original was not found: rollback is not possible
+Файл сценария слишком большой	Файл сценарію завеликий	The workflow file is too large
+Файл не похож на сценарий StoreFlow	Файл не схожий на сценарій StoreFlow	The file does not look like a StoreFlow workflow
+Недостаточно прав для этого действия	Недостатньо прав для цієї дії	Not enough permissions for this action
+Некорректные разделители числа: {0}	Некоректні роздільники числа: {0}	Invalid number separators: {0}
+Некорректное неотрицательное число: {0}	Некоректне невід'ємне число: {0}	Invalid non-negative number: {0}
+Допускается {0} знаков после запятой	Допускається {0} знаків після коми	{0} decimal places are allowed
+Слишком большое значение	Завелике значення	The value is too large
+Некорректные параметры расчёта	Некоректні параметри розрахунку	Invalid calculation parameters
+Отрицательная цена	Від'ємна ціна	Negative price
+В ячейке несколько чисел, цена неоднозначна: {0}	У клітинці кілька чисел, ціна неоднозначна: {0}	The cell contains several numbers, the price is ambiguous: {0}
+Импорт не найден	Імпорт не знайдено	Import not found
+Этот импорт уже откачен	Цей імпорт уже відкочено	This import has already been rolled back
+Нет цены	Немає ціни	No price
+Нулевая цена	Нульова ціна	Zero price
+Курс базовой валюты равен 1 и не задаётся	Курс базової валюти дорівнює 1 і не задається	The base currency rate equals 1 and is not set
+Нет курса {0} на {1} или раньше: добавьте его во вкладке «Курсы валют»	Немає курсу {0} на {1} або раніше: додайте його на вкладці «Курси валют»	No {0} rate on {1} or earlier: add it on the Exchange rates tab
+Укажите, к чему относится наценка	Вкажіть, до чого належить націнка	Specify what the markup applies to
+Анализ закрыт или устарел: загрузите прайс и проанализируйте снова	Аналіз закрито або він застарів: завантажте прайс і проаналізуйте знову	The analysis is closed or out of date: load the price list and analyze it again
+Укажите столбец цены	Вкажіть стовпець ціни	Specify the price column
+Столбец не найден: {0}	Стовпець не знайдено: {0}	Column not found: {0}
+Укажите хотя бы один из столбцов: код, штрихкод, название	Вкажіть хоча б один зі стовпців: код, штрихкод, назва	Specify at least one of the columns: code, barcode, name
+Неизвестная валюта: {0}	Невідома валюта: {0}	Unknown currency: {0}
+Нет ни кода, ни штрихкода, ни названия	Немає ні коду, ні штрихкоду, ні назви	There is no code, barcode or name
+Цена после пересчёта равна нулю	Ціна після перерахунку дорівнює нулю	The price is zero after conversion
+Строка не найдена: {0}	Рядок не знайдено: {0}	Row not found: {0}
+Строка {0}: цена не разобрана, сопоставить нельзя	Рядок {0}: ціну не розпізнано, зіставити не можна	Row {0}: the price was not recognized, it cannot be matched
+Строка {0}: сначала выберите товар	Рядок {0}: спочатку виберіть товар	Row {0}: choose a product first
+Создание товаров выключено в параметрах импорта	Створення товарів вимкнено в параметрах імпорту	Creating products is turned off in the import options
+Строка {0}: товар создаётся только из строки с названием и кодом или штрихкодом, которой нет в каталоге	Рядок {0}: товар створюється лише з рядка з назвою та кодом або штрихкодом, якого немає в каталозі	Row {0}: a product is created only from a row with a name and a code or barcode that is not in the catalog
+Каталог изменился после анализа: загрузите прайс и проанализируйте его снова	Каталог змінився після аналізу: завантажте прайс і проаналізуйте його знову	The catalog changed after the analysis: load the price list and analyze it again
+Точка не найдена	Точку не знайдено	Point not found
+Заказ не найден	Замовлення не знайдено	Order not found
+Поставщик неактивен: {0}	Постачальник неактивний: {0}	The supplier is inactive: {0}
+Редактировать можно только черновик заказа	Редагувати можна лише чернетку замовлення	Only a draft order can be edited
+Штучный товар требует целого количества: {0}	Штучний товар потребує цілої кількості: {0}	A piece-counted product requires a whole quantity: {0}
+Действие недоступно для заказа в статусе «{0}»	Дія недоступна для замовлення зі статусом «{0}»	The action is not available for an order with the status «{0}»
+В заказе нет позиций	У замовленні немає позицій	The order has no lines
+По заказу уже есть приёмка: закройте его вместо отмены	За замовленням уже є приймання: закрийте його замість скасування	The order already has a receipt: close it instead of cancelling
+Удалить можно только черновик заказа	Видалити можна лише чернетку замовлення	Only a draft order can be deleted
+Товар отсутствует в заказе	Товару немає в замовленні	The product is not in the order
+Идентификатор приёмки уже использован	Ідентифікатор приймання вже використано	The receipt ID has already been used
+Принимается больше заказанного: {0} (заказано {1}, уже принято {2}, сейчас {3})	Приймається більше, ніж замовлено: {0} (замовлено {1}, уже прийнято {2}, зараз {3})	More than ordered is being received: {0} (ordered {1}, already received {2}, now {3})
+Укажите столбцы артикула и количества	Вкажіть стовпці артикула й кількості	Specify the SKU and quantity columns
+Пустой артикул	Порожній артикул	Empty SKU
+Утвердите заказ перед приёмкой	Затвердьте замовлення перед прийманням	Approve the order before receiving it
+Заказ закрыт: приёмка невозможна	Замовлення закрито: приймання неможливе	The order is closed: receiving is not possible
+Недопустимая группировка отчёта: {0}	Неприпустиме групування звіту: {0}	Invalid report grouping: {0}
+Группировки не должны повторяться	Групування не повинні повторюватися	Groupings must not repeat
+Недопустимая величина отчёта: {0}	Неприпустима величина звіту: {0}	Invalid report measure: {0}
+Величины не должны повторяться	Величини не повинні повторюватися	Measures must not repeat
+Сортировка возможна только по выбранным полям	Сортування можливе лише за вибраними полями	Sorting is possible only by the selected fields
+Неизвестная операция	Невідома операція	Unknown operation
+Валюту учёта нельзя менять после проведения документов	Валюту обліку не можна змінювати після проведення документів	The accounting currency cannot be changed after documents have been posted
+Нельзя перезаписать базу приложения	Не можна перезаписати базу застосунку	The app database cannot be overwritten
+Можно очистить только демо-базу	Можна очистити лише демо-базу	Only the demo database can be cleared
+Демо-копия и рабочая база несовместимы	Демо-копія та робоча база несумісні	The demo copy and the working database are not compatible

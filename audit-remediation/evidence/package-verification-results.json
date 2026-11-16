@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "version": "0.3.0",
+  "checkedAt": "2026-10-16T20:08:17.411Z",
+  "compiledFilesMatch": 129,
+  "documentsMatch": 20,
+  "sourceDocumentsMatch": 19,
+  "postBuildNote": "COMMERCIAL_PLAN.md contains post-build acceptance results; its packaged snapshot is retained",
+  "readmeMatches": true,
+  "files": [
+    {
+      "file": "StoreFlow-Setup-0.3.0.exe",
+      "absolutePath": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\StoreFlow-Setup-0.3.0.exe",
+      "bytes": 121173949,
+      "sha256": "97604CBDF8B39CEDD9E98707B9E74461285947EE098DF54496495466EF5041CC"
+    },
+    {
+      "file": "StoreFlow-Portable-0.3.0.exe",
+      "absolutePath": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\StoreFlow-Portable-0.3.0.exe",
+      "bytes": 121036529,
+      "sha256": "C638951014F0A548C99B931FD9602D3D5F12ACD0D67B6D1181E98FD741D6E38E"
+    },
+    {
+      "file": "StoreFlow-Setup-0.3.0.exe.blockmap",
+      "absolutePath": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\StoreFlow-Setup-0.3.0.exe.blockmap",
+      "bytes": 127031,
+      "sha256": "968F60A71DD6253FD6D5BDD045FD860EEB20A29D8E5F1D3CA7884BBC20978CB5"
+    },
+    {
+      "file": "latest.yml",
+      "absolutePath": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\latest.yml",
+      "bytes": 347,
+      "sha256": "DFC4EE890AF87910D066F79EA2777BEA40E58D3B66D7DE2C23DB2A6AD07BF12B"
+    },
+    {
+      "file": "win-unpacked/resources/app.asar",
+      "absolutePath": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\win-unpacked\\resources\\app.asar",
+      "bytes": 81902242,
+      "sha256": "11D9BA49F9679981DC958BA31D9C5547EF72808821DB71102E729388C018F2CD"
+    },
+    {
+      "file": "win-unpacked/StoreFlow Business Manager.exe",
+      "absolutePath": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\win-unpacked\\StoreFlow Business Manager.exe",
+      "bytes": 246306304,
+      "sha256": "2397F002BAFEEFE9504EFA01104EE8985073B4A056C6512A9826E8DF3B1449F8"
+    }
+  ]
+}

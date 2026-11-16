@@ -1,0 +1,25 @@
+services:
+  licensing:
+    build:
+      context: ../..
+      dockerfile: server/license-manager/Dockerfile
+    read_only: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:17843:17843"
+    environment:
+      PORT: "17843"
+      STOREFLOW_LICENSE_LISTEN: "0.0.0.0"
+      # The host port above is loopback only. Public TLS proxies must expose only /v1/*.
+      STOREFLOW_LICENSE_REMOTE_ADMIN: "1"
+      STOREFLOW_LICENSE_DATA: /var/lib/storeflow-licenses
+      STOREFLOW_LICENSE_PRIVATE_KEY: /run/secrets/signing.pem
+      STOREFLOW_SIGNING_PASSPHRASE: ${STOREFLOW_SIGNING_PASSPHRASE:?Set the signing passphrase in a protected environment}
+      STOREFLOW_LICENSE_ADMIN_TOKEN_HASH: ${STOREFLOW_LICENSE_ADMIN_TOKEN_HASH:?Set the SHA-256 hash of the admin token}
+    volumes:
+      - ${STOREFLOW_LICENSE_DATA_HOST:?Set a protected directory outside the source repository}:/var/lib/storeflow-licenses
+      - ${STOREFLOW_LICENSE_KEY_HOST:?Set the encrypted private key outside the source repository}:/run/secrets/signing.pem:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

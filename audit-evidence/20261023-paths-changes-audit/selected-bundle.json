@@ -1,0 +1,111 @@
+{
+  "config": {
+    "bundle": "local-work/stages/storeflow-trade-workflow-20261023/artifacts-final",
+    "manifest": "local-work/stages/storeflow-trade-workflow-20261023/artifacts.json",
+    "profile": "local-work/profiles/main",
+    "exampleProfile": "local-work/profiles/example",
+    "exampleInput": "local-work/example/in/Пример-остатков.xlsx",
+    "exampleOutput": "local-work/example/out"
+  },
+  "selected": [
+    {
+      "key": "bundle",
+      "relative": "local-work/stages/storeflow-trade-workflow-20261023/artifacts-final",
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final",
+      "exists": true
+    },
+    {
+      "key": "manifest",
+      "relative": "local-work/stages/storeflow-trade-workflow-20261023/artifacts.json",
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts.json",
+      "exists": true
+    },
+    {
+      "key": "profile",
+      "relative": "local-work/profiles/main",
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main",
+      "exists": true
+    },
+    {
+      "key": "exampleProfile",
+      "relative": "local-work/profiles/example",
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example",
+      "exists": true
+    },
+    {
+      "key": "exampleInput",
+      "relative": "local-work/example/in/Пример-остатков.xlsx",
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\example\\in\\Пример-остатков.xlsx",
+      "exists": true
+    },
+    {
+      "key": "exampleOutput",
+      "relative": "local-work/example/out",
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\example\\out",
+      "exists": true
+    }
+  ],
+  "version": "0.4.2",
+  "packageHashes": [
+    {
+      "file": "StoreFlow-Setup-0.4.2.exe",
+      "historicalAbsolutePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\StoreFlow-Setup-0.4.2.exe",
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\StoreFlow-Setup-0.4.2.exe",
+      "bytes": 121339364,
+      "exists": true,
+      "expected": "f89c9db2091899c352a999d15c705a2ecb68904101695621b335f68e0d31891c",
+      "actual": "f89c9db2091899c352a999d15c705a2ecb68904101695621b335f68e0d31891c",
+      "match": true
+    },
+    {
+      "file": "StoreFlow-Portable-0.4.2.exe",
+      "historicalAbsolutePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\StoreFlow-Portable-0.4.2.exe",
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\StoreFlow-Portable-0.4.2.exe",
+      "bytes": 121201728,
+      "exists": true,
+      "expected": "b87a7b65efd3074832d69c9befe482945afe79c692725a74c8c3da5de8007af0",
+      "actual": "b87a7b65efd3074832d69c9befe482945afe79c692725a74c8c3da5de8007af0",
+      "match": true
+    },
+    {
+      "file": "win-unpacked/StoreFlow Business Manager.exe",
+      "historicalAbsolutePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+      "bytes": 246306304,
+      "exists": true,
+      "expected": "bac6c28ebb4f91c54d0dec81892d7e302bc952c216a8905b95199f6bfe5ca068",
+      "actual": "bac6c28ebb4f91c54d0dec81892d7e302bc952c216a8905b95199f6bfe5ca068",
+      "match": true
+    },
+    {
+      "file": "win-unpacked/resources/app.asar",
+      "historicalAbsolutePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\resources\\app.asar",
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\resources\\app.asar",
+      "bytes": 82707788,
+      "exists": true,
+      "expected": "ad62d6a1499ada3796a27ebf9b6bdbfa1511e862440ceb016659fbcb16c38a85",
+      "actual": "ad62d6a1499ada3796a27ebf9b6bdbfa1511e862440ceb016659fbcb16c38a85",
+      "match": true
+    },
+    {
+      "file": "StoreFlow-Setup-0.4.2.exe.blockmap",
+      "historicalAbsolutePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\StoreFlow-Setup-0.4.2.exe.blockmap",
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\StoreFlow-Setup-0.4.2.exe.blockmap",
+      "bytes": 126810,
+      "exists": true,
+      "expected": "79aa88c6a1f09b4fb7c552a75b5d85388325d885c8cc60772682a2d8f8fd0214",
+      "actual": "79aa88c6a1f09b4fb7c552a75b5d85388325d885c8cc60772682a2d8f8fd0214",
+      "match": true
+    },
+    {
+      "file": "latest.yml",
+      "historicalAbsolutePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\latest.yml",
+      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\latest.yml",
+      "bytes": 347,
+      "exists": true,
+      "expected": "5e123d14056970b20cfa723f3813e98380534b38dab364c5e29627b34a03ec0c",
+      "actual": "5e123d14056970b20cfa723f3813e98380534b38dab364c5e29627b34a03ec0c",
+      "match": true
+    }
+  ]
+}

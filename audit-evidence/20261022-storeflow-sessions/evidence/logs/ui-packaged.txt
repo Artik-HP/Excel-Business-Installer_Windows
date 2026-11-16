@@ -1,0 +1,24 @@
+
+Running 17 tests using 1 worker
+
+(node:34316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 test\ui\connections.spec.ts:7:1 › connections: GUI config, Windows secret vault, REST download/upload and saved sync (2.7s)
+  ok  2 test\ui\connections.spec.ts:163:1 › connections: CSV download and saved sync follow the CSV settings of the program; the window cannot call the internal settings action (1.6s)
+  ok  3 test\ui\trade-session.spec.ts:88:1 › saves settings, fully restarts, restores without original and recalculates the same procurement report (4.3s)
+  ok  4 test\ui\trade-session.spec.ts:179:1 › tracks settings-only changes and cancellation while closing or replacing a workspace (2.2s)
+  ok  5 test\ui\trade-session.spec.ts:240:1 › a cancelled first save and a corrupt import keep the working tables and unfinished mapping (3.4s)
+  ok  6 test\ui\trade-session.spec.ts:296:1 › new controls and an invalid-session error use the selected English and Ukrainian language (2.0s)
+  ok  7 test\ui\trading.spec.ts:74:1 › trade planning through UI previews, exports, confirms, undoes and persists a recipe (2.9s)
+  ok  8 test\ui\trading.spec.ts:173:1 › dynamic columns and original XLSX formula preservation work through real IPC (2.0s)
+  ok  9 test\ui\trading.spec.ts:232:1 › data checks show original rows and confirmed exclusion can be undone (2.1s)
+  ok 10 test\ui\trading.spec.ts:281:1 › quality report exports original row numbers and preserves the source workbook (2.2s)
+  ok 11 test\ui\trading.spec.ts:295:1 › purchase recommendation shows reserves, package rounding and its calculation (1.8s)
+  ok 12 test\ui\trading.spec.ts:307:1 › recipe validation blocks conflicts and later compares two transfer variants (2.1s)
+  ok 13 test\ui\trading.spec.ts:327:1 › comparison previews a selected sheet, shows price changes and exports the reviewed result (2.0s)
+  ok 14 test\ui\trading.spec.ts:352:1 › the recipe shortcut opens conflicts instead of calculating an invalid plan (1.9s)
+  ok 15 test\ui\trading.spec.ts:364:1 › store purchase scope reveals a local shortage and exports all rows despite the window filter (2.1s)
+  ok 16 test\ui\trading.spec.ts:400:1 › manual receipt mapping shows maximum-constrained shortage and numeric report fields (2.2s)
+  ok 17 test\ui\trading.spec.ts:436:1 › invalid incoming values are diagnosed at their source row and cannot produce an analysis (2.1s)
+
+  17 passed (40.9s)

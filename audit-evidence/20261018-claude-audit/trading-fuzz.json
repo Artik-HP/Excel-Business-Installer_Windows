@@ -1,0 +1,10 @@
+{
+ "iterations": 4000,
+ "runs": 3994,
+ "withMoves": 2832,
+ "moves": 11042,
+ "domainErrors": 0,
+ "byError": {},
+ "problemCount": 0,
+ "problems": []
+}

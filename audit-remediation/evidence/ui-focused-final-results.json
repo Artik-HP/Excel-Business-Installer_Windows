@@ -1,0 +1,636 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "test/ui/background.spec.ts",
+      "test/ui/remediation.spec.ts",
+      "test/ui/integrations.spec.ts",
+      "--reporter=list,json"
+    ],
+    "configFile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\playwright.config.ts",
+    "rootDir": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/ui",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui",
+        "snapshotDir": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "background.spec.ts",
+      "file": "background.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "background: scheduled reports execute without a BrowserWindow, one instance, then UI can reopen",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2870,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:58:45.765Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "29923e14cce86335221d-e60f05028a99b10f0677",
+          "file": "background.spec.ts",
+          "line": 9,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "integrations.spec.ts",
+      "file": "integrations.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "webhook: the token is encrypted and never comes back, the test reaches the server",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1637,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:58:48.675Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1ad4c9b5349975121f2-a61847a9e80bdd051f3b",
+          "file": "integrations.spec.ts",
+          "line": 108,
+          "column": 1
+        },
+        {
+          "title": "webhook: an insecure address is refused with a clear message",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1144,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:58:50.321Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1ad4c9b5349975121f2-074626f159fc5d2d342b",
+          "file": "integrations.spec.ts",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "title": "telegram: wrong token format is explained, the message goes to the right chat",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1574,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:58:51.481Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1ad4c9b5349975121f2-ba4fbb66901235c36b1e",
+          "file": "integrations.spec.ts",
+          "line": 169,
+          "column": 1
+        },
+        {
+          "title": "a workflow step sends a message and important notifications are mirrored to Telegram",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1605,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:58:53.067Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1ad4c9b5349975121f2-ec8b0062f7d3730d0f5d",
+          "file": "integrations.spec.ts",
+          "line": 190,
+          "column": 1
+        },
+        {
+          "title": "integrations: a failing service is reported in the journal and the program keeps working",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2272,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:58:54.679Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1ad4c9b5349975121f2-373b2ac2b2fe77f1eb95",
+          "file": "integrations.spec.ts",
+          "line": 246,
+          "column": 1
+        },
+        {
+          "title": "integrations speak English",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2213,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:58:56.966Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1ad4c9b5349975121f2-5314e7be90cba8420270",
+          "file": "integrations.spec.ts",
+          "line": 270,
+          "column": 1
+        },
+        {
+          "title": "model: a key is stored encrypted, a test reaches the server, the assistant uses it only when asked",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2790,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:58:59.188Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1ad4c9b5349975121f2-c130ced2da2cebcb533f",
+          "file": "integrations.spec.ts",
+          "line": 290,
+          "column": 1
+        },
+        {
+          "title": "model: without a connected model the assistant says where to add one",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1734,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:59:01.987Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1ad4c9b5349975121f2-4460c2708cb054732d1a",
+          "file": "integrations.spec.ts",
+          "line": 343,
+          "column": 1
+        },
+        {
+          "title": "Telegram incoming commands reach real core reports and inline buttons through a local API",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 31350,
+                  "error": {
+                    "message": "TimeoutError: locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Telegram' }).getByLabel('Принимать команды Telegram', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+                    "stack": "TimeoutError: locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Telegram' }).getByLabel('Принимать команды Telegram', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui\\integrations.spec.ts:354:72",
+                    "location": {
+                      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui\\integrations.spec.ts",
+                      "column": 72,
+                      "line": 354
+                    },
+                    "snippet": "  352 |   await nav(\"Интеграции\");\n  353 |   const telegram=card(\"Telegram\");\n> 354 |   await telegram.getByLabel(\"Принимать команды Telegram\",{exact:true}).check();\n      |                                                                        ^\n  355 |   await telegram.getByRole(\"button\",{name:\"Сохранить настройки: Telegram\",exact:true}).click();\n  356 |   await expect(telegram.getByText(\"Настройки сохранены\",{exact:true})).toBeVisible();\n  357 |   inbound=[{update_id:1,message:{chat:{id:999},text:\"/report\"}},{update_id:2,message:{chat:{id:1234},text:\"/report\"}},{update_id:3,callback_query:{id:\"callback-1\",message:{chat:{id:1234}},data:\"sf:orders\"}}];"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui\\integrations.spec.ts",
+                        "column": 72,
+                        "line": 354
+                      },
+                      "message": "TimeoutError: locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Telegram' }).getByLabel('Принимать команды Telegram', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n\n  352 |   await nav(\"Интеграции\");\n  353 |   const telegram=card(\"Telegram\");\n> 354 |   await telegram.getByLabel(\"Принимать команды Telegram\",{exact:true}).check();\n      |                                                                        ^\n  355 |   await telegram.getByRole(\"button\",{name:\"Сохранить настройки: Telegram\",exact:true}).click();\n  356 |   await expect(telegram.getByText(\"Настройки сохранены\",{exact:true})).toBeVisible();\n  357 |   inbound=[{update_id:1,message:{chat:{id:999},text:\"/report\"}},{update_id:2,message:{chat:{id:1234},text:\"/report\"}},{update_id:3,callback_query:{id:\"callback-1\",message:{chat:{id:1234}},data:\"sf:orders\"}}];\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui\\integrations.spec.ts:354:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:59:03.728Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test-results\\integrations-Telegram-inco-c25a7-buttons-through-a-local-API\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test-results\\integrations-Telegram-inco-c25a7-buttons-through-a-local-API\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui\\integrations.spec.ts",
+                    "column": 72,
+                    "line": 354
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b1ad4c9b5349975121f2-f5f45740a6e3646f7837",
+          "file": "integrations.spec.ts",
+          "line": 349,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "remediation.spec.ts",
+      "file": "remediation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "period selection has a visible accessible state; keyboard search works",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1288,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:59:35.433Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d05ebcea0ae69581659-712ee5a9fb362efa32ad",
+          "file": "remediation.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "range editing, sheet operations and full ODS export work through Electron IPC",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2099,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:59:36.743Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d05ebcea0ae69581659-a8f04c3c052875d54388",
+          "file": "remediation.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "document read failures are shown instead of a successful empty list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1244,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:59:38.853Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d05ebcea0ae69581659-339bfb59b2f920a8b849",
+          "file": "remediation.spec.ts",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "session read failure keeps the app closed and supports a real retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1427,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:59:40.109Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d05ebcea0ae69581659-837e147f65c5076987e1",
+          "file": "remediation.spec.ts",
+          "line": 76,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-16T19:58:44.383Z",
+    "duration": 57177.617,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

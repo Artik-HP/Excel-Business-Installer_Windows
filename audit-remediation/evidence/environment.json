@@ -1,0 +1,10 @@
+{
+  "checked": "2026-10-16T20:06:47.5227487Z",
+  "osVersion": "10.0.26300.0",
+  "os64": true,
+  "node": "v24.21.0",
+  "installationProtected": true,
+  "cleanWindowsVM": false,
+  "liveExternalServicesTested": false,
+  "remoteCIExecuted": false
+}

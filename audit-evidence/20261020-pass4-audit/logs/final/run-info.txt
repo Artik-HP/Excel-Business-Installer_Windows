@@ -1,0 +1,5 @@
+HEAD: 43c7e91  branch: feature/storeflow-expansion  started: 2026-10-20 18:51:01
+source fingerprint at start: files=392 newest=\scripts\error-messages.cjs at 2026-10-20 18:50:41 sha256=C45EB8F9F5EF6EA39B283DD2C1BC107C41B379457165A893EFA200E9B8C1D5AF
+changed paths (git status --porcelain): 143
+source fingerprint at end:   files=392 newest=\docs\THIRD_PARTY_NOTICES.txt at 2026-10-20 18:51:12 sha256=C45EB8F9F5EF6EA39B283DD2C1BC107C41B379457165A893EFA200E9B8C1D5AF
+sources unchanged during the run: True

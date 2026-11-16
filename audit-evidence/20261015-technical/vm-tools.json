@@ -1,0 +1,14 @@
+﻿[
+    {
+        "Tool":  "Get-VM",
+        "Found":  false
+    },
+    {
+        "Tool":  "VBoxManage",
+        "Found":  false
+    },
+    {
+        "Tool":  "vmrun",
+        "Found":  false
+    }
+]

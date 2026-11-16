@@ -1,0 +1,327 @@
+diff --git a/HANDOFF.md b/HANDOFF.md
+index a5333b6..7bfa365 100644
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@ -9,6 +9,7 @@
+ 2. [Индекс промптов](prompts/storeflow/README.md).
+ 3. [Единый актуальный промпт продолжения](prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md).
+ 4. [Отчёт сверки семи промптов и исполнения организационных исправлений](audit-evidence/20261023-prompt-reconciliation/REPORT.md), его REVIEW/VERIFICATION/REMAINING.
++   Последний runtime-этап — [исправление раннего закрытия](audit-evidence/20261023-early-close/REPORT.md), его VERIFICATION/REMAINING. Прежняя версия этой передачи сохранена в `audit-evidence/20261023-early-close/originals/HANDOFF.md`.
+ 5. Для выбранной функции — текущий код и соответствующий отчёт этапа. Старые запросы внутри документов не являются новым разрешением выполнить их все.
+ 
+ Предыдущая версия этого файла от 20.10.2026 сохранена побайтно в [originals/project/HANDOFF.md](audit-evidence/20261023-prompt-reconciliation/originals/project/HANDOFF.md). Она содержит исторические HEAD/counts/пути и не является нынешним заданием.
+@@ -17,12 +18,12 @@
+ 
+ На исходной точке данного этапа: ветка `feature/storeflow-expansion`, HEAD `7d171b30e361a2d8928e647a0ff17fb3cb7f0810`, версия 0.4.2. Поверх HEAD находятся незакоммиченные изменения. Они включают рабочие сеансы, recovery, workflow, локальный запуск, тесты и промпты. Перед новым изменением заново проверить git status с untracked, процессы и baseline. Чистый checkout HEAD эти доработки не воспроизводит.
+ 
+-Снимок именно исходников/конфигураций/тестов/docs/prompts текущего дерева и Git: [local-work/archives/20261023-prompt-reconciliation-final](local-work/archives/20261023-prompt-reconciliation-final). SOURCE.zip включает выбранные untracked; MANIFEST.json задаёт точные файлы и исключения; REPOSITORY.bundle сохраняет историю и refs. TRACKED.patch — отдельная альтернатива для tracked-правок, он не применяется поверх уже восстановленного SOURCE.zip. Результат реальной проверки извлечения находится в VERIFIED.json внутри снимка. Не считать архив проверенным до наличия успешного VERIFIED.json.
++Снимок именно исходников/конфигураций/тестов/docs/prompts текущего дерева и Git: [local-work/archives/20261023-early-close-final](local-work/archives/20261023-early-close-final). Прежний `20261023-prompt-reconciliation-final` и исходный `20261023-early-close-initial` сохранены. SOURCE.zip включает выбранные untracked; MANIFEST.json задаёт точные файлы и исключения; REPOSITORY.bundle сохраняет историю и refs. TRACKED.patch — отдельная альтернатива для tracked-правок, он не применяется поверх уже восстановленного SOURCE.zip. Результат реальной проверки извлечения находится в VERIFIED.json внутри снимка. Не считать архив проверенным до наличия успешного VERIFIED.json.
+ 
+ Это локальный снимок исходников, не независимая внешняя копия и не backup живой пользовательской БД/профилей. Восстанавливать только в новый каталог. Повторная проверка:
+ 
+ ```powershell
+-node scripts/storeflow-source-snapshot.cjs --check local-work/archives/20261023-prompt-reconciliation-final
++node scripts/storeflow-source-snapshot.cjs --check local-work/archives/20261023-early-close-final
+ ```
+ 
+ ## Запуск и данные
+@@ -46,6 +47,7 @@ node scripts/storeflow-source-snapshot.cjs --check local-work/archives/20261023-
+ | Recipe → стабильный XLSX → предложение → отдельный XLSX → история/retry | [trade workflow handoff](audit-evidence/20261023-storeflow-trade-workflow/HANDOFF.md), W1–W14 |
+ | Проверка launcher только чтением, атомарный выбор/возврат сборки, сохранение профилей | [launcher handoff](audit-evidence/20261023-storeflow-launcher/HANDOFF.md), test/local-launcher.test.ts |
+ | Перенос материалов из AI_BOT и сокращение путей | [карта расположений](audit-evidence/20261023-paths-changes-audit/PATH_MAP.md) |
++| Раннее закрытие до готовности обработчика сохранения | [новый runtime-этап](audit-evidence/20261023-early-close/REPORT.md); отдельный комплект `local-work/stages/20261023-early-close/artifacts-final` |
+ 
+ Эти строки не являются свежей повторной приёмкой каждой функции. Прежние полные unit/UI/Office проверки имеют свои журналы и границы. Новые результаты организационного ремонта записываются отдельно в VERIFICATION текущего этапа.
+ 
+@@ -59,9 +61,9 @@ node scripts/storeflow-source-snapshot.cjs --check local-work/archives/20261023-
+ 
+ ## Ближайшие задачи и ограничения
+ 
+-Организационный этап исполняется по [STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md](prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md). Актуальный статус R1–R12 и границы — в его REPORT/REMAINING, не в старых семи промптах.
++Организационный этап завершён по [STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md](prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md). Статус R1–R12 и границы — в его REPORT/REMAINING. Затем по мастер-промпту выполнен отдельный runtime-этап раннего quit.
+ 
+-Открытая функциональная проблема: [раннее закрытие окна до готовности renderer](audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md). В организационном ремонте runtime не меняется. Для исправления сначала отдельное воспроизведение на копии профиля, затем минимальная правка, новая соответствующая сборка и регрессия сохранения/quit.
++Раннее закрытие воспроизведено и исправлено: main ожидает готовности preload-подписки, запрос не теряется, повторная доставка не запускает сохранение снова. Настоящий 20-секундный timeout сохраняет предупреждение. [Исходное OPEN_ISSUES](audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md) не переписывалось. Новая сборка отдельная; пока работает пользовательский процесс прежнего комплекта, CURRENT и профили не меняются. Полные фактические результаты и порядок выбора после штатного закрытия — в новом REPORT/VERIFICATION.
+ 
+ Ledger из proposal, даты/частичная приёмка, деньги/XYZ/сезонность, совместный план, полный Excel calculator/macros, SCM, signed clean Windows и реальные внешние интеграции остаются отдельными направлениями. Q1–Q10/fuzzy и бизнес-правила без решения владельца не изменять.
+ 
+diff --git a/START_HERE.md b/START_HERE.md
+index 6cb6858..e7d2327 100644
+--- a/START_HERE.md
++++ b/START_HERE.md
+@@ -6,7 +6,7 @@
+ 
+ Начните с [актуальной передачи работы](HANDOFF.md) и [индекса промптов](prompts/storeflow/README.md). Единый документ продолжения — [STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md](prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md). Семь прежних промптов сохранены как спецификации уже выполненных этапов; последовательно запускать их заново не нужно.
+ 
+-Организационные несогласованности исправляются по [STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md](prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md); фактический результат — [отчёт исполнения](audit-evidence/20261023-prompt-reconciliation/REPORT.md). Проверяемый снимок нынешних исходников и Git хранится в `local-work/archives/20261023-prompt-reconciliation-final`; это отдельный от пользовательских профилей source backup, не внешняя копия данных.
++Организационные несогласованности исправлены по [STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md](prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md); фактический результат — [отчёт исполнения](audit-evidence/20261023-prompt-reconciliation/REPORT.md). Последующее исправление раннего закрытия — [новый отчёт](audit-evidence/20261023-early-close/REPORT.md). Проверяемый снимок нынешних исходников и Git — `local-work/archives/20261023-early-close-final`; прежний `20261023-prompt-reconciliation-final` сохранён. Это source backup, отдельный от пользовательских профилей, не внешняя копия данных.
+ 
+ ## Открыть последнюю проверенную программу
+ 
+@@ -16,7 +16,7 @@
+ 
+ Для отдельного примера новой торговой автоматизации есть **«StoreFlow — пример.lnk»**. В нём подготовлены сценарий «Пример: переместить 5» и тестовая книга. Профиль примера не смешивается с предыдущей работой. Порядок — local-work/stages/storeflow-trade-workflow-20261023/PREVIEW_QUICKSTART.md.
+ 
+-После появления окна дождитесь загрузки интерфейса. Мгновенное закрытие во время запуска может вызвать 20-секундное ожидание и предупреждение о завершении. Этот отдельный случай зафиксирован в audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md; обычное закрытие после загрузки проверено.
++В новой сборке `local-work/stages/20261023-early-close/artifacts-final` исправлено мгновенное закрытие во время запуска: запрос ожидает готовности обработчика сохранения. Выбранная через CURRENT старая сборка сама не обновляется. Порядок переключения после штатного закрытия открытой программы и результаты проверок — [отчёт](audit-evidence/20261023-early-close/REPORT.md). При настоящем зависании экрана 20-секундное предупреждение и выбор пользователя сохраняются.
+ 
+ Это локальные запуски с отдельными профилями. Установленная программа и её рабочая база в AppData остаются самостоятельными. Установщик здесь не запускался.
+ 
+@@ -53,7 +53,7 @@ node scripts/storeflow-source-snapshot.cjs --out local-work/archives/source-NEW-
+ Проверить уже созданный снимок без изменения проекта:
+ 
+ ```powershell
+-node scripts/storeflow-source-snapshot.cjs --check local-work/archives/20261023-prompt-reconciliation-final
++node scripts/storeflow-source-snapshot.cjs --check local-work/archives/20261023-early-close-final
+ ```
+ 
+ Инструмент сохраняет текущие исходники, тесты, документацию, промпты и конфигурации с необходимыми untracked, SHA-256, tracked patch и Git bundle; при создании реально извлекает их в свою restore-check папку и сравнивает файлы. Профили, рабочие БД/книги, зависимости, dist/release и исторические evidence в SOURCE.zip не входят. Восстановление — только в новый каталог по RESTORE.md. Наличие Git bundle сохраняет историю, но не делает локальный снимок независимой off-device-копией.
+diff --git a/docs/TRADING_AUTOSAVE_RECOVERY_20261022.md b/docs/TRADING_AUTOSAVE_RECOVERY_20261022.md
+index fb60c5b..f9f5aba 100644
+--- a/docs/TRADING_AUTOSAVE_RECOVERY_20261022.md
++++ b/docs/TRADING_AUTOSAVE_RECOVERY_20261022.md
+@@ -31,6 +31,8 @@
+ 
+ При штатном полном выходе программа запрашивает последние настройки экрана и завершает запись до остановки рабочего процесса. При отказе доступны повтор, отмена выхода и явный выход с возможной потерей последних изменений. Прежняя пригодная копия остаётся.
+ 
++Если окно закрывают во время запуска, запрос ожидает подключения обработчика сохранения. После его готовности выполняется обычная подготовка выхода. Повторное закрытие не запускает второе сохранение того же запроса.
++
+ Если экран не подтвердил подготовку за 20 секунд, показывается отдельное системное предупреждение с выбором повторить, остаться или выйти. Например, это возможно, если долго не отвечать на выбор сохранения. Отмена такого выхода не удаляет уже записанные копии; после неё закройте прежний выбор и продолжите работу.
+ 
+ При выключенном автосохранении незаписанная работа перед штатным выходом требует выбора: сохранить, продолжить без сохранения или отменить. Отмена файлового диалога и ошибка ручного сохранения оставляют работу открытой. Явный отказ от работы удаляет её recovery, чтобы отброшенное не предлагалось снова. Отмена замены файла сама по себе копию не удаляет.
+diff --git a/prompts/storeflow/README.md b/prompts/storeflow/README.md
+index 456801e..c3e3f47 100644
+--- a/prompts/storeflow/README.md
++++ b/prompts/storeflow/README.md
+@@ -4,7 +4,7 @@
+ 
+ **Единая точка продолжения:** [STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md](STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md).
+ 
+-**Конкретное задание исправления несогласованностей аудита:** [STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md](STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md). Оно выбрано для выполнения в текущей сессии. Фактический итог смотреть в [отчёте исполнения](../../audit-evidence/20261023-prompt-reconciliation/REPORT.md), а не выводить из наличия промпта.
++**Конкретное задание исправления несогласованностей аудита:** [STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md](STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md). Завершённый результат смотреть в [отчёте исполнения](../../audit-evidence/20261023-prompt-reconciliation/REPORT.md), а не выводить из наличия промпта. Следующее подтверждённое поручение выполнено по единому промпту в объёме раннего закрытия: [новый отчёт](../../audit-evidence/20261023-early-close/REPORT.md).
+ 
+ Прежние семь файлов сохранены побайтно. Они описывают последовательные завершённые этапы; их заголовки «следующий этап» и старые числа тестов не делают их новым поручением. Не запускайте семь документов подряд и не применяйте уже применённые патчи.
+ 
+@@ -22,4 +22,4 @@
+ 
+ Подробный разбор каждого документа, спорных формулировок, ссылок и дублей: [REVIEW.md](../../audit-evidence/20261023-prompt-reconciliation/REVIEW.md). Старые acceptance-матрицы остаются справочными контрактами, их результаты не считаются свежими тестами.
+ 
+-Следующая открытая функциональная задача после организационного ремонта — раннее закрытие окна до готовности renderer. Она описана в [OPEN_ISSUES.md](../../audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md); её выполнение требует отдельного связного этапа с тестовым профилем и новой сборкой при изменении runtime.
++Раннее закрытие окна до готовности renderer исправлено и проверяется в отдельной новой сборке: [этап раннего закрытия](../../audit-evidence/20261023-early-close/REPORT.md). [OPEN_ISSUES.md](../../audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md) сохраняет историческое состояние до исправления; результаты тестов и границы выбранного EXE читать по последнему отчёту.
+diff --git a/prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md b/prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md
+index 2c34570..a72e313 100644
+--- a/prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md
++++ b/prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md
+@@ -10,7 +10,7 @@
+ 
+ В этом checkpoint наблюдались ветка `feature/storeflow-expansion`, HEAD `7d171b30e361a2d8928e647a0ff17fb3cb7f0810`, версия 0.4.2 и незакоммиченные изменения. При каждом запуске перепроверь HEAD/status, процессы и реальные файлы. Не требуй совпадения старых количеств тестов, файлов и строк status. Чистый HEAD не является копией фактического dirty-дерева.
+ 
+-Выбери один законченный объём по последнему запросу владельца. Если просят исправить несогласованности аудита, используй `STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md` и его текущий отчёт, не повторяй выполненные R-пункты. Для функционального продолжения ближайший известный отдельный кандидат — ранний quit до готовности renderer; проверь `audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md`, воспроизведи на копии профиля, только затем исправляй. Не включай одновременно весь backlog.
++Выбери один законченный объём по последнему запросу владельца. Если просят исправить несогласованности аудита, используй `STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md` и его текущий отчёт, не повторяй выполненные R-пункты. Ранний quit до готовности renderer исправлен отдельным этапом: читай `audit-evidence/20261023-early-close/REPORT.md` и `REMAINING.md`, проверяй соответствие выбранного EXE этому исправлению. Старый `audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md` сохраняет исходное наблюдение. Не включай одновременно весь backlog.
+ 
+ ## 2. Действующие расположения
+ 
+@@ -84,4 +84,4 @@ UI выполняй последовательно, workers=1, отдельно
+ 
+ ## 7. Отдельный backlog
+ 
+-Раннее закрытие окна до renderer-ready; проведение подтверждённого предложения в ledger; поставки с датами и частичной приёмкой; деньги/XYZ/сезонность; общий план закупок и перемещений; полный Excel calculator/macros; SCM; signed clean Windows acceptance и живые интеграции. Перед началом отдельного направления нужны собственные данные, правила, scope и критерии. Сохранение сеансов, autosave и торговый workflow в этот список как отсутствующие функции больше не включать.
++Проведение подтверждённого предложения в ledger; поставки с датами и частичной приёмкой; деньги/XYZ/сезонность; общий план закупок и перемещений; полный Excel calculator/macros; SCM; signed clean Windows acceptance и живые интеграции. Перед началом отдельного направления нужны собственные данные, правила, scope и критерии. Сохранение сеансов, autosave, торговый workflow и исправленное раннее закрытие в этот список как отсутствующие функции больше не включать.
+diff --git a/src/main.ts b/src/main.ts
+index d0e1c1e..1d9fb43 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -96,7 +96,19 @@ const closeMessages={
+   uk:{message:"Не вдалося підготувати завершення. Останні зміни можуть бути втрачені.",buttons:["Повторити","Залишитися","Вийти з можливою втратою змін"]},
+   en:{message:"Could not prepare shutdown. Recent changes may be lost.",buttons:["Retry","Stay","Exit with possible loss of changes"]},
+ };
+-let closeRequest: {token:string;resolve:(ok:boolean)=>void} | undefined;
++let rendererCloseReady = false;
++let closeRequest: {token:string;resolve:(ok:boolean)=>void;sent:boolean} | undefined;
++function sendCloseRequest() {
++  if (!rendererCloseReady || !closeRequest || closeRequest.sent || !win || win.isDestroyed() || win.webContents.isDestroyed()) return;
++  closeRequest.sent = true;
++  win.webContents.send("storeflow:prepareClose", closeRequest.token);
++}
++ipcMain.on("storeflow:closeReady", (event, ready: unknown) => {
++  if (!win || event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame || typeof ready !== "boolean") return;
++  rendererCloseReady = ready;
++  if (!ready && closeRequest) closeRequest.sent = false;
++  if (ready) sendCloseRequest();
++});
+ ipcMain.on("storeflow:closeReply",(event,token:unknown,ok:unknown)=>{
+   if(win && event.sender===win.webContents && event.senderFrame===win.webContents.mainFrame && closeRequest && closeRequest.token===token) closeRequest.resolve(ok===true);
+ });
+@@ -105,9 +117,11 @@ async function prepareUIQuit():Promise<boolean> {
+   const token=randomUUID();
+   let timeout:ReturnType<typeof setTimeout>;
+   const answer=await new Promise<boolean|undefined>(resolve=>{
+-    closeRequest={token,resolve};
++    closeRequest={token,resolve,sent:false};
+     timeout=setTimeout(()=>resolve(undefined),20000);
+-    win.webContents.send("storeflow:prepareClose",token);
++    // A native window can be closed before App has installed its recovery guard.
++    // Keep the same request pending until preload confirms the listener exists.
++    sendCloseRequest();
+   });
+   clearTimeout(timeout!);closeRequest=undefined;
+   if(answer!==undefined) {if(!answer && !win.isDestroyed())win.webContents.send("storeflow:resumeClose",token);return answer;}
+@@ -120,6 +134,7 @@ async function prepareUIQuit():Promise<boolean> {
+ }
+ function ensureWindow() {
+   if (win && !win.isDestroyed()) return;
++  rendererCloseReady = false;
+   const url = pathToFileURL(path.join(here, "../renderer/index.html")).href;
+   win = new BrowserWindow({
+     show: !backgroundMode,
+@@ -139,6 +154,12 @@ function ensureWindow() {
+       devTools: !app.isPackaged,
+     },
+   });
++  win.webContents.on("did-start-navigation", (_event, _url, inPlace, mainFrame) => {
++    if (mainFrame && !inPlace) {
++      rendererCloseReady = false;
++      if (closeRequest) closeRequest.sent = false;
++    }
++  });
+   win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+   win.webContents.on("will-navigate", (event, target) => {
+     if (target !== url) event.preventDefault();
+diff --git a/src/preload.ts b/src/preload.ts
+index 33f9bb4..01e7c79 100644
+--- a/src/preload.ts
++++ b/src/preload.ts
+@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld(
+     onPrepareClose: (callback: () => Promise<boolean>) => {
+       let active: string | undefined;
+       const listener = (_event: unknown, token: string) => {
++        if (active === token) return;
+         active=token;
+         void Promise.resolve().then(callback).then(
+           ok => {if(active===token){if(ok) document.documentElement.inert=true;ipcRenderer.send("storeflow:closeReply", token, ok);}},
+@@ -17,7 +18,8 @@ contextBridge.exposeInMainWorld(
+       const resume=(_event:unknown,token:string)=>{if(active===token){active=undefined;document.documentElement.inert=false;}};
+       ipcRenderer.on("storeflow:prepareClose", listener);
+       ipcRenderer.on("storeflow:resumeClose", resume);
+-      return () => {active=undefined;document.documentElement.inert=false;ipcRenderer.removeListener("storeflow:prepareClose", listener);ipcRenderer.removeListener("storeflow:resumeClose", resume);};
++      ipcRenderer.send("storeflow:closeReady", true);
++      return () => {active=undefined;document.documentElement.inert=false;ipcRenderer.removeListener("storeflow:prepareClose", listener);ipcRenderer.removeListener("storeflow:resumeClose", resume);ipcRenderer.send("storeflow:closeReady", false);};
+     },
+     // Ошибка действия приходит с технической приставкой Electron; окно получает только текст ошибки.
+     call: async (action: Action, input: unknown = {}) => {
+diff --git a/test/ui/doc-screenshot.ts b/test/ui/doc-screenshot.ts
+index c6c88fa..0c931a0 100644
+--- a/test/ui/doc-screenshot.ts
++++ b/test/ui/doc-screenshot.ts
+@@ -12,7 +12,7 @@ export function docScreenshot(trackedPath: string): string {
+   const target =
+     process.env.STOREFLOW_UPDATE_SCREENSHOTS === "1"
+       ? trackedPath
+-      : path.join("test-results", "screenshots", trackedPath.split(/[\\/]/).join("__"));
++      : path.join(process.env.STOREFLOW_SCREENSHOT_DIR || path.join("test-results", "screenshots"), trackedPath.split(/[\\/]/).join("__"));
+   fs.mkdirSync(path.dirname(target), { recursive: true });
+   return target;
+ }
+diff --git a/test/ui/early-close.spec.ts b/test/ui/early-close.spec.ts
+new file mode 100644
+index 0000000..feea551
+--- /dev/null
++++ b/test/ui/early-close.spec.ts
+@@ -0,0 +1,97 @@
++import {test, expect, _electron, type ElectronApplication} from "@playwright/test";
++import fs from "node:fs";
++import os from "node:os";
++import path from "node:path";
++
++let app: ElectronApplication;
++let root: string;
++let closed = false;
++let stdout = "";
++test.beforeEach(async () => {
++  root = fs.mkdtempSync(path.join(os.tmpdir(), "sf-early-close-"));
++  const env: Record<string, string> = {...Object.fromEntries(Object.entries(process.env).filter((e): e is [string, string] => e[1] !== undefined)), STOREFLOW_TEST_DATA: path.join(root, "profile")};
++  delete env.ELECTRON_RUN_AS_NODE;
++  app = await _electron.launch({executablePath: process.env.STOREFLOW_PACKAGED_EXE, args: process.env.STOREFLOW_PACKAGED_EXE ? ["--verify"] : ["."], env});
++  closed = false;
++  stdout = "";
++  app.on("close", () => {closed = true;});
++  app.process().stdout?.on("data", bytes => {stdout += String(bytes);});
++  await expect((await app.firstWindow()).getByRole("heading", {name: "Главная", exact: true})).toBeVisible();
++});
++test.afterEach(async () => {
++  if (!closed) await app.close();
++  const target = path.resolve(root);
++  if (path.dirname(target).toLowerCase() !== path.resolve(os.tmpdir()).toLowerCase() || !path.basename(target).startsWith("sf-early-close-")) throw new Error("Unsafe early-close cleanup");
++  fs.rmSync(target, {recursive: true, force: true, maxRetries: 20, retryDelay: 200});
++});
++
++async function closeDuringLoad(duplicate: boolean, neverReady = false) {
++  const finished = app.waitForEvent("close");
++  await app.evaluate(({app, BrowserWindow, ipcMain, dialog}, input) => {
++    const win = BrowserWindow.getAllWindows()[0];
++    const state = {sends: 0, replies: 0, warnings: [] as string[], closeAt: 0, elapsed: 0};
++    const send = win.webContents.send.bind(win.webContents);
++    win.webContents.send = (channel: string, ...args: unknown[]) => {
++      if (channel === "storeflow:prepareClose") {
++        state.sends++;
++        send(channel, ...args);
++        if (input.duplicate) send(channel, ...args);
++        return;
++      }
++      send(channel, ...args);
++    };
++    ipcMain.on("storeflow:closeReply", () => {state.replies++;});
++    dialog.showMessageBox = async (...args: unknown[]) => {
++      state.warnings.push((args.at(-1) as {message: string}).message);
++      return {response: 2, checkboxChecked: false};
++    };
++    // Hold the actual JS request so closing definitely precedes registration.
++    // This hook exists only in the test process, including a real packaged EXE.
++    win.webContents.session.webRequest.onBeforeRequest((details, callback) => {
++      if (details.resourceType === "script") setTimeout(() => callback({cancel: false}), input.neverReady ? 25000 : 500);
++      else callback({cancel: false});
++    });
++    win.webContents.once("did-start-navigation", () => {
++      setImmediate(() => {
++        state.closeAt = Date.now();
++        win.close();
++        if (input.duplicate) {win.close(); win.close();}
++      });
++    });
++    app.once("will-quit", () => {
++      state.elapsed = Date.now() - state.closeAt;
++      console.log("SF_EARLY_CLOSE " + JSON.stringify(state));
++    });
++    win.reload();
++  }, {duplicate, neverReady});
++  await finished;
++  const line = stdout.split(/\r?\n/).find(x => x.startsWith("SF_EARLY_CLOSE "));
++  expect(line, stdout).toBeDefined();
++  const state = JSON.parse(line!.slice("SF_EARLY_CLOSE ".length)) as {sends:number;replies:number;warnings:string[];elapsed:number};
++  fs.writeFileSync(test.info().outputPath("close-state.json"), JSON.stringify(state, null, 2));
++  return state;
++}
++
++test("close before the renderer guard is installed waits for readiness and exits without a warning", async () => {
++  const state = await closeDuringLoad(false);
++  expect(state.warnings).toEqual([]);
++  expect(state.sends).toBe(1);
++  expect(state.replies).toBe(1);
++  expect(state.elapsed).toBeLessThan(12000);
++});
++test("repeated close and duplicate delivery prepare the same request only once", async () => {
++  const state = await closeDuringLoad(true);
++  expect(state.warnings).toEqual([]);
++  expect(state.sends).toBe(1);
++  expect(state.replies).toBe(1);
++  expect(state.elapsed).toBeLessThan(12000);
++});
++test("a renderer that never installs the guard retains the bounded warning instead of silently skipping recovery", async () => {
++  const state = await closeDuringLoad(false, true);
++  expect(state.sends).toBe(0);
++  expect(state.replies).toBe(0);
++  expect(state.warnings).toHaveLength(1);
++  expect(state.warnings[0]).toContain("Последние изменения могут быть потеряны");
++  expect(state.elapsed).toBeGreaterThanOrEqual(19000);
++  expect(state.elapsed).toBeLessThan(28000);
++});

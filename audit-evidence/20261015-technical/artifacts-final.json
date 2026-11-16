@@ -1,0 +1,34 @@
+﻿[
+    {
+        "Path":  "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-audit-20261015\\build\\StoreFlow-Setup-0.3.0.exe",
+        "Bytes":  121147231,
+        "SHA256":  "666B633F958ADDB73C65906FB74C81941CC8A866A179DD5513DD597259AE2799",
+        "SignatureStatus":  "NotSigned",
+        "SignerPresent":  false,
+        "TimestampPresent":  false
+    },
+    {
+        "Path":  "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-audit-20261015\\build\\StoreFlow-Portable-0.3.0.exe",
+        "Bytes":  121009883,
+        "SHA256":  "35B8E2F7382545892E3B3CA087FD5E38ACFABF6B70D01CA984CF70CAA288FBBA",
+        "SignatureStatus":  "NotSigned",
+        "SignerPresent":  false,
+        "TimestampPresent":  false
+    },
+    {
+        "Path":  "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-audit-20261015\\build\\win-unpacked\\StoreFlow Business Manager.exe",
+        "Bytes":  246306304,
+        "SHA256":  "568455F553BD7D0F7B5A3D6D82707BCE88D72231C990E0D299592E0DF21592C3",
+        "SignatureStatus":  "NotSigned",
+        "SignerPresent":  false,
+        "TimestampPresent":  false
+    },
+    {
+        "Path":  "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-audit-20261015\\msi-diagnostic\\StoreFlow Business Manager 0.3.0.msi",
+        "Bytes":  135213056,
+        "SHA256":  "C6D88905A0E6131E466417A6BE68A92A6D7E7349E46F7EC45BA5A683C20458E6",
+        "SignatureStatus":  "NotSigned",
+        "SignerPresent":  false,
+        "TimestampPresent":  false
+    }
+]

@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "version": "0.4.2",
+  "checkedAt": "2026-10-21T23:30:29.407Z",
+  "compiledFilesMatch": 152,
+  "documentsMatch": 24,
+  "sourceDocumentsMatch": 23,
+  "postBuildNote": "COMMERCIAL_PLAN.md contains post-build acceptance results; its packaged snapshot is retained",
+  "readmeMatches": true,
+  "updaterMetadata": "NOT GENERATED: local --publish never build",
+  "files": [
+    {
+      "file": "StoreFlow-Setup-0.4.2.exe",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\repair-20261022\\artifacts-reviewed\\StoreFlow-Setup-0.4.2.exe",
+      "bytes": 121284089,
+      "sha256": "FEB320D33F6D3CBA98155577BDB08BB85EEE58124F5A30F544FEB2D03BD3645B"
+    },
+    {
+      "file": "StoreFlow-Portable-0.4.2.exe",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\repair-20261022\\artifacts-reviewed\\StoreFlow-Portable-0.4.2.exe",
+      "bytes": 121146447,
+      "sha256": "AB28B907A0A69AA4B8C8066A717FA0AFDA8256C5234CEB685219265B193CB43D"
+    },
+    {
+      "file": "StoreFlow-Setup-0.4.2.exe.blockmap",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\repair-20261022\\artifacts-reviewed\\StoreFlow-Setup-0.4.2.exe.blockmap",
+      "bytes": 126769,
+      "sha256": "0A5C841306BEEC7E3817ACE670DDD7310F8AA6DAC7943F60581137D4E8E5DD74"
+    },
+    {
+      "file": "win-unpacked/resources/app.asar",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\repair-20261022\\artifacts-reviewed\\win-unpacked\\resources\\app.asar",
+      "bytes": 82508722,
+      "sha256": "4DC6A9AA8AFAA392BF78D198AEC1F29FA3E0415D0445E54C82FC2DA759147CC8"
+    },
+    {
+      "file": "win-unpacked/StoreFlow Business Manager.exe",
+      "absolutePath": "D:\\Проекты\\AI_BOT\\repair-20261022\\artifacts-reviewed\\win-unpacked\\StoreFlow Business Manager.exe",
+      "bytes": 246306304,
+      "sha256": "98465B8514E3B074BE88871C63C4B617500D69B90E233999A712B5E915A8F64C"
+    }
+  ]
+}

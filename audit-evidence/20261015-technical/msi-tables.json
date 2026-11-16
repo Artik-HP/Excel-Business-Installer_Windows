@@ -1,0 +1,86 @@
+﻿{
+    "Shortcut":  [
+                     [
+                         "startMenuShortcut",
+                         "ProgramMenuFolder",
+                         "l8vyymwc|StoreFlow Business Manager",
+                         "mainExecutable",
+                         "ProductFeature",
+                         ""
+                     ],
+                     [
+                         "desktopShortcut",
+                         "DesktopFolder",
+                         "h510nnpi|StoreFlow Business Manager",
+                         "mainExecutable",
+                         "ProductFeature",
+                         ""
+                     ]
+                 ],
+    "Property":  [
+                     [
+                         "WIXUI_INSTALLDIR",
+                         "APPLICATIONFOLDER"
+                     ],
+                     [
+                         "ApplicationFolderName",
+                         "storeflow-desktop"
+                     ],
+                     [
+                         "WixAppFolder",
+                         "WixPerUserFolder"
+                     ],
+                     [
+                         "DISABLEADVTSHORTCUTS",
+                         "1"
+                     ],
+                     [
+                         "ARPPRODUCTICON",
+                         "StoreFlowBusinessManagerIcon.exe"
+                     ],
+                     [
+                         "ALLUSERS",
+                         "2"
+                     ],
+                     [
+                         "MSIINSTALLPERUSER",
+                         "1"
+                     ],
+                     [
+                         "Manufacturer",
+                         "StoreFlow"
+                     ],
+                     [
+                         "ProductCode",
+                         "{16161D06-7147-4409-A584-3BE70EFD67AD}"
+                     ],
+                     [
+                         "ProductLanguage",
+                         "1033"
+                     ],
+                     [
+                         "ProductName",
+                         "StoreFlow Business Manager"
+                     ],
+                     [
+                         "ProductVersion",
+                         "0.3.0.0"
+                     ],
+                     [
+                         "UpgradeCode",
+                         "{BBEA9768-B4ED-5909-9689-B67A51BF1C84}"
+                     ],
+                     [
+                         "SecureCustomProperties",
+                         "ALLUSERS;MSIINSTALLPERUSER;WIX_DOWNGRADE_DETECTED;WIX_UPGRADE_DETECTED"
+                     ]
+                 ],
+    "Feature":  [
+                    [
+                        "ProductFeature",
+                        "",
+                        "",
+                        "1"
+                    ]
+                ]
+}

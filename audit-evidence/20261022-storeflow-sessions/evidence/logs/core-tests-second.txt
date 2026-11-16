@@ -1,0 +1,89 @@
+
+ RUN  v4.1.12 D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows
+
+ ❯ test/trade-session.test.ts (15 tests | 4 failed) 569ms
+   × round trips edited copies, excluded rows, hidden columns, five undo entries and a partial draft 43ms
+   × preserves original bytes once for several sheets, cell types, formula and native dates 44ms
+   × can reparse multiple embedded formats without consulting saved paths 41ms
+   × IPC replacement is atomic, old plans fail after restore and ledger documents are untouched 74ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/trade-session.test.ts > round trips edited copies, excluded rows, hidden columns, five undo entries and a partial draft
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ test/trade-session.test.ts:77:57
+     75|   expect(restored.session.tables[0].rows).toHaveLength(2);
+     76|   undoTrade(restored.session);
+     77|   expect(restored.session.hidden.get(id)?.has("Stock")).toBe(false);
+       |                                                         ^
+     78| });
+     79|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/trade-session.test.ts > preserves original bytes once for several sheets, cell types, formula and native dates
+AssertionError: expected [ '001', null, ' ', true, …(4) ] to match object [ '001', null, ' ', true ]
+
+- Expected
++ Received
+
+  [
+    "001",
+    null,
+    " ",
+    true,
++   "2026-10-20",
++   "=1+1",
++   0,
++   "0",
+  ]
+
+ ❯ test/trade-session.test.ts:93:37
+     91|   const { session } = await readTradeSession(file);
+     92|   expect(session.tables).toEqual(s.tables);
+     93|   expect(session.tables[0].rows[0]).toMatchObject(["001", null, " ", t…
+       |                                     ^
+     94|   const output = path.join(dir, "types-copy.xlsx");
+     95|   await exportOriginal(session, session.tables[0].id, output);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/trade-session.test.ts > can reparse multiple embedded formats without consulting saved paths
+Error: Файл сеанса повреждён или имеет неподдерживаемый формат
+ ❯ invalid src/core/trading/session-file.ts:13:23
+     11| const magic = Buffer.from("SFTRADE1");
+     12| const checksum = (b: Buffer) => createHash("sha256").update(b).digest(…
+     13| const invalid = () => new Error("Файл сеанса повреждён или имеет непод…
+       |                       ^
+     14| const excessive = () => new Error("Превышен безопасный размер сеанса");
+     15| const uuid = z.string().uuid();
+ ❯ readTradeSession src/core/trading/session-file.ts:220:25
+ ❯ test/trade-session.test.ts:107:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/trade-session.test.ts > IPC replacement is atomic, old plans fail after restore and ledger documents are untouched
+TypeError: svc.db.get is not a function
+ ❯ test/trade-session.test.ts:167:17
+    165|   await expect(svc.execute("tradeApply", { session: opened.view.sessio…
+    166|   await expect(svc.execute("tradeUndo", { session: view.session })).re…
+    167|   expect(svc.db.get<{ n: number }>("SELECT count(*) AS n FROM document…
+       |                 ^
+    168| });
+    169|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 11 passed (15)
+   Start at  16:17:20
+   Duration  2.38s (transform 941ms, setup 0ms, import 1.64s, tests 569ms, environment 0ms)
+

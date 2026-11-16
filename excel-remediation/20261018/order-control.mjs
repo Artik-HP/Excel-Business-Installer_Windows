@@ -1,0 +1,11 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+import JSZip from "jszip";
+const root=path.dirname(fileURLToPath(import.meta.url));
+const zip=await JSZip.loadAsync(await fs.readFile(path.join(root,"fixtures","calc-order-export.xlsx")));
+let xml=await zip.file("xl/workbook.xml").async("string");
+const calc=xml.match(/<calcPr\b[^>]*\/>/)[0];
+xml=xml.replace(calc,"").replace("<extLst>",calc+"<extLst>");
+zip.file("xl/workbook.xml",xml);
+await fs.writeFile(path.join(root,"fixtures","calc-order-control.xlsx"),await zip.generateAsync({type:"nodebuffer"}));

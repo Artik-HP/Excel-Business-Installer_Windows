@@ -1,0 +1,11 @@
+{
+  "name": "fuzz-ledger",
+  "command": [
+    "node",
+    "node_modules/tsx/dist/cli.mjs",
+    "audit-evidence/20261016-independent/fuzz-ledger.mts"
+  ],
+  "started": "2026-10-16T20:03:12.712Z",
+  "finished": "2026-10-16T20:03:43.132Z",
+  "exitCode": 0
+}

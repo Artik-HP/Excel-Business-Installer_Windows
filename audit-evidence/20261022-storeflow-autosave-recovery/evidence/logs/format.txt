@@ -1,0 +1,6 @@
+src/core/trading/recovery.ts 122ms
+src/renderer/trade-autosave.ts 20ms
+src/renderer/trade-lifecycle.ts 3ms
+test/trade-recovery.test.ts 41ms
+test/trade-autosave.test.ts 13ms
+test/ui/trade-recovery.spec.ts 59ms

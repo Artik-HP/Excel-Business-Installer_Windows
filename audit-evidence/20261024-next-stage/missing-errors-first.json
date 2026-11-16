@@ -1,0 +1,125 @@
+[
+ {
+  "message": "Предпросмотр изменился: проверьте комплект заново",
+  "places": [
+   "src/core/modules/trading.ts:127"
+  ]
+ },
+ {
+  "message": "Сначала рассчитайте актуальную месячную историю",
+  "places": [
+   "src/core/modules/trading.ts:359"
+  ]
+ },
+ {
+  "message": "Укажите действительную дату ГГГГ-ММ-ДД",
+  "places": [
+   "src/core/trading/dates.ts:3",
+   "src/core/trading/dates.ts:5"
+  ]
+ },
+ {
+  "message": "Месяцы и столбцы истории не должны повторяться",
+  "places": [
+   "src/core/trading/demand-history.ts:5"
+  ]
+ },
+ {
+  "message": "Количество черновика превышает лимит учёта",
+  "places": [
+   "src/core/trading/ledger-drafts.ts:10"
+  ]
+ },
+ {
+  "message": "План должен содержать от 1 до 10000 перемещений",
+  "places": [
+   "src/core/trading/ledger-drafts.ts:13"
+  ]
+ },
+ {
+  "message": "Сопоставьте каждую точку плана с отдельной активной точкой учёта",
+  "places": [
+   "src/core/trading/ledger-drafts.ts:16"
+  ]
+ },
+ {
+  "message": "Сопоставленная точка отсутствует или отключена",
+  "places": [
+   "src/core/trading/ledger-drafts.ts:19"
+  ]
+ },
+ {
+  "message": "Активный товар с точным артикулом не найден: {0}",
+  "places": [
+   "src/core/trading/ledger-drafts.ts:27"
+  ]
+ },
+ {
+  "message": "Количество несовместимо с единицей учёта: {0}",
+  "places": [
+   "src/core/trading/ledger-drafts.ts:29"
+  ]
+ },
+ {
+  "message": "План превышает лимит комплекта черновиков",
+  "places": [
+   "src/core/trading/ledger-drafts.ts:36",
+   "src/core/trading/ledger-drafts.ts:39"
+  ]
+ },
+ {
+  "message": "Комплект черновиков не найден для этого пользователя",
+  "places": [
+   "src/core/trading/ledger-drafts.ts:56"
+  ]
+ },
+ {
+  "message": "Для этого плана уже сохранён другой комплект черновиков",
+  "places": [
+   "src/core/trading/ledger-drafts.ts:61",
+   "src/core/trading/ledger-drafts.ts:75"
+  ]
+ },
+ {
+  "message": "Достигнут лимит черновиков: проведите или отмените ненужные комплекты",
+  "places": [
+   "src/core/trading/ledger-drafts.ts:63"
+  ]
+ },
+ {
+  "message": "Отменённый комплект нельзя провести",
+  "places": [
+   "src/core/trading/ledger-drafts.ts:82"
+  ]
+ },
+ {
+  "message": "Каталог изменился: создайте новый план и черновики",
+  "places": [
+   "src/core/trading/ledger-drafts.ts:86"
+  ]
+ },
+ {
+  "message": "Проведённый комплект нельзя отменить как черновик",
+  "places": [
+   "src/core/trading/ledger-drafts.ts:97"
+  ]
+ },
+ {
+  "message": "Сначала сопоставьте ожидаемое поступление",
+  "places": [
+   "src/core/trading/planner.ts:403"
+  ]
+ },
+ {
+  "message": "Получено больше ожидаемого: {0}/{1}",
+  "places": [
+   "src/core/trading/planner.ts:409"
+  ]
+ },
+ {
+  "message": "Некорректная дата поступления: {0}, строка {1}",
+  "places": [
+   "src/core/trading/planner.ts:416"
+  ]
+ }
+]

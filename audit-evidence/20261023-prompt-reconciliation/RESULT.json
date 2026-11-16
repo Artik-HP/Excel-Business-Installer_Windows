@@ -1,0 +1,128 @@
+{
+  "completedAt": "2026-10-23T09:54:40.935Z",
+  "executedPrompt": "prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+  "originalPrompts": [
+    {
+      "file": "STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "sha256": "91c0d925747696474a89ac357bb77a6a946795c1493515c8cc785d031fa42456"
+    },
+    {
+      "file": "STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+      "sha256": "342651a5db1c13d98b2cf3c387f8fa892ab590c4bb38006b3f391cd06d452d6c"
+    },
+    {
+      "file": "STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md",
+      "sha256": "b8f5c4bfc0bc8d2581fa4774e4218099632aceb71d2b24fa90ddf8c8c02c56ee"
+    },
+    {
+      "file": "STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md",
+      "sha256": "705809fc75479b6d30d3b815ea64e6c902341aba6a863ee665ddc74e7d06cc42"
+    },
+    {
+      "file": "STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "sha256": "0115a39d7737ad5bf0be8adf2557a92f407091705e815191408f798bafdb57b7"
+    },
+    {
+      "file": "StoreFlow_PASS5_PROMPT.md",
+      "sha256": "94a4b5f66a02e1bcb484bd86775e4310dbc9481a0eb2bdf1a75bf447938f0979"
+    },
+    {
+      "file": "STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md",
+      "sha256": "69c306c6db54aaa9413309d777ae60cbf7a00bb9332c90eae5a18897c257f62b"
+    }
+  ],
+  "checks": {
+    "typecheck": 0,
+    "lint": 0,
+    "launcherTests": 0,
+    "main": 0,
+    "example": 0,
+    "selector": 0,
+    "package": 0,
+    "snapshot": 0,
+    "snapshotCheck": 0,
+    "gitRestore": 0,
+    "delta": 0,
+    "boundaries": 0
+  },
+  "snapshot": "local-work/archives/20261023-prompt-reconciliation-final",
+  "sourceFiles": 469,
+  "restore": {
+    "at": "2026-10-23T09:48:37.164Z",
+    "snapshot": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\20261023-prompt-reconciliation-final",
+    "target": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\20261023-prompt-reconciliation-final\\git-restore-check",
+    "gitCloneSucceeded": true,
+    "privateCloneLongpaths": "true",
+    "head": "7d171b30e361a2d8928e647a0ff17fb3cb7f0810",
+    "sourceFilesVerified": 469,
+    "trackedPatchByteEqual": true,
+    "restoredSourceAllHashesMatch": true,
+    "workingTreeHeadUnchanged": true
+  },
+  "allStateBoundariesPass": true,
+  "matrix": [
+    {
+      "id": "R0",
+      "status": "PASS"
+    },
+    {
+      "id": "R1",
+      "status": "PASS"
+    },
+    {
+      "id": "R2",
+      "status": "PASS, исторический статус"
+    },
+    {
+      "id": "R3",
+      "status": "PASS"
+    },
+    {
+      "id": "R4",
+      "status": "PASS"
+    },
+    {
+      "id": "R5",
+      "status": "PASS"
+    },
+    {
+      "id": "R6",
+      "status": "PASS по конфигурации"
+    },
+    {
+      "id": "R7",
+      "status": "PASS по настройке ярлыка"
+    },
+    {
+      "id": "R8",
+      "status": "PASS по реестру/политике"
+    },
+    {
+      "id": "R9",
+      "status": "PASS"
+    },
+    {
+      "id": "R10",
+      "status": "PASS"
+    },
+    {
+      "id": "R11",
+      "status": "PASS в scope"
+    },
+    {
+      "id": "R12",
+      "status": "PASS"
+    }
+  ],
+  "runtimeChanged": false,
+  "installed": false,
+  "committed": false,
+  "pushed": false,
+  "remaining": [
+    "off-device backup",
+    "Git commit/review",
+    "historical Temp cleanup/install migration",
+    "interactive F5/new Start shortcut live UI",
+    "early-close runtime"
+  ]
+}

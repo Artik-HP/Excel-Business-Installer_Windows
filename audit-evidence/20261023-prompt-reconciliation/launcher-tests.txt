@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows
+
+
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+   Start at  12:43:55
+   Duration  21.52s (transform 37ms, setup 0ms, import 52ms, tests 21.33s, environment 0ms)
+

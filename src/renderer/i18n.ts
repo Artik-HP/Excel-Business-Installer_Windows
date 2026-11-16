@@ -1,4 +1,6 @@
-export const ru = {
+import { modulesRu, modulesUk, modulesEn, baseEn } from "./locales";
+
+const baseRu = {
   resetDemo: "Сбросить демо",
   resetDemoConfirm:
     "Пересоздать демонстрационную базу? Её текущая копия будет сохранена.",
@@ -12,7 +14,7 @@ export const ru = {
   combineTables: "Сравнение и объединение",
   compareKey: "Колонка уникального ключа",
   combineHint:
-    "Выберите второй XLSX и место результата. Используется его первый лист; заголовки должны совпадать.",
+    "Сравнение: выберите вторую книгу, её лист и сопоставление столбцов. Проверьте различия, затем экспортируйте отчёт. Объединение использует первый лист и одинаковый порядок заголовков.",
   compareTables: "Сравнить таблицы",
   mergeTables: "Объединить таблицы",
   home: "Главная",
@@ -113,7 +115,7 @@ export const ru = {
   days30: "30 дней",
   month: "Этот месяц",
   yesterday: "Вчера",
-  openExcel: "Выбрать XLSX",
+  openExcel: "Открыть таблицу",
   preview: "Предпросмотр",
   mapping: "Сопоставление",
   validation: "Проверка",
@@ -141,6 +143,7 @@ export const ru = {
   next: "Вперёд",
   previous: "Назад",
   language: "Язык",
+  hotkeysHint: "Горячие клавиши: Ctrl+1…Ctrl+9 — разделы по порядку меню, Ctrl+F — поиск в разделе, Ctrl+R или F5 — обновить данные.",
   theme: "Тема",
   light: "Светлая",
   dark: "Тёмная",
@@ -191,6 +194,8 @@ export const ru = {
   returns: "Возвраты",
   report: "Отчёт",
 };
+// Русский — язык по умолчанию. Словари модулей (locales/*) дополняют основной.
+export const ru = { ...baseRu, ...modulesRu };
 export type Key = keyof typeof ru;
 export const uk: Record<Key, string> = {
   ...ru,
@@ -207,7 +212,7 @@ export const uk: Record<Key, string> = {
   combineTables: "Порівняння та об’єднання",
   compareKey: "Стовпець унікального ключа",
   combineHint:
-    "Виберіть другий XLSX та місце результату. Використовується перший аркуш; заголовки мають збігатися.",
+    "Порівняння: виберіть другу книгу, її аркуш і зіставлення стовпців. Перевірте відмінності, потім експортуйте звіт. Об’єднання використовує перший аркуш та однаковий порядок заголовків.",
   compareTables: "Порівняти таблиці",
   mergeTables: "Об’єднати таблиці",
   home: "Головна",
@@ -307,7 +312,7 @@ export const uk: Record<Key, string> = {
   days30: "30 днів",
   month: "Цей місяць",
   yesterday: "Учора",
-  openExcel: "Вибрати XLSX",
+  openExcel: "Відкрити таблицю",
   preview: "Попередній перегляд",
   mapping: "Зіставлення",
   validation: "Перевірка",
@@ -335,6 +340,7 @@ export const uk: Record<Key, string> = {
   next: "Далі",
   previous: "Назад",
   language: "Мова",
+  hotkeysHint: "Гарячі клавіші: Ctrl+1…Ctrl+9 — розділи за порядком меню, Ctrl+F — пошук у розділі, Ctrl+R або F5 — оновити дані.",
   theme: "Тема",
   light: "Світла",
   dark: "Темна",
@@ -384,4 +390,14 @@ export const uk: Record<Key, string> = {
   page: "Сторінка",
   returns: "Повернення",
   report: "Звіт",
+  ...modulesUk,
+};
+// English: base translations + modules. Untranslated keys fall back to Russian; a test guards this.
+export const en: Record<Key, string> = { ...ru, ...baseEn, ...modulesEn };
+export type Lang = "ru" | "uk" | "en";
+export const dictionaries: Record<Lang, Record<Key, string>> = { ru, uk, en };
+export const intlLocale: Record<Lang, string> = {
+  ru: "ru-RU",
+  uk: "uk-UA",
+  en: "en-US",
 };

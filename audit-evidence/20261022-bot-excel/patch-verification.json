@@ -1,0 +1,128 @@
+{
+  "baseHead": "7810ba1deafedf53087775b9d22db0e8c8516a9a",
+  "baseline": "D:\\Проекты\\AI_BOT\\repair-20261022\\baseline\\storeflow",
+  "work": "D:\\Проекты\\AI_BOT\\repair-20261022\\storeflow-work",
+  "patch": "D:\\Проекты\\AI_BOT\\repair-20261022\\storeflow-reports\\STAGE_DELTA.patch",
+  "sha256": "42fbbfa74d77ae5441b882ea9748d1d2cb901ed79f640e25490cd0e189570c09",
+  "verification": "D:\\Проекты\\AI_BOT\\repair-20261022\\verify-storeflow-OBXUlN",
+  "forward": true,
+  "afterHashes": true,
+  "reverse": true,
+  "changed": [
+    {
+      "path": "docs/EXCEL_NEXT_STAGE_20261022.md",
+      "before": null,
+      "after": "2b69c82e3c5fddc9da8bc89b0677715206c10260d964dfbedfd416034413c55d"
+    },
+    {
+      "path": "package-lock.json",
+      "before": "6765023e7a187453aea6bd643c83513e47619f7adb3ae28ea21e09639b31659f",
+      "after": "253b3031b79ccb65a20bcad8899de60edb020d568c59ae4def734980f94d42f2"
+    },
+    {
+      "path": "package.json",
+      "before": "862ec65f4bad3fd564136f30f88dc35f87d1acd60584c41839ed92ec9545fb0d",
+      "after": "aa46e4a5500a21e2bde48de6f0d2b687c53cb0549790dbd50a66de4fb618f3ab"
+    },
+    {
+      "path": "scripts/verify-package.mjs",
+      "before": "d171fee59dafdce55fc3e90890469c1014fe041b4861d73404499cb8cc5a244f",
+      "after": "7fe797499d9c4ee977f1bb508bf966c756a42cd65c2db58780252c33bd7d3b24"
+    },
+    {
+      "path": "src/core/excel.ts",
+      "before": "b70128de9ab371da97e76b532e7b1906c372b4a83f52d1a9740f0cdb22fecabc",
+      "after": "3e0cc9fd364a05a785e35fb948856d84942525dc9b0a9492a5a5395c76098024"
+    },
+    {
+      "path": "src/core/modules/trading.ts",
+      "before": "3d4f9d890709699d0c01b52485b4f344bea153dbd8f0d968fe94b912bc7869a4",
+      "after": "48483dcff3ef7c9e7c8e0bd7fc98b8c951ab7b133be5abab13b81310e4a9198a"
+    },
+    {
+      "path": "src/core/service.ts",
+      "before": "7a52b737e8fbf3ac4e7ab363abc1069191e7c4bb8a11fd4f853d8dc60eaaaae4",
+      "after": "2a9e7f135cebc524c8d9b34dd348fffd6d9c5e2fb1fc3c7ac536e004e96a02e2"
+    },
+    {
+      "path": "src/core/table/compare.ts",
+      "before": null,
+      "after": "3fcb5af58f59bb2eda0f50a1e3dfcb0105b0d214ffc6b4b5e5b1af030ea8ddd0"
+    },
+    {
+      "path": "src/core/trading/planner.ts",
+      "before": "06d78529136fd92394e8c3e277ea46de4c516e0f89de540e7e78b3399b35931c",
+      "after": "124ec46cfe13c7c41ad4b8d162fb155278be278c8f77fab3fb379f8bb766b483"
+    },
+    {
+      "path": "src/core/trading/workbook.ts",
+      "before": "fd1390b3f66081da5496be077a55da213d30bde5d3f119f8dad034a620c9399f",
+      "after": "f218aa98d648686a6050b1998473c9c2bed52d78e5185adcaf9933fd48b274d4"
+    },
+    {
+      "path": "src/main.ts",
+      "before": "d5bf2399b03c885394e21a386e1c0248f5c1a3fffe6e939bfd16d5d8b82c9b16",
+      "after": "7251b2ac757a5d5af1409cb1d15cee0bc5b52b598683a9ed4b5a8efb5747da97"
+    },
+    {
+      "path": "src/renderer/TradeWorkspace.tsx",
+      "before": "fda8fb8293ca8938d28489d5a0a4169d3455306b1332be91e16fb4592d2f50dd",
+      "after": "1654c0a4264772148b74a878d33cc72adfe9e8f2b0cb8855373c45116e12e798"
+    },
+    {
+      "path": "src/renderer/Workbook.tsx",
+      "before": "8c594c839f55c090302d8462d4d758e7a664af724c78dd4018e47d424b58f213",
+      "after": "956504c4868aecc71dcf7a9e83e603efada07332236559d234d569a23b4f5c82"
+    },
+    {
+      "path": "src/renderer/i18n.ts",
+      "before": "b5673cb4e5808c603c65343d9ff047f9e14003ae628068cc08d686c82620ad74",
+      "after": "9a03e043fa5251c06b27c4642c3e53788c21eeaa1d1ec78c36183ccc9ff35b0c"
+    },
+    {
+      "path": "src/renderer/locales/base-en.ts",
+      "before": "bfe5817ad30fe13d04dc71d69332dd40958d98c8654ddf15ce54635ad3dce6cb",
+      "after": "77229da3ae3dadf2ea0b8c5743da1bb8a74cea452a48a566030e94d835b66008"
+    },
+    {
+      "path": "src/renderer/locales/trading.ts",
+      "before": "e4ca410a1f96eeaecddc8a7d092fc60dfa1e776750a017cee3d26b473b636fde",
+      "after": "8634f2b08ad9b03e53017147e35d8a7db304388842187f11d4393d561b690ea1"
+    },
+    {
+      "path": "src/shared/contracts.ts",
+      "before": "f7c785856895fa5d2e5a9b70719ef6ab2c6d958b253742d054dd2c3cb4789dba",
+      "after": "68c58c555afb8397138b40acc05d0ab8d227254baa81f6b5154409b078d9196c"
+    },
+    {
+      "path": "src/shared/error-catalog.ts",
+      "before": "86bff5bba62f5203213ae3f2a6261b185f3e202f042ee303cea3746ff241a129",
+      "after": "ab2ce8c6296dcbdee945ad1a75717a105d08e6898f5906163407b1c457d18888"
+    },
+    {
+      "path": "src/shared/trade-mapping.ts",
+      "before": "709594d42e8cdee80ab59c8cd3d0545dbf979b9b754f421a2e40571a091a7ee2",
+      "after": "34a41fb1ff84ecda0689e34140756a07d0589146012df92ed308a9f41b438823"
+    },
+    {
+      "path": "src/shared/trade-variants.ts",
+      "before": null,
+      "after": "4d2018cbc6a0a33998f24722d0a402fc7348de406c88b6770c47eb39bb51189d"
+    },
+    {
+      "path": "src/shared/trading.ts",
+      "before": "352772e883a7f1c084ade6d0493516c0cbb0e5ae58cca72af5074c59254eab11",
+      "after": "884f96418c24603bd60d0f549b71ce411c9504afeaea9b8ab863fefa194843fc"
+    },
+    {
+      "path": "test/excel-enhancements.test.ts",
+      "before": null,
+      "after": "9284536c7e23053db41fffbcf4a48fd5ea273e28a13f92e5bba03b6c1784e344"
+    },
+    {
+      "path": "test/ui/trading.spec.ts",
+      "before": "e0dcfc10b4fbc8eac27423f20524e84d71734406cfe0c1bd19798eb31fb17fea",
+      "after": "77fb9a22e556bd419ad162490639e00c7226618ad0f04b80e263c1ab084a1eee"
+    }
+  ]
+}

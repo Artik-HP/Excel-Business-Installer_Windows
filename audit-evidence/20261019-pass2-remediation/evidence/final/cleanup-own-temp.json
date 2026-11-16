@@ -1,0 +1,116 @@
+[
+    {
+        "name":  "storeflow-clean-head-20261019",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "storeflow-clean-head-full-20261019",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "storeflow-clean-worktree-20261019",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "storeflow-pass2-installtest-20261019",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "storeflow-pass2-msitest-20261019",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "sf-metrics-bench-100000",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "sf-crawl2-wNOX9f",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "sf-metrics-9otole",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "sf-metrics-Ly4ZeF",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "sf-metrics-ywrAOv",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "sf-decision-C8kuPU",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "sf-decision-hq2YcN",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "sf-decision-larIrm",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "sf-decision-Mpkioy",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "sf-decision-qPjwVC",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "sf-decision-wLHjHX",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "sf-decision-y0JB42",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "sf-decision-z9jKcN",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    },
+    {
+        "name":  "storeflow-smoke-18AyLY",
+        "existed":  true,
+        "removed":  true,
+        "note":  ""
+    }
+]

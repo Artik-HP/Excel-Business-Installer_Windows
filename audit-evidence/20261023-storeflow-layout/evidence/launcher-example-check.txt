@@ -1,0 +1,6 @@
+{
+    "exe":  "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+    "profile":  "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example",
+    "example":  true,
+    "hashesValid":  true
+}

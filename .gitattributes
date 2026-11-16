@@ -1,0 +1,6 @@
+*.sqlite binary
+*.png binary
+*.ico binary
+*.exe binary
+docs/USER_MANUAL_RU.md text eol=lf
+docs/USER_MANUAL_RU.html text eol=lf

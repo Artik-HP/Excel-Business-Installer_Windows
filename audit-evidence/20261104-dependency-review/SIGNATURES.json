@@ -1,0 +1,10 @@
+[
+  {
+    "file": "StoreFlow-Setup-5.5.1.exe",
+    "status": "NotSigned"
+  },
+  {
+    "file": "StoreFlow-Portable-5.5.1.exe",
+    "status": "NotSigned"
+  }
+]

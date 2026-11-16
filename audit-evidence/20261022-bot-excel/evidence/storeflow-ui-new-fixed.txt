@@ -1,0 +1,42 @@
+
+Running 4 tests using 1 worker
+
+(node:3980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 test\ui\trading.spec.ts:281:1 › quality report exports original row numbers and preserves the source workbook (2.6s)
+  x  2 test\ui\trading.spec.ts:295:1 › purchase recommendation shows reserves, package rounding and its calculation (32.3s)
+(node:32220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 test\ui\trading.spec.ts:307:1 › recipe validation blocks conflicts and later compares two transfer variants (2.7s)
+  ok 4 test\ui\trading.spec.ts:327:1 › comparison previews a selected sheet, shows price changes and exports the reviewed result (2.1s)
+
+
+  1) test\ui\trading.spec.ts:295:1 › purchase recommendation shows reserves, package rounding and its calculation 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).getByRole('tab', { name: 'Аналитика и закупки', exact: true })
+
+
+      297 |   const book = new ExcelJS.Workbook(); book.addWorksheet("Data").addRows([["SKU", "Store", "Stock", "Sales", "Reserve", "Pack"], ["001", "A", 8, 10, 7, 5]]);
+      298 |   await book.xlsx.writeFile(source); await dialogs(source, output); const modal = await open();
+    > 299 |   await modal.getByRole("tab", { name: "Аналитика и закупки", exact: true }).click();
+          |                                                                              ^
+      300 |   await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("10");
+      301 |   await modal.getByLabel("Дней покрытия", { exact: true }).fill("10");
+      302 |   await modal.getByRole("button", { name: "Рассчитать аналитику", exact: true }).click();
+        at D:\Проекты\AI_BOT\repair-20261022\storeflow-work\test\ui\trading.spec.ts:299:78
+
+    Error Context: test-results\trading-purchase-recommend-e614a-ounding-and-its-calculation\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\trading-purchase-recommend-e614a-ounding-and-its-calculation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\trading-purchase-recommend-e614a-ounding-and-its-calculation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    test\ui\trading.spec.ts:295:1 › purchase recommendation shows reserves, package rounding and its calculation 
+  3 passed (41.7s)

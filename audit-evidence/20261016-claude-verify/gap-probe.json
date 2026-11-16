@@ -1,0 +1,143 @@
+{
+ "summary": {
+  "pass": 22,
+  "fail": 4,
+  "total": 26
+ },
+ "results": [
+  {
+   "area": "правила отбора",
+   "title": "ne: не равно по тексту без учёта регистра и с учётом регистра",
+   "status": "PASS"
+  },
+  {
+   "area": "правила отбора",
+   "title": "ne: числа сравниваются как числа (5 = 5,0), столбец с столбцом",
+   "status": "PASS"
+  },
+  {
+   "area": "правила отбора",
+   "title": "ne без значения отклоняется понятной ошибкой",
+   "status": "PASS"
+  },
+  {
+   "area": "чтение XML",
+   "title": "повторяющиеся простые элементы склеиваются через запятую",
+   "status": "PASS"
+  },
+  {
+   "area": "чтение XML",
+   "title": "повторяющиеся составные элементы получают индексы part[1].n, part[2].n",
+   "status": "FAIL",
+   "detail": "заголовки: n"
+  },
+  {
+   "area": "партии",
+   "title": "продажа с указанием партии B списывает только её",
+   "status": "PASS"
+  },
+  {
+   "area": "партии",
+   "title": "продажа из несуществующей партии отклоняется, остатки не меняются",
+   "status": "PASS"
+  },
+  {
+   "area": "партии",
+   "title": "продажа больше остатка выбранной партии отклоняется",
+   "status": "PASS"
+  },
+  {
+   "area": "партии",
+   "title": "продажа конкретного серийного номера списывает именно его",
+   "status": "PASS"
+  },
+  {
+   "area": "партии",
+   "title": "серийные номера: количество должно совпадать с числом номеров",
+   "status": "PASS"
+  },
+  {
+   "area": "партии",
+   "title": "срок годности указывается только при поступлении",
+   "status": "PASS"
+  },
+  {
+   "area": "партии",
+   "title": "просроченная партия не списывается автоматически (FEFO обходит её)",
+   "status": "PASS"
+  },
+  {
+   "area": "аналитика",
+   "title": "abcXyz: недельная группировка работает и даёт классификацию",
+   "status": "PASS"
+  },
+  {
+   "area": "аналитика",
+   "title": "lowMargin: товары сортируются по возрастанию маржи",
+   "status": "FAIL",
+   "detail": "слишком мало строк для проверки порядка: 0"
+  },
+  {
+   "area": "сеансы переноса",
+   "title": "четвёртый сеанс вытесняет самый старый, остальные остаются рабочими",
+   "status": "FAIL",
+   "detail": "Cannot read properties of null (reading 'session')"
+  },
+  {
+   "area": "excelDeleteRows",
+   "title": "удаление выбранных строк листа оставляет остальные",
+   "status": "PASS"
+  },
+  {
+   "area": "Google Sheets",
+   "title": "inspect: список листов из ответа API, запрос идёт с токеном на sheets.googleapis.com",
+   "status": "PASS"
+  },
+  {
+   "area": "Google Sheets",
+   "title": "download: значения превращаются в таблицу, диапазон кодируется в адресе",
+   "status": "PASS"
+  },
+  {
+   "area": "Google Sheets",
+   "title": "upload: PUT с заголовками и строками в JSON, valueInputOption=RAW",
+   "status": "PASS"
+  },
+  {
+   "area": "Google Sheets",
+   "title": "upload отклоняет бинарный файл и таблицу больше 4 МБ до отправки запроса",
+   "status": "PASS"
+  },
+  {
+   "area": "Google Sheets",
+   "title": "небезопасный Spreadsheet ID отклоняется без запроса",
+   "status": "PASS"
+  },
+  {
+   "area": "OneDrive",
+   "title": "upload: PUT бинарного файла на путь в корне диска",
+   "status": "FAIL",
+   "detail": "запрос: {\"url\":\"https://graph.microsoft.com/v1.0/me/drive/root:/%D0%9F%D0%B0%D0%BF%D0%BA%D0%B0/%D0%BF%D1%80%D0%B0%D0%B9%D1%81.xlsx:/content\",\"method\":\"PUT\",\"headers\":{\"authorization\":\"Bearer TEST\",\"content-type\":\"application/octet-stream\"},\"body\":\"<11 байт>\"}"
+  },
+  {
+   "area": "OneDrive",
+   "title": "upload отклоняет таблицу вместо файла и небезопасный путь",
+   "status": "PASS"
+  },
+  {
+   "area": "OneDrive",
+   "title": "download: перенаправление на недоверенный адрес отклоняется, на доверенный идёт без токена Graph",
+   "status": "PASS"
+  },
+  {
+   "area": "Ошибки сервисов",
+   "title": "коды 401/403/404/500 превращаются в понятные русские сообщения без сырого JSON",
+   "status": "PASS"
+  },
+  {
+   "area": "Ошибки сервисов",
+   "title": "429 с Retry-After повторяется и успешный повтор возвращает данные",
+   "status": "PASS"
+  }
+ ]
+}

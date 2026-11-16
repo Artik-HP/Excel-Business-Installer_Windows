@@ -1,0 +1,14 @@
+{
+  "name": "gui-fix-build",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm",
+    "run",
+    "build"
+  ],
+  "started": "2026-10-16T20:00:17.266Z",
+  "finished": "2026-10-16T20:00:23.999Z",
+  "exitCode": 0
+}

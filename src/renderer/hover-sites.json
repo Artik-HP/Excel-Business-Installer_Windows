@@ -1,0 +1,5267 @@
+{
+  "Analytics.001": {
+    "file": "Analytics.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Analytics.002": {
+    "file": "Analytics.tsx",
+    "tag": "select",
+    "key": "anMetric",
+    "disabled": "",
+    "topic": "abc"
+  },
+  "Analytics.003": {
+    "file": "Analytics.tsx",
+    "tag": "select",
+    "key": "anBucket",
+    "disabled": ""
+  },
+  "Analytics.004": {
+    "file": "Analytics.tsx",
+    "tag": "GuidedInput",
+    "key": "anAShare",
+    "disabled": ""
+  },
+  "Analytics.005": {
+    "file": "Analytics.tsx",
+    "tag": "GuidedInput",
+    "key": "anBShare",
+    "disabled": ""
+  },
+  "Analytics.006": {
+    "file": "Analytics.tsx",
+    "tag": "GuidedInput",
+    "key": "anXCv",
+    "disabled": ""
+  },
+  "Analytics.007": {
+    "file": "Analytics.tsx",
+    "tag": "GuidedInput",
+    "key": "anYCv",
+    "disabled": ""
+  },
+  "Analytics.008": {
+    "file": "Analytics.tsx",
+    "tag": "GuidedInput",
+    "key": "anDeadDays",
+    "disabled": ""
+  },
+  "Analytics.009": {
+    "file": "Analytics.tsx",
+    "tag": "GuidedInput",
+    "key": "anThreshold",
+    "disabled": ""
+  },
+  "Analytics.010": {
+    "file": "Analytics.tsx",
+    "tag": "select",
+    "key": "anBasis",
+    "disabled": ""
+  },
+  "App.001": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "retryLoad",
+    "disabled": ""
+  },
+  "App.002": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "stMore",
+    "disabled": "{limit >= LIST_LIMIT_MAX}"
+  },
+  "App.003": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "newProduct",
+    "disabled": ""
+  },
+  "App.004": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "export",
+    "disabled": ""
+  },
+  "App.005": {
+    "file": "App.tsx",
+    "tag": "select",
+    "key": "category",
+    "disabled": ""
+  },
+  "App.006": {
+    "file": "App.tsx",
+    "tag": "select",
+    "key": "select",
+    "disabled": ""
+  },
+  "App.007": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "bulkPrice",
+    "disabled": "{!selected.length || busy}"
+  },
+  "App.008": {
+    "file": "App.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "App.009": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "edit",
+    "disabled": ""
+  },
+  "App.010": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "archive",
+    "disabled": "{!p.active || busy}"
+  },
+  "App.011": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "previous",
+    "disabled": "{!page}"
+  },
+  "App.012": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "next",
+    "disabled": "{(page + 1) * 100 >= data.productCount}"
+  },
+  "App.013": {
+    "file": "App.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "App.014": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "edit",
+    "disabled": ""
+  },
+  "App.015": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "stockOperation",
+    "disabled": ""
+  },
+  "App.016": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "export",
+    "disabled": ""
+  },
+  "App.017": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "btTitle",
+    "disabled": ""
+  },
+  "App.018": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "stReserve",
+    "disabled": "{busy || b.available <= 0}"
+  },
+  "App.019": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "receive",
+    "disabled": "{busy}"
+  },
+  "App.020": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "newSale",
+    "disabled": ""
+  },
+  "App.021": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "export",
+    "disabled": ""
+  },
+  "App.022": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "returnItems",
+    "disabled": ""
+  },
+  "App.023": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "export",
+    "disabled": "{busy}"
+  },
+  "App.024": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "docPdf",
+    "disabled": "{busy}"
+  },
+  "App.025": {
+    "file": "App.tsx",
+    "tag": "summary",
+    "key": "description",
+    "disabled": ""
+  },
+  "App.026": {
+    "file": "App.tsx",
+    "tag": "select",
+    "key": "language",
+    "disabled": ""
+  },
+  "App.027": {
+    "file": "App.tsx",
+    "tag": "select",
+    "key": "theme",
+    "disabled": ""
+  },
+  "App.028": {
+    "file": "App.tsx",
+    "tag": "select",
+    "key": "currency",
+    "disabled": ""
+  },
+  "App.029": {
+    "file": "App.tsx",
+    "tag": "select",
+    "key": "autoBackup",
+    "disabled": ""
+  },
+  "App.030": {
+    "file": "App.tsx",
+    "tag": "select",
+    "key": "csvDelimiterSetting",
+    "disabled": ""
+  },
+  "App.031": {
+    "file": "App.tsx",
+    "tag": "select",
+    "key": "csvEncodingSetting",
+    "disabled": ""
+  },
+  "App.032": {
+    "file": "App.tsx",
+    "tag": "select",
+    "key": "csvDecimalSetting",
+    "disabled": ""
+  },
+  "App.033": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "backup",
+    "disabled": "{busy}"
+  },
+  "App.034": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "restore",
+    "disabled": "{busy}"
+  },
+  "App.035": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "backups",
+    "disabled": ""
+  },
+  "App.036": {
+    "file": "App.tsx",
+    "tag": "button",
+    "disabled": "{busy}"
+  },
+  "App.037": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "resetDemo",
+    "disabled": "{busy}"
+  },
+  "App.038": {
+    "file": "App.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "App.039": {
+    "file": "App.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "App.040": {
+    "file": "App.tsx",
+    "tag": "select",
+    "key": "store",
+    "disabled": ""
+  },
+  "App.041": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "theme",
+    "disabled": ""
+  },
+  "App.042": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "auLock",
+    "disabled": ""
+  },
+  "App.043": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "notifications",
+    "disabled": ""
+  },
+  "App.044": {
+    "file": "App.tsx",
+    "tag": "GuidedInput",
+    "key": "search",
+    "disabled": ""
+  },
+  "App.045": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "automation",
+    "disabled": ""
+  },
+  "App.046": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "allTime",
+    "disabled": ""
+  },
+  "App.047": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "periodToday",
+    "disabled": ""
+  },
+  "App.048": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "yesterday",
+    "disabled": ""
+  },
+  "App.049": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "days7",
+    "disabled": ""
+  },
+  "App.050": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "days30",
+    "disabled": ""
+  },
+  "App.051": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "month",
+    "disabled": ""
+  },
+  "App.052": {
+    "file": "App.tsx",
+    "tag": "GuidedInput",
+    "key": "from",
+    "disabled": ""
+  },
+  "App.053": {
+    "file": "App.tsx",
+    "tag": "GuidedInput",
+    "key": "to",
+    "disabled": ""
+  },
+  "App.054": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "close",
+    "disabled": ""
+  },
+  "App.055": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "cancel",
+    "disabled": ""
+  },
+  "App.056": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "cancel",
+    "disabled": ""
+  },
+  "App.057": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "confirm",
+    "disabled": ""
+  },
+  "App.058": {
+    "file": "App.tsx",
+    "tag": "GuidedInput",
+    "key": "changePrices",
+    "disabled": ""
+  },
+  "App.059": {
+    "file": "App.tsx",
+    "tag": "button",
+    "key": "save",
+    "disabled": "{busy}"
+  },
+  "Assistant.001": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "key": "asAttachRemove",
+    "disabled": ""
+  },
+  "Assistant.002": {
+    "file": "Assistant.tsx",
+    "tag": "select",
+    "key": "asMode",
+    "disabled": "{busy || sending || reviewing}"
+  },
+  "Assistant.003": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "key": "asNewChat",
+    "disabled": "{busy || sending || reviewing}"
+  },
+  "Assistant.004": {
+    "file": "Assistant.tsx",
+    "tag": "summary",
+    "key": "asExamples",
+    "disabled": ""
+  },
+  "Assistant.005": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "disabled": "{busy || sending || reviewing}"
+  },
+  "Assistant.006": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "disabled": "{busy || sending || reviewing}"
+  },
+  "Assistant.007": {
+    "file": "Assistant.tsx",
+    "tag": "summary",
+    "key": "asFileExamples",
+    "disabled": ""
+  },
+  "Assistant.008": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "disabled": "{busy || sending || reviewing}"
+  },
+  "Assistant.009": {
+    "file": "Assistant.tsx",
+    "tag": "summary",
+    "key": "asPrivacy",
+    "disabled": ""
+  },
+  "Assistant.010": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "key": "asWorkspaceChat",
+    "disabled": ""
+  },
+  "Assistant.011": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "key": "asWorkspaceResult",
+    "disabled": "{!hasPreview}"
+  },
+  "Assistant.012": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "key": "asCopy",
+    "disabled": ""
+  },
+  "Assistant.013": {
+    "file": "Assistant.tsx",
+    "tag": "GuidedTextarea",
+    "disabled": "{busy || sending || reviewing}"
+  },
+  "Assistant.014": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "key": "asAttach",
+    "disabled": "{\n                    busy ||\n                    sending ||\n                    reviewing ||\n                    attachments.length >= CHAT_ATTACHMENTS\n                  }"
+  },
+  "Assistant.015": {
+    "file": "Assistant.tsx",
+    "tag": "GuidedInput",
+    "key": "asModel",
+    "disabled": ""
+  },
+  "Assistant.016": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "disabled": "{\n                  busy ||\n                  sending ||\n                  reviewing ||\n                  (!query.trim() && !(chatMode && attachments.length))\n                }"
+  },
+  "Assistant.017": {
+    "file": "Assistant.tsx",
+    "tag": "summary",
+    "disabled": ""
+  },
+  "Assistant.018": {
+    "file": "Assistant.tsx",
+    "tag": "summary",
+    "disabled": ""
+  },
+  "Assistant.019": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "key": "asOpen",
+    "disabled": "{busy}"
+  },
+  "Assistant.020": {
+    "file": "Assistant.tsx",
+    "tag": "select",
+    "key": "asEditMode",
+    "disabled": "{busy || sending || reviewing}"
+  },
+  "Assistant.021": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "key": "asEditReviewRetry",
+    "disabled": "{busy || sending || reviewing}"
+  },
+  "Assistant.022": {
+    "file": "Assistant.tsx",
+    "tag": "summary",
+    "key": "asEditExamples",
+    "disabled": ""
+  },
+  "Assistant.023": {
+    "file": "Assistant.tsx",
+    "tag": "summary",
+    "disabled": ""
+  },
+  "Assistant.024": {
+    "file": "Assistant.tsx",
+    "tag": "summary",
+    "key": "asEditNotes",
+    "disabled": ""
+  },
+  "Assistant.025": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "key": "asEditContinue",
+    "disabled": "{editBlocked}"
+  },
+  "Assistant.026": {
+    "file": "Assistant.tsx",
+    "tag": "button",
+    "key": "asEditSave",
+    "disabled": "{editBlocked}"
+  },
+  "Auth.001": {
+    "file": "Auth.tsx",
+    "tag": "GuidedInput",
+    "key": "auName",
+    "disabled": ""
+  },
+  "Auth.002": {
+    "file": "Auth.tsx",
+    "tag": "GuidedInput",
+    "key": "auPin",
+    "disabled": ""
+  },
+  "Auth.003": {
+    "file": "Auth.tsx",
+    "tag": "GuidedInput",
+    "key": "auRecoverCode",
+    "disabled": ""
+  },
+  "Auth.004": {
+    "file": "Auth.tsx",
+    "tag": "GuidedInput",
+    "key": "auNewPin",
+    "disabled": ""
+  },
+  "Auth.005": {
+    "file": "Auth.tsx",
+    "tag": "button",
+    "key": "auRecoveryDone",
+    "disabled": ""
+  },
+  "Auth.006": {
+    "file": "Auth.tsx",
+    "tag": "button",
+    "disabled": "{\n                busy ||\n                (mode === \"login\"\n                  ? !name.trim() || !pin\n                  : !code.trim() || !pinOk(pin))\n              }"
+  },
+  "Auth.007": {
+    "file": "Auth.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Auth.008": {
+    "file": "Auth.tsx",
+    "tag": "select",
+    "key": "auRole",
+    "disabled": "{busy}"
+  },
+  "Auth.009": {
+    "file": "Auth.tsx",
+    "tag": "button",
+    "key": "auSetPin",
+    "disabled": "{busy}"
+  },
+  "Auth.010": {
+    "file": "Auth.tsx",
+    "tag": "button",
+    "disabled": "{busy}"
+  },
+  "Auth.011": {
+    "file": "Auth.tsx",
+    "tag": "button",
+    "key": "auRemove",
+    "disabled": "{busy}"
+  },
+  "Auth.012": {
+    "file": "Auth.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Auth.013": {
+    "file": "Auth.tsx",
+    "tag": "select",
+    "key": "auRole",
+    "disabled": ""
+  },
+  "Auth.014": {
+    "file": "Auth.tsx",
+    "tag": "GuidedInput",
+    "key": "auPin",
+    "disabled": ""
+  },
+  "Auth.015": {
+    "file": "Auth.tsx",
+    "tag": "GuidedInput",
+    "key": "auPinRepeat",
+    "disabled": ""
+  },
+  "Auth.016": {
+    "file": "Auth.tsx",
+    "tag": "button",
+    "disabled": "{busy || name.trim().length < 2 || !pin}"
+  },
+  "Auth.017": {
+    "file": "Auth.tsx",
+    "tag": "button",
+    "key": "auProtectionOff",
+    "disabled": "{busy}"
+  },
+  "Auth.018": {
+    "file": "Auth.tsx",
+    "tag": "GuidedInput",
+    "key": "auNewPin",
+    "disabled": ""
+  },
+  "Auth.019": {
+    "file": "Auth.tsx",
+    "tag": "GuidedInput",
+    "key": "auPinRepeat",
+    "disabled": ""
+  },
+  "Auth.020": {
+    "file": "Auth.tsx",
+    "tag": "button",
+    "key": "auCancel",
+    "disabled": ""
+  },
+  "Auth.021": {
+    "file": "Auth.tsx",
+    "tag": "button",
+    "key": "auSave",
+    "disabled": "{busy}"
+  },
+  "Auth.022": {
+    "file": "Auth.tsx",
+    "tag": "GuidedInput",
+    "key": "auPin",
+    "disabled": ""
+  },
+  "Auth.023": {
+    "file": "Auth.tsx",
+    "tag": "button",
+    "key": "auCancel",
+    "disabled": ""
+  },
+  "Auth.024": {
+    "file": "Auth.tsx",
+    "tag": "button",
+    "key": "auProtectionOff",
+    "disabled": "{busy || !modalPin}"
+  },
+  "Auth.025": {
+    "file": "Auth.tsx",
+    "tag": "button",
+    "key": "auRecoveryDone",
+    "disabled": ""
+  },
+  "Automation.001": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "key": "wfRetry",
+    "disabled": ""
+  },
+  "Automation.002": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Automation.003": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "key": "wfCreate",
+    "disabled": ""
+  },
+  "Automation.004": {
+    "file": "Automation.tsx",
+    "tag": "select",
+    "key": "wfFromTemplate",
+    "disabled": ""
+  },
+  "Automation.005": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "key": "wfImport",
+    "disabled": "{busy}"
+  },
+  "Automation.006": {
+    "file": "Automation.tsx",
+    "tag": "GuidedInput",
+    "key": "wfEnabled",
+    "disabled": "{busy}"
+  },
+  "Automation.007": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "disabled": "{busy}"
+  },
+  "Automation.008": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "key": "wfEdit",
+    "disabled": ""
+  },
+  "Automation.009": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "key": "wfExport",
+    "disabled": "{busy}"
+  },
+  "Automation.010": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "key": "wfDelete",
+    "disabled": "{busy}"
+  },
+  "Automation.011": {
+    "file": "Automation.tsx",
+    "tag": "select",
+    "key": "wfFilter",
+    "disabled": ""
+  },
+  "Automation.012": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "key": "wfDetails",
+    "disabled": ""
+  },
+  "Automation.013": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "key": "wfTradeRetry",
+    "disabled": "{busy}"
+  },
+  "Automation.014": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "key": "wfCancelRun",
+    "disabled": "{busy}"
+  },
+  "Automation.015": {
+    "file": "Automation.tsx",
+    "tag": "summary",
+    "disabled": ""
+  },
+  "Automation.016": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "key": "wfApprove",
+    "disabled": "{busy}"
+  },
+  "Automation.017": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "key": "wfReject",
+    "disabled": "{busy}"
+  },
+  "Automation.018": {
+    "file": "Automation.tsx",
+    "tag": "button",
+    "key": "wfMarkAllRead",
+    "disabled": "{busy || !list?.some((n) => !n.read)}"
+  },
+  "Background.001": {
+    "file": "Background.tsx",
+    "tag": "GuidedInput",
+    "key": "bgEnable",
+    "disabled": "{busy || !status.available}"
+  },
+  "Background.002": {
+    "file": "Background.tsx",
+    "tag": "button",
+    "key": "bgQuit",
+    "disabled": "{busy}"
+  },
+  "BulkTransfer.001": {
+    "file": "BulkTransfer.tsx",
+    "tag": "button",
+    "key": "close",
+    "disabled": ""
+  },
+  "BulkTransfer.002": {
+    "file": "BulkTransfer.tsx",
+    "tag": "select",
+    "key": "btFrom",
+    "disabled": ""
+  },
+  "BulkTransfer.003": {
+    "file": "BulkTransfer.tsx",
+    "tag": "select",
+    "key": "btTo",
+    "disabled": ""
+  },
+  "BulkTransfer.004": {
+    "file": "BulkTransfer.tsx",
+    "tag": "GuidedInput",
+    "key": "search",
+    "disabled": ""
+  },
+  "BulkTransfer.005": {
+    "file": "BulkTransfer.tsx",
+    "tag": "select",
+    "key": "category",
+    "disabled": ""
+  },
+  "BulkTransfer.006": {
+    "file": "BulkTransfer.tsx",
+    "tag": "select",
+    "key": "lotPolicy",
+    "disabled": ""
+  },
+  "BulkTransfer.007": {
+    "file": "BulkTransfer.tsx",
+    "tag": "GuidedInput",
+    "key": "note",
+    "disabled": ""
+  },
+  "BulkTransfer.008": {
+    "file": "BulkTransfer.tsx",
+    "tag": "button",
+    "key": "btChoosePage",
+    "disabled": "{!page.rows.length || loading}"
+  },
+  "BulkTransfer.009": {
+    "file": "BulkTransfer.tsx",
+    "tag": "button",
+    "key": "btChooseAll",
+    "disabled": "{!store || !target || loading}"
+  },
+  "BulkTransfer.010": {
+    "file": "BulkTransfer.tsx",
+    "tag": "GuidedInput",
+    "key": "btPick",
+    "disabled": "{\n                    loading ||\n                    (!selected.has(item.product) &&\n                      selected.size >= BULK_TRANSFER_LIMIT)\n                  }"
+  },
+  "BulkTransfer.011": {
+    "file": "BulkTransfer.tsx",
+    "tag": "button",
+    "key": "btPrevious",
+    "disabled": "{offset === 0 || loading}"
+  },
+  "BulkTransfer.012": {
+    "file": "BulkTransfer.tsx",
+    "tag": "button",
+    "key": "btNext",
+    "disabled": "{offset + page.rows.length >= page.total || loading}"
+  },
+  "BulkTransfer.013": {
+    "file": "BulkTransfer.tsx",
+    "tag": "GuidedInput",
+    "key": "btSending",
+    "disabled": ""
+  },
+  "BulkTransfer.014": {
+    "file": "BulkTransfer.tsx",
+    "tag": "button",
+    "key": "btRemove",
+    "disabled": ""
+  },
+  "BulkTransfer.015": {
+    "file": "BulkTransfer.tsx",
+    "tag": "button",
+    "key": "btPreview",
+    "disabled": "{!store || !target || selected.size === 0}"
+  },
+  "BulkTransfer.016": {
+    "file": "BulkTransfer.tsx",
+    "tag": "button",
+    "key": "btSend",
+    "disabled": "{busy}"
+  },
+  "CompanyForm.001": {
+    "file": "CompanyForm.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "CompanyForm.002": {
+    "file": "CompanyForm.tsx",
+    "tag": "GuidedTextarea",
+    "key": "docFooter",
+    "disabled": ""
+  },
+  "CompanyForm.003": {
+    "file": "CompanyForm.tsx",
+    "tag": "button",
+    "key": "docLogoPick",
+    "disabled": "{busy}"
+  },
+  "CompanyForm.004": {
+    "file": "CompanyForm.tsx",
+    "tag": "button",
+    "key": "docLogoClear",
+    "disabled": "{busy}"
+  },
+  "CompanyForm.005": {
+    "file": "CompanyForm.tsx",
+    "tag": "button",
+    "key": "docCompanySave",
+    "disabled": "{busy}"
+  },
+  "Connections.001": {
+    "file": "Connections.tsx",
+    "tag": "select",
+    "key": "cxTitle",
+    "disabled": "{disabled}"
+  },
+  "Connections.002": {
+    "file": "Connections.tsx",
+    "tag": "GuidedInput",
+    "key": "cxName",
+    "disabled": ""
+  },
+  "Connections.003": {
+    "file": "Connections.tsx",
+    "tag": "select",
+    "key": "cxKind",
+    "disabled": ""
+  },
+  "Connections.004": {
+    "file": "Connections.tsx",
+    "tag": "GuidedInput",
+    "key": "cxBase",
+    "disabled": ""
+  },
+  "Connections.005": {
+    "file": "Connections.tsx",
+    "tag": "GuidedInput",
+    "key": "cxClient",
+    "disabled": ""
+  },
+  "Connections.006": {
+    "file": "Connections.tsx",
+    "tag": "select",
+    "key": "cxAdapter",
+    "disabled": ""
+  },
+  "Connections.007": {
+    "file": "Connections.tsx",
+    "tag": "GuidedInput",
+    "key": "cxTenant",
+    "disabled": ""
+  },
+  "Connections.008": {
+    "file": "Connections.tsx",
+    "tag": "button",
+    "key": "save",
+    "disabled": "{disabled}"
+  },
+  "Connections.009": {
+    "file": "Connections.tsx",
+    "tag": "GuidedInput",
+    "key": "cxSecret",
+    "disabled": ""
+  },
+  "Connections.010": {
+    "file": "Connections.tsx",
+    "tag": "button",
+    "key": "cxSecretSave",
+    "disabled": "{disabled}"
+  },
+  "Connections.011": {
+    "file": "Connections.tsx",
+    "tag": "button",
+    "key": "cxSignIn",
+    "disabled": "{disabled}"
+  },
+  "Connections.012": {
+    "file": "Connections.tsx",
+    "tag": "button",
+    "key": "cxDisconnect",
+    "disabled": "{disabled}"
+  },
+  "Connections.013": {
+    "file": "Connections.tsx",
+    "tag": "GuidedInput",
+    "key": "cxResource",
+    "disabled": ""
+  },
+  "Connections.014": {
+    "file": "Connections.tsx",
+    "tag": "GuidedInput",
+    "key": "cxRange",
+    "disabled": ""
+  },
+  "Connections.015": {
+    "file": "Connections.tsx",
+    "tag": "button",
+    "key": "cxInspect",
+    "disabled": "{disabled}"
+  },
+  "Connections.016": {
+    "file": "Connections.tsx",
+    "tag": "button",
+    "key": "cxChanges",
+    "disabled": "{disabled}"
+  },
+  "Connections.017": {
+    "file": "Connections.tsx",
+    "tag": "button",
+    "key": "cxDownload",
+    "disabled": "{disabled}"
+  },
+  "Connections.018": {
+    "file": "Connections.tsx",
+    "tag": "button",
+    "key": "cxUpload",
+    "disabled": "{disabled}"
+  },
+  "Connections.019": {
+    "file": "Connections.tsx",
+    "tag": "select",
+    "key": "cxSyncDirection",
+    "disabled": ""
+  },
+  "Connections.020": {
+    "file": "Connections.tsx",
+    "tag": "button",
+    "key": "cxSyncSave",
+    "disabled": "{disabled}"
+  },
+  "Connections.021": {
+    "file": "Connections.tsx",
+    "tag": "button",
+    "key": "cxSyncNow",
+    "disabled": "{disabled}"
+  },
+  "Dashboard.001": {
+    "file": "Dashboard.tsx",
+    "tag": "button",
+    "key": "history",
+    "disabled": ""
+  },
+  "Dashboard.002": {
+    "file": "Dashboard.tsx",
+    "tag": "button",
+    "key": "smartmove",
+    "disabled": ""
+  },
+  "DataTools.001": {
+    "file": "DataTools.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "DataTools.002": {
+    "file": "DataTools.tsx",
+    "tag": "summary",
+    "key": "dtFunctions",
+    "disabled": ""
+  },
+  "DataTools.003": {
+    "file": "DataTools.tsx",
+    "tag": "button",
+    "key": "dtUndo",
+    "disabled": "{busy}"
+  },
+  "DataTools.004": {
+    "file": "DataTools.tsx",
+    "tag": "button",
+    "key": "dtRedo",
+    "disabled": "{busy}"
+  },
+  "DataTools.005": {
+    "file": "DataTools.tsx",
+    "tag": "button",
+    "key": "dtPreview",
+    "disabled": "{busy || !ops.length}"
+  },
+  "DataTools.006": {
+    "file": "DataTools.tsx",
+    "tag": "button",
+    "key": "dtApply",
+    "disabled": "{busy || !ops.length}"
+  },
+  "DataTools.007": {
+    "file": "DataTools.tsx",
+    "tag": "summary",
+    "key": "dtExamples",
+    "disabled": ""
+  },
+  "DataTools.008": {
+    "file": "DataTools.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "DataTools.009": {
+    "file": "DataTools.tsx",
+    "tag": "select",
+    "key": "f_column",
+    "disabled": ""
+  },
+  "DataTools.010": {
+    "file": "DataTools.tsx",
+    "tag": "select",
+    "key": "f_kind",
+    "disabled": ""
+  },
+  "DataTools.011": {
+    "file": "DataTools.tsx",
+    "tag": "GuidedInput",
+    "key": "dtCheckAnomalies",
+    "disabled": ""
+  },
+  "DataTools.012": {
+    "file": "DataTools.tsx",
+    "tag": "button",
+    "key": "dtRunChecks",
+    "disabled": "{busy || !checks.length}"
+  },
+  "DocJournal.001": {
+    "file": "DocJournal.tsx",
+    "tag": "select",
+    "key": "docJournalFilter",
+    "disabled": ""
+  },
+  "DocJournal.002": {
+    "file": "DocJournal.tsx",
+    "tag": "button",
+    "key": "docOpen",
+    "disabled": "{busy}"
+  },
+  "DocJournal.003": {
+    "file": "DocJournal.tsx",
+    "tag": "button",
+    "key": "docPdf",
+    "disabled": "{busy}"
+  },
+  "DocJournal.004": {
+    "file": "DocJournal.tsx",
+    "tag": "button",
+    "key": "docXlsx",
+    "disabled": "{busy}"
+  },
+  "DocJournal.005": {
+    "file": "DocJournal.tsx",
+    "tag": "button",
+    "key": "docCancel",
+    "disabled": "{busy}"
+  },
+  "Documents.001": {
+    "file": "Documents.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Documents.002": {
+    "file": "Documents.tsx",
+    "tag": "select",
+    "key": "docKind",
+    "disabled": ""
+  },
+  "Documents.003": {
+    "file": "Documents.tsx",
+    "tag": "select",
+    "key": "docLang",
+    "disabled": ""
+  },
+  "Documents.004": {
+    "file": "Documents.tsx",
+    "tag": "select",
+    "key": "docPostedKind",
+    "disabled": ""
+  },
+  "Documents.005": {
+    "file": "Documents.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Documents.006": {
+    "file": "Documents.tsx",
+    "tag": "select",
+    "key": "docPickOrder",
+    "disabled": ""
+  },
+  "Documents.007": {
+    "file": "Documents.tsx",
+    "tag": "GuidedInput",
+    "key": "docCustomer",
+    "disabled": ""
+  },
+  "Documents.008": {
+    "file": "Documents.tsx",
+    "tag": "GuidedTextarea",
+    "key": "docCustomerDetails",
+    "disabled": ""
+  },
+  "Documents.009": {
+    "file": "Documents.tsx",
+    "tag": "GuidedInput",
+    "key": "docValidUntil",
+    "disabled": ""
+  },
+  "Documents.010": {
+    "file": "Documents.tsx",
+    "tag": "GuidedInput",
+    "key": "docQty",
+    "disabled": ""
+  },
+  "Documents.011": {
+    "file": "Documents.tsx",
+    "tag": "GuidedInput",
+    "key": "docPrice",
+    "disabled": ""
+  },
+  "Documents.012": {
+    "file": "Documents.tsx",
+    "tag": "button",
+    "key": "docRemoveLine",
+    "disabled": ""
+  },
+  "Documents.013": {
+    "file": "Documents.tsx",
+    "tag": "GuidedTextarea",
+    "key": "docNote",
+    "disabled": ""
+  },
+  "Documents.014": {
+    "file": "Documents.tsx",
+    "tag": "select",
+    "key": "docPriceKind",
+    "disabled": ""
+  },
+  "Documents.015": {
+    "file": "Documents.tsx",
+    "tag": "select",
+    "key": "docCategory",
+    "disabled": ""
+  },
+  "Documents.016": {
+    "file": "Documents.tsx",
+    "tag": "GuidedInput",
+    "key": "docInStockOnly",
+    "disabled": ""
+  },
+  "Documents.017": {
+    "file": "Documents.tsx",
+    "tag": "select",
+    "key": "docStore",
+    "disabled": ""
+  },
+  "Documents.018": {
+    "file": "Documents.tsx",
+    "tag": "GuidedInput",
+    "key": "docWithBarcode",
+    "disabled": ""
+  },
+  "Documents.019": {
+    "file": "Documents.tsx",
+    "tag": "GuidedInput",
+    "key": "docCopies",
+    "disabled": ""
+  },
+  "Documents.020": {
+    "file": "Documents.tsx",
+    "tag": "button",
+    "key": "docRemoveLine",
+    "disabled": ""
+  },
+  "Documents.021": {
+    "file": "Documents.tsx",
+    "tag": "select",
+    "key": "docLayout",
+    "disabled": ""
+  },
+  "Documents.022": {
+    "file": "Documents.tsx",
+    "tag": "select",
+    "key": "docCode",
+    "disabled": ""
+  },
+  "Documents.023": {
+    "file": "Documents.tsx",
+    "tag": "GuidedInput",
+    "key": "docShowSku",
+    "disabled": ""
+  },
+  "Documents.024": {
+    "file": "Documents.tsx",
+    "tag": "select",
+    "key": "docReport",
+    "disabled": ""
+  },
+  "Documents.025": {
+    "file": "Documents.tsx",
+    "tag": "select",
+    "key": "docStore",
+    "disabled": ""
+  },
+  "Documents.026": {
+    "file": "Documents.tsx",
+    "tag": "GuidedInput",
+    "key": "docFrom",
+    "disabled": ""
+  },
+  "Documents.027": {
+    "file": "Documents.tsx",
+    "tag": "GuidedInput",
+    "key": "docTo",
+    "disabled": ""
+  },
+  "Documents.028": {
+    "file": "Documents.tsx",
+    "tag": "button",
+    "key": "docIssue",
+    "disabled": "{busy || !build || !!build.journalId}"
+  },
+  "Documents.029": {
+    "file": "Documents.tsx",
+    "tag": "button",
+    "key": "docPdf",
+    "disabled": "{busy || !ready}"
+  },
+  "Documents.030": {
+    "file": "Documents.tsx",
+    "tag": "button",
+    "key": "docXlsx",
+    "disabled": "{busy || !ready}"
+  },
+  "Excel.001": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "openExcel",
+    "disabled": "{busy}"
+  },
+  "Excel.002": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "newWorkbook",
+    "disabled": ""
+  },
+  "Excel.003": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "tradeTitle",
+    "disabled": ""
+  },
+  "Excel.004": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "fxTitle",
+    "disabled": ""
+  },
+  "Excel.005": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "editWorkbook",
+    "disabled": ""
+  },
+  "Excel.006": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "dataTools",
+    "disabled": ""
+  },
+  "Excel.007": {
+    "file": "Excel.tsx",
+    "tag": "summary",
+    "key": "previewWarnings",
+    "disabled": ""
+  },
+  "Excel.008": {
+    "file": "Excel.tsx",
+    "tag": "select",
+    "key": "fileEncoding",
+    "disabled": ""
+  },
+  "Excel.009": {
+    "file": "Excel.tsx",
+    "tag": "select",
+    "key": "fileDelimiter",
+    "disabled": ""
+  },
+  "Excel.010": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "reread",
+    "disabled": "{busy}"
+  },
+  "Excel.011": {
+    "file": "Excel.tsx",
+    "tag": "select",
+    "key": "sheet",
+    "disabled": ""
+  },
+  "Excel.012": {
+    "file": "Excel.tsx",
+    "tag": "select",
+    "key": "operation",
+    "disabled": ""
+  },
+  "Excel.013": {
+    "file": "Excel.tsx",
+    "tag": "select",
+    "key": "status",
+    "disabled": ""
+  },
+  "Excel.014": {
+    "file": "Excel.tsx",
+    "tag": "select",
+    "key": "template",
+    "disabled": ""
+  },
+  "Excel.015": {
+    "file": "Excel.tsx",
+    "tag": "select",
+    "disabled": ""
+  },
+  "Excel.016": {
+    "file": "Excel.tsx",
+    "tag": "GuidedInput",
+    "key": "template",
+    "disabled": ""
+  },
+  "Excel.017": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "saveTemplate",
+    "disabled": "{!template || busy}"
+  },
+  "Excel.018": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "validate",
+    "disabled": "{busy}"
+  },
+  "Excel.019": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "export",
+    "disabled": ""
+  },
+  "Excel.020": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "commit",
+    "disabled": "{\n                    busy || !!validation.errors.length || validation.duplicate\n                  }"
+  },
+  "Excel.021": {
+    "file": "Excel.tsx",
+    "tag": "GuidedTextarea",
+    "key": "headers",
+    "disabled": ""
+  },
+  "Excel.022": {
+    "file": "Excel.tsx",
+    "tag": "GuidedTextarea",
+    "key": "dataRows",
+    "disabled": ""
+  },
+  "Excel.023": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "save",
+    "disabled": ""
+  },
+  "FileCheck.001": {
+    "file": "FileCheck.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "FileCheck.002": {
+    "file": "FileCheck.tsx",
+    "tag": "select",
+    "disabled": "",
+    "topic": "fileCheck"
+  },
+  "FileCheck.003": {
+    "file": "FileCheck.tsx",
+    "tag": "select",
+    "disabled": "",
+    "topic": "csv"
+  },
+  "FileCheck.004": {
+    "file": "FileCheck.tsx",
+    "tag": "select",
+    "disabled": "",
+    "topic": "csv"
+  },
+  "FileCheck.005": {
+    "file": "FileCheck.tsx",
+    "tag": "select",
+    "disabled": "",
+    "topic": "column"
+  },
+  "FileCheck.006": {
+    "file": "FileCheck.tsx",
+    "tag": "select",
+    "disabled": "",
+    "topic": "column"
+  },
+  "FileCheck.007": {
+    "file": "FileCheck.tsx",
+    "tag": "select",
+    "disabled": "",
+    "topic": "sources"
+  },
+  "FileCheck.008": {
+    "file": "FileCheck.tsx",
+    "tag": "select",
+    "disabled": "",
+    "topic": "column"
+  },
+  "FileCheck.009": {
+    "file": "FileCheck.tsx",
+    "tag": "button",
+    "disabled": "{busy}"
+  },
+  "FileCheck.010": {
+    "file": "FileCheck.tsx",
+    "tag": "button",
+    "disabled": "{busy}"
+  },
+  "FileCheck.011": {
+    "file": "FileCheck.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Forms.001": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "active",
+    "disabled": ""
+  },
+  "Forms.002": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Forms.003": {
+    "file": "Forms.tsx",
+    "tag": "select",
+    "key": "unit",
+    "disabled": ""
+  },
+  "Forms.004": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Forms.005": {
+    "file": "Forms.tsx",
+    "tag": "select",
+    "key": "supplier",
+    "disabled": ""
+  },
+  "Forms.006": {
+    "file": "Forms.tsx",
+    "tag": "GuidedTextarea",
+    "key": "description",
+    "disabled": ""
+  },
+  "Forms.007": {
+    "file": "Forms.tsx",
+    "tag": "summary",
+    "key": "stMoreFields",
+    "disabled": ""
+  },
+  "Forms.008": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "stWholesale",
+    "disabled": ""
+  },
+  "Forms.009": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "stManufacturer",
+    "disabled": ""
+  },
+  "Forms.010": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Forms.011": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "stShelfDays",
+    "disabled": ""
+  },
+  "Forms.012": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "stLocation",
+    "disabled": ""
+  },
+  "Forms.013": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "stImage",
+    "disabled": ""
+  },
+  "Forms.014": {
+    "file": "Forms.tsx",
+    "tag": "button",
+    "key": "cancel",
+    "disabled": ""
+  },
+  "Forms.015": {
+    "file": "Forms.tsx",
+    "tag": "button",
+    "key": "save",
+    "disabled": "{busy}"
+  },
+  "Forms.016": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "name",
+    "disabled": ""
+  },
+  "Forms.017": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "active",
+    "disabled": ""
+  },
+  "Forms.018": {
+    "file": "Forms.tsx",
+    "tag": "select",
+    "key": "stKindLabel",
+    "disabled": ""
+  },
+  "Forms.019": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "address",
+    "disabled": ""
+  },
+  "Forms.020": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "contact",
+    "disabled": ""
+  },
+  "Forms.021": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "stPhone",
+    "disabled": ""
+  },
+  "Forms.022": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "stEmail",
+    "disabled": ""
+  },
+  "Forms.023": {
+    "file": "Forms.tsx",
+    "tag": "select",
+    "key": "stCurrency",
+    "disabled": ""
+  },
+  "Forms.024": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "stPaymentTerms",
+    "disabled": ""
+  },
+  "Forms.025": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "stLeadDays",
+    "disabled": ""
+  },
+  "Forms.026": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "stMinOrder",
+    "disabled": ""
+  },
+  "Forms.027": {
+    "file": "Forms.tsx",
+    "tag": "GuidedTextarea",
+    "key": "stNote",
+    "disabled": ""
+  },
+  "Forms.028": {
+    "file": "Forms.tsx",
+    "tag": "button",
+    "key": "cancel",
+    "disabled": ""
+  },
+  "Forms.029": {
+    "file": "Forms.tsx",
+    "tag": "button",
+    "key": "save",
+    "disabled": "{busy}"
+  },
+  "Forms.030": {
+    "file": "Forms.tsx",
+    "tag": "select",
+    "key": "store",
+    "disabled": ""
+  },
+  "Forms.031": {
+    "file": "Forms.tsx",
+    "tag": "select",
+    "key": "operation",
+    "disabled": ""
+  },
+  "Forms.032": {
+    "file": "Forms.tsx",
+    "tag": "select",
+    "key": "target",
+    "disabled": ""
+  },
+  "Forms.033": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "note",
+    "disabled": ""
+  },
+  "Forms.034": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "search",
+    "disabled": ""
+  },
+  "Forms.035": {
+    "file": "Forms.tsx",
+    "tag": "select",
+    "key": "lotPolicy",
+    "disabled": ""
+  },
+  "Forms.036": {
+    "file": "Forms.tsx",
+    "tag": "select",
+    "key": "products",
+    "disabled": ""
+  },
+  "Forms.037": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "quantity",
+    "disabled": ""
+  },
+  "Forms.038": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Forms.039": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "discount",
+    "disabled": ""
+  },
+  "Forms.040": {
+    "file": "Forms.tsx",
+    "tag": "button",
+    "key": "remove",
+    "disabled": "{lines.length === 1}"
+  },
+  "Forms.041": {
+    "file": "Forms.tsx",
+    "tag": "summary",
+    "key": "lotTitle",
+    "disabled": ""
+  },
+  "Forms.042": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "lotCode",
+    "disabled": ""
+  },
+  "Forms.043": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "lotSerials",
+    "disabled": ""
+  },
+  "Forms.044": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "lotExpiry",
+    "disabled": ""
+  },
+  "Forms.045": {
+    "file": "Forms.tsx",
+    "tag": "button",
+    "key": "addLine",
+    "disabled": ""
+  },
+  "Forms.046": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "key": "discount",
+    "disabled": ""
+  },
+  "Forms.047": {
+    "file": "Forms.tsx",
+    "tag": "button",
+    "key": "cancel",
+    "disabled": ""
+  },
+  "Forms.048": {
+    "file": "Forms.tsx",
+    "tag": "button",
+    "key": "post",
+    "disabled": "{busy}"
+  },
+  "Forms.049": {
+    "file": "Forms.tsx",
+    "tag": "GuidedInput",
+    "disabled": "{l.returned === l.qty}"
+  },
+  "Forms.050": {
+    "file": "Forms.tsx",
+    "tag": "button",
+    "key": "cancel",
+    "disabled": ""
+  },
+  "Forms.051": {
+    "file": "Forms.tsx",
+    "tag": "button",
+    "key": "post",
+    "disabled": "{busy}"
+  },
+  "FormulaWorkspace.001": {
+    "file": "FormulaWorkspace.tsx",
+    "tag": "select",
+    "key": "fxVersion",
+    "disabled": ""
+  },
+  "FormulaWorkspace.002": {
+    "file": "FormulaWorkspace.tsx",
+    "tag": "select",
+    "key": "fxProvider",
+    "disabled": ""
+  },
+  "FormulaWorkspace.003": {
+    "file": "FormulaWorkspace.tsx",
+    "tag": "GuidedTextarea",
+    "key": "fxTask",
+    "disabled": ""
+  },
+  "FormulaWorkspace.004": {
+    "file": "FormulaWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "fxHeaders",
+    "disabled": ""
+  },
+  "FormulaWorkspace.005": {
+    "file": "FormulaWorkspace.tsx",
+    "tag": "button",
+    "key": "fxPrepare",
+    "disabled": "{busy || !task.trim()}"
+  },
+  "FormulaWorkspace.006": {
+    "file": "FormulaWorkspace.tsx",
+    "tag": "button",
+    "key": "fxCopy",
+    "disabled": "{busy || !prompt}"
+  },
+  "FormulaWorkspace.007": {
+    "file": "FormulaWorkspace.tsx",
+    "tag": "button",
+    "key": "fxOpen",
+    "disabled": "{busy}"
+  },
+  "FormulaWorkspace.008": {
+    "file": "FormulaWorkspace.tsx",
+    "tag": "GuidedTextarea",
+    "key": "fxPrompt",
+    "disabled": ""
+  },
+  "FormulaWorkspace.009": {
+    "file": "FormulaWorkspace.tsx",
+    "tag": "select",
+    "key": "fxSyntax",
+    "disabled": ""
+  },
+  "FormulaWorkspace.010": {
+    "file": "FormulaWorkspace.tsx",
+    "tag": "GuidedTextarea",
+    "key": "fxFormula",
+    "disabled": ""
+  },
+  "FormulaWorkspace.011": {
+    "file": "FormulaWorkspace.tsx",
+    "tag": "button",
+    "key": "fxCheck",
+    "disabled": "{busy || !formula.trim()}"
+  },
+  "FormulaWorkspace.012": {
+    "file": "FormulaWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "fxCell",
+    "disabled": ""
+  },
+  "FormulaWorkspace.013": {
+    "file": "FormulaWorkspace.tsx",
+    "tag": "button",
+    "key": "fxExport",
+    "disabled": "{\n            busy || !check?.compatible || !/^[A-Z]{1,3}[1-9]\\d{0,5}$/.test(cell)\n          }"
+  },
+  "guidance.001": {
+    "file": "guidance.tsx",
+    "tag": "input",
+    "disabled": ""
+  },
+  "guidance.002": {
+    "file": "guidance.tsx",
+    "tag": "textarea",
+    "disabled": ""
+  },
+  "guidance.003": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "guidance.004": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "guidance.005": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "guidance.006": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "guidance.007": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": "{training.step === 0}"
+  },
+  "guidance.008": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "guidance.009": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "guidance.010": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "guidance.013": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "guidance.014": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "guidance.015": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "guidance.016": {
+    "file": "guidance.tsx",
+    "tag": "select",
+    "disabled": ""
+  },
+  "guidance.017": {
+    "file": "guidance.tsx",
+    "tag": "input",
+    "disabled": ""
+  },
+  "guidance.018": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "guidance.019": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "guidance.020": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": "{!allowed.includes(lesson.section)}"
+  },
+  "guidance.021": {
+    "file": "guidance.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Help.001": {
+    "file": "Help.tsx",
+    "tag": "a",
+    "disabled": ""
+  },
+  "Help.002": {
+    "file": "Help.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Help.003": {
+    "file": "Help.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Help.004": {
+    "file": "Help.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Help.005": {
+    "file": "Help.tsx",
+    "tag": "GuidedInput",
+    "key": "gdHelpSearch",
+    "disabled": ""
+  },
+  "Help.006": {
+    "file": "Help.tsx",
+    "tag": "a",
+    "disabled": ""
+  },
+  "Help.007": {
+    "file": "Help.tsx",
+    "tag": "button",
+    "key": "gdHelpTop",
+    "disabled": ""
+  },
+  "Integrations.001": {
+    "file": "Integrations.tsx",
+    "tag": "GuidedInput",
+    "key": "igEnable",
+    "disabled": ""
+  },
+  "Integrations.002": {
+    "file": "Integrations.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Integrations.003": {
+    "file": "Integrations.tsx",
+    "tag": "button",
+    "key": "igSolPreset",
+    "disabled": "{busy}"
+  },
+  "Integrations.004": {
+    "file": "Integrations.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Integrations.005": {
+    "file": "Integrations.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Integrations.006": {
+    "file": "Integrations.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Integrations.007": {
+    "file": "Integrations.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Integrations.008": {
+    "file": "Integrations.tsx",
+    "tag": "GuidedInput",
+    "key": "igMirror",
+    "disabled": ""
+  },
+  "Integrations.009": {
+    "file": "Integrations.tsx",
+    "tag": "select",
+    "disabled": ""
+  },
+  "Integrations.010": {
+    "file": "Integrations.tsx",
+    "tag": "GuidedInput",
+    "key": "tgCommands",
+    "disabled": ""
+  },
+  "Integrations.011": {
+    "file": "Integrations.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Integrations.012": {
+    "file": "Integrations.tsx",
+    "tag": "button",
+    "key": "igTokenSave",
+    "disabled": "{busy || !encryption || !secret.trim()}"
+  },
+  "Integrations.013": {
+    "file": "Integrations.tsx",
+    "tag": "button",
+    "key": "igTokenClear",
+    "disabled": "{busy || !info.secret}"
+  },
+  "Integrations.014": {
+    "file": "Integrations.tsx",
+    "tag": "button",
+    "key": "igSave",
+    "disabled": "{busy}"
+  },
+  "Integrations.015": {
+    "file": "Integrations.tsx",
+    "tag": "button",
+    "key": "igTest",
+    "disabled": "{busy || dirty}"
+  },
+  "License.004": {
+    "file": "License.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "License.001": {
+    "file": "License.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "License.002": {
+    "file": "License.tsx",
+    "tag": "textarea",
+    "disabled": ""
+  },
+  "License.003": {
+    "file": "License.tsx",
+    "tag": "button",
+    "disabled": "{busy || !code.trim()}"
+  },
+  "Lots.001": {
+    "file": "Lots.tsx",
+    "tag": "GuidedInput",
+    "key": "lotSearch",
+    "disabled": ""
+  },
+  "Lots.002": {
+    "file": "Lots.tsx",
+    "tag": "GuidedInput",
+    "key": "lotIncludeEmpty",
+    "disabled": ""
+  },
+  "Lots.003": {
+    "file": "Lots.tsx",
+    "tag": "GuidedInput",
+    "key": "lotAlerts",
+    "disabled": ""
+  },
+  "Lots.004": {
+    "file": "Lots.tsx",
+    "tag": "button",
+    "key": "lotHistory",
+    "disabled": ""
+  },
+  "Lots.005": {
+    "file": "Lots.tsx",
+    "tag": "button",
+    "key": "previous",
+    "disabled": "{!offset || !rows}"
+  },
+  "Lots.006": {
+    "file": "Lots.tsx",
+    "tag": "button",
+    "key": "next",
+    "disabled": "{!rows || rows.length < PAGE}"
+  },
+  "Lots.007": {
+    "file": "Lots.tsx",
+    "tag": "button",
+    "key": "previous",
+    "disabled": "{!historyOffset || !history}"
+  },
+  "Lots.008": {
+    "file": "Lots.tsx",
+    "tag": "button",
+    "key": "next",
+    "disabled": "{!history || history.length < HISTORY_PAGE}"
+  },
+  "OpBuilder.001": {
+    "file": "OpBuilder.tsx",
+    "tag": "select",
+    "key": "dtAddStep",
+    "disabled": ""
+  },
+  "OpBuilder.002": {
+    "file": "OpBuilder.tsx",
+    "tag": "button",
+    "key": "dtAddStep",
+    "disabled": ""
+  },
+  "OpBuilder.003": {
+    "file": "OpBuilder.tsx",
+    "tag": "button",
+    "key": "dtMoveUp",
+    "disabled": "{i === 0}"
+  },
+  "OpBuilder.004": {
+    "file": "OpBuilder.tsx",
+    "tag": "button",
+    "key": "dtMoveDown",
+    "disabled": "{i === ops.length - 1}"
+  },
+  "OpBuilder.005": {
+    "file": "OpBuilder.tsx",
+    "tag": "button",
+    "key": "dtRemoveStep",
+    "disabled": ""
+  },
+  "OpBuilder.006": {
+    "file": "OpBuilder.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "OpBuilder.007": {
+    "file": "OpBuilder.tsx",
+    "tag": "select",
+    "disabled": ""
+  },
+  "OpBuilder.008": {
+    "file": "OpBuilder.tsx",
+    "tag": "select",
+    "disabled": ""
+  },
+  "OpBuilder.009": {
+    "file": "OpBuilder.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "OpBuilder.010": {
+    "file": "OpBuilder.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "OpBuilder.011": {
+    "file": "OpBuilder.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "OpBuilder.012": {
+    "file": "OpBuilder.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "PricelistImport.001": {
+    "file": "PricelistImport.tsx",
+    "tag": "select",
+    "key": "plPick",
+    "disabled": ""
+  },
+  "PricelistImport.002": {
+    "file": "PricelistImport.tsx",
+    "tag": "button",
+    "key": "plPickFind",
+    "disabled": ""
+  },
+  "PricelistImport.003": {
+    "file": "PricelistImport.tsx",
+    "tag": "GuidedInput",
+    "disabled": "{!enabled}"
+  },
+  "PricelistImport.004": {
+    "file": "PricelistImport.tsx",
+    "tag": "select",
+    "key": "supplier",
+    "disabled": ""
+  },
+  "PricelistImport.005": {
+    "file": "PricelistImport.tsx",
+    "tag": "button",
+    "key": "plChooseFile",
+    "disabled": "{busy || !supplier}"
+  },
+  "PricelistImport.006": {
+    "file": "PricelistImport.tsx",
+    "tag": "select",
+    "key": "tfSheet",
+    "disabled": ""
+  },
+  "PricelistImport.007": {
+    "file": "PricelistImport.tsx",
+    "tag": "select",
+    "disabled": ""
+  },
+  "PricelistImport.008": {
+    "file": "PricelistImport.tsx",
+    "tag": "select",
+    "key": "plCurrency",
+    "disabled": ""
+  },
+  "PricelistImport.009": {
+    "file": "PricelistImport.tsx",
+    "tag": "GuidedInput",
+    "key": "plRateDate",
+    "disabled": ""
+  },
+  "PricelistImport.010": {
+    "file": "PricelistImport.tsx",
+    "tag": "GuidedInput",
+    "key": "plRateManual",
+    "disabled": ""
+  },
+  "PricelistImport.011": {
+    "file": "PricelistImport.tsx",
+    "tag": "GuidedInput",
+    "key": "plSuspicious",
+    "disabled": ""
+  },
+  "PricelistImport.012": {
+    "file": "PricelistImport.tsx",
+    "tag": "select",
+    "key": "plCostMode",
+    "disabled": ""
+  },
+  "PricelistImport.013": {
+    "file": "PricelistImport.tsx",
+    "tag": "GuidedInput",
+    "key": "plNewCategory",
+    "disabled": ""
+  },
+  "PricelistImport.014": {
+    "file": "PricelistImport.tsx",
+    "tag": "GuidedInput",
+    "key": "plRecalc",
+    "disabled": ""
+  },
+  "PricelistImport.015": {
+    "file": "PricelistImport.tsx",
+    "tag": "GuidedInput",
+    "key": "plCreateNew",
+    "disabled": ""
+  },
+  "PricelistImport.016": {
+    "file": "PricelistImport.tsx",
+    "tag": "button",
+    "key": "plAnalyze",
+    "disabled": "{busy || !map.price}"
+  },
+  "PricelistImport.017": {
+    "file": "PricelistImport.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "PricelistImport.018": {
+    "file": "PricelistImport.tsx",
+    "tag": "GuidedInput",
+    "key": "search",
+    "disabled": ""
+  },
+  "PricelistImport.019": {
+    "file": "PricelistImport.tsx",
+    "tag": "button",
+    "key": "plExport",
+    "disabled": "{busy}"
+  },
+  "PricelistImport.020": {
+    "file": "PricelistImport.tsx",
+    "tag": "button",
+    "key": "stMore",
+    "disabled": ""
+  },
+  "PricelistImport.021": {
+    "file": "PricelistImport.tsx",
+    "tag": "button",
+    "key": "plApply",
+    "disabled": "{busy || !totals.selected}"
+  },
+  "PricelistImport.022": {
+    "file": "PricelistImport.tsx",
+    "tag": "GuidedInput",
+    "key": "stFindProduct",
+    "disabled": ""
+  },
+  "PricelistImport.023": {
+    "file": "PricelistImport.tsx",
+    "tag": "select",
+    "key": "products",
+    "disabled": ""
+  },
+  "PricelistImport.024": {
+    "file": "PricelistImport.tsx",
+    "tag": "button",
+    "key": "cancel",
+    "disabled": ""
+  },
+  "PricelistImport.025": {
+    "file": "PricelistImport.tsx",
+    "tag": "button",
+    "key": "plPick",
+    "disabled": "{!choice}"
+  },
+  "Pricelists.001": {
+    "file": "Pricelists.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Pricelists.002": {
+    "file": "Pricelists.tsx",
+    "tag": "select",
+    "key": "plRateCurrency",
+    "disabled": ""
+  },
+  "Pricelists.003": {
+    "file": "Pricelists.tsx",
+    "tag": "GuidedInput",
+    "key": "plRateDay",
+    "disabled": ""
+  },
+  "Pricelists.004": {
+    "file": "Pricelists.tsx",
+    "tag": "GuidedInput",
+    "key": "plRateValue",
+    "disabled": ""
+  },
+  "Pricelists.005": {
+    "file": "Pricelists.tsx",
+    "tag": "GuidedInput",
+    "key": "plNote",
+    "disabled": ""
+  },
+  "Pricelists.006": {
+    "file": "Pricelists.tsx",
+    "tag": "button",
+    "key": "plRateAdd",
+    "disabled": "{busy || !value.trim() || !day}"
+  },
+  "Pricelists.007": {
+    "file": "Pricelists.tsx",
+    "tag": "button",
+    "key": "ruleRemove",
+    "disabled": "{busy}"
+  },
+  "Pricelists.008": {
+    "file": "Pricelists.tsx",
+    "tag": "select",
+    "key": "plTarget",
+    "disabled": ""
+  },
+  "Pricelists.009": {
+    "file": "Pricelists.tsx",
+    "tag": "select",
+    "key": "plTarget",
+    "disabled": ""
+  },
+  "Pricelists.010": {
+    "file": "Pricelists.tsx",
+    "tag": "GuidedInput",
+    "key": "plTarget",
+    "disabled": ""
+  },
+  "Pricelists.011": {
+    "file": "Pricelists.tsx",
+    "tag": "select",
+    "key": "plTarget",
+    "disabled": ""
+  },
+  "Pricelists.012": {
+    "file": "Pricelists.tsx",
+    "tag": "select",
+    "key": "plScope",
+    "disabled": ""
+  },
+  "Pricelists.013": {
+    "file": "Pricelists.tsx",
+    "tag": "GuidedInput",
+    "key": "plPercent",
+    "disabled": ""
+  },
+  "Pricelists.014": {
+    "file": "Pricelists.tsx",
+    "tag": "select",
+    "key": "plRounding",
+    "disabled": ""
+  },
+  "Pricelists.015": {
+    "file": "Pricelists.tsx",
+    "tag": "GuidedInput",
+    "key": "plNote",
+    "disabled": ""
+  },
+  "Pricelists.016": {
+    "file": "Pricelists.tsx",
+    "tag": "button",
+    "key": "plMarkupAdd",
+    "disabled": "{busy || (scope !== \"all\" && !target)}"
+  },
+  "Pricelists.017": {
+    "file": "Pricelists.tsx",
+    "tag": "button",
+    "key": "ruleRemove",
+    "disabled": "{busy}"
+  },
+  "Pricelists.018": {
+    "file": "Pricelists.tsx",
+    "tag": "button",
+    "key": "plRollback",
+    "disabled": "{busy}"
+  },
+  "ProductPicker.001": {
+    "file": "ProductPicker.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "ProductPicker.002": {
+    "file": "ProductPicker.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "PurchaseOrders.001": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poNew",
+    "disabled": ""
+  },
+  "PurchaseOrders.002": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "select",
+    "key": "status",
+    "disabled": ""
+  },
+  "PurchaseOrders.003": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "select",
+    "key": "supplier",
+    "disabled": ""
+  },
+  "PurchaseOrders.004": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poOpen",
+    "disabled": ""
+  },
+  "PurchaseOrders.005": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "select",
+    "key": "supplier",
+    "disabled": ""
+  },
+  "PurchaseOrders.006": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "select",
+    "key": "store",
+    "disabled": ""
+  },
+  "PurchaseOrders.007": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "GuidedInput",
+    "key": "poExpectedDate",
+    "disabled": ""
+  },
+  "PurchaseOrders.008": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "GuidedInput",
+    "key": "poNote",
+    "disabled": ""
+  },
+  "PurchaseOrders.009": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "GuidedInput",
+    "key": "stFindProduct",
+    "disabled": ""
+  },
+  "PurchaseOrders.010": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "select",
+    "key": "products",
+    "disabled": ""
+  },
+  "PurchaseOrders.011": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poAddLine",
+    "disabled": "{!pick || lines.some((l) => l.product === pick)}"
+  },
+  "PurchaseOrders.012": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "GuidedInput",
+    "key": "quantity",
+    "disabled": ""
+  },
+  "PurchaseOrders.013": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "GuidedInput",
+    "key": "poPriceUnit",
+    "disabled": ""
+  },
+  "PurchaseOrders.014": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "ruleRemove",
+    "disabled": ""
+  },
+  "PurchaseOrders.015": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "cancel",
+    "disabled": ""
+  },
+  "PurchaseOrders.016": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poSaveDraft",
+    "disabled": "{busy}"
+  },
+  "PurchaseOrders.017": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poEdit",
+    "disabled": "{busy}"
+  },
+  "PurchaseOrders.018": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poDelete",
+    "disabled": "{busy}"
+  },
+  "PurchaseOrders.019": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poApprove",
+    "disabled": "{busy || !o.lines}"
+  },
+  "PurchaseOrders.020": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poReopen",
+    "disabled": "{busy}"
+  },
+  "PurchaseOrders.021": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poSend",
+    "disabled": "{busy}"
+  },
+  "PurchaseOrders.022": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poReceive",
+    "disabled": "{busy}"
+  },
+  "PurchaseOrders.023": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poClose",
+    "disabled": "{busy}"
+  },
+  "PurchaseOrders.024": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poCancel",
+    "disabled": "{busy}"
+  },
+  "PurchaseOrders.025": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poExport",
+    "disabled": "{busy || !o.lines}"
+  },
+  "PurchaseOrders.026": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "docPdf",
+    "disabled": "{busy || !o.lines}"
+  },
+  "PurchaseOrders.027": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poReconcile",
+    "disabled": "{busy || !o.lines}"
+  },
+  "PurchaseOrders.028": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "GuidedInput",
+    "key": "poInvoice",
+    "disabled": ""
+  },
+  "PurchaseOrders.029": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "GuidedInput",
+    "key": "poReceiveNow",
+    "disabled": ""
+  },
+  "PurchaseOrders.030": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "GuidedInput",
+    "key": "poReceivePrice",
+    "disabled": ""
+  },
+  "PurchaseOrders.031": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "cancel",
+    "disabled": ""
+  },
+  "PurchaseOrders.032": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poReceiveBtn",
+    "disabled": "{busy}"
+  },
+  "PurchaseOrders.033": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "select",
+    "disabled": ""
+  },
+  "PurchaseOrders.034": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poRecChoose",
+    "disabled": "{busy}"
+  },
+  "PurchaseOrders.035": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "select",
+    "key": "poRecSheet",
+    "disabled": ""
+  },
+  "PurchaseOrders.036": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poRecRun",
+    "disabled": "{busy || !map.sku || !map.quantity}"
+  },
+  "PurchaseOrders.037": {
+    "file": "PurchaseOrders.tsx",
+    "tag": "button",
+    "key": "poRecSave",
+    "disabled": "{busy}"
+  },
+  "Purchasing.001": {
+    "file": "Purchasing.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Purchasing.002": {
+    "file": "Purchasing.tsx",
+    "tag": "GuidedInput",
+    "key": "poInclude",
+    "disabled": ""
+  },
+  "Purchasing.003": {
+    "file": "Purchasing.tsx",
+    "tag": "GuidedInput",
+    "key": "poColOrder",
+    "disabled": ""
+  },
+  "Purchasing.004": {
+    "file": "Purchasing.tsx",
+    "tag": "select",
+    "key": "store",
+    "disabled": ""
+  },
+  "Purchasing.005": {
+    "file": "Purchasing.tsx",
+    "tag": "select",
+    "key": "poWindow",
+    "disabled": ""
+  },
+  "Purchasing.006": {
+    "file": "Purchasing.tsx",
+    "tag": "GuidedInput",
+    "key": "poCoverDays",
+    "disabled": ""
+  },
+  "Purchasing.007": {
+    "file": "Purchasing.tsx",
+    "tag": "GuidedInput",
+    "key": "poLeadDefault",
+    "disabled": ""
+  },
+  "Purchasing.008": {
+    "file": "Purchasing.tsx",
+    "tag": "select",
+    "key": "poChoice",
+    "disabled": ""
+  },
+  "Purchasing.009": {
+    "file": "Purchasing.tsx",
+    "tag": "GuidedInput",
+    "key": "poBudget",
+    "disabled": ""
+  },
+  "Purchasing.010": {
+    "file": "Purchasing.tsx",
+    "tag": "button",
+    "key": "poCalculate",
+    "disabled": "{busy || !store}"
+  },
+  "Purchasing.011": {
+    "file": "Purchasing.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Purchasing.012": {
+    "file": "Purchasing.tsx",
+    "tag": "button",
+    "key": "poCreateDraft",
+    "disabled": "{busy || !included(g).length}"
+  },
+  "Purchasing.013": {
+    "file": "Purchasing.tsx",
+    "tag": "button",
+    "key": "poCreateAll",
+    "disabled": "{busy}"
+  },
+  "Purchasing.014": {
+    "file": "Purchasing.tsx",
+    "tag": "GuidedInput",
+    "key": "search",
+    "disabled": ""
+  },
+  "QuickStart.001": {
+    "file": "QuickStart.tsx",
+    "tag": "button",
+    "key": "gdQsOpen",
+    "disabled": ""
+  },
+  "QuickStart.002": {
+    "file": "QuickStart.tsx",
+    "tag": "button",
+    "key": "gdQsGuide",
+    "disabled": ""
+  },
+  "QuickStart.003": {
+    "file": "QuickStart.tsx",
+    "tag": "button",
+    "key": "gdQsBackup",
+    "disabled": ""
+  },
+  "QuickStart.004": {
+    "file": "QuickStart.tsx",
+    "tag": "button",
+    "key": "gdQsHide",
+    "disabled": ""
+  },
+  "ReportBuilderUI.001": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "select",
+    "key": "rbDataset",
+    "disabled": ""
+  },
+  "ReportBuilderUI.002": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "select",
+    "key": "rbChart",
+    "disabled": ""
+  },
+  "ReportBuilderUI.003": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "ReportBuilderUI.004": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "ReportBuilderUI.005": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "select",
+    "key": "rbFltStore",
+    "disabled": "",
+    "topic": "report"
+  },
+  "ReportBuilderUI.006": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "select",
+    "key": "rbFltSupplier",
+    "disabled": ""
+  },
+  "ReportBuilderUI.007": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "select",
+    "key": "rbFltCategory",
+    "disabled": "",
+    "topic": "report"
+  },
+  "ReportBuilderUI.008": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "select",
+    "key": "rbFltKind",
+    "disabled": ""
+  },
+  "ReportBuilderUI.009": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "GuidedInput",
+    "key": "rbFltFrom",
+    "disabled": ""
+  },
+  "ReportBuilderUI.010": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "GuidedInput",
+    "key": "rbFltTo",
+    "disabled": ""
+  },
+  "ReportBuilderUI.011": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "GuidedInput",
+    "key": "rbFltSearch",
+    "disabled": ""
+  },
+  "ReportBuilderUI.012": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "select",
+    "key": "rbSort",
+    "disabled": ""
+  },
+  "ReportBuilderUI.013": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "select",
+    "key": "rbOrder",
+    "disabled": "",
+    "topic": "report"
+  },
+  "ReportBuilderUI.014": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "GuidedInput",
+    "key": "rbLimit",
+    "disabled": ""
+  },
+  "ReportBuilderUI.015": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "button",
+    "key": "rbRun",
+    "disabled": "{busy}"
+  },
+  "ReportBuilderUI.016": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "button",
+    "key": "rbExport",
+    "disabled": "{busy || !measures.length}"
+  },
+  "ReportBuilderUI.017": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "button",
+    "key": "docPdf",
+    "disabled": "{busy || !measures.length}"
+  },
+  "ReportBuilderUI.018": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "GuidedInput",
+    "key": "rbViewName",
+    "disabled": ""
+  },
+  "ReportBuilderUI.019": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "button",
+    "key": "rbSaveView",
+    "disabled": "{busy || !viewName.trim() || !measures.length}"
+  },
+  "ReportBuilderUI.020": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "button",
+    "key": "rbLoad",
+    "disabled": ""
+  },
+  "ReportBuilderUI.021": {
+    "file": "ReportBuilderUI.tsx",
+    "tag": "button",
+    "key": "ruleRemove",
+    "disabled": ""
+  },
+  "RuleEditor.001": {
+    "file": "RuleEditor.tsx",
+    "tag": "select",
+    "disabled": ""
+  },
+  "RuleEditor.002": {
+    "file": "RuleEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "f_value",
+    "disabled": ""
+  },
+  "RuleEditor.003": {
+    "file": "RuleEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "f_to",
+    "disabled": ""
+  },
+  "RuleEditor.004": {
+    "file": "RuleEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "ruleCompareColumn",
+    "disabled": ""
+  },
+  "RuleEditor.005": {
+    "file": "RuleEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "f_matchCase",
+    "disabled": ""
+  },
+  "RuleEditor.006": {
+    "file": "RuleEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "ruleNot",
+    "disabled": ""
+  },
+  "RuleEditor.007": {
+    "file": "RuleEditor.tsx",
+    "tag": "button",
+    "key": "ruleRemove",
+    "disabled": ""
+  },
+  "RuleEditor.008": {
+    "file": "RuleEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "ruleNot",
+    "disabled": ""
+  },
+  "RuleEditor.009": {
+    "file": "RuleEditor.tsx",
+    "tag": "button",
+    "key": "ruleRemove",
+    "disabled": ""
+  },
+  "RuleEditor.010": {
+    "file": "RuleEditor.tsx",
+    "tag": "button",
+    "key": "ruleAddCond",
+    "disabled": "{!headers.length}"
+  },
+  "RuleEditor.011": {
+    "file": "RuleEditor.tsx",
+    "tag": "button",
+    "key": "ruleAddGroup",
+    "disabled": "{depth >= 4}"
+  },
+  "SmartMove.001": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "SmartMove.002": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "SmartMove.003": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "SmartMove.004": {
+    "file": "SmartMove.tsx",
+    "tag": "select",
+    "disabled": ""
+  },
+  "SmartMove.005": {
+    "file": "SmartMove.tsx",
+    "tag": "select",
+    "disabled": ""
+  },
+  "SmartMove.006": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "SmartMove.007": {
+    "file": "SmartMove.tsx",
+    "tag": "summary",
+    "key": "smTargetFilterTitle",
+    "disabled": ""
+  },
+  "SmartMove.008": {
+    "file": "SmartMove.tsx",
+    "tag": "select",
+    "key": "smStrategyKind",
+    "disabled": ""
+  },
+  "SmartMove.009": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smSplitShare",
+    "disabled": ""
+  },
+  "SmartMove.010": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smSplitRemove",
+    "disabled": ""
+  },
+  "SmartMove.011": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smSplitAdd",
+    "disabled": ""
+  },
+  "SmartMove.012": {
+    "file": "SmartMove.tsx",
+    "tag": "select",
+    "key": "smDir",
+    "disabled": ""
+  },
+  "SmartMove.013": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smWeight",
+    "disabled": ""
+  },
+  "SmartMove.014": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smAddKey",
+    "disabled": "{(draft.strategyKind === \"ranked\" ? draft.ranked : draft.blend).length >= 4}"
+  },
+  "SmartMove.015": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smSplitRemove",
+    "disabled": ""
+  },
+  "SmartMove.016": {
+    "file": "SmartMove.tsx",
+    "tag": "select",
+    "key": "smFill",
+    "disabled": ""
+  },
+  "SmartMove.017": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smPriorities",
+    "disabled": ""
+  },
+  "SmartMove.018": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smPercents",
+    "disabled": ""
+  },
+  "SmartMove.019": {
+    "file": "SmartMove.tsx",
+    "tag": "select",
+    "key": "smQuantityTitle",
+    "disabled": ""
+  },
+  "SmartMove.020": {
+    "file": "SmartMove.tsx",
+    "tag": "select",
+    "key": "smShortage",
+    "disabled": ""
+  },
+  "SmartMove.021": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smMaxRecipients",
+    "disabled": ""
+  },
+  "SmartMove.022": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smPeriod",
+    "disabled": ""
+  },
+  "SmartMove.023": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smCover",
+    "disabled": ""
+  },
+  "SmartMove.024": {
+    "file": "SmartMove.tsx",
+    "tag": "select",
+    "key": "smMissing",
+    "disabled": ""
+  },
+  "SmartMove.025": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smRespectMin",
+    "disabled": ""
+  },
+  "SmartMove.026": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smRespectMax",
+    "disabled": ""
+  },
+  "SmartMove.027": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smRespectPack",
+    "disabled": ""
+  },
+  "SmartMove.028": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smName",
+    "disabled": ""
+  },
+  "SmartMove.029": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smNote",
+    "disabled": ""
+  },
+  "SmartMove.030": {
+    "file": "SmartMove.tsx",
+    "tag": "select",
+    "key": "lotPolicy",
+    "disabled": ""
+  },
+  "SmartMove.031": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smReceive",
+    "disabled": ""
+  },
+  "SmartMove.032": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "disabled": "{!plan || !runner.canRun(plan)}"
+  },
+  "SmartMove.033": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smBack",
+    "disabled": "{step === 0}"
+  },
+  "SmartMove.034": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smNext",
+    "disabled": "{step === steps.length - 1}"
+  },
+  "SmartMove.035": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smCalculating",
+    "disabled": "{calculating}"
+  },
+  "SmartMove.036": {
+    "file": "SmartMove.tsx",
+    "tag": "summary",
+    "disabled": ""
+  },
+  "SmartMove.037": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smRevert",
+    "disabled": ""
+  },
+  "SmartMove.038": {
+    "file": "SmartMove.tsx",
+    "tag": "summary",
+    "key": "smScenarios",
+    "disabled": ""
+  },
+  "SmartMove.039": {
+    "file": "SmartMove.tsx",
+    "tag": "select",
+    "key": "smPresetPick",
+    "disabled": ""
+  },
+  "SmartMove.040": {
+    "file": "SmartMove.tsx",
+    "tag": "select",
+    "key": "smScenarioPick",
+    "disabled": ""
+  },
+  "SmartMove.041": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smScenarioName",
+    "disabled": ""
+  },
+  "SmartMove.042": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smPresetLoad",
+    "disabled": "{!preset}"
+  },
+  "SmartMove.043": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smScenarioLoad",
+    "disabled": "{!pick}"
+  },
+  "SmartMove.044": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smScenarioSave",
+    "disabled": "{!name.trim()}"
+  },
+  "SmartMove.045": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smScenarioDelete",
+    "disabled": "{!pick}"
+  },
+  "SmartMove.046": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smTextTitle",
+    "disabled": ""
+  },
+  "SmartMove.047": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smTextParse",
+    "disabled": "{!text.trim()}"
+  },
+  "SmartMove.048": {
+    "file": "SmartMove.tsx",
+    "tag": "select",
+    "disabled": ""
+  },
+  "SmartMove.049": {
+    "file": "SmartMove.tsx",
+    "tag": "select",
+    "key": "smTblStoreFrom",
+    "disabled": ""
+  },
+  "SmartMove.050": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smBlankZero",
+    "disabled": ""
+  },
+  "SmartMove.051": {
+    "file": "SmartMove.tsx",
+    "tag": "GuidedInput",
+    "key": "smSchemaName",
+    "disabled": ""
+  },
+  "SmartMove.052": {
+    "file": "SmartMove.tsx",
+    "tag": "button",
+    "key": "smSchemaSave",
+    "disabled": "{!ready || !schemaName.trim()}"
+  },
+  "Stock.001": {
+    "file": "Stock.tsx",
+    "tag": "GuidedInput",
+    "key": "quantity",
+    "disabled": ""
+  },
+  "Stock.002": {
+    "file": "Stock.tsx",
+    "tag": "GuidedInput",
+    "key": "stCustomer",
+    "disabled": ""
+  },
+  "Stock.003": {
+    "file": "Stock.tsx",
+    "tag": "GuidedInput",
+    "key": "stUntil",
+    "disabled": ""
+  },
+  "Stock.004": {
+    "file": "Stock.tsx",
+    "tag": "GuidedInput",
+    "key": "stNote",
+    "disabled": ""
+  },
+  "Stock.005": {
+    "file": "Stock.tsx",
+    "tag": "button",
+    "key": "cancel",
+    "disabled": ""
+  },
+  "Stock.006": {
+    "file": "Stock.tsx",
+    "tag": "button",
+    "key": "stReserve",
+    "disabled": "{busy}"
+  },
+  "Stock.007": {
+    "file": "Stock.tsx",
+    "tag": "GuidedInput",
+    "key": "stShowReleased",
+    "disabled": ""
+  },
+  "Stock.008": {
+    "file": "Stock.tsx",
+    "tag": "button",
+    "key": "stRelease",
+    "disabled": "{busy}"
+  },
+  "Stock.009": {
+    "file": "Stock.tsx",
+    "tag": "select",
+    "key": "store",
+    "disabled": ""
+  },
+  "Stock.010": {
+    "file": "Stock.tsx",
+    "tag": "select",
+    "key": "operation",
+    "disabled": ""
+  },
+  "Stock.011": {
+    "file": "Stock.tsx",
+    "tag": "GuidedInput",
+    "key": "stFindProduct",
+    "disabled": ""
+  },
+  "Stock.012": {
+    "file": "Stock.tsx",
+    "tag": "select",
+    "key": "products",
+    "disabled": ""
+  },
+  "Stock.013": {
+    "file": "Stock.tsx",
+    "tag": "button",
+    "key": "stMore",
+    "disabled": "{\n            page.rows.length >= page.total || limit >= MOVEMENT_ROWS_LIMIT\n          }"
+  },
+  "Stock.014": {
+    "file": "Stock.tsx",
+    "tag": "button",
+    "key": "stMakePrimary",
+    "disabled": "{busy}"
+  },
+  "Stock.015": {
+    "file": "Stock.tsx",
+    "tag": "button",
+    "key": "stRemove",
+    "disabled": "{busy}"
+  },
+  "Stock.016": {
+    "file": "Stock.tsx",
+    "tag": "select",
+    "key": "supplier",
+    "disabled": ""
+  },
+  "Stock.017": {
+    "file": "Stock.tsx",
+    "tag": "GuidedInput",
+    "key": "stSupplierCode",
+    "disabled": ""
+  },
+  "Stock.018": {
+    "file": "Stock.tsx",
+    "tag": "GuidedInput",
+    "key": "stSupplierPrice",
+    "disabled": ""
+  },
+  "Stock.019": {
+    "file": "Stock.tsx",
+    "tag": "GuidedInput",
+    "key": "stMoq",
+    "disabled": ""
+  },
+  "Stock.020": {
+    "file": "Stock.tsx",
+    "tag": "GuidedInput",
+    "key": "stLeadDays",
+    "disabled": ""
+  },
+  "Stock.021": {
+    "file": "Stock.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Stock.022": {
+    "file": "Stock.tsx",
+    "tag": "button",
+    "key": "stSaveSupplier",
+    "disabled": "{busy || !suppliers.length}"
+  },
+  "Stock.023": {
+    "file": "Stock.tsx",
+    "tag": "summary",
+    "key": "stPriceHistory",
+    "disabled": ""
+  },
+  "StoreCompare.001": {
+    "file": "StoreCompare.tsx",
+    "tag": "select",
+    "key": "scSort",
+    "disabled": ""
+  },
+  "SystemPanel.001": {
+    "file": "SystemPanel.tsx",
+    "tag": "button",
+    "key": "integrityCheck",
+    "disabled": "{busy}"
+  },
+  "SystemPanel.002": {
+    "file": "SystemPanel.tsx",
+    "tag": "summary",
+    "key": "tablesTitle",
+    "disabled": ""
+  },
+  "SystemPanel.003": {
+    "file": "SystemPanel.tsx",
+    "tag": "button",
+    "key": "close",
+    "disabled": ""
+  },
+  "TradeHistory.001": {
+    "file": "TradeHistory.tsx",
+    "tag": "summary",
+    "key": "tradeHistoryTitle",
+    "disabled": ""
+  },
+  "TradeHistory.002": {
+    "file": "TradeHistory.tsx",
+    "tag": "summary",
+    "key": "tradeHistoryExample",
+    "disabled": ""
+  },
+  "TradeHistory.003": {
+    "file": "TradeHistory.tsx",
+    "tag": "button",
+    "key": "tradeHistorySuggest",
+    "disabled": "{disabled}"
+  },
+  "TradeHistory.004": {
+    "file": "TradeHistory.tsx",
+    "tag": "button",
+    "key": "tradeHistoryAdd",
+    "disabled": "{disabled || history.length >= 60}"
+  },
+  "TradeHistory.005": {
+    "file": "TradeHistory.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeHistoryMonth",
+    "disabled": "{disabled}"
+  },
+  "TradeHistory.006": {
+    "file": "TradeHistory.tsx",
+    "tag": "select",
+    "key": "tradeHistoryColumn",
+    "disabled": "{disabled}"
+  },
+  "TradeHistory.007": {
+    "file": "TradeHistory.tsx",
+    "tag": "button",
+    "key": "tradeHistoryRemove",
+    "disabled": "{disabled}"
+  },
+  "TradeHistory.008": {
+    "file": "TradeHistory.tsx",
+    "tag": "button",
+    "key": "tradeHistoryCalculate",
+    "disabled": "{disabled || !history.length}"
+  },
+  "TradeHistory.009": {
+    "file": "TradeHistory.tsx",
+    "tag": "button",
+    "key": "tradeHistoryExport",
+    "disabled": "{disabled}"
+  },
+  "TradeLedger.001": {
+    "file": "TradeLedger.tsx",
+    "tag": "summary",
+    "key": "tradeLedgerLines",
+    "disabled": ""
+  },
+  "TradeLedger.002": {
+    "file": "TradeLedger.tsx",
+    "tag": "summary",
+    "key": "tradeLedgerTitle",
+    "disabled": ""
+  },
+  "TradeLedger.003": {
+    "file": "TradeLedger.tsx",
+    "tag": "select",
+    "key": "tradeLedgerStore",
+    "disabled": "{disabled}"
+  },
+  "TradeLedger.004": {
+    "file": "TradeLedger.tsx",
+    "tag": "button",
+    "key": "tradeLedgerPreview",
+    "disabled": "{disabled || stores.some((x) => !x.store)}"
+  },
+  "TradeLedger.005": {
+    "file": "TradeLedger.tsx",
+    "tag": "button",
+    "key": "tradeLedgerCreate",
+    "disabled": "{disabled}"
+  },
+  "TradeLedger.006": {
+    "file": "TradeLedger.tsx",
+    "tag": "button",
+    "key": "tradeLedgerList",
+    "disabled": "{disabled}"
+  },
+  "TradeLedger.007": {
+    "file": "TradeLedger.tsx",
+    "tag": "summary",
+    "disabled": ""
+  },
+  "TradeLedger.008": {
+    "file": "TradeLedger.tsx",
+    "tag": "button",
+    "key": "tradeLedgerPost",
+    "disabled": "{disabled}"
+  },
+  "TradeLedger.009": {
+    "file": "TradeLedger.tsx",
+    "tag": "button",
+    "key": "tradeLedgerCancel",
+    "disabled": "{disabled}"
+  },
+  "TradeWorkspace.001": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "TradeWorkspace.002": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeAutosave",
+    "disabled": ""
+  },
+  "TradeWorkspace.003": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeRecoveryRetry",
+    "disabled": ""
+  },
+  "TradeWorkspace.004": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeRecoveryList",
+    "disabled": ""
+  },
+  "TradeWorkspace.005": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeSessionOpen",
+    "disabled": ""
+  },
+  "TradeWorkspace.006": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeSessionSave",
+    "disabled": "{!view}"
+  },
+  "TradeWorkspace.007": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeSessionSaveAs",
+    "disabled": "{!view}"
+  },
+  "TradeWorkspace.008": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeSessionSource",
+    "disabled": "{!view || !tableId}"
+  },
+  "TradeWorkspace.009": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeOpen",
+    "disabled": "{busy}"
+  },
+  "TradeWorkspace.010": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeUndo",
+    "disabled": "{busy || !view?.canUndo}"
+  },
+  "TradeWorkspace.011": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "select",
+    "key": "sheet",
+    "disabled": ""
+  },
+  "TradeWorkspace.012": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "TradeWorkspace.013": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeHeader",
+    "disabled": ""
+  },
+  "TradeWorkspace.014": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeGrouped",
+    "disabled": ""
+  },
+  "TradeWorkspace.015": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeRead",
+    "disabled": "{busy || view.revision > 0}"
+  },
+  "TradeWorkspace.016": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "previous",
+    "disabled": "{!columnPage}"
+  },
+  "TradeWorkspace.017": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "next",
+    "disabled": "{(columnPage + 1) * 40 >= allVisible.length}"
+  },
+  "TradeWorkspace.018": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "select",
+    "key": "tradeOp",
+    "disabled": ""
+  },
+  "TradeWorkspace.019": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "select",
+    "key": "tradeColumn",
+    "disabled": ""
+  },
+  "TradeWorkspace.020": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeName",
+    "disabled": ""
+  },
+  "TradeWorkspace.021": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "select",
+    "key": "tradeFillType",
+    "disabled": ""
+  },
+  "TradeWorkspace.022": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeValue",
+    "disabled": ""
+  },
+  "TradeWorkspace.023": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradePosition",
+    "disabled": ""
+  },
+  "TradeWorkspace.024": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeExpression",
+    "disabled": ""
+  },
+  "TradeWorkspace.025": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeColumnApply",
+    "disabled": "{busy}"
+  },
+  "TradeWorkspace.026": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "select",
+    "key": "fxVersion",
+    "disabled": "{busy}"
+  },
+  "TradeWorkspace.027": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "fxCompatibility",
+    "disabled": "{busy}"
+  },
+  "TradeWorkspace.028": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeExport",
+    "disabled": "{busy}"
+  },
+  "TradeWorkspace.029": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeTableExport",
+    "disabled": "{busy}"
+  },
+  "TradeWorkspace.030": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeOriginal",
+    "disabled": "{\r\n                      busy || !table.file.toLowerCase().endsWith(\".xlsx\")\r\n                    }"
+  },
+  "TradeWorkspace.031": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "TradeWorkspace.032": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "summary",
+    "key": "tradeMapping",
+    "disabled": ""
+  },
+  "TradeWorkspace.033": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "select",
+    "disabled": ""
+  },
+  "TradeWorkspace.034": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeBlank",
+    "disabled": ""
+  },
+  "TradeWorkspace.035": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "select",
+    "key": "tradeRule",
+    "disabled": ""
+  },
+  "TradeWorkspace.036": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeAddRule",
+    "disabled": "{rules.length >= 30}"
+  },
+  "TradeWorkspace.037": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeCopyRule",
+    "disabled": "{rules.length >= 30}"
+  },
+  "TradeWorkspace.038": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeRemoveRule",
+    "disabled": "{rules.length <= 1}"
+  },
+  "TradeWorkspace.039": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeRuleName",
+    "disabled": ""
+  },
+  "TradeWorkspace.040": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeSources",
+    "disabled": ""
+  },
+  "TradeWorkspace.041": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeTargets",
+    "disabled": ""
+  },
+  "TradeWorkspace.042": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "select",
+    "key": "tradeMode",
+    "disabled": "",
+    "topic": "legacy"
+  },
+  "TradeWorkspace.043": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeDemand",
+    "disabled": ""
+  },
+  "TradeWorkspace.044": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeCalculate",
+    "disabled": "{busy || !selected.length}"
+  },
+  "TradeWorkspace.045": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "summary",
+    "key": "tradeVariantComparison",
+    "disabled": ""
+  },
+  "TradeWorkspace.046": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "export",
+    "disabled": "{busy || variantRows.length > 50000}"
+  },
+  "TradeWorkspace.047": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "previous",
+    "disabled": "{!page}"
+  },
+  "TradeWorkspace.048": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "next",
+    "disabled": "{(page + 1) * 100 >= plan.lines.length}"
+  },
+  "TradeWorkspace.049": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradePlanExport",
+    "disabled": "{busy}"
+  },
+  "TradeWorkspace.050": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeConfirm",
+    "disabled": "{busy || !plan.lines.length}"
+  },
+  "TradeWorkspace.051": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "summary",
+    "key": "tradeTemplate",
+    "disabled": ""
+  },
+  "TradeWorkspace.052": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeReviewAndPlan",
+    "disabled": "{busy || !selected.length}"
+  },
+  "TradeWorkspace.053": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeTemplate",
+    "disabled": ""
+  },
+  "TradeWorkspace.054": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeSaveTemplate",
+    "disabled": "{busy || !templateName.trim()}"
+  },
+  "TradeWorkspace.055": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "select",
+    "key": "tradeLoadTemplate",
+    "disabled": ""
+  },
+  "TradeWorkspace.056": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeLoadTemplate",
+    "disabled": "{busy || !template}"
+  },
+  "TradeWorkspace.057": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeDeleteTemplate",
+    "disabled": "{busy || !template}"
+  },
+  "TradeWorkspace.058": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeImportTemplate",
+    "disabled": "{busy}"
+  },
+  "TradeWorkspace.059": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeExportTemplate",
+    "disabled": "{busy}"
+  },
+  "TradeWorkspace.060": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeQualityRun",
+    "disabled": "{busy || !selected.length}"
+  },
+  "TradeWorkspace.061": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeQualitySelect",
+    "disabled": ""
+  },
+  "TradeWorkspace.062": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeQualityClear",
+    "disabled": ""
+  },
+  "TradeWorkspace.063": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeQualityExport",
+    "disabled": "{busy}"
+  },
+  "TradeWorkspace.064": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "TradeWorkspace.065": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "previous",
+    "disabled": "{!page}"
+  },
+  "TradeWorkspace.066": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "next",
+    "disabled": "{(page + 1) * 100 >= quality.issues.length}"
+  },
+  "TradeWorkspace.067": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeExclude",
+    "disabled": "{busy || !excluded.length}"
+  },
+  "TradeWorkspace.068": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "select",
+    "key": "tradeAnalysisScope",
+    "disabled": ""
+  },
+  "TradeWorkspace.069": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeAsOf",
+    "disabled": ""
+  },
+  "TradeWorkspace.070": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "summary",
+    "key": "tradeProcurementExample",
+    "disabled": ""
+  },
+  "TradeWorkspace.071": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeAnalyze",
+    "disabled": "{busy || !selected.length}"
+  },
+  "TradeWorkspace.072": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeAnalysisSearch",
+    "disabled": ""
+  },
+  "TradeWorkspace.073": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "GuidedInput",
+    "key": "tradeOnlyPurchase",
+    "disabled": ""
+  },
+  "TradeWorkspace.074": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "summary",
+    "key": "tradeCalculation",
+    "disabled": ""
+  },
+  "TradeWorkspace.075": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "previous",
+    "disabled": "{!page}"
+  },
+  "TradeWorkspace.076": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "next",
+    "disabled": "{(page + 1) * 100 >= products.length}"
+  },
+  "TradeWorkspace.077": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeAnalysisExport",
+    "disabled": "{busy}"
+  },
+  "TradeWorkspace.078": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeRecoveryRestore",
+    "disabled": ""
+  },
+  "TradeWorkspace.079": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeRecoveryDelete",
+    "disabled": ""
+  },
+  "TradeWorkspace.080": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "tradeRecoveryLater",
+    "disabled": ""
+  },
+  "TradeWorkspace.081": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "TradeWorkspace.082": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "TradeWorkspace.083": {
+    "file": "TradeWorkspace.tsx",
+    "tag": "button",
+    "key": "cancel",
+    "disabled": ""
+  },
+  "Transfer.001": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Transfer.002": {
+    "file": "Transfer.tsx",
+    "tag": "select",
+    "key": "tfPickTemplate",
+    "disabled": ""
+  },
+  "Transfer.003": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfLoadTemplate",
+    "disabled": "{!picked}"
+  },
+  "Transfer.004": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfDeleteTemplate",
+    "disabled": "{!picked || busy}"
+  },
+  "Transfer.005": {
+    "file": "Transfer.tsx",
+    "tag": "GuidedInput",
+    "key": "tfTemplateName",
+    "disabled": ""
+  },
+  "Transfer.006": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfSaveTemplate",
+    "disabled": "{busy || !templateName.trim()}"
+  },
+  "Transfer.007": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfChooseSources",
+    "disabled": "{busy}"
+  },
+  "Transfer.008": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfClose",
+    "disabled": "{busy}"
+  },
+  "Transfer.009": {
+    "file": "Transfer.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Transfer.010": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfChooseTarget",
+    "disabled": "{busy}"
+  },
+  "Transfer.011": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfRemoveFile",
+    "disabled": ""
+  },
+  "Transfer.012": {
+    "file": "Transfer.tsx",
+    "tag": "select",
+    "key": "tfKeySource",
+    "disabled": ""
+  },
+  "Transfer.013": {
+    "file": "Transfer.tsx",
+    "tag": "select",
+    "key": "tfKeyTarget",
+    "disabled": ""
+  },
+  "Transfer.014": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "ruleRemove",
+    "disabled": ""
+  },
+  "Transfer.015": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfAddKey",
+    "disabled": ""
+  },
+  "Transfer.016": {
+    "file": "Transfer.tsx",
+    "tag": "select",
+    "key": "tfConflict",
+    "disabled": ""
+  },
+  "Transfer.017": {
+    "file": "Transfer.tsx",
+    "tag": "GuidedInput",
+    "key": "tfSkipEmpty",
+    "disabled": ""
+  },
+  "Transfer.018": {
+    "file": "Transfer.tsx",
+    "tag": "GuidedInput",
+    "key": "tfProvenanceName",
+    "disabled": ""
+  },
+  "Transfer.019": {
+    "file": "Transfer.tsx",
+    "tag": "select",
+    "key": "tfSplit",
+    "disabled": ""
+  },
+  "Transfer.020": {
+    "file": "Transfer.tsx",
+    "tag": "select",
+    "key": "tfOnRowError",
+    "disabled": ""
+  },
+  "Transfer.021": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfSuggest",
+    "disabled": "{busy || !sources.length}"
+  },
+  "Transfer.022": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfAddColumn",
+    "disabled": ""
+  },
+  "Transfer.023": {
+    "file": "Transfer.tsx",
+    "tag": "GuidedInput",
+    "key": "tfTargetColumn",
+    "disabled": ""
+  },
+  "Transfer.024": {
+    "file": "Transfer.tsx",
+    "tag": "select",
+    "key": "tfSourceKind",
+    "disabled": ""
+  },
+  "Transfer.025": {
+    "file": "Transfer.tsx",
+    "tag": "select",
+    "key": "tfFromColumn",
+    "disabled": ""
+  },
+  "Transfer.026": {
+    "file": "Transfer.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Transfer.027": {
+    "file": "Transfer.tsx",
+    "tag": "select",
+    "key": "tfType",
+    "disabled": ""
+  },
+  "Transfer.028": {
+    "file": "Transfer.tsx",
+    "tag": "GuidedInput",
+    "key": "f_decimals",
+    "disabled": ""
+  },
+  "Transfer.029": {
+    "file": "Transfer.tsx",
+    "tag": "GuidedInput",
+    "key": "f_format",
+    "disabled": ""
+  },
+  "Transfer.030": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "ruleRemove",
+    "disabled": ""
+  },
+  "Transfer.031": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfRunPlan",
+    "disabled": "{busy}"
+  },
+  "Transfer.032": {
+    "file": "Transfer.tsx",
+    "tag": "summary",
+    "key": "tfWarnings",
+    "disabled": ""
+  },
+  "Transfer.033": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "disabled": ""
+  },
+  "Transfer.034": {
+    "file": "Transfer.tsx",
+    "tag": "GuidedInput",
+    "key": "tfConfirmWord",
+    "disabled": ""
+  },
+  "Transfer.035": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfRun",
+    "disabled": "{busy || plan.dryRun === false}"
+  },
+  "Transfer.036": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfLog",
+    "disabled": ""
+  },
+  "Transfer.037": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfRollback",
+    "disabled": "{busy}"
+  },
+  "Transfer.038": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "previous",
+    "disabled": "{step === 0}"
+  },
+  "Transfer.039": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "next",
+    "disabled": "{step >= 6}"
+  },
+  "Transfer.040": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "close",
+    "disabled": ""
+  },
+  "Transfer.041": {
+    "file": "Transfer.tsx",
+    "tag": "select",
+    "key": "tfSheet",
+    "disabled": ""
+  },
+  "Transfer.042": {
+    "file": "Transfer.tsx",
+    "tag": "select",
+    "key": "tfEncoding",
+    "disabled": ""
+  },
+  "Transfer.043": {
+    "file": "Transfer.tsx",
+    "tag": "select",
+    "key": "fileDelimiter",
+    "disabled": ""
+  },
+  "Transfer.044": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfReread",
+    "disabled": "{busy}"
+  },
+  "Transfer.045": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfRemoveFile",
+    "disabled": ""
+  },
+  "Transfer.046": {
+    "file": "Transfer.tsx",
+    "tag": "summary",
+    "key": "previewWarnings",
+    "disabled": ""
+  },
+  "Transfer.047": {
+    "file": "Transfer.tsx",
+    "tag": "summary",
+    "key": "tfSaveReport",
+    "disabled": ""
+  },
+  "Transfer.048": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "disabled": "{busy}"
+  },
+  "Transfer.049": {
+    "file": "Transfer.tsx",
+    "tag": "button",
+    "key": "tfRollback",
+    "disabled": "{busy}"
+  },
+  "ui.001": {
+    "file": "ui.tsx",
+    "tag": "button",
+    "disabled": "{closeDisabled}"
+  },
+  "ui.002": {
+    "file": "ui.tsx",
+    "tag": "button",
+    "key": "stMore",
+    "disabled": "{atMax}"
+  },
+  "Workbook.001": {
+    "file": "Workbook.tsx",
+    "tag": "select",
+    "key": "sheet",
+    "disabled": ""
+  },
+  "Workbook.002": {
+    "file": "Workbook.tsx",
+    "tag": "GuidedInput",
+    "key": "wbSheetName",
+    "disabled": ""
+  },
+  "Workbook.003": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "wbRename",
+    "disabled": "{busy || !sheetName.trim()}"
+  },
+  "Workbook.004": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "wbDuplicate",
+    "disabled": "{busy || !sheetName.trim()}"
+  },
+  "Workbook.005": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "wbUp",
+    "disabled": "{busy || sheetIndex <= 0}"
+  },
+  "Workbook.006": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "wbDown",
+    "disabled": "{busy || sheetIndex >= preview.sheets.length - 1}"
+  },
+  "Workbook.007": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "wbExport",
+    "disabled": "{busy}"
+  },
+  "Workbook.008": {
+    "file": "Workbook.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "Workbook.009": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "previous",
+    "disabled": "{!offset}"
+  },
+  "Workbook.010": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "next",
+    "disabled": "{offset + 20 >= grid.count}"
+  },
+  "Workbook.011": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "addRow",
+    "disabled": "{busy}"
+  },
+  "Workbook.012": {
+    "file": "Workbook.tsx",
+    "tag": "GuidedInput",
+    "key": "addColumn",
+    "disabled": ""
+  },
+  "Workbook.013": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "addColumn",
+    "disabled": "{!column || busy}"
+  },
+  "Workbook.014": {
+    "file": "Workbook.tsx",
+    "tag": "GuidedInput",
+    "key": "wbStartRow",
+    "disabled": ""
+  },
+  "Workbook.015": {
+    "file": "Workbook.tsx",
+    "tag": "select",
+    "key": "wbStartColumn",
+    "disabled": ""
+  },
+  "Workbook.016": {
+    "file": "Workbook.tsx",
+    "tag": "GuidedTextarea",
+    "key": "wbPaste",
+    "disabled": ""
+  },
+  "Workbook.017": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "wbApply",
+    "disabled": "{busy || !rangeText || !Number.isInteger(rangeRow) || rangeRow < 1}"
+  },
+  "Workbook.018": {
+    "file": "Workbook.tsx",
+    "tag": "GuidedInput",
+    "key": "search",
+    "disabled": ""
+  },
+  "Workbook.019": {
+    "file": "Workbook.tsx",
+    "tag": "GuidedInput",
+    "key": "deduplicate",
+    "disabled": ""
+  },
+  "Workbook.020": {
+    "file": "Workbook.tsx",
+    "tag": "select",
+    "key": "price",
+    "disabled": ""
+  },
+  "Workbook.021": {
+    "file": "Workbook.tsx",
+    "tag": "GuidedInput",
+    "key": "pricePercent",
+    "disabled": ""
+  },
+  "Workbook.022": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "export",
+    "disabled": "{busy}"
+  },
+  "Workbook.023": {
+    "file": "Workbook.tsx",
+    "tag": "select",
+    "key": "compareKey",
+    "disabled": "{busy}"
+  },
+  "Workbook.024": {
+    "file": "Workbook.tsx",
+    "tag": "select",
+    "key": "compareExtraKeys",
+    "disabled": "{busy}"
+  },
+  "Workbook.025": {
+    "file": "Workbook.tsx",
+    "tag": "select",
+    "key": "compareSecondSheet",
+    "disabled": "{busy}"
+  },
+  "Workbook.026": {
+    "file": "Workbook.tsx",
+    "tag": "summary",
+    "key": "compareMapColumns",
+    "disabled": ""
+  },
+  "Workbook.027": {
+    "file": "Workbook.tsx",
+    "tag": "select",
+    "key": "compareLeftColumn",
+    "disabled": "{busy}"
+  },
+  "Workbook.028": {
+    "file": "Workbook.tsx",
+    "tag": "select",
+    "key": "compareRightColumn",
+    "disabled": "{busy}"
+  },
+  "Workbook.029": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "compareMapAdd",
+    "disabled": "{busy || !mappingColumn || !mappingTarget}"
+  },
+  "Workbook.030": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "compareMapRemove",
+    "disabled": "{busy}"
+  },
+  "Workbook.031": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "compareTables",
+    "disabled": "{!key || busy}"
+  },
+  "Workbook.032": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "mergeTables",
+    "disabled": "{!key || busy}"
+  },
+  "Workbook.033": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "compareOtherFile",
+    "disabled": "{busy}"
+  },
+  "Workbook.034": {
+    "file": "Workbook.tsx",
+    "tag": "GuidedInput",
+    "key": "search",
+    "disabled": ""
+  },
+  "Workbook.035": {
+    "file": "Workbook.tsx",
+    "tag": "button",
+    "key": "export",
+    "disabled": "{busy || comparison.rows.length > 50000}"
+  },
+  "WorkflowEditor.001": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "cxSyncProfile",
+    "disabled": ""
+  },
+  "WorkflowEditor.002": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfTradeRecipe",
+    "disabled": ""
+  },
+  "WorkflowEditor.003": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "button",
+    "key": "wfTradeRefresh",
+    "disabled": "{!items.some(i=>i.name===step.recipeName)}"
+  },
+  "WorkflowEditor.004": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "disabled": ""
+  },
+  "WorkflowEditor.005": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "button",
+    "key": "wfPickFolder",
+    "disabled": "{busy}"
+  },
+  "WorkflowEditor.006": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfName",
+    "disabled": ""
+  },
+  "WorkflowEditor.007": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfEnabled",
+    "disabled": ""
+  },
+  "WorkflowEditor.008": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfTriggerType",
+    "disabled": ""
+  },
+  "WorkflowEditor.009": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfMinutes",
+    "disabled": ""
+  },
+  "WorkflowEditor.010": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfTime",
+    "disabled": ""
+  },
+  "WorkflowEditor.011": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "disabled": ""
+  },
+  "WorkflowEditor.012": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfPattern",
+    "disabled": ""
+  },
+  "WorkflowEditor.013": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfStepAdd",
+    "disabled": ""
+  },
+  "WorkflowEditor.014": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "button",
+    "key": "wfSave",
+    "disabled": "{busy}"
+  },
+  "WorkflowEditor.015": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "button",
+    "key": "wfCancel",
+    "disabled": ""
+  },
+  "WorkflowEditor.016": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "button",
+    "key": "wfStepUp",
+    "disabled": "{index === 0}"
+  },
+  "WorkflowEditor.017": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "button",
+    "key": "wfStepDown",
+    "disabled": "{last}"
+  },
+  "WorkflowEditor.018": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "button",
+    "key": "wfStepRemove",
+    "disabled": ""
+  },
+  "WorkflowEditor.019": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfTradeSheet",
+    "disabled": ""
+  },
+  "WorkflowEditor.020": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfTradeHeader",
+    "disabled": ""
+  },
+  "WorkflowEditor.021": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfTradeGrouped",
+    "disabled": ""
+  },
+  "WorkflowEditor.022": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfFileName",
+    "disabled": ""
+  },
+  "WorkflowEditor.023": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedTextarea",
+    "key": "wfTradeExampleTable",
+    "disabled": ""
+  },
+  "WorkflowEditor.024": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfWhat",
+    "disabled": ""
+  },
+  "WorkflowEditor.025": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfReport",
+    "disabled": ""
+  },
+  "WorkflowEditor.026": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfPriceKind",
+    "disabled": ""
+  },
+  "WorkflowEditor.027": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfFormat",
+    "disabled": ""
+  },
+  "WorkflowEditor.028": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfDays",
+    "disabled": ""
+  },
+  "WorkflowEditor.029": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfFileName",
+    "disabled": ""
+  },
+  "WorkflowEditor.030": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfStore",
+    "disabled": ""
+  },
+  "WorkflowEditor.031": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfWindow",
+    "disabled": ""
+  },
+  "WorkflowEditor.032": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfCover",
+    "disabled": ""
+  },
+  "WorkflowEditor.033": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfChoice",
+    "disabled": ""
+  },
+  "WorkflowEditor.034": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfSupplier",
+    "disabled": ""
+  },
+  "WorkflowEditor.035": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfMetric",
+    "disabled": ""
+  },
+  "WorkflowEditor.036": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfCompare",
+    "disabled": ""
+  },
+  "WorkflowEditor.037": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfValue",
+    "disabled": ""
+  },
+  "WorkflowEditor.038": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedTextarea",
+    "key": "wfMessage",
+    "disabled": ""
+  },
+  "WorkflowEditor.039": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfLevel",
+    "disabled": ""
+  },
+  "WorkflowEditor.040": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfChannel",
+    "disabled": ""
+  },
+  "WorkflowEditor.041": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "select",
+    "key": "wfLevel",
+    "disabled": ""
+  },
+  "WorkflowEditor.042": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedTextarea",
+    "key": "wfMessage",
+    "disabled": ""
+  },
+  "WorkflowEditor.043": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfRetries",
+    "disabled": ""
+  },
+  "WorkflowEditor.044": {
+    "file": "WorkflowEditor.tsx",
+    "tag": "GuidedInput",
+    "key": "wfRetryDelay",
+    "disabled": ""
+  },
+  "UpdatesPanel.001": {
+    "file": "UpdatesPanel.tsx",
+    "tag": "button",
+    "disabled": "{busy}",
+    "topic": "backup",
+    "text": "Получает последний стабильный релиз из репозитория StoreFlow на GitHub и сравнивает версии. Показывает изменения; сама проверка ничего не устанавливает."
+  },
+  "UpdatesPanel.002": {
+    "file": "UpdatesPanel.tsx",
+    "tag": "button",
+    "disabled": "{busy}",
+    "topic": "backup",
+    "text": "Сохраняет отдельный JSON с версией, состоянием схемы, числом записей и состоянием подключений. Ключи, пути, содержимое таблиц и журнал ошибок в отчёт не входят. Перед отправкой вы можете прочитать файл."
+  },
+  "UpdatesPanel.003": {
+    "file": "UpdatesPanel.tsx",
+    "tag": "button",
+    "disabled": "{busy || !asset.sha256}",
+    "topic": "backup",
+    "text": "Загружает выбранный установщик только с разрешённых адресов GitHub. Сверяет размер и SHA-256 с метаданными релиза, проверяет подпись Windows. Установка выполняется отдельной командой."
+  },
+  "UpdatesPanel.004": {
+    "file": "UpdatesPanel.tsx",
+    "tag": "button",
+    "disabled": "{busy || !owner || download.signature === \"invalid\"}",
+    "topic": "backup",
+    "text": "После вашего подтверждения повторно проверяет установщик, создаёт проверенную резервную копию и запускает установку. Перед этим сохраните рабочие сеансы. При отсутствии подписи издатель не подтверждён."
+  },
+  "ConnectorCenter.001": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "select",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Выбирает сервис и показывает его собственные настройки, операции и журнал. Статус определяется последней реальной проверкой; сохранение токена само по себе не подтверждает соединение."
+  },
+  "ConnectorCenter.002": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "input",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Разрешает использование выбранного подключения. Сохраните настройку и отдельно проверьте соединение. Выключенный коннектор не выполняет рабочие запросы."
+  },
+  "ConnectorCenter.003": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "input",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Задаёт реквизит выбранного сервиса: адрес, репозиторий, сущность или идентификатор ресурса. Токены вводятся в отдельном защищённом поле. Изменения начинают действовать после сохранения."
+  },
+  "ConnectorCenter.004": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "select",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Выбирает формат заголовка авторизации по правилам сервиса. Bearer подходит OAuth-токенам, raw используется для API-ключей Linear, Basic принимает Base64 логина и пароля 1С через защищённое соединение."
+  },
+  "ConnectorCenter.005": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "input",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Ограничивает частоту уведомлений Slack в секундах. При слишком частой отправке сообщение не отправляется; отдельное подтверждение всё равно требуется."
+  },
+  "ConnectorCenter.006": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "input",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Разрешает этот тип уведомлений для Slack. Отключённый тип отклоняется до сетевого запроса. Сохранение списка не отправляет сообщение."
+  },
+  "ConnectorCenter.007": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "button",
+    "disabled": "{locked || !dirty}",
+    "topic": "integration",
+    "text": "Сохраняет параметры выбранного сервиса локально и сбрасывает прежний результат проверки. До новой проверки интерфейс не показывает соединение подтверждённым."
+  },
+  "ConnectorCenter.008": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "button",
+    "disabled": "{locked || (!info.enabled && !info.secret)}",
+    "topic": "integration",
+    "text": "Выключает выбранное подключение и удаляет сохранённый на этом компьютере секрет. Данные во внешнем сервисе сохраняются. Для повторного подключения потребуется снова ввести секрет."
+  },
+  "ConnectorCenter.009": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "input",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Вводит токен или иной секрет выбранного сервиса. При сохранении Windows шифрует его; интерфейс больше не получает открытое значение. Не вставляйте ключи в описание задач или уведомления."
+  },
+  "ConnectorCenter.010": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "button",
+    "disabled": "{locked || !encryption || !token.trim()}",
+    "topic": "integration",
+    "text": "Шифрует введённый секрет средствами Windows и сохраняет его в профиле. После сохранения поле очищается, а соединение необходимо проверить заново. Без шифрования сохранение запрещено."
+  },
+  "ConnectorCenter.011": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "select",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Выбирает разрешённую операцию конкретного адаптера. Чтение получает ограниченный список; отправка сообщений, создание задач и управление контейнером требуют отдельного подтверждения."
+  },
+  "ConnectorCenter.012": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "select",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Указывает тип текущего уведомления Slack. Отправка разрешена только если этот тип включён в сохранённых настройках сервиса."
+  },
+  "ConnectorCenter.013": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "textarea",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Текст текущего сообщения Slack. Проверьте канал и удалите секреты или персональные данные перед подтверждением отправки."
+  },
+  "ConnectorCenter.014": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "input",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Заголовок новой задачи Linear. Задача появится во внешней рабочей области только после отдельного подтверждения создания."
+  },
+  "ConnectorCenter.015": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "textarea",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Описание задачи Linear. Включайте лишь необходимые обезличенные сведения; ключи, пароли и содержимое клиентских файлов здесь не нужны."
+  },
+  "ConnectorCenter.016": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "textarea",
+    "disabled": "",
+    "topic": "integration",
+    "text": "JSON-снимок для вашего Neon backend. Отправляйте только разрешённые данные без секретов. Идентификатор снимка защищает от повторной записи; это отдельное хранилище, не замена локальной SQLite."
+  },
+  "ConnectorCenter.017": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "button",
+    "disabled": "{locked || dirty || (operation !== \"test\" && !enabled)}",
+    "topic": "integration",
+    "text": "Выполняет выбранную операцию с сохранёнными настройками. Перед внешней записью запрашивает подтверждение. Полученный результат и время отражаются в журнале; неуспешный запрос не считается соединением."
+  },
+  "ConnectorCenter.018": {
+    "file": "ConnectorCenter.tsx",
+    "tag": "summary",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Раскрывает ограниченный журнал операций этого подключения: время, название и безопасный результат. Секреты и тела сетевых ошибок в журнал не попадают."
+  },
+  "ModelPolicy.001": {
+    "file": "ModelPolicy.tsx",
+    "tag": "button",
+    "disabled": "{busy || loading || dirty || !config.baseUrl}",
+    "topic": "integration",
+    "text": "Запрашивает у настроенного провайдера доступные модели и опубликованные тарифы. Сначала сохраните адрес и ключ. Тарифы нужны для консервативного контроля локального дневного бюджета."
+  },
+  "ModelPolicy.002": {
+    "file": "ModelPolicy.tsx",
+    "tag": "select",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Выбирает основную модель из полученного каталога. Сохраните настройки перед следующим запросом. Название модели не гарантирует доступность на вашем тарифе провайдера."
+  },
+  "ModelPolicy.003": {
+    "file": "ModelPolicy.tsx",
+    "tag": "input",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Задаёт резервную модель для одной дополнительной попытки при временном сетевом или серверном отказе. Нужны права доступа и известный тариф при включённом лимите расходов."
+  },
+  "ModelPolicy.004": {
+    "file": "ModelPolicy.tsx",
+    "tag": "input",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Ограничивает длину ответа модели числом токенов от 128 до 32768. Меньший предел снижает расход, но длинный структурированный ответ может не поместиться."
+  },
+  "ModelPolicy.005": {
+    "file": "ModelPolicy.tsx",
+    "tag": "input",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Устанавливает дневной локальный бюджет в долларах. Ноль запрещает запросы; пустое поле отключает локальный лимит. Неизвестная стоимость сохраняет резерв и не считается нулевой. Кабинет провайдера остаётся источником расчётов."
+  },
+  "ModelPolicy.006": {
+    "file": "ModelPolicy.tsx",
+    "tag": "input",
+    "disabled": "",
+    "topic": "integration",
+    "text": "Разрешает или запрещает передавать модели содержимое явно прикреплённых файлов. При запрете запрос с вложением отклоняется до сети; обычные локальные операции с таблицами доступны."
+  },
+  "BackupCenter.001": {
+    "file": "BackupCenter.tsx",
+    "tag": "GuidedInput",
+    "disabled": "{locked}",
+    "topic": "backup",
+    "text": "Выбирает параметр резервной копии для текущего действия. Перед сохранением проверьте состав, режим базы и последствия восстановления."
+  },
+  "BackupCenter.002": {
+    "file": "BackupCenter.tsx",
+    "tag": "button",
+    "disabled": "{locked}",
+    "topic": "backup",
+    "text": "Создаёт локальный архив, проверяет контрольные суммы и целостность SQLite. При выборе файлов откроется системный диалог; облако не используется."
+  },
+  "BackupCenter.003": {
+    "file": "BackupCenter.tsx",
+    "tag": "button",
+    "disabled": "{locked}",
+    "topic": "backup",
+    "text": "Перечитывает список локальных копий и текущую политику хранения."
+  },
+  "BackupCenter.004": {
+    "file": "BackupCenter.tsx",
+    "tag": "button",
+    "disabled": "{locked}",
+    "topic": "backup",
+    "text": "Читает копию без изменения рабочих данных и проверяет формат, контрольные суммы, структуру базы, документы и остатки."
+  },
+  "BackupCenter.005": {
+    "file": "BackupCenter.tsx",
+    "tag": "button",
+    "disabled": "{locked}",
+    "topic": "backup",
+    "text": "Проверяет архив и показывает состав и количество записей. До отдельного подтверждения текущие данные не меняются."
+  },
+  "BackupCenter.006": {
+    "file": "BackupCenter.tsx",
+    "tag": "GuidedInput",
+    "disabled": "",
+    "topic": "backup",
+    "text": "Выбирает параметр резервной копии для текущего действия. Перед сохранением проверьте состав, режим базы и последствия восстановления."
+  },
+  "BackupCenter.007": {
+    "file": "BackupCenter.tsx",
+    "tag": "GuidedInput",
+    "disabled": "",
+    "topic": "backup",
+    "text": "Выбирает параметр резервной копии для текущего действия. Перед сохранением проверьте состав, режим базы и последствия восстановления."
+  },
+  "BackupCenter.008": {
+    "file": "BackupCenter.tsx",
+    "tag": "GuidedInput",
+    "disabled": "",
+    "topic": "backup",
+    "text": "Выбирает параметр резервной копии для текущего действия. Перед сохранением проверьте состав, режим базы и последствия восстановления."
+  },
+  "BackupCenter.009": {
+    "file": "BackupCenter.tsx",
+    "tag": "GuidedInput",
+    "disabled": "",
+    "topic": "backup",
+    "text": "Выбирает параметр резервной копии для текущего действия. Перед сохранением проверьте состав, режим базы и последствия восстановления."
+  },
+  "BackupCenter.010": {
+    "file": "BackupCenter.tsx",
+    "tag": "GuidedInput",
+    "disabled": "",
+    "topic": "backup",
+    "text": "Выбирает параметр резервной копии для текущего действия. Перед сохранением проверьте состав, режим базы и последствия восстановления."
+  },
+  "BackupCenter.011": {
+    "file": "BackupCenter.tsx",
+    "tag": "button",
+    "disabled": "{locked}",
+    "topic": "backup",
+    "text": "Сохраняет интервал и пределы хранения. Удаление старых автоматических архивов начнётся после успешного создания и проверки следующей копии."
+  },
+  "BackupCenter.012": {
+    "file": "BackupCenter.tsx",
+    "tag": "GuidedInput",
+    "disabled": "",
+    "topic": "backup",
+    "text": "Выбирает параметр резервной копии для текущего действия. Перед сохранением проверьте состав, режим базы и последствия восстановления."
+  },
+  "BackupCenter.013": {
+    "file": "BackupCenter.tsx",
+    "tag": "summary",
+    "disabled": "",
+    "topic": "backup",
+    "text": "Выбирает параметр резервной копии для текущего действия. Перед сохранением проверьте состав, режим базы и последствия восстановления."
+  },
+  "BackupCenter.014": {
+    "file": "BackupCenter.tsx",
+    "tag": "button",
+    "disabled": "{locked}",
+    "topic": "backup",
+    "text": "Закрывает предпросмотр без изменения рабочих данных."
+  },
+  "BackupCenter.015": {
+    "file": "BackupCenter.tsx",
+    "tag": "button",
+    "disabled": "{locked || !components.length || preview.kind !== (data.demo ? \"demo\" : \"real\")}",
+    "topic": "backup",
+    "text": "После отдельного подтверждения перепроверяет копию, сохраняет точку возврата и восстанавливает выбранные компоненты. Исходные таблицы не перезаписываются."
+  },
+  "License.005": {
+    "file": "License.tsx",
+    "tag": "button",
+    "disabled": "{busy}",
+    "topic": "license",
+    "text": "Проверяет подпись и срок офлайн-кода без сервера. Для серверного сертификата дополнительно запрашивает проверку при доступном интернете."
+  },
+  "License.006": {
+    "file": "License.tsx",
+    "tag": "button",
+    "disabled": "{busy}",
+    "topic": "license",
+    "text": "Деактивирует текущую установку. Офлайн-копии на других устройствах не получают удалённого отзыва; серверный ключ освобождает место на сервере."
+  },
+  "BackupCenter.016": {
+    "file": "BackupCenter.tsx",
+    "tag": "summary",
+    "disabled": "",
+    "topic": "backup",
+    "text": "Раскрывает интервал автоматических копий и ограничения их хранения. Изменения начнут действовать только после сохранения политики; ручные и миграционные копии ротация не удаляет."
+  },
+  "License.007": {
+    "file": "License.tsx",
+    "tag": "input",
+    "disabled": "",
+    "topic": "license",
+    "text": "Показывает случайный идентификатор этой установки. Выделите его и скопируйте издателю для привязки подписанной офлайн-лицензии.",
+    "owner": "License",
+    "label": "Показывает случайный идентификатор этой установки. Выделите его и скоп",
+    "handler": ""
+  },
+  "License.008": {
+    "file": "License.tsx",
+    "tag": "button",
+    "disabled": "",
+    "topic": "license",
+    "text": "Открывает ввод кода активации. Подписанный код SF1 проверяется локально без сервера; выданный издателем ключ нужно вставить целиком.",
+    "owner": "License",
+    "label": "Открывает ввод кода активации. Подписанный код SF1 проверяется локальн",
+    "handler": ""
+  },
+  "License.009": {
+    "file": "License.tsx",
+    "tag": "button",
+    "disabled": "",
+    "topic": "license",
+    "text": "Закрывает приветствие о 72 часах доступа. Отсчёт срока продолжается; после окончания сохраняются просмотр, резервные копии и выгрузка данных.",
+    "owner": "License",
+    "label": "Закрывает приветствие о 72 часах доступа. Отсчёт срока продолжается; п",
+    "handler": ""
+  },
+  "QueryStatus.001": {
+    "file": "QueryStatus.tsx",
+    "tag": "button",
+    "disabled": "busy",
+    "topic": "report",
+    "text": "Повторно читает данные текущей аналитики с выбранными параметрами после ошибки. Не проводит документы, не повторяет записи в учёте и не меняет исходные файлы.",
+    "owner": "QueryStatus",
+    "label": "anRetry",
+    "handler": "query.retry"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "ledgerDocuments": 0,
+  "result": [
+    {
+      "scope": "network",
+      "output": "D:\\Проекты\\AI_BOT\\storeflow-next-20261022\\native-fixtures\\network-report.xlsx",
+      "rows": 1,
+      "sourceUnchanged": true,
+      "products": [
+        {
+          "sku": "001",
+          "name": "",
+          "stock": 8,
+          "sales": 10,
+          "abc": "A",
+          "days": 1,
+          "demand": 10,
+          "purchase": 0,
+          "uncovered": 4,
+          "reserve": 7,
+          "available": 1,
+          "incoming": 5,
+          "projectedAvailable": 6,
+          "explanation": "Продажи 10 / 10 × 10; спрос 10; остаток 8 − резерв 7 = доступно 1; поступления 5, ожидается доступно 6; цель 10; потребность 4; упаковка 5; закупка 0; максимум остатка 12; непокрытый дефицит 4; закупка ограничена максимумом с учётом поступлений и целой упаковки."
+        }
+      ]
+    },
+    {
+      "scope": "store",
+      "output": "D:\\Проекты\\AI_BOT\\storeflow-next-20261022\\native-fixtures\\store-report.xlsx",
+      "rows": 2,
+      "sourceUnchanged": true,
+      "products": [
+        {
+          "sku": "001",
+          "name": "",
+          "store": "B",
+          "stock": 0,
+          "sales": 10,
+          "abc": "A",
+          "days": 0,
+          "demand": 10,
+          "purchase": 10,
+          "uncovered": 0,
+          "reserve": 0,
+          "available": 0,
+          "incoming": 0,
+          "projectedAvailable": 0,
+          "explanation": "Продажи 10 / 10 × 10; спрос 10; остаток 0 − резерв 0 = доступно 0; поступления 0, ожидается доступно 0; цель 10; потребность 10; упаковка 1; закупка 10; максимум остатка 100; непокрытый дефицит 0."
+        },
+        {
+          "sku": "001",
+          "name": "",
+          "store": "A",
+          "stock": 20,
+          "sales": 0,
+          "abc": "C",
+          "days": null,
+          "demand": 0,
+          "purchase": 0,
+          "uncovered": 0,
+          "reserve": 0,
+          "available": 20,
+          "incoming": 0,
+          "projectedAvailable": 20,
+          "explanation": "Продажи 0 / 10 × 10; спрос 0; остаток 20 − резерв 0 = доступно 20; поступления 0, ожидается доступно 20; цель 0; потребность 0; упаковка 1; закупка 0; максимум остатка 100; непокрытый дефицит 0."
+        }
+      ]
+    }
+  ]
+}

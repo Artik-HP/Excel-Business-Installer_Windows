@@ -1,0 +1,14 @@
+{
+  "directory": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\graceful-045c03bf-4c23-423f-afe7-543ca4f62dcd",
+  "exe": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+  "pid": 14412,
+  "realAppQuit": true,
+  "statusBeforeQuit": "running",
+  "filesBeforeQuit": [],
+  "elapsedMs": 843,
+  "statusAfterRestart": "failed",
+  "reportCount": 0,
+  "tempCount": 0,
+  "sourceUnchanged": true,
+  "rows": 48000
+}

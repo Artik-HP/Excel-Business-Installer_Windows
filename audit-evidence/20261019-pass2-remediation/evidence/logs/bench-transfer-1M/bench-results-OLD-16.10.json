@@ -1,0 +1,143 @@
+{
+  "node": "v24.21.0",
+  "platform": "win32",
+  "cpus": 20,
+  "results": [
+    {
+      "label": "csv→csv copy+map+convert+compute",
+      "rows": 10000,
+      "seconds": 0.13,
+      "rowsPerSec": 77519,
+      "peakRssMB": 163,
+      "inserted": 10000,
+      "errors": 0
+    },
+    {
+      "label": "csv→csv with nested filter (dry run)",
+      "rows": 10000,
+      "seconds": 0.08,
+      "rowsPerSec": 123457,
+      "peakRssMB": 167,
+      "selected": 3900
+    },
+    {
+      "label": "csv→xlsx (streaming writer)",
+      "rows": 10000,
+      "seconds": 0.28,
+      "rowsPerSec": 35971,
+      "peakRssMB": 281,
+      "inserted": 10000
+    },
+    {
+      "label": "update by key (target in memory)",
+      "rows": 10000,
+      "seconds": 0.07,
+      "rowsPerSec": 142857,
+      "peakRssMB": 308,
+      "updated": 0,
+      "unchanged": 10000
+    },
+    {
+      "label": "csv→csv copy+map+convert+compute",
+      "rows": 100000,
+      "seconds": 1.03,
+      "rowsPerSec": 97276,
+      "peakRssMB": 395,
+      "inserted": 100000,
+      "errors": 0
+    },
+    {
+      "label": "csv→csv with nested filter (dry run)",
+      "rows": 100000,
+      "seconds": 0.64,
+      "rowsPerSec": 156250,
+      "peakRssMB": 476,
+      "selected": 39000
+    },
+    {
+      "label": "csv→xlsx (streaming writer)",
+      "rows": 100000,
+      "seconds": 2.34,
+      "rowsPerSec": 42662,
+      "peakRssMB": 492,
+      "inserted": 100000
+    },
+    {
+      "label": "update by key (target in memory)",
+      "rows": 100000,
+      "seconds": 0.74,
+      "rowsPerSec": 135318,
+      "peakRssMB": 598,
+      "updated": 0,
+      "unchanged": 100000
+    },
+    {
+      "label": "csv→csv copy+map+convert+compute",
+      "rows": 500000,
+      "seconds": 3.89,
+      "rowsPerSec": 128601,
+      "peakRssMB": 1066,
+      "inserted": 500000,
+      "errors": 0
+    },
+    {
+      "label": "csv→csv with nested filter (dry run)",
+      "rows": 500000,
+      "seconds": 2.91,
+      "rowsPerSec": 171999,
+      "peakRssMB": 1020,
+      "selected": 195000
+    },
+    {
+      "label": "csv→xlsx (streaming writer)",
+      "rows": 500000,
+      "seconds": 10.35,
+      "rowsPerSec": 48328,
+      "peakRssMB": 1167,
+      "inserted": 500000
+    },
+    {
+      "label": "update by key (target in memory)",
+      "rows": 500000,
+      "seconds": 3.64,
+      "rowsPerSec": 137250,
+      "peakRssMB": 1838,
+      "updated": 0,
+      "unchanged": 500000
+    },
+    {
+      "label": "csv→csv copy+map+convert+compute",
+      "rows": 1000000,
+      "seconds": 9.28,
+      "rowsPerSec": 107793,
+      "peakRssMB": 2156,
+      "inserted": 1000000,
+      "errors": 0
+    },
+    {
+      "label": "csv→csv with nested filter (dry run)",
+      "rows": 1000000,
+      "seconds": 5.88,
+      "rowsPerSec": 170126,
+      "peakRssMB": 2038,
+      "selected": 390000
+    },
+    {
+      "label": "csv→xlsx (streaming writer)",
+      "rows": 1000000,
+      "seconds": 21.02,
+      "rowsPerSec": 47585,
+      "peakRssMB": 2389,
+      "inserted": 1000000
+    },
+    {
+      "label": "keyed target above limit (expected rejection)",
+      "rows": 1000000,
+      "seconds": 1.53,
+      "rowsPerSec": 654450,
+      "peakRssMB": 2056,
+      "status": "EXPECTED_REJECTION",
+      "limit": 500000
+    }
+  ]
+}

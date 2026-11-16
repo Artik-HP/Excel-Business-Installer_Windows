@@ -1,0 +1,19 @@
+{
+  "results": [
+    {
+      "kind": "quarantine-refusal",
+      "exit": 1,
+      "failed": 2,
+      "expectedFailures": 2,
+      "killed": true
+    },
+    {
+      "kind": "quarantine-collision",
+      "exit": 1,
+      "failed": 1,
+      "expectedFailures": 1,
+      "killed": true
+    }
+  ],
+  "sourceUnchanged": true
+}

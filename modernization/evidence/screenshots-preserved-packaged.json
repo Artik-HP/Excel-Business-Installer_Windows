@@ -1,0 +1,44 @@
+[
+  {
+    "source": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\screenshots\\acceptance.png",
+    "backup": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-e75b86a43c9e45c885d23c713ab35232\\262da35f5fb64b02b65c43e45e199c39.png",
+    "before": "CF70BEE5CEF335F551DF582C051AAAD28C0D0139A58096612E220E822F151A09",
+    "after": "CF70BEE5CEF335F551DF582C051AAAD28C0D0139A58096612E220E822F151A09"
+  },
+  {
+    "source": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\screenshots\\demo-dark.png",
+    "backup": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-e75b86a43c9e45c885d23c713ab35232\\ea589d1cb46c47eeb713c9d002bbfcbc.png",
+    "before": "483DB65DE7D42E1024B6E53C930E770D36398B8D4B83336D96C7434B3638FB4A",
+    "after": "483DB65DE7D42E1024B6E53C930E770D36398B8D4B83336D96C7434B3638FB4A"
+  },
+  {
+    "source": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\screenshots\\installer-shortcuts-page.png",
+    "backup": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-e75b86a43c9e45c885d23c713ab35232\\7510799e41fc4c3f9b8dafdecb3aef7a.png",
+    "before": "E323B2DCD4640EBBE3781DDECCFADA366904897927FA513804636DF91DF7A6DE",
+    "after": "E323B2DCD4640EBBE3781DDECCFADA366904897927FA513804636DF91DF7A6DE"
+  },
+  {
+    "source": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\screenshots\\packaged-installed.png",
+    "backup": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-e75b86a43c9e45c885d23c713ab35232\\9b977bc500a7478d8043025087e30ca8.png",
+    "before": "CF29FC68C74133C7AD0FEB2178F374A1AFA59E4C3B862030392B69F5DCE408D5",
+    "after": "CF29FC68C74133C7AD0FEB2178F374A1AFA59E4C3B862030392B69F5DCE408D5"
+  },
+  {
+    "source": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\screenshots\\packaged-portable.png",
+    "backup": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-e75b86a43c9e45c885d23c713ab35232\\1660346ad9784e9898776c716cecd5b2.png",
+    "before": "266DE585470EF1F74073355127AF69CFB31E0BD03935FE0253D3AEBBB97388E9",
+    "after": "266DE585470EF1F74073355127AF69CFB31E0BD03935FE0253D3AEBBB97388E9"
+  },
+  {
+    "source": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\docs\\screenshots\\scaling.png",
+    "backup": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-e75b86a43c9e45c885d23c713ab35232\\b2d0a76d393d4c6c80b692667863b200.png",
+    "before": "0C650EB025A9A1BBAC300091E24D28268EBD6929428A4ACFDA381F5A87398BC2",
+    "after": "0C650EB025A9A1BBAC300091E24D28268EBD6929428A4ACFDA381F5A87398BC2"
+  },
+  {
+    "source": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-remediation\\evidence\\screenshots\\workbook.png",
+    "backup": "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-ui-preserve-e75b86a43c9e45c885d23c713ab35232\\f53e324abf2a49e5b9877b268809382c.png",
+    "before": "7C4972265E224BE3F9F1AEB9647760B15B153CA54244E1B0F0DDC9CF7CCF9E84",
+    "after": "7C4972265E224BE3F9F1AEB9647760B15B153CA54244E1B0F0DDC9CF7CCF9E84"
+  }
+]

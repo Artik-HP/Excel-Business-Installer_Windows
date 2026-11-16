@@ -1,0 +1,66 @@
+{
+  "createdAt": "2026-11-02T18:19:29.059Z",
+  "commit": "0158ed7ea0bf8fbdf6e97d4ecee4bb354b7fc461",
+  "files": [
+    {
+      "file": "CI_JOB_LOG_BOUNDED.json",
+      "bytes": 166694,
+      "sha256": "606375ed0a000d69ec14419b3ff1e16352dd5e01301b2c5eb71ba11415b3840b"
+    },
+    {
+      "file": "CI_PUSH_0.json",
+      "bytes": 11994,
+      "sha256": "665716b3eb7866f51e3a2cdbc9767758073786c6134b59062bd3bc46a3ea91f5"
+    },
+    {
+      "file": "CI_PUSH_1.json",
+      "bytes": 394,
+      "sha256": "654745047dafd74414d22089ddea1bafcad80f6cb14e85f8bf34c9abd846f96c"
+    },
+    {
+      "file": "ELECTRON_FUSES.json",
+      "bytes": 804,
+      "sha256": "c51d96d2b49425371ff0cb661317a950ab52d4e56b67d5f779b14e6e9be239a5"
+    },
+    {
+      "file": "FINDINGS.json",
+      "bytes": 8155,
+      "sha256": "c1fb163f432f9036de68b112a45cfb9f57d63323f0b628a22af7ff13a798239f"
+    },
+    {
+      "file": "INVENTORY_AND_COVERAGE.json",
+      "bytes": 67673,
+      "sha256": "d7e4719752f2c9985e38d4d7231fa01801fb038c15f9cf704890c0a9c35eaad0"
+    },
+    {
+      "file": "PACKAGE.json",
+      "bytes": 2629,
+      "sha256": "cf58c0ecffd7a4de63a60c2bb5793ba6b96bd41309f19cd088180d4884d28d70"
+    },
+    {
+      "file": "PROFILE_GUARD.json",
+      "bytes": 211,
+      "sha256": "b6014aed0eab2e8a1a827432caed3d7346e362c4876ac4f1b41d8d5897d24a3b"
+    },
+    {
+      "file": "REPORT.md",
+      "bytes": 49579,
+      "sha256": "34af014c280a050a60474f52065b7ca40476bfcfeeb4cb5c5c813e6142d5ba78"
+    },
+    {
+      "file": "reproduce.mts",
+      "bytes": 14822,
+      "sha256": "2771e49c1469fab1fb48391b6c41f56bb07373c5ab70d436477c5440e296b7c4"
+    },
+    {
+      "file": "REPRO_RESULTS.json",
+      "bytes": 4295,
+      "sha256": "30fb572e5f1069ad8c4738d925f624b4df0212a0ec6d240022d6f488edb06d8c"
+    },
+    {
+      "file": "WINDOWS_PATHS.json",
+      "bytes": 237,
+      "sha256": "1470290cff5cf88f2580201e0d5693e4dfef349347904bcb6800c858c077be2d"
+    }
+  ]
+}

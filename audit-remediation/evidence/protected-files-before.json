@@ -1,0 +1,22 @@
+[
+  {
+    "path": "C:\\Users\\artik\\AppData\\Roaming\\storeflow-desktop\\storeflow.sqlite",
+    "exists": true,
+    "sha256": "C6EFA571673D35579603F400883112513C5AFB5C839397819DD6B0A11C11BD71"
+  },
+  {
+    "path": "D:/Program Files (x86)/StoreFlow Business Manager/StoreFlow Business Manager.exe",
+    "exists": true,
+    "sha256": "9807C717C3CA086A09044888810BE83204CB4285A3B46C7BB54CA8C7653778F8"
+  },
+  {
+    "path": "C:\\Users\\artik\\Desktop\\StoreFlow Business Manager.lnk",
+    "exists": true,
+    "sha256": "400FA167627B8519AFEED3D46A5CD1BBBBCF5A57A04178C018747D55DD98F401"
+  },
+  {
+    "path": "C:\\Users\\artik\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\StoreFlow Business Manager.lnk",
+    "exists": true,
+    "sha256": "5EC591CEA54598FB0C99B5B2F71730D533B2F6976C30A8CBD5153ECB4579F2B7"
+  }
+]

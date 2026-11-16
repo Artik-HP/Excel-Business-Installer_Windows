@@ -1,0 +1,1575 @@
+{
+ "either": [
+  "snapshot",
+  "productSave",
+  "productSearch",
+  "storeSave",
+  "supplierSave",
+  "post",
+  "returnSale",
+  "receiveTransfer",
+  "lines",
+  "settings",
+  "excelOpen",
+  "excelEdit",
+  "excelRows",
+  "excelAppend",
+  "excelExport",
+  "excelCombine",
+  "excelValidate",
+  "excelCommit",
+  "templateSave",
+  "export",
+  "backup",
+  "restore",
+  "backups",
+  "demo",
+  "assistant",
+  "demoReset",
+  "backgroundStatus",
+  "dbInfo",
+  "integrityCheck",
+  "preferences",
+  "excelEditRange",
+  "excelSheet",
+  "excelExportBook",
+  "excelReopen",
+  "excelOpenPath",
+  "excelClean",
+  "excelCheck",
+  "excelUndo",
+  "excelRedo",
+  "excelDeleteRows",
+  "tradeCompatibility",
+  "tradeOpen",
+  "tradeColumn",
+  "tradePlan",
+  "tradeApply",
+  "tradeUndo",
+  "tradeExport",
+  "tradeAnalyze",
+  "tradeQuality",
+  "tradeExcludeRows",
+  "tradeTemplates",
+  "tradeTemplateSave",
+  "tradeTemplateExport",
+  "tradeTemplateImport",
+  "excelFormulaCopy",
+  "excelFormulaCheck",
+  "excelFormulaPrompt",
+  "excelFormulaProviderOpen",
+  "excelFormulaExport",
+  "transferOpen",
+  "transferReopen",
+  "transferClose",
+  "transferSuggest",
+  "transferPlan",
+  "transferRun",
+  "transferRuns",
+  "transferRunLog",
+  "transferRollback",
+  "transferReport",
+  "transferTemplates",
+  "transferTemplateSave",
+  "transferTemplateDelete",
+  "availability",
+  "reservations",
+  "reservationCreate",
+  "reservationRelease",
+  "stockMovements",
+  "productSuppliers",
+  "productSupplierSave",
+  "productSupplierDelete",
+  "priceHistory",
+  "purchasePlan",
+  "purchases",
+  "purchase",
+  "purchaseSave",
+  "purchaseApprove",
+  "purchaseReopen",
+  "purchaseSend",
+  "purchaseReceive",
+  "purchaseCancel",
+  "purchaseClose",
+  "purchaseDelete",
+  "purchaseExport",
+  "purchaseReconcile",
+  "priceCompare",
+  "rates",
+  "rateSave",
+  "rateDelete",
+  "markups",
+  "markupSave",
+  "markupDelete",
+  "pricelistProfile",
+  "pricelistAnalyze",
+  "pricelistRows",
+  "pricelistDecide",
+  "pricelistApply",
+  "pricelistExport",
+  "pricelistRuns",
+  "pricelistRollback",
+  "kpiCompare",
+  "abcXyz",
+  "turnover",
+  "deadStock",
+  "lowMargin",
+  "heatmap",
+  "financial",
+  "reportCatalog",
+  "reportRun",
+  "reportViews",
+  "reportViewSave",
+  "reportViewDelete",
+  "reportExport",
+  "companyGet",
+  "companySave",
+  "companyLogo",
+  "companyLogoClear",
+  "docBuild",
+  "docCreate",
+  "docJournal",
+  "docCancel",
+  "docSources",
+  "docHtml",
+  "docXlsx",
+  "docPdf",
+  "workflowList",
+  "workflowSave",
+  "workflowDelete",
+  "workflowRun",
+  "workflowRuns",
+  "workflowRunDetail",
+  "workflowApprove",
+  "workflowReject",
+  "workflowFolderPick",
+  "workflowFolders",
+  "workflowExport",
+  "workflowImport",
+  "notifications",
+  "notificationsRead",
+  "automationStatus",
+  "telegramRead",
+  "integrations",
+  "integrationSave",
+  "integrationSecretSet",
+  "integrationSecretClear",
+  "integrationTest",
+  "assistantPlan",
+  "assistantExport",
+  "assistantApply",
+  "session",
+  "login",
+  "logout",
+  "userList",
+  "userCreate",
+  "userSetPin",
+  "userSetRole",
+  "userSetActive",
+  "userRecover",
+  "protectionOff",
+  "lotBalances",
+  "lotMovements",
+  "connectionSyncList",
+  "connectionSyncSave",
+  "connectionSyncRun",
+  "connectionList",
+  "connectionSave",
+  "connectionSecret",
+  "connectionInspect",
+  "connectionDownload",
+  "connectionUpload"
+ ],
+ "neither": [
+  "bulkPrice",
+  "cancel",
+  "excelSave",
+  "backgroundSet",
+  "backgroundQuit",
+  "tradeClose",
+  "tradeConfigure",
+  "tradeTemplateDelete",
+  "pricelistClose",
+  "workflowToggle",
+  "workflowCancel",
+  "userRemove",
+  "authAudit",
+  "connectionAuthorize",
+  "connectionDisconnect",
+  "connectionChanges"
+ ],
+ "okU": [
+  "productSave",
+  "productSearch",
+  "settings",
+  "excelOpen",
+  "excelEdit",
+  "excelRows",
+  "excelExport",
+  "excelCombine",
+  "excelCommit",
+  "templateSave",
+  "export",
+  "backups",
+  "demo",
+  "assistant",
+  "demoReset",
+  "dbInfo",
+  "integrityCheck",
+  "excelEditRange",
+  "excelSheet",
+  "excelExportBook",
+  "excelReopen",
+  "excelOpenPath",
+  "excelClean",
+  "excelCheck",
+  "excelUndo",
+  "excelRedo",
+  "excelDeleteRows",
+  "tradeOpen",
+  "tradeColumn",
+  "tradePlan",
+  "tradeApply",
+  "tradeUndo",
+  "tradeExcludeRows",
+  "tradeTemplates",
+  "tradeTemplateSave",
+  "tradeTemplateExport",
+  "tradeTemplateImport",
+  "excelFormulaExport",
+  "transferOpen",
+  "transferReopen",
+  "transferClose",
+  "transferSuggest",
+  "transferPlan",
+  "transferRun",
+  "transferRuns",
+  "transferRunLog",
+  "transferRollback",
+  "transferReport",
+  "transferTemplates",
+  "transferTemplateSave",
+  "transferTemplateDelete",
+  "availability",
+  "reservations",
+  "reservationCreate",
+  "reservationRelease",
+  "stockMovements",
+  "productSuppliers",
+  "productSupplierSave",
+  "productSupplierDelete",
+  "priceHistory",
+  "purchasePlan",
+  "purchases",
+  "purchase",
+  "purchaseSave",
+  "purchaseApprove",
+  "purchaseReopen",
+  "purchaseSend",
+  "purchaseReceive",
+  "purchaseCancel",
+  "purchaseClose",
+  "purchaseDelete",
+  "purchaseExport",
+  "purchaseReconcile",
+  "priceCompare",
+  "rates",
+  "rateSave",
+  "rateDelete",
+  "markups",
+  "markupSave",
+  "markupDelete",
+  "pricelistProfile",
+  "pricelistAnalyze",
+  "pricelistRows",
+  "pricelistDecide",
+  "pricelistApply",
+  "pricelistExport",
+  "pricelistRuns",
+  "pricelistRollback",
+  "kpiCompare",
+  "abcXyz",
+  "turnover",
+  "deadStock",
+  "lowMargin",
+  "heatmap",
+  "financial",
+  "reportCatalog",
+  "reportRun",
+  "reportViews",
+  "reportViewSave",
+  "reportViewDelete",
+  "reportExport",
+  "companyGet",
+  "companySave",
+  "companyLogo",
+  "companyLogoClear",
+  "docBuild",
+  "docCreate",
+  "docJournal",
+  "docCancel",
+  "docHtml",
+  "docXlsx",
+  "telegramRead",
+  "assistantPlan",
+  "assistantExport",
+  "assistantApply"
+ ],
+ "okE": [
+  "snapshot",
+  "productSave",
+  "productSearch",
+  "storeSave",
+  "supplierSave",
+  "post",
+  "returnSale",
+  "receiveTransfer",
+  "lines",
+  "settings",
+  "excelOpen",
+  "excelEdit",
+  "excelRows",
+  "excelAppend",
+  "excelExport",
+  "excelValidate",
+  "excelCommit",
+  "export",
+  "backup",
+  "restore",
+  "demo",
+  "backgroundStatus",
+  "dbInfo",
+  "integrityCheck",
+  "preferences",
+  "excelEditRange",
+  "excelSheet",
+  "excelExportBook",
+  "excelReopen",
+  "excelClean",
+  "excelCheck",
+  "excelUndo",
+  "tradeCompatibility",
+  "tradeOpen",
+  "tradeColumn",
+  "tradePlan",
+  "tradeApply",
+  "tradeUndo",
+  "tradeExport",
+  "tradeAnalyze",
+  "tradeQuality",
+  "tradeExcludeRows",
+  "tradeTemplates",
+  "tradeTemplateSave",
+  "excelFormulaCopy",
+  "excelFormulaCheck",
+  "excelFormulaPrompt",
+  "excelFormulaProviderOpen",
+  "excelFormulaExport",
+  "transferOpen",
+  "transferSuggest",
+  "transferPlan",
+  "transferRun",
+  "transferRuns",
+  "transferRollback",
+  "transferTemplates",
+  "transferTemplateSave",
+  "reservations",
+  "reservationCreate",
+  "reservationRelease",
+  "stockMovements",
+  "productSuppliers",
+  "productSupplierSave",
+  "priceHistory",
+  "purchasePlan",
+  "purchases",
+  "purchase",
+  "purchaseSave",
+  "purchaseApprove",
+  "purchaseSend",
+  "purchaseReceive",
+  "purchaseClose",
+  "purchaseExport",
+  "purchaseReconcile",
+  "priceCompare",
+  "rates",
+  "rateSave",
+  "markups",
+  "markupSave",
+  "markupDelete",
+  "pricelistProfile",
+  "pricelistAnalyze",
+  "pricelistRows",
+  "pricelistDecide",
+  "pricelistApply",
+  "pricelistRuns",
+  "pricelistRollback",
+  "kpiCompare",
+  "abcXyz",
+  "turnover",
+  "deadStock",
+  "lowMargin",
+  "heatmap",
+  "financial",
+  "reportCatalog",
+  "reportRun",
+  "reportViews",
+  "reportViewSave",
+  "reportViewDelete",
+  "reportExport",
+  "companyGet",
+  "companySave",
+  "companyLogo",
+  "companyLogoClear",
+  "docBuild",
+  "docCreate",
+  "docJournal",
+  "docCancel",
+  "docSources",
+  "docXlsx",
+  "docPdf",
+  "workflowList",
+  "workflowSave",
+  "workflowDelete",
+  "workflowRun",
+  "workflowRuns",
+  "workflowRunDetail",
+  "workflowApprove",
+  "workflowReject",
+  "workflowFolderPick",
+  "workflowFolders",
+  "workflowExport",
+  "workflowImport",
+  "notifications",
+  "notificationsRead",
+  "automationStatus",
+  "integrations",
+  "integrationSave",
+  "integrationSecretSet",
+  "integrationSecretClear",
+  "integrationTest",
+  "assistantPlan",
+  "assistantExport",
+  "assistantApply",
+  "session",
+  "login",
+  "logout",
+  "userList",
+  "userCreate",
+  "userSetPin",
+  "userSetRole",
+  "userSetActive",
+  "userRecover",
+  "protectionOff",
+  "lotBalances",
+  "lotMovements",
+  "connectionSyncList",
+  "connectionSyncSave",
+  "connectionSyncRun",
+  "connectionList",
+  "connectionSave",
+  "connectionSecret",
+  "connectionInspect",
+  "connectionDownload",
+  "connectionUpload"
+ ],
+ "U": {
+  "transferOpen": {
+   "ok": 18,
+   "fail": 0
+  },
+  "companyGet": {
+   "ok": 2,
+   "fail": 0
+  },
+  "companySave": {
+   "ok": 3,
+   "fail": 0
+  },
+  "transferRun": {
+   "ok": 10,
+   "fail": 2
+  },
+  "companyLogo": {
+   "ok": 2,
+   "fail": 2
+  },
+  "companyLogoClear": {
+   "ok": 1,
+   "fail": 0
+  },
+  "purchaseSave": {
+   "ok": 25,
+   "fail": 8
+  },
+  "docBuild": {
+   "ok": 36,
+   "fail": 3
+  },
+  "purchaseApprove": {
+   "ok": 12,
+   "fail": 1
+  },
+  "transferRollback": {
+   "ok": 6,
+   "fail": 7
+  },
+  "docJournal": {
+   "ok": 3,
+   "fail": 0
+  },
+  "docHtml": {
+   "ok": 2,
+   "fail": 1
+  },
+  "docCreate": {
+   "ok": 9,
+   "fail": 1
+  },
+  "assistantExport": {
+   "ok": 3,
+   "fail": 0
+  },
+  "docCancel": {
+   "ok": 1,
+   "fail": 2
+  },
+  "purchaseSend": {
+   "ok": 7,
+   "fail": 3
+  },
+  "purchaseReceive": {
+   "ok": 8,
+   "fail": 6
+  },
+  "assistantApply": {
+   "ok": 2,
+   "fail": 1
+  },
+  "purchases": {
+   "ok": 5,
+   "fail": 0
+  },
+  "transferRuns": {
+   "ok": 6,
+   "fail": 0
+  },
+  "assistantPlan": {
+   "ok": 2,
+   "fail": 0
+  },
+  "docXlsx": {
+   "ok": 3,
+   "fail": 1
+  },
+  "excelEditRange": {
+   "ok": 1,
+   "fail": 1
+  },
+  "excelUndo": {
+   "ok": 7,
+   "fail": 1
+  },
+  "excelRedo": {
+   "ok": 3,
+   "fail": 1
+  },
+  "excelSheet": {
+   "ok": 6,
+   "fail": 4
+  },
+  "excelExportBook": {
+   "ok": 3,
+   "fail": 2
+  },
+  "productSave": {
+   "ok": 1,
+   "fail": 1
+  },
+  "pricelistAnalyze": {
+   "ok": 28,
+   "fail": 0
+  },
+  "pricelistRows": {
+   "ok": 27,
+   "fail": 0
+  },
+  "pricelistDecide": {
+   "ok": 3,
+   "fail": 2
+  },
+  "pricelistApply": {
+   "ok": 13,
+   "fail": 3
+  },
+  "rateSave": {
+   "ok": 11,
+   "fail": 2
+  },
+  "demo": {
+   "ok": 8,
+   "fail": 0
+  },
+  "rates": {
+   "ok": 1,
+   "fail": 0
+  },
+  "rateDelete": {
+   "ok": 1,
+   "fail": 0
+  },
+  "markupSave": {
+   "ok": 7,
+   "fail": 3
+  },
+  "priceHistory": {
+   "ok": 3,
+   "fail": 0
+  },
+  "pricelistRuns": {
+   "ok": 1,
+   "fail": 0
+  },
+  "integrityCheck": {
+   "ok": 6,
+   "fail": 0
+  },
+  "pricelistProfile": {
+   "ok": 2,
+   "fail": 0
+  },
+  "pricelistExport": {
+   "ok": 1,
+   "fail": 0
+  },
+  "pricelistRollback": {
+   "ok": 2,
+   "fail": 3
+  },
+  "markups": {
+   "ok": 1,
+   "fail": 0
+  },
+  "markupDelete": {
+   "ok": 1,
+   "fail": 0
+  },
+  "excelExport": {
+   "ok": 4,
+   "fail": 1
+  },
+  "excelCombine": {
+   "ok": 4,
+   "fail": 1
+  },
+  "productSearch": {
+   "ok": 1,
+   "fail": 0
+  },
+  "excelRows": {
+   "ok": 1,
+   "fail": 0
+  },
+  "purchasePlan": {
+   "ok": 5,
+   "fail": 0
+  },
+  "supplierSave": {
+   "ok": 0,
+   "fail": 2
+  },
+  "availability": {
+   "ok": 13,
+   "fail": 0
+  },
+  "export": {
+   "ok": 28,
+   "fail": 0
+  },
+  "reservationCreate": {
+   "ok": 9,
+   "fail": 7
+  },
+  "purchaseReopen": {
+   "ok": 1,
+   "fail": 1
+  },
+  "reservationRelease": {
+   "ok": 2,
+   "fail": 0
+  },
+  "reservations": {
+   "ok": 4,
+   "fail": 0
+  },
+  "purchase": {
+   "ok": 1,
+   "fail": 1
+  },
+  "backups": {
+   "ok": 2,
+   "fail": 0
+  },
+  "settings": {
+   "ok": 4,
+   "fail": 2
+  },
+  "assistant": {
+   "ok": 1,
+   "fail": 0
+  },
+  "templateSave": {
+   "ok": 1,
+   "fail": 0
+  },
+  "dbInfo": {
+   "ok": 2,
+   "fail": 0
+  },
+  "purchaseCancel": {
+   "ok": 1,
+   "fail": 1
+  },
+  "purchaseClose": {
+   "ok": 1,
+   "fail": 1
+  },
+  "purchaseDelete": {
+   "ok": 1,
+   "fail": 1
+  },
+  "stockMovements": {
+   "ok": 5,
+   "fail": 0
+  },
+  "productSupplierSave": {
+   "ok": 3,
+   "fail": 1
+  },
+  "productSuppliers": {
+   "ok": 2,
+   "fail": 1
+  },
+  "productSupplierDelete": {
+   "ok": 1,
+   "fail": 0
+  },
+  "purchaseReconcile": {
+   "ok": 5,
+   "fail": 1
+  },
+  "priceCompare": {
+   "ok": 4,
+   "fail": 0
+  },
+  "purchaseExport": {
+   "ok": 1,
+   "fail": 0
+  },
+  "excelCommit": {
+   "ok": 1,
+   "fail": 0
+  },
+  "backup": {
+   "ok": 0,
+   "fail": 2
+  },
+  "reportRun": {
+   "ok": 22,
+   "fail": 9
+  },
+  "demoReset": {
+   "ok": 1,
+   "fail": 1
+  },
+  "reportCatalog": {
+   "ok": 1,
+   "fail": 0
+  },
+  "reportViewSave": {
+   "ok": 4,
+   "fail": 1
+  },
+  "reportViewDelete": {
+   "ok": 1,
+   "fail": 0
+  },
+  "reportViews": {
+   "ok": 1,
+   "fail": 0
+  },
+  "reportExport": {
+   "ok": 1,
+   "fail": 0
+  },
+  "abcXyz": {
+   "ok": 8,
+   "fail": 0
+  },
+  "kpiCompare": {
+   "ok": 4,
+   "fail": 0
+  },
+  "turnover": {
+   "ok": 1,
+   "fail": 0
+  },
+  "deadStock": {
+   "ok": 4,
+   "fail": 0
+  },
+  "lowMargin": {
+   "ok": 3,
+   "fail": 0
+  },
+  "heatmap": {
+   "ok": 1,
+   "fail": 0
+  },
+  "financial": {
+   "ok": 1,
+   "fail": 0
+  },
+  "transferSuggest": {
+   "ok": 2,
+   "fail": 0
+  },
+  "transferReopen": {
+   "ok": 1,
+   "fail": 1
+  },
+  "transferClose": {
+   "ok": 1,
+   "fail": 0
+  },
+  "transferPlan": {
+   "ok": 1,
+   "fail": 0
+  },
+  "transferRunLog": {
+   "ok": 1,
+   "fail": 0
+  },
+  "tradeOpen": {
+   "ok": 2,
+   "fail": 0
+  },
+  "tradePlan": {
+   "ok": 3,
+   "fail": 0
+  },
+  "tradeExcludeRows": {
+   "ok": 1,
+   "fail": 1
+  },
+  "tradeApply": {
+   "ok": 1,
+   "fail": 4
+  },
+  "transferReport": {
+   "ok": 3,
+   "fail": 0
+  },
+  "tradeUndo": {
+   "ok": 1,
+   "fail": 0
+  },
+  "tradeColumn": {
+   "ok": 1,
+   "fail": 0
+  },
+  "transferTemplateSave": {
+   "ok": 1,
+   "fail": 2
+  },
+  "transferTemplates": {
+   "ok": 3,
+   "fail": 0
+  },
+  "transferTemplateDelete": {
+   "ok": 1,
+   "fail": 0
+  },
+  "tradeTemplateSave": {
+   "ok": 1,
+   "fail": 0
+  },
+  "tradeTemplateExport": {
+   "ok": 1,
+   "fail": 0
+  },
+  "tradeTemplates": {
+   "ok": 1,
+   "fail": 0
+  },
+  "tradeTemplateImport": {
+   "ok": 1,
+   "fail": 1
+  },
+  "excelClean": {
+   "ok": 11,
+   "fail": 4
+  },
+  "excelOpen": {
+   "ok": 9,
+   "fail": 0
+  },
+  "excelEdit": {
+   "ok": 4,
+   "fail": 0
+  },
+  "excelDeleteRows": {
+   "ok": 1,
+   "fail": 1
+  },
+  "excelCheck": {
+   "ok": 1,
+   "fail": 0
+  },
+  "excelFormulaExport": {
+   "ok": 2,
+   "fail": 3
+  },
+  "excelOpenPath": {
+   "ok": 2,
+   "fail": 0
+  },
+  "telegramRead": {
+   "ok": 4,
+   "fail": 0
+  },
+  "excelReopen": {
+   "ok": 1,
+   "fail": 1
+  }
+ },
+ "E": {
+  "snapshot": {
+   "ok": 453,
+   "fail": 1
+  },
+  "automationStatus": {
+   "ok": 276,
+   "fail": 6
+  },
+  "storeSave": {
+   "ok": 40,
+   "fail": 1
+  },
+  "productSave": {
+   "ok": 3876,
+   "fail": 3
+  },
+  "post": {
+   "ok": 100,
+   "fail": 4
+  },
+  "kpiCompare": {
+   "ok": 13,
+   "fail": 1
+  },
+  "heatmap": {
+   "ok": 1,
+   "fail": 0
+  },
+  "session": {
+   "ok": 92,
+   "fail": 0
+  },
+  "abcXyz": {
+   "ok": 4,
+   "fail": 0
+  },
+  "turnover": {
+   "ok": 1,
+   "fail": 0
+  },
+  "deadStock": {
+   "ok": 1,
+   "fail": 0
+  },
+  "lowMargin": {
+   "ok": 2,
+   "fail": 0
+  },
+  "financial": {
+   "ok": 1,
+   "fail": 0
+  },
+  "reportCatalog": {
+   "ok": 5,
+   "fail": 0
+  },
+  "reportViews": {
+   "ok": 5,
+   "fail": 0
+  },
+  "reportRun": {
+   "ok": 4,
+   "fail": 0
+  },
+  "reportExport": {
+   "ok": 1,
+   "fail": 0
+  },
+  "reportViewSave": {
+   "ok": 1,
+   "fail": 0
+  },
+  "reportViewDelete": {
+   "ok": 1,
+   "fail": 0
+  },
+  "settings": {
+   "ok": 19,
+   "fail": 1
+  },
+  "reservations": {
+   "ok": 30,
+   "fail": 0
+  },
+  "stockMovements": {
+   "ok": 33,
+   "fail": 0
+  },
+  "integrations": {
+   "ok": 30,
+   "fail": 0
+  },
+  "backgroundStatus": {
+   "ok": 24,
+   "fail": 3
+  },
+  "dbInfo": {
+   "ok": 46,
+   "fail": 3
+  },
+  "demo": {
+   "ok": 4,
+   "fail": 0
+  },
+  "excelOpen": {
+   "ok": 13,
+   "fail": 0
+  },
+  "excelValidate": {
+   "ok": 2,
+   "fail": 0
+  },
+  "excelCommit": {
+   "ok": 1,
+   "fail": 0
+  },
+  "lines": {
+   "ok": 1,
+   "fail": 0
+  },
+  "returnSale": {
+   "ok": 1,
+   "fail": 0
+  },
+  "export": {
+   "ok": 2,
+   "fail": 0
+  },
+  "backup": {
+   "ok": 1,
+   "fail": 1
+  },
+  "restore": {
+   "ok": 1,
+   "fail": 0
+  },
+  "receiveTransfer": {
+   "ok": 1,
+   "fail": 0
+  },
+  "excelRows": {
+   "ok": 14,
+   "fail": 0
+  },
+  "excelEdit": {
+   "ok": 4,
+   "fail": 0
+  },
+  "excelAppend": {
+   "ok": 2,
+   "fail": 0
+  },
+  "excelExport": {
+   "ok": 2,
+   "fail": 1
+  },
+  "productSearch": {
+   "ok": 7,
+   "fail": 0
+  },
+  "lotBalances": {
+   "ok": 7,
+   "fail": 0
+  },
+  "lotMovements": {
+   "ok": 8,
+   "fail": 0
+  },
+  "integrityCheck": {
+   "ok": 1,
+   "fail": 0
+  },
+  "excelReopen": {
+   "ok": 2,
+   "fail": 0
+  },
+  "supplierSave": {
+   "ok": 29,
+   "fail": 0
+  },
+  "assistantPlan": {
+   "ok": 18,
+   "fail": 0
+  },
+  "assistantExport": {
+   "ok": 1,
+   "fail": 0
+  },
+  "transferRuns": {
+   "ok": 8,
+   "fail": 0
+  },
+  "transferTemplates": {
+   "ok": 6,
+   "fail": 0
+  },
+  "purchases": {
+   "ok": 17,
+   "fail": 0
+  },
+  "assistantApply": {
+   "ok": 2,
+   "fail": 1
+  },
+  "userCreate": {
+   "ok": 16,
+   "fail": 1
+  },
+  "logout": {
+   "ok": 7,
+   "fail": 0
+  },
+  "login": {
+   "ok": 20,
+   "fail": 0
+  },
+  "workflowImport": {
+   "ok": 3,
+   "fail": 1
+  },
+  "workflowList": {
+   "ok": 42,
+   "fail": 1
+  },
+  "userList": {
+   "ok": 29,
+   "fail": 0
+  },
+  "integrationSave": {
+   "ok": 8,
+   "fail": 2
+  },
+  "authAudit": {
+   "ok": 0,
+   "fail": 1
+  },
+  "preferences": {
+   "ok": 1,
+   "fail": 0
+  },
+  "reservationCreate": {
+   "ok": 1,
+   "fail": 1
+  },
+  "docCreate": {
+   "ok": 4,
+   "fail": 1
+  },
+  "userSetRole": {
+   "ok": 1,
+   "fail": 1
+  },
+  "userSetActive": {
+   "ok": 2,
+   "fail": 1
+  },
+  "userSetPin": {
+   "ok": 1,
+   "fail": 0
+  },
+  "userRecover": {
+   "ok": 1,
+   "fail": 1
+  },
+  "protectionOff": {
+   "ok": 1,
+   "fail": 1
+  },
+  "workflowFolders": {
+   "ok": 49,
+   "fail": 0
+  },
+  "workflowSave": {
+   "ok": 6,
+   "fail": 0
+  },
+  "workflowRun": {
+   "ok": 4,
+   "fail": 0
+  },
+  "workflowRuns": {
+   "ok": 31,
+   "fail": 0
+  },
+  "workflowRunDetail": {
+   "ok": 3,
+   "fail": 0
+  },
+  "notifications": {
+   "ok": 4,
+   "fail": 0
+  },
+  "notificationsRead": {
+   "ok": 1,
+   "fail": 0
+  },
+  "workflowFolderPick": {
+   "ok": 5,
+   "fail": 0
+  },
+  "productSupplierSave": {
+   "ok": 14,
+   "fail": 0
+  },
+  "pricelistProfile": {
+   "ok": 2,
+   "fail": 0
+  },
+  "pricelistAnalyze": {
+   "ok": 2,
+   "fail": 0
+  },
+  "pricelistRows": {
+   "ok": 5,
+   "fail": 0
+  },
+  "pricelistApply": {
+   "ok": 2,
+   "fail": 0
+  },
+  "productSuppliers": {
+   "ok": 11,
+   "fail": 0
+  },
+  "workflowApprove": {
+   "ok": 1,
+   "fail": 0
+  },
+  "workflowReject": {
+   "ok": 1,
+   "fail": 0
+  },
+  "workflowExport": {
+   "ok": 1,
+   "fail": 0
+  },
+  "workflowDelete": {
+   "ok": 1,
+   "fail": 0
+  },
+  "connectionList": {
+   "ok": 16,
+   "fail": 0
+  },
+  "connectionSyncList": {
+   "ok": 15,
+   "fail": 0
+  },
+  "connectionSave": {
+   "ok": 1,
+   "fail": 0
+  },
+  "connectionSecret": {
+   "ok": 1,
+   "fail": 0
+  },
+  "connectionInspect": {
+   "ok": 1,
+   "fail": 0
+  },
+  "connectionDownload": {
+   "ok": 1,
+   "fail": 0
+  },
+  "connectionUpload": {
+   "ok": 1,
+   "fail": 0
+  },
+  "connectionSyncSave": {
+   "ok": 1,
+   "fail": 0
+  },
+  "connectionSyncRun": {
+   "ok": 1,
+   "fail": 0
+  },
+  "companySave": {
+   "ok": 13,
+   "fail": 0
+  },
+  "purchaseSave": {
+   "ok": 5,
+   "fail": 0
+  },
+  "docPdf": {
+   "ok": 13,
+   "fail": 1
+  },
+  "docSources": {
+   "ok": 9,
+   "fail": 0
+  },
+  "docBuild": {
+   "ok": 11,
+   "fail": 0
+  },
+  "docXlsx": {
+   "ok": 1,
+   "fail": 0
+  },
+  "docJournal": {
+   "ok": 2,
+   "fail": 0
+  },
+  "docCancel": {
+   "ok": 1,
+   "fail": 0
+  },
+  "companyGet": {
+   "ok": 3,
+   "fail": 0
+  },
+  "companyLogo": {
+   "ok": 1,
+   "fail": 0
+  },
+  "companyLogoClear": {
+   "ok": 1,
+   "fail": 0
+  },
+  "purchase": {
+   "ok": 10,
+   "fail": 0
+  },
+  "tradeTemplates": {
+   "ok": 9,
+   "fail": 0
+  },
+  "tradeOpen": {
+   "ok": 8,
+   "fail": 0
+  },
+  "tradeQuality": {
+   "ok": 4,
+   "fail": 0
+  },
+  "tradeColumn": {
+   "ok": 4,
+   "fail": 0
+  },
+  "excelExportBook": {
+   "ok": 2,
+   "fail": 0
+  },
+  "excelFormulaPrompt": {
+   "ok": 1,
+   "fail": 0
+  },
+  "excelFormulaCopy": {
+   "ok": 1,
+   "fail": 0
+  },
+  "excelFormulaProviderOpen": {
+   "ok": 2,
+   "fail": 0
+  },
+  "excelFormulaCheck": {
+   "ok": 3,
+   "fail": 0
+  },
+  "excelFormulaExport": {
+   "ok": 1,
+   "fail": 0
+  },
+  "tradeCompatibility": {
+   "ok": 2,
+   "fail": 0
+  },
+  "integrationSecretSet": {
+   "ok": 5,
+   "fail": 1
+  },
+  "integrationTest": {
+   "ok": 3,
+   "fail": 0
+  },
+  "integrationSecretClear": {
+   "ok": 1,
+   "fail": 0
+  },
+  "pricelistDecide": {
+   "ok": 1,
+   "fail": 0
+  },
+  "pricelistRuns": {
+   "ok": 3,
+   "fail": 0
+  },
+  "pricelistRollback": {
+   "ok": 1,
+   "fail": 0
+  },
+  "rates": {
+   "ok": 2,
+   "fail": 0
+  },
+  "rateSave": {
+   "ok": 1,
+   "fail": 0
+  },
+  "markups": {
+   "ok": 4,
+   "fail": 0
+  },
+  "markupSave": {
+   "ok": 1,
+   "fail": 0
+  },
+  "markupDelete": {
+   "ok": 1,
+   "fail": 0
+  },
+  "purchasePlan": {
+   "ok": 1,
+   "fail": 0
+  },
+  "purchaseApprove": {
+   "ok": 1,
+   "fail": 0
+  },
+  "purchaseSend": {
+   "ok": 1,
+   "fail": 0
+  },
+  "purchaseReceive": {
+   "ok": 1,
+   "fail": 0
+  },
+  "purchaseClose": {
+   "ok": 1,
+   "fail": 0
+  },
+  "purchaseExport": {
+   "ok": 1,
+   "fail": 0
+  },
+  "purchaseReconcile": {
+   "ok": 2,
+   "fail": 0
+  },
+  "priceCompare": {
+   "ok": 2,
+   "fail": 0
+  },
+  "telegramRead": {
+   "ok": 0,
+   "fail": 1
+  },
+  "excelEditRange": {
+   "ok": 1,
+   "fail": 0
+  },
+  "excelSheet": {
+   "ok": 3,
+   "fail": 0
+  },
+  "reservationRelease": {
+   "ok": 1,
+   "fail": 0
+  },
+  "priceHistory": {
+   "ok": 3,
+   "fail": 0
+  },
+  "tradePlan": {
+   "ok": 2,
+   "fail": 0
+  },
+  "tradeExport": {
+   "ok": 2,
+   "fail": 0
+  },
+  "tradeApply": {
+   "ok": 1,
+   "fail": 0
+  },
+  "tradeUndo": {
+   "ok": 3,
+   "fail": 0
+  },
+  "tradeTemplateSave": {
+   "ok": 1,
+   "fail": 0
+  },
+  "tradeAnalyze": {
+   "ok": 1,
+   "fail": 0
+  },
+  "tradeExcludeRows": {
+   "ok": 1,
+   "fail": 0
+  },
+  "excelClean": {
+   "ok": 2,
+   "fail": 0
+  },
+  "excelUndo": {
+   "ok": 1,
+   "fail": 0
+  },
+  "excelCheck": {
+   "ok": 1,
+   "fail": 0
+  },
+  "transferOpen": {
+   "ok": 3,
+   "fail": 0
+  },
+  "transferPlan": {
+   "ok": 2,
+   "fail": 0
+  },
+  "transferTemplateSave": {
+   "ok": 1,
+   "fail": 0
+  },
+  "transferRun": {
+   "ok": 2,
+   "fail": 0
+  },
+  "transferRollback": {
+   "ok": 1,
+   "fail": 0
+  },
+  "transferSuggest": {
+   "ok": 1,
+   "fail": 0
+  }
+ }
+}

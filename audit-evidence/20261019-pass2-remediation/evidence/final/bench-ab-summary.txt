@@ -1,0 +1,12 @@
+
+== bench-ab-1c1edc2
+csv→csv copy+map+convert+compute: старый 11.18 / 11.09 с, новый 13.55 / 13.08 с → 19.6 %
+csv→csv with nested filter (dry run): старый 8.81 / 8.77 с, новый 9.76 / 9.65 с → 10.4 %
+csv→xlsx (streaming writer): старый 33.37 / 32.82 с, новый 33.37 / 32.15 с → -1.0 %
+keyed target above limit (expected rejection): новый 2.49 / 2.4 с; в старом коммите этапа нет
+
+== bench-ab-43c7e91
+csv→csv copy+map+convert+compute: старый 12.98 / 12.56 с, новый 12.77 / 13.01 с → 0.9 %
+csv→csv with nested filter (dry run): старый 9.71 / 9.61 с, новый 9.69 / 9.45 с → -0.9 %
+csv→xlsx (streaming writer): старый 31.98 / 32.15 с, новый 33.65 / 33.11 с → 4.1 %
+keyed target above limit (expected rejection): старый 2.23 / 2.25 с, новый 2.44 / 2.12 с → 1.8 %

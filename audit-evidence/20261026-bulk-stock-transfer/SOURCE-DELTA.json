@@ -1,0 +1,224 @@
+{
+  "ok": true,
+  "baseline": "009c0d33012e013ee1a78924fee7ee151dcc55e8",
+  "finalHead": "009c0d33012e013ee1a78924fee7ee151dcc55e8",
+  "patchSha256": "8dd1729f3d601cc309af7714bc79b464b59822748898df42d99147ac8435c4ad",
+  "isolatedDeltaApplied": true,
+  "verifiedFiles": 513,
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "before": "9e2273466f91cafa74f329b6a83c611fd0c05f0dfdb4868fd1f364b10c3a5e82",
+      "after": "67853ca3795ea3752bbfc20ea402a7b166df447b3d7006e87fad88cc482b886b",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "README.md",
+      "before": "e7b8501d54362440c5b0c23a2ed21dc60be7ba6c1920ba9fb3db4e2df3b13fb2",
+      "after": "bd1e2ea9a35833454c24843ddbda2200d4230364570dbca022c29396555cf876",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "START_HERE.md",
+      "before": "f6c51a4be013f7d653f26a7ffb44fa27978bea6cb045eb2d3d79d7d1c6ed4831",
+      "after": "4a79e627449f8dc27c0013c90238e8655a353071d455d5bc1c6d7f8e237a759a",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "docs/BULK_STOCK_TRANSFER_0410.md",
+      "before": null,
+      "after": "596e3f62979cb2eb4e266008d004df45c109b6356a4353543ab7f92430ccf9ac",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "package-lock.json",
+      "before": "3a718a4c4209a08d4fbcb14b99037b24efe0e2edc4e60a5911517e0cbe8d8fab",
+      "after": "089c4ae3f92e55e4fa03cd3d29329bde9725f2bd05a4eb2ee80d18ce2ec45813",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "package.json",
+      "before": "85f4a49e8b8cfdb45a075850c145760b21bfe3ccab7db5e2407510ecf8c5d25a",
+      "after": "73e506cb14bad9be79cda679290e9e942a2d5d68bcdaeb6d1c8f380abd4c8d6b",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "prompts/storeflow/README.md",
+      "before": "93e38215b17566efd2a13e847f0f8c53ce69d5920fada873e6aa019b60f246d9",
+      "after": "0aee057dee87d1c00581bdeb065251344d407dc1ca162aec81b7f1124a446611",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "prompts/storeflow/STOREFLOW_BULK_STOCK_TRANSFER_2026-10-26.md",
+      "before": null,
+      "after": "6e1275def3b6af0851ebaa014eba95e93bd55bdb47e5bbfc7fdb7ffcea3e3982",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/core/assistant/file-edit.ts",
+      "before": "602e38c13a7198b41295dad0372d55b4cc86118bc4eb992564e912995486f6ca",
+      "after": "94efab3ae508f3faeb4784b56dde521ce4ea61dfe8adec3e51b068b3f306323a",
+      "kind": "owner-approved defer to validated 0.4.9"
+    },
+    {
+      "path": "src/core/assistant/index.ts",
+      "before": "d5e13178c6745258b4b8de6cbc66ea52b8fa6e795f7f8c4cae0041610cd06234",
+      "after": "ee279f6063795f1b5df86521e9694c59c721f7cf3cb3d960fc4107e13580f25f",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/core/assistant/model.ts",
+      "before": "80ca2880cd2241c47922dab0e5bdaf77267d70d5a4102cc067da47bafda11251",
+      "after": "b3c42a8ffb118ab22d13ca8758c3962b94dff193146806bc7244c22b28642d9c",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/core/assistant/parser.ts",
+      "before": "95bd83721c75579a848346bcf78442a41e01fefb5694ad3bc72e45c032259e05",
+      "after": "b2af9adadb505fc24630153d4fa52c6980ca847a31f19b1fd7432ce999d2da24",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/core/assistant/strings.ts",
+      "before": "3d0494ef51810ae51ca6706acedc67be26f6d55c73cf62e70c5cc41501dd77eb",
+      "after": "afb0ea69c082de26ffeb93a576b9411f9881f4dfcb6958fbc53e80c41baa3b09",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/core/bulk-transfer.ts",
+      "before": null,
+      "after": "8d3a7436659d59341213ba86fa3e90a65d5d73657774266c5a9eb3db8187e332",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/core/integrations/providers.ts",
+      "before": "be0dc3375e403e4ac2ffa226a60094eaaa568a8934a587e680ca17b49627dbd1",
+      "after": "e9a7daf7573f547f1b2c0974c773c58e61add25b832db65840edadb7ecef3d87",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/core/modules/stock.ts",
+      "before": "21db5a3c4b1e3db3c280ff5fba84bad4f7def4e08eef2543951bd777e90ddf0e",
+      "after": "dc63e1ade7f948894b7e14c627937afa8aa8cb8a7b85f2ca547b1d9427bc655c",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/main.ts",
+      "before": "dc9e7f40b83192a0295dde9c302e420392d4c96acb6f64612a908a219dca121f",
+      "after": "c7dafc21f80abe53ece56f7396e2b8c6f24ab35e53b2ea018b1580636f72917e",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/renderer/App.tsx",
+      "before": "ddaac4e03cf7e98447c2687a88e5977d08cd2cfbf494e3eaa6373004b7f5196a",
+      "after": "dfb4086db94411b7aa4ce63497765ef7bdf656deb6e2e42b98c87c9058dc2606",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/renderer/Assistant.tsx",
+      "before": "67cd3e3a8df50fe4a9c00033903756bdd482160dfed88495575a44981cc078ec",
+      "after": "e7b7655f6afe83c8ca7e47426e3b3373fcc2ca1f70defa494aaa9d7825aa6367",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/renderer/BulkTransfer.tsx",
+      "before": null,
+      "after": "2282d8a018a557d239052fc2b77f830950faee1a2834139ca5e1dc52699f5aa4",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/renderer/locales/stock.ts",
+      "before": "e9d0422849b48fbf18a0123ace3b43d803450595fdcb0ff94a086a64cf275074",
+      "after": "d5e4bac56481121451f91cfbd01f0b1a20aff28f57d3d79464c3358fc5dea7c9",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/renderer/styles.css",
+      "before": "a044bd5dae1472f0dcefb075e62665308602f6ea90141f7308b97d70f63f0c1e",
+      "after": "d8408af1c7d1078d353d32e25fd4b33559011c6a0320492183ccd83bb5a9290e",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/shared/assistant-chat.ts",
+      "before": "ee0fd67b811442d93950a271dbb147823a257b060cae2bcca805593d0329b749",
+      "after": "e21758f57f3131790a6eaeb954b9f2d51ee70e36856f595733d0f5fc5cd419a8",
+      "kind": "owner-approved defer to validated 0.4.9"
+    },
+    {
+      "path": "src/shared/assistant.ts",
+      "before": "18d8362c7136dc31cae1dc5be5841ec6a459fcaedeee268a75eb82716cea6db4",
+      "after": "124ac783f5b5784b7fc76a99e5dbf61160ea335dd1faff0bd5d779492a10a9d6",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/shared/brand.ts",
+      "before": "3cb099c27e51e47d63d6b473e413d3c96c2942c7d3ede5d02b8f0d2b515d93db",
+      "after": "4026dee34f15fd4f97042b25d76717b7e0a615490e6af827074ea325d09b6d47",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/shared/bulk-transfer.ts",
+      "before": null,
+      "after": "5b8956f87578f5bc3b8da26a9aa8af04e330c65bf30f427fa6c9be0110495ef4",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/shared/contracts.ts",
+      "before": "2c61f4084e5e827b6ad546e0ce876310f112f27616afc0844e8de1f44a7ceb37",
+      "after": "ca5e99d45576e8d8923ed77fcdce70f9a7796f78b3b50ca194909e7004240f9e",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/shared/error-catalog.ts",
+      "before": "d427f14a26d48b4f921345e93109b489af175adb0503edf659592e8e564d7f92",
+      "after": "083346b48803e9cb4f02b5940a17e8063b1970e63b7056555aedacea579845fa",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/shared/permissions.ts",
+      "before": "202471fee7c3adadd7fd238428b7ef3ea9569726109b843f8351874bbaacb691",
+      "after": "172aa5230819fba88e3234722dbb2c53e2adb0774b574b61c785155ab6a0732e",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "src/shared/quiet.ts",
+      "before": "4d6ccf219ee5e93cc4b8a7b6aabd2ab4bceafe5c7f52841150fe2e64a37e10ef",
+      "after": "0b334222ac6ce184f8f3b3bf99f2b741d3277b91821adf80d5e7da65feb30e2f",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "test/bulk-stock-transfer.test.ts",
+      "before": null,
+      "after": "7b18aec6e5c5a54f0bd1b615f37eebdd27370752496938dfefa384a9fd34d662",
+      "kind": "bulk stock transfer"
+    },
+    {
+      "path": "test/ui/bulk-stock-transfer.spec.ts",
+      "before": null,
+      "after": "4c3cfa7f7d1cae7a826c37cffca2fc945c11f6d90fc0b43444b317520ee4d120",
+      "kind": "bulk stock transfer"
+    }
+  ],
+  "externalChangesPreservedAndExcluded": [
+    {
+      "path": ".vscode/extensions.json",
+      "bytes": 72,
+      "sha256": "3a6ec8b66b916990999a21782f13aecd59128b670f20b9a6e78bb1bb2e173ff4"
+    },
+    {
+      "path": ".vscode/launch.json",
+      "bytes": 919,
+      "sha256": "cd7f1697161fcc2ba335ab2f8326ef22fe88d8c2d624a662125215ed4e7e7a0a"
+    },
+    {
+      "path": ".vscode/settings.json",
+      "bytes": 499,
+      "sha256": "6e7d398b8e5fa17f68d07b71ea203798b9c685cb32c4bcfd18194ff86303b023"
+    },
+    {
+      "path": ".vscode/tasks.json",
+      "bytes": 3419,
+      "sha256": "61f967f1a97097cfd24c7ec6d32ad5cd04c76fab33e30f0f40d611fe911b6d91"
+    }
+  ]
+}

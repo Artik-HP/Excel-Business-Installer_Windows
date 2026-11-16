@@ -1,0 +1,702 @@
+diff --git a/OPEN_STOREFLOW.ps1 b/OPEN_STOREFLOW.ps1
+--- a/OPEN_STOREFLOW.ps1
++++ b/OPEN_STOREFLOW.ps1
+@@ -1,46 +1,31 @@
+-﻿param([switch]$Example,[switch]$Check)
+-$ErrorActionPreference='Stop'
+-trap {
+-  ($_ | Out-String) + $_.ScriptStackTrace | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'local-work/launcher-error.txt') -Encoding UTF8
+-  exit 1
+-}
+-$projectRoot=[IO.Path]::GetFullPath($PSScriptRoot)
+-function Get-LocalSha256([string]$file) {
+-  $algorithm=[Security.Cryptography.SHA256]::Create()
+-  $stream=[IO.File]::OpenRead($file)
+-  try { return [BitConverter]::ToString($algorithm.ComputeHash($stream)).Replace('-','').ToLowerInvariant() }
+-  finally { $stream.Dispose(); $algorithm.Dispose() }
+-}
+-function Resolve-LocalPath([string]$relative) {
+-  if([IO.Path]::IsPathRooted($relative)){throw 'В настройках запуска ожидается относительный путь'}
+-  $resolved=[IO.Path]::GetFullPath((Join-Path $projectRoot $relative))
+-  if(-not $resolved.StartsWith($projectRoot+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Путь запуска вышел за папку StoreFlow'}
+-  $ancestor=$resolved
+-  while($ancestor -and $ancestor.Length -ge $projectRoot.Length){if((Test-Path -LiteralPath $ancestor) -and ((Get-Item -LiteralPath $ancestor).Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Папка запуска не должна быть ссылкой'};$ancestor=[IO.Path]::GetDirectoryName($ancestor)}
+-  return $resolved
+-}
+-$configuration=Get-Content -LiteralPath (Join-Path $projectRoot 'local-work/CURRENT.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+-$bundle=Resolve-LocalPath $configuration.bundle
+-$metadataPath=Resolve-LocalPath $configuration.manifest
+-$profile=Resolve-LocalPath $(if($Example){$configuration.exampleProfile}else{$configuration.profile})
+-$exe=Join-Path $bundle 'win-unpacked/StoreFlow Business Manager.exe'
+-$archive=Join-Path $bundle 'win-unpacked/resources/app.asar'
+-$metadata=Get-Content -LiteralPath $metadataPath -Raw -Encoding UTF8 | ConvertFrom-Json
+-foreach($pair in @(@('win-unpacked/StoreFlow Business Manager.exe',$exe),@('win-unpacked/resources/app.asar',$archive))){
+-  $expected=@($metadata.files | Where-Object file -EQ $pair[0])
+-  if($expected.Count -ne 1 -or -not (Test-Path -LiteralPath $pair[1])){throw 'Проверенный комплект StoreFlow не найден'}
+-  if((Get-LocalSha256 $pair[1]) -ne $expected[0].sha256){throw 'Контрольная сумма комплекта StoreFlow не совпала'}
+-}
+-if(-not (Test-Path -LiteralPath $profile)){New-Item -ItemType Directory -Path $profile | Out-Null}
+-if($Check){[ordered]@{exe=$exe;profile=$profile;example=[bool]$Example;hashesValid=$true} | ConvertTo-Json;return}
+-$previousTestData=$env:STOREFLOW_TEST_DATA
+-$previousRunAsNode=$env:ELECTRON_RUN_AS_NODE
+-try {
+-  $env:STOREFLOW_TEST_DATA=$profile
+-  Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
+-  $started=Start-Process -FilePath $exe -ArgumentList '--verify' -WorkingDirectory $projectRoot -WindowStyle Normal -PassThru
+-} finally {
+-  $env:STOREFLOW_TEST_DATA=$previousTestData
+-  $env:ELECTRON_RUN_AS_NODE=$previousRunAsNode
+-}
+-[ordered]@{startedAt=[DateTime]::UtcNow.ToString('o');pid=$started.Id;exe=$exe;profile=$profile;example=[bool]$Example} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $projectRoot 'local-work/last-launch.json') -Encoding utf8
++﻿param([switch]$Example, [switch]$Check)
++[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
++$ErrorActionPreference = 'Stop'
++$selectionLock = $null
++try {
++  . (Join-Path $PSScriptRoot 'scripts/storeflow-local.ps1')
++  if (-not $Check) { $selectionLock = Enter-StoreFlowSelectionLock $PSScriptRoot }
++  $configuration = Read-StoreFlowConfiguration $PSScriptRoot
++  $selection = Test-StoreFlowSelection -Root $PSScriptRoot -Configuration $configuration -Example:$Example
++  if ($Check) { $selection | ConvertTo-Json; return }
++  $previousTestData = $env:STOREFLOW_TEST_DATA
++  $previousRunAsNode = $env:ELECTRON_RUN_AS_NODE
++  try {
++    $env:STOREFLOW_TEST_DATA = $selection.profile
++    Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
++    $started = Start-Process -FilePath $selection.exe -ArgumentList '--verify' -WorkingDirectory $PSScriptRoot -WindowStyle Normal -PassThru
++  } finally {
++    $env:STOREFLOW_TEST_DATA = $previousTestData
++    $env:ELECTRON_RUN_AS_NODE = $previousRunAsNode
++  }
++  $record = [ordered]@{ startedAt = [DateTime]::UtcNow.ToString('o'); pid = $started.Id; exe = $selection.exe; profile = $selection.profile; example = [bool]$Example }
++  $recordFile = Resolve-StoreFlowPath -Root $PSScriptRoot -Relative 'local-work/last-launch.json' -Kind File -AllowMissing
++  [IO.File]::WriteAllText($recordFile, ($record | ConvertTo-Json), [Text.UTF8Encoding]::new($true))
++} catch {
++  $message = $_.Exception.Message
++  $detail = ($_ | Out-String) + $_.ScriptStackTrace
++  if (Get-Command Show-StoreFlowLaunchError -ErrorAction SilentlyContinue) {
++    Show-StoreFlowLaunchError -Root $PSScriptRoot -Message $message -Detail $detail -Check:$Check
++  } else { Write-Error $message -ErrorAction Continue }
++  exit 1
++} finally { if ($selectionLock) { $selectionLock.Dispose() } }
+diff --git a/START_HERE.md b/START_HERE.md
+--- a/START_HERE.md
++++ b/START_HERE.md
+@@ -1,37 +1,80 @@
+-# StoreFlow: разработка и запуск
+-
+-Эта папка — основной проект StoreFlow. Здесь находятся актуальные исходники, документация, результаты сборок и локальные тестовые профили. Отдельный Telegram-бот остаётся в D:/Проекты/AI_BOT.
+-
+-## Открыть последнюю проверенную программу
+-
+-Дважды нажмите **«Запустить StoreFlow.lnk»** в этой папке. Ярлык использует OPEN_STOREFLOW.ps1: он проверяет комплект по SHA-256 и открывает последнюю выбранную сборку с прежним локальным профилем. Торговая работа, сохранённая в старом профиле, сохранена.
+-
+-Для отдельного примера новой торговой автоматизации есть **«StoreFlow — пример.lnk»**. В нём подготовлены сценарий «Пример: переместить 5» и тестовая книга. Профиль примера не смешивается с предыдущей работой. Порядок — local-work/stages/storeflow-trade-workflow-20261023/PREVIEW_QUICKSTART.md.
+-
+-Это локальные запуски с отдельными профилями. Установленная программа и её рабочая база в AppData остаются самостоятельными. Установщик здесь не запускался.
+-
+-## Расположение
+-
+-| Папка или файл | Назначение |
+-|---|---|
+-| src, test, scripts, docs | Исходники, проверки и документация StoreFlow |
+-| release | Обычный вывод будущей команды сборки Windows |
+-| local-work/stages | Предыдущие этапы: полные комплекты EXE/ASAR, установщики, копии исходников и исторические тестовые данные |
+-| local-work/profiles/main | Сохранённый профиль прежней работы; главный ярлык открывает его последней сборкой |
+-| local-work/profiles/example | Отдельный профиль примера торговой автоматизации |
+-| local-work/example/in и out | Книга примера и отчёты. Пути сокращены для установленного Excel |
+-| local-work/archives | Сохранённые архивы и safety snapshots |
+-| local-work/CURRENT.json | Относительные пути к выбранной последней сборке и двум профилям |
+-| local-work/layout-20261023 | Карта переноса, контрольные суммы и резервные копии изменённых настроек |
+-| prompts/storeflow | Промпты для StoreFlow с обновлёнными путями |
+-| audit-evidence | Отчёты завершённых этапов и подтверждение переноса |
+-
+-local-work исключён из Git, чтобы EXE, кеши, профили и временные проверки не попадали в исходники. Прежние архивы сохранены целиком. Исторические отчёты могут содержать прежние абсолютные пути: это запись места исходной проверки. Актуальную карту смотрите в audit-evidence/20261023-storeflow-layout.
+-
+-## Следующие доработки
+-
+-Менять код StoreFlow следует в этом проекте. Сборку выполнять из его корня. Обычный npm run build:win выводит результат в release; отдельный этап можно складывать в local-work/stages/<имя-этапа>/artifacts-final через STOREFLOW_BUILD_OUT.
+-
+-Готовый EXE сам по себе не обновляется при изменении исходников. После новой проверенной сборки обновите bundle/manifest в local-work/CURRENT.json. Сохраните выбранный profile, чтобы смена версии не создавала пустую рабочую область. Ярлыки и OPEN_STOREFLOW.ps1 при этом сохраняют своё расположение.
+-
+-Запуски тестов и архивные инструменты выполняйте в отдельных профилях. Старые патчи уже применены, повторно запускать изменяющие инструменты завершённых этапов не нужно.
++# StoreFlow: разработка и запуск
++
++Эта папка — основной проект StoreFlow. Здесь находятся актуальные исходники, документация, результаты сборок и локальные тестовые профили. Отдельный Telegram-бот остаётся в D:/Проекты/AI_BOT.
++
++## Открыть последнюю проверенную программу
++
++Дважды нажмите **«Запустить StoreFlow.lnk»** в этой папке. Ярлык использует OPEN_STOREFLOW.ps1: он проверяет SHA-256 EXE/ASAR, наличие компонентов Electron и открывает последнюю выбранную сборку с прежним локальным профилем. Торговая работа, сохранённая в старом профиле, сохранена.
++
++Для отдельного примера новой торговой автоматизации есть **«StoreFlow — пример.lnk»**. В нём подготовлены сценарий «Пример: переместить 5» и тестовая книга. Профиль примера не смешивается с предыдущей работой. Порядок — local-work/stages/storeflow-trade-workflow-20261023/PREVIEW_QUICKSTART.md.
++
++После появления окна дождитесь загрузки интерфейса. Мгновенное закрытие во время запуска может вызвать 20-секундное ожидание и предупреждение о завершении. Этот отдельный случай зафиксирован в audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md; обычное закрытие после загрузки проверено.
++
++Это локальные запуски с отдельными профилями. Установленная программа и её рабочая база в AppData остаются самостоятельными. Установщик здесь не запускался.
++
++## Расположение
++
++| Папка или файл | Назначение |
++|---|---|
++| src, test, scripts, docs | Исходники, проверки и документация StoreFlow |
++| release | Обычный вывод будущей команды сборки Windows |
++| local-work/stages | Предыдущие этапы: полные комплекты EXE/ASAR, установщики, копии исходников и исторические тестовые данные |
++| local-work/profiles/main | Сохранённый профиль прежней работы; главный ярлык открывает его последней сборкой |
++| local-work/profiles/example | Отдельный профиль примера торговой автоматизации |
++| local-work/example/in и out | Книга примера и отчёты. Пути сокращены для установленного Excel |
++| local-work/archives | Сохранённые архивы и safety snapshots |
++| local-work/CURRENT.json | Относительные пути к выбранной последней сборке и двум профилям |
++| SELECT_STOREFLOW_BUILD.ps1 | Проверка и выбор другого комплекта с сохранением профилей |
++| local-work/selection-history | Предыдущие настройки выбора сборки; пользовательские данные сюда не копируются |
++| local-work/layout-20261023 | Карта переноса, контрольные суммы и резервные копии изменённых настроек |
++| prompts/storeflow | Промпты для StoreFlow с обновлёнными путями |
++| audit-evidence | Отчёты завершённых этапов и подтверждение переноса |
++
++local-work исключён из Git, чтобы EXE, кеши, профили и временные проверки не попадали в исходники. Прежние архивы сохранены целиком. Исторические отчёты могут содержать прежние абсолютные пути: это запись места исходной проверки. Актуальную карту смотрите в audit-evidence/20261023-storeflow-layout.
++
++## Следующие доработки
++
++Менять код StoreFlow следует в этом проекте. Сборку выполнять из его корня. Обычный npm run build:win выводит результат в release; отдельный этап можно складывать в local-work/stages/<имя-этапа>/artifacts-final через STOREFLOW_BUILD_OUT.
++
++Готовый EXE сам по себе не обновляется при изменении исходников. После новой проверенной сборки выберите её через SELECT_STOREFLOW_BUILD.ps1. Он сохраняет main/example профили и дополнительные настройки CURRENT.json, проверяет все файлы manifest, атомарно меняет выбор и сохраняет предыдущий JSON. Ярлыки остаются прежними.
++
++## Проверить запуск без открытия программы
++
++Откройте PowerShell в этой папке:
++
++```powershell
++.\OPEN_STOREFLOW.ps1 -Check
++.\OPEN_STOREFLOW.ps1 -Example -Check
++```
++
++Обе команды только читают файлы: не запускают EXE, не создают профили и не записывают диагностику. Результат показывает версию из manifest, путь EXE, оба профиля, число проверенных SHA-256 и найденных компонентов Electron. Проверка хешей запуска относится к EXE/ASAR; для остальных компонентов Electron проверяется наличие и непустое содержимое.
++
++Отсутствующий профиль или его storeflow.sqlite останавливает запуск. Проверьте путь в CURRENT.json и найдите сохранённый профиль, прежде чем менять настройки: пустая рабочая область автоматически не создаётся. Если запуск из ярлыка завершился ошибкой, появится сообщение, а подробности сохранятся в local-work/launcher-error.txt. Успешная запись local-work/last-launch.json означает передачу команды процессу; сама по себе она не подтверждает загрузку интерфейса.
++
++## Выбрать следующую проверенную сборку
++
++Пример для уже имеющегося текущего комплекта — сначала только проверка:
++
++```powershell
++.\SELECT_STOREFLOW_BUILD.ps1 `
++  -Bundle 'local-work/stages/storeflow-trade-workflow-20261023/artifacts-final' `
++  -Manifest 'local-work/stages/storeflow-trade-workflow-20261023/artifacts.json' `
++  -Check
++```
++
++Для будущего этапа укажите его bundle и manifest, созданный scripts/verify-package.mjs. У manifest должны совпасть SHA-256 всех перечисленных файлов. Используются относительные имена файлов внутри комплекта; историческое absolutePath в manifest не определяет место запуска. Проверка не меняет выбранную сборку. После успешной проверки закройте локальный StoreFlow и повторите ту же команду без `-Check`.
++
++Команда принимает только пути внутри проекта и отклоняет junction/ссылки. Пока локальный StoreFlow работает, переключение на другой комплект запрещено. Повторный выбор того же комплекта не переписывает CURRENT.json и не создаёт новую историю.
++
++## Вернуть предыдущий выбор комплекта
++
++```powershell
++.\SELECT_STOREFLOW_BUILD.ps1 -Previous -Check
++.\SELECT_STOREFLOW_BUILD.ps1 -Previous
++```
++
++Вторую команду выполняйте после закрытия локального StoreFlow. Предыдущий комплект сначала заново проверяется; повреждённый или удалённый комплект выбран не будет. Сохраняются нынешние main/example профили, включая изменения их путей после прошлого выбора. Возвращается только выбор исполняемых файлов: БД, документы и работа пользователя не откатываются. Это не подтверждение совместимости старой версии с данными, изменёнными более новой версией. История настроек хранится в local-work/selection-history; исходный JSON сохраняется побайтно.
++
++При первой работе с командой предыдущего выбора ещё нет. Сначала должен состояться хотя бы один реальный выбор другого комплекта.
++
++Запуски тестов и архивные инструменты выполняйте в отдельных профилях. Старые патчи уже применены, повторно запускать изменяющие инструменты завершённых этапов не нужно.
+diff --git a/SELECT_STOREFLOW_BUILD.ps1 b/SELECT_STOREFLOW_BUILD.ps1
+new file mode 100644
+--- /dev/null
++++ b/SELECT_STOREFLOW_BUILD.ps1
+@@ -0,0 +1,54 @@
++﻿[CmdletBinding(DefaultParameterSetName = 'Select')]
++param(
++  [Parameter(Mandatory = $true, ParameterSetName = 'Select')][string]$Bundle,
++  [Parameter(Mandatory = $true, ParameterSetName = 'Select')][string]$Manifest,
++  [Parameter(Mandatory = $true, ParameterSetName = 'Previous')][switch]$Previous,
++  [switch]$Check
++)
++[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
++$ErrorActionPreference = 'Stop'
++$selectionLock = $null
++$temporaryFile = $null
++try {
++  . (Join-Path $PSScriptRoot 'scripts/storeflow-local.ps1')
++  if (-not $Check) { $selectionLock = Enter-StoreFlowSelectionLock $PSScriptRoot }
++  $current = Read-StoreFlowConfiguration $PSScriptRoot
++  $target = $current | ConvertTo-Json -Depth 32 | ConvertFrom-Json
++  if ($Previous) {
++    $history = Resolve-StoreFlowPath -Root $PSScriptRoot -Relative 'local-work/selection-history' -Kind Directory
++    $previousFile = Get-ChildItem -LiteralPath $history -Filter '*.json' -File | Sort-Object Name -Descending | Select-Object -First 1
++    if (-not $previousFile) { throw 'Предыдущий выбор сборки ещё не сохранён' }
++    $old = Read-StoreFlowConfiguration -Root $PSScriptRoot -Relative (Get-StoreFlowRelativePath $PSScriptRoot $previousFile.FullName)
++    $target.bundle = $old.bundle
++    $target.manifest = $old.manifest
++  } else {
++    $target.bundle = $Bundle
++    $target.manifest = $Manifest
++  }
++  $selection = Test-StoreFlowSelection -Root $PSScriptRoot -Configuration $target -AllManifestFiles
++  $target.bundle = Get-StoreFlowRelativePath $PSScriptRoot $selection.bundle
++  $target.manifest = Get-StoreFlowRelativePath $PSScriptRoot $selection.manifest
++  $changed = $current.bundle.Replace('\', '/') -ne $target.bundle -or $current.manifest.Replace('\', '/') -ne $target.manifest
++  $backupRelative = $null
++  if (-not $Check -and $changed) {
++    Assert-StoreFlowClosed $PSScriptRoot
++    $history = Resolve-StoreFlowPath -Root $PSScriptRoot -Relative 'local-work/selection-history' -Kind Directory -AllowMissing
++    if (-not (Test-Path -LiteralPath $history)) { $null = New-Item -ItemType Directory -Path $history }
++    $name = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffffffZ') + '-' + [Guid]::NewGuid().ToString('N')
++    $backupRelative = 'local-work/selection-history/' + $name + '.json'
++    $backup = Resolve-StoreFlowPath -Root $PSScriptRoot -Relative $backupRelative -Kind File -AllowMissing
++    $temporaryFile = Resolve-StoreFlowPath -Root $PSScriptRoot -Relative ('local-work/.CURRENT-' + $name + '.tmp') -Kind File -AllowMissing
++    $currentFile = Resolve-StoreFlowPath -Root $PSScriptRoot -Relative 'local-work/CURRENT.json' -Kind File
++    [IO.File]::WriteAllText($temporaryFile, (($target | ConvertTo-Json -Depth 32) + "`r`n"), [Text.UTF8Encoding]::new($false))
++    # NTFS replaces the selection and saves its previous bytes in one operation.
++    [IO.File]::Replace($temporaryFile, $currentFile, $backup)
++    $temporaryFile = $null
++  }
++  [ordered]@{ checkOnly = [bool]$Check; changed = $changed; applied = (-not $Check -and $changed); backup = $backupRelative; selection = $selection; note = 'Меняется только выбор комплекта. Профили и их данные не откатываются.' } | ConvertTo-Json -Depth 6
++} catch {
++  Write-Error $_.Exception.Message -ErrorAction Continue
++  exit 1
++} finally {
++  if ($temporaryFile -and [IO.File]::Exists($temporaryFile)) { [IO.File]::Delete($temporaryFile) }
++  if ($selectionLock) { $selectionLock.Dispose() }
++}
+diff --git a/scripts/storeflow-local.ps1 b/scripts/storeflow-local.ps1
+new file mode 100644
+--- /dev/null
++++ b/scripts/storeflow-local.ps1
+@@ -0,0 +1,154 @@
++﻿# Shared by the local launcher and build selector. Windows PowerShell 5.1 compatible.
++function Get-StoreFlowSha256([string]$File) {
++  $algorithm = [Security.Cryptography.SHA256]::Create()
++  $stream = $null
++  try {
++    $stream = [IO.File]::OpenRead($File)
++    return [BitConverter]::ToString($algorithm.ComputeHash($stream)).Replace('-', '').ToLowerInvariant()
++  } finally {
++    if ($stream) { $stream.Dispose() }
++    $algorithm.Dispose()
++  }
++}
++
++function Resolve-StoreFlowPath {
++  param([string]$Root, [string]$Relative, [ValidateSet('File', 'Directory')][string]$Kind, [switch]$AllowMissing)
++  if ([string]::IsNullOrWhiteSpace($Relative) -or [IO.Path]::IsPathRooted($Relative) -or $Relative.Contains(':')) {
++    throw "Ожидается непустой относительный путь внутри StoreFlow: $Relative"
++  }
++  $rootPath = [IO.Path]::GetFullPath($Root).TrimEnd('\', '/')
++  $resolved = [IO.Path]::GetFullPath((Join-Path $rootPath $Relative)).TrimEnd('\', '/')
++  if (-not $resolved.StartsWith($rootPath + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
++    throw "Путь вышел за папку StoreFlow: $Relative"
++  }
++  $ancestor = $resolved
++  while ($ancestor -and $ancestor.Length -ge $rootPath.Length) {
++    # Get-Item also detects a dangling link, unlike Test-Path on its target.
++    $item = Get-Item -LiteralPath $ancestor -Force -ErrorAction SilentlyContinue
++    if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
++      throw "Путь StoreFlow не должен проходить через ссылку или junction: $Relative"
++    }
++    $ancestor = [IO.Path]::GetDirectoryName($ancestor)
++  }
++  if (Test-Path -LiteralPath $resolved) {
++    $item = Get-Item -LiteralPath $resolved -Force
++    if (($Kind -eq 'Directory') -ne [bool]$item.PSIsContainer) { throw "Неверный тип пути StoreFlow: $Relative" }
++  } elseif (-not $AllowMissing) { throw "Не найден путь StoreFlow: $Relative" }
++  return $resolved
++}
++
++function Get-StoreFlowRelativePath([string]$Root, [string]$Absolute) {
++  return $Absolute.Substring([IO.Path]::GetFullPath($Root).TrimEnd('\', '/').Length + 1).Replace('\', '/')
++}
++
++function Read-StoreFlowConfiguration([string]$Root, [string]$Relative = 'local-work/CURRENT.json') {
++  $file = Resolve-StoreFlowPath -Root $Root -Relative $Relative -Kind File
++  $configuration = [IO.File]::ReadAllText($file, [Text.Encoding]::UTF8) | ConvertFrom-Json
++  if ($null -eq $configuration -or $configuration -is [array] -or $configuration -isnot [pscustomobject]) {
++    throw 'Ожидается JSON-объект настроек StoreFlow'
++  }
++  foreach ($field in @('bundle', 'manifest', 'profile', 'exampleProfile')) {
++    if ($configuration.PSObject.Properties.Name -notcontains $field -or $configuration.$field -isnot [string]) {
++      throw "Отсутствует строковое поле настроек StoreFlow: $field"
++    }
++  }
++  return $configuration
++}
++
++function Test-StoreFlowSelection {
++  param([string]$Root, [pscustomobject]$Configuration, [switch]$Example, [switch]$AllManifestFiles)
++  $bundle = Resolve-StoreFlowPath -Root $Root -Relative $Configuration.bundle -Kind Directory
++  $manifest = Resolve-StoreFlowPath -Root $Root -Relative $Configuration.manifest -Kind File
++  $profiles = @()
++  foreach ($field in @('profile', 'exampleProfile')) {
++    $selected = $AllManifestFiles -or ($Example -and $field -eq 'exampleProfile') -or (-not $Example -and $field -eq 'profile')
++    $profiles += Resolve-StoreFlowPath -Root $Root -Relative $Configuration.$field -Kind Directory -AllowMissing:(-not $selected)
++    # A typo must not silently create a fresh working area. Do not open SQLite here.
++    if ($selected) { $null = Resolve-StoreFlowPath -Root $Root -Relative ($Configuration.$field + '/storeflow.sqlite') -Kind File }
++  }
++  if ($profiles[0] -eq $profiles[1]) { throw 'Основной профиль и профиль примера должны быть разными' }
++  $metadata = [IO.File]::ReadAllText($manifest, [Text.Encoding]::UTF8) | ConvertFrom-Json
++  if ($null -eq $metadata -or $metadata.PSObject.Properties.Name -notcontains 'files' -or @($metadata.files).Count -eq 0) {
++    throw 'В manifest StoreFlow отсутствует список файлов'
++  }
++  $required = @('win-unpacked/StoreFlow Business Manager.exe', 'win-unpacked/resources/app.asar')
++  $requiredPaths = @{}
++  foreach ($relative in $required) {
++    $absolute = Resolve-StoreFlowPath -Root $Root -Relative ($Configuration.bundle + '/' + $relative) -Kind File
++    $requiredPaths[$absolute] = $true
++  }
++  $seen = @{}
++  $verified = 0
++  foreach ($entry in $metadata.files) {
++    if ($null -eq $entry -or $entry.file -isnot [string] -or $entry.sha256 -isnot [string] -or $entry.sha256 -notmatch '^[a-fA-F0-9]{64}$') {
++      throw 'Некорректный файл или SHA-256 в manifest StoreFlow'
++    }
++    $absolute = Resolve-StoreFlowPath -Root $Root -Relative ($Configuration.bundle + '/' + $entry.file) -Kind File
++    if ([IO.Path]::IsPathRooted($entry.file) -or -not $absolute.StartsWith($bundle + '\', [StringComparison]::OrdinalIgnoreCase)) {
++      throw "Файл manifest вышел за комплект StoreFlow: $($entry.file)"
++    }
++    if ($seen.ContainsKey($absolute)) { throw "Повтор файла в manifest StoreFlow: $($entry.file)" }
++    $seen[$absolute] = $true
++    if ($AllManifestFiles -or $requiredPaths.ContainsKey($absolute)) {
++      if ((Get-StoreFlowSha256 $absolute) -ne $entry.sha256) { throw "Контрольная сумма StoreFlow не совпала: $($entry.file)" }
++      if ((Get-Item -LiteralPath $absolute).Length -eq 0) { throw "Пустой файл комплекта StoreFlow: $($entry.file)" }
++      if ($entry.PSObject.Properties.Name -contains 'bytes') {
++        if ($entry.bytes -isnot [valuetype] -or (Get-Item -LiteralPath $absolute).Length -ne $entry.bytes) {
++          throw "Размер файла StoreFlow не совпал: $($entry.file)"
++        }
++      }
++      $verified++
++    }
++  }
++  foreach ($relative in $required) {
++    $absolute = Resolve-StoreFlowPath -Root $Root -Relative ($Configuration.bundle + '/' + $relative) -Kind File
++    if (-not $seen.ContainsKey($absolute)) { throw "В manifest отсутствует файл StoreFlow: $relative" }
++  }
++  # Presence checks for Electron's runtime; hashes cover only manifest entries.
++  $runtime = @('chrome_100_percent.pak', 'chrome_200_percent.pak', 'resources.pak', 'icudtl.dat', 'ffmpeg.dll', 'snapshot_blob.bin', 'v8_context_snapshot.bin', 'd3dcompiler_47.dll', 'dxcompiler.dll', 'dxil.dll', 'vk_swiftshader.dll', 'vk_swiftshader_icd.json', 'vulkan-1.dll', 'locales/ru.pak')
++  foreach ($file in $runtime) {
++    $absolute = Resolve-StoreFlowPath -Root $Root -Relative ($Configuration.bundle + '/win-unpacked/' + $file) -Kind File
++    if ((Get-Item -LiteralPath $absolute).Length -eq 0) { throw "Пустой компонент Electron: $file" }
++  }
++  $version = if ($metadata.PSObject.Properties.Name -contains 'version') { $metadata.version } else { $null }
++  return [ordered]@{
++    exe = Join-Path $bundle 'win-unpacked/StoreFlow Business Manager.exe'
++    bundle = $bundle; manifest = $manifest; version = $version
++    profile = $(if ($Example) { $profiles[1] } else { $profiles[0] })
++    mainProfile = $profiles[0]; exampleProfile = $profiles[1]; example = [bool]$Example
++    hashesValid = $true; manifestFilesHashed = $verified; runtimeFilesPresent = $runtime.Count
++  }
++}
++
++function Enter-StoreFlowSelectionLock([string]$Root) {
++  $file = Resolve-StoreFlowPath -Root $Root -Relative 'local-work/selection.lock' -Kind File -AllowMissing
++  try { return [IO.File]::Open($file, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None) }
++  catch { throw 'Другой запуск или выбор сборки StoreFlow ещё выполняется. Повторите команду после его завершения.' }
++}
++
++function Assert-StoreFlowClosed([string]$Root) {
++  $prefix = [IO.Path]::GetFullPath($Root).TrimEnd('\', '/') + '\'
++  foreach ($process in [Diagnostics.Process]::GetProcessesByName('StoreFlow Business Manager')) {
++    try {
++      if ($process.HasExited) { continue }
++      $file = $process.MainModule.FileName
++      if ($file.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) {
++        throw "Закройте локальный StoreFlow перед сменой сборки (PID $($process.Id))."
++      }
++    } finally { $process.Dispose() }
++  }
++}
++
++function Show-StoreFlowLaunchError([string]$Root, [string]$Message, [string]$Detail, [switch]$Check) {
++  if (-not $Check) {
++    try {
++      $file = Resolve-StoreFlowPath -Root $Root -Relative 'local-work/launcher-error.txt' -Kind File -AllowMissing
++      [IO.File]::WriteAllText($file, $Detail, [Text.UTF8Encoding]::new($true))
++    } catch { Write-Warning $_.Exception.Message }
++    try {
++      Add-Type -AssemblyName System.Windows.Forms
++      $null = [Windows.Forms.MessageBox]::Show($Message + "`n`nИнструкция: START_HERE.md. Подробности: local-work/launcher-error.txt.", 'Не удалось запустить StoreFlow', 'OK', 'Error')
++    } catch { Write-Warning $_.Exception.Message }
++  }
++  Write-Error $Message -ErrorAction Continue
++}
+diff --git a/test/local-launcher.test.ts b/test/local-launcher.test.ts
+new file mode 100644
+--- /dev/null
++++ b/test/local-launcher.test.ts
+@@ -0,0 +1,235 @@
++import {afterEach, beforeEach, describe, expect, test} from "vitest";
++import fs from "node:fs";
++import path from "node:path";
++import {createHash} from "node:crypto";
++import {spawnSync} from "node:child_process";
++
++const project = process.cwd();
++const fixtureParent = path.join(project, "local-work", "launcher-tests");
++const powershell = path.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
++const runtime = ["chrome_100_percent.pak", "chrome_200_percent.pak", "resources.pak", "icudtl.dat", "ffmpeg.dll", "snapshot_blob.bin", "v8_context_snapshot.bin", "d3dcompiler_47.dll", "dxcompiler.dll", "dxil.dll", "vk_swiftshader.dll", "vk_swiftshader_icd.json", "vulkan-1.dll", "locales/ru.pak"];
++const sha = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
++let root: string;
++const file = (relative: string) => path.join(root, relative);
++function write(relative: string, value: string | Buffer) {
++  fs.mkdirSync(path.dirname(file(relative)), {recursive: true});
++  fs.writeFileSync(file(relative), value);
++}
++function config(patch: Record<string, unknown> = {}) {
++  const value = {...JSON.parse(fs.readFileSync(file("local-work/CURRENT.json"), "utf8")), ...patch};
++  write("local-work/CURRENT.json", JSON.stringify(value));
++}
++function makeBundle(name: string) {
++  for (const relative of ["StoreFlow Business Manager.exe", "resources/app.asar", ...runtime]) write(`${name}/win-unpacked/${relative}`, `synthetic ${name} ${relative}`);
++  write(`${name}/Setup.exe`, `synthetic ${name} installer`);
++  const files = ["win-unpacked/StoreFlow Business Manager.exe", "win-unpacked/resources/app.asar", "Setup.exe"].map(relative => {
++    const bytes = fs.readFileSync(file(`${name}/${relative}`));
++    return {file: relative, bytes: bytes.length, sha256: sha(bytes)};
++  });
++  write(`${name}/manifest.json`, JSON.stringify({version: "fixture", files}));
++}
++function manifest(edit: (value: {files: {file: string; bytes: number; sha256: string}[]}) => void, name = "new") {
++  const value = JSON.parse(fs.readFileSync(file(`${name}/manifest.json`), "utf8"));
++  edit(value);
++  write(`${name}/manifest.json`, JSON.stringify(value));
++}
++function run(script: string, args: string[] = []) {
++  return spawnSync(powershell, ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", file(script), ...args], {cwd: root, encoding: "utf8", windowsHide: true, timeout: 20000});
++}
++const select = (args: string[] = []) => run("SELECT_STOREFLOW_BUILD.ps1", ["-Bundle", "new", "-Manifest", "new/manifest.json", ...args]);
++function snapshot() {
++  return fs.readdirSync(root, {recursive: true}).map(String).filter(relative => fs.statSync(file(relative)).isFile()).sort().map(relative => ({relative, bytes: sha(fs.readFileSync(file(relative))), mtime: fs.statSync(file(relative)).mtimeMs}));
++}
++function successful(result: ReturnType<typeof run>) {
++  expect(result.error).toBeUndefined();
++  expect(result.status, result.stderr).toBe(0);
++  return JSON.parse(result.stdout.replace(/^\uFEFF/, ""));
++}
++
++describe.skipIf(process.platform !== "win32")("local StoreFlow launch and build selection in Windows PowerShell 5.1", () => {
++  beforeEach(() => {
++    fs.mkdirSync(fixtureParent, {recursive: true});
++    root = fs.mkdtempSync(path.join(fixtureParent, "case-"));
++    for (const relative of ["OPEN_STOREFLOW.ps1", "SELECT_STOREFLOW_BUILD.ps1", "scripts/storeflow-local.ps1"]) write(relative, fs.readFileSync(path.join(project, relative)));
++    makeBundle("old");
++    makeBundle("new");
++    write("local-work/profiles/main/storeflow.sqlite", "main data sentinel, never opened");
++    write("local-work/profiles/example/storeflow.sqlite", "example data sentinel, never opened");
++    write("local-work/CURRENT.json", JSON.stringify({bundle: "old", manifest: "old/manifest.json", profile: "local-work/profiles/main", exampleProfile: "local-work/profiles/example", retained: {text: "Прежняя работа", number: 7}}));
++  });
++  afterEach(() => {
++    if (path.dirname(root) !== fixtureParent || !path.basename(root).startsWith("case-")) throw new Error("Unsafe fixture cleanup");
++    fs.rmSync(root, {recursive: true, force: true});
++  });
++
++  test("-Check validates the main profile without any file writes", () => {
++    const before = snapshot();
++    const value = successful(run("OPEN_STOREFLOW.ps1", ["-Check"]));
++    expect(value.profile).toBe(file("local-work/profiles/main"));
++    expect(value.manifestFilesHashed).toBe(2);
++    expect(snapshot()).toEqual(before);
++  });
++  test("-Example -Check selects a different existing profile without file writes", () => {
++    const before = snapshot();
++    const value = successful(run("OPEN_STOREFLOW.ps1", ["-Example", "-Check"]));
++    expect(value.profile).toBe(file("local-work/profiles/example"));
++    expect(snapshot()).toEqual(before);
++  });
++  test("a missing profile is rejected and never created", () => {
++    config({profile: "local-work/profiles/typo"});
++    const before = snapshot();
++    expect(run("OPEN_STOREFLOW.ps1", ["-Check"]).status).toBe(1);
++    expect(fs.existsSync(file("local-work/profiles/typo"))).toBe(false);
++    expect(snapshot()).toEqual(before);
++  });
++  test("an empty existing profile directory cannot replace saved work", () => {
++    fs.unlinkSync(file("local-work/profiles/main/storeflow.sqlite"));
++    expect(run("OPEN_STOREFLOW.ps1", ["-Check"]).status).toBe(1);
++  });
++  test("main and example cannot silently share one profile", () => {
++    config({exampleProfile: "local-work/profiles/main"});
++    expect(run("OPEN_STOREFLOW.ps1", ["-Check"]).status).toBe(1);
++  });
++  test("missing demo material does not prevent opening an existing main profile", () => {
++    config({exampleProfile: "local-work/profiles/missing-demo", exampleInput: "missing.xlsx", exampleOutput: "missing-output"});
++    expect(successful(run("OPEN_STOREFLOW.ps1", ["-Check"])).profile).toBe(file("local-work/profiles/main"));
++    expect(run("OPEN_STOREFLOW.ps1", ["-Example", "-Check"]).status).toBe(1);
++    expect(fs.existsSync(file("local-work/profiles/missing-demo"))).toBe(false);
++  });
++  test.each(["../outside", "C:/outside", "", "old:stream"])("rejects invalid bundle path %j", bundle => {
++    const before = fs.readFileSync(file("local-work/CURRENT.json"));
++    const result = run("SELECT_STOREFLOW_BUILD.ps1", ["-Bundle", bundle, "-Manifest", "new/manifest.json", "-Check"]);
++    expect(result.status).not.toBe(0);
++    expect(fs.readFileSync(file("local-work/CURRENT.json"))).toEqual(before);
++  });
++  test("a nested runtime junction cannot bypass the project boundary", () => {
++    fs.rmSync(file("old/win-unpacked/resources"), {recursive: true});
++    fs.symlinkSync(file("new/win-unpacked/resources"), file("old/win-unpacked/resources"), "junction");
++    const result = run("OPEN_STOREFLOW.ps1", ["-Check"]);
++    expect(result.status).toBe(1);
++    expect(result.stderr).toContain("junction");
++    fs.unlinkSync(file("old/win-unpacked/resources"));
++  });
++  test("a profile junction is refused", () => {
++    fs.symlinkSync(file("local-work/profiles/main"), file("local-work/profiles/link"), "junction");
++    config({profile: "local-work/profiles/link"});
++    expect(run("OPEN_STOREFLOW.ps1", ["-Check"]).status).toBe(1);
++    fs.unlinkSync(file("local-work/profiles/link"));
++  });
++  test("a missing Electron component is caught before launch", () => {
++    fs.unlinkSync(file("old/win-unpacked/icudtl.dat"));
++    expect(run("OPEN_STOREFLOW.ps1", ["-Check"]).status).toBe(1);
++  });
++  test.each(["win-unpacked/StoreFlow Business Manager.exe", "win-unpacked/resources/app.asar"])("rejects a corrupted %s", relative => {
++    write(`old/${relative}`, "corrupted");
++    expect(run("OPEN_STOREFLOW.ps1", ["-Check"]).status).toBe(1);
++  });
++  test.each(["win-unpacked\\resources\\app.asar", "win-unpacked/./resources/app.asar"])("hashes critical files even when manifest uses equivalent spelling %s", spelling => {
++    manifest(value => {value.files[1].file = spelling;}, "old");
++    expect(successful(run("OPEN_STOREFLOW.ps1", ["-Check"])).manifestFilesHashed).toBe(2);
++    write("old/win-unpacked/resources/app.asar", "corruption must still be detected");
++    expect(run("OPEN_STOREFLOW.ps1", ["-Check"]).status).toBe(1);
++  });
++  test("selector -Check hashes every manifest file and writes nothing", () => {
++    const before = snapshot();
++    const value = successful(select(["-Check"]));
++    expect(value.selection.manifestFilesHashed).toBe(3);
++    expect(value.applied).toBe(false);
++    expect(snapshot()).toEqual(before);
++  });
++  test("a corrupted installer also prevents selection", () => {
++    write("new/Setup.exe", "corrupted installer");
++    const before = fs.readFileSync(file("local-work/CURRENT.json"));
++    expect(select().status).toBe(1);
++    expect(fs.readFileSync(file("local-work/CURRENT.json"))).toEqual(before);
++  });
++  test.each(["duplicate", "bad hash", "missing required", "wrong size", "escape"])("rejects %s in manifest without changing the selection", problem => {
++    manifest(value => {
++      if (problem === "duplicate") value.files.push({...value.files[0], file: "win-unpacked/./StoreFlow Business Manager.exe"});
++      if (problem === "bad hash") value.files[0].sha256 = "invalid";
++      if (problem === "missing required") value.files.splice(1, 1);
++      if (problem === "wrong size") value.files[0].bytes++;
++      if (problem === "escape") value.files[0].file = "../old/win-unpacked/StoreFlow Business Manager.exe";
++    });
++    const before = fs.readFileSync(file("local-work/CURRENT.json"));
++    expect(select().status).toBe(1);
++    expect(fs.readFileSync(file("local-work/CURRENT.json"))).toEqual(before);
++  });
++  test("invalid CURRENT JSON does not trigger default profiles", () => {
++    write("local-work/CURRENT.json", "{broken");
++    expect(run("OPEN_STOREFLOW.ps1", ["-Check"]).status).toBe(1);
++  });
++  test("an empty manifest is refused", () => {
++    write("new/manifest.json", "{}");
++    expect(select(["-Check"]).status).toBe(1);
++  });
++  test("selection saves the exact previous configuration and preserves both profiles and extra fields", () => {
++    const before = fs.readFileSync(file("local-work/CURRENT.json"));
++    const main = fs.readFileSync(file("local-work/profiles/main/storeflow.sqlite"));
++    const example = fs.readFileSync(file("local-work/profiles/example/storeflow.sqlite"));
++    const value = successful(select());
++    expect(value.applied).toBe(true);
++    expect(fs.readFileSync(file(value.backup))).toEqual(before);
++    const current = JSON.parse(fs.readFileSync(file("local-work/CURRENT.json"), "utf8"));
++    expect(current).toMatchObject({bundle: "new", manifest: "new/manifest.json", profile: "local-work/profiles/main", exampleProfile: "local-work/profiles/example", retained: {text: "Прежняя работа", number: 7}});
++    expect(fs.readFileSync(file("local-work/profiles/main/storeflow.sqlite"))).toEqual(main);
++    expect(fs.readFileSync(file("local-work/profiles/example/storeflow.sqlite"))).toEqual(example);
++    expect(fs.readdirSync(file("local-work")).some(name => name.endsWith(".tmp"))).toBe(false);
++  });
++  test("the same selection is a no-op without extra history", () => {
++    successful(select());
++    const before = snapshot();
++    const result = successful(select());
++    expect(result.applied).toBe(false);
++    expect(snapshot()).toEqual(before);
++  });
++  test("equivalent path spelling does not create a false build change", () => {
++    const value = successful(run("SELECT_STOREFLOW_BUILD.ps1", ["-Bundle", "old/", "-Manifest", "old/./manifest.json", "-Check"]));
++    expect(value.changed).toBe(false);
++  });
++  test("a concurrent selection lock refuses the change without touching CURRENT", () => {
++    write("local-work/selection.lock", "");
++    write("hold-lock.ps1", "$held = [IO.File]::Open((Join-Path $PSScriptRoot 'local-work/selection.lock'), 'Open', 'ReadWrite', 'None')\n& (Join-Path $PSScriptRoot 'SELECT_STOREFLOW_BUILD.ps1') -Bundle new -Manifest new/manifest.json\nexit $LASTEXITCODE\n");
++    const before = fs.readFileSync(file("local-work/CURRENT.json"));
++    expect(run("hold-lock.ps1").status).toBe(1);
++    expect(fs.readFileSync(file("local-work/CURRENT.json"))).toEqual(before);
++  });
++  test("failed atomic replacement leaves the previous selection intact and removes its temporary file", () => {
++    write("hold-current.ps1", "$held = [IO.File]::Open((Join-Path $PSScriptRoot 'local-work/CURRENT.json'), 'Open', 'Read', 'Read')\n& (Join-Path $PSScriptRoot 'SELECT_STOREFLOW_BUILD.ps1') -Bundle new -Manifest new/manifest.json\nexit $LASTEXITCODE\n");
++    const before = fs.readFileSync(file("local-work/CURRENT.json"));
++    expect(run("hold-current.ps1").status).toBe(1);
++    expect(fs.readFileSync(file("local-work/CURRENT.json"))).toEqual(before);
++    expect(fs.readdirSync(file("local-work")).some(name => name.endsWith(".tmp"))).toBe(false);
++    expect(fs.readdirSync(file("local-work/selection-history"))).toHaveLength(0);
++  });
++  test("missing required configuration fields cannot select a default profile", () => {
++    write("local-work/CURRENT.json", JSON.stringify({bundle: "old", manifest: "old/manifest.json"}));
++    const before = snapshot();
++    expect(run("OPEN_STOREFLOW.ps1", ["-Check"]).status).toBe(1);
++    expect(snapshot()).toEqual(before);
++  });
++  test("previous selection is checked and restored while retaining present-day profiles", () => {
++    successful(select());
++    const before = snapshot();
++    expect(successful(run("SELECT_STOREFLOW_BUILD.ps1", ["-Previous", "-Check"])).selection.bundle).toBe(file("old"));
++    expect(snapshot()).toEqual(before);
++    write("local-work/profiles/later/storeflow.sqlite", "newer user data");
++    config({profile: "local-work/profiles/later"});
++    const value = successful(run("SELECT_STOREFLOW_BUILD.ps1", ["-Previous"]));
++    expect(value.selection.bundle).toBe(file("old"));
++    expect(value.selection.profile).toBe(file("local-work/profiles/later"));
++    expect(fs.readFileSync(file("local-work/profiles/later/storeflow.sqlite"), "utf8")).toBe("newer user data");
++  });
++  test("rollback rejects a damaged old build and keeps the current selection", () => {
++    successful(select());
++    write("old/win-unpacked/resources/app.asar", "corrupt old build");
++    const before = fs.readFileSync(file("local-work/CURRENT.json"));
++    expect(run("SELECT_STOREFLOW_BUILD.ps1", ["-Previous"]).status).toBe(1);
++    expect(fs.readFileSync(file("local-work/CURRENT.json"))).toEqual(before);
++  });
++  test("previous selection with no history gives an error without file writes in check mode", () => {
++    const before = snapshot();
++    expect(run("SELECT_STOREFLOW_BUILD.ps1", ["-Previous", "-Check"]).status).toBe(1);
++    expect(snapshot()).toEqual(before);
++  });
++});
+diff --git a/prompts/storeflow/STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md b/prompts/storeflow/STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md
+new file mode 100644
+--- /dev/null
++++ b/prompts/storeflow/STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md
+@@ -0,0 +1,37 @@
++# StoreFlow: проверка переноса и управление локальными сборками
++
++Применить этот промпт в основном проекте `D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows`.
++Результат — работающие исправления и проверка запуска, с отдельным отчётом текущего этапа.
++
++## Сначала прочитать
++
++- `START_HERE.md`, `AGENTS.md`, `OPEN_STOREFLOW.ps1`, `local-work/CURRENT.json`.
++- `audit-evidence/20261023-storeflow-layout/HANDOFF.md`.
++- `audit-evidence/20261023-storeflow-layout/LOCATIONS.md` и `VERIFICATION.md`.
++- `scripts/verify-package.mjs`, существующие команды сборки и проверки.
++
++## Границы
++
++1. Сохранить незакоммиченные изменения. StoreFlow разрабатывать только в этом проекте; Telegram-бот в AI_BOT не менять.
++2. Не повторять завершённые перемещения, старые патчи и изменяющие инструменты прошлых этапов.
++3. Рабочую БД `%APPDATA%/storeflow-desktop/storeflow.sqlite` проверять только по метаданным и SHA-256. Запуски приложения и SQLite выполнять с отдельными локальными профилями или их копиями.
++4. Сохранить отдельную установленную программу, её системный ярлык, архивы и предыдущие отчёты. Не устанавливать приложение, не делать commit/push/publish.
++5. Новый этап хранить в `local-work/launcher-20261023`, итоговые доказательства — в `audit-evidence/20261023-storeflow-launcher`.
++
++## Выполнить
++
++1. Сверить новые расположения, ярлыки и контрольные суммы выбранных EXE/ASAR с фактическим комплектом. Проверить запуск сохранённой работы и отдельного примера на изолированных копиях профилей.
++2. Воспроизвести проблему: `OPEN_STOREFLOW.ps1 -Check` создаёт отсутствующий профиль. Проверка должна стать полностью читающей, а ошибка пути к сохранённому профилю должна останавливать запуск с понятным объяснением.
++3. Проверять реальные дочерние пути EXE/ASAR/профилей, отсутствующие компоненты, дубли и некорректные SHA-256 в manifest; не допускать выходов за проект через относительные пути и junction.
++4. Добавить отдельную команду выбора проверенной сборки с предварительным режимом `-Check`. Принимать относительные пути bundle/manifest, проверять все файлы manifest, сохранять выбранные main/example профили и дополнительные настройки CURRENT.json.
++5. Менять CURRENT.json атомарно, сохранять предыдущий выбор и дать явную команду возврата. Возврат меняет только выбор комплекта, не откатывает БД или пользовательские файлы. При запущенном локальном StoreFlow смену сборки отклонять.
++6. Показать понятное сообщение при ошибке запуска из скрытого ярлыка, сохранив детали диагностики. Не выдавать наличие процесса за полную успешную загрузку интерфейса.
++7. Добавить регрессионные проверки Windows PowerShell 5.1: отсутствие записей при `-Check`, отсутствующий профиль, повреждённый файл/manifest, неполный комплект, выход пути, junction, сохранение профилей, атомарный выбор, возврат и отказ без изменения CURRENT.json.
++8. Обновить START_HERE.md с точными рабочими командами. Исторические evidence не переписывать.
++
++## Проверить и сдать
++
++- Прогнать новые проверки скриптов, typecheck, lint и unit. Повторить уместные packaged UI сценарии в изолированных профилях.
++- Проверить реальное окно и операции через текущий EXE. Сверить после проверки хеш рабочей БД и сохранность ранее изменённых исходников.
++- Сохранить HANDOFF.md, VERIFICATION.md, FUNCTION_MATRIX.md, журнал выполненных команд и промежуточных ошибок.
++- Чётко отделить свежие результаты от прошлых прогонов. Новую Windows-сборку выполнять только при изменении поставляемого кода приложения; изменения локальных скриптов не требуют переупаковки неизменённого EXE.

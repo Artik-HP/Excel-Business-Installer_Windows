@@ -1,0 +1,24 @@
+[
+ {
+  "section": "Главная",
+  "theme": "light",
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "nodes": [
+   ".kpi-0 > p ::   Element has insufficient color contrast of 4.39 (foreground color: #c1e3d8, background color: #206e62, font size: 9.0pt (12px), font weight: normal). Expected",
+   ".kpi-0 > span ::   Element has insufficient color contrast of 4.39 (foreground color: #c1e3d8, background color: #206e62, font size: 7.5pt (10px), font weight: normal). Expected"
+  ]
+ },
+ {
+  "section": "Аналитика",
+  "theme": "light",
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "nodes": [
+   ".kpi-0 > p ::   Element has insufficient color contrast of 4.39 (foreground color: #c1e3d8, background color: #206e62, font size: 9.0pt (12px), font weight: normal). Expected",
+   ".kpi-0 > span ::   Element has insufficient color contrast of 4.39 (foreground color: #c1e3d8, background color: #206e62, font size: 7.5pt (10px), font weight: normal). Expected"
+  ]
+ }
+]

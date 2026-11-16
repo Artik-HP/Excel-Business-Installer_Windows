@@ -1,0 +1,709 @@
+[
+  {
+    "file": "audit-evidence\\20261015-technical\\adversarial-results.json",
+    "title": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts",
+    "error": "",
+    "failures": [
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-DATA-01 googleSheets preserves cells wider than the first/header row",
+        "status": "failed",
+        "title": "AUDIT-DATA-01 googleSheets preserves cells wider than the first/header row",
+        "duration": 17.0163,
+        "failureMessages": [
+          "AssertionError: expected [ '007' ] to deeply equal [ '007', 'Tea' ]\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:65:30\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-DATA-01 rest preserves cells wider than the first/header row",
+        "status": "failed",
+        "title": "AUDIT-DATA-01 rest preserves cells wider than the first/header row",
+        "duration": 0.8951999999999316,
+        "failureMessages": [
+          "AssertionError: expected [ '007' ] to deeply equal [ '007', 'Tea' ]\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:65:30\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-XLSX-01 preserves numeric/boolean types through a table roundtrip",
+        "status": "failed",
+        "title": "AUDIT-XLSX-01 preserves numeric/boolean types through a table roundtrip",
+        "duration": 49.97420000000011,
+        "failureMessages": [
+          "AssertionError: expected 's' to be 'n' // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:97:23\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-XLSX-02 decodes Excel serial 1 as 1900-01-01",
+        "status": "failed",
+        "title": "AUDIT-XLSX-02 decodes Excel serial 1 as 1900-01-01",
+        "duration": 5.207600000000184,
+        "failureMessages": [
+          "AssertionError: expected '1899-12-31T00:00:00.000Z' to be '1900-01-01T00:00:00.000Z' // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:110:60\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-DB-01 integrity diagnosis detects lot balance / aggregate / movements divergence",
+        "status": "failed",
+        "title": "AUDIT-DB-01 integrity diagnosis detects lot balance / aggregate / movements divergence",
+        "duration": 44.664999999999964,
+        "failureMessages": [
+          "AssertionError: expected 0 to be greater than 0\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:130:62\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64\n    at run (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)\n    at limiterFn (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:38\n    at Traces.$ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/traces.DT5aQ62U.js:142:27)\n    at trace (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/test.DNmyFkvJ.js:4398:21)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:13"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-RESTORE-01 refuses a restored transfer journal that grants unapproved file-copy paths",
+        "status": "failed",
+        "title": "AUDIT-RESTORE-01 refuses a restored transfer journal that grants unapproved file-copy paths",
+        "duration": 144.36400000000003,
+        "failureMessages": [
+          "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/expect/dist/index.js:1747:17)\n    at _Assertion.propertyGetter (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/chai/index.js:1696:22)\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:162:58\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-REGEX-01 rejects or bounds ambiguous-alternation regex execution",
+        "status": "failed",
+        "title": "AUDIT-REGEX-01 rejects or bounds ambiguous-alternation regex execution",
+        "duration": 1608.1779999999999,
+        "failureMessages": [
+          "AssertionError: expected 'killed-after-1500ms' to be 'bounded' // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:208:19\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-RESTORE-02 does not activate imported folder grants and enabled schedules without rebinding",
+        "status": "failed",
+        "title": "AUDIT-RESTORE-02 does not activate imported folder grants and enabled schedules without rebinding",
+        "duration": 160.7838999999999,
+        "failureMessages": [
+          "AssertionError: expected [ Array(1) ] to deeply equal []\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:241:35\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-RACE-01 a disposed workflow cannot back up the replacement demo database",
+        "status": "failed",
+        "title": "AUDIT-RACE-01 a disposed workflow cannot back up the replacement demo database",
+        "duration": 195.42510000000038,
+        "failureMessages": [
+          "AssertionError: expected [ Array(1) ] to deeply equal []\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:285:31\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      }
+    ]
+  },
+  {
+    "file": "audit-evidence\\20261015-technical\\final-unit-results.json",
+    "title": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts",
+    "error": "",
+    "failures": [
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-DATA-01 googleSheets preserves cells wider than the first/header row",
+        "status": "failed",
+        "title": "AUDIT-DATA-01 googleSheets preserves cells wider than the first/header row",
+        "duration": 33.04729999999995,
+        "failureMessages": [
+          "AssertionError: expected [ '007' ] to deeply equal [ '007', 'Tea' ]\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:65:30\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-DATA-01 rest preserves cells wider than the first/header row",
+        "status": "failed",
+        "title": "AUDIT-DATA-01 rest preserves cells wider than the first/header row",
+        "duration": 2.18119999999999,
+        "failureMessages": [
+          "AssertionError: expected [ '007' ] to deeply equal [ '007', 'Tea' ]\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:65:30\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-XLSX-01 preserves numeric/boolean types through a table roundtrip",
+        "status": "failed",
+        "title": "AUDIT-XLSX-01 preserves numeric/boolean types through a table roundtrip",
+        "duration": 126.93259999999987,
+        "failureMessages": [
+          "AssertionError: expected 's' to be 'n' // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:97:23\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-XLSX-02 decodes Excel serial 1 as 1900-01-01",
+        "status": "failed",
+        "title": "AUDIT-XLSX-02 decodes Excel serial 1 as 1900-01-01",
+        "duration": 15.918700000000172,
+        "failureMessages": [
+          "AssertionError: expected '1899-12-31T00:00:00.000Z' to be '1900-01-01T00:00:00.000Z' // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:110:60\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-DB-01 integrity diagnosis detects lot balance / aggregate / movements divergence",
+        "status": "failed",
+        "title": "AUDIT-DB-01 integrity diagnosis detects lot balance / aggregate / movements divergence",
+        "duration": 186.54489999999987,
+        "failureMessages": [
+          "AssertionError: expected 0 to be greater than 0\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:130:62\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64\n    at run (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)\n    at limiterFn (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:38\n    at Traces.$ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/traces.DT5aQ62U.js:142:27)\n    at trace (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/test.DNmyFkvJ.js:4398:21)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:13"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-RESTORE-01 refuses a restored transfer journal that grants unapproved file-copy paths",
+        "status": "failed",
+        "title": "AUDIT-RESTORE-01 refuses a restored transfer journal that grants unapproved file-copy paths",
+        "duration": 519.8591999999999,
+        "failureMessages": [
+          "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/expect/dist/index.js:1747:17)\n    at _Assertion.propertyGetter (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/chai/index.js:1696:22)\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:162:58\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-REGEX-01 rejects or bounds ambiguous-alternation regex execution",
+        "status": "failed",
+        "title": "AUDIT-REGEX-01 rejects or bounds ambiguous-alternation regex execution",
+        "duration": 1662.2651,
+        "failureMessages": [
+          "AssertionError: expected 'killed-after-1500ms' to be 'bounded' // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:208:19\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-RESTORE-02 does not activate imported folder grants and enabled schedules without rebinding",
+        "status": "failed",
+        "title": "AUDIT-RESTORE-02 does not activate imported folder grants and enabled schedules without rebinding",
+        "duration": 590.9457000000002,
+        "failureMessages": [
+          "AssertionError: expected [ Array(1) ] to deeply equal []\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:241:35\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-RACE-01 a disposed workflow cannot back up the replacement demo database",
+        "status": "failed",
+        "title": "AUDIT-RACE-01 a disposed workflow cannot back up the replacement demo database",
+        "duration": 815.9222999999993,
+        "failureMessages": [
+          "AssertionError: expected [ Array(1) ] to deeply equal []\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:285:31\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      }
+    ]
+  },
+  {
+    "file": "audit-evidence\\20261016-claude-verify\\gap-probe.json",
+    "title": "повторяющиеся составные элементы получают индексы part[1].n, part[2].n"
+  },
+  {
+    "file": "audit-evidence\\20261016-claude-verify\\gap-probe.json",
+    "title": "lowMargin: товары сортируются по возрастанию маржи"
+  },
+  {
+    "file": "audit-evidence\\20261016-claude-verify\\gap-probe.json",
+    "title": "четвёртый сеанс вытесняет самый старый, остальные остаются рабочими"
+  },
+  {
+    "file": "audit-evidence\\20261016-claude-verify\\gap-probe.json",
+    "title": "upload: PUT бинарного файла на путь в корне диска"
+  },
+  {
+    "file": "audit-evidence\\20261016-claude-verify\\vitest.json",
+    "title": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts",
+    "error": "",
+    "failures": [
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-TYPES-UI: real excelExport preserves number and boolean cell types",
+        "status": "failed",
+        "title": "AUD16-TYPES-UI: real excelExport preserves number and boolean cell types",
+        "duration": 245.32310000000007,
+        "failureMessages": [
+          "AssertionError: expected [ '12.5', '5', 'true' ] to deeply equal [ 12.5, 5, true ]\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:46:78\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-TYPES-TEXT: table writer preserves text that resembles decimal or boolean",
+        "status": "failed",
+        "title": "AUD16-TYPES-TEXT: table writer preserves text that resembles decimal or boolean",
+        "duration": 34.51749999999993,
+        "failureMessages": [
+          "AssertionError: expected [ 12.5, true ] to deeply equal [ '12.5', 'true' ]\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:55:96\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-AUTH-READ: unreadable users store must not disable protection",
+        "status": "failed",
+        "title": "AUD16-AUTH-READ: unreadable users store must not disable protection",
+        "duration": 97.89930000000004,
+        "failureMessages": [
+          "AssertionError: expected false to be true // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:69:27\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64\n    at run (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)\n    at limiterFn (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:38\n    at Traces.$ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/traces.DT5aQ62U.js:142:27)\n    at trace (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/test.DNmyFkvJ.js:4398:21)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:13"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-AUTH-DIRECTORY: real filesystem read error must not mean first run",
+        "status": "failed",
+        "title": "AUD16-AUTH-DIRECTORY: real filesystem read error must not mean first run",
+        "duration": 2.1121000000002823,
+        "failureMessages": [
+          "AssertionError: expected false to be true // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:76:41\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64\n    at run (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)\n    at limiterFn (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:38\n    at Traces.$ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/traces.DT5aQ62U.js:142:27)\n    at trace (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/test.DNmyFkvJ.js:4398:21)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:13"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-HEADERS: generated duplicate names must not collide with existing headers",
+        "status": "failed",
+        "title": "AUD16-HEADERS: generated duplicate names must not collide with existing headers",
+        "duration": 0.8698000000003958,
+        "failureMessages": [
+          "AssertionError: expected 2 to be 3 // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:89:33\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64\n    at run (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)\n    at limiterFn (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:38\n    at Traces.$ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/traces.DT5aQ62U.js:142:27)\n    at trace (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/test.DNmyFkvJ.js:4398:21)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:13"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-SPLIT-COLLISION: different groups cannot silently overwrite each other",
+        "status": "failed",
+        "title": "AUD16-SPLIT-COLLISION: different groups cannot silently overwrite each other",
+        "duration": 22.858300000000327,
+        "failureMessages": [
+          "AssertionError: expected 1 to be 2 // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:107:73\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-SPLIT-SOURCE: generated split paths must never replace the source",
+        "status": "failed",
+        "title": "AUD16-SPLIT-SOURCE: generated split paths must never replace the source",
+        "duration": 12.67430000000013,
+        "failureMessages": [
+          "AssertionError: expected '\\ufeffSKU;Group\\r\\n1;A\\r\\n' to be 'SKU;Group;Note\\n1;A;PRESERVE_SYNTHETI…' // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:116:42\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-SPLIT-BACKUP: preexisting split files must remain recoverable",
+        "status": "failed",
+        "title": "AUD16-SPLIT-BACKUP: preexisting split files must remain recoverable",
+        "duration": 14.035199999999804,
+        "failureMessages": [
+          "AssertionError: expected false to be true // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:129:28\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      }
+    ]
+  },
+  {
+    "file": "audit-evidence\\20261016-full\\regressions.json",
+    "title": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts",
+    "error": "",
+    "failures": [
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-REGEX-01 rejects or bounds ambiguous-alternation regex execution",
+        "status": "failed",
+        "title": "AUDIT-REGEX-01 rejects or bounds ambiguous-alternation regex execution",
+        "duration": 111.59519999999998,
+        "failureMessages": [
+          "Error: node:os:306\r\n    throw new ERR_SYSTEM_ERROR(ctx);\r\n          ^\r\n\r\nSystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)\r\n    at Object.userInfo (node:os:306:11)\r\n    at Object.<anonymous> (D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\node_modules\\tsx\\dist\\client-XItNFmsq.cjs:1:198)\r\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at require (node:internal/modules/helpers:157:16)\r\n    at Object.<anonymous> (D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\node_modules\\tsx\\dist\\register-B1c7OH6V.cjs:1:317) {\r\n  code: 'ERR_SYSTEM_ERROR',\r\n  info: {\r\n    errno: -4057,\r\n    code: 'ENOMEM',\r\n    message: 'not enough memory',\r\n    syscall: 'uv_os_get_passwd'\r\n  },\r\n  errno: [Getter/Setter],\r\n  syscall: [Getter/Setter]\r\n}\r\n\r\nNode.js v24.21.0\r\n\n    at ChildProcess.<anonymous> (D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:199:45)\n    at ChildProcess.emit (node:events:514:28)\n    at Process.ChildProcess._handle.onexit (node:internal/child_process:295:12)"
+        ],
+        "meta": {},
+        "tags": []
+      }
+    ]
+  },
+  {
+    "file": "audit-evidence\\20261016-full\\unit-baseline.json",
+    "title": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts",
+    "error": "",
+    "failures": [
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-TYPES-UI: real excelExport preserves number and boolean cell types",
+        "status": "failed",
+        "title": "AUD16-TYPES-UI: real excelExport preserves number and boolean cell types",
+        "duration": 482.99929999999995,
+        "failureMessages": [
+          "AssertionError: expected [ '12.5', '5', 'true' ] to deeply equal [ 12.5, 5, true ]\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:46:78\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-TYPES-TEXT: table writer preserves text that resembles decimal or boolean",
+        "status": "failed",
+        "title": "AUD16-TYPES-TEXT: table writer preserves text that resembles decimal or boolean",
+        "duration": 44.60159999999996,
+        "failureMessages": [
+          "AssertionError: expected [ 12.5, true ] to deeply equal [ '12.5', 'true' ]\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:55:96\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-AUTH-READ: unreadable users store must not disable protection",
+        "status": "failed",
+        "title": "AUD16-AUTH-READ: unreadable users store must not disable protection",
+        "duration": 110.2527,
+        "failureMessages": [
+          "AssertionError: expected false to be true // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:69:27\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64\n    at run (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)\n    at limiterFn (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:38\n    at Traces.$ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/traces.DT5aQ62U.js:142:27)\n    at trace (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/test.DNmyFkvJ.js:4398:21)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:13"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-AUTH-DIRECTORY: real filesystem read error must not mean first run",
+        "status": "failed",
+        "title": "AUD16-AUTH-DIRECTORY: real filesystem read error must not mean first run",
+        "duration": 7.930699999999888,
+        "failureMessages": [
+          "AssertionError: expected false to be true // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:76:41\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64\n    at run (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)\n    at limiterFn (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:38\n    at Traces.$ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/traces.DT5aQ62U.js:142:27)\n    at trace (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/test.DNmyFkvJ.js:4398:21)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:13"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-HEADERS: generated duplicate names must not collide with existing headers",
+        "status": "failed",
+        "title": "AUD16-HEADERS: generated duplicate names must not collide with existing headers",
+        "duration": 1.14850000000024,
+        "failureMessages": [
+          "AssertionError: expected 2 to be 3 // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:89:33\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64\n    at run (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)\n    at limiterFn (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:38\n    at Traces.$ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/traces.DT5aQ62U.js:142:27)\n    at trace (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/test.DNmyFkvJ.js:4398:21)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:13"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-SPLIT-COLLISION: different groups cannot silently overwrite each other",
+        "status": "failed",
+        "title": "AUD16-SPLIT-COLLISION: different groups cannot silently overwrite each other",
+        "duration": 27.327099999999973,
+        "failureMessages": [
+          "AssertionError: expected 1 to be 2 // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:107:73\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-SPLIT-SOURCE: generated split paths must never replace the source",
+        "status": "failed",
+        "title": "AUD16-SPLIT-SOURCE: generated split paths must never replace the source",
+        "duration": 20.099100000000362,
+        "failureMessages": [
+          "AssertionError: expected '\\ufeffSKU;Group\\r\\n1;A\\r\\n' to be 'SKU;Group;Note\\n1;A;PRESERVE_SYNTHETI…' // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:116:42\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-SPLIT-BACKUP: preexisting split files must remain recoverable",
+        "status": "failed",
+        "title": "AUD16-SPLIT-BACKUP: preexisting split files must remain recoverable",
+        "duration": 15.64280000000008,
+        "failureMessages": [
+          "AssertionError: expected false to be true // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:129:28\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      }
+    ]
+  },
+  {
+    "file": "audit-evidence\\20261016-full\\unit-baseline.json",
+    "title": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts",
+    "error": "",
+    "failures": [
+      {
+        "ancestorTitles": [],
+        "fullName": "AUDIT-REGEX-01 rejects or bounds ambiguous-alternation regex execution",
+        "status": "failed",
+        "title": "AUDIT-REGEX-01 rejects or bounds ambiguous-alternation regex execution",
+        "duration": 644.2670000000007,
+        "failureMessages": [
+          "Error: node:os:306\r\n    throw new ERR_SYSTEM_ERROR(ctx);\r\n          ^\r\n\r\nSystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)\r\n    at Object.userInfo (node:os:306:11)\r\n    at Object.<anonymous> (D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\node_modules\\tsx\\dist\\client-XItNFmsq.cjs:1:198)\r\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at require (node:internal/modules/helpers:157:16)\r\n    at Object.<anonymous> (D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\node_modules\\tsx\\dist\\register-B1c7OH6V.cjs:1:317) {\r\n  code: 'ERR_SYSTEM_ERROR',\r\n  info: {\r\n    errno: -4057,\r\n    code: 'ENOMEM',\r\n    message: 'not enough memory',\r\n    syscall: 'uv_os_get_passwd'\r\n  },\r\n  errno: [Getter/Setter],\r\n  syscall: [Getter/Setter]\r\n}\r\n\r\nNode.js v24.21.0\r\n\n    at ChildProcess.<anonymous> (D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-independent.test.ts:199:45)\n    at ChildProcess.emit (node:events:514:28)\n    at Process.ChildProcess._handle.onexit (node:internal/child_process:295:12)"
+        ],
+        "meta": {},
+        "tags": []
+      }
+    ]
+  },
+  {
+    "file": "audit-evidence\\20261016-independent\\audit-regressions.json",
+    "title": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts",
+    "error": "",
+    "failures": [
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-TYPES-UI: real excelExport preserves number and boolean cell types",
+        "status": "failed",
+        "title": "AUD16-TYPES-UI: real excelExport preserves number and boolean cell types",
+        "duration": 100.49589999999989,
+        "failureMessages": [
+          "AssertionError: expected [ '12.5', '5', 'true' ] to deeply equal [ 12.5, 5, true ]\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:46:78\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-TYPES-TEXT: table writer preserves text that resembles decimal or boolean",
+        "status": "failed",
+        "title": "AUD16-TYPES-TEXT: table writer preserves text that resembles decimal or boolean",
+        "duration": 20.948399999999992,
+        "failureMessages": [
+          "AssertionError: expected [ 12.5, true ] to deeply equal [ '12.5', 'true' ]\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:55:96\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-AUTH-READ: unreadable users store must not disable protection",
+        "status": "failed",
+        "title": "AUD16-AUTH-READ: unreadable users store must not disable protection",
+        "duration": 60.37279999999987,
+        "failureMessages": [
+          "AssertionError: expected false to be true // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:69:27\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64\n    at run (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)\n    at limiterFn (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:38\n    at Traces.$ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/traces.DT5aQ62U.js:142:27)\n    at trace (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/test.DNmyFkvJ.js:4398:21)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:13"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-AUTH-DIRECTORY: real filesystem read error must not mean first run",
+        "status": "failed",
+        "title": "AUD16-AUTH-DIRECTORY: real filesystem read error must not mean first run",
+        "duration": 1.1782000000000608,
+        "failureMessages": [
+          "AssertionError: expected false to be true // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:76:41\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64\n    at run (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)\n    at limiterFn (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:38\n    at Traces.$ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/traces.DT5aQ62U.js:142:27)\n    at trace (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/test.DNmyFkvJ.js:4398:21)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:13"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-HEADERS: generated duplicate names must not collide with existing headers",
+        "status": "failed",
+        "title": "AUD16-HEADERS: generated duplicate names must not collide with existing headers",
+        "duration": 0.4257999999999811,
+        "failureMessages": [
+          "AssertionError: expected 2 to be 3 // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:89:33\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64\n    at run (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)\n    at limiterFn (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:38\n    at Traces.$ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/traces.DT5aQ62U.js:142:27)\n    at trace (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/vitest/dist/chunks/test.DNmyFkvJ.js:4398:21)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:13"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-SPLIT-COLLISION: different groups cannot silently overwrite each other",
+        "status": "failed",
+        "title": "AUD16-SPLIT-COLLISION: different groups cannot silently overwrite each other",
+        "duration": 10.283199999999852,
+        "failureMessages": [
+          "AssertionError: expected 1 to be 2 // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:107:73\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-SPLIT-SOURCE: generated split paths must never replace the source",
+        "status": "failed",
+        "title": "AUD16-SPLIT-SOURCE: generated split paths must never replace the source",
+        "duration": 5.8785999999997784,
+        "failureMessages": [
+          "AssertionError: expected '\\ufeffSKU;Group\\r\\n1;A\\r\\n' to be 'SKU;Group;Note\\n1;A;PRESERVE_SYNTHETI…' // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:116:42\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "AUD16-SPLIT-BACKUP: preexisting split files must remain recoverable",
+        "status": "failed",
+        "title": "AUD16-SPLIT-BACKUP: preexisting split files must remain recoverable",
+        "duration": 5.486699999999928,
+        "failureMessages": [
+          "AssertionError: expected false to be true // Object.is equality\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-20261016.test.ts:129:28\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      }
+    ]
+  },
+  {
+    "file": "audit-evidence\\20261016-readiness\\helper-probes-invalid-fixtures.json",
+    "title": "INT",
+    "error": "Expected values to be strictly equal:\n\n'-2' !== '-1'\n"
+  },
+  {
+    "file": "audit-evidence\\20261016-readiness\\helper-probes-invalid-fixtures.json",
+    "title": "toNumber",
+    "error": "[\n  {\n    \"expected\": \"array\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"columns\"\n    ],\n    \"message\": \"Invalid input: expected array, received undefined\"\n  }\n]"
+  },
+  {
+    "file": "audit-evidence\\20261016-readiness\\helper-probes-invalid-fixtures.json",
+    "title": "toDate",
+    "error": "[\n  {\n    \"expected\": \"array\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"columns\"\n    ],\n    \"message\": \"Invalid input: expected array, received undefined\"\n  }\n]"
+  },
+  {
+    "file": "audit-evidence\\20261016-readiness\\helper-probes-invalid-fixtures.json",
+    "title": "split",
+    "error": "[\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"delimiter\",\n      \"regex\",\n      \"width\"\n    ],\n    \"path\": [\n      \"mode\"\n    ],\n    \"message\": \"Invalid option: expected one of \\\"delimiter\\\"|\\\"regex\\\"|\\\"width\\\"\"\n  }\n]"
+  },
+  {
+    "file": "audit-evidence\\20261016-readiness\\helper-probes-invalid-fixtures.json",
+    "title": "merge",
+    "error": "[\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Invalid input: expected string, received undefined\"\n  }\n]"
+  },
+  {
+    "file": "audit-evidence\\20261016-readiness\\helper-probes-invalid-fixtures.json",
+    "title": "compute",
+    "error": "[\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Invalid input: expected string, received undefined\"\n  }\n]"
+  },
+  {
+    "file": "audit-evidence\\20261016-readiness\\helper-probes-invalid-fixtures.json",
+    "title": "fill",
+    "error": "[\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"value\",\n      \"down\",\n      \"mean\",\n      \"median\",\n      \"mode\"\n    ],\n    \"path\": [\n      \"mode\"\n    ],\n    \"message\": \"Invalid option: expected one of \\\"value\\\"|\\\"down\\\"|\\\"mean\\\"|\\\"median\\\"|\\\"mode\\\"\"\n  }\n]"
+  },
+  {
+    "file": "audit-evidence\\20261016-readiness\\helper-probes-invalid-fixtures.json",
+    "title": "replace",
+    "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    headers: [\n      'A'\n    ],\n    rows: [\n      [\n+       ''\n-       'b'\n      ]\n    ]\n  }\n"
+  },
+  {
+    "file": "audit-evidence\\20261016-readiness\\independent-probes.json",
+    "id": "R02",
+    "title": "Single parent XML with repeated children preserves parent identity",
+    "error": "Parent id silently lost: [[\"n\"],[\"10\"],[\"20\"]]"
+  },
+  {
+    "file": "audit-evidence\\20261016-readiness\\independent-probes.json",
+    "id": "R04",
+    "title": "Failure closing second split output leaves no partial new output",
+    "error": "Partial first output survives failed operation: {\"error\":\"INJECTED_EACCES_SECOND_OUTPUT\",\"first\":\"﻿SKU;Group\\r\\n001;A\\r\\n\",\"second\":null,\"backups\":0}\n+ actual - expected\n\n+ '﻿SKU;Group\\r\\n001;A\\r\\n'\n- null\n"
+  },
+  {
+    "file": "audit-evidence\\20261016-readiness\\independent-probes.json",
+    "id": "R05",
+    "title": "Failure closing second split output restores overwritten originals",
+    "error": "First original already overwritten: {\"error\":\"INJECTED_EACCES_SECOND_OUTPUT\",\"first\":\"﻿SKU;Group\\r\\n001;A\\r\\n\",\"second\":\"ORIGINAL B\",\"backups\":2}\n+ actual - expected\n\n+ '﻿SKU;Group\\r\\n001;A\\r\\n'\n- 'ORIGINAL A'\n"
+  },
+  {
+    "file": "audit-evidence\\20261016-readiness\\independent-probes.json",
+    "id": "R11",
+    "title": "Failed split transfer retains recovery metadata and permits recovery",
+    "error": "Failed transfer is not recoverable from journal: {\"status\":\"failed\",\"outputs\":\"[]\",\"backup\":null,\"rollbackError\":\"Откатить можно только завершённый перенос\",\"first\":\"﻿SKU;Group\\r\\n001;A\\r\\n\",\"backupFiles\":2}\n+ actual - expected\n\n+ '﻿SKU;Group\\r\\n001;A\\r\\n'\n- 'ORIGINAL A'\n"
+  },
+  {
+    "file": "audit-evidence\\20261016-session\\new-regressions-before.json",
+    "title": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-session.test.ts",
+    "error": "",
+    "failures": [
+      {
+        "ancestorTitles": [],
+        "fullName": "restore must not reuse a locally trusted transfer ID with substituted file metadata",
+        "status": "failed",
+        "title": "restore must not reuse a locally trusted transfer ID with substituted file metadata",
+        "duration": 162.41319999999996,
+        "failureMessages": [
+          "Error: promise resolved \"{ restored: [], …(1) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/expect/dist/index.js:1747:17)\n    at _Assertion.propertyGetter (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/chai/index.js:1696:22)\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-session.test.ts:35:58\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      }
+    ]
+  },
+  {
+    "file": "audit-evidence\\20261016-session\\types-before.json",
+    "title": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-session.test.ts",
+    "error": "",
+    "failures": [
+      {
+        "ancestorTitles": [],
+        "fullName": "table cleanup preserves native cells across rename, column moves, sorting and undo",
+        "status": "failed",
+        "title": "table cleanup preserves native cells across rename, column moves, sorting and undo",
+        "duration": 91.3735999999999,
+        "failureMessages": [
+          "AssertionError: expected [ [ '5', 'A', false ], …(1) ] to deeply equal [ [ 5, 'A', false ], …(1) ]\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-session.test.ts:81:29\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      },
+      {
+        "ancestorTitles": [],
+        "fullName": "explicit text conversion changes native types, preview is pure and undo restores types",
+        "status": "failed",
+        "title": "explicit text conversion changes native types, preview is pure and undo restores types",
+        "duration": 50.190599999999904,
+        "failureMessages": [
+          "AssertionError: expected [ '007', 12.5 ] to deeply equal [ '007', '12.5' ]\n    at D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/audit-session.test.ts:101:32\n    at file:///D:/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/bisness-excel-desktop/Excel-Business-Installer_Windows/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+        ],
+        "meta": {},
+        "tags": []
+      }
+    ]
+  }
+]

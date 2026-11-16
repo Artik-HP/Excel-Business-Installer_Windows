@@ -1,0 +1,13 @@
+{
+  "exe": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261024-next-stage\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+  "bundle": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261024-next-stage\\artifacts-final",
+  "manifest": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261024-next-stage\\artifacts.json",
+  "version": "0.4.3",
+  "profile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main",
+  "mainProfile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main",
+  "exampleProfile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example",
+  "example": false,
+  "hashesValid": true,
+  "manifestFilesHashed": 2,
+  "runtimeFilesPresent": 14
+}

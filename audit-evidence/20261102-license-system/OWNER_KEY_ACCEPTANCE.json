@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "codePrinted": false,
+  "realIssuer": true,
+  "privateKeyReadByProbe": false,
+  "networkDisabled": true,
+  "plan": "lifetime",
+  "survivesRestart": true,
+  "networkCalls": 0
+}

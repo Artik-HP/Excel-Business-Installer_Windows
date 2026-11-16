@@ -1,0 +1,14 @@
+[
+  {
+    "id": "7810ba1",
+    "detail": "7810ba1deafedf53087775b9d22db0e8c8516a9a\n2026-10-21T17:23:34+03:00\npatch 0.4.2 PASS4 medical gerl\n\n 134 files changed, 22081 insertions(+), 60 deletions(-)"
+  },
+  {
+    "id": "7650048",
+    "detail": "765004896b64a0afeee51b0b88dfe8d40be7004f\n2026-10-22T06:52:46+03:00\nnew patch\n\n 56 files changed, 3707 insertions(+), 130 deletions(-)"
+  },
+  {
+    "id": "7d171b3",
+    "detail": "7d171b30e361a2d8928e647a0ff17fb3cb7f0810\n2026-10-22T15:59:18+03:00\nnew patch2\n\n 83 files changed, 7674 insertions(+), 49 deletions(-)"
+  }
+]

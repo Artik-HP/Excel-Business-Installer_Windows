@@ -1,0 +1,743 @@
+{
+  "ok": true,
+  "files": 21,
+  "localLinks": 147,
+  "failures": [],
+  "checked": [
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261024-next-stage/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "prompts/storeflow/STOREFLOW_REMAINING_IMPLEMENTATION_PROMPT_2026-10-24.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "AGENTS.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "START_HERE.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "prompts/storeflow/README.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-early-close/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-prompt-reconciliation/originals/project/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "local-work/archives/20261024-next-stage-final",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "local-work/CURRENT.json",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "OPEN_STOREFLOW.ps1",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261022-storeflow-procurement/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261022-storeflow-sessions/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261022-storeflow-autosave-recovery/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261022-storeflow-recheck/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-storeflow-trade-workflow/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-storeflow-launcher/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-paths-changes-audit/PATH_MAP.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-early-close/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "local-work/archives/storeflow-safety-snapshots",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-paths-changes-audit/all-archives-and-patches.csv",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-prompt-reconciliation/EXTERNAL_RETENTION.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/TRADING_NEXT_20261024.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/EXCEL_AUDIT_FIXES.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/EXCEL_COMPATIBILITY.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/COMMERCIAL_RELEASE.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/CONNECTIONS.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/BACKGROUND.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/SIGNING.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/REQUIREMENTS_MATRIX.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/KNOWN_LIMITATIONS.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/BUILD_WINDOWS.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/KNOWN_LIMITATIONS.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/BUILD_WINDOWS.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/USER_GUIDE_RU.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/ARCHITECTURE.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/DATABASE.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/EXCEL_MODULE.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/BUILD_WINDOWS.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/EXPANSION_PLAN.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/REQUIREMENTS_MATRIX.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/PERFORMANCE.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/STORE_MANAGER_PLAN.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/STORE_MANAGER_PROGRESS.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/KNOWN_LIMITATIONS.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/THIRD_PARTY_LICENSES.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/AUDIT_2026-10-14.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/TELEGRAM.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/CONNECTIONS.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "docs/BACKGROUND.md",
+      "exists": true
+    },
+    {
+      "file": "README.md",
+      "target": "audit-remediation/FINAL_AUDIT.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "prompts/storeflow/README.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "prompts/storeflow/STOREFLOW_REMAINING_IMPLEMENTATION_PROMPT_2026-10-24.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "audit-evidence/20261024-next-stage/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "audit-evidence/20261023-early-close/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "audit-evidence/20261024-next-stage/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "START_HERE.md",
+      "target": "audit-evidence/20261023-prompt-reconciliation/EXTERNAL_RETENTION.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "TRADING_NEXT_20261024.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "TRADING_WORKFLOW_20261023.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "TRADING_AUTOSAVE_RECOVERY_20261022.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "TRADING_SESSIONS_20261022.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "EXCEL_MODULE.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "PERFORMANCE.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "TRADING.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "PROCUREMENT_20261022.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "COMMERCIAL_RELEASE.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "EXPANSION_PLAN.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "REQUIREMENTS_MATRIX.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "PERFORMANCE.md",
+      "exists": true
+    },
+    {
+      "file": "docs/KNOWN_LIMITATIONS.md",
+      "target": "BUILD_WINDOWS.md",
+      "exists": true
+    },
+    {
+      "file": "docs/PROCUREMENT_20261022.md",
+      "target": "TRADING_NEXT_20261024.md",
+      "exists": true
+    },
+    {
+      "file": "docs/PROCUREMENT_20261022.md",
+      "target": "TRADING_SESSIONS_20261022.md",
+      "exists": true
+    },
+    {
+      "file": "docs/TRADING.md",
+      "target": "TRADING_WORKFLOW_20261023.md",
+      "exists": true
+    },
+    {
+      "file": "docs/TRADING.md",
+      "target": "TRADING_NEXT_20261024.md",
+      "exists": true
+    },
+    {
+      "file": "docs/TRADING.md",
+      "target": "PROCUREMENT_20261022.md",
+      "exists": true
+    },
+    {
+      "file": "docs/TRADING.md",
+      "target": "TRADING_SESSIONS_20261022.md",
+      "exists": true
+    },
+    {
+      "file": "docs/TRADING.md",
+      "target": "TRADING_AUTOSAVE_RECOVERY_20261022.md",
+      "exists": true
+    },
+    {
+      "file": "docs/TRADING_AUTOSAVE_RECOVERY_20261022.md",
+      "target": "TRADING_SESSIONS_20261022.md",
+      "exists": true
+    },
+    {
+      "file": "docs/TRADING_AUTOSAVE_RECOVERY_20261022.md",
+      "target": "TRADING_NEXT_20261024.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_REMAINING_IMPLEMENTATION_PROMPT_2026-10-24.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261024-next-stage/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-prompt-reconciliation/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-early-close/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "StoreFlow_PASS5_PROMPT.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261021-pass5-audit/",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261022-storeflow-procurement/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261022-storeflow-sessions/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261022-storeflow-autosave-recovery/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261022-storeflow-recheck/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-storeflow-trade-workflow/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-storeflow-trade-workflow/FUNCTION_MATRIX.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-storeflow-launcher/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-prompt-reconciliation/REVIEW.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-early-close/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "prompts/storeflow/README.md",
+      "target": "../../audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/CHECKPOINT.md",
+      "target": "FINAL_RESULT.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/CHECKPOINT.md",
+      "target": "HANDOFF.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/CHECKPOINT.md",
+      "target": "REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/CHECKPOINT.md",
+      "target": "REMAINING.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/CHECKPOINT.md",
+      "target": "CHECKPOINT.history.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/HANDOFF.md",
+      "target": "REMAINING.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/HANDOFF.md",
+      "target": "../../prompts/storeflow/STOREFLOW_REMAINING_IMPLEMENTATION_PROMPT_2026-10-24.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/HANDOFF.md",
+      "target": "../../docs/TRADING_NEXT_20261024.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/HANDOFF.md",
+      "target": "REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/HANDOFF.md",
+      "target": "VERIFICATION.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/HANDOFF.md",
+      "target": "FUNCTION_MATRIX.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/HANDOFF.md",
+      "target": "FINAL_RESULT.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/HANDOFF.md",
+      "target": "STAGE_DELTA.patch",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "../../prompts/storeflow/STOREFLOW_REMAINING_IMPLEMENTATION_PROMPT_2026-10-24.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "../../docs/TRADING_NEXT_20261024.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "VERIFICATION.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "FUNCTION_MATRIX.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "CHANGELOG.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "REMAINING.md",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "../../local-work/archives/20261024-next-stage-initial",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "../../local-work/archives/20261024-next-stage-final",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "patch-verification.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "AFTER.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "FINAL_RESULT.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "../../local-work/stages/20261024-next-stage/artifacts-final",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "../../local-work/stages/20261024-next-stage/artifacts.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/REPORT.md",
+      "target": "final-selection-applied.txt",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/VERIFICATION.md",
+      "target": "FINAL_RESULT.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/VERIFICATION.md",
+      "target": "AFTER.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/VERIFICATION.md",
+      "target": "native-close.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/VERIFICATION.md",
+      "target": "native-dates.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/VERIFICATION.md",
+      "target": "final-selection-applied.txt",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/VERIFICATION.md",
+      "target": "link-check.json",
+      "exists": true
+    },
+    {
+      "file": "audit-evidence/20261024-next-stage/VERIFICATION.md",
+      "target": "diff-check.json",
+      "exists": true
+    }
+  ]
+}

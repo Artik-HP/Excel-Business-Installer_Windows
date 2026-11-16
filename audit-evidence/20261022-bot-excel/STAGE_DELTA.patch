@@ -1,0 +1,1444 @@
+diff --git a/docs/EXCEL_NEXT_STAGE_20261022.md b/docs/EXCEL_NEXT_STAGE_20261022.md
+new file mode 100644
+index 0000000..92635d5
+--- /dev/null
++++ b/docs/EXCEL_NEXT_STAGE_20261022.md
+@@ -0,0 +1,51 @@
++# Сравнение файлов и работа с торговыми таблицами
++
++## Сравнить таблицы и цены
++
++Откройте первую таблицу в разделе Excel и нажмите «Редактор таблицы». В блоке «Сравнение и объединение» выберите ключ. Дополнительные столбцы ключа позволяют различать один SKU в разных магазинах.
++
++Нажмите «Сравнить таблицы», выберите вторую книгу, затем нужный лист. Если названия столбцов отличаются, раскройте «Сопоставление столбцов двух листов», укажите пары и повторите сравнение. Порядок столбцов может различаться. Все столбцы первого листа должны иметь разные соответствия во втором; число столбцов двух листов должно совпадать.
++
++В предпросмотре видны добавленные, удалённые и изменённые позиции. Повторные ключи отмечены как неоднозначные: программа не выбирает произвольную строку. Для числовых цен показаны разница и процент. При исходной цене 0 процент не определён.
++
++Пример: первая книга содержит `SKU / Price` и строку `001 / 0`; вторая — `Article / Cost` и `001 / 4`. Сопоставьте SKU → Article, Price → Cost. Отчёт покажет изменение 0 → 4 и разницу 4, сохранив артикул 001.
++
++Поиск фильтрует предпросмотр. На экране показаны первые 100 подходящих строк; «Экспорт XLSX» сохраняет весь рассчитанный отчёт, до 50 000 строк. Сохраняется проверенный результат, повторно выбирать вторую книгу для экспорта не нужно. Для новых данных выполните новое открытие и сравнение. Оригиналы не изменяются. Существующее объединение двух таблиц сохраняет прежние требования к порядку заголовков и первому листу.
++
++## Проверить данные и сохранить отчёт
++
++Excel → «Торговые таблицы» → открыть файлы → настроить сопоставление → «Проверка данных» → «Проверить данные».
++
++«Экспорт отчёта о проверке» сохраняет файл, лист, исходный номер строки, артикул, магазин, столбец, значение и объяснение проблемы. Лист «Контроль» показывает общее число замечаний и ограничение выгрузки, если сработал предел подробной диагностики. Изменение рабочей таблицы требует новой проверки перед экспортом.
++
++Выбранные конфликтные строки можно исключить после подтверждения и вернуть отменой. Исключение не исправляет полный исходный отчёт. Дубликаты, отрицательные остатки и пустые поля не исправляются автоматически.
++
++## Повторить импорт и расчёт по шаблону
++
++В «Планировании перемещений» раскройте «Имя шаблона». Сохранённый рецепт содержит выбранное сопоставление, правила и типы используемых столбцов. Старые рецепты версии 1 продолжают читаться.
++
++При загрузке шаблона программа проверяет названия и известные типы столбцов выбранных листов. Перестановка столбцов допустима. При пропавшем столбце или несовместимом типе настройте сопоставление заново. Проверка не может определить смысл данных, если пользователь сохранил прежние названия и типы для других показателей.
++
++«Проверить данные и рассчитать по шаблону» сначала выполняет диагностику. При замечаниях открывается их список; план автоматически не применяется. При успешной проверке появляется предварительный план. Далее доступны обычные подтверждение, применение к рабочей копии, история, экспорт и отмена. Повторное нажатие во время операции не запускает второй расчёт. Действующие ограничения прав, доверия к сценариям автоматизации и повторного применения планов сохранены.
++
++## Сравнить варианты перемещений
++
++Рассчитайте план, измените правила и рассчитайте второй вариант для того же снимка данных. В плане появится «Сравнение с предыдущим вариантом»: изменённые маршруты, количество в прежнем и текущем варианте. Сравнение ничего не применяет. Можно выгрузить отдельный отчёт; на экране показаны первые 100 изменённых маршрутов.
++
++Изменение таблицы или применение плана создаёт новое состояние. Варианты разных состояний не сравниваются. Сохраняются проверки баланса, резервов, упаковок и защита от повторного применения.
++
++## Проверить рекомендацию закупки
++
++В «Анализе запасов и продаж» укажите дни в периоде продаж и дни покрытия. Рекомендация строится по артикулу для выбранных магазинов: средние продажи → целевой запас → доступный остаток после резервов → округление закупки до упаковки → ограничение максимальным физическим остатком. Минимум, максимум, резерв и упаковка учитываются при их сопоставлении. Каждый результат сопровождается расчётом на экране и в экспорте.
++
++Рабочий пример для XLSX с числовыми ячейками:
++
++| SKU | Store | Stock | Sales | Reserve | Pack |
++|---|---|---:|---:|---:|---:|
++| 001 | A | 8 | 10 | 7 | 5 |
++
++Период 10 дней, покрытие 10 дней: спрос 10, доступно 8 − 7 = 1, потребность 9. Округление до упаковки 5 даёт закупку 10. Если сопоставлен максимум 12, свободного места 4: целая упаковка не помещается, рекомендация ограничивается нулём. Перед заказом проверьте показанные ограничения.
++
++Несопоставленные продажи отличаются от продаж, равных нулю. Отрицательные значения, конфликт упаковок и резерв сверх остатка блокируют прогноз соответствующего артикула. Ожидаемые поступления пока не сопоставляются: перед заказом сверяйте их отдельно. Рекомендации не создают и не проводят документы автоматически.
++
++Профили Excel 2007–2021 и помощник формул сохранены. Подтверждение работы в каждой версии Office требует отдельного реального запуска.
+diff --git a/package-lock.json b/package-lock.json
+index fc17220..ea9bd80 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -30,7 +30,7 @@
+         "@types/react-dom": "^19.2.0",
+         "@types/yauzl": "^3.4.0",
+         "@vitejs/plugin-react": "^5.1.0",
+-        "@vitest/coverage-v8": "4.1.11",
++        "@vitest/coverage-v8": "4.1.12",
+         "axe-core": "4.13.0",
+         "electron": "44.7.0",
+         "electron-builder": "26.15.3",
+@@ -44,7 +44,7 @@
+         "typescript": "^5.9.3",
+         "typescript-eslint": "^8.56.0",
+         "vite": "^7.3.0",
+-        "vitest": "^4.0.18"
++        "vitest": "4.1.12"
+       }
+     },
+     "node_modules/@babel/code-frame": {
+@@ -2777,14 +2777,14 @@
+       }
+     },
+     "node_modules/@vitest/coverage-v8": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/coverage-v8/-/coverage-v8-4.1.11.tgz",
+-      "integrity": "sha512-8MVGEFnJIcdGjcbfKmeq8z0pZHH0JlVtoVZH9Q/qwUp6wyFnEJUBMrw9DCaj+ra3vShGmhavjalMIhPNxZAUcw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/coverage-v8/-/coverage-v8-4.1.12.tgz",
++      "integrity": "sha512-6S7/iVknKglLAxMFxQGNppBI0iqJS2NgM6FBxavitj7KaDq/vywOWGf6dGu7F2L1Qy0G6S3uTp7aGshHrzK8JA==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+         "@bcoe/v8-coverage": "^1.0.2",
+-        "@vitest/utils": "4.1.11",
++        "@vitest/utils": "4.1.12",
+         "ast-v8-to-istanbul": "^1.0.0",
+         "istanbul-lib-coverage": "^3.2.2",
+         "istanbul-lib-report": "^3.0.1",
+@@ -2798,8 +2798,8 @@
+         "url": "https://opencollective.com/vitest"
+       },
+       "peerDependencies": {
+-        "@vitest/browser": "4.1.11",
+-        "vitest": "4.1.11"
++        "@vitest/browser": "4.1.12",
++        "vitest": "4.1.12"
+       },
+       "peerDependenciesMeta": {
+         "@vitest/browser": {
+@@ -2808,16 +2808,16 @@
+       }
+     },
+     "node_modules/@vitest/expect": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.11.tgz",
+-      "integrity": "sha512-VX2x5vNJXET47KAFzwERI+KRMtTTCSWTfSMKsW7JsUsXV4psq++e3DvZpuTDOpHcxytiDs6p2nhVb2tVDiiUYw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.12.tgz",
++      "integrity": "sha512-vFlTt+YEu9WBpNjdGayNmlMVzrWPi1+sv853/7t2FU7hpO5gAFBKHzQmkCq5Xjpr+evegF2994LQT3hF3mRlqQ==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+         "@standard-schema/spec": "^1.1.0",
+         "@types/chai": "^5.2.2",
+-        "@vitest/spy": "4.1.11",
+-        "@vitest/utils": "4.1.11",
++        "@vitest/spy": "4.1.12",
++        "@vitest/utils": "4.1.12",
+         "chai": "^6.2.2",
+         "tinyrainbow": "^3.1.0"
+       },
+@@ -2826,13 +2826,13 @@
+       }
+     },
+     "node_modules/@vitest/mocker": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.11.tgz",
+-      "integrity": "sha512-2XJVD55d1o5AZous5CCGKS74g/riOj9odEt2bQpCVZeblHyHdnMeFl4jl0XjU21stf4mbjUkew2eXQZt65g5CQ==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.12.tgz",
++      "integrity": "sha512-fKShNpKZzupWZuY0z7egydvL0sqW4INEZBEExMBMAa6izlENEVHwoXgdaTCaBZ5fwlr4xf2o1wXC83n9RpO+NA==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/spy": "4.1.11",
++        "@vitest/spy": "4.1.12",
+         "estree-walker": "^3.0.3",
+         "magic-string": "^0.30.21"
+       },
+@@ -2853,9 +2853,9 @@
+       }
+     },
+     "node_modules/@vitest/pretty-format": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.11.tgz",
+-      "integrity": "sha512-yiZzPbGTS9Sr/JpFl8zHrcIkAofNbFV6k21vIgQN/cY/oxZeXhJv5sc/MBJ5jFKWmWs+oJHw0UXLZjmf931+Vw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.12.tgz",
++      "integrity": "sha512-XW9O8+Mxx4VpCtkYdMJLZQQwsVryP9wk7cPKDxtXFfwSak6yRh5+2fep/Y0XF/ElBvJHq8bcYdi6aeuai0opZA==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -2866,13 +2866,13 @@
+       }
+     },
+     "node_modules/@vitest/runner": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.11.tgz",
+-      "integrity": "sha512-LztvUgdwMNJMIkj3hQnnxiC2Xy1zNxq928W/xhjCLaNCzqTZOudjwbQf6v9IntZGPw132i2Lq2rgTRZHD3JHNw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.12.tgz",
++      "integrity": "sha512-NKlVKCr5QnCe8jijdMnmkpHHU+WTqiLFR6G0pHji9uRjXK9xJl1k1nTw6F3pOOj2PDcsDt2GKQMI7wIsaT491w==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/utils": "4.1.11",
++        "@vitest/utils": "4.1.12",
+         "pathe": "^2.0.3"
+       },
+       "funding": {
+@@ -2880,14 +2880,14 @@
+       }
+     },
+     "node_modules/@vitest/snapshot": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.11.tgz",
+-      "integrity": "sha512-pN7ikn1ON7h8ee4gIAp4AzyK+zBtJPzVbqOgu5LCEh4VaJVbPQcgYQYJIMGQPXVeJJq1fnfazis7a5pFNPahog==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.12.tgz",
++      "integrity": "sha512-ko1y1Qgb/slzQ9mr+b89Cuqud8WG1TKtsPD8r7ZUBdvVOGt85Af2HwCqHujrhwJq95hs/9RM7fcAPg57o1vlzw==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/pretty-format": "4.1.11",
+-        "@vitest/utils": "4.1.11",
++        "@vitest/pretty-format": "4.1.12",
++        "@vitest/utils": "4.1.12",
+         "magic-string": "^0.30.21",
+         "pathe": "^2.0.3"
+       },
+@@ -2896,9 +2896,9 @@
+       }
+     },
+     "node_modules/@vitest/spy": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/spy/-/spy-4.1.11.tgz",
+-      "integrity": "sha512-apNa/prQy2qCeywhnixOHPRCgGNhvg7T4Dapfl1GahLp/R+uhBm5cPyFoNVyqsNd2h1nJxL6BqqdIjiABL60YA==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/spy/-/spy-4.1.12.tgz",
++      "integrity": "sha512-RGq9x4JNGNTZHEJxvN0oSiJjeSCExm0n2gZKKJZHY9cX5AVA6M7VJILBT3ZJ/tJ/0J9uWT7fETV9/btoi//vSg==",
+       "dev": true,
+       "license": "MIT",
+       "funding": {
+@@ -2906,13 +2906,13 @@
+       }
+     },
+     "node_modules/@vitest/utils": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/@vitest/utils/-/utils-4.1.11.tgz",
+-      "integrity": "sha512-zTCVGpyFsGWBhllOyKlTw/vnr6D9qxsfSDyfbyZmTyjHw5N/VuvzHpHoQjm2ZJzn4RJgx5w4r7V0er69CmLgPQ==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/@vitest/utils/-/utils-4.1.12.tgz",
++      "integrity": "sha512-Q3awXrwOfEV+qc3WmO5ONyE0yO7Q1gQ9/oyHxGLZ/pl7N3NO/ZztqQwKLuwMkV+CA1JYSIeO3gkHnRDIo4AVaA==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/pretty-format": "4.1.11",
++        "@vitest/pretty-format": "4.1.12",
+         "convert-source-map": "^2.0.0",
+         "tinyrainbow": "^3.1.0"
+       },
+@@ -7845,19 +7845,19 @@
+       }
+     },
+     "node_modules/vitest": {
+-      "version": "4.1.11",
+-      "resolved": "https://registry.npmjs.org/vitest/-/vitest-4.1.11.tgz",
+-      "integrity": "sha512-fhACrNXUidIbGSBr5FlbuBkO7VWC1ZyLl0DO4CU2DrQoAPxX84Ysxs+HeGQpii5lZWV1Q4gBZTTu49mF+A6Edw==",
++      "version": "4.1.12",
++      "resolved": "https://registry.npmjs.org/vitest/-/vitest-4.1.12.tgz",
++      "integrity": "sha512-5eWdz2yb3ajxWF3C8C4TjkXl7FGm3n2E/VlazALrQHzK7nYMSGFnCZto0bbPNl77AwkOZVLk0YnBAejUu0NiWA==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+-        "@vitest/expect": "4.1.11",
+-        "@vitest/mocker": "4.1.11",
+-        "@vitest/pretty-format": "4.1.11",
+-        "@vitest/runner": "4.1.11",
+-        "@vitest/snapshot": "4.1.11",
+-        "@vitest/spy": "4.1.11",
+-        "@vitest/utils": "4.1.11",
++        "@vitest/expect": "4.1.12",
++        "@vitest/mocker": "4.1.12",
++        "@vitest/pretty-format": "4.1.12",
++        "@vitest/runner": "4.1.12",
++        "@vitest/snapshot": "4.1.12",
++        "@vitest/spy": "4.1.12",
++        "@vitest/utils": "4.1.12",
+         "es-module-lexer": "^2.0.0",
+         "expect-type": "^1.3.0",
+         "magic-string": "^0.30.21",
+@@ -7885,12 +7885,12 @@
+         "@edge-runtime/vm": "*",
+         "@opentelemetry/api": "^1.9.0",
+         "@types/node": "^20.0.0 || ^22.0.0 || >=24.0.0",
+-        "@vitest/browser-playwright": "4.1.11",
+-        "@vitest/browser-preview": "4.1.11",
+-        "@vitest/browser-webdriverio": "4.1.11",
+-        "@vitest/coverage-istanbul": "4.1.11",
+-        "@vitest/coverage-v8": "4.1.11",
+-        "@vitest/ui": "4.1.11",
++        "@vitest/browser-playwright": "4.1.12",
++        "@vitest/browser-preview": "4.1.12",
++        "@vitest/browser-webdriverio": "^4.1.11",
++        "@vitest/coverage-istanbul": "4.1.12",
++        "@vitest/coverage-v8": "4.1.12",
++        "@vitest/ui": "4.1.12",
+         "happy-dom": "*",
+         "jsdom": "*",
+         "vite": "^6.0.0 || ^7.0.0 || ^8.0.0"
+diff --git a/package.json b/package.json
+index 87c923a..6fda3ab 100644
+--- a/package.json
++++ b/package.json
+@@ -45,7 +45,7 @@
+     "@types/react-dom": "^19.2.0",
+     "@types/yauzl": "^3.4.0",
+     "@vitejs/plugin-react": "^5.1.0",
+-    "@vitest/coverage-v8": "4.1.11",
++    "@vitest/coverage-v8": "4.1.12",
+     "axe-core": "4.13.0",
+     "electron": "44.7.0",
+     "electron-builder": "26.15.3",
+@@ -59,7 +59,7 @@
+     "typescript": "^5.9.3",
+     "typescript-eslint": "^8.56.0",
+     "vite": "^7.3.0",
+-    "vitest": "^4.0.18"
++    "vitest": "4.1.12"
+   },
+   "overrides": {
+     "exceljs": {
+diff --git a/scripts/verify-package.mjs b/scripts/verify-package.mjs
+index 5b6fe4d..16c517f 100644
+--- a/scripts/verify-package.mjs
++++ b/scripts/verify-package.mjs
+@@ -5,6 +5,9 @@ import { createRequire } from "node:module";
+ const { extractFile } = createRequire(import.meta.url)("@electron/asar");
+ const build = path.resolve(process.argv[2] || "release");
+ const destination = process.argv[3];
++// Local builds with --publish never do not emit updater metadata. Keep the
++// default release check strict; this explicit mode still checks every payload.
++const localNoUpdate = process.argv.includes("--local-no-update");
+ const version = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
+ const unpacked = path.join(build, "win-unpacked");
+ const archive = path.join(unpacked, "resources", "app.asar");
+@@ -50,7 +53,7 @@ const names = [
+   `StoreFlow-Setup-${version}.exe`,
+   `StoreFlow-Portable-${version}.exe`,
+   `StoreFlow-Setup-${version}.exe.blockmap`,
+-  "latest.yml",
++  ...(!localNoUpdate || fs.existsSync(path.join(build, "latest.yml")) ? ["latest.yml"] : []),
+   "win-unpacked/resources/app.asar",
+   "win-unpacked/StoreFlow Business Manager.exe",
+ ];
+@@ -72,6 +75,7 @@ const result = {
+   postBuildNote:
+     "COMMERCIAL_PLAN.md contains post-build acceptance results; its packaged snapshot is retained",
+   readmeMatches: true,
++  updaterMetadata: fs.existsSync(path.join(build, "latest.yml")) ? "CHECKED" : "NOT GENERATED: local --publish never build",
+   files,
+ };
+ if (destination)
+diff --git a/src/core/excel.ts b/src/core/excel.ts
+index ccdbe87..bf66e20 100644
+--- a/src/core/excel.ts
++++ b/src/core/excel.ts
+@@ -18,6 +18,7 @@ import { Ledger, fingerprint } from "./ledger.js";
+ import { cellText, dateFormatFor, nativeRows, type NativeCell } from "./table/cell-values.js";
+ import { parseDecimalSetting, resolveDecimal, type DecimalSetting } from "./table/csv.js";
+ import { removeStaleSiblingTemps } from "./table/stale-temps.js";
++import { compareSheets } from "./table/compare.js";
+ import {
+   readTableFile,
+   writeTableFile,
+@@ -445,44 +446,13 @@ export class ExcelEngine {
+   }
+   combine(p: z.infer<typeof actions.excelCombine>, second: ExcelSheet) {
+     const { sheet } = this.getSheet(p.token, p.sheet);
++    if (p.mode === "compare") return compareSheets(sheet, second, p.keys ?? [p.key], p.preview === true, p.columnMapping);
+     if (JSON.stringify(sheet.headers) !== JSON.stringify(second.headers))
+       throw new Error(
+         "Для объединения заголовки и порядок столбцов должны совпадать",
+       );
+-    if (p.mode === "merge") {
+-      if (sheet.rows.length + second.rows.length > 50000)
+-        throw new Error("Лимит строк");
+-      return { headers: sheet.headers, rows: [...nativeRows(sheet), ...nativeRows(second)] };
+-    }
+-    const key = sheet.headers.indexOf(p.key);
+-    if (key < 0) throw new Error("Колонка ключа не найдена");
+-    const map = (rows: string[][]) => {
+-      const m = new Map<string, string[]>();
+-      for (const row of rows) {
+-        if (!row[key] || m.has(row[key]))
+-          throw new Error("Пустой или повторный ключ сравнения");
+-        m.set(row[key], row);
+-      }
+-      return m;
+-    };
+-    const a = map(sheet.rows),
+-      b = map(second.rows);
+-    const rows: string[][] = [];
+-    for (const id of new Set([...a.keys(), ...b.keys()])) {
+-      const left = a.get(id),
+-        right = b.get(id);
+-      if (JSON.stringify(left) !== JSON.stringify(right))
+-        rows.push([
+-          id,
+-          left ? "Изменён / удалён" : "Добавлен",
+-          JSON.stringify(left ?? []),
+-          JSON.stringify(right ?? []),
+-        ]);
+-    }
+-    return {
+-      headers: [p.key, "Изменение", "Первая таблица", "Вторая таблица"],
+-      rows,
+-    };
++    if (sheet.rows.length + second.rows.length > 50000) throw new Error("Лимит строк");
++    return { headers: sheet.headers, rows: [...nativeRows(sheet), ...nativeRows(second)] };
+   }
+   /** Файл нельзя записывать поверх открытой исходной книги. */
+   async assertWritable(file: string) {
+diff --git a/src/core/modules/trading.ts b/src/core/modules/trading.ts
+index 2a3f49e..df3848e 100644
+--- a/src/core/modules/trading.ts
++++ b/src/core/modules/trading.ts
+@@ -22,6 +22,7 @@ import {
+ } from "../trading/workbook.js";
+ import { simulate, analyze } from "../trading/planner.js";
+ import { inspectTradeData } from "../trading/quality.js";
++import { assertRecipeColumns } from "../../shared/trade-mapping.js";
+ import { removeStaleSiblingTemps } from "../table/stale-temps.js";
+ 
+ const sessions = new WeakMap<object, Map<string, TradeSession>>();
+@@ -79,6 +80,7 @@ export const tradingHandlers: Handlers = {
+     const s = get(svc, input.session);
+     s.plan = undefined;
+     s.proposed = undefined;
++    assertRecipeColumns(input.recipe, tradeView(s).tables.filter((t) => input.tables.includes(t.id)));
+     const result = simulate(
+       selected(s, input.tables),
+       input.recipe,
+@@ -135,12 +137,17 @@ export const tradingHandlers: Handlers = {
+     );
+     return s.analysis;
+   },
+-  tradeQuality: (svc, input) =>
+-    inspectTradeData(
+-      selected(get(svc, input.session), input.tables),
++  tradeQuality: (svc, input) => {
++    const s = get(svc, input.session);
++    s.quality = undefined;
++    const result = inspectTradeData(
++      selected(s, input.tables),
+       input.mapping,
+       input.blankNumbers,
+-    ),
++    );
++    s.quality = { revision: s.revision, result };
++    return result;
++  },
+   tradeExcludeRows: (svc, input) => {
+     const s = get(svc, input.session);
+     excludeTradeRows(s, input.rows);
+@@ -165,7 +172,16 @@ export const tradingHandlers: Handlers = {
+       if (path.extname(ctx.file).toLowerCase() !== ".xlsx")
+         throw new Error("Для отчёта выберите XLSX");
+       const book = new ExcelJS.Workbook();
+-      if (input.kind === "plan") {
++      if (input.kind === "quality") {
++        if (!s.quality || s.quality.revision !== s.revision) throw new Error("Сначала выполните актуальную проверку данных");
++        const report = s.quality.result;
++        const ws = book.addWorksheet("Проверка данных");
++        ws.addRow(["Файл", "Лист", "Строка", "Артикул", "Магазин", "Столбец", "Значение", "Проблема", "Описание"]);
++        for (const issue of report.issues) ws.addRow([issue.file, issue.sheet, issue.row, issue.sku, issue.store, issue.field, issue.value, issue.kind, issue.detail]);
++        const summary = book.addWorksheet("Контроль");
++        summary.addRows([["Проверено строк", report.records], ["Всего замечаний", report.issueCount], ["Выгружено замечаний", report.issues.length],
++          ["Отчёт ограничен", report.truncated ? "Да; повторите проверку после исправлений" : "Нет"], ["Исходные данные", "Не изменялись"]]);
++      } else if (input.kind === "plan") {
+         if (!s.plan || s.plan.revision !== s.revision)
+           throw new Error("Сначала рассчитайте актуальный план");
+         const ws = book.addWorksheet("План перемещений");
+@@ -217,6 +233,7 @@ export const tradingHandlers: Handlers = {
+           "Дней запаса",
+           "Спрос",
+           "Рекомендация закупки",
++          "Резерв", "Доступно", "Расчёт рекомендации",
+         ]);
+         for (const p of s.analysis.products)
+           ws.addRow([
+@@ -228,6 +245,7 @@ export const tradingHandlers: Handlers = {
+             p.days,
+             p.demand,
+             p.purchase,
++            p.reserve, p.available, p.explanation,
+           ]);
+         const stores = book.addWorksheet("Магазины");
+         stores.addRow(["Магазин", "Остаток", "Продажи"]);
+diff --git a/src/core/service.ts b/src/core/service.ts
+index f650f7a..9bf1f30 100644
+--- a/src/core/service.ts
++++ b/src/core/service.ts
+@@ -424,15 +424,18 @@ export class Service {
+         return file;
+       }
+       case "excelCombine": {
+-        if (!file || !secondary) return null;
+         const p = actions.excelCombine.parse(input);
+-        const second = await this.excel.open(secondary, p.token);
++        if ((!file && !p.preview) || (!secondary && !p.secondToken)) return null;
++        const second = p.secondToken ? this.excel.preview(p.secondToken) : await this.excel.open(secondary!, p.token);
+         const sheet = this.excel.getSheet(
+           second.token,
+-          second.sheets[0].name,
++          p.secondSheet ?? second.sheets[0].name,
+         ).sheet;
++        const metadata = { secondToken: second.token, sheets: second.sheets.map((s) => s.name), rightHeaders: sheet.headers };
++        if (p.preview && p.describe) return { headers: [], rows: [], ...metadata };
+         const r = this.excel.combine(p, sheet);
+-        await this.excel.write(file, r.headers, r.rows);
++        if (p.preview) return { ...r, ...metadata };
++        await this.excel.write(file!, r.headers, r.rows);
+         return file;
+       }
+       case "templateSave": {
+diff --git a/src/core/table/compare.ts b/src/core/table/compare.ts
+new file mode 100644
+index 0000000..3cc2bc8
+--- /dev/null
++++ b/src/core/table/compare.ts
+@@ -0,0 +1,62 @@
++import type { ExcelSheet } from "../../shared/contracts.js";
++import { nativeRows, cellText } from "./cell-values.js";
++import { Decimal } from "./decimal.js";
++
++/** Named-column comparison; no source is changed and duplicate matches are never guessed. */
++export function compareSheets(left: ExcelSheet, right: ExcelSheet, keys: string[], reportDuplicates = false, columnMapping: Record<string, string> = {}) {
++  const same = (a: unknown, b: unknown) => a instanceof Date && b instanceof Date ? a.getTime() === b.getTime() : a === b;
++  if (!keys.length || new Set(keys).size !== keys.length) throw new Error("Выберите разные столбцы ключа");
++  const rightColumns = left.headers.map((h) => right.headers.indexOf(Object.hasOwn(columnMapping, h) ? columnMapping[h] : h));
++  if (new Set(left.headers).size !== left.headers.length || new Set(right.headers).size !== right.headers.length ||
++      rightColumns.some((i) => i < 0) || new Set(rightColumns).size !== rightColumns.length || left.headers.length !== right.headers.length)
++    throw new Error("Для сравнения сопоставьте названия столбцов обоих листов; порядок может отличаться");
++  const keyColumns = keys.map((key) => {
++    const index = left.headers.indexOf(key);
++    if (index < 0) throw new Error(`Колонка ключа не найдена: ${key}`);
++    return index;
++  });
++  const group = (sheet: ExcelSheet, reorder: number[]) => {
++    const result = new Map<string, ReturnType<typeof nativeRows>>();
++    for (const row of nativeRows(sheet)) {
++      const ordered = reorder.map((i) => row[i] ?? "");
++      const values = keyColumns.map((i) => ordered[i]);
++      if (values.some((v) => v === "" || (typeof v === "string" && !v.trim()))) throw new Error("Пустой ключ сравнения");
++      const id = JSON.stringify(values.map((v) => v instanceof Date ? ["date", v.toISOString()] : [typeof v, v]));
++      const rows = result.get(id) ?? [];
++      rows.push(ordered);
++      if (!reportDuplicates && rows.length > 1) throw new Error("Пустой или повторный ключ сравнения");
++      result.set(id, rows);
++    }
++    return result;
++  };
++  const a = group(left, left.headers.map((_, i) => i)), b = group(right, rightColumns);
++  const rows: string[][] = [];
++  for (const id of new Set([...a.keys(), ...b.keys()])) {
++    const before = a.get(id), after = b.get(id);
++    const ambiguous = (before?.length ?? 0) > 1 || (after?.length ?? 0) > 1;
++    if (!ambiguous && before?.length === 1 && after?.length === 1 && before[0].every((v, i) => same(v, after[0][i]))) continue;
++    const details: string[] = [];
++    if (before?.length === 1 && after?.length === 1 && !ambiguous) {
++      for (let i = 0; i < left.headers.length; i++) {
++        const oldValue = before[0][i], newValue = after[0][i];
++        if (same(oldValue, newValue)) continue;
++        let detail = `${left.headers[i]}: ${cellText(oldValue)} → ${cellText(newValue)}`;
++        if (typeof oldValue === "number" && typeof newValue === "number") {
++          const oldNumber = Decimal.parse(String(oldValue)), newNumber = Decimal.parse(String(newValue));
++          if (oldNumber && newNumber) {
++            const delta = newNumber.sub(oldNumber), percent = oldNumber.isZero() ? null : delta.div(oldNumber);
++            detail += `; Δ ${delta.toString()}`;
++            detail += oldNumber.isZero() ? "; % не определён при исходном 0" : percent ? `; ${percent.mul(Decimal.of(100)).round(4).toString()}%` : "; % не рассчитан";
++          } else detail += "; разница не рассчитана: превышена поддерживаемая точность";
++        }
++        details.push(detail);
++      }
++    }
++    const keyValues = keyColumns.map((i) => (before?.[0] ?? after![0])[i]);
++    rows.push([keys.length === 1 ? cellText(keyValues[0]) : JSON.stringify(keyValues),
++      ambiguous ? "Повторный ключ: сопоставление неоднозначно" : !before ? "Добавлен" : !after ? "Удалён" : "Изменён",
++      JSON.stringify(before?.length === 1 ? before[0] : before ?? []),
++      JSON.stringify(after?.length === 1 ? after[0] : after ?? []), details.join("\n")]);
++  }
++  return { headers: [keys.join(" + "), "Изменение", "Первая таблица", "Вторая таблица", "Изменённые значения"], rows };
++}
+diff --git a/src/core/trading/planner.ts b/src/core/trading/planner.ts
+index c12fc07..be842d1 100644
+--- a/src/core/trading/planner.ts
++++ b/src/core/trading/planner.ts
+@@ -412,7 +412,15 @@ export function analyze(
+     { store: string; stock: number; sales: number | null }
+   >();
+   const products = new Map<string, TradeAnalysis["products"][number]>();
++  const constraints = new Map<string, { reserve: number; minimum: number; maximum: number | null; packs: Set<number> }>();
+   for (const i of items) {
++    const limits = constraints.get(i.sku) ?? { reserve: 0, minimum: 0, maximum: 0, packs: new Set<number>() };
++    limits.reserve = add(limits.reserve, i.reserve);
++    limits.minimum = add(limits.minimum, i.minimum);
++    limits.maximum = limits.maximum === null || i.maximum === null ? null : add(limits.maximum, i.maximum);
++    if (i.pack !== null) limits.packs.add(i.pack);
++    if (limits.packs.size > 1 || i.reserve > i.stock) anomalous.add(i.sku);
++    constraints.set(i.sku, limits);
+     const store = stores.get(i.store) ?? {
+       store: i.store,
+       stock: 0,
+@@ -441,7 +449,13 @@ export function analyze(
+   const total = rows.reduce((n, p) => add(n, Math.max(0, p.sales ?? 0)), 0);
+   let cumulative = 0;
+   for (const p of rows) {
++    const limits = constraints.get(p.sku)!;
++    const available = p.stock - limits.reserve;
++    p.reserve = limits.reserve / 1000;
++    p.available = available / 1000;
++    p.explanation = "Нет сопоставленных продаж: спрос и закупка не рассчитываются.";
+     if (p.sales !== null) {
++      p.explanation = "Прогноз не рассчитан: проверьте отрицательные значения, резервы и упаковки.";
+       p.abc =
+         total && p.sales >= 0
+           ? cumulative / total < 0.8
+@@ -454,7 +468,7 @@ export function analyze(
+       if (!anomalous.has(p.sku)) {
+         p.days =
+           p.sales > 0
+-            ? Math.round((p.stock / p.sales) * periodDays * 10) / 10
++            ? Math.round((available / p.sales) * periodDays * 10) / 10
+             : null;
+         const demand = Number(
+           (BigInt(p.sales) * BigInt(coverDays) + BigInt(periodDays - 1)) /
+@@ -463,7 +477,18 @@ export function analyze(
+         if (!Number.isSafeInteger(demand))
+           throw new Error("Прогноз превышает точность");
+         p.demand = demand / 1000;
+-        p.purchase = Math.max(0, demand - p.stock) / 1000;
++        const target = Math.max(demand, limits.minimum);
++        const pack = limits.packs.values().next().value ?? 1;
++        const need = BigInt(Math.max(0, target - available));
++        let purchase = ((need + BigInt(pack) - 1n) / BigInt(pack)) * BigInt(pack);
++        if (limits.maximum !== null) {
++          const room = BigInt(Math.max(0, limits.maximum - p.stock));
++          const cap = (room / BigInt(pack)) * BigInt(pack);
++          if (purchase > cap) purchase = cap;
++        }
++        if (!Number.isSafeInteger(Number(purchase))) throw new Error("Закупка превышает точность");
++        p.purchase = Number(purchase) / 1000;
++        p.explanation = `Продажи ${p.sales / 1000} / ${periodDays} × ${coverDays}; спрос ${p.demand}; остаток ${p.stock / 1000} − резерв ${p.reserve} = доступно ${p.available}; цель ${target / 1000}; упаковка ${pack / 1000}; закупка ${p.purchase}${limits.maximum === null ? "" : `; максимум остатка ${limits.maximum / 1000}`}.`;
+       }
+       p.sales /= 1000;
+     }
+@@ -477,9 +502,11 @@ export function analyze(
+       sales: s.sales === null ? null : s.sales / 1000,
+     })),
+     products: rows,
+-    model: `Средние продажи за ${periodDays} дней × ${coverDays} дней покрытия; без сезонности. ABC по неотрицательным итогам продаж (80/95%).`,
++    model: `Средние продажи за ${periodDays} дней × ${coverDays} дней покрытия; доступный запас = остаток − резерв. Закупка учитывает минимум, упаковку и максимум физического остатка при их сопоставлении. Без сезонности. ABC по неотрицательным итогам продаж (80/95%).`,
+     warnings: [
+       ...tables.flatMap((t) => t.warnings),
++      "Ожидаемые поступления не сопоставлены и не вычитаются из рекомендации. Перед заказом сверяйте незавершённые закупки.",
++      ...(anomalous.size > 0 ? ["Для конфликтных упаковок и резерва сверх остатка рекомендации не рассчитываются."] : []),
+       "Годовые итоги не содержат месячных наблюдений: XYZ, сезонность и месячная динамика не рассчитаны.",
+       "Прибыль, маржа и выручка требуют отдельного сопоставления денежных показателей и здесь не вычисляются.",
+       ...(negativeRows
+diff --git a/src/core/trading/workbook.ts b/src/core/trading/workbook.ts
+index 78db7a4..dd8cce5 100644
+--- a/src/core/trading/workbook.ts
++++ b/src/core/trading/workbook.ts
+@@ -26,6 +26,7 @@ import type {
+   TradePreview,
+   TradePlan,
+   TradeAnalysis,
++  TradeQuality,
+   TradeRowRef,
+ } from "../../shared/trading.js";
+ 
+@@ -64,6 +65,7 @@ export type TradeSession = {
+   plan?: TradePlan;
+   proposed?: TradeTable[];
+   analysis?: TradeAnalysis;
++  quality?: { revision: number; result: TradeQuality };
+   used: Set<string>;
+ };
+ const hash = (buffer: Buffer) =>
+diff --git a/src/main.ts b/src/main.ts
+index 188a3a6..3f46f4b 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -894,7 +894,7 @@ else {
+           if (
+             key === "excelOpen" ||
+             key === "restore" ||
+-            key === "excelCombine"
++            (key === "excelCombine" && !(parsed as { secondToken?: string }).secondToken)
+           ) {
+             const result = await dialog.showOpenDialog(win, {
+               properties: ["openFile"],
+@@ -924,7 +924,7 @@ else {
+             key === "export" ||
+             key === "excelSave" ||
+             key === "excelExport" ||
+-            key === "excelCombine"
++            (key === "excelCombine" && !(parsed as { preview?: boolean }).preview)
+           ) {
+             const result = await dialog.showSaveDialog(win, {
+               defaultPath:
+diff --git a/src/renderer/TradeWorkspace.tsx b/src/renderer/TradeWorkspace.tsx
+index e94fc5c..03ccd1f 100644
+--- a/src/renderer/TradeWorkspace.tsx
++++ b/src/renderer/TradeWorkspace.tsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useState } from "react";
++import { useEffect, useState, useRef, useMemo } from "react";
+ import {
+   allocationModes,
+   allocationRuleSchema,
+@@ -10,13 +10,14 @@ import {
+   type AllocationRule,
+   type TradeQuality,
+ } from "../shared/trading";
+-import { suggestTradeMapping } from "../shared/trade-mapping";
++import { suggestTradeMapping, assertRecipeColumns } from "../shared/trade-mapping";
+ import { RuleEditor, emptyGroup } from "./RuleEditor";
+ import { BarChart } from "./Charts";
+ import { Field, Modal, useUI, errorText } from "./ui";
+ import type { Key } from "./i18n";
+ import { excelVersions, excelProfiles, type ExcelVersion, type WorkbookCompatibility } from "../shared/excel-compatibility";
+ import { matchesSearch } from "../shared/search-fold";
++import { compareTradePlans } from "../shared/trade-variants";
+ 
+ const fields = [
+   "sku",
+@@ -59,6 +60,11 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+   const [error, setError] = useState("");
+   const [message, setMessage] = useState("");
+   const [plan, setPlan] = useState<TradePlan | null>(null);
++  const [previousPlan, setPreviousPlan] = useState<TradePlan | null>(null);
++  const lastPlan = useRef<TradePlan | null>(null);
++  const operationInFlight = useRef(false);
++  const generation = useRef(0);
++  const variantRows = useMemo(() => previousPlan && plan && previousPlan.revision === plan.revision ? compareTradePlans(previousPlan, plan) : [], [previousPlan, plan]);
+   const [analysis, setAnalysis] = useState<TradeAnalysis | null>(null);
+   const [tab, setTab] = useState<
+     "structure" | "quality" | "planning" | "analysis"
+@@ -85,6 +91,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+   const rule = rules[ruleIndex] ?? rules[0];
+   const headers = table?.headers ?? [];
+   const invalidate = () => {
++    generation.current++;
+     setCompatibility(null);
+     setPlan(null);
+     setAnalysis(null);
+@@ -94,10 +101,14 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+     setPage(0);
+   };
+   const run = (fn: () => Promise<unknown>) => {
++    if (operationInFlight.current) return;
++    operationInFlight.current = true;
+     setError("");
+-    void fn().catch((e) => setError(errorText(e)));
++    void Promise.resolve().then(fn).catch((e) => setError(errorText(e))).finally(() => { operationInFlight.current = false; });
+   };
+   const updateView = (next: TradeView) => {
++    lastPlan.current = null;
++    setPreviousPlan(null);
+     setView(next);
+     setColumnPage(0);
+     invalidate();
+@@ -117,6 +128,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+     version: 1,
+     mapping: mapping as TradeMapping,
+     blankNumbers: blank ? "zero" : "reject",
++    sourceColumns: table?.columns.filter((c) => Object.values(mapping).includes(c.name)).map((c) => ({ name: c.name, type: c.type })),
+     rules: rules.map((r) => ({
+       ...r,
+       sources: r.sources.map((v) => v.trim()).filter(Boolean),
+@@ -132,6 +144,8 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+       .catch((e) => setError(errorText(e)));
+   }, []);
+   const loadRecipe = (r: TradeRecipe) => {
++    try { if (view) assertRecipeColumns(r, view.tables.filter((t) => selected.includes(t.id))); }
++    catch (e) { setError(errorText(e)); return; }
+     setMapping(r.mapping);
+     setRules(r.rules);
+     setRuleIndex(0);
+@@ -152,12 +166,29 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+     setGrouped(next.tables[0].grouped);
+   }
+   async function exportFile(
+-    kind: "tables" | "plan" | "analysis" | "original",
++    kind: "tables" | "plan" | "analysis" | "original" | "quality",
+     id?: string,
+   ) {
+     if (view)
+       await act("tradeExport", { session: view.session, kind, table: id, version: excelVersion });
+   }
++  async function calculatePlan(checkQuality = false) {
++    if (!view) return;
++    const captured = generation.current, prepared = recipe();
++    assertRecipeColumns(prepared, view.tables.filter((t) => selected.includes(t.id)));
++    setPlan(null);
++    if (checkQuality) {
++      const result = await act<TradeQuality>("tradeQuality", { session: view.session, tables: selected, mapping: prepared.mapping, blankNumbers: prepared.blankNumbers });
++      if (captured !== generation.current) return;
++      setQuality(result);
++      if (result.issueCount) { setTab("quality"); return; }
++    }
++    const result = await act<TradePlan>("tradePlan", { session: view.session, tables: selected, recipe: prepared });
++    if (captured !== generation.current) return;
++    setPreviousPlan(lastPlan.current);
++    lastPlan.current = result;
++    setPlan(result); setPage(0); setTab("planning");
++  }
+   const selectTable = (id: string) => {
+     setCompatibility(null);
+     setTableId(id);
+@@ -712,23 +743,20 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+                   className="primary"
+                   disabled={busy || !selected.length}
+                   onClick={() =>
+-                    run(async () => {
+-                      setPlan(null);
+-                      setPage(0);
+-                      setPlan(
+-                        await act<TradePlan>("tradePlan", {
+-                          session: view.session,
+-                          tables: selected,
+-                          recipe: recipe(),
+-                        }),
+-                      );
+-                    })
++                    run(() => calculatePlan())
+                   }
+                 >
+                   {t("tradeCalculate")}
+                 </button>
+                 {plan && (
+                   <section className="panel" data-testid="trade-plan">
++                    {previousPlan?.revision === plan.revision && <details data-testid="trade-variants">
++                      <summary>{t("tradeVariantComparison")} ({variantRows.length})</summary>
++                      <div className="table-wrap"><table><thead><tr><th>{t("tf_sku")}</th><th>{t("tradeSources")}</th><th>{t("tradeTargets")}</th><th>{t("tradeVariantBefore")}</th><th>{t("tradeVariantAfter")}</th></tr></thead>
++                        <tbody>{variantRows.slice(0, 100).map((r) => <tr key={JSON.stringify([r.sku, r.from, r.to])}><td>{r.sku}</td><td>{r.from}</td><td>{r.to}</td><td>{r.before}</td><td>{r.after}</td></tr>)}</tbody></table></div>
++                      <p className="footnote">{t("tradeVariantHint")}</p>
++                      <button disabled={busy || variantRows.length > 50000} onClick={() => run(() => act("excelSave", { headers: ["SKU", "Источник", "Получатель", "Предыдущий вариант", "Текущий вариант"], rows: variantRows.map((r) => [r.sku, r.from, r.to, r.before, r.after]) }))}>{t("export")}</button>
++                    </details>}
+                     <p>
+                       {t("tradeBefore")}: <strong>{plan.before}</strong> ·{" "}
+                       {t("tradeAfter")}: <strong>{plan.after}</strong> ·{" "}
+@@ -831,6 +859,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+                 <details>
+                   <summary>{t("tradeTemplate")}</summary>
+                   <div className="trade-grid">
++                    <button disabled={busy || !selected.length} onClick={() => run(() => calculatePlan(true))}>{t("tradeReviewAndPlan")}</button>
+                     <Field label={t("tradeTemplate")}>
+                       <input
+                         value={templateName}
+@@ -974,6 +1003,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+                       <button onClick={() => setExcluded([])}>
+                         {t("tradeQualityClear")}
+                       </button>
++                      <button disabled={busy} onClick={() => run(() => exportFile("quality"))}>{t("tradeQualityExport")}</button>
+                     </div>
+                     <div className="table-wrap">
+                       <table>
+@@ -1160,6 +1190,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+                               "tradeSales",
+                               "ABC",
+                               "tradePurchase",
++                              "tradeCalculation",
+                             ].map((k) => (
+                               <th key={k}>{k === "ABC" ? k : t(k as Key)}</th>
+                             ))}
+@@ -1176,6 +1207,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
+                                 <td>{p.sales ?? "—"}</td>
+                                 <td>{p.abc ?? "—"}</td>
+                                 <td>{p.purchase ?? "—"}</td>
++                                <td>{p.explanation ?? "—"}</td>
+                               </tr>
+                             ))}
+                         </tbody>
+diff --git a/src/renderer/Workbook.tsx b/src/renderer/Workbook.tsx
+index ba2291a..bcd02c3 100644
+--- a/src/renderer/Workbook.tsx
++++ b/src/renderer/Workbook.tsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useState } from "react";
++import { useEffect, useState, useRef } from "react";
+ import type { Preview } from "../shared/contracts";
+ import { useUI, Field, Modal, errorText } from "./ui";
+ type Grid = {
+@@ -8,6 +8,7 @@ type Grid = {
+   offset: number;
+   rowNumbers: number[];
+ };
++type Comparison = { headers: string[]; rows: string[][]; secondToken: string; sheets: string[]; rightHeaders: string[] };
+ export function Workbook({
+   preview,
+   sheet,
+@@ -28,6 +29,18 @@ export function Workbook({
+   const [priceColumn, setPriceColumn] = useState("");
+   const [percent, setPercent] = useState("0");
+   const [key, setKey] = useState("");
++  const [extraKeys, setExtraKeys] = useState<string[]>([]);
++  const [comparison, setComparison] = useState<Comparison | null>(null);
++  const [secondToken, setSecondToken] = useState<string | undefined>();
++  const [secondSheet, setSecondSheet] = useState<string | undefined>();
++  const [secondSheets, setSecondSheets] = useState<string[]>([]);
++  const [rightHeaders, setRightHeaders] = useState<string[]>([]);
++  const [columnMapping, setColumnMapping] = useState<Record<string, string>>({});
++  const [mappingColumn, setMappingColumn] = useState("");
++  const [mappingTarget, setMappingTarget] = useState("");
++  const [comparisonFilter, setComparisonFilter] = useState("");
++  const operationInFlight = useRef(false);
++  useEffect(() => { setComparison(null); }, [preview, sheet]);
+   const [error, setError] = useState("");
+   const [rangeRow, setRangeRow] = useState(1);
+   const [rangeColumn, setRangeColumn] = useState(0);
+@@ -66,7 +79,10 @@ export function Workbook({
+     };
+   }, [preview.token, sheet, offset]);
+   const run = (fn: () => Promise<unknown>) => {
+-    void fn().catch((e) => setError(errorText(e)));
++    if (operationInFlight.current) return;
++    operationInFlight.current = true;
++    setError("");
++    void Promise.resolve().then(fn).catch((e) => setError(errorText(e))).finally(() => { operationInFlight.current = false; });
+   };
+   return (
+     <Modal title={t("editWorkbook")} close={close}>
+@@ -263,7 +279,7 @@ export function Workbook({
+           </button>
+           <h2 className="workbook-subtitle">{t("combineTables")}</h2>
+           <Field label={t("compareKey")}>
+-            <select value={key} onChange={(e) => setKey(e.target.value)}>
++            <select disabled={busy} value={key} onChange={(e) => { setKey(e.target.value); setComparison(null); }}>
+               <option value="">—</option>
+               {grid.headers.map((h) => (
+                 <option key={h}>{h}</option>
+@@ -271,18 +287,50 @@ export function Workbook({
+             </select>
+           </Field>
+           <p className="footnote">{t("combineHint")}</p>
++          <Field label={t("compareExtraKeys")}>
++            <select multiple disabled={busy} value={extraKeys} onChange={(e) => {
++              setExtraKeys(Array.from(e.target.selectedOptions, (o) => o.value)); setComparison(null);
++            }}>
++              {grid.headers.filter((h) => h !== key).map((h) => <option key={h}>{h}</option>)}
++            </select>
++          </Field>
++          {secondSheets.length > 0 && <Field label={t("compareSecondSheet")}>
++            <select disabled={busy} value={secondSheet} onChange={(e) => { setSecondSheet(e.target.value); setComparison(null); }}>
++              {secondSheets.map((s) => <option key={s}>{s}</option>)}
++            </select>
++          </Field>}
++          {rightHeaders.length > 0 && <details><summary>{t("compareMapColumns")}</summary>
++            <Field label={t("compareLeftColumn")}><select value={mappingColumn} disabled={busy} onChange={(e) => setMappingColumn(e.target.value)}>
++              <option value="">—</option>{grid.headers.map((h) => <option key={h}>{h}</option>)}
++            </select></Field>
++            <Field label={t("compareRightColumn")}><select value={mappingTarget} disabled={busy} onChange={(e) => setMappingTarget(e.target.value)}>
++              <option value="">—</option>{rightHeaders.map((h) => <option key={h}>{h}</option>)}
++            </select></Field>
++            <button disabled={busy || !mappingColumn || !mappingTarget} onClick={() => { setColumnMapping({ ...columnMapping, [mappingColumn]: mappingTarget }); setComparison(null); }}>{t("compareMapAdd")}</button>
++            <ul>{Object.entries(columnMapping).map(([from, to]) => <li key={from}>{from} → {to} <button aria-label={`${t("compareMapRemove")}: ${from}`} disabled={busy} onClick={() => { setColumnMapping(Object.fromEntries(Object.entries(columnMapping).filter(([key]) => key !== from))); setComparison(null); }}>×</button></li>)}</ul>
++          </details>}
+           <div className="toolbar">
+             <button
+               disabled={!key || busy}
+               onClick={() =>
+-                run(() =>
+-                  act("excelCombine", {
++                run(async () => {
++                  setComparison(null);
++                  const meta = await act<Comparison | null>("excelCombine", {
+                     token: preview.token,
+                     sheet,
+                     mode: "compare",
+                     key,
+-                  }),
+-                )
++                    keys: [...new Set([key, ...extraKeys])],
++                    preview: true, describe: true, secondToken, secondSheet,
++                  });
++                  if (!meta) return;
++                  setSecondToken(meta.secondToken); setSecondSheets(meta.sheets); setRightHeaders(meta.rightHeaders);
++                  setSecondSheet(secondSheet ?? meta.sheets[0]);
++                  if (grid.headers.some((h) => !meta.rightHeaders.includes(Object.hasOwn(columnMapping, h) ? columnMapping[h] : h))) { setError(t("compareMapHint")); return; }
++                  const result = await act<Comparison>("excelCombine", { token: preview.token, sheet, mode: "compare", key,
++                    keys: [...new Set([key, ...extraKeys])], preview: true, secondToken: meta.secondToken, secondSheet, columnMapping });
++                  setComparison(result); setComparisonFilter("");
++                })
+               }
+             >
+               {t("compareTables")}
+@@ -303,6 +351,22 @@ export function Workbook({
+               {t("mergeTables")}
+             </button>
+           </div>
++          {secondToken && <button disabled={busy} onClick={() => { setSecondToken(undefined); setSecondSheet(undefined); setSecondSheets([]); setComparison(null); setRightHeaders([]); setColumnMapping({}); }}>
++            {t("compareOtherFile")}
++          </button>}
++          {comparison && <section data-testid="comparison-preview">
++            <h3>{t("comparePreview")} ({comparison.rows.length})</h3>
++            <Field label={t("search")}><input value={comparisonFilter} onChange={(e) => setComparisonFilter(e.target.value)} /></Field>
++            <div className="table-wrap"><table>
++              <thead><tr>{comparison.headers.map((h) => <th key={h}>{h}</th>)}</tr></thead>
++              <tbody>{comparison.rows.filter((r) => r.join(" ").toLocaleLowerCase().includes(comparisonFilter.toLocaleLowerCase())).slice(0, 100).map((row, i) =>
++                <tr key={i}>{row.map((value, j) => <td key={j}>{value}</td>)}</tr>)}</tbody>
++            </table></div>
++            <p className="footnote">{t("comparePreviewLimit")}</p>
++            <button disabled={busy || comparison.rows.length > 50000} onClick={() => run(() => act("excelSave", { headers: comparison.headers, rows: comparison.rows }))}>
++              {t("export")}
++            </button>
++          </section>}
+         </>
+       )}
+     </Modal>
+diff --git a/src/renderer/i18n.ts b/src/renderer/i18n.ts
+index e01998b..3f9d082 100644
+--- a/src/renderer/i18n.ts
++++ b/src/renderer/i18n.ts
+@@ -14,7 +14,7 @@ const baseRu = {
+   combineTables: "Сравнение и объединение",
+   compareKey: "Колонка уникального ключа",
+   combineHint:
+-    "Выберите второй XLSX и место результата. Используется его первый лист; заголовки должны совпадать.",
++    "Сравнение: выберите вторую книгу, её лист и сопоставление столбцов. Проверьте различия, затем экспортируйте отчёт. Объединение использует первый лист и одинаковый порядок заголовков.",
+   compareTables: "Сравнить таблицы",
+   mergeTables: "Объединить таблицы",
+   home: "Главная",
+@@ -212,7 +212,7 @@ export const uk: Record<Key, string> = {
+   combineTables: "Порівняння та об’єднання",
+   compareKey: "Стовпець унікального ключа",
+   combineHint:
+-    "Виберіть другий XLSX та місце результату. Використовується перший аркуш; заголовки мають збігатися.",
++    "Порівняння: виберіть другу книгу, її аркуш і зіставлення стовпців. Перевірте відмінності, потім експортуйте звіт. Об’єднання використовує перший аркуш та однаковий порядок заголовків.",
+   compareTables: "Порівняти таблиці",
+   mergeTables: "Об’єднати таблиці",
+   home: "Головна",
+diff --git a/src/renderer/locales/base-en.ts b/src/renderer/locales/base-en.ts
+index 9a9c62b..e8b177a 100644
+--- a/src/renderer/locales/base-en.ts
++++ b/src/renderer/locales/base-en.ts
+@@ -13,7 +13,7 @@ export const baseEn = {
+   combineTables: "Compare and merge",
+   compareKey: "Unique key column",
+   combineHint:
+-    "Choose a second XLSX and the result location. Its first sheet is used; headers must match.",
++    "Compare: choose the second workbook, sheet and column mapping. Review differences, then export. Merge uses the first sheet and requires identical header order.",
+   compareTables: "Compare tables",
+   mergeTables: "Merge tables",
+   home: "Dashboard",
+diff --git a/src/renderer/locales/trading.ts b/src/renderer/locales/trading.ts
+index 923b9f6..32a58a4 100644
+--- a/src/renderer/locales/trading.ts
++++ b/src/renderer/locales/trading.ts
+@@ -1,5 +1,23 @@
+ export const trading = {
+   ru: {
++    compareMapRemove: "Удалить сопоставление",
++    compareMapColumns: "Сопоставление столбцов двух листов",
++    compareLeftColumn: "Столбец первого листа",
++    compareRightColumn: "Столбец второго листа",
++    compareMapAdd: "Сопоставить выбранные столбцы",
++    compareMapHint: "Сопоставьте отличающиеся названия столбцов и повторите сравнение. Одинаковые названия сопоставляются автоматически.",
++    tradeVariantComparison: "Сравнение с предыдущим вариантом",
++    tradeVariantBefore: "Предыдущий вариант",
++    tradeVariantAfter: "Текущий вариант",
++    tradeVariantHint: "Первые 100 изменённых маршрутов одного снимка. Экспорт содержит все изменения, до 50 000 строк. Сравнение не применяет перемещения.",
++    tradeReviewAndPlan: "Проверить данные и рассчитать по шаблону",
++    compareExtraKeys: "Дополнительные столбцы составного ключа",
++    compareSecondSheet: "Лист второй книги",
++    compareOtherFile: "Выбрать другую книгу для сравнения",
++    comparePreview: "Предпросмотр различий",
++    comparePreviewLimit: "На экране — первые 100 строк фильтра. Экспорт содержит все различия; предел экспорта — 50 000 строк. Дубликаты отмечены отдельно.",
++    tradeQualityExport: "Экспорт отчёта о проверке",
++    tradeCalculation: "Расчёт рекомендации",
+     tradeTitle: "Торговые таблицы",
+     tradeDiscard:
+       "Закрыть текущую рабочую копию? Неэкспортированные изменения будут потеряны. Исходные файлы сохранены.",
+@@ -136,6 +154,24 @@ export const trading = {
+     c_unique: "Уникальное значение",
+   },
+   uk: {
++    compareMapRemove: "Видалити зіставлення",
++    compareMapColumns: "Зіставлення стовпців двох аркушів",
++    compareLeftColumn: "Стовпець першого аркуша",
++    compareRightColumn: "Стовпець другого аркуша",
++    compareMapAdd: "Зіставити вибрані стовпці",
++    compareMapHint: "Зіставте різні назви стовпців і повторіть порівняння. Однакові назви зіставляються автоматично.",
++    tradeVariantComparison: "Порівняння з попереднім варіантом",
++    tradeVariantBefore: "Попередній варіант",
++    tradeVariantAfter: "Поточний варіант",
++    tradeVariantHint: "Перші 100 змінених маршрутів одного знімка. Експорт містить усі зміни, до 50 000 рядків. Порівняння не застосовує переміщення.",
++    tradeReviewAndPlan: "Перевірити дані та розрахувати за шаблоном",
++    compareExtraKeys: "Додаткові стовпці складеного ключа",
++    compareSecondSheet: "Аркуш другої книги",
++    compareOtherFile: "Вибрати іншу книгу для порівняння",
++    comparePreview: "Попередній перегляд відмінностей",
++    comparePreviewLimit: "На екрані — перші 100 рядків фільтра. Експорт містить усі відмінності; межа експорту — 50 000 рядків. Дублікати позначені окремо.",
++    tradeQualityExport: "Експорт звіту перевірки",
++    tradeCalculation: "Розрахунок рекомендації",
+     tradeTitle: "Торгові таблиці",
+     tradeDiscard:
+       "Закрити поточну робочу копію? Неекспортовані зміни буде втрачено. Початкові файли збережено.",
+@@ -272,6 +308,24 @@ export const trading = {
+     c_unique: "Унікальне значення",
+   },
+   en: {
++    compareMapRemove: "Remove column mapping",
++    compareMapColumns: "Map columns between sheets",
++    compareLeftColumn: "Column in the first sheet",
++    compareRightColumn: "Column in the second sheet",
++    compareMapAdd: "Map the selected columns",
++    compareMapHint: "Map columns with different names, then compare again. Identical column names are matched automatically.",
++    tradeVariantComparison: "Compare with the previous variant",
++    tradeVariantBefore: "Previous variant",
++    tradeVariantAfter: "Current variant",
++    tradeVariantHint: "First 100 changed routes from the same snapshot. Export includes all changes, up to 50,000 rows. Comparing does not apply transfers.",
++    tradeReviewAndPlan: "Validate data and calculate using the recipe",
++    compareExtraKeys: "Additional columns for a composite key",
++    compareSecondSheet: "Sheet in the second workbook",
++    compareOtherFile: "Choose another workbook to compare",
++    comparePreview: "Preview differences",
++    comparePreviewLimit: "The screen shows the first 100 filtered rows. Export includes every difference, up to 50,000 rows. Duplicate keys are reported separately.",
++    tradeQualityExport: "Export data quality report",
++    tradeCalculation: "Recommendation calculation",
+     tradeTitle: "Trade tables",
+     tradeDiscard:
+       "Close the current working copy? Changes that have not been exported will be lost. Source files are preserved.",
+diff --git a/src/shared/contracts.ts b/src/shared/contracts.ts
+index f4f038b..9b11e69 100644
+--- a/src/shared/contracts.ts
++++ b/src/shared/contracts.ts
+@@ -354,6 +354,12 @@ const coreActions = {
+     sheet: text,
+     mode: z.enum(["merge", "compare"]),
+     key: text,
++    keys: z.array(text).min(1).max(10).optional(),
++    preview: z.boolean().optional(),
++    secondToken: id.optional(),
++    secondSheet: text.optional(),
++    describe: z.boolean().optional(),
++    columnMapping: z.record(z.string().max(300), z.string().max(300)).optional(),
+   }),
+   excelValidate: z.object({
+     token: id,
+@@ -384,7 +390,7 @@ const coreActions = {
+   }),
+   excelSave: z.object({
+     headers: z.array(z.string().max(300)).min(1).max(100),
+-    rows: z.array(z.array(z.string().max(10000))).max(50000),
++    rows: z.array(z.array(z.union([z.string().max(10000), z.number().finite(), z.boolean()]))).max(50000),
+   }),
+   backup: z.object({}),
+   restore: z.object({}),
+diff --git a/src/shared/error-catalog.ts b/src/shared/error-catalog.ts
+index fe51528..1d7e559 100644
+--- a/src/shared/error-catalog.ts
++++ b/src/shared/error-catalog.ts
+@@ -4,6 +4,16 @@
+ // Полноту проверяет test/error-i18n.test.ts: русское сообщение в new Error(...) без строки здесь — красный тест
+ // (список недостающих печатает `node scripts/error-messages.cjs`).
+ export const ERROR_CATALOG: readonly (readonly [ru: string, uk: string, en: string])[] = [
++  ["Сначала выполните актуальную проверку данных", "Спочатку виконайте актуальну перевірку даних", "Run a current data quality check first"],
++  ["Выберите разные столбцы ключа", "Виберіть різні стовпці ключа", "Select distinct key columns"],
++  ["Для сравнения сопоставьте названия столбцов обоих листов; порядок может отличаться", "Для порівняння зіставте назви стовпців обох аркушів; порядок може відрізнятися", "Map column names between both sheets before comparing; the column order may differ"],
++  ["Колонка ключа не найдена: {0}", "Стовпець ключа не знайдено: {0}", "Key column not found: {0}"],
++  ["Пустой ключ сравнения", "Порожній ключ порівняння", "Empty comparison key"],
++  ["Закупка превышает точность", "Закупівля перевищує точність", "Purchase quantity exceeds supported precision"],
++  ["«{0}»: нет столбца «{1}». Проверьте сопоставление перед применением шаблона.", "«{0}»: немає стовпця «{1}». Перевірте зіставлення перед застосуванням шаблону.", "«{0}»: column «{1}» is missing. Check column mapping before applying the recipe."],
++  ["«{0}»: изменился тип «{1}» ({2} → {3}). Проверьте сопоставление.", "«{0}»: змінився тип «{1}» ({2} → {3}). Перевірте зіставлення.", "«{0}»: the type of «{1}» changed ({2} → {3}). Check column mapping."],
++  ["Сравнивайте варианты одного снимка данных", "Порівнюйте варіанти одного знімка даних", "Compare variants from the same data snapshot"],
++  ["Сумма перемещений превышает точность", "Сума переміщень перевищує точність", "Transfer total exceeds supported precision"],
+   ["Синхронизация выполнена, но журнал не сохранён. Повторять передачу не требуется; проверьте файл профилей синхронизации.", "Синхронізацію виконано, але журнал не збережено. Повторювати передачу не потрібно; перевірте файл профілів синхронізації.", "Synchronization completed, but its history could not be saved. Do not repeat the transfer; check the sync profiles file."],
+   ["У этого плана нет таблицы для файла", "У цього плану немає таблиці для файлу", "This plan has no table for a file"],
+   ["Для этого плана нечего применять", "Для цього плану нічого застосовувати", "There is nothing to apply for this plan"],
+diff --git a/src/shared/trade-mapping.ts b/src/shared/trade-mapping.ts
+index 66f92c1..7aca55c 100644
+--- a/src/shared/trade-mapping.ts
++++ b/src/shared/trade-mapping.ts
+@@ -1,4 +1,5 @@
+ import type { TradeMapping } from "./trading.js";
++import type { TradeRecipe, TradePreview } from "./trading.js";
+ 
+ const aliases: Partial<Record<keyof TradeMapping, string[]>> = {
+   sku: ["sku", "артикул", "код товара", "product code", "номенклатура.артикул"],
+@@ -49,3 +50,17 @@ export function suggestTradeMapping(headers: string[]): Partial<TradeMapping> {
+   }
+   return result;
+ }
++
++export function assertRecipeColumns(recipe: TradeRecipe, tables: Pick<TradePreview, "sheet" | "columns" | "headers">[]) {
++  for (const table of tables) {
++    for (const name of Object.values(recipe.mapping)) {
++      if (name && !table.headers.includes(name)) throw new Error(`«${table.sheet}»: нет столбца «${name}». Проверьте сопоставление перед применением шаблона.`);
++    }
++    for (const expected of recipe.sourceColumns ?? []) {
++      const actual = table.columns.find((c) => c.name === expected.name);
++      if (actual && actual.type !== expected.type && actual.type !== "empty" && expected.type !== "empty") {
++        throw new Error(`«${table.sheet}»: изменился тип «${expected.name}» (${expected.type} → ${actual.type}). Проверьте сопоставление.`);
++      }
++    }
++  }
++}
+diff --git a/src/shared/trade-variants.ts b/src/shared/trade-variants.ts
+new file mode 100644
+index 0000000..cfb8b6b
+--- /dev/null
++++ b/src/shared/trade-variants.ts
+@@ -0,0 +1,16 @@
++import type { TradePlan } from "./trading.js";
++
++export function compareTradePlans(previous: TradePlan, current: TradePlan) {
++  if (previous.revision !== current.revision) throw new Error("Сравнивайте варианты одного снимка данных");
++  const routes = new Map<string, { sku: string; from: string; to: string; before: number; after: number }>();
++  for (const [plan, field] of [[previous, "before"], [current, "after"]] as const) {
++    for (const line of plan.lines) {
++      const key = JSON.stringify([line.sku, line.from, line.to]);
++      const route = routes.get(key) ?? { sku: line.sku, from: line.from, to: line.to, before: 0, after: 0 };
++      route[field] += Math.round(line.quantity * 1000);
++      if (!Number.isSafeInteger(route[field])) throw new Error("Сумма перемещений превышает точность");
++      routes.set(key, route);
++    }
++  }
++  return [...routes.values()].filter((r) => r.before !== r.after).map((r) => ({ ...r, before: r.before / 1000, after: r.after / 1000 }));
++}
+diff --git a/src/shared/trading.ts b/src/shared/trading.ts
+index 75f8235..0a4cee5 100644
+--- a/src/shared/trading.ts
++++ b/src/shared/trading.ts
+@@ -106,6 +106,7 @@ export const tradeRecipeSchema = z.object({
+   mapping: tradeMappingSchema,
+   rules: z.array(allocationRuleSchema).min(1).max(30),
+   blankNumbers: z.enum(["reject", "zero"]).default("reject"),
++  sourceColumns: z.array(z.object({ name: column, type: z.enum(["text", "number", "boolean", "mixed", "empty"]) })).max(16384).optional(),
+ });
+ export type TradeRecipe = z.infer<typeof tradeRecipeSchema>;
+ export type AllocationRule = z.infer<typeof allocationRuleSchema>;
+@@ -144,6 +145,9 @@ export type TradeAnalysis = {
+     days: number | null;
+     demand: number | null;
+     purchase: number | null;
++    reserve?: number;
++    available?: number;
++    explanation?: string;
+   }[];
+   warnings: string[];
+   model: string;
+@@ -214,7 +218,7 @@ export const tradingActions = {
+   tradeExport: z.object({
+     session,
+     version: z.enum(excelVersions).default("2007"),
+-    kind: z.enum(["tables", "plan", "analysis", "original"]),
++    kind: z.enum(["tables", "plan", "analysis", "original", "quality"]),
+     table: session.optional(),
+   }),
+   tradeAnalyze: z.object({
+diff --git a/test/excel-enhancements.test.ts b/test/excel-enhancements.test.ts
+new file mode 100644
+index 0000000..ecdba07
+--- /dev/null
++++ b/test/excel-enhancements.test.ts
+@@ -0,0 +1,114 @@
++import { afterEach, expect, it } from "vitest";
++import fs from "node:fs";
++import os from "node:os";
++import path from "node:path";
++import { randomUUID } from "node:crypto";
++import ExcelJS from "exceljs";
++import { compareSheets } from "../src/core/table/compare";
++import { rememberCellValues, type NativeCell } from "../src/core/table/cell-values";
++import { analyze } from "../src/core/trading/planner";
++import { assertRecipeColumns } from "../src/shared/trade-mapping";
++import { tradeRecipeSchema, type TradeTable, type TradeView, type TradeQuality } from "../src/shared/trading";
++import { compareTradePlans } from "../src/shared/trade-variants";
++import type { TradePlan } from "../src/shared/trading";
++import type { ExcelSheet } from "../src/shared/contracts";
++import { Service } from "../src/core/service";
++
++function sheet(headers: string[], values: NativeCell[][]): ExcelSheet {
++  const s = { name: "Data", headers, rows: values.map((r) => r.map(String)), rowNumbers: values.map((_, i) => i + 2) };
++  rememberCellValues(s, new Map(values.map((r, i) => [i + 2, r])));
++  return s;
++}
++it("comparison matches reordered columns by name and reports added, removed and price changes", () => {
++  const result = compareSheets(sheet(["SKU", "Price"], [["001", 0], ["gone", 2], ["money", 0.1]]),
++    sheet(["Price", "SKU"], [[4, "001"], [3, "new"], [0.3, "money"]]), ["SKU"]);
++  expect(result.rows).toHaveLength(4);
++  expect(result.rows.find((r) => r[0] === "001")![4]).toContain("% не определён");
++  expect(result.rows.find((r) => r[0] === "money")![4]).toContain("Δ 0.2");
++  expect(result.rows.find((r) => r[0] === "gone")![1]).toBe("Удалён");
++  expect(result.rows.find((r) => r[0] === "new")![1]).toBe("Добавлен");
++});
++it("comparison supports composite keys and reports duplicate ambiguity without picking a row", () => {
++  const a = sheet(["SKU", "Store", "Stock"], [["01", "A", 3], ["01", "B", 2]]);
++  const b = sheet(a.headers, [["01", "A", 4], ["01", "B", 2]]);
++  expect(compareSheets(a, b, ["SKU", "Store"]).rows).toHaveLength(1);
++  expect(() => compareSheets(a, b, ["SKU"])).toThrow("повторный");
++  const report = compareSheets(a, b, ["SKU"], true);
++  expect(report.rows).toHaveLength(1);
++  expect(report.rows[0][1]).toContain("неоднозначно");
++  expect(JSON.parse(report.rows[0][2])).toHaveLength(2);
++});
++it("comparison accepts explicit renamed-column mapping and rejects reusing one target column", () => {
++  const a = sheet(["SKU", "Price"], [["001", 3]]), b = sheet(["Article", "Cost"], [["001", 4]]);
++  expect(compareSheets(a, b, ["SKU"], false, { SKU: "Article", Price: "Cost" }).rows[0][4]).toContain("Price: 3 → 4");
++  expect(() => compareSheets(a, b, ["SKU"], false, { SKU: "Article", Price: "Article" })).toThrow("сопоставьте");
++});
++it("comparison treats prototype-shaped headers as data and handles very large finite numbers", () => {
++  const a = sheet(["constructor", "__proto__"], [["001", 1e100]]), b = sheet(a.headers, [["001", 2e100]]);
++  expect(compareSheets(a, b, ["constructor"]).rows[0][4]).toContain("превышена поддерживаемая точность");
++});
++it("comparison keeps zero, text zero, leading zeros and date keys distinct", () => {
++  const date = new Date("2026-10-22T12:00:00Z");
++  const a = sheet(["Key", "Value"], [[0, 1], ["0", 2], ["001", 3], [date, 4]]);
++  const b = sheet(a.headers, [[0, 1], ["0", 2], ["001", 3], [date.toISOString(), 4]]);
++  expect(compareSheets(a, b, ["Key"]).rows.map((r) => r[1]).sort()).toEqual(["Добавлен", "Удалён"]);
++  expect(() => compareSheets(a, sheet(["Wrong"], [["x"]]), ["Key"])).toThrow("названия");
++});
++const table = (rows: (string | number | boolean | null)[][]): TradeTable => ({ id: randomUUID(), file: "synthetic.xlsx", sheet: "Data",
++  headers: ["SKU", "Store", "Stock", "Sales", "Reserve", "Pack", "Maximum"], rows, rowNumbers: rows.map((_, i) => i + 2), formulaCells: [], warnings: [] });
++const mapping = { sku: "SKU", store: "Store", stock: "Stock", sales: "Sales", reserve: "Reserve", pack: "Pack", maximum: "Maximum" };
++it("purchase explains available stock, reserve, packaging and maximum without creating documents", () => {
++  const result = analyze([table([["001", "A", 8, 10, 7, 5, 100]])], mapping, 10, 10, "reject");
++  expect(result.products[0]).toMatchObject({ stock: 8, sales: 10, reserve: 7, available: 1, demand: 10, purchase: 10 });
++  expect(result.products[0].explanation).toContain("остаток 8 − резерв 7 = доступно 1");
++  expect(analyze([table([["001", "A", 8, 10, 7, 5, 12]])], mapping, 10, 10, "reject").products[0].purchase).toBe(0);
++});
++it("missing sales is different from zero sales; conflicting packs and excess reserves block forecast", () => {
++  const { sales: ignored, ...withoutSales } = mapping;
++  void ignored;
++  expect(analyze([table([["001", "A", 8, 0, 0, 1, 100]])], withoutSales, 10, 10, "reject").products[0].purchase).toBeNull();
++  expect(analyze([table([["001", "A", 8, 0, 0, 1, 100]])], mapping, 10, 10, "reject").products[0].purchase).toBe(0);
++  expect(analyze([table([["001", "A", 8, 5, 9, 1, 100]])], mapping, 10, 10, "reject").products[0].purchase).toBeNull();
++  expect(analyze([table([["001", "A", 8, 5, 0, 1, 100], ["001", "B", 8, 5, 0, 2, 100]])], mapping, 10, 10, "reject").products[0].purchase).toBeNull();
++});
++it("recipes accept reordered columns and legacy v1 but reject missing or changed mapped columns", () => {
++  const recipe = tradeRecipeSchema.parse({ version: 1, mapping: { sku: "SKU", store: "Store", stock: "Stock" }, rules: [{ name: "1" }],
++    sourceColumns: [{ name: "Stock", type: "number" }] });
++  const target = { sheet: "Data", headers: ["Stock", "Store", "SKU"], columns: [{ name: "Stock", type: "number" as const, hidden: false }] };
++  expect(() => assertRecipeColumns(recipe, [target])).not.toThrow();
++  expect(() => assertRecipeColumns(recipe, [{ ...target, headers: ["SKU", "Store"] }])).toThrow("Stock");
++  expect(() => assertRecipeColumns(recipe, [{ ...target, columns: [{ name: "Stock", type: "text", hidden: false }] }])).toThrow("тип");
++  expect(tradeRecipeSchema.parse({ ...recipe, sourceColumns: undefined }).version).toBe(1);
++});
++it("variant comparison preserves thousandth quantities and refuses different source revisions", () => {
++  const p: TradePlan = { id: "a", revision: 1, lines: [{ sku: "001", name: "x", from: "A", to: "B", quantity: 0.1, sourceBefore: 1, sourceAfter: 0.9, targetBefore: 0, targetAfter: 0.1, rule: "1", reason: "x" }], before: 1, after: 1, quantity: 0.1, matched: 1, warnings: [] };
++  const n = { ...p, lines: [{ ...p.lines[0], quantity: 0.3 }] };
++  expect(compareTradePlans(p, n)).toEqual([{ sku: "001", from: "A", to: "B", before: 0.1, after: 0.3 }]);
++  expect(() => compareTradePlans(p, { ...n, revision: 2 })).toThrow("снимка");
++});
++const dirs: string[] = [], services: Service[] = [];
++afterEach(() => { for (const s of services.splice(0)) { s.workflow.dispose(); s.db.close(); } for (const d of dirs.splice(0)) fs.rmSync(d, { recursive: true, force: true }); });
++it("report creation keeps quantities numeric, false boolean and leading-zero identifiers as text", async () => {
++  const root = fs.mkdtempSync(path.join(os.tmpdir(), "sf-report-types-")); dirs.push(root);
++  const svc = new Service(path.join(root, "data")); services.push(svc);
++  const output = path.join(root, "report.xlsx");
++  await svc.execute("excelSave", { headers: ["SKU", "Before", "After", "Flag"], rows: [["001", 0, 0.3, false]] }, output);
++  const book = new ExcelJS.Workbook(); await book.xlsx.readFile(output);
++  expect(book.worksheets[0].getRow(2).values).toEqual([undefined, "001", 0, 0.3, false]);
++});
++it("quality export contains original rows, is readable and rejects a stale report", async () => {
++  const root = fs.mkdtempSync(path.join(os.tmpdir(), "sf-quality-report-")); dirs.push(root);
++  const source = path.join(root, "source.xlsx"), output = path.join(root, "report.xlsx");
++  const book = new ExcelJS.Workbook(); book.addWorksheet("Data").addRows([["SKU", "Store", "Stock"], ["001", "A", -1]]); await book.xlsx.writeFile(source);
++  const before = fs.readFileSync(source), svc = new Service(path.join(root, "data")); services.push(svc);
++  const view = await svc.execute("tradeOpen", {}, undefined, undefined, [source]) as TradeView;
++  const result = await svc.execute("tradeQuality", { session: view.session, tables: [view.tables[0].id], mapping: { sku: "SKU", store: "Store", stock: "Stock" } }) as TradeQuality;
++  expect(result.issueCount).toBe(1);
++  await svc.execute("tradeExport", { session: view.session, kind: "quality" }, output);
++  const exported = new ExcelJS.Workbook(); await exported.xlsx.readFile(output);
++  expect(exported.worksheets[0].getRow(2).getCell(3).value).toBe(2);
++  expect(exported.getWorksheet("Контроль")!.getRow(3).getCell(2).value).toBe(1);
++  expect(fs.readFileSync(source)).toEqual(before);
++  await svc.execute("tradeColumn", { session: view.session, table: view.tables[0].id, operation: "rename", column: "Stock", name: "Quantity" });
++  await expect(svc.execute("tradeExport", { session: view.session, kind: "quality" }, output)).rejects.toThrow("актуальную");
++});
+diff --git a/test/ui/trading.spec.ts b/test/ui/trading.spec.ts
+index 4340aa9..8a1d108 100644
+--- a/test/ui/trading.spec.ts
++++ b/test/ui/trading.spec.ts
+@@ -277,3 +277,86 @@ test("data checks show original rows and confirmed exclusion can be undone", asy
+   await expect(report).toContainText("Повторный снимок: 2");
+   expect(fs.readFileSync(source)).toEqual(before);
+ });
++
++test("quality report exports original row numbers and preserves the source workbook", async () => {
++  const source = path.join(root, "quality.xlsx"), output = path.join(root, "quality-report.xlsx");
++  const book = new ExcelJS.Workbook(); book.addWorksheet("Data").addRows([["SKU", "Store", "Stock"], ["001", "A", -1]]);
++  await book.xlsx.writeFile(source); const before = fs.readFileSync(source);
++  await dialogs(source, output); const modal = await open();
++  await modal.getByRole("tab", { name: "Проверка данных", exact: true }).click();
++  await modal.getByRole("button", { name: "Проверить данные", exact: true }).click();
++  await modal.getByRole("button", { name: "Экспорт отчёта о проверке", exact: true }).click();
++  await expect.poll(() => fs.existsSync(output)).toBe(true);
++  const result = new ExcelJS.Workbook(); await result.xlsx.readFile(output);
++  expect(result.worksheets[0].getCell("C2").value).toBe(2);
++  expect(fs.readFileSync(source)).toEqual(before);
++});
++
++test("purchase recommendation shows reserves, package rounding and its calculation", async () => {
++  const source = path.join(root, "purchase.xlsx"), output = path.join(root, "purchase-report.xlsx");
++  const book = new ExcelJS.Workbook(); book.addWorksheet("Data").addRows([["SKU", "Store", "Stock", "Sales", "Reserve", "Pack"], ["001", "A", 8, 10, 7, 5]]);
++  await book.xlsx.writeFile(source); await dialogs(source, output); const modal = await open();
++  await modal.getByRole("tab", { name: "Анализ запасов и продаж", exact: true }).click();
++  await modal.getByLabel("Дней в периоде продаж", { exact: true }).fill("10");
++  await modal.getByLabel("Дней покрытия", { exact: true }).fill("10");
++  await modal.getByRole("button", { name: "Рассчитать аналитику", exact: true }).click();
++  await expect(modal).toContainText("остаток 8 − резерв 7 = доступно 1");
++  await expect(modal).toContainText("закупка 10");
++});
++
++test("recipe validation blocks conflicts and later compares two transfer variants", async () => {
++  const source = path.join(root, "variants.xlsx"), output = path.join(root, "variants-report.xlsx");
++  const book = new ExcelJS.Workbook(); book.addWorksheet("Data").addRows([["SKU", "Store", "Stock"], ["001", "A", 10], ["001", "B", 0]]);
++  await book.xlsx.writeFile(source); await dialogs(source, output); const modal = await open();
++  await modal.getByRole("tab", { name: "Планирование перемещений", exact: true }).click();
++  await modal.getByLabel("Магазины-источники (через |; пусто — все)", { exact: true }).fill("A");
++  await modal.getByLabel("Магазины-получатели (через |; пусто — все)", { exact: true }).fill("B");
++  await modal.getByLabel("Целевой остаток получателя", { exact: true }).fill("3");
++  await modal.locator("summary").filter({ hasText: "Имя шаблона" }).click();
++  await modal.getByRole("button", { name: "Проверить данные и рассчитать по шаблону", exact: true }).click();
++  await expect(modal.getByTestId("trade-plan")).toContainText("К перемещению: 3");
++  await modal.getByLabel("Целевой остаток получателя", { exact: true }).fill("5");
++  await modal.getByRole("button", { name: "Рассчитать перемещения", exact: true }).click();
++  const variants = modal.getByTestId("trade-variants"); await variants.locator("summary").click();
++  await expect(variants).toContainText("Предыдущий вариант");
++  await expect(variants.locator("tbody tr")).toHaveText(["001AB35"]);
++  await variants.getByRole("button", { name: "Экспорт XLSX", exact: true }).click();
++  await expect.poll(() => fs.existsSync(output)).toBe(true);
++});
++
++test("comparison previews a selected sheet, shows price changes and exports the reviewed result", async () => {
++  const source = path.join(root, "prices-before.xlsx"), second = path.join(root, "prices-after.xlsx"), output = path.join(root, "price-diff.xlsx");
++  const a = new ExcelJS.Workbook(); a.addWorksheet("Data").addRows([["SKU", "Price"], ["001", 0]]); await a.xlsx.writeFile(source);
++  const b = new ExcelJS.Workbook(); b.addWorksheet("Empty").addRow(["SKU", "Price"]); b.addWorksheet("Prices").addRows([["Price", "SKU"], [4, "001"]]); await b.xlsx.writeFile(second);
++  const original = fs.readFileSync(source), originalSecond = fs.readFileSync(second);
++  await dialogs(source, output);
++  await page.locator("nav").getByRole("button", { name: "Excel", exact: true }).click();
++  await page.getByRole("button", { name: "Открыть таблицу", exact: true }).click();
++  await page.getByRole("button", { name: "Редактор таблицы", exact: true }).click();
++  const editor = page.getByRole("dialog", { name: "Редактор таблицы", exact: true });
++  await editor.getByLabel("Колонка уникального ключа", { exact: true }).selectOption("SKU");
++  await dialogs(second, output);
++  await editor.getByRole("button", { name: "Сравнить таблицы", exact: true }).click();
++  await editor.getByLabel("Лист второй книги", { exact: true }).selectOption("Prices");
++  await editor.getByRole("button", { name: "Сравнить таблицы", exact: true }).click();
++  const report = editor.getByTestId("comparison-preview");
++  await expect(report).toContainText("Price: 0 → 4");
++  await expect(report).toContainText("% не определён");
++  await report.getByRole("button", { name: "Экспорт XLSX", exact: true }).click();
++  await expect.poll(() => fs.existsSync(output)).toBe(true);
++  const result = new ExcelJS.Workbook(); await result.xlsx.readFile(output);
++  expect(result.worksheets[0].getCell("A2").value).toBe("001");
++  expect(fs.readFileSync(source)).toEqual(original); expect(fs.readFileSync(second)).toEqual(originalSecond);
++});
++
++test("the recipe shortcut opens conflicts instead of calculating an invalid plan", async () => {
++  const source = path.join(root, "invalid-recipe.xlsx"), book = new ExcelJS.Workbook();
++  book.addWorksheet("Data").addRows([["SKU", "Store", "Stock"], ["001", "A", -1]]); await book.xlsx.writeFile(source);
++  await dialogs(source, path.join(root, "unused.xlsx")); const modal = await open();
++  await modal.getByRole("tab", { name: "Планирование перемещений", exact: true }).click();
++  await modal.locator("summary").filter({ hasText: "Имя шаблона" }).click();
++  await modal.getByRole("button", { name: "Проверить данные и рассчитать по шаблону", exact: true }).dblclick();
++  await expect(modal.getByRole("tab", { name: "Проверка данных", exact: true })).toHaveAttribute("aria-selected", "true");
++  await expect(modal.getByTestId("trade-quality")).toContainText("Отрицательное значение: 1");
++  await expect(modal.getByTestId("trade-plan")).toHaveCount(0);
++});

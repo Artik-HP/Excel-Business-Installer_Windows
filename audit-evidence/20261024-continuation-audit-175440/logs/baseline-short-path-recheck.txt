@@ -1,0 +1,12 @@
+
+ RUN  v4.1.12 D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows
+
+ ✓ test/telegram-commands.test.ts (14 tests) 231ms
+ ✓ test/audit-independent.test.ts (9 tests) 817ms
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  17:58:20
+   Duration  2.26s (transform 1.52s, setup 0ms, import 2.61s, tests 1.05s, environment 0ms)
+
+JSON report written to D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261024-continuation-audit-175440/logs/baseline-short-path-recheck.json

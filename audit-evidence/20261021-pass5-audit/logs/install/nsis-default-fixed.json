@@ -1,0 +1,123 @@
+{
+    "variant":  "default",
+    "installer":  "StoreFlow-InstallTest-0.4.2.exe",
+    "steps":  {
+                  "preconditions-clean":  {
+                                              "ok":  true,
+                                              "detail":  ""
+                                          },
+                  "installer-exit-code":  {
+                                              "ok":  true,
+                                              "detail":  "exit=0 timedOut=False"
+                                          },
+                  "files-installed":  {
+                                          "ok":  true,
+                                          "detail":  "exe=True"
+                                      },
+                  "docs-installed":  {
+                                         "ok":  true,
+                                         "detail":  ""
+                                     },
+                  "registry-entry":  {
+                                         "ok":  true,
+                                         "detail":  "name=StoreFlow Remediation Test 0.4.2; version=0.4.2; publisher=StoreFlow; location="
+                                     },
+                  "registry-uninstall-string":  {
+                                                    "ok":  true,
+                                                    "detail":  "\"C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\app-default-fixed\\Uninstall StoreFlow Remediation Test.exe\" /currentuser"
+                                                },
+                  "registry-version":  {
+                                           "ok":  true,
+                                           "detail":  "0.4.2"
+                                       },
+                  "registry-uninstall-string-points-to-install-dir":  {
+                                                                          "ok":  true,
+                                                                          "detail":  "\"C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\app-default-fixed\\Uninstall StoreFlow Remediation Test.exe\" /currentuser"
+                                                                      },
+                  "start-menu-shortcut":  {
+                                              "ok":  true,
+                                              "detail":  ""
+                                          },
+                  "start-menu-shortcut-target":  {
+                                                     "ok":  true,
+                                                     "detail":  "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\app-default-fixed\\StoreFlow Remediation Test.exe"
+                                                 },
+                  "desktop-shortcut-created":  {
+                                                   "ok":  true,
+                                                   "detail":  ""
+                                               },
+                  "desktop-shortcut-target":  {
+                                                  "ok":  true,
+                                                  "detail":  "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-pass5-installtest-20261021\\app-default-fixed\\StoreFlow Remediation Test.exe"
+                                              },
+                  "user-data-marker-created":  {
+                                                   "ok":  true,
+                                                   "detail":  ""
+                                               },
+                  "installed-app-smoke":  {
+                                              "ok":  true,
+                                              "detail":  "exit=0; out=STOREFLOW_SMOKE C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-smoke-P2JMjg\\smoke.png; screenshot bytes=96762"
+                                          },
+                  "upgrade-installer-exit-code":  {
+                                                      "ok":  true,
+                                                      "detail":  "exit=0 timedOut=False"
+                                                  },
+                  "upgrade-single-registry-entry":  {
+                                                        "ok":  true,
+                                                        "detail":  "entries=1"
+                                                    },
+                  "upgrade-version-changed":  {
+                                                  "ok":  true,
+                                                  "detail":  "0.4.2 -\u003e 0.4.3"
+                                              },
+                  "upgrade-files-present":  {
+                                                "ok":  true,
+                                                "detail":  ""
+                                            },
+                  "upgrade-user-data-kept":  {
+                                                 "ok":  true,
+                                                 "detail":  ""
+                                             },
+                  "upgrade-start-menu-shortcut-kept":  {
+                                                           "ok":  true,
+                                                           "detail":  ""
+                                                       },
+                  "upgrade-desktop-shortcut-kept":  {
+                                                        "ok":  true,
+                                                        "detail":  ""
+                                                    },
+                  "upgrade-app-smoke":  {
+                                            "ok":  true,
+                                            "detail":  "exit=0"
+                                        },
+                  "uninstaller-exit-code":  {
+                                                "ok":  true,
+                                                "detail":  "exit=0"
+                                            },
+                  "install-folder-removed":  {
+                                                 "ok":  true,
+                                                 "detail":  "left=0"
+                                             },
+                  "registry-entry-removed":  {
+                                                 "ok":  true,
+                                                 "detail":  ""
+                                             },
+                  "start-menu-shortcut-removed":  {
+                                                      "ok":  true,
+                                                      "detail":  ""
+                                                  },
+                  "desktop-shortcut-removed":  {
+                                                   "ok":  true,
+                                                   "detail":  ""
+                                               },
+                  "user-data-kept-after-silent-uninstall":  {
+                                                                "ok":  true,
+                                                                "detail":  "the data folder of the test identity is not removed by a silent uninstall"
+                                                            },
+                  "real-database-untouched":  {
+                                                  "ok":  true,
+                                                  "detail":  "561BADF68DBA686D66FE7A0B6DE8DB00065DA177E4E76E05B9EE55EDCB11F519"
+                                              }
+              },
+    "allOk":  true
+}

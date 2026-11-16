@@ -1,6 +1,30 @@
 import { z } from "zod";
-import { id, text, amount, qty } from "./primitives.js";
+import { WORKING_TABLE_COLUMNS } from "./table-limits.js";
+import { id, text, amount, qty, exportReports } from "./primitives.js";
 import { systemActions } from "./system.js";
+import { licenseActions } from "./licensing.js";
+import { updateActions } from "./updates.js";
+import { backupCenterActions } from "./backups.js";
+import { connectorActions } from "./connectors.js";
+import { fileCheckActions } from "./file-check.js";
+import { tableActions, encodingChoice, delimiterChoice } from "./table.js";
+import { tradingActions } from "./trading.js";
+import { formulaActions } from "./excel-compatibility.js";
+import { transferActions } from "./transfer.js";
+import { bulkTransferActions } from "./bulk-transfer.js";
+import { smartMoveActions } from "./smart-move.js";
+import { stockActions } from "./stock.js";
+import { purchasingActions } from "./purchasing.js";
+import { pricelistActions } from "./pricelist.js";
+import { analysisActions } from "./analysis.js";
+import { documentActions } from "./documents.js";
+import { workflowActions, type AutomationEvent } from "./workflow.js";
+import { integrationActions } from "./integrations.js";
+import { assistantActions } from "./assistant.js";
+import { assistantChatActions } from "./assistant-chat.js";
+import { authActions } from "./auth.js";
+import { lotActions, batchSchema } from "./lots.js";
+import { connectionActions } from "./connections.js";
 export const productSchema = z.object({
   id: id.optional(),
   sku: text,
@@ -16,21 +40,61 @@ export const productSchema = z.object({
   supplier: id.nullable().default(null),
   active: z.boolean().default(true),
   tax: z.number().int().min(0).max(10000).default(0),
+  // Расширенная карточка (миграция v4). Не переданное значение при обновлении не затирается,
+  // поэтому прежние клиенты и импорт не теряют эти данные.
+  wholesale: amount.optional(),
+  manufacturer: z.string().trim().max(150).optional(),
+  maximum: qty.optional(),
+  safety: qty.optional(),
+  pack: qty.optional(),
+  shelfDays: z.number().int().min(0).max(36500).optional(),
+  location: z.string().trim().max(150).optional(),
+  image: z.string().trim().max(500).optional(),
 });
 export type ProductInput = z.input<typeof productSchema>;
-export type Product = z.output<typeof productSchema> & {
-  id: string;
-  created: string;
-  updated: string;
+/** Поля расширенной карточки: в БД всегда заполнены (по умолчанию 0 / пустая строка). */
+export type ProductExtra = {
+  wholesale: number;
+  manufacturer: string;
+  maximum: number;
+  safety: number;
+  pack: number;
+  shelfDays: number;
+  location: string;
+  image: string;
 };
+export type Product = Omit<z.output<typeof productSchema>, keyof ProductExtra> &
+  ProductExtra & {
+    id: string;
+    created: string;
+    updated: string;
+  };
+export type StoreKind = "store" | "warehouse";
 export type Store = {
   id: string;
   name: string;
   address: string;
   contact: string;
   active: number;
+  kind: StoreKind;
 };
-export type Supplier = { id: string; name: string; contact: string };
+export const supplierCurrencies = ["", "UAH", "RUB", "EUR", "USD"] as const;
+export type Supplier = {
+  id: string;
+  name: string;
+  contact: string;
+  phone: string;
+  email: string;
+  address: string;
+  currency: (typeof supplierCurrencies)[number];
+  paymentTerms: string;
+  /** Срок поставки, дней. */
+  leadDays: number;
+  /** Минимальная сумма заказа, копейки. */
+  minOrder: number;
+  note: string;
+  active: number;
+};
 export type Balance = {
   store: string;
   product: string;
@@ -41,6 +105,12 @@ export type Balance = {
   unit: string;
   minimum: number;
   storeName: string;
+  /** Активные резервы. */
+  reserved: number;
+  /** Остаток минус резервы: столько можно продать или списать. */
+  available: number;
+  /** Перемещения в пути, направленные в эту точку. */
+  incoming: number;
 };
 export type Document = {
   id: string;
@@ -99,6 +169,8 @@ export type Metrics = {
   categories: { name: string; revenue: number }[];
 };
 export type Snapshot = {
+  /** Непрозрачная версия БД для актуальности чтений; фильтр или повторное чтение её не меняют. */
+  revision?: string;
   brand: {
     name: string;
     fullName: string;
@@ -113,8 +185,17 @@ export type Snapshot = {
   stores: Store[];
   suppliers: Supplier[];
   balances: Balance[];
+  /** Последние документы периода (не больше `documentLimit`) и перемещения «в пути» (не больше `TRANSIT_LIST_LIMIT`). */
   documents: Document[];
+  /** Всего документов за период и точку: если больше `documentLimit`, окно показывает, что часть не показана. */
+  documentTotal: number;
+  /** Из них продаж и возвратов: список раздела «Продажи» — это они, а не все виды документов. */
+  salesTotal: number;
+  /** Всего перемещений «в пути» по точке (независимо от периода): список получения ограничен `TRANSIT_LIST_LIMIT`. */
+  transitTotal: number;
   audit: Audit[];
+  /** Всего записей журнала изменений (показаны последние `auditLimit`). */
+  auditTotal: number;
   metrics: Metrics;
   settings: Record<string, string>;
   imports: { id: string; created: string; count: number }[];
@@ -131,6 +212,14 @@ export type ExcelSheet = {
 export type Preview = {
   token: string;
   fileName: string;
+  /** Unsaved changes in the in-memory editor, including sheet operations. */
+  modified?: boolean;
+  /** Формат источника: xlsx, csv, json … (для подсказок в интерфейсе). */
+  format?: string;
+  encoding?: string;
+  delimiter?: string;
+  /** Предупреждения чтения: переименованные заголовки, макросы XLSM, пропущенные операторы SQL. */
+  warnings?: string[];
   sheets: {
     name: string;
     headers: string[];
@@ -154,6 +243,9 @@ const coreActions = {
     store: id.optional(),
     from: z.string().datetime().optional(),
     to: z.string().datetime().optional(),
+    // Сколько последних документов периода и записей журнала вернуть (окно просит больше кнопкой «Показать ещё»).
+    documentLimit: z.number().int().min(50).max(2000).default(200),
+    auditLimit: z.number().int().min(50).max(2000).default(200),
   }),
   productSave: productSchema,
   productSearch: z.object({ search: z.string().max(300).default("") }),
@@ -164,11 +256,29 @@ const coreActions = {
     address: z.string().max(500).default(""),
     contact: z.string().max(300).default(""),
     active: z.boolean().default(true),
+    kind: z.enum(["store", "warehouse"]).optional(),
   }),
   supplierSave: z.object({
     id: id.optional(),
     name: text,
     contact: z.string().max(300).default(""),
+    // Карточка поставщика (миграция v4); не переданное при обновлении не затирается.
+    phone: z.string().trim().max(60).optional(),
+    email: z
+      .string()
+      .trim()
+      .max(200)
+      .refine((v) => !v || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), {
+        message: "Некорректный адрес электронной почты",
+      })
+      .optional(),
+    address: z.string().trim().max(500).optional(),
+    currency: z.enum(supplierCurrencies).optional(),
+    paymentTerms: z.string().trim().max(300).optional(),
+    leadDays: z.number().int().min(0).max(3650).optional(),
+    minOrder: amount.optional(),
+    note: z.string().trim().max(1000).optional(),
+    active: z.boolean().optional(),
   }),
   post: z.object({
     id,
@@ -182,6 +292,7 @@ const coreActions = {
     ]),
     store: id,
     target: id.optional(),
+    lotPolicy: z.enum(["fifo", "fefo"]).optional(),
     note: z.string().max(2000).default(""),
     discount: amount.default(0),
     lines: z
@@ -191,6 +302,7 @@ const coreActions = {
           qty,
           price: amount.optional(),
           discount: amount.default(0),
+          batch: batchSchema.optional(),
         }),
       )
       .min(1)
@@ -208,18 +320,26 @@ const coreActions = {
   receiveTransfer: z.object({ id }),
   lines: z.object({ id }),
   settings: z.object({
-    language: z.enum(["ru", "uk"]),
+    language: z.enum(["ru", "uk", "en"]),
     theme: z.enum(["light", "dark"]),
     currency: z.enum(["UAH", "RUB", "EUR", "USD"]),
     autoBackup: z.enum(["off", "daily"]),
+    // Параметры экспорта CSV (необязательные: прежние клиенты их не передают).
+    csvDelimiter: z.enum([";", ",", "	", "|"]).optional(),
+    csvEncoding: z.enum(["utf-8-bom", "utf-8", "windows-1251"]).optional(),
+    // Десятичный разделитель чисел в CSV/TSV/TXT: «auto» — запятая при разделителе «;», иначе точка.
+    csvDecimal: z.enum(["auto", "comma", "dot"]).optional(),
   }),
-  excelOpen: z.object({}),
+  excelOpen: z.object({
+    encoding: encodingChoice.optional(),
+    delimiter: delimiterChoice.optional(),
+  }),
   cancel: z.object({}),
   excelEdit: z.object({
     token: id,
     sheet: text,
     row: z.number().int().min(0).max(50000),
-    column: z.number().int().min(0).max(99),
+    column: z.number().int().min(0).max(WORKING_TABLE_COLUMNS - 1),
     value: z.string().max(10000),
   }),
   excelRows: z.object({
@@ -246,6 +366,12 @@ const coreActions = {
     sheet: text,
     mode: z.enum(["merge", "compare"]),
     key: text,
+    keys: z.array(text).min(1).max(10).optional(),
+    preview: z.boolean().optional(),
+    secondToken: id.optional(),
+    secondSheet: text.optional(),
+    describe: z.boolean().optional(),
+    columnMapping: z.record(z.string().max(300), z.string().max(300)).optional(),
   }),
   excelValidate: z.object({
     token: id,
@@ -269,29 +395,14 @@ const coreActions = {
     mapping: z.record(z.string(), z.string()),
   }),
   export: z.object({
-    report: z.enum([
-      "catalog",
-      "stock",
-      "sales",
-      "movements",
-      "low",
-      "unsold",
-      "stores",
-      "categories",
-      "profit",
-      "returns",
-      "prices",
-      "receipts",
-      "transfers",
-      "adjustments",
-    ]),
+    report: z.enum(exportReports),
     store: id.optional(),
     from: z.string().datetime().optional(),
     to: z.string().datetime().optional(),
   }),
   excelSave: z.object({
     headers: z.array(z.string().max(300)).min(1).max(100),
-    rows: z.array(z.array(z.string().max(10000))).max(50000),
+    rows: z.array(z.array(z.union([z.string().max(10000), z.number().finite(), z.boolean()]))).max(50000),
   }),
   backup: z.object({}),
   restore: z.object({}),
@@ -307,7 +418,33 @@ const coreActions = {
 };
 // Новые возможности подключаются отдельными модулями (src/shared/<модуль>.ts) и
 // обработчиками в src/core/modules; существующие действия не меняются.
-export const actions = { ...coreActions, ...systemActions };
+export const actions = {
+  ...coreActions,
+  ...systemActions,
+  ...licenseActions,
+  ...updateActions,
+  ...backupCenterActions,
+  ...connectorActions,
+  ...fileCheckActions,
+  ...tableActions,
+  ...tradingActions,
+  ...formulaActions,
+  ...transferActions,
+  ...bulkTransferActions,
+  ...smartMoveActions,
+  ...stockActions,
+  ...purchasingActions,
+  ...pricelistActions,
+  ...analysisActions,
+  ...documentActions,
+  ...workflowActions,
+  ...integrationActions,
+  ...assistantActions,
+  ...assistantChatActions,
+  ...authActions,
+  ...lotActions,
+  ...connectionActions,
+};
 export type Action = keyof typeof actions;
 export type ApiResult =
   | Snapshot
@@ -323,8 +460,11 @@ export type ApiResult =
   | null;
 export type Progress = { phase: string; completed: number; total: number };
 export interface Bridge {
+  onPrepareClose(callback: () => Promise<boolean>): () => void;
   call<T = ApiResult>(action: Action, input?: unknown): Promise<T>;
   onProgress(callback: (progress: Progress) => void): () => void;
+  onEvent(callback: (event: AutomationEvent) => void): () => void;
+  pathForFile(file: File): string;
 }
 declare global {
   interface Window {

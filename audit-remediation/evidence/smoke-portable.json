@@ -1,0 +1,11 @@
+{
+  "name": "smoke-portable",
+  "command": [
+    "node",
+    "scripts/smoke.mjs",
+    "C:\\Users\\artik\\AppData\\Local\\Temp\\StoreFlow-remediation-20261016-230229-final\\StoreFlow-Portable-0.3.0.exe"
+  ],
+  "started": "2026-10-16T20:08:20.821Z",
+  "finished": "2026-10-16T20:08:29.347Z",
+  "exitCode": 0
+}

@@ -1,0 +1,321 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "test/ui/remediation.spec.ts",
+      "test/ui/background.spec.ts",
+      "--reporter=list,json"
+    ],
+    "configFile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\playwright.config.ts",
+    "rootDir": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/ui",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/test/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui",
+        "snapshotDir": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "background.spec.ts",
+      "file": "background.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "background: scheduled reports execute without a BrowserWindow, one instance, then UI can reopen",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12426,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui\\background.spec.ts:119:8",
+                    "location": {
+                      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui\\background.spec.ts",
+                      "column": 8,
+                      "line": 119
+                    },
+                    "snippet": "  117 |         { timeout: 10000 },\n  118 |       )\n> 119 |       .toBe(true);\n      |        ^\n  120 |     await expect\n  121 |       .poll(() =>\n  122 |         app.evaluate(async ({ BrowserWindow }) =>"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui\\background.spec.ts",
+                        "column": 8,
+                        "line": 119
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate\n\n  117 |         { timeout: 10000 },\n  118 |       )\n> 119 |       .toBe(true);\n      |        ^\n  120 |     await expect\n  121 |       .poll(() =>\n  122 |         app.evaluate(async ({ BrowserWindow }) =>\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui\\background.spec.ts:119:8"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:44:54.169Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test-results\\background-background-sche-d77b9-instance-then-UI-can-reopen\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test-results\\background-background-sche-d77b9-instance-then-UI-can-reopen\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\test\\ui\\background.spec.ts",
+                    "column": 8,
+                    "line": 119
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "29923e14cce86335221d-e60f05028a99b10f0677",
+          "file": "background.spec.ts",
+          "line": 9,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "remediation.spec.ts",
+      "file": "remediation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "period selection has a visible accessible state; keyboard search works",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1177,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:45:06.955Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d05ebcea0ae69581659-712ee5a9fb362efa32ad",
+          "file": "remediation.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "range editing, sheet operations and full ODS export work through Electron IPC",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1880,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:45:08.154Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d05ebcea0ae69581659-a8f04c3c052875d54388",
+          "file": "remediation.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "document read failures are shown instead of a successful empty list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1188,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:45:10.050Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d05ebcea0ae69581659-339bfb59b2f920a8b849",
+          "file": "remediation.spec.ts",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "session read failure keeps the app closed and supports a real retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1348,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-16T19:45:11.255Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d05ebcea0ae69581659-837e147f65c5076987e1",
+          "file": "remediation.spec.ts",
+          "line": 76,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-16T19:44:52.432Z",
+    "duration": 20203.903000000002,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,21 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const {createHash} = require('node:crypto');
+const {spawnSync} = require('node:child_process');
+const root = __dirname, fixture = path.join(root, 'before-fixture');
+fs.mkdirSync(path.join(fixture, 'local-work'), {recursive:true});
+fs.mkdirSync(path.join(fixture, 'bundle/win-unpacked/resources'), {recursive:true});
+fs.copyFileSync(path.join(root, 'OPEN_STOREFLOW.before.ps1'), path.join(fixture, 'OPEN_STOREFLOW.ps1'));
+const files = ['win-unpacked/StoreFlow Business Manager.exe','win-unpacked/resources/app.asar'].map(file => {
+  const bytes = Buffer.from('synthetic fixture');
+  fs.writeFileSync(path.join(fixture,'bundle',file),bytes);
+  return {file,sha256:createHash('sha256').update(bytes).digest('hex')};
+});
+fs.writeFileSync(path.join(fixture,'manifest.json'),JSON.stringify({files}));
+fs.writeFileSync(path.join(fixture,'local-work/CURRENT.json'),JSON.stringify({bundle:'bundle',manifest:'manifest.json',profile:'local-work/profiles/typo'}));
+const before = fs.existsSync(path.join(fixture,'local-work/profiles/typo'));
+const result = spawnSync('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(fixture,'OPEN_STOREFLOW.ps1'),'-Check'],{cwd:fixture,encoding:'utf8',windowsHide:true});
+const report = {beforeProfileExists:before,afterProfileExists:fs.existsSync(path.join(fixture,'local-work/profiles/typo')),checkExitCode:result.status,confirmed:!before && fs.existsSync(path.join(fixture,'local-work/profiles/typo')) && result.status===0};
+fs.writeFileSync(path.join(root,'reproduction.json'),JSON.stringify(report,null,2));
+console.log(JSON.stringify(report));
+if(!report.confirmed)process.exitCode=1;

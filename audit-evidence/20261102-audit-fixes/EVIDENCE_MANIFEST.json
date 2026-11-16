@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-11-02T20:39:07.7702406Z",
+  "files": [
+    {
+      "file": "FINDINGS.json",
+      "bytes": 3669,
+      "sha256": "0AF182F0ECA4BD5AC96A018A5CBFD494342A3BC39E4E5746202738FC755BE845"
+    },
+    {
+      "file": "PACKAGE_FREEZE.json",
+      "bytes": 68,
+      "sha256": "7E23D07DEC6E90CA15796F65FFCCB4D2BF52D16CFDED6AB54661B42E06FC8624"
+    },
+    {
+      "file": "package-checks.mjs",
+      "bytes": 2567,
+      "sha256": "946D72002F4E5E0F0E6C680073E9760BD91878C147E3A47B4F74578647C1EA5F"
+    },
+    {
+      "file": "PACKAGE.json",
+      "bytes": 5351,
+      "sha256": "1BDBBFCBA952B7C0E498B10A286F6A1751DD96ADBC4BD4FD9923CB7F4F6D04EF"
+    },
+    {
+      "file": "PAID_AI.json",
+      "bytes": 1869,
+      "sha256": "A521472262EFDA8410460BF5B9C53B55ED5AE1A0745413F7A18251AE1458F1EC"
+    },
+    {
+      "file": "paid-ai-check.mjs",
+      "bytes": 7122,
+      "sha256": "654464FFC7CC9A41586FDA58EBEA73447A422DF79C4B37DFF2FF9965339A5684"
+    },
+    {
+      "file": "PROFILE_GUARD.json",
+      "bytes": 244,
+      "sha256": "CBC73F9E2A235C1493194B4DC42B4A23C904BA369865A8616A3D50E428E9C469"
+    },
+    {
+      "file": "REPORT.md",
+      "bytes": 22049,
+      "sha256": "F000E69BF41CCFCD92CA00862967EE7736867B6745F35B5B9A457417C97ABC17"
+    },
+    {
+      "file": "REPRO_AFTER.json",
+      "bytes": 3920,
+      "sha256": "FA78DAD856561F1475F77B87C818113D52FBBE7C1ABBBDCB98F3C7665C75167E"
+    },
+    {
+      "file": "REPRO_BEFORE.json",
+      "bytes": 4295,
+      "sha256": "18BC4EE0F1B168958C0DCA40CCE7F6208E1230B361ED0E354D6981A8615EBA93"
+    },
+    {
+      "file": "SELECTOR.json",
+      "bytes": 1281,
+      "sha256": "4CB968863890FC10D178A745FB66E5B60B1751C3D8519F35A68793098A4499CE"
+    },
+    {
+      "file": "SOURCE_SNAPSHOT.json",
+      "bytes": 392,
+      "sha256": "CC4A6F6F02483DB5C29AC7E369450C409E40455F452041A5C2946B8A00822D08"
+    },
+    {
+      "file": "VERIFICATION.json",
+      "bytes": 3519,
+      "sha256": "C7B36FC3982266C560EF522BE35136AF2385B25A70F37EB449E4E14B1D63E666"
+    },
+    {
+      "file": "verify-results.mjs",
+      "bytes": 2437,
+      "sha256": "D7546569D2A363712D4DC59E0B7038796018C6A3962EDC2037FB7ECBE9709018"
+    }
+  ]
+}

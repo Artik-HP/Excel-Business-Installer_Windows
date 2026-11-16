@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "method": "Receipt validated after successful PowerShell script invocation",
+  "initialHarnessError": "Compared null LASTEXITCODE after non-native PowerShell script to zero; script receipt was already successful",
+  "sourceChanged": false
+}

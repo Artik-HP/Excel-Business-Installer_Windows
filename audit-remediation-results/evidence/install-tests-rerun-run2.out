@@ -1,0 +1,5 @@
+﻿[06:45:38] start default+upgrade
+[06:46:31] default+upgrade exit=0
+[06:47:01] nodesktop exit=0
+real database unchanged: True (561BADF68DBA686D66FE7A0B6DE8DB00065DA177E4E76E05B9EE55EDCB11F519)
+RERUN DONE

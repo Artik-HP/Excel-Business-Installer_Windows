@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+test-results/
+playwright-report/
+*.sqlite*
+# Синтетическая фикстура базы 0.1.0 нужна тестам миграции: без неё в чистом клоне они падают.
+!test/fixtures/*.sqlite
+*.log
+load-results.json
+.tmp-*/
+bench-results.json
+# Шаблон расширения Terminal Keeper запускает команды при открытии папки: в репозитории ему не место.
+.vscode/sessions.json

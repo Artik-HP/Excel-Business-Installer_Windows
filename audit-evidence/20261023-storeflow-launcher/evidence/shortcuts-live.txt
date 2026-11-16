@@ -1,0 +1,26 @@
+[
+    {
+        "shortcut":  "StoreFlow — пример.lnk",
+        "exitCode":  0,
+        "pid":  20260,
+        "exe":  "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+        "profile":  "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example",
+        "example":  true,
+        "windowTitle":  "StoreFlow Business Manager",
+        "windowHandle":  723080,
+        "windowOpened":  true,
+        "checkedAt":  "2026-10-23T07:18:33.9284075Z"
+    },
+    {
+        "shortcut":  "Запустить StoreFlow.lnk",
+        "exitCode":  0,
+        "pid":  24300,
+        "exe":  "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\storeflow-trade-workflow-20261023\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+        "profile":  "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main",
+        "example":  false,
+        "windowTitle":  "StoreFlow Business Manager",
+        "windowHandle":  175901176,
+        "windowOpened":  true,
+        "checkedAt":  "2026-10-23T07:18:42.7269147Z"
+    }
+]

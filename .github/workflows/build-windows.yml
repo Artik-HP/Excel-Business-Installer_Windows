@@ -2,9 +2,18 @@ name: build-windows
 
 on:
   push:
-    branches: [main, "feature/**"]
+    branches: [main, "feature/**", "codex/**"]
   pull_request:
   workflow_dispatch:
+
+# Токену запуска достаточно читать репозиторий: workflow ничего не публикует (артефакты загружаются действием upload-artifact).
+permissions:
+  contents: read
+
+# Новый push в ту же ветку отменяет ещё идущую проверку прежнего коммита: результат нужен по последнему коду.
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -17,13 +26,42 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Install optional Neon backend dependencies
+        run: npm ci --prefix server/neon-bridge --ignore-scripts
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+      - name: UI tests (real Electron window)
+        run: npm run test:ui
       - name: Dependency audit (runtime)
         run: npm audit --omit=dev --audit-level=high
+      - name: Optional Neon backend dependency audit
+        run: npm audit --prefix server/neon-bridge --omit=dev --audit-level=high
       - name: Build installers (NSIS + Portable)
         run: npm run build:win
+      - name: Verify packaged files (asar contents, version, bundled documents)
+        run: node scripts/verify-package.mjs release
+      - name: Build an isolated verification artifact for license mutation tests
+        shell: pwsh
+        run: |
+          $env:STOREFLOW_VERIFICATION_CANDIDATE = Join-Path $PWD 'release'
+          node scripts/build-verification.mjs ci-verification
+      - name: Packaged Electron tests
+        shell: pwsh
+        run: |
+          $env:STOREFLOW_PACKAGED_EXE = Join-Path $PWD 'local-work\stages\20261102-commercial\ci-verification\win-unpacked\StoreFlow Business Manager.exe'
+          $env:STOREFLOW_VERIFICATION_ROOT = Join-Path $PWD 'local-work\stages\20261102-commercial\ci-verification-anchors'
+          $env:STOREFLOW_ACTIVATION_CODE_FILE = Join-Path $PWD 'local-work\stages\20261102-commercial\ci-verification-license.txt'
+          $env:PLAYWRIGHT_JSON_OUTPUT_NAME = 'playwright-report/packaged.json'
+          npx playwright test --reporter=list,json
+      - name: Build MSI with standard WiX validation
+        run: node scripts/audit-msi.cjs "${{ github.workspace }}\release-msi"
+      - name: NSIS and MSI install, upgrade, shortcuts and uninstall (disposable runner)
+        shell: pwsh
+        run: |
+          $msi = Get-ChildItem -LiteralPath release-msi -Filter '*.msi' | Select-Object -First 1
+          if (-not $msi) { throw 'MSI artifact missing' }
+          .\scripts\verify-release.ps1 -BuildDir "$PWD\release" -Msi $msi.FullName -ShotDir "$PWD\installer-evidence"
       - name: SHA-256
         shell: pwsh
         run: Get-FileHash release\*.exe -Algorithm SHA256 | Format-Table -AutoSize
@@ -33,4 +71,19 @@ jobs:
           path: |
             release/*.exe
             release/*.blockmap
+            release-msi/*.msi
           if-no-files-found: error
+      # Диагностика сохраняется и при сбое: без неё красный запуск нечем разбирать.
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostics
+          path: |
+            test-results/
+            playwright-report/
+            release/builder-debug.yml
+            release/latest.yml
+            release-msi/builder-debug.yml
+            installer-evidence/
+          if-no-files-found: ignore

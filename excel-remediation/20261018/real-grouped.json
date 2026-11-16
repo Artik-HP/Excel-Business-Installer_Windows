@@ -1,0 +1,16 @@
+{
+  "scope": "Single-row export regression on a test copy, not a transfer recommendation",
+  "source": "C:\\Users\\artik\\Downloads\\1 ujl dct vfufpbyb.xlsx",
+  "sourceUnchanged": true,
+  "passed": true,
+  "output": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-remediation\\20261018\\real-grouped-copy.xlsx",
+  "sheet": "TDSheet",
+  "productCell": "N6",
+  "totalCell": "N3",
+  "productBefore": 1,
+  "expectedProduct": 2,
+  "actualProduct": 2,
+  "totalBefore": 4961,
+  "expectedTotal": 4962,
+  "actualTotal": 4962
+}

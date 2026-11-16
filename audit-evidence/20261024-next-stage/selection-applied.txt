@@ -1,0 +1,20 @@
+{
+  "checkOnly": false,
+  "changed": true,
+  "applied": true,
+  "backup": "local-work/selection-history/20261024T1105486555082Z-2757cdda1b154040a9b75e7241046abf.json",
+  "selection": {
+    "exe": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261023-early-close\\artifacts-final\\win-unpacked\\StoreFlow Business Manager.exe",
+    "bundle": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261023-early-close\\artifacts-final",
+    "manifest": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261023-early-close\\artifacts.json",
+    "version": "0.4.2",
+    "profile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main",
+    "mainProfile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\main",
+    "exampleProfile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example",
+    "example": false,
+    "hashesValid": true,
+    "manifestFilesHashed": 6,
+    "runtimeFilesPresent": 14
+  },
+  "note": "Меняется только выбор комплекта. Профили и их данные не откатываются."
+}

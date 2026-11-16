@@ -1,0 +1,14 @@
+{
+  "name": "final-lint",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm",
+    "run",
+    "lint"
+  ],
+  "started": "2026-10-16T19:58:54.257Z",
+  "finished": "2026-10-16T19:59:00.621Z",
+  "exitCode": 0
+}

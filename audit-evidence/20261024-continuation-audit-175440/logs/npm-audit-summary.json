@@ -1,0 +1,48 @@
+{
+  "exit": 1,
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 2,
+      "critical": 0,
+      "total": 3
+    },
+    "dependencies": {
+      "prod": 110,
+      "dev": 495,
+      "optional": 81,
+      "peer": 13,
+      "peerOptional": 0,
+      "total": 604
+    }
+  },
+  "packages": [
+    {
+      "name": "electron",
+      "severity": "high",
+      "direct": true,
+      "range": "44.0.0-alpha.1 - 44.9.0",
+      "fixAvailable": {
+        "name": "electron",
+        "version": "44.9.3",
+        "isSemVerMajor": false
+      }
+    },
+    {
+      "name": "fast-uri",
+      "severity": "moderate",
+      "direct": false,
+      "range": "3.0.0 - 3.1.8",
+      "fixAvailable": true
+    },
+    {
+      "name": "undici",
+      "severity": "high",
+      "direct": false,
+      "range": "6.5.0 - 6.29.0 || 7.0.0 - 7.30.0",
+      "fixAvailable": true
+    }
+  ]
+}

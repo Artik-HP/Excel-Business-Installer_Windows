@@ -1,0 +1,29 @@
+﻿{
+    "mode":  "head",
+    "work":  "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-head-20261019",
+    "head":  "43c7e91",
+    "export":  {
+                   "exit":  0,
+                   "seconds":  22
+               },
+    "npm-ci":  {
+                   "exit":  0,
+                   "seconds":  28
+               },
+    "typecheck":  {
+                      "exit":  0,
+                      "seconds":  14
+                  },
+    "lint":  {
+                 "exit":  0,
+                 "seconds":  8
+             },
+    "unit":  {
+                 "exit":  0,
+                 "seconds":  36
+             },
+    "audit-runtime":  {
+                          "exit":  0,
+                          "seconds":  1
+                      }
+}

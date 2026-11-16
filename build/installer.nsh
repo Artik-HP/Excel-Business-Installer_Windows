@@ -18,6 +18,7 @@
 
 !include nsDialogs.nsh
 !include LogicLib.nsh
+!include WinVer.nsh
 
 ; ---- Тексты (LCID: 1033 English, 1049 Русский, 1058 Українська) ----
 
@@ -41,6 +42,10 @@ LangString sfDeleteDataPrompt 1033 "Do you also want to delete StoreFlow user da
 LangString sfDeleteDataPrompt 1049 "Удалить также данные пользователя StoreFlow (база данных, резервные копии, настройки)?$\r$\n$\r$\nВыберите «Нет», чтобы сохранить данные для следующей установки."
 LangString sfDeleteDataPrompt 1058 "Видалити також дані користувача StoreFlow (база даних, резервні копії, налаштування)?$\r$\n$\r$\nОберіть «Ні», щоб зберегти дані для наступного встановлення."
 
+LangString sfAppBusy 1033 "The application file could not be removed. Close the application and try uninstalling again."
+LangString sfAppBusy 1049 "Не удалось удалить файл программы. Закройте программу и повторите удаление."
+LangString sfAppBusy 1058 "Не вдалося видалити файл програми. Закрийте програму та повторіть видалення."
+
 !ifndef BUILD_UNINSTALLER
 
   Var sfDesktopWanted
@@ -60,6 +65,10 @@ LangString sfDeleteDataPrompt 1058 "Видалити також дані кор�
   ; Значение по умолчанию: ярлык нужен. Для тихой установки его можно
   ; отключить параметром --no-desktop-shortcut (штатный параметр шаблона).
   !macro customInit
+    ${IfNot} ${AtLeastWin10}
+      MessageBox MB_OK|MB_ICONSTOP "StoreFlow requires Windows 10 or Windows 11 (64-bit)." /SD IDOK
+      Quit
+    ${EndIf}
     StrCpy $sfDesktopWanted "1"
     ${If} ${isNoDesktopShortcut}
       StrCpy $sfDesktopWanted "0"
@@ -114,8 +123,45 @@ LangString sfDeleteDataPrompt 1058 "Видалити також дані кор�
 
 !else
 
+  ; Remove only this user's scheduled background task before deleting the installed EXE.
+  !macro customUnInit
+    ${IfNot} ${isUpdated}
+    IfFileExists "$INSTDIR\${APP_EXECUTABLE_FILENAME}" 0 sfNoBackgroundTask
+    nsExec::ExecToLog '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" --remove-background-task'
+    Pop $0
+    sfNoBackgroundTask:
+    ${EndIf}
+  !macroend
+
   ; Удаление программы.
   !macro customUnInstall
+    ; The background-task helper or a scanner may hold the image briefly after exit.
+    ; Retry only our executable, before removing shortcuts, registration or user data.
+    ; Updates keep electron-builder's atomic move/rollback implementation unchanged.
+    ${IfNot} ${isUpdated}
+      Push $R8
+      StrCpy $R8 0
+      sfRemoveExeRetry:
+        IfFileExists "$INSTDIR\${APP_EXECUTABLE_FILENAME}" 0 sfRemoveExeDone
+        ClearErrors
+        Delete "$INSTDIR\${APP_EXECUTABLE_FILENAME}"
+        IfErrors 0 sfRemoveExeDone
+        IntOp $R8 $R8 + 1
+        IntCmp $R8 50 sfRemoveExeBusy sfRemoveExeWait sfRemoveExeBusy
+      sfRemoveExeWait:
+        Sleep 200
+        Goto sfRemoveExeRetry
+      sfRemoveExeBusy:
+        Pop $R8
+        ${IfNot} ${Silent}
+          MessageBox MB_OK|MB_ICONEXCLAMATION "$(sfAppBusy)"
+        ${EndIf}
+        SetErrorLevel 32
+        Abort "$(sfAppBusy)"
+      sfRemoveExeDone:
+        Pop $R8
+    ${EndIf}
+
     ; Ярлык рабочего стола создан нашим customInstall, шаблон его не удаляет.
     ${ifNot} ${isKeepShortcuts}
       WinShell::UninstShortcut "$oldDesktopLink"

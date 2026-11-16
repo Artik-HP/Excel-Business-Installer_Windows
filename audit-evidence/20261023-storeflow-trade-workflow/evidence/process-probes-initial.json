@@ -1,0 +1,41 @@
+{
+  "before": {
+    "directory": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\process-before-8d22ea96-b150-469b-b107-0c06ccda429d",
+    "pid": 35700,
+    "realKill": true,
+    "barrier": "before publication",
+    "filesAtCrash": [
+      "3b1dad92-a3d0-4c05-8a15-a36ca836ecc5-768c728b-074e-4bca-a505-6d09bbf6a429-ac0b66ae-3972-430a-b2ab-179a74da1101.tmp"
+    ],
+    "sourceRemoved": false,
+    "noInheritedAuthority": true,
+    "restoredStatus": "failed",
+    "completedStatus": "done",
+    "oneReport": true,
+    "noTemps": true,
+    "inputHash": "ef188f75759eab28e90e153befc632624edea327e4a63455b2be313bce9d988f",
+    "outputHash": "7064137383599fd3074c2b7da60ecc734134eee61b0e6eee3870c35050114c98"
+  },
+  "after": {
+    "directory": "D:\\Проекты\\AI_BOT\\storeflow-trade-workflow-20261023\\process-after-a61933ed-1b67-4da5-98d2-c29fe09fea5f",
+    "pid": 8556,
+    "realKill": true,
+    "barrier": "after publication before journal",
+    "filesAtCrash": [
+      "Trade-85883bec-5f4d-479f-9526-381e91d3348a-aa615366-ba62-4e5e-ac34-96714fe8cecb-probe.xlsx"
+    ],
+    "sourceRemoved": true,
+    "noInheritedAuthority": true,
+    "restoredStatus": "failed",
+    "completedStatus": "done",
+    "oneReport": true,
+    "noTemps": true,
+    "inputHash": "bd98ab4669711e71747801282803048c9b3040758c52b9896aef2ef2ab3b52e3",
+    "outputHash": "3f256d706674dd98ebda9d141b5d4fd2d2cfc98191798d16fa0ed993c1f002f7"
+  },
+  "worker": {
+    "threadId": 1,
+    "queuedOldEpochRejected": true,
+    "newPrincipalListEmpty": true
+  }
+}

@@ -1,0 +1,19 @@
+src\core\trading\recovery.ts:47:    this.root = path.join(directory, "trade-recovery-v1");
+src\renderer\TradeWorkspace.tsx:103:  const [leaving, setLeaving] = useState<{ resolve: (choice: "save" | "discard" | "cancel") => void; recovery?:boolean } | null>(null);
+src\renderer\TradeWorkspace.tsx:107:  const [recoveryError,setRecoveryError]=useState("");
+src\renderer\TradeWorkspace.tsx:108:  const [recoverySaved,setRecoverySaved]=useState<{id:string;savedAt:string;key:string}|null>(null);
+src\renderer\TradeWorkspace.tsx:109:  const [recoveryItems,setRecoveryItems]=useState<TradeRecoveryItem[]>([]);
+src\renderer\TradeWorkspace.tsx:110:  const [recoveryOpen,setRecoveryOpen]=useState(false);
+src\renderer\TradeWorkspace.tsx:112:  const recoveryRef=useRef<typeof recoverySaved>(null);
+src\shared\trading.ts:212:  tradeRecoveryList: z.object({}).strict(),
+src\shared\trading.ts:213:  tradeRecoveryWrite: z.object({ session, revision:z.number().int().min(0), draft:tradeDraftSchema }).strict(),
+src\shared\trading.ts:214:  tradeRecoveryRestore: z.object({ id:session, replace:session.optional(), revision:z.number().int().min(0).optional() }).strict(),
+src\shared\trading.ts:215:  tradeRecoveryDelete: z.object({ id:session }).strict(),
+src\shared\trading.ts:216:  tradeRecoveryDiscard: z.object({ session }).strict(),
+src\shared\trading.ts:217:  tradeSessionOpen: z.object({ replace: session.optional(), revision: z.number().int().min(0).optional() }),
+src\core\modules\trading.ts:29:import { TradeRecoveryStore } from "../trading/recovery.js";
+src\core\modules\trading.ts:32:function recoveryStore(svc:Service) {
+src\core\modules\trading.ts:37:function recoveryAccess(svc:Service,ctx:Ctx,s?:TradeSession) {
+src\core\modules\trading.ts:39:  if(s && (!s.recovery || s.recovery.owner!==ctx.callerPrincipal || s.recovery.demo!==svc.demo)) throw new Error("Недостаточно прав для этого действия");
+src\core\modules\trading.ts:43:  recoveryAccess(svc,ctx);
+src\core\modules\trading.ts:46:  recoveryAccess(svc,ctx,s);

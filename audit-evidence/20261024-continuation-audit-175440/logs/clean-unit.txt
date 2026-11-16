@@ -1,0 +1,213 @@
+
+> storeflow-desktop@0.4.3 test
+> vitest run --reporter=default --reporter=json --outputFile= D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\audit-evidence\20261024-continuation-audit-175440\logs\clean-unit.json
+
+
+ RUN  v4.1.12 D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/local-work/stages/20261024-continuation-audit-175440/x
+
+ ✓ test/pricelist.test.ts (23 tests) 3050ms
+ ✓ test/documents.test.ts (30 tests) 3451ms
+     ✓ shortens the preview but not the file  804ms
+ ✓ test/assistant.test.ts (37 tests) 3922ms
+ ✓ test/trading.test.ts (43 tests) 550ms
+ ✓ test/integrations.test.ts (29 tests) 385ms
+ ✓ test/table-transfer.test.ts (28 tests) 721ms
+ ✓ test/purchasing.test.ts (19 tests) 1479ms
+ ✓ test/table-clean.test.ts (27 tests) 37ms
+ ✓ test/workflow.test.ts (59 tests) 6639ms
+     ✓ does not lose a new file while the run queue is full: it starts once there is room  372ms
+     ✓ takes at most twenty new files at a time and warns  338ms
+     ✓ removes old finished runs beyond the newest two hundred  456ms
+ ✓ test/trade-session.test.ts (23 tests) 808ms
+ ✓ test/stock.test.ts (21 tests) 1361ms
+ ✓ test/table-formats.test.ts (42 tests) 202ms
+ ✓ test/trade-next.test.ts (20 tests) 820ms
+     ✓ drafts survive closing the database, and demo uses its own empty namespace  357ms
+ ✓ test/assistant-parser.test.ts (56 tests) 22ms
+ ✓ test/connections-write-options.test.ts (17 tests) 1347ms
+     ✓ повреждённый или неожиданный ответ настроек не превращается в произвольные параметры записи  511ms
+ ✓ test/analysis.test.ts (13 tests) 1068ms
+ ✓ test/workflow-trade.test.ts (28 tests) 3047ms
+ ✓ test/transfer-module.test.ts (11 tests) 954ms
+ ✓ test/trade-recovery.test.ts (21 tests) 627ms
+ ✓ test/audit.test.ts (25 tests) 2811ms
+   ✓ restore rejects a backup with altered total values and keeps working data  433ms
+   ✓ rejected demo restore keeps real data and cleans the temporary snapshot  376ms
+ ✓ test/table-expr.test.ts (65 tests) 24ms
+ ✓ test/remediation.test.ts (22 tests) 5771ms
+     ✓ recovers a real terminated process; rejects post-crash edits=false  1481ms
+     ✓ recovers a real terminated process; rejects post-crash edits=true  1162ms
+   ✓ a real exit during database replacement cannot retain transfer authority or imported queued jobs  1466ms
+ ✓ test/excel-audit-regressions.test.ts (29 tests) 555ms
+ ✓ test/transfers-ledger.test.ts (13 tests) 1067ms
+     ✓ снимок показывает все открытые перемещения, самые давние первыми, сколько бы их ни было  971ms
+ ✓ test/reportbuilder.test.ts (13 tests) 904ms
+ ✓ test/table-rules.test.ts (22 tests) 24ms
+ ✓ test/connections.test.ts (12 tests) 153ms
+ ✓ test/ledger.test.ts (29 tests) 573ms
+ ✓ test/migrations.test.ts (21 tests) 1142ms
+stderr | test/excel-dates-roundtrip.test.ts > даты Excel переживают открытие и сохранение книги > ODS: дата записывается датой
+unrecognized character . in ODF format dd.mm.yyyy
+unrecognized character . in ODF format dd.mm.yyyy
+unrecognized character . in ODF format dd.mm.yyyy hh:mm
+unrecognized character . in ODF format dd.mm.yyyy hh:mm
+unrecognized character   in ODF format dd.mm.yyyy hh:mm
+
+stderr | test/excel-dates-roundtrip.test.ts > общий писатель таблиц принимает даты > ODS: дата — датой
+unrecognized character . in ODF format dd.mm.yyyy
+unrecognized character . in ODF format dd.mm.yyyy
+unrecognized character - in ODF format yyyy-mm-dd hh:mm:ss
+unrecognized character - in ODF format yyyy-mm-dd hh:mm:ss
+unrecognized character   in ODF format yyyy-mm-dd hh:mm:ss
+
+ ✓ test/excel-dates-roundtrip.test.ts (16 tests) 880ms
+ ✓ test/excel-compatibility.test.ts (53 tests) 265ms
+ ✓ test/reorder.test.ts (24 tests) 16ms
+ ✓ test/trading-exclude-export.test.ts (6 tests) 375ms
+ ✓ test/users.test.ts (21 tests) 3034ms
+     ✓ pauses after five wrong attempts, even for the right PIN, and grows the pause  354ms
+     ✓ re-enables a switched-off owner and ends the pause  325ms
+ ✓ test/trading-filters.test.ts (5 tests) 476ms
+     ✓ перемещает только между строками, прошедшими фильтры, и сохраняет учёт (случайные наборы)  419ms
+ ✓ test/telegram-commands.test.ts (14 tests) 252ms
+ ✓ test/csv-decimal.test.ts (20 tests) 117ms
+ ✓ test/table-matching.test.ts (16 tests) 174ms
+ ✓ test/stale-temps.test.ts (24 tests) 88ms
+ ✓ test/list-limits-journals.test.ts (13 tests) 2466ms
+     ✓ 505 действующих резервов: по умолчанию 500 самых новых, «ещё» доводит до всех  1043ms
+     ✓ выдача при ровно 500 резервов — все 500, и окно по равенству честно предупреждает «могут быть скрыты»  1134ms
+ ✓ test/table-engine.test.ts (16 tests) 888ms
+ ✓ test/integrations-model.test.ts (8 tests) 274ms
+ ✓ test/onedrive-size-limits.test.ts (8 tests) 346ms
+     ✓ файл ровно 200 МБ загружается целиком, фрагментами по 5 МиБ, последний фрагмент заканчивается на последнем байте  312ms
+ ✓ test/trade-procurement.test.ts (20 tests) 173ms
+ ✓ test/excel-enhancements.test.ts (11 tests) 221ms
+ ✓ test/list-limits.test.ts (6 tests) 420ms
+ ✓ test/audit-independent.test.ts (9 tests) 830ms
+ ✓ test/barcode.test.ts (13 tests) 148ms
+ ✓ test/metrics-top-categories.test.ts (5 tests) 388ms
+ ✓ test/table-tools.test.ts (7 tests) 299ms
+ ✓ test/excel-commercial.test.ts (9 tests) 842ms
+     ✓ streams more than the editor limit and reports progress without reading the file with readFile  595ms
+ ✓ test/text-order-edges.test.ts (9 tests) 189ms
+ ✓ test/table-csv.test.ts (34 tests) 443ms
+     ✓ streams 200k rows through a small buffer  411ms
+ ✓ test/trade-continuation.test.ts (5 tests) 114ms
+ ✓ test/graph-sync.test.ts (5 tests) 92ms
+ ✓ test/search-fold-edges.test.ts (9 tests) 95ms
+ ✓ test/permissions.test.ts (12 tests) 9ms
+ ✓ test/error-i18n.test.ts (13 tests) 921ms
+     ✓ в каталоге есть каждое русское сообщение из new Error(...) в src/core, src/shared и main.ts  659ms
+ ✓ test/workflow-isolation.test.ts (4 tests) 457ms
+ ✓ test/trade-autosave.test.ts (11 tests) 12ms
+ ✓ test/perf-equivalence.test.ts (5 tests) 489ms
+     ✓ на 200 000 случайных строк из цифр, разделителей, знаков и единиц  316ms
+ ✓ test/errors.test.ts (14 tests) 110ms
+ ✓ test/file-errors.test.ts (19 tests) 67ms
+ ✓ test/extended.test.ts (11 tests) 1002ms
+   ✓ demo reset preserves real data and saves a recovery backup  420ms
+ ✓ test/reorder-properties.test.ts (4 tests) 139ms
+ ✓ test/metrics-cache.test.ts (7 tests) 60ms
+ ✓ test/audit-session.test.ts (6 tests) 582ms
+ ✓ test/lots.test.ts (5 tests) 54ms
+ ✓ test/workflow-schedule.test.ts (11 tests) 10ms
+ ✓ test/safe-regex.test.ts (30 tests) 1350ms
+     ✓ interrupts a chain of overlapping repeats instead of hanging the worker  784ms
+ ✓ test/snapshot-lists.test.ts (7 tests) 1925ms
+     ✓ после 200 новых документов и при выбранном периоде его всё ещё можно получить  339ms
+     ✓ чужая точка его не видит, а после получения лишней строки нет  314ms
+     ✓ при строках сверх предела отдаётся ровно предел, а поиск находит и «лишнюю» строку  1060ms
+ ✓ test/text-order.test.ts (7 tests) 142ms
+ ✓ test/excel.test.ts (10 tests) 688ms
+ ✓ test/locales.test.ts (5 tests) 113ms
+ ✓ test/transfer-conditions.test.ts (4 tests) 2712ms
+     ✓ выбранные строки совпадают с независимым вычислителем (случайные условия и данные)  1535ms
+     ✓ move: выбранное и остаток вместе дают весь источник без потерь и дублей  1111ms
+ ✓ test/audit-20261016.test.ts (9 tests) 220ms
+ ✓ test/number-loose.test.ts (26 tests) 73ms
+ ✓ test/background.test.ts (4 tests) 122ms
+ ✓ test/sync-result.test.ts (5 tests) 142ms
+ ✓ test/trading-csv-export.test.ts (4 tests) 291ms
+ ✓ test/formula-checker.test.ts (31 tests) 11ms
+ ✓ test/chartmath.test.ts (9 tests) 49ms
+ ✓ test/workflow-restore.test.ts (3 tests) 653ms
+ ✓ test/table-aliases.test.ts (5 tests) 5ms
+ ✓ test/local-launcher.test.ts (35 tests) 24896ms
+     ✓ -Check validates the main profile without any file writes  1266ms
+     ✓ -Example -Check selects a different existing profile without file writes  619ms
+     ✓ a missing profile is rejected and never created  788ms
+     ✓ an empty existing profile directory cannot replace saved work  547ms
+     ✓ main and example cannot silently share one profile  539ms
+     ✓ missing demo material does not prevent opening an existing main profile  1024ms
+     ✓ rejects invalid bundle path "../outside"  580ms
+     ✓ rejects invalid bundle path "C:/outside"  514ms
+     ✓ rejects invalid bundle path ""  313ms
+     ✓ rejects invalid bundle path "old:stream"  521ms
+     ✓ a nested runtime junction cannot bypass the project boundary  544ms
+     ✓ a profile junction is refused  514ms
+     ✓ a missing Electron component is caught before launch  558ms
+     ✓ rejects a corrupted win-unpacked/StoreFlow Business Manager.exe  546ms
+     ✓ rejects a corrupted win-unpacked/resources/app.asar  549ms
+     ✓ hashes critical files even when manifest uses equivalent spelling win-unpacked\resources\app.asar  1139ms
+     ✓ hashes critical files even when manifest uses equivalent spelling win-unpacked/./resources/app.asar  1090ms
+     ✓ selector -Check hashes every manifest file and writes nothing  637ms
+     ✓ a corrupted installer also prevents selection  622ms
+     ✓ rejects duplicate in manifest without changing the selection  619ms
+     ✓ rejects bad hash in manifest without changing the selection  612ms
+     ✓ rejects missing required in manifest without changing the selection  586ms
+     ✓ rejects wrong size in manifest without changing the selection  576ms
+     ✓ rejects escape in manifest without changing the selection  564ms
+     ✓ invalid CURRENT JSON does not trigger default profiles  522ms
+     ✓ an empty manifest is refused  552ms
+     ✓ selection saves the exact previous configuration and preserves both profiles and extra fields  630ms
+     ✓ the same selection is a no-op without extra history  1063ms
+     ✓ equivalent path spelling does not create a false build change  577ms
+     ✓ a concurrent selection lock refuses the change without touching CURRENT  530ms
+     ✓ failed atomic replacement leaves the previous selection intact and removes its temporary file  769ms
+     ✓ missing required configuration fields cannot select a default profile  641ms
+     ✓ previous selection is checked and restored while retaining present-day profiles  1925ms
+     ✓ rollback rejects a damaged old build and keeps the current selection  1197ms
+     ✓ previous selection with no history gives an error without file writes in check mode  619ms
+ ✓ test/ipc-error.test.ts (8 tests) 4ms
+ ✓ test/lots-search.test.ts (5 tests) 196ms
+ ✓ test/table-paths.test.ts (10 tests) 102ms
+ ✓ test/telegram-text-limit.test.ts (5 tests) 4ms
+ ✓ test/search-fold.test.ts (2 tests) 71ms
+ ✓ test/markup.test.ts (36 tests) 6ms
+ ✓ test/csv-roundtrip.test.ts (5 tests) 479ms
+ ✓ test/report-local-time.test.ts (1 test) 65ms
+ ✓ test/background-disable.test.ts (4 tests) 20ms
+ ✓ test/read-errors.test.ts (4 tests) 107ms
+ ✓ test/statement-cache.test.ts (5 tests) 50ms
+ ✓ test/formula-not-verified.test.ts (51 tests) 11ms
+ ✓ test/text-fit.test.ts (5 tests) 46ms
+ ✓ test/xml-lists.test.ts (5 tests) 8ms
+ ✓ test/backup-atomic.test.ts (3 tests) 208ms
+ ✓ test/format-date.test.ts (6 tests) 5ms
+ ✓ test/integration-store-recovery.test.ts (3 tests) 26ms
+ ✓ test/document-row-cut.test.ts (5 tests) 7320ms
+     ✓ прайс-лист: на 20005 товаров показано 20000 строк и сказано, что остальные не вошли  347ms
+     ✓ подпись на языке документа: украинский и английский  523ms
+     ✓ граница: ровно maxRows товаров — все строки, подписи нет; на единицу меньше — тоже  662ms
+     ✓ XLSX-файл: ровно maxRows строк данных и подпись под ними (файл открывается, подпись читается)  1525ms
+     ✓ отчёт «Каталог» как документ: те же правила  4262ms
+ ✓ test/lots-integrity.test.ts (4 tests) 209ms
+ ✓ test/backup-retention.test.ts (2 tests) 136ms
+ ✓ test/local-registry.test.ts (3 tests) 30ms
+ ✓ test/search-single-source.test.ts (3 tests) 148ms
+ ✓ test/signing.test.ts (2 tests) 4ms
+ ✓ test/trading-templates.test.ts (3 tests) 136ms
+ ✓ test/trade-lifecycle.test.ts (2 tests) 3ms
+ ✓ test/price-parse.test.ts (24 tests) 5ms
+ ✓ test/xlsx-types.test.ts (18 tests) 55ms
+ ✓ test/excel-dates.test.ts (5 tests) 7ms
+ ✓ test/xlsx-shared-strings.test.ts (2 tests) 1291ms
+   ✓ reads shared strings from memory, from disk and across the switch with identical results  358ms
+   ✓ the in-memory path is faster than the disk index  933ms
+
+ Test Files  114 passed (114)
+      Tests  1731 passed (1731)
+   Start at  18:58:45
+   Duration  42.37s (transform 4.11s, setup 0ms, import 46.32s, tests 105.48s, environment 9ms)
+
+JSON report written to D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/audit-evidence/20261024-continuation-audit-175440/logs/clean-unit.json

@@ -1,0 +1,9 @@
+
+> storeflow-desktop@0.4.2 typecheck
+> tsc --noEmit && tsc -p tsconfig.main.json --noEmit
+
+src/core/workflow/engine.ts(563,5): error TS2322: Type '{ trade?: boolean; log: StepLog[]; def: { name: string; enabled: boolean; trigger: { kind: "manual"; } | { kind: "interval"; minutes: number; } | { kind: "daily"; time: string; weekdays: number[]; } | { ...; }; steps: ({ ...; } | ... 8 more ... | { ...; })[]; }; ... 12 more ...; approval: Approval | null; }' is not assignable to type 'RunDetail'.
+  Type '{ trade?: boolean; log: StepLog[]; def: { name: string; enabled: boolean; trigger: { kind: "manual"; } | { kind: "interval"; minutes: number; } | { kind: "daily"; time: string; weekdays: number[]; } | { ...; }; steps: ({ ...; } | ... 8 more ... | { ...; })[]; }; ... 12 more ...; approval: Approval | null; }' is not assignable to type '{ log: StepLog[]; def: { name: string; enabled: boolean; trigger: { kind: "manual"; } | { kind: "interval"; minutes: number; } | { kind: "daily"; time: string; weekdays: number[]; } | { kind: "folder"; folder: string | null; pattern: string; }; steps: ({ ...; } | ... 8 more ... | { ...; })[]; }; trade?: TradeRunResu...'.
+    Types of property 'trade' are incompatible.
+      Type 'boolean | undefined' is not assignable to type 'TradeRunResult | undefined'.
+        Type 'boolean' is not assignable to type 'TradeRunResult'.

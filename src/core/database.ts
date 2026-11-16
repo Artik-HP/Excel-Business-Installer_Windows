@@ -1,11 +1,11 @@
-import { DatabaseSync, backup } from "node:sqlite";
+import { DatabaseSync, backup, type StatementSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
-import {
-  migrations,
-  LATEST_VERSION,
-  numericColumnsAt,
-} from "./migrations.js";
+import { randomUUID } from "node:crypto";
+import { migrations, LATEST_VERSION, numericColumnsAt } from "./migrations.js";
+import { removeStaleSiblingTemps } from "./table/stale-temps.js";
+import { sortKey } from "./text-order.js";
+import { searchFold } from "./search-fold.js";
 
 // Исходная схема (версия 1). Развитие схемы — только через migrations.ts.
 export const schema = `
@@ -32,6 +32,9 @@ CREATE TABLE audit(id INTEGER PRIMARY KEY, created TEXT NOT NULL, action TEXT NO
 CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 PRAGMA user_version=1;`;
 
+/** Сколько подготовленных запросов держит одно соединение (в программе их заметно меньше). */
+const STATEMENT_CACHE = 256;
+
 export type DatabaseOptions = {
   /** Собрать схему только до этой версии (для сравнения резервных копий). */
   targetVersion?: number;
@@ -52,7 +55,14 @@ const liveWording: Wording = {
 };
 
 export class Database {
+  private readonly connectionId = randomUUID();
   db: DatabaseSync;
+  /** Меняется при записи, внешнем commit или замене соединения; чтение не меняет версию. */
+  get revision(): string {
+    const changes = this.one<{ n: number }>("SELECT total_changes() AS n")!.n;
+    const external = this.one<{ data_version: number }>("PRAGMA data_version")!.data_version;
+    return `${this.connectionId}:${changes}:${external}`;
+  }
   /** Версия базы до миграции, если при открытии выполнялась миграция существующей базы. */
   migratedFrom?: number;
   /** Копия, сделанная перед миграцией. */
@@ -66,7 +76,10 @@ export class Database {
     this.db = new DatabaseSync(file);
     try {
       this.db.function("storeflow_fold", { deterministic: true }, (value) =>
-        typeof value === "string" ? value.normalize("NFKC").toLowerCase() : "",
+        typeof value === "string" ? searchFold(value) : "",
+      );
+      this.db.function("storeflow_sortkey", { deterministic: true }, (value) =>
+        sortKey(value),
       );
       this.db.exec(
         "PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA synchronous=FULL;",
@@ -127,14 +140,35 @@ export class Database {
       }
     }
   }
+  /**
+   * Подготовленные запросы переиспользуются: разбор длинного SQL заново на каждой строке импорта
+   * стоил заметной доли времени (карточка товара — 24 столбца). Выполнение запроса синхронное и
+   * не прерывается другим вызовом, поэтому один объект безопасно используют все. Кеш ограничен:
+   * запросы с меняющимся текстом вытесняют самые старые, а не копятся.
+   */
+  private statements = new Map<string, StatementSync>();
+  private statement(sql: string): StatementSync {
+    let statement = this.statements.get(sql);
+    if (!statement) {
+      statement = this.db.prepare(sql);
+      this.statements.set(sql, statement);
+      if (this.statements.size > STATEMENT_CACHE)
+        this.statements.delete(this.statements.keys().next().value!);
+    }
+    return statement;
+  }
   all<T>(sql: string, ...params: (string | number | null)[]): T[] {
-    return this.db.prepare(sql).all(...params) as unknown as T[];
+    return this.statement(sql).all(...params) as unknown as T[];
+  }
+  /** Потоковое чтение: большой результат не материализуется целиком в JavaScript. */
+  iterate<T>(sql: string, ...params: (string | number | null)[]): IterableIterator<T> {
+    return this.statement(sql).iterate(...params) as unknown as IterableIterator<T>;
   }
   one<T>(sql: string, ...params: (string | number | null)[]): T | undefined {
     return this.all<T>(sql, ...params)[0];
   }
   run(sql: string, ...params: (string | number | null)[]) {
-    return this.db.prepare(sql).run(...params);
+    return this.statement(sql).run(...params);
   }
   transaction<T>(fn: () => T): T {
     this.db.exec("BEGIN IMMEDIATE");
@@ -147,24 +181,64 @@ export class Database {
       throw e;
     }
   }
+  /**
+   * Открытая `transactionAsync`, которая сейчас ждёт (`await`). Соединение одно: всё, что в это время запишет
+   * другой код worker (автоматизация по таймеру), попадёт в эту транзакцию и откатится вместе с ней.
+   */
+  private waiting: Promise<unknown> | null = null;
+  get pending(): boolean {
+    return this.waiting !== null;
+  }
+  /** Выполняется, когда открытая `transactionAsync` завершится (успехом или откатом); сразу, если её нет. */
+  idle(): Promise<void> {
+    return this.waiting
+      ? this.waiting.then(
+          () => undefined,
+          () => undefined,
+        )
+      : Promise.resolve();
+  }
   async transactionAsync<T>(fn: () => Promise<T>): Promise<T> {
     this.db.exec("BEGIN IMMEDIATE");
+    const run = (async () => {
+      try {
+        const value = await fn();
+        this.db.exec("COMMIT");
+        return value;
+      } catch (e) {
+        this.db.exec("ROLLBACK");
+        throw e;
+      }
+    })();
+    this.waiting = run;
     try {
-      const value = await fn();
-      this.db.exec("COMMIT");
-      return value;
-    } catch (e) {
-      this.db.exec("ROLLBACK");
-      throw e;
+      return await run;
+    } finally {
+      if (this.waiting === run) this.waiting = null;
     }
   }
+  /**
+   * Копия пишется во временный файл рядом, переводится в один файл, проверяется и только потом заменяет `file`.
+   * Если запись сорвётся (диск заполнен, носитель извлечён), прежняя копия с тем же именем остаётся целой, а битого
+   * файла с именем копии не появляется. Имя временного файла — `<file>.<uuid>.tmp`: его остатки после аварии убирает
+   * следующая запись в ту же папку (table/stale-temps.ts).
+   */
   async backupTo(file: string) {
     if (
       path.resolve(file).toLowerCase() === path.resolve(this.file).toLowerCase()
     )
       throw new Error("Нельзя перезаписать рабочую базу");
-    await backup(this.db, file);
-    Database.verify(file);
+    await removeStaleSiblingTemps(file);
+    const temp = `${file}.${randomUUID()}.tmp`;
+    try {
+      await backup(this.db, temp);
+      Database.standalone(temp);
+      Database.verify(temp);
+      fs.renameSync(temp, file);
+    } finally {
+      for (const suffix of ["", "-wal", "-shm", "-journal"])
+        fs.rmSync(temp + suffix, { force: true });
+    }
   }
   static async snapshotFile(source: string, target: string) {
     const db = new DatabaseSync(source, { readOnly: true });
@@ -173,7 +247,20 @@ export class Database {
     } finally {
       db.close();
     }
+    Database.standalone(target);
     Database.verify(target);
+  }
+  /**
+   * Копия — один самодостаточный файл. Без перевода из режима WAL рядом с ней остаются файлы
+   * «-wal» и «-shm»; при восстановлении база снова открывается в режиме WAL.
+   */
+  private static standalone(file: string) {
+    const copy = new DatabaseSync(file);
+    try {
+      copy.exec("PRAGMA journal_mode=DELETE");
+    } finally {
+      copy.close();
+    }
   }
   /** Проверка файла: бросает первую найденную проблему. */
   static verify(file: string) {
@@ -202,10 +289,7 @@ export class Database {
           version,
           issues: [`${w.copy} создана более новой версией приложения`],
         };
-      if (
-        version < 1 ||
-        db.prepare("PRAGMA foreign_key_check").all().length
-      )
+      if (version < 1 || db.prepare("PRAGMA foreign_key_check").all().length)
         return { version, issues: [broken] };
       // Отвергаем иные ограничения и неожиданные триггеры: схема должна совпасть с цепочкой миграций.
       const expected = new Database(":memory:", { targetVersion: version });
@@ -231,9 +315,7 @@ export class Database {
           )
           .join(" OR ");
         if (db.prepare(`SELECT 1 FROM ${table} WHERE ${invalid} LIMIT 1`).get())
-          issues.push(
-            `${w.inCopy} некорректные денежные суммы или количества`,
-          );
+          issues.push(`${w.inCopy} некорректные денежные суммы или количества`);
       }
       if (
         db
@@ -242,9 +324,7 @@ export class Database {
           )
           .get()
       )
-        issues.push(
-          `Итоги документов ${w.copyGen} не соответствуют позициям`,
-        );
+        issues.push(`Итоги документов ${w.copyGen} не соответствуют позициям`);
       if (
         db
           .prepare(
@@ -261,12 +341,33 @@ export class Database {
           .get()
       )
         issues.push(`${w.inCopy} отсутствуют остатки журнала`);
+      if (version >= 10) {
+        // Партии: остаток партии равен сумме её движений, а сумма партий товара — остатку товара.
+        // Достаточно одного расхождения в любую сторону (в том числе строки без пары).
+        if (
+          db
+            .prepare(
+              `SELECT 1 FROM (SELECT store,lot,SUM(qty) q FROM lot_movements GROUP BY store,lot) m LEFT JOIN lot_balances b ON b.store=m.store AND b.lot=m.lot WHERE COALESCE(b.qty,0)<>m.q UNION ALL SELECT 1 FROM lot_balances b LEFT JOIN (SELECT store,lot,SUM(qty) q FROM lot_movements GROUP BY store,lot) m ON m.store=b.store AND m.lot=b.lot WHERE b.qty<>COALESCE(m.q,0) LIMIT 1`,
+            )
+            .get()
+        )
+          issues.push(`Остатки партий ${w.copyGen} не соответствуют движениям`);
+        if (
+          db
+            .prepare(
+              `SELECT 1 FROM (SELECT lb.store store,l.product product,SUM(lb.qty) q FROM lot_balances lb JOIN lots l ON l.id=lb.lot GROUP BY lb.store,l.product) x LEFT JOIN balances b ON b.store=x.store AND b.product=x.product WHERE COALESCE(b.qty,0)<>x.q UNION ALL SELECT 1 FROM balances b LEFT JOIN (SELECT lb.store store,l.product product,SUM(lb.qty) q FROM lot_balances lb JOIN lots l ON l.id=lb.lot GROUP BY lb.store,l.product) x ON x.store=b.store AND x.product=b.product WHERE b.qty<>COALESCE(x.q,0) LIMIT 1`,
+            )
+            .get()
+        )
+          issues.push(`Сумма партий ${w.copyGen} не равна остатку товара`);
+      }
       return { version, issues: [...new Set(issues)] };
     } finally {
       db.close();
     }
   }
   close() {
+    this.statements.clear();
     this.db.close();
   }
 }

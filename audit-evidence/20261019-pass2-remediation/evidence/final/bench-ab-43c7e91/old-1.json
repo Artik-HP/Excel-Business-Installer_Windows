@@ -1,0 +1,41 @@
+{
+  "node": "v24.21.0",
+  "platform": "win32",
+  "cpus": 20,
+  "results": [
+    {
+      "label": "csv→csv copy+map+convert+compute",
+      "rows": 1000000,
+      "seconds": 12.98,
+      "rowsPerSec": 77059,
+      "peakRssMB": 497,
+      "inserted": 1000000,
+      "errors": 0
+    },
+    {
+      "label": "csv→csv with nested filter (dry run)",
+      "rows": 1000000,
+      "seconds": 9.71,
+      "rowsPerSec": 103040,
+      "peakRssMB": 468,
+      "selected": 390000
+    },
+    {
+      "label": "csv→xlsx (streaming writer)",
+      "rows": 1000000,
+      "seconds": 31.98,
+      "rowsPerSec": 31271,
+      "peakRssMB": 853,
+      "inserted": 1000000
+    },
+    {
+      "label": "keyed target above limit (expected rejection)",
+      "rows": 1000000,
+      "seconds": 2.23,
+      "rowsPerSec": 449035,
+      "peakRssMB": 998,
+      "status": "EXPECTED_REJECTION",
+      "limit": 500000
+    }
+  ]
+}

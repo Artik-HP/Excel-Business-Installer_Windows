@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "checkedAt": "2026-11-03T12:09:50.142Z",
+  "unit": {
+    "passed": 2505,
+    "files": 152,
+    "failed": 0,
+    "logSHA256": "87E3EF4C779D0B5E63895E117855124AF8A7B08F4B2941D5C35E4A1FC7EB5B34"
+  },
+  "typecheck": "PASS",
+  "lint": "PASS",
+  "buildWin": "PASS",
+  "sourceUI": {
+    "passed": 232,
+    "failed": 3,
+    "skipped": 3,
+    "logSHA256": "3A4C2E2344CD62917D864AC8C5E5AD398B9A350F43634CC360828DD9978C3FF6"
+  },
+  "fixedSourceRegressions": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "logSHA256": "3F3808A45D5C3F4411623AC878A10F945461E8973C279E44996B09F1B15E8EE7"
+  },
+  "initialPackagedUI": {
+    "passed": 234,
+    "failed": 2,
+    "skipped": 2,
+    "logSHA256": "ECAD9B8A1B1F939C2A53354A7B0B3331040180362546A2BCC163B404505AC4F4"
+  },
+  "originalCloseRepeat": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "logSHA256": "983FFC8190068C6F6A64E632400C192A64738BD55E44EA3BAF7DB3A2417CBAC8"
+  },
+  "nativeCloseRepeat": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "logSHA256": "2C94DFD31981929FCD5409765642DE8140749D54CA39EF86C97B9D290F817F32"
+  },
+  "packagedUI": {
+    "passed": 236,
+    "failed": 0,
+    "skipped": 2,
+    "logSHA256": "5CFC1B3B0E5D6D5AD8045A5F847323479ED6FA7A56C9BD0907E4A067A8A972F7"
+  },
+  "managerSource": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "logSHA256": "BD7CDCD40A52486B637682B3E79B0D9BE446894730D8469DBE45663D95E601B6"
+  },
+  "managerPackaged": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "logSHA256": "EEE9A27ED3F9D36DDB592681AC2BBBBC731950B93DE273BB6FE58640364434B7"
+  },
+  "normalSmoke": "PASS_ON_RETRY",
+  "initialPortableSmoke": "UnknownVizError during smoke screenshot; original log preserved, exact ASAR equals unpacked",
+  "cleanWindows": "NOT TESTED",
+  "physicalReboot": "NOT TESTED",
+  "realReinstall": "NOT TESTED",
+  "authenticode": "NotSigned",
+  "ownerOffDeviceBackup": "NOT CREATED",
+  "paidAiCallsThisStage": 0
+}

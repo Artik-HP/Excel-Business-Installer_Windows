@@ -1,0 +1,51 @@
+
+Running 4 tests using 1 worker
+
+(node:20324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\ui\trade-session.spec.ts:37:1 › saves settings, fully restarts, restores without original and recalculates the same procurement report (9.2s)
+(node:5396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 test\ui\trade-session.spec.ts:74:1 › tracks settings-only changes and cancellation while closing or replacing a workspace (2.8s)
+  ok 3 test\ui\trade-session.spec.ts:100:1 › a cancelled first save and a corrupt import keep the working tables and unfinished mapping (4.1s)
+  ok 4 test\ui\trade-session.spec.ts:124:1 › new controls and an invalid-session error use the selected English and Ukrainian language (2.5s)
+
+
+  1) test\ui\trade-session.spec.ts:37:1 › saves settings, fully restarts, restores without original and recalculates the same procurement report 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByRole('dialog', { name: 'Торговые таблицы', exact: true }).getByRole('button', { name: 'Сохранить сеанс', exact: true })
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeInViewport" getByRole('dialog', { name: 'Торговые таблицы', exact: true }).getByRole('button', { name: 'Сохранить сеанс', exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Торговые таблицы', exact: true }).getByRole('button', { name: 'Сохранить сеанс', exact: true })
+        14 × locator resolved to <button>Сохранить сеанс</button>
+           - unexpected value "viewport ratio 0"
+
+
+      67 |   expect(report.getWorksheet("К закупке")!.getRow(2).values).toContain("001");
+      68 |   await page.setViewportSize({ width: 1024, height: 850 });
+    > 69 |   await expect(modal.getByRole("button", { name: "Сохранить сеанс", exact: true })).toBeInViewport();
+         |                                                                                     ^
+      70 |   expect(await modal.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      71 |   await page.screenshot({ path: docScreenshot("audit-evidence/20261022-storeflow-sessions/evidence/restored-1024.png"), fullPage: true });
+      72 | });
+        at D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\test\ui\trade-session.spec.ts:69:85
+
+    Error Context: ..\..\AI_BOT\storeflow-sessions-20261022\ui-session-corrected\trade-session-saves-settin-59e92-the-same-procurement-report\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\AI_BOT\storeflow-sessions-20261022\ui-session-corrected\trade-session-saves-settin-59e92-the-same-procurement-report\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\AI_BOT\storeflow-sessions-20261022\ui-session-corrected\trade-session-saves-settin-59e92-the-same-procurement-report\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    test\ui\trade-session.spec.ts:37:1 › saves settings, fully restarts, restores without original and recalculates the same procurement report 
+  3 passed (20.7s)

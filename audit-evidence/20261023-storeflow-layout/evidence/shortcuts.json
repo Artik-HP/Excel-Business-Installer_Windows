@@ -1,0 +1,13 @@
+{
+  "updated": [],
+  "preserved": [
+    {
+      "shortcut": "C:\\Users\\artik\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\StoreFlow Business Manager.lnk",
+      "target": "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-claude-verify-20261018\\win-unpacked\\StoreFlow Business Manager.exe"
+    }
+  ],
+  "created": [
+    "Запустить StoreFlow.lnk",
+    "StoreFlow — пример.lnk"
+  ]
+}

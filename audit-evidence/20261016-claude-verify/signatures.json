@@ -1,0 +1,48 @@
+﻿[
+    {
+        "File":  "StoreFlow-Setup-0.3.0.exe  [fixes2-0.3.0-20261016]",
+        "Status":  2,
+        "Signer":  "-",
+        "Timestamp":  "-",
+        "MB":  115.5
+    },
+    {
+        "File":  "StoreFlow-Portable-0.3.0.exe  [fixes2-0.3.0-20261016]",
+        "Status":  2,
+        "Signer":  "-",
+        "Timestamp":  "-",
+        "MB":  115.4
+    },
+    {
+        "File":  "StoreFlow-Setup-0.2.0.msi  [release]",
+        "Status":  2,
+        "Signer":  "-",
+        "Timestamp":  "-",
+        "MB":  127.6
+    },
+    {
+        "File":  "StoreFlow Business Manager.exe  [win-unpacked]",
+        "Status":  2,
+        "Signer":  "-",
+        "Timestamp":  "-",
+        "MB":  234.9
+    },
+    {
+        "File":  "C:\\Users\\artik\\AppData\\Local\\Programs\\StoreFlow Business Manager\\StoreFlow Business Manager.exe",
+        "Status":  "MISSING"
+    },
+    {
+        "File":  "StoreFlow Business Manager 0.3.0.msi  [audit-msi-20261016-independent]",
+        "Status":  2,
+        "Signer":  "-",
+        "Timestamp":  "-",
+        "MB":  129
+    },
+    {
+        "File":  "StoreFlow-Setup-0.2.0.msi  [verified-20261015-115138]",
+        "Status":  2,
+        "Signer":  "-",
+        "Timestamp":  "-",
+        "MB":  127.6
+    }
+]

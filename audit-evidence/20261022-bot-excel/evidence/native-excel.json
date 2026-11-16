@@ -1,0 +1,22 @@
+[
+  {
+    "file": "comparison-report.xlsx",
+    "status": "PASS",
+    "excelVersion": "12.0"
+  },
+  {
+    "file": "purchase-report.xlsx",
+    "status": "PASS",
+    "excelVersion": "12.0"
+  },
+  {
+    "file": "quality-report.xlsx",
+    "status": "PASS",
+    "excelVersion": "12.0"
+  },
+  {
+    "file": "typed-report.xlsx",
+    "status": "PASS",
+    "excelVersion": "12.0"
+  }
+]

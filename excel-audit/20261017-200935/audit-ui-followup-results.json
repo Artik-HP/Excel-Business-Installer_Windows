@@ -1,0 +1,262 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "excel-audit/20261017-200935/followup.playwright.config.ts",
+      "-g",
+      "U0[56]"
+    ],
+    "configFile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\followup.playwright.config.ts",
+    "rootDir": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/excel-audit/20261017-200935",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/excel-audit/20261017-200935/audit-ui-followup-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows/excel-audit/20261017-200935",
+        "testIgnore": [],
+        "testMatch": [
+          "audit-ui.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-followup-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935",
+        "snapshotDir": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935",
+        "testIgnore": [],
+        "testMatch": "audit-ui.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "audit-ui-followup-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "audit-ui.spec.ts",
+      "file": "audit-ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "U05 folder selection preserves a concurrently edited file pattern",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4878,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog', { name: 'Новый сценарий', exact: true }).getByRole('group', { name: 'Когда', exact: true }).getByLabel('Маска файла', { exact: true })\nExpected: \u001b[32m\"*.\u001b[7mcsv\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"*.\u001b[7mxlsx\u001b[27m\"\u001b[39m\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByRole('dialog', { name: 'Новый сценарий', exact: true }).getByRole('group', { name: 'Когда', exact: true }).getByLabel('Маска файла', { exact: true }) with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Новый сценарий', exact: true }).getByRole('group', { name: 'Когда', exact: true }).getByLabel('Маска файла', { exact: true })\u001b[22m\n\u001b[2m    9 × locator resolved to <input maxlength=\"60\" value=\"*.xlsx\" aria-label=\"Маска файла\"/>\u001b[22m\n\u001b[2m      - unexpected value \"*.xlsx\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog', { name: 'Новый сценарий', exact: true }).getByRole('group', { name: 'Когда', exact: true }).getByLabel('Маска файла', { exact: true })\nExpected: \u001b[32m\"*.\u001b[7mcsv\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"*.\u001b[7mxlsx\u001b[27m\"\u001b[39m\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByRole('dialog', { name: 'Новый сценарий', exact: true }).getByRole('group', { name: 'Когда', exact: true }).getByLabel('Маска файла', { exact: true }) with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Новый сценарий', exact: true }).getByRole('group', { name: 'Когда', exact: true }).getByLabel('Маска файла', { exact: true })\u001b[22m\n\u001b[2m    9 × locator resolved to <input maxlength=\"60\" value=\"*.xlsx\" aria-label=\"Маска файла\"/>\u001b[22m\n\u001b[2m      - unexpected value \"*.xlsx\"\u001b[22m\n\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts:70:61",
+                    "location": {
+                      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                      "column": 61,
+                      "line": 70
+                    },
+                    "snippet": "  68 |   await expect(when.getByLabel(\"Папка\",{exact:true})).not.toHaveValue(\"\");\n  69 |   await page.screenshot({path:path.join(evidence,\"U05-workflow-pattern.png\"),fullPage:true});\n> 70 |   await expect(when.getByLabel(\"Маска файла\",{exact:true})).toHaveValue(\"*.csv\");\n     |                                                             ^\n  71 | });\n  72 |\n  73 | test(\"U06 legacy editor supports the displayed column 120\",async()=>{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                        "column": 61,
+                        "line": 70
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog', { name: 'Новый сценарий', exact: true }).getByRole('group', { name: 'Когда', exact: true }).getByLabel('Маска файла', { exact: true })\nExpected: \u001b[32m\"*.\u001b[7mcsv\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"*.\u001b[7mxlsx\u001b[27m\"\u001b[39m\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByRole('dialog', { name: 'Новый сценарий', exact: true }).getByRole('group', { name: 'Когда', exact: true }).getByLabel('Маска файла', { exact: true }) with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Новый сценарий', exact: true }).getByRole('group', { name: 'Когда', exact: true }).getByLabel('Маска файла', { exact: true })\u001b[22m\n\u001b[2m    9 × locator resolved to <input maxlength=\"60\" value=\"*.xlsx\" aria-label=\"Маска файла\"/>\u001b[22m\n\u001b[2m      - unexpected value \"*.xlsx\"\u001b[22m\n\n\n  68 |   await expect(when.getByLabel(\"Папка\",{exact:true})).not.toHaveValue(\"\");\n  69 |   await page.screenshot({path:path.join(evidence,\"U05-workflow-pattern.png\"),fullPage:true});\n> 70 |   await expect(when.getByLabel(\"Маска файла\",{exact:true})).toHaveValue(\"*.csv\");\n     |                                                             ^\n  71 | });\n  72 |\n  73 | test(\"U06 legacy editor supports the displayed column 120\",async()=>{\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts:70:61"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-17T17:28:25.368Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-followup-traces\\audit-ui-U05-folder-select-118ac-rrently-edited-file-pattern\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-followup-traces\\audit-ui-U05-folder-select-118ac-rrently-edited-file-pattern\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-followup-traces\\audit-ui-U05-folder-select-118ac-rrently-edited-file-pattern\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                    "column": 61,
+                    "line": 70
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "96d60447a04d17a267b4-f8363098331f65c02512",
+          "file": "audit-ui.spec.ts",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "U06 legacy editor supports the displayed column 120",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4209,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('alert')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('dialog').getByRole('alert') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert')\u001b[22m\n\u001b[2m    9 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('alert')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('dialog').getByRole('alert') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert')\u001b[22m\n\u001b[2m    9 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts:83:43",
+                    "location": {
+                      "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                      "column": 43,
+                      "line": 83
+                    },
+                    "snippet": "  81 |   await expect(editor.getByRole(\"button\",{name:\"Сохранить всю книгу\",exact:true})).toBeEnabled();\n  82 |   await page.screenshot({path:path.join(evidence,\"U06-wide-editor.png\"),fullPage:true});\n> 83 |   await expect(editor.getByRole(\"alert\")).toHaveCount(0);\n     |                                           ^\n  84 | });\n  85 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                        "column": 43,
+                        "line": 83
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('alert')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('dialog').getByRole('alert') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert')\u001b[22m\n\u001b[2m    9 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\n\n  81 |   await expect(editor.getByRole(\"button\",{name:\"Сохранить всю книгу\",exact:true})).toBeEnabled();\n  82 |   await page.screenshot({path:path.join(evidence,\"U06-wide-editor.png\"),fullPage:true});\n> 83 |   await expect(editor.getByRole(\"alert\")).toHaveCount(0);\n     |                                           ^\n  84 | });\n  85 |\n    at D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts:83:43"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-17T17:28:30.638Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-followup-traces\\audit-ui-U06-legacy-editor-supports-the-displayed-column-120\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-followup-traces\\audit-ui-U06-legacy-editor-supports-the-displayed-column-120\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui-followup-traces\\audit-ui-U06-legacy-editor-supports-the-displayed-column-120\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\excel-audit\\20261017-200935\\audit-ui.spec.ts",
+                    "column": 43,
+                    "line": 83
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "96d60447a04d17a267b4-bf2642c7755b2b6a8300",
+          "file": "audit-ui.spec.ts",
+          "line": 73,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-17T17:28:24.931Z",
+    "duration": 9971.98,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

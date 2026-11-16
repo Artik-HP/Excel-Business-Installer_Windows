@@ -1,0 +1,17 @@
+[
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\audit-fixes-0.4.2-20261018\\StoreFlow-Setup-0.4.2.exe",
+    "status": "NotSigned",
+    "message": "The file D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\audit-fixes-0.4.2-20261018\\StoreFlow-Setup-0.4.2.exe is not digitally signed. You cannot run this script on the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at https://go.microsoft.com/fwlink/?LinkID=135170"
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\audit-fixes-0.4.2-20261018\\StoreFlow-Portable-0.4.2.exe",
+    "status": "NotSigned",
+    "message": "The file D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\audit-fixes-0.4.2-20261018\\StoreFlow-Portable-0.4.2.exe is not digitally signed. You cannot run this script on the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at https://go.microsoft.com/fwlink/?LinkID=135170"
+  },
+  {
+    "path": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\audit-fixes-0.4.2-20261018\\win-unpacked\\StoreFlow Business Manager.exe",
+    "status": "NotSigned",
+    "message": "The file D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\audit-fixes-0.4.2-20261018\\win-unpacked\\StoreFlow Business Manager.exe is not digitally signed. You cannot run this script on the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at https://go.microsoft.com/fwlink/?LinkID=135170"
+  }
+]

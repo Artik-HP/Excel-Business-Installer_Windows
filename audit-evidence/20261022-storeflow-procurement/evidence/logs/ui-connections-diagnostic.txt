@@ -1,0 +1,35 @@
+
+Running 10 tests using 1 worker
+
+(node:42160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 test\ui\connections.spec.ts:7:1 › connections: GUI config, Windows secret vault, REST download/upload and saved sync (2.8s)
+(node:26244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 test\ui\connections.spec.ts:7:1 › connections: GUI config, Windows secret vault, REST download/upload and saved sync (2.8s)
+(node:25692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 test\ui\connections.spec.ts:7:1 › connections: GUI config, Windows secret vault, REST download/upload and saved sync (2.9s)
+(node:42864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 test\ui\connections.spec.ts:7:1 › connections: GUI config, Windows secret vault, REST download/upload and saved sync (2.8s)
+(node:29788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  5 test\ui\connections.spec.ts:7:1 › connections: GUI config, Windows secret vault, REST download/upload and saved sync (2.8s)
+(node:19320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 test\ui\connections.spec.ts:7:1 › connections: GUI config, Windows secret vault, REST download/upload and saved sync (2.8s)
+(node:35864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 test\ui\connections.spec.ts:7:1 › connections: GUI config, Windows secret vault, REST download/upload and saved sync (2.8s)
+(node:19080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  8 test\ui\connections.spec.ts:7:1 › connections: GUI config, Windows secret vault, REST download/upload and saved sync (2.8s)
+(node:41004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 test\ui\connections.spec.ts:7:1 › connections: GUI config, Windows secret vault, REST download/upload and saved sync (2.8s)
+(node:36440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 test\ui\connections.spec.ts:7:1 › connections: GUI config, Windows secret vault, REST download/upload and saved sync (2.8s)
+
+  10 passed (33.1s)

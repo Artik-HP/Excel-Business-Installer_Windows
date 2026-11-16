@@ -1,0 +1,1 @@
+2026-10-23T07:16:44.974Z quit Timed out preparing trading recovery; previous checkpoints retained

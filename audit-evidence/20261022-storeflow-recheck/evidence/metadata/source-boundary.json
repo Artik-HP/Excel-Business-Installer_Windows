@@ -1,0 +1,14 @@
+{
+  "head": "7d171b30e361a2d8928e647a0ff17fb3cb7f0810",
+  "sourceFrozen": true,
+  "sourceFiles": 440,
+  "changed": [
+    "docs/TRADING_AUTOSAVE_RECOVERY_20261022.md",
+    "src/renderer/trade-autosave.ts",
+    "test/trade-autosave.test.ts",
+    "test/ui/trade-recovery.spec.ts"
+  ],
+  "whitespaceCheck": "current repair paths, Windows EOL normalization",
+  "workingDatabaseUnchanged": true,
+  "checkedAt": "2026-10-22T20:13:34.537Z"
+}

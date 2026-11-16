@@ -1,0 +1,12 @@
+{
+  "source": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\profiles\\example\\storeflow.sqlite",
+  "sha256": "ccca3906df10adb6b2b52833ff3530f6fee63fcc874beeb807564c9c68729d10",
+  "after": "ccca3906df10adb6b2b52833ff3530f6fee63fcc874beeb807564c9c68729d10",
+  "originalUnchanged": true,
+  "checkedCopy": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261023-paths-changes-audit\\example-profile-audit.sqlite",
+  "integrity": [
+    {
+      "integrity_check": "ok"
+    }
+  ]
+}

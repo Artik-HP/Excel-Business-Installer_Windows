@@ -1,0 +1,30 @@
+const fs=require('fs'),p=require('path'),crypto=require('crypto'),cp=require('child_process');
+const root=p.resolve(__dirname,'../..'),read=n=>JSON.parse(fs.readFileSync(p.join(__dirname,n),'utf8').replace(/^\uFEFF/,''));
+const before=read('BASELINE.json');const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const head=cp.execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',env:{...process.env,GIT_OPTIONAL_LOCKS:'0'}}).trim();
+const expectedChanged=new Set(['AGENTS.md','HANDOFF.md','START_HERE.md','.vscode/extensions.json','.vscode/launch.json','.vscode/settings.json','.vscode/tasks.json']);
+const files=before.files.map(x=>{const f=p.join(root,x.path),after=fs.existsSync(f)?hash(f):null;return{path:x.path,before:x.sha256,after,status:after===x.sha256?'UNCHANGED':after?'CHANGED':'MISSING',allowed:expectedChanged.has(x.path.replace(/\\/g,'/'))};});
+const prompts=before.prompts.map(n=>{const f=p.join(root,'prompts/storeflow',n);return{name:n,unchanged:hash(f)===before.files.find(x=>x.path.replace(/\\/g,'/')==='prompts/storeflow/'+n).sha256};});
+const metadata=f=>({path:p.resolve(f),bytes:fs.statSync(f).size,mtime:fs.statSync(f).mtime.toISOString(),sha256:hash(f),wal:fs.existsSync(f+'-wal'),shm:fs.existsSync(f+'-shm')});
+const protectedLocal=before.protectedLocal.map(x=>{const after=metadata(x.path);return{before:x,after,unchanged:JSON.stringify(x)===JSON.stringify(after)};});
+const database=metadata(before.database.path);
+const bot=before.botFiles.map(x=>({path:x.path,unchanged:fs.existsSync(x.path)&&hash(x.path)===x.sha256}));
+const shortcuts=read('SHORTCUTS_BEFORE.json').map(x=>({path:x.path,unchanged:fs.existsSync(x.path)&&hash(x.path)===x.sha256}));
+const newShortcut=read('LOCAL_START_ENTRY.json');
+const resolve=(text,workspace)=>text.replaceAll('${workspaceFolder}',workspace).replaceAll('${env:WINDIR}',process.env.WINDIR);
+const ide=[];for(const workspace of [root,p.resolve(root,'..')]){
+ const dir=p.join(workspace,'.vscode'),launch=JSON.parse(fs.readFileSync(p.join(dir,'launch.json'),'utf8')),tasks=JSON.parse(fs.readFileSync(p.join(dir,'tasks.json'),'utf8'));
+ const config=launch.configurations.find(x=>x.name==='StoreFlow: Electron dev (separate profile)');
+ const runtime=resolve(config.runtimeExecutable,workspace),cwd=resolve(config.cwd,workspace),profile=p.resolve(resolve(config.env.STOREFLOW_TEST_DATA,workspace));
+ const checks=tasks.tasks.filter(x=>x.label.startsWith('StoreFlow: check '));
+ const result={workspace,cwd,runtime,profile,jsonValid:true,runtimeExists:fs.existsSync(runtime),correctCwd:p.resolve(cwd)===root,buildTaskExists:tasks.tasks.some(x=>x.label===config.preLaunchTask&&x.command==='npm.cmd'&&x.args.join(' ')==='run build'&&p.resolve(resolve(x.options.cwd,workspace))===root),separateDebugProfile:profile===p.join(root,'local-work/profiles/dev-debug'),verifyFlag:config.args.includes('--verify'),checkTaskPathsValid:checks.length===2&&checks.every(x=>fs.existsSync(resolve(x.command,workspace))&&fs.existsSync(resolve(x.args[x.args.indexOf('-File')+1],workspace))&&x.args.includes('-Check')),noAzure:!fs.readdirSync(dir).filter(n=>n.endsWith('.json')).some(n=>/azureFunctions\.|func: host start|ms-azuretools.vscode-azurefunctions/.test(fs.readFileSync(p.join(dir,n),'utf8'))),interactiveF5:'NOT TESTED'};
+ ide.push(result);
+}
+const config=JSON.parse(fs.readFileSync(p.join(root,'local-work/CURRENT.json'),'utf8')),manifest=JSON.parse(fs.readFileSync(p.join(root,config.manifest),'utf8'));
+const binaries=manifest.files.map(x=>({file:x.file,match:hash(p.join(root,config.bundle,x.file)).toLowerCase()===x.sha256.toLowerCase()}));
+const snapshot=p.join(root,'local-work/archives/20261023-prompt-reconciliation-final'),sourceManifest=JSON.parse(fs.readFileSync(p.join(snapshot,'MANIFEST.json'),'utf8'));
+const sourceMatches=sourceManifest.files.every(x=>fs.existsSync(p.join(root,x.path))&&hash(p.join(root,x.path))===x.sha256);
+const after={at:new Date().toISOString(),head,headUnchanged:head===before.head,existingFiles:files.length,unchangedFiles:files.filter(x=>x.status==='UNCHANGED').length,expectedChanges:files.filter(x=>x.status==='CHANGED'&&x.allowed),unexpectedChanges:files.filter(x=>x.status!=='UNCHANGED'&&!x.allowed),missing:files.filter(x=>x.status==='MISSING'),originalPrompts:prompts,protectedLocal,database:{before:before.database,after:database,unchanged:JSON.stringify(database)===JSON.stringify(before.database)},botFiles:bot.length,botChanged:bot.filter(x=>!x.unchanged),shortcuts,newLocalShortcutUnchanged:hash(newShortcut.path)===newShortcut.sha256,ide,binaries,snapshotSourceFiles:sourceManifest.files.length,snapshotMatchesCurrentSource:sourceMatches};
+after.allOk=after.headUnchanged&&!after.unexpectedChanges.length&&!after.missing.length&&prompts.every(x=>x.unchanged)&&protectedLocal.every(x=>x.unchanged)&&after.database.unchanged&&!after.botChanged.length&&shortcuts.every(x=>x.unchanged)&&after.newLocalShortcutUnchanged&&ide.every(x=>x.jsonValid&&x.runtimeExists&&x.correctCwd&&x.buildTaskExists&&x.separateDebugProfile&&x.verifyFlag&&x.checkTaskPathsValid&&x.noAzure)&&binaries.every(x=>x.match)&&sourceMatches;
+fs.writeFileSync(p.join(__dirname,'AFTER.json'),JSON.stringify(after,null,2)+'\n');
+console.log(JSON.stringify({...after,protectedLocal:protectedLocal.map(x=>({path:x.before.path,unchanged:x.unchanged})),ide:ide.map(x=>({workspace:x.workspace,pathsValid:x.runtimeExists&&x.correctCwd&&x.checkTaskPathsValid,noAzure:x.noAzure,separateDebugProfile:x.separateDebugProfile})),database:after.database.unchanged,originalPrompts:prompts.every(x=>x.unchanged)}));if(!after.allOk)process.exitCode=1;

@@ -1,0 +1,10 @@
+{
+  "name": "independent-probes",
+  "command": [
+    "node",
+    "audit-remediation/evidence/independent-probes.mjs"
+  ],
+  "started": "2026-10-16T20:12:42.595Z",
+  "finished": "2026-10-16T20:12:43.768Z",
+  "exitCode": 0
+}

@@ -1,0 +1,42 @@
+﻿{
+    "typecheck":  {
+                      "exit":  0,
+                      "seconds":  16
+                  },
+    "lint":  {
+                 "exit":  0,
+                 "seconds":  10
+             },
+    "unit":  {
+                 "exit":  0,
+                 "seconds":  46
+             },
+    "build":  {
+                  "exit":  0,
+                  "seconds":  10
+              },
+    "licenses":  {
+                     "exit":  0,
+                     "seconds":  1
+                 },
+    "e2e-dev":  {
+                    "exit":  0,
+                    "seconds":  422
+                },
+    "electron-builder":  {
+                             "exit":  0,
+                             "seconds":  227
+                         },
+    "verify-package":  {
+                           "exit":  0,
+                           "seconds":  1
+                       },
+    "smoke":  {
+                  "exit":  0,
+                  "seconds":  5
+              },
+    "e2e-packaged":  {
+                         "exit":  0,
+                         "seconds":  356
+                     }
+}

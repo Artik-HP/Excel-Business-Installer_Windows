@@ -1,0 +1,18 @@
+Get-ItemProperty : Cannot bind argument to parameter 'Path' because it is null.
+At D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\audit-remediation-results\evidence\install-test.ps
+1:117 char:35
++   $oldVersion = (Get-ItemProperty (Find-Key)).DisplayVersion
++                                   ~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Get-ItemProperty], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.GetItemProp 
+   ertyCommand
+ 
+Get-ItemProperty : Cannot bind argument to parameter 'Path' because it is null.
+At D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\audit-remediation-results\evidence\install-test.ps
+1:122 char:35
++   $newVersion = (Get-ItemProperty (Find-Key)).DisplayVersion
++                                   ~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Get-ItemProperty], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.GetItemProp 
+   ertyCommand
+ 

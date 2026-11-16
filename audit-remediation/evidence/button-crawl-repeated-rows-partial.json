@@ -1,0 +1,805 @@
+[
+ {
+  "section": "Главная",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot",
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Главная",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Главная",
+  "i": 2,
+  "text": "За всё время",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "no-effect"
+ },
+ {
+  "section": "Главная",
+  "i": 3,
+  "text": "Сегодня",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Главная",
+  "i": 4,
+  "text": "Вчера",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Главная",
+  "i": 5,
+  "text": "7 дней",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Главная",
+  "i": 6,
+  "text": "30 дней",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Главная",
+  "i": 7,
+  "text": "Этот месяц",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "snapshot",
+   "kpiCompare"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Товары",
+  "i": 0,
+  "text": "Тема",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "preferences",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Товары",
+  "i": 1,
+  "text": "Уведомления",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [
+   "Низкие остатки: 3"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Товары",
+  "i": 2,
+  "text": "Добавить товар",
+  "level": 1,
+  "invalid": 3,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Товары",
+  "i": 2,
+  "text": "Добавить товар › Сохранить",
+  "level": 2,
+  "invalid": 3,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "blocked-by-validation"
+ },
+ {
+  "section": "Товары",
+  "i": 3,
+  "text": "Экспорт XLSX",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [
+   "export",
+   "snapshot"
+  ],
+  "nativeDialogs": [
+   "save"
+  ],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Товары",
+  "i": 4,
+  "text": "Изменить",
+  "level": 1,
+  "invalid": 2,
+  "ipc": [
+   "productSuppliers",
+   "priceHistory"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Товары",
+  "i": 4,
+  "text": "Изменить › Сохранить",
+  "level": 2,
+  "invalid": 0,
+  "ipc": [
+   "productSave",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "✓ Операция выполнена"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Товары",
+  "i": 4,
+  "text": "Изменить › Убрать",
+  "level": 2,
+  "invalid": 2,
+  "ipc": [
+   "productSupplierDelete",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Товары",
+  "i": 4,
+  "text": "Изменить › Сохранить поставщика товара",
+  "level": 2,
+  "invalid": 2,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": false,
+  "overlay": false,
+  "errors": [],
+  "status": "blocked-by-validation"
+ },
+ {
+  "section": "Товары",
+  "i": 5,
+  "text": "Архивировать",
+  "level": 1,
+  "invalid": 0,
+  "ipc": [],
+  "nativeDialogs": [],
+  "alerts": [],
+  "domChanged": true,
+  "overlay": true,
+  "errors": [],
+  "status": "ui-only"
+ },
+ {
+  "section": "Товары",
+  "i": 5,
+  "text": "Архивировать › Подтверждение",
+  "level": 2,
+  "invalid": 0,
+  "ipc": [
+   "productSave",
+   "snapshot"
+  ],
+  "nativeDialogs": [],
+  "alerts": [
+   "✓ Операция выполнена"
+  ],
+  "domChanged": true,
+  "overlay": false,
+  "errors": [],
+  "status": "ipc"
+ },
+ {
+  "section": "Товары",
+  "i": 6,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 7,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 8,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 9,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 10,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 11,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 12,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 13,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 14,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 15,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 16,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 17,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 18,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 19,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 20,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 21,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 22,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 23,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 24,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 25,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 26,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 27,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 28,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 29,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 30,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 31,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 32,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 33,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 34,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 35,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 36,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 37,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 38,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 39,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 40,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 41,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 42,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 43,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 44,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 45,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 46,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 47,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 48,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 49,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 50,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 51,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 52,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 53,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 54,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 55,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 56,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 57,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 58,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 59,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 60,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 61,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 62,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 63,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 64,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 65,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 66,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 67,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 68,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 69,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 70,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 71,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 72,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 73,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 74,
+  "text": "Изменить",
+  "level": 1,
+  "status": "drift"
+ },
+ {
+  "section": "Товары",
+  "i": 75,
+  "text": "Архивировать",
+  "level": 1,
+  "status": "drift"
+ }
+]

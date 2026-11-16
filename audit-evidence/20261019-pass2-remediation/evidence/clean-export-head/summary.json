@@ -1,0 +1,49 @@
+﻿{
+    "mode":  "head",
+    "work":  "C:\\Users\\artik\\AppData\\Local/Temp/storeflow-clean-head-full-20261019",
+    "head":  "43c7e91",
+    "export":  {
+                   "exit":  0,
+                   "seconds":  24
+               },
+    "npm-ci":  {
+                   "exit":  0,
+                   "seconds":  26
+               },
+    "typecheck":  {
+                      "exit":  0,
+                      "seconds":  14
+                  },
+    "lint":  {
+                 "exit":  0,
+                 "seconds":  7
+             },
+    "unit":  {
+                 "exit":  0,
+                 "seconds":  35
+             },
+    "ui-dev":  {
+                   "exit":  0,
+                   "seconds":  321
+               },
+    "audit-runtime":  {
+                          "exit":  0,
+                          "seconds":  2
+                      },
+    "build-win":  {
+                      "exit":  0,
+                      "seconds":  181
+                  },
+    "verify-package":  {
+                           "exit":  0,
+                           "seconds":  1
+                       },
+    "ui-packaged":  {
+                        "exit":  0,
+                        "seconds":  251
+                    },
+    "audit-msi":  {
+                      "exit":  0,
+                      "seconds":  190
+                  }
+}

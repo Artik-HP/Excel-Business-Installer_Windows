@@ -1,0 +1,146 @@
+[
+  {
+    "file": "date-xlsx-1900-day.xlsx",
+    "serial": 46312,
+    "date1904": false,
+    "display": "2026-10-17"
+  },
+  {
+    "file": "date-xlsx-1900-day.xlsx-export.xlsx",
+    "serial": 46312,
+    "date1904": false,
+    "display": "2026-10-17"
+  },
+  {
+    "file": "date-xlsx-1900-time.xlsx",
+    "serial": 46312.64635416667,
+    "date1904": false,
+    "display": "2026-10-17 15:30:45"
+  },
+  {
+    "file": "date-xlsx-1900-time.xlsx-export.xlsx",
+    "serial": 46312.64635416667,
+    "date1904": false,
+    "display": "2026-10-17 15:30:45"
+  },
+  {
+    "file": "date-xlsx-1904-day.xlsx",
+    "serial": 44850,
+    "date1904": true,
+    "display": "2026-10-17"
+  },
+  {
+    "file": "date-xlsx-1904-day.xlsx-export.xlsx",
+    "serial": 46312,
+    "date1904": false,
+    "display": "2026-10-17"
+  },
+  {
+    "file": "date-xlsx-1904-time.xlsx",
+    "serial": 44850.64635416667,
+    "date1904": true,
+    "display": "2026-10-17 15:30:45"
+  },
+  {
+    "file": "date-xlsx-1904-time.xlsx-export.xlsx",
+    "serial": 46312.64635416667,
+    "date1904": false,
+    "display": "2026-10-17 15:30:45"
+  },
+  {
+    "file": "date-xls-1900-day.xls",
+    "serial": 46312,
+    "date1904": false,
+    "display": "2026-10-17"
+  },
+  {
+    "file": "date-xls-1900-day.xls-export.xlsx",
+    "serial": 46312,
+    "date1904": false,
+    "display": "2026-10-17"
+  },
+  {
+    "file": "date-xls-1900-time.xls",
+    "serial": 46312.64635416667,
+    "date1904": false,
+    "display": "2026-10-17 15:30:45"
+  },
+  {
+    "file": "date-xls-1900-time.xls-export.xlsx",
+    "serial": 46312.64635416667,
+    "date1904": false,
+    "display": "2026-10-17 15:30:45"
+  },
+  {
+    "file": "date-xls-1904-day.xls",
+    "serial": 44850,
+    "date1904": true,
+    "display": "2026-10-17"
+  },
+  {
+    "file": "date-xls-1904-day.xls-export.xlsx",
+    "serial": 46312,
+    "date1904": false,
+    "display": "2026-10-17"
+  },
+  {
+    "file": "date-xls-1904-time.xls",
+    "serial": 44850.64635416667,
+    "date1904": true,
+    "display": "2026-10-17 15:30:45"
+  },
+  {
+    "file": "date-xls-1904-time.xls-export.xlsx",
+    "serial": 46312.64635416667,
+    "date1904": false,
+    "display": "2026-10-17 15:30:45"
+  },
+  {
+    "file": "date-xlsb-1900-day.xlsb",
+    "serial": 46312,
+    "date1904": false,
+    "display": "2026-10-17"
+  },
+  {
+    "file": "date-xlsb-1900-day.xlsb-export.xlsx",
+    "serial": 46312,
+    "date1904": false,
+    "display": "2026-10-17"
+  },
+  {
+    "file": "date-xlsb-1900-time.xlsb",
+    "serial": 46312.64635416667,
+    "date1904": false,
+    "display": "2026-10-17 15:30:45"
+  },
+  {
+    "file": "date-xlsb-1900-time.xlsb-export.xlsx",
+    "serial": 46312.64635416667,
+    "date1904": false,
+    "display": "2026-10-17 15:30:45"
+  },
+  {
+    "file": "date-xlsb-1904-day.xlsb",
+    "serial": 44850,
+    "date1904": true,
+    "display": "2026-10-17"
+  },
+  {
+    "file": "date-xlsb-1904-day.xlsb-export.xlsx",
+    "serial": 46312,
+    "date1904": false,
+    "display": "2026-10-17"
+  },
+  {
+    "file": "date-xlsb-1904-time.xlsb",
+    "serial": 44850.64635416667,
+    "date1904": true,
+    "display": "2026-10-17 15:30:45"
+  },
+  {
+    "file": "date-xlsb-1904-time.xlsb-export.xlsx",
+    "serial": 46312.64635416667,
+    "date1904": false,
+    "display": "2026-10-17 15:30:45"
+  }
+]

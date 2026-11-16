@@ -1,0 +1,24 @@
+{
+  "scanId": "1b5faee6-9a76-4f39-9948-47574f516ba6",
+  "report": "C:\\Users\\artik\\.codex\\state\\plugins\\codex-security\\scans\\Excel-Business-Installer_Windows\\27fc2d24912951e32cc8638f16603bb5db871715_20261016T010255Z_m5sa9lhu\\report.md",
+  "coverage": "C:\\Users\\artik\\.codex\\state\\plugins\\codex-security\\scans\\Excel-Business-Installer_Windows\\27fc2d24912951e32cc8638f16603bb5db871715_20261016T010255Z_m5sa9lhu\\coverage.json",
+  "manifest": "C:\\Users\\artik\\.codex\\state\\plugins\\codex-security\\scans\\Excel-Business-Installer_Windows\\27fc2d24912951e32cc8638f16603bb5db871715_20261016T010255Z_m5sa9lhu\\scan-manifest.json",
+  "status": "complete",
+  "preFixFindings": 3,
+  "correctedInWorkingTree": 3,
+  "scopeCoverage": "partial",
+  "snapshotNotice": [
+    "Working-tree contents changed while the scan was running; results were saved for the original snapshot."
+  ],
+  "usage": {
+    "cacheWriteInputTokens": 0,
+    "cachedInputTokens": 33306880,
+    "coverage": "complete",
+    "inputTokens": 34084969,
+    "outputTokens": 108188,
+    "reasoningOutputTokens": 25589,
+    "source": "codex_rollout",
+    "threadCount": 3,
+    "totalTokens": 34193157
+  }
+}

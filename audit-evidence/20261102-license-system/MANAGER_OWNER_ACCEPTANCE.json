@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "checkedAt": "2026-11-03T04:10:11.576Z",
+  "normalPortableExitCode": 0,
+  "existingOwnerIssuerOpened": true,
+  "publicKeyMatchesClient": true,
+  "ownerCodeNotPrinted": true,
+  "privateMaterialExported": false
+}

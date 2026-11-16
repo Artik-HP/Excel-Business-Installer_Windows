@@ -1,0 +1,842 @@
+diff --git a/.vscode/extensions.json b/.vscode/extensions.json
+index 036c408..1612a87 100644
+--- a/.vscode/extensions.json
++++ b/.vscode/extensions.json
+@@ -1,5 +1,3 @@
+ {
+-  "recommendations": [
+-    "ms-azuretools.vscode-azurefunctions"
+-  ]
+-}
+\ No newline at end of file
++  "recommendations": []
++}
+diff --git a/.vscode/launch.json b/.vscode/launch.json
+index 4b9b216..cbae2b2 100644
+--- a/.vscode/launch.json
++++ b/.vscode/launch.json
+@@ -1,13 +1,29 @@
+-{
+-    "version": "0.2.0",
+-    "configurations": [
+-        {
+-            "name": "Attach to Node Functions",
+-            "type": "node",
+-            "request": "attach",
+-            "restart": true,
+-            "port": 9229,
+-            "preLaunchTask": "func: host start"
+-        }
+-    ]
+-}
+\ No newline at end of file
++{
++  "version": "0.2.0",
++  "configurations": [
++    {
++      "name": "StoreFlow: Electron dev (separate profile)",
++      "type": "node",
++      "request": "launch",
++      "runtimeExecutable": "${workspaceFolder}/node_modules/electron/dist/electron.exe",
++      "runtimeArgs": [
++        "."
++      ],
++      "args": [
++        "--verify"
++      ],
++      "cwd": "${workspaceFolder}",
++      "preLaunchTask": "StoreFlow: build",
++      "console": "integratedTerminal",
++      "outputCapture": "std",
++      "env": {
++        "STOREFLOW_TEST_DATA": "${workspaceFolder}/local-work/profiles/dev-debug",
++        "ELECTRON_RUN_AS_NODE": null,
++        "NODE_OPTIONS": null
++      },
++      "skipFiles": [
++        "<node_internals>/**"
++      ]
++    }
++  ]
++}
+diff --git a/.vscode/settings.json b/.vscode/settings.json
+index 1892d22..6cd22a4 100644
+--- a/.vscode/settings.json
++++ b/.vscode/settings.json
+@@ -1,6 +1,3 @@
+-{
+-    "azureFunctions.deploySubpath": "audit-evidence\\20261016-session",
+-    "azureFunctions.projectLanguage": "JavaScript",
+-    "azureFunctions.projectRuntime": "~4",
+-    "debug.internalConsoleOptions": "neverOpen"
+-}
+\ No newline at end of file
++{
++  "debug.internalConsoleOptions": "neverOpen"
++}
+diff --git a/.vscode/tasks.json b/.vscode/tasks.json
+index 91bfe02..a1f2519 100644
+--- a/.vscode/tasks.json
++++ b/.vscode/tasks.json
+@@ -1,15 +1,73 @@
+ {
+-	"version": "2.0.0",
+-	"tasks": [
+-		{
+-			"type": "func",
+-			"label": "func: host start",
+-			"command": "host start",
+-			"problemMatcher": "$func-node-watch",
+-			"isBackground": true,
+-			"options": {
+-				"cwd": "${workspaceFolder}/audit-evidence\\20261016-session"
+-			}
+-		}
+-	]
+-}
+\ No newline at end of file
++  "version": "2.0.0",
++  "tasks": [
++    {
++      "label": "StoreFlow: build",
++      "type": "shell",
++      "command": "npm.cmd",
++      "args": [
++        "run",
++        "build"
++      ],
++      "options": {
++        "cwd": "${workspaceFolder}"
++      },
++      "problemMatcher": [
++        "$tsc"
++      ],
++      "group": "build"
++    },
++    {
++      "label": "StoreFlow: typecheck",
++      "type": "shell",
++      "command": "npm.cmd",
++      "args": [
++        "run",
++        "typecheck"
++      ],
++      "options": {
++        "cwd": "${workspaceFolder}"
++      },
++      "problemMatcher": [
++        "$tsc"
++      ]
++    },
++    {
++      "label": "StoreFlow: check main",
++      "type": "process",
++      "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
++      "args": [
++        "-NoProfile",
++        "-NonInteractive",
++        "-ExecutionPolicy",
++        "Bypass",
++        "-File",
++        "${workspaceFolder}/OPEN_STOREFLOW.ps1",
++        "-Check"
++      ],
++      "options": {
++        "cwd": "${workspaceFolder}"
++      },
++      "problemMatcher": []
++    },
++    {
++      "label": "StoreFlow: check example",
++      "type": "process",
++      "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
++      "args": [
++        "-NoProfile",
++        "-NonInteractive",
++        "-ExecutionPolicy",
++        "Bypass",
++        "-File",
++        "${workspaceFolder}/OPEN_STOREFLOW.ps1",
++        "-Example",
++        "-Check"
++      ],
++      "options": {
++        "cwd": "${workspaceFolder}"
++      },
++      "problemMatcher": []
++    }
++  ]
++}
+diff --git a/AGENTS.md b/AGENTS.md
+index 9254cf4..f05f5e7 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -14,3 +14,10 @@ Renderer использует только ограниченный IPC; SQL и
+ Не создавать новые StoreFlow-папки в AI_BOT: там отдельный Telegram-бот.
+ Единый локальный запуск — OPEN_STOREFLOW.ps1, относительные пути выбранной сборки
+ и профилей — local-work/CURRENT.json. При смене сборки сохранять выбранный профиль.
++
++Текущая передача — HANDOFF.md, индекс промптов — prompts/storeflow/README.md,
++единое продолжение — prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md.
++Семь исходных промптов — исторические спецификации выполненных этапов, не очередь задач.
++Новые выходы создавать только в проекте. Сохранённые прежние Temp-материалы и старый
++системный ярлык учитывать по audit-evidence/20261023-prompt-reconciliation/EXTERNAL_RETENTION.md;
++не переносить и не удалять их автоматически. Source snapshot не включает живые профили/БД.
+diff --git a/HANDOFF.md b/HANDOFF.md
+index ce407ad..a5333b6 100644
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@ -1,223 +1,68 @@
+-# Передача работы следующему ИИ-агенту (StoreFlow, состояние на 20.10.2026 22:20)
+-
+-> Этот файл можно целиком вставить в другую модель (Codex, Claude и т. п.) как первое сообщение. В нём всё, что нужно,
+-> чтобы продолжить с того места, где остановилась предыдущая сессия (Claude, аудит «проход 4»). Пиши владельцу **по-русски**.
+-
+-## 0. Кратко
+-
+-* Проект: **StoreFlow Business Manager** — настольная программа учёта для небольшой розницы под Windows (Electron + React +
+-  worker_threads + `node:sqlite`). Версия **0.4.2**.
+-* Репозиторий: `D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows`, ветка **`feature/storeflow-expansion`**,
+-  `HEAD 43c7e91` («patch 0.4.2», закоммитил и отправил владелец). Удалённый репозиторий:
+-  `https://github.com/Artik-HP/Excel-Business-Installer_Windows.git`.
+-* Поверх `HEAD` — **незакоммиченная** работа трёх проходов (2, 3, 4): ~100 изменённых отслеживаемых файлов, 1 удалённый
+-  (файл-мусор), ~40 новых записей (код, тесты, папки доказательств). **Ничего не коммитить без прямого разрешения владельца.**
+-* Последний проход (4) — аудит с исправлениями: найдено и исправлено **9 ошибок** (раздел 3), всё проверено (раздел 4). Оценка
+-  готовности **74,5 / 100** (раздел 6). Итоговый отчёт: `audit-evidence/20261020-pass4-audit/REPORT.md`.
+-* Владелец упоминал ветку **`claude/full-audit-ai-bot`** — её **нет** в репозитории (переключение не произошло). Ветку не
+-  создавали: сначала спросить владельца (раздел 5, п. 1).
+-
+-## 1. Правила безопасности (обязательны, нарушать нельзя)
+-
+-1. **Рабочая база пользователя** `%APPDATA%\storeflow-desktop\storeflow.sqlite` — не открывать ни программой, ни скриптом.
+-   Её SHA-256 должен остаться `561BADF68DBA686D66FE7A0B6DE8DB00065DA177E4E76E05B9EE55EDCB11F519` (изменена 17.10 01:21:13,
+-   файлов `-wal`/`-shm` нет). Проверять до и после своей работы.
+-2. **Git:** без отдельного прямого разрешения владельца — никаких commit, push, merge, создания веток, rebase, публикаций.
+-   Никогда: `git reset`, `git clean`, массовый `git restore`/`checkout --`, `git stash`, `git add -A`. Если владелец разрешит
+-   коммит — добавлять файлы явным списком.
+-3. **Не удалять** старые отчёты, папки `audit-evidence/*`, резервные копии, страховочные копии и незнакомые файлы.
+-4. **В этой папке работают два агента** (Codex и Claude). Перед правкой файла смотреть его время изменения и `git diff`;
+-   чужую работу не откатывать и не переписывать.
+-5. **Упакованную программу** запускать только с `--smoke` (своя временная база) или с `STOREFLOW_TEST_DATA=<временная папка>`
+-   + `--verify`. Обычный запуск откроет рабочую базу — запрещено.
+-6. **Установщики** запускать только на изолированной тестовой идентичности «StoreFlow Remediation Test» (свой appId, папка,
+-   ключ реестра; сценарии в `audit-evidence/20261020-pass3-fixes/evidence/install/`). Ничего не ставить поверх рабочей
+-   установки пользователя. Её папки `D:\Program Files (x86)\StoreFlow Business Manager` сейчас нет: она исчезла не нашими
+-   действиями (замечено в проходе 2, 19.10; родительская папка изменена 17.10 00:56, ключа удаления в реестре нет).
+-   Ярлык «StoreFlow Business Manager.lnk» в меню «Пуск» от 18.10 ведёт на временную сборку — его не трогать.
+-   Не запускать `scripts/verify-release.ps1`: он ставит боевую идентичность.
+-7. **Не менять** Smart App Control, SmartScreen, антивирус, политики Windows (значение
+-   `HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy\VerifiedAndReputablePolicyState` = 0 — не трогать).
+-8. **Никаких** настоящих облачных аккаунтов, токенов, платных API, отправки сообщений. Внешние сервисы проверяются только
+-   локальными подставными серверами (как в существующих тестах). Секреты не печатать.
+-9. **Не завершать процессы по имени** `StoreFlow`/`node`/`electron`: рядом работают процессы Codex и самого владельца.
+-10. Спрашивать владельца только о бизнес-правилах, внешних ресурсах, реальных данных, рабочей установке, коммите и push.
+-    Остальное делать самостоятельно и честно отчитываться.
+-
+-## 2. Как устроен проект (самое нужное)
+-
+-* `AGENTS.md` (корень) — правила проекта: деньги — целые копейки, количества — тысячные; проводки атомарны и идемпотентны;
+-  проведённые документы неизменяемы; миграции — только новым номером. Проверки: `npm run typecheck`, `npm run lint`,
+-  `npm test`, `npm run test:ui`, `npm run build:win`.
+-* `src/main.ts` — основной процесс Electron (IPC, права `authorize()`, вход, интеграции с секретами, печать PDF, бот Telegram).
+-* `src/core/worker.ts` — рабочий поток. Все действия идут **по одному** через очередь `exec`. **Таймер автоматизации
+-  (`workflow.tick`, раз в 15 с) идёт мимо этой очереди** — см. исправление C2.
+-* `src/core/service.ts` — диспетчер действий, резервные копии, восстановление; `src/core/database.ts` — SQLite
+-  (`transaction`, `transactionAsync`, `pending`/`idle()`, `backupTo`, проверка копий).
+-* `src/core/workflow/` — автоматизация (расписание, папки, очередь, подтверждения); `src/core/integrations/` — Telegram,
+-  веб-хук, внешняя модель, бот входящих команд; `src/core/assistant/` — ИИ-помощник (запрос → строгое JSON-намерение → план).
+-* `src/shared/` — схемы zod и общие типы; `src/renderer/` — окно (React).
+-* **Перевод сообщений:** ядро пишет ошибки по-русски, окно переводит их при показе через каталог
+-  `src/shared/error-catalog.ts` (`[ru, uk, en]`). Тест `test/error-i18n.test.ts` красный, если в `new Error("…")`,
+-  в результате `{ ok, message: "…" }`, в `.refine(…, "…")` или в `fail("…")` появился русский текст без строки в каталоге.
+-  Список недостающих печатает `node scripts/error-messages.cjs`.
+-* **Атомарная запись** файлов: `<файл>.<uuid>.tmp` → переименование. Старые следы убирает `src/core/table/stale-temps.ts`.
+-* **Снимки экрана** в `docs/screenshots/` тесты не перезаписывают; обновить их — `STOREFLOW_UPDATE_SCREENSHOTS=1`.
+-* Единственный `TODO(human)` — в `src/core/table/matching.ts`, функция `classifyFuzzy` (пороги 0.93 / 0.78, разрыв 0.06).
+-  **Не менять:** это решение владельца (Q5). Новых `TODO(human)` не добавлять.
+-
+-## 3. Что сделано в проходе 4 (аудит, 20.10.2026) — всё незакоммичено
+-
+-Каждая ошибка сначала воспроизведена красным тестом или пробой, потом исправлена. Исправление проверено мутацией:
+-временная поломка → тест снова красный → файл возвращён со сверкой SHA-256.
+-
+-| № | Файлы | Ошибка → исправление |
+-|---|---|---|
+-| A1 | `src/core/integrations/telegram-commands.ts` | Кнопку нажали, пока программа была закрыта; Telegram отвечает 400 на `answerCallbackQuery`, offset не сохранялся, ответ повторялся каждый опрос → подтверждение кнопки больше не влияет на offset |
+-| A2 | там же | Ответ, отклонённый навсегда (4xx, кроме 409/429), задерживал все следующие команды → такая команда подтверждается и пропускается с записью в журнал; сетевые и 5xx-сбои по-прежнему повторяются (класс `TelegramRefused`) |
+-| A3 | `src/core/modules/system.ts` | `/orders` показывал код статуса (`sent`) → подпись из `documents/strings.ts` |
+-| B1 | `src/core/integrations/store.ts` | Любой отказ чтения `integrations.json` считался «файла нет»; следующее сохранение стирало настройки и токены других сервисов → пустой набор только при ENOENT, иначе понятная ошибка |
+-| B2 | `src/core/integrations/index.ts` | Следствие B1: `mirror()` (вызывается без ожидания) мог отклониться → чтение настроек внутри `try` |
+-| B3 | `src/core/local-registry.ts` | То же, что B1, для доверенных папок и разрешённых переносов |
+-| C1 | `src/core/workflow/engine.ts` (`pollFolders`) | Файл из папки отмечался обработанным до постановки в очередь и терялся при полной очереди → обе операции в одной транзакции, при полной очереди файл ждёт |
+-| C2 | `engine.ts` (`tick`, `pump`, `execute`), `src/core/database.ts` | Такт и журнал запуска писали в открытую транзакцию `excel.commitAsync`; при отмене импорта записи откатывались, копия уведомления в Telegram уходила повторно → `Database.pending`/`idle()`; такт и запуск очереди пропускаются, журнал шага пишется после транзакции (проверка прямо перед записью, без промежуточного `await`) |
+-| D1 | `src/core/database.ts` (`backupTo`) | Копия писалась прямо в выбранный файл; сорванная запись поверх прежней копии уничтожала её → временный файл, проверка, затем переименование |
+-| E1 | `scripts/error-messages.cjs`, `src/shared/error-catalog.ts` (+38 строк), `src/renderer/Integrations.tsx`, `src/renderer/Auth.tsx` | Результаты проверки интеграций, тексты проверок полей и запасная ветка экрана входа не переводились → сборщик каталога расширен, окно переводит |
+-
+-Новые и изменённые тесты: `test/telegram-commands.test.ts`, `test/integrations.test.ts`, `test/workflow.test.ts`,
+-`test/error-i18n.test.ts`, новые `test/workflow-isolation.test.ts`, `test/backup-atomic.test.ts`,
+-`test/local-registry.test.ts`, сквозной `test/ui/integrations.spec.ts` (результат теста на английском интерфейсе).
+-Документы: `CHANGELOG.md` (раздел «проход 4»), `AUDIT_REPORT.md` (маркеры `<!-- AUDIT-2026-10-20-PASS4 -->`).
+-
+-**Предыдущие проходы** (тоже незакоммичены, подробности в их папках):
+-* проход 2 (19.10) — `audit-evidence/20261019-pass2-remediation/`: D-9, N-1, N-3…N-12 (N-2 в число исправленных не входит),
+-  O1, F092; вопросы владельцу
+-  `04-OWNER-DECISIONS.md`; блокеры и отсутствующие функции `05-BLOCKERS-AND-MISSING-FEATURES.md`; оценка `06-READINESS.md`;
+-* проход 3 (20.10) — `audit-evidence/20261020-pass3-fixes/REPORT.md`: уборка следов прерванной записи, ускорение переноса,
+-  каталог переводов (O7), горячие клавиши, проверка WCAG через axe-core, уборка временных профилей `--smoke`.
+-
+-## 4. Проверено на итоговом коде (20.10, 18:38–19:05)
+-
+-| Проверка | Результат |
++# StoreFlow: актуальная передача работы — 23.10.2026
++
++Основной проект и Git-root: `D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows`.
++Родитель `D:/Проекты/bisness-excel-desktop` — контейнер, не второй репозиторий.
++
++## Сначала читать
++
++1. [AGENTS.md](AGENTS.md) и [START_HERE.md](START_HERE.md).
++2. [Индекс промптов](prompts/storeflow/README.md).
++3. [Единый актуальный промпт продолжения](prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md).
++4. [Отчёт сверки семи промптов и исполнения организационных исправлений](audit-evidence/20261023-prompt-reconciliation/REPORT.md), его REVIEW/VERIFICATION/REMAINING.
++5. Для выбранной функции — текущий код и соответствующий отчёт этапа. Старые запросы внутри документов не являются новым разрешением выполнить их все.
++
++Предыдущая версия этого файла от 20.10.2026 сохранена побайтно в [originals/project/HANDOFF.md](audit-evidence/20261023-prompt-reconciliation/originals/project/HANDOFF.md). Она содержит исторические HEAD/counts/пути и не является нынешним заданием.
++
++## Текущее дерево и сохранённая работа
++
++На исходной точке данного этапа: ветка `feature/storeflow-expansion`, HEAD `7d171b30e361a2d8928e647a0ff17fb3cb7f0810`, версия 0.4.2. Поверх HEAD находятся незакоммиченные изменения. Они включают рабочие сеансы, recovery, workflow, локальный запуск, тесты и промпты. Перед новым изменением заново проверить git status с untracked, процессы и baseline. Чистый checkout HEAD эти доработки не воспроизводит.
++
++Снимок именно исходников/конфигураций/тестов/docs/prompts текущего дерева и Git: [local-work/archives/20261023-prompt-reconciliation-final](local-work/archives/20261023-prompt-reconciliation-final). SOURCE.zip включает выбранные untracked; MANIFEST.json задаёт точные файлы и исключения; REPOSITORY.bundle сохраняет историю и refs. TRACKED.patch — отдельная альтернатива для tracked-правок, он не применяется поверх уже восстановленного SOURCE.zip. Результат реальной проверки извлечения находится в VERIFIED.json внутри снимка. Не считать архив проверенным до наличия успешного VERIFIED.json.
++
++Это локальный снимок исходников, не независимая внешняя копия и не backup живой пользовательской БД/профилей. Восстанавливать только в новый каталог. Повторная проверка:
++
++```powershell
++node scripts/storeflow-source-snapshot.cjs --check local-work/archives/20261023-prompt-reconciliation-final
++```
++
++## Запуск и данные
++
++- [local-work/CURRENT.json](local-work/CURRENT.json) выбирает bundle и профили относительными путями.
++- Выбранный на этом checkpoint комплект: `local-work/stages/storeflow-trade-workflow-20261023/artifacts-final`, manifest рядом — `artifacts.json`. Версия 0.4.2. Перед запуском сверять manifest и EXE/ASAR; одинаковая версия у старых комплектов не означает одинаковое содержимое.
++- Корневой «Запустить StoreFlow.lnk» / [OPEN_STOREFLOW.ps1](OPEN_STOREFLOW.ps1) используют `local-work/profiles/main`. Отдельный ярлык примера — `local-work/profiles/example`.
++- В меню Пуск добавлен отдельный вход **StoreFlow — локальная версия** к тому же launcher. Старый **StoreFlow Business Manager** сохранён и относится к прежнему комплекту в `Temp/storeflow-claude-verify-20261018`; это другой запуск, без локального профиля main.
++- XLSX примера и результат — `local-work/example/in` и `local-work/example/out`. Путь не удлинять: установленный Excel 12.0 ранее отказал на 235 символах.
++- `%APPDATA%/storeflow-desktop/storeflow.sqlite` — отдельная рабочая база. Её не открывать приложением/SQLite/тестами, не копировать в стенд; допустимы metadata/hash до и после. Старый контрольный SHA-256 `561badf68dba686d66fe7a0b6de8db00065da177e4e76e05b9ee55edcb11f519` — ориентир, не основание автоматически восстанавливать иной пользовательский файл.
++
++Для проверки собственного EXE использовать отдельный STOREFLOW_TEST_DATA вместе с --verify либо поддерживаемый --smoke. Пользовательские процессы по имени не завершать. Для main/example проверки без запуска: OPEN_STOREFLOW.ps1 -Check / -Example -Check.
++
++## Что уже реализовано
++
++| Функция | Исторический результат и действующая спецификация |
+ |---|---|
+-| `npm run typecheck`, `npm run lint` | PASS |
+-| `npx vitest run` | PASS: 102 файла, 1 547 тестов |
+-| `npm run test:ui` (обычная сборка, настоящий Electron) | PASS: 126 из 126 (до правок окна E1); набор интеграций после E1 — 10 из 10 |
+-| Упаковка NSIS + portable + MSI, `verify-package`, `--smoke` | PASS |
+-| Весь сквозной набор на упакованном EXE | PASS: 125 пройдено, 2 пропущено (подмена окон ОС на упакованном EXE невозможна — так и задумано) |
+-| Мутации | 15 из 15 пойманы (`audit-evidence/20261020-pass4-audit/logs/mutations.log`) |
+-| Граница с данными | хеш рабочей базы прежний, процессов и следов тестовой идентичности нет |
+-
+-Отпечаток исходников (392 файла `src`, `test`, `scripts`, `docs`, манифесты) во время упаковки:
+-`C45EB8F9F5EF6EA39B283DD2C1BC107C41B379457165A893EFA200E9B8C1D5AF`; после этого исходники не менялись.
+-Артефакты с исправлениями прохода 4: `%LOCALAPPDATA%\Temp\storeflow-pass4-final-20261020` (Setup F9A2DC22…5514,
+-Portable 0CD0657B…2AFB, MSI CC8B8118…A6AB; без подписи). Артефакты прохода 3 этих исправлений **не** содержат.
+-Страховочная копия всей незакоммиченной работы (вне репозитория):
+-`D:\Проекты\bisness-excel-desktop\storeflow-safety-snapshots\20261020-190509-pass4-final-*` (патч к `HEAD`, архивы, SHA-256;
+-`git apply -R --check` — успешно).
+-
+-**В проходе 4 НЕ повторялось** (код этих частей не менялся): механика установщиков на тестовой идентичности (в проходе 3 —
+-NSIS 49/49, MSI 25/25), чистый экспорт вместо удалённого CI, стенд на 1 млн строк, пробы проходов 1–3.
+-
+-## 5. Что осталось — по порядку
+-
+-1. **Спросить владельца про ветку:** создать `claude/full-audit-ai-bot` от текущего состояния или работать дальше в
+-   `feature/storeflow-expansion`. Без ответа ветки не трогать.
+-2. **Коммит (вопрос Q7)** — только после разрешения владельца, файлы явным списком, без `git add -A`. Push — отдельным
+-   разрешением. После push — посмотреть результат удалённого CI (`.github/workflows/build-windows.yml`). Настоящий удалённый
+-   запуск этого кода не проверялся. Его локальная копия (чистый экспорт) была только в проходе 3 и на коде прохода 3;
+-   на коде прохода 4 её не было (п. 4).
+-3. **Решения владельца Q1–Q10** (`audit-evidence/20261019-pass2-remediation/04-OWNER-DECISIONS.md`) — без них поведение учёта
+-   не менять:
+-   * Q1 — приёмка перемещения с расхождением;
+-   * Q2 — отмена перемещения «в пути»;
+-   * Q3 — «Мало товара»;
+-   * Q4 — оборачиваемость и товар «в пути»;
+-   * Q5 — пороги `classifyFuzzy` (это и есть `TODO(human)`);
+-   * Q6 — шифрование базы;
+-   * Q7 — коммит;
+-   * Q8 — ведущие нули в артикулах;
+-   * Q9 — «исполнение» резерва продажей;
+-   * Q10 — внешние ресурсы.
+-4. **Перепроверки, которых не было в проходе 4** (запускать по одной, UI-наборы — не вместе с другими тестами и сборками).
+-   **Не запускать сценарии прохода 3 как есть:** они пишут журналы в папку прохода 3 и перезапишут её доказательства, а
+-   `post-run.ps1` по умолчанию (`-Final`) проверяет артефакты прохода 3, в которых нет исправлений прохода 4. Сначала
+-   скопировать сценарии в папку нового прохода и поменять в копиях пути журналов (`$ev`) и временных папок; артефакты
+-   прохода 4 — `%LOCALAPPDATA%\Temp\storeflow-pass4-final-20261020`.
+-   * чистый экспорт вместо CI: `audit-evidence/20261020-pass3-fixes/evidence/clean-export-ci.ps1 -Mode worktree -Full`
+-     (~22 мин; журналы — рядом со сценарием, в `clean-export-<режим>/`);
+-   * механика установщиков на тестовой идентичности: `audit-evidence/20261020-pass3-fixes/evidence/install/post-run.ps1`
+-     (NSIS: сборка тестовых установщиков 0.4.2 и 0.4.3, установка, обновление, удаление) и `msi-test-run.ps1` (MSI).
+-     Шаг `portable-smoke` в `post-run.ps1` **всегда красный** — это ложный сбой обвязки: portable-обёртка не передаёт
+-     вывод. Настоящая проверка portable — `node scripts/smoke.mjs <путь к Portable.exe>` (ищет результат по `runId`).
+-5. **Наблюдения без исправления (низкий риск)**, при желании можно доделать с тестами:
+-   * `getUpdates` разбирается одной схемой на всю пачку из 10 обновлений; обновление неожиданного вида задержало бы пачку
+-     (с настоящими данными не воспроизведено);
+-   * ответ Telegram больше 256 КБ обрезается и не разбирается;
+-   * в `src/core/connections/sync.ts` ошибка записи «последнего запуска» в `finally` может перекрыть успешный результат;
+-   * ввод «,5» отклоняется понятным текстом — принимать ли такую запись, решает владелец.
+-6. **Зависимости** не обновлялись сознательно (все новые выпуски были моложе двух недель). Обновлять **после 31.10.2026**
+-   только выпуски старше двух недель, после — полный прогон.
+-7. **Внешние блокеры** (сделать нельзя, только перечислить): подпись кода, приёмка на чистых Windows 10/11 (мастер,
+-   три языка, «для всех пользователей», обновление со старых версий), живые Google/OneDrive/Telegram/модель, потеря питания,
+-   экранный диктор.
+-8. **Если продолжать аудит**, в проходе 4 меньше всего смотрели: окно (гонки состояния при быстром переключении фильтров и
+-   разделов), «Торговые таблицы» и формулы, печатные документы, OneDrive/Google на подставных серверах.
+-
+-## 6. Оценка готовности (как считать дальше)
+-
+-Шкала одна и та же во всех аудитах: 5 критериев с весами **25 / 25 / 20 / 15 / 15**. Баллы — только за проверенное;
+-непроверенное — 0, но не «поломка». **Никогда не ставить 100 «для красоты»** — владелец просил честную оценку с реальными
+-недостатками. Статусы проверок: PASS / FAIL / BLOCKED / NOT TESTED; у каждого сбоя — причина (продукт, тест или среда).
+-
+-| Критерий | Вес | Сейчас |
+-|---|---:|---:|
+-| Основные пользовательские операции | 25 | 24,5 |
+-| Сохранность, безопасность и восстановление | 25 | 21,5 |
+-| Доставка и совместимость | 20 | 10,5 |
+-| Интеграции и фон | 15 | 10 |
+-| Воспроизводимость и release CI | 15 | 8 |
+-| **Итого** | 100 | **74,5** (история: 69 → 72 → 73,5 → 74,5) |
+-
+-## 7. Как работать (привычки, которые ждёт владелец)
+-
+-* Сначала **воспроизвести** ошибку тестом или пробой (красный), потом исправлять. После исправления — мутационная проверка.
+-  Многоразовые сценарии: `audit-evidence/20261020-pass4-audit/probes/mutate.cjs` (+ `mutations.json`) и `mutate-ui.cjs`.
+-* Каждому проходу — своя папка `audit-evidence/<дата>-<название>/` (`REPORT.md`, `logs/`, `probes/`). Старые папки не трогать.
+-  `*.log` игнорируются `.gitignore`: доказательства в журналах хранятся только на диске и в страховочной копии.
+-* Перед итогом: полный прогон (typecheck, lint, unit, UI, упаковка, упакованный UI), проверка границы
+-  (`audit-evidence/20261020-pass4-audit/probes/final-boundary-check.ps1`), уборка **только своих** временных папок,
+-  страховочная копия в `D:\Проекты\bisness-excel-desktop\storeflow-safety-snapshots\` (патч к `HEAD` + архив + SHA-256 +
+-  `git apply -R --check`): `bash audit-evidence/20261020-pass4-audit/probes/final-snapshot.sh <ГГГГММДД-ЧЧММСС>`. В копии
+-  сценария для нового прохода поменять метку `pass4-final` и папку журналов.
+-* Упаковка с упакованным UI-набором: `powershell -File audit-evidence/20261020-pass4-audit/probes/package-run.ps1` (~13 мин;
+-  для нового прохода — копия с новым именем папки артефактов).
+-* Ответ владельцу — по-русски: что исправлено, проверки, что осталось, граница с данными, файлы, оценка с обоснованием,
+-  что нужно от владельца. На долгих ожиданиях — короткая строка о том, что сейчас происходит.
+-
+-## 8. Ловушки окружения (Windows, уже наступали)
+-
+-* Windows PowerShell 5.1 читает сценарии без BOM в кодировке ANSI: в `.ps1` писать **только ASCII** (кириллицу в путях
+-  передавать параметром). Переменные PowerShell не различают регистр (`$Names` = `$names`).
+-* `sed`, heredoc и `node -e` в Git Bash съедают обратные косые черты (`\l`, `\f` превращаются в управляющие символы): код с
+-  путями и регулярными выражениями писать файлом.
+-* `/tmp` в Git Bash и в Node — разные папки: для файлов, которые читает Node, использовать полные пути Windows.
+-* Инструмент правки иногда теряет пробел в конце заменяемой строки — после правки каталога запускать
+-  `node scripts/error-messages.cjs` (должен вывести `[]`).
+-* UI-наборы Playwright не запускать одновременно со сборкой или другими тестами; полный набор ~7 мин.
+-* `@axe-core/playwright` в Electron не работает; axe внедряется через `page.evaluate(axe.source)` (`test/ui/a11y-axe.spec.ts`).
+-* В чистом экспорте electron-builder пишет `latest.yml` только при наличии git с `origin`.
+-* Сборка воспроизводима побайтно: `app.asar` и EXE из чистого экспорта совпадали со сборкой в рабочей папке (проверено в
+-  проходах 2 и 3).
+-
+-## 9. Первое, что сделать новой сессии
+-
+-1. Прочитать `AGENTS.md`, `audit-evidence/20261020-pass4-audit/REPORT.md`, раздел 1 этого файла.
+-2. Убедиться, что состояние то же (только чтение):
+-   * `git branch --show-current` → `feature/storeflow-expansion`;
+-   * `git log --oneline -1` → `43c7e91`;
+-   * `git status --porcelain` → 144 строки (вместе с этим файлом `HANDOFF.md`);
+-   * хеш рабочей базы — как в разделе 1, п. 1 (только `Get-FileHash`, не открывать);
+-   * файлы `src/` не новее 19:05 20.10, иначе это изменения другого агента — разобраться, прежде чем трогать.
+-3. Быстрая проверка, что всё зелёное: `npm run typecheck`, `npm run lint`, `npx vitest run` (1 547 тестов).
+-4. Спросить владельца о ветке и коммите (раздел 5, пп. 1–2); дальше — по разделу 5.
++| incoming, закупка по магазину, непокрытый дефицит | [procurement handoff](audit-evidence/20261022-storeflow-procurement/HANDOFF.md) |
++| Самодостаточный .sftsession, Save/Save As/Open | [sessions handoff](audit-evidence/20261022-storeflow-sessions/HANDOFF.md), S01–S16 |
++| Автосохранение, поколения, recovery, сохранение draft и lifecycle | [autosave handoff](audit-evidence/20261022-storeflow-autosave-recovery/HANDOFF.md), A1–A24; [контрольный ремонт A→B→A](audit-evidence/20261022-storeflow-recheck/HANDOFF.md) |
++| Recipe → стабильный XLSX → предложение → отдельный XLSX → история/retry | [trade workflow handoff](audit-evidence/20261023-storeflow-trade-workflow/HANDOFF.md), W1–W14 |
++| Проверка launcher только чтением, атомарный выбор/возврат сборки, сохранение профилей | [launcher handoff](audit-evidence/20261023-storeflow-launcher/HANDOFF.md), test/local-launcher.test.ts |
++| Перенос материалов из AI_BOT и сокращение путей | [карта расположений](audit-evidence/20261023-paths-changes-audit/PATH_MAP.md) |
++
++Эти строки не являются свежей повторной приёмкой каждой функции. Прежние полные unit/UI/Office проверки имеют свои журналы и границы. Новые результаты организационного ремонта записываются отдельно в VERIFICATION текущего этапа.
++
++## Пути, архивы, старые материалы
++
++Все новые материалы StoreFlow — внутри проекта: промпты `prompts/storeflow`, этапы `local-work/stages`, архивы `local-work/archives`, компактные доказательства `audit-evidence`. Прежний внешний каталог `storeflow-safety-snapshots` теперь расположен в [local-work/archives/storeflow-safety-snapshots](local-work/archives/storeflow-safety-snapshots).
++
++Исторические резервные ZIP также сохранены в папках этапов и audit-evidence; утверждение «все архивы только в archives» неверно. [Полный каталог](audit-evidence/20261023-paths-changes-audit/all-archives-and-patches.csv) и [последующая политика сохранения внешних материалов](audit-evidence/20261023-prompt-reconciliation/EXTERNAL_RETENTION.md) отделяют их от новых выходных путей.
++
++Ранее выявленные 75 каталогов StoreFlow в Temp оставлены. Реестр перепроверяется в текущем этапе; ничего оттуда не удаляется автоматически. Telegram-бот и общие исторические журналы в AI_BOT — отдельный продукт/контекст. Его runtime и зависимости не менять.
++
++## Ближайшие задачи и ограничения
++
++Организационный этап исполняется по [STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md](prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md). Актуальный статус R1–R12 и границы — в его REPORT/REMAINING, не в старых семи промптах.
++
++Открытая функциональная проблема: [раннее закрытие окна до готовности renderer](audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md). В организационном ремонте runtime не меняется. Для исправления сначала отдельное воспроизведение на копии профиля, затем минимальная правка, новая соответствующая сборка и регрессия сохранения/quit.
++
++Ledger из proposal, даты/частичная приёмка, деньги/XYZ/сезонность, совместный план, полный Excel calculator/macros, SCM, signed clean Windows и реальные внешние интеграции остаются отдельными направлениями. Q1–Q10/fuzzy и бизнес-правила без решения владельца не изменять.
++
++Commit/push, reset/clean/stash/смена ветки, установка/обновление/публикация, изменение старого системного ярлыка и реальные внешние/платные действия в текущий этап не входят. Исторические patch уже применены. Продолжать от фактического dirty-дерева, нового baseline и последнего доказанного checkpoint.
+diff --git a/START_HERE.md b/START_HERE.md
+index 47d0e51..6cb6858 100644
+--- a/START_HERE.md
++++ b/START_HERE.md
+@@ -2,10 +2,18 @@
+ 
+ Эта папка — основной проект StoreFlow. Здесь находятся актуальные исходники, документация, результаты сборок и локальные тестовые профили. Отдельный Telegram-бот остаётся в D:/Проекты/AI_BOT.
+ 
++## Продолжить разработку или выбрать промпт
++
++Начните с [актуальной передачи работы](HANDOFF.md) и [индекса промптов](prompts/storeflow/README.md). Единый документ продолжения — [STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md](prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md). Семь прежних промптов сохранены как спецификации уже выполненных этапов; последовательно запускать их заново не нужно.
++
++Организационные несогласованности исправляются по [STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md](prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md); фактический результат — [отчёт исполнения](audit-evidence/20261023-prompt-reconciliation/REPORT.md). Проверяемый снимок нынешних исходников и Git хранится в `local-work/archives/20261023-prompt-reconciliation-final`; это отдельный от пользовательских профилей source backup, не внешняя копия данных.
++
+ ## Открыть последнюю проверенную программу
+ 
+ Дважды нажмите **«Запустить StoreFlow.lnk»** в этой папке. Ярлык использует OPEN_STOREFLOW.ps1: он проверяет SHA-256 EXE/ASAR, наличие компонентов Electron и открывает последнюю выбранную сборку с прежним локальным профилем. Торговая работа, сохранённая в старом профиле, сохранена.
+ 
++Тот же локальный запуск доступен в меню Пуск как **«StoreFlow — локальная версия»**. Прежний системный **«StoreFlow Business Manager»** сохранён: он открывает старый отдельный комплект в Temp и другой профиль. Для выбранной локальной версии используйте новый явно названный вход или корневой ярлык.
++
+ Для отдельного примера новой торговой автоматизации есть **«StoreFlow — пример.lnk»**. В нём подготовлены сценарий «Пример: переместить 5» и тестовая книга. Профиль примера не смешивается с предыдущей работой. Порядок — local-work/stages/storeflow-trade-workflow-20261023/PREVIEW_QUICKSTART.md.
+ 
+ После появления окна дождитесь загрузки интерфейса. Мгновенное закрытие во время запуска может вызвать 20-секундное ожидание и предупреждение о завершении. Этот отдельный случай зафиксирован в audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md; обычное закрытие после загрузки проверено.
+@@ -32,6 +40,26 @@
+ 
+ local-work исключён из Git, чтобы EXE, кеши, профили и временные проверки не попадали в исходники. Прежние архивы сохранены целиком. Исторические отчёты могут содержать прежние абсолютные пути: это запись места исходной проверки. Актуальную карту смотрите в audit-evidence/20261023-storeflow-layout.
+ 
++Это правило относится к новым выходным файлам. Исторические Temp-каталоги, связанные со старым системным ярлыком и прежними проверками, сохранены по [реестру](audit-evidence/20261023-prompt-reconciliation/EXTERNAL_RETENTION.md). Они не являются рабочими каталогами новых этапов и не удаляются автоматически.
++
++## Сохранить или проверить снимок исходников
++
++Для нового снимка укажите новое имя, которого ещё нет:
++
++```powershell
++node scripts/storeflow-source-snapshot.cjs --out local-work/archives/source-NEW-NAME
++```
++
++Проверить уже созданный снимок без изменения проекта:
++
++```powershell
++node scripts/storeflow-source-snapshot.cjs --check local-work/archives/20261023-prompt-reconciliation-final
++```
++
++Инструмент сохраняет текущие исходники, тесты, документацию, промпты и конфигурации с необходимыми untracked, SHA-256, tracked patch и Git bundle; при создании реально извлекает их в свою restore-check папку и сравнивает файлы. Профили, рабочие БД/книги, зависимости, dist/release и исторические evidence в SOURCE.zip не входят. Восстановление — только в новый каталог по RESTORE.md. Наличие Git bundle сохраняет историю, но не делает локальный снимок независимой off-device-копией.
++
++Для VS Code обе папки открытия — родитель и Git-root — получили команды build/typecheck/проверки локального запуска и отдельный Electron dev-debug профиль в `local-work/profiles/dev-debug`. Интерактивный F5 не равен проверке текущего packaged EXE; он использует исходники и предварительную сборку dist.
++
+ ## Следующие доработки
+ 
+ Менять код StoreFlow следует в этом проекте. Сборку выполнять из его корня. Обычный npm run build:win выводит результат в release; отдельный этап можно складывать в local-work/stages/<имя-этапа>/artifacts-final через STOREFLOW_BUILD_OUT.
+diff --git a/prompts/storeflow/README.md b/prompts/storeflow/README.md
+new file mode 100644
+index 0000000..456801e
+--- /dev/null
++++ b/prompts/storeflow/README.md
+@@ -0,0 +1,25 @@
++# Промпты StoreFlow: какой документ использовать
++
++Обновлено 23.10.2026. Основной проект — `D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows`.
++
++**Единая точка продолжения:** [STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md](STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md).
++
++**Конкретное задание исправления несогласованностей аудита:** [STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md](STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md). Оно выбрано для выполнения в текущей сессии. Фактический итог смотреть в [отчёте исполнения](../../audit-evidence/20261023-prompt-reconciliation/REPORT.md), а не выводить из наличия промпта.
++
++Прежние семь файлов сохранены побайтно. Они описывают последовательные завершённые этапы; их заголовки «следующий этап» и старые числа тестов не делают их новым поручением. Не запускайте семь документов подряд и не применяйте уже применённые патчи.
++
++| Исходный промпт | Роль сейчас | Подтверждение прежнего этапа |
++|---|---|---|
++| [StoreFlow_PASS5_PROMPT.md](StoreFlow_PASS5_PROMPT.md) | История прохода 5, проверок сохранности и установочной изоляции | [pass5](../../audit-evidence/20261021-pass5-audit/) |
++| [STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md](STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md) | Спецификация incoming и закупки по магазинам; функции уже в проекте | [procurement](../../audit-evidence/20261022-storeflow-procurement/HANDOFF.md) |
++| [STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md](STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md) | Спецификация ручного .sftsession; это уже реализованный этап | [sessions](../../audit-evidence/20261022-storeflow-sessions/HANDOFF.md) |
++| [STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md](STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md) | Спецификация autosave/recovery и A1–A24; уже реализовано, ограничения сохраняются | [autosave](../../audit-evidence/20261022-storeflow-autosave-recovery/HANDOFF.md) и [контрольный ремонт](../../audit-evidence/20261022-storeflow-recheck/HANDOFF.md) |
++| [STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md](STOREFLOW_TRADE_WORKFLOW_PROMPT_2026-10-22.md) | Исходная спецификация W1–W14; целиком включена в следующий документ | [trade workflow](../../audit-evidence/20261023-storeflow-trade-workflow/HANDOFF.md) |
++| [STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md](STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md) | Применённая расширенная постановка того же workflow | [матрица W1–W14](../../audit-evidence/20261023-storeflow-trade-workflow/FUNCTION_MATRIX.md) |
++| [STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md](STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md) | Уже реализованные проверки launcher и выбор сборок | [launcher](../../audit-evidence/20261023-storeflow-launcher/HANDOFF.md) |
++
++Упоминание в старом промпте AI_BOT как места новых артефактов больше не действует. Новые материалы StoreFlow создаются в этом проекте. Прежние Temp-каталоги и общий handoff у бота — только исторические источники по реестру, их не нужно переносить или запускать повторно для продолжения.
++
++Подробный разбор каждого документа, спорных формулировок, ссылок и дублей: [REVIEW.md](../../audit-evidence/20261023-prompt-reconciliation/REVIEW.md). Старые acceptance-матрицы остаются справочными контрактами, их результаты не считаются свежими тестами.
++
++Следующая открытая функциональная задача после организационного ремонта — раннее закрытие окна до готовности renderer. Она описана в [OPEN_ISSUES.md](../../audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md); её выполнение требует отдельного связного этапа с тестовым профилем и новой сборкой при изменении runtime.
+diff --git a/prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md b/prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md
+new file mode 100644
+index 0000000..277a5ee
+--- /dev/null
++++ b/prompts/storeflow/STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md
+@@ -0,0 +1,43 @@
++# StoreFlow: исправление несогласованностей промптов и организации проекта
++
++Дата: 23.10.2026. Конкретный исполняемый промпт текущего этапа. Основа — запрос владельца: проверить семь промптов, объединить актуальные требования, подготовить промпт по аудиту и выполнить выбранное задание. Не запускать исторические семь реализаций заново.
++
++## Цель и завершение
++
++Выполни ограниченный организационный ремонт: единая точка продолжения, честный статус старых заданий, актуальный handoff/пути, исправленные настройки IDE, понятный выбор локальной программы и проверяемый снимок нынешних незакоммиченных исходников. Продуктовые функции, данные и существующий выбранный пакет сохраняются. Критерии R1–R12 ниже определяют результат; подготовка текста промпта сама по себе не завершает исполнение.
++
++Проект: `D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows`. Прочитай AGENTS.md, START_HERE.md, HANDOFF.md и `audit-evidence/20261023-paths-changes-audit/REPORT.md`, затем все семь файлов, перечисленных в BASELINE нового этапа. Используй общий метод из STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md, но scope определяется этим документом.
++
++Если REPORT текущего этапа уже подтверждает завершение R1–R12, не повторяй side effects: прочитай результаты, перепроверь только изменившееся и выбери новое имя этапа для нового запроса. Пути ниже назначены текущему запуску, не любому будущему повтору.
++
++## R0. Baseline и границы
++
++Сохрани HEAD/status, SHA-256 всех прежних файлов с untracked, оригиналы семи промптов, HANDOFF/START_HERE/AGENTS, обеих .vscode-конфигураций, старого системного ярлыка и CURRENT. Проверка рабочей БД — только metadata/hash без копирования. Не закрывай пользовательский StoreFlow; не меняй его main/example, EXE/ASAR, выбранную сборку, бота, runtime, package/lock и поставляемые docs. Свои новые файлы и исходные отказы записывай отдельно.
++
++Материалы исполнения — `audit-evidence/20261023-prompt-reconciliation`; новый source-snapshot — `local-work/archives/20261023-prompt-reconciliation-final`. Старые evidence/архивы не переписываются. При конфликте с чужой правкой останови зависимую запись и продолжай независимые проверки.
++
++## R1–R4. Проверить и консолидировать
++
++1. Прочитай все семь исходных файлов целиком; зарегистрируй их точные hash, строки и назначение. Проверь абсолютные/относительные пути, контекстные ссылки, команды, HEAD/count assumptions и пути вывода. Отсутствующий необязательный CLAUDE.md, пример пути и имя будущего отчёта не считать автоматически дефектом.
++2. Сопоставь требования с нынешним кодом и handoff/матрицами соответствующих этапов. Отличай реальное противоречие от исторической последовательности «ручной save → autosave → workflow». Зафиксируй статусы прошлых требований без превращения старых тестов в свежие.
++3. Проверь точные текстовые включения/дубли. Старые файлы не редактируй и не удаляй. Создай README-индекс и один актуальный master-prompt с общими инвариантами, картой детальных acceptance и одним новым scope за запуск.
++4. Укажи этот файл как конкретный выбранный/исполненный промпт. Протокол REVIEW должен содержать обнаруженные формулировки, исходные строки, решение и доказательство.
++
++## R5–R8. Исправить входы и локальную обвязку
++
++5. Замени корневой HANDOFF актуальной компактной передачей; точную старую версию сохрани в originals нового evidence. Обнови START_HERE и указатель в AGENTS. Опиши действующие source/bundle/profile paths, статус незакоммиченных файлов, прошлые проверки с датой, открытый ранний quit и новый способ продолжения. Не переписывай поставляемые docs ради этого этапа.
++6. Исправь обе .vscode-папки, открываемые из Git-root и родителя: убери ложные Azure Functions launch/task/deploySubpath и добавь рабочие команды Electron-проекта с верным cwd. F5 должен использовать отдельный dev-debug профиль, не AppData/main/example. Проверить JSON, пути executable/program/cwd, команду build и изоляцию; сам интерактивный F5 честно оставить NOT TESTED, если он не запускался.
++7. Сохрани существующий системный StoreFlow Business Manager.lnk байт-в-байт. Для понятного доступа можно добавить отдельный ярлык меню Пуск «StoreFlow — локальная версия.lnk», ведущий к корневому launcher с явной рабочей папкой. Корневые ярлыки не менять. Проверить target/arguments/cwd и зависимости без открытия второго пользовательского окна; не выдавать чтение .lnk за live UI.
++8. Создай честный реестр сохранённых внешних Temp-материалов и текущую политику новых путей. Не удаляй и не переноси 75 исторических папок автоматически. Связанный с прежним ярлыком каталог явно защищён. Независимый off-device-backup требует назначения владельца и не считается созданным локальным snapshot.
++
++## R9–R10. Сохранить исходники без commit
++
++9. Добавь воспроизводимый локальный source-snapshot инструмент на существующем стеке. Он сохраняет фактические исходники/конфигурации/тесты/docs/prompts с нужными untracked, manifest SHA-256, patch tracked относительно HEAD и Git bundle. Секреты, рабочие профили/БД/книги, local-work, зависимости, dist/release, старые evidence и .lnk не входят. Штатная test/fixtures/*.sqlite допускается как синтетическая fixture и явно перечисляется.
++10. Создай новый snapshot внутри local-work/archives. Проверь Git bundle, ZIP и извлечение всех включённых файлов в собственную пустую restore-check папку с точным совпадением SHA-256. Не применяй patch или архив на рабочее дерево. Документируй восстановление в новый каталог и границу: это исходники/Git, не внешняя копия и не backup живых пользовательских профилей.
++
++## R11–R12. Проверить результат и передать
++
++11. Проверь все новые Markdown-ссылки, актуальные пути/имена промптов, неизменность семи оригиналов и исходных evidence. Выполни typecheck/lint, существующие 35 тестов local-launcher, OPEN_STOREFLOW -Check для main/example, SELECT -Check по текущему CURRENT и verify-package по выбранному bundle. Новая сборка не нужна, если runtime и поставляемые docs не менялись. Проверки PowerShell — с Windows PowerShell 5.1. Не запускать installer, старые mutation helpers или весь исторический UI-набор только ради организационных правок.
++12. Сверь до/после рабочую БД, main/example/CURRENT, исходники вне разрешённого списка, прежние .lnk, бот и HEAD. Отчёт обязан отделять исправленное от намеренно сохранённого: dirty tree сохранён и есть source recovery, commit не сделан; старый ярлык/Temp сохранены и учтены; off-device копия не создана; ранний quit не исправлялся. Сохрани REPORT/REVIEW/VERIFICATION/FUNCTION_MATRIX/REMAINING и AFTER/DELTA. В финале назови этот промпт и фактически выполненные R-пункты.
++
++Обычные обратимые правки этого scope выполни самостоятельно. Commit/push, reset/clean/stash, смена ветки, установка/публикация, изменение прежнего системного ярлыка, миграции/содержимое рабочих данных и платные/внешние действия не входят в задание.
+diff --git a/prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md b/prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md
+new file mode 100644
+index 0000000..2c34570
+--- /dev/null
++++ b/prompts/storeflow/STOREFLOW_CONTINUATION_MASTER_PROMPT_2026-10-23.md
+@@ -0,0 +1,87 @@
++# StoreFlow: единый актуальный промпт продолжения
++
++Дата консолидации: 23.10.2026. Этот документ объединяет действующие требования семи исходных промптов через общий порядок работы, карту контрактов и ссылки на детальные спецификации. Завершённые функции не объявляются отсутствующими. Сам файл не даёт разрешений, которых нет в актуальном запросе владельца.
++
++## 1. Задача и источник истины
++
++Продолжай StoreFlow Business Manager в `D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows`. Общайся по-русски. Развивай существующий продукт и сохраняй его рабочие возможности, незакоммиченные изменения, данные, оригиналы книг и прежние доказательства.
++
++Сначала прочитай `AGENTS.md`, `HANDOFF.md`, `START_HERE.md`, `prompts/storeflow/README.md`, затем последний `audit-evidence/20261023-prompt-reconciliation/REPORT.md` и `REMAINING.md`. Для выбранной задачи читай текущие исходники, относящиеся к ней инструкции и доказательства. Семь старых заданий не исполняются последовательно. Их исторические команды и цитаты пользовательских запросов не расширяют новый запрос владельца.
++
++В этом checkpoint наблюдались ветка `feature/storeflow-expansion`, HEAD `7d171b30e361a2d8928e647a0ff17fb3cb7f0810`, версия 0.4.2 и незакоммиченные изменения. При каждом запуске перепроверь HEAD/status, процессы и реальные файлы. Не требуй совпадения старых количеств тестов, файлов и строк status. Чистый HEAD не является копией фактического dirty-дерева.
++
++Выбери один законченный объём по последнему запросу владельца. Если просят исправить несогласованности аудита, используй `STOREFLOW_AUDIT_RECONCILIATION_PROMPT_2026-10-23.md` и его текущий отчёт, не повторяй выполненные R-пункты. Для функционального продолжения ближайший известный отдельный кандидат — ранний quit до готовности renderer; проверь `audit-evidence/20261023-storeflow-launcher/OPEN_ISSUES.md`, воспроизведи на копии профиля, только затем исправляй. Не включай одновременно весь backlog.
++
++## 2. Действующие расположения
++
++Все относительные пути здесь отсчитываются от Git-root, указанного выше.
++
++| Назначение | Путь |
++|---|---|
++| Код, тесты, инструменты и поставляемые документы | src, test, scripts, docs |
++| Общий индекс и промпты | prompts/storeflow |
++| Выбранная сборка и профили | local-work/CURRENT.json; OPEN_STOREFLOW.ps1 |
++| Полные комплекты и исторические этапы | local-work/stages |
++| Снимки/архивы исходников и прежние safety snapshots | local-work/archives |
++| Существующая локальная работа и пример | local-work/profiles/main и local-work/profiles/example |
++| XLSX примера, короткий путь | local-work/example/in и local-work/example/out |
++| Новые собственные проверки | новая уникальная папка local-work/stages/<дата-время>-<задача> |
++| Новый отчёт и компактные доказательства | новая уникальная папка audit-evidence/<дата-время>-<задача> |
++
++Новые StoreFlow-артефакты в AI_BOT или системный Temp не создавать. Существующие исторические Temp-папки, старый системный ярлык и общий bot handoff сохранены по реестру; это не места вывода нового запуска. Карта исходного переноса: `audit-evidence/20261023-paths-changes-audit/PATH_MAP.md`. Исторические абсолютные пути переводить через карту, не переписывать старые манифесты.
++
++## 3. Уже выполненные функции и сохраняемые контракты
++
++Это карта для регрессии, не список новых реализаций. Историческая приёмка каждого этапа действительна только для его зафиксированного состояния.
++
++| Область | Сохраняемый контракт и адрес детальной спецификации |
++|---|---|
++| Учёт и интеграции | Существующие склад/продажи/возвраты/партии/резервы/прайсы/печатные формы, роли, подключения, фон и локализации; README и docs по соответствующей области |
++| Закупка и incoming | Старый network-режим, отдельный store-режим, reserve/pack/max, непокрытый дефицит, полный экспорт; `STOREFLOW_IMPROVEMENT_PROMPT_2026-10-22.md`, docs/PROCUREMENT_20261022.md |
++| Ручной сеанс | Самодостаточный .sftsession v1, original bytes/current/draft/undo, строгая валидация, Save As, атомарность, новый runtime ID и пересчёт после открытия; `STOREFLOW_NEXT_STAGE_PROMPT_2026-10-22.md`, S01–S16, docs/TRADING_SESSIONS_20261022.md |
++| Autosave/recovery | Отдельный от ручного save checkpoint, ownership/demo/real, согласованность draft и revision, A→B→A, поколения/квоты/retention, Save As после recovery, quit и явный fallback; `STOREFLOW_AUTOSAVE_RECOVERY_PROMPT_2026-10-22.md`, A1–A24 и docs/TRADING_AUTOSAVE_RECOVERY_20261022.md |
++| Workflow | Снимок recipe v1, один стабильный XLSX/точный лист → предложение → отдельный XLSX → журнал/retry, без ledger/Apply; `STOREFLOW_CONSOLIDATED_REPAIR_WORKFLOW_PROMPT_2026-10-23.md`, W1–W14 и docs/TRADING_WORKFLOW_20261023.md |
++| Локальный запуск | Проверки только чтением, существующие профили, EXE/ASAR hash, компоненты Electron, проверяемый/атомарный выбор и возврат комплекта, отказ смены при открытом локальном StoreFlow; `STOREFLOW_LAUNCHER_NEXT_STAGE_PROMPT_2026-10-23.md`, test/local-launcher.test.ts |
++| Общая методика | Новое dirty-baseline, границы рабочей БД, самостоятельные доказательства и изоляция установщика; StoreFlow_PASS5_PROMPT.md как исторический источник метода |
++
++В autosave сохранение относится к пользователю и demo/real; компания может иметь общие разрешённые workflow. Не превращай эти разные контракты в одну новую модель ownership. Ожидаемые поступления не дают физического остатка для перемещения. Восстановление сеанса не восстанавливает готовый план, право Apply или полномочия.
++
++Сохраняй реальную политику текущего кода: деньги учёта в целых копейках, количества в тысячных, атомарность/идемпотентность проводок, неизменяемые проведённые документы, исходную себестоимость возвратов. Новые миграции только новым номером при доказанной необходимости. Renderer использует ограниченный IPC; файловая система и SQL остаются main/core. Не исполняй формулы или макросы из книг и контейнеров.
++
++Не меняй наугад owner decisions Q1–Q10 и fuzzy 0.93/0.78 с разрывом 0.06. Старое «после 31.10 обновить зависимости» не является задачей текущего запуска: обновления требуют конкретной необходимости и отдельной проверки, дата сама по себе ничего не разрешает.
++
++## 4. G0: установить исходную точку
++
++1. Прочитай фактические scripts/package.json и входы выбранного пути. Зафиксируй HEAD/branch, git status с untracked, версии среды и активные собственные/пользовательские процессы.
++2. Сохрани SHA-256 исходников и обратимый снимок фактического дерева, включая необходимые untracked. HEAD-only worktree недостаточен. `scripts/storeflow-source-snapshot.cjs` создаёт SOURCE.zip, MANIFEST.json, TRACKED.patch и REPOSITORY.bundle под local-work/archives; прежде прочитай его и выбери новый --out. Это снимок исходников и Git, не backup пользовательских профилей или off-device-копия.
++3. Рабочую `%APPDATA%/storeflow-desktop/storeflow.sqlite` проверяй только по метаданным/SHA-256 до и после. Не открывай SQL, не копируй её в стенд и не запускай на ней приложение. Отсутствие WAL/SHM тоже фиксируй. Если исходная база уже отличается от старого отчёта, не восстанавливай её автоматически.
++4. Создай новые каталоги этапа и отчёта. При наличии незавершённого собственного checkpoint сначала установи последнее доказанное состояние. Старые helper-скрипты не запускать без анализа всех вложенных путей и побочных эффектов.
++5. Определи наблюдаемую приёмку и точный состав изменений. Имеющееся работающее поведение можно подтвердить без искусственных правок.
++
++## 5. G1–G3: воспроизведение, реализация, регрессия
++
++Для дефекта соблюдай: обнаружение → воспроизведение на нынешнем дереве → причина → минимальное исправление → повтор исходного сценария → смежная регрессия → подтверждение. Сохрани исходный отказ. Проблемы среды, теста, обвязки и продукта различай по доказательствам.
++
++Для новой функции сначала опиши небольшой DESIGN и acceptance, затем докажи минимальный путь через реальные UI/IPC/worker/core/файл там, где они участвуют. Не создавай второй планировщик, serializer или универсальный файловый API, когда текущий контракт можно переиспользовать. Сохраняй source bytes, native types, ведущие нули, формулы, даты, скрытия/undo и защиту исходников от перезаписи через совпавшие пути/ссылки.
++
++Проверки выбирай по изменению. Документы/локальные настройки не требуют переупаковки неизменённого приложения. Для runtime-правок нужны соответствующие unit/integration, typecheck/lint, реальные UI-сценарии, при затрагивании поставки — новая сборка и packaged-регрессия. Полные наборы из AGENTS/package применять при изменении runtime и финальной приёмке функции; после изменений только промптов не запускать установщики и все старые мутации ради счётчика.
++
++UI выполняй последовательно, workers=1, отдельно от build/unit/load/Office. Готовый EXE проверяй с отдельным абсолютным STOREFLOW_TEST_DATA вместе с --verify либо с поддерживаемым --smoke. Пользовательские main/example не заменяй тестовыми. Завершать можно только собственные PID с проверенным происхождением.
++
++Если нужен новый пакет: новый абсолютный STOREFLOW_BUILD_OUT внутри этапа, STOREFLOW_SIGN=off и `npm run build:win -- --publish never` после проверки актуального script. Сначала зафиксируй финальные код/поставляемые docs; затем сверяй asar, внешние docs/README, manifest/hash. COMMERCIAL_PLAN.md имеет историческое исключение verifier — при полной сверке сравни его с замороженным build-source, а не молча называй исключение совпадением. Публикация/установка в эту команду не добавляются.
++
++Реальный Excel — отдельный уровень проверки: только синтетическая книга, read-only, macros/events/updateLinks отключены, фактическая версия Office записана. Не удлиняй пути используемого примера: Excel 12.0 ранее отказал на 235 символах. Локальные IO-инъекции не выдавай за hardware/power-loss/SMB или настоящий внешний аккаунт.
++
++## 6. G4: передача и восстановление
++
++В своём evidence сохрани применённый PROMPT, BASELINE/AFTER, REVIEW/DESIGN по необходимости, матрицу требований, реальные команды с exit code, исходные ошибки и конечные результаты, изменённые файлы, контрольные суммы, текущую точку продолжения и REMAINING. Для значимой правки подготовь stage delta относительно своего dirty-baseline и проверь его на отдельной копии; прежние patch повторно не применять. Проверь восстановление source-архива в собственный новый каталог, не поверх проекта.
++
++Каждая проверка получает PASS / FAIL / BLOCKED / NOT TESTED и уровень: исходники, синтетический тест, dev UI, packaged UI, установленный Office, установщик, CI, внешний сервис. Ни старый PASS, ни число тестов, ни строка DONE, ни наличие процесса не заменяют новую проверку конкретного результата.
++
++Сверь прежние файлы, HEAD, выбранные EXE/ASAR, CURRENT, профили, бот и границу рабочей БД. Обнови корневую передачу, сохранив предыдущую версию в originals нового evidence. В финале назови выполненный промпт, результат, доказательства и реальные остатки. При прерывании оставь CHECKPOINT с точными путями и активными PID.
++
++Обычные обратимые исправления в выбранном scope выполняй самостоятельно. Не делай commit/push, reset/clean/stash/переключение веток, установку/upgrade, замену прежнего системного ярлыка, изменение защиты Windows, внешние отправки или платные запросы без соответствующего нового поручения. Не обещай закрыть весь backlog одной сессией.
++
++## 7. Отдельный backlog
++
++Раннее закрытие окна до renderer-ready; проведение подтверждённого предложения в ledger; поставки с датами и частичной приёмкой; деньги/XYZ/сезонность; общий план закупок и перемещений; полный Excel calculator/macros; SCM; signed clean Windows acceptance и живые интеграции. Перед началом отдельного направления нужны собственные данные, правила, scope и критерии. Сохранение сеансов, autosave и торговый workflow в этот список как отсутствующие функции больше не включать.
+diff --git a/scripts/storeflow-source-snapshot.cjs b/scripts/storeflow-source-snapshot.cjs
+new file mode 100644
+index 0000000..02029e7
+--- /dev/null
++++ b/scripts/storeflow-source-snapshot.cjs
+@@ -0,0 +1,134 @@
++/* Local source/Git recovery only. Never reads user profiles or the working DB. */
++const fs = require('node:fs');
++const path = require('node:path');
++const crypto = require('node:crypto');
++const {execFileSync} = require('node:child_process');
++const JSZip = require('jszip');
++
++const root = path.resolve(__dirname, '..');
++const archiveRoot = path.join(root, 'local-work', 'archives');
++const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
++const git = args => execFileSync('git', args, {cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: {...process.env, GIT_OPTIONAL_LOCKS: '0'}});
++const slash = value => value.replace(/\\/g, '/');
++
++function below(base, target) {
++  return target.toLowerCase().startsWith(base.toLowerCase() + path.sep);
++}
++
++function safeArchiveDirectory(relative, mustExist) {
++  if (!relative || path.isAbsolute(relative) || relative.includes(':')) throw new Error('Use a relative snapshot directory inside local-work/archives');
++  const target = path.resolve(root, relative);
++  if (!below(archiveRoot, target)) throw new Error('Snapshot must be a child of local-work/archives');
++  for (let current = target; current && current.length >= root.length; current = path.dirname(current)) {
++    if (fs.existsSync(current) && fs.lstatSync(current).isSymbolicLink()) throw new Error('Snapshot path must not contain links/junctions');
++  }
++  if (mustExist && (!fs.existsSync(target) || !fs.statSync(target).isDirectory())) throw new Error('Snapshot does not exist');
++  if (!mustExist && fs.existsSync(target)) throw new Error('Snapshot already exists; use a new name or --check');
++  return target;
++}
++
++function sourceFiles() {
++  const allowedRoots = new Set(['src', 'test', 'scripts', 'docs', 'prompts', 'build', 'assets', '.github', '.vscode']);
++  const excluded = [];
++  const included = [];
++  const names = [...new Set(git(['ls-files', '--cached', '--others', '--exclude-standard', '-z']).split('\0').filter(Boolean))].sort();
++  for (const original of names) {
++    const name = slash(original);
++    const parts = name.split('/');
++    let reason;
++    if (parts.includes('node_modules') || parts.includes('.git') || ['local-work', 'dist', 'release', 'test-results', 'playwright-report', 'audit-evidence', 'audit-remediation', 'audit-remediation-results', 'excel-audit', 'excel-remediation', 'excel-compatibility', 'functional-audit', 'modernization'].includes(parts[0])) reason = 'generated output, local data or historical evidence';
++    if (parts.some(x => /^\.env(?:\.|$)|^id_(?:rsa|ed25519)$|^(?:credentials|secrets)(?:\.|$)/i.test(x)) || /\.(?:pem|pfx|p12|key|lnk)$/i.test(name)) reason = 'credential material or machine shortcut';
++    if (/\.sqlite(?:-wal|-shm)?$/i.test(name) && !/^test\/fixtures\/[^/]+\.sqlite$/i.test(name)) reason = 'database outside synthetic test fixtures';
++    if (parts.length > 1 && !allowedRoots.has(parts[0])) reason ??= 'outside source roots';
++    if (parts.length === 1 && !/^\.[\w.-]+$|\.(?:md|json|cjs|mjs|js|ts|tsx|html|ps1|txt|yml|yaml)$/i.test(name)) reason ??= 'not a root source/configuration file';
++    const file = path.resolve(root, original);
++    if (!below(root, file) || !fs.existsSync(file)) reason = 'missing or outside project';
++    if (!reason) {
++      for (let current = file; current.length > root.length; current = path.dirname(current)) {
++        if (fs.lstatSync(current).isSymbolicLink()) { reason = 'source path contains a link/junction'; break; }
++      }
++    }
++    if (reason) { excluded.push({path: name, reason}); continue; }
++    if (!fs.statSync(file).isFile()) { excluded.push({path: name, reason: 'not a regular file'}); continue; }
++    included.push({path: name, bytes: fs.readFileSync(file)});
++  }
++  return {included, excluded};
++}
++
++async function verify(directory, restore) {
++  const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'MANIFEST.json'), 'utf8'));
++  const zipBytes = fs.readFileSync(path.join(directory, 'SOURCE.zip'));
++  if (sha(zipBytes) !== manifest.archive.sha256) throw new Error('Source ZIP hash mismatch');
++  const zip = await JSZip.loadAsync(zipBytes, {checkCRC32: true});
++  const actualNames = Object.values(zip.files).filter(x => !x.dir).map(x => x.name).sort();
++  const expectedNames = manifest.files.map(x => x.path).sort();
++  if (JSON.stringify(actualNames) !== JSON.stringify(expectedNames)) throw new Error('Unexpected or missing ZIP entries');
++  let restoredDirectory;
++  if (restore) {
++    restoredDirectory = path.join(directory, 'restore-check');
++    if (fs.existsSync(restoredDirectory)) throw new Error('Restore-check directory already exists');
++    fs.mkdirSync(restoredDirectory);
++  }
++  for (const file of manifest.files) {
++    const target = path.resolve(directory, 'restore-check', file.path);
++    if (path.isAbsolute(file.path) || file.path.includes('\\') || !below(path.join(directory, 'restore-check'), target)) throw new Error('Unsafe snapshot entry');
++    const bytes = await zip.file(file.path).async('nodebuffer');
++    if (bytes.length !== file.bytes || sha(bytes) !== file.sha256) throw new Error('Snapshot content differs: ' + file.path);
++    if (restore) {
++      fs.mkdirSync(path.dirname(target), {recursive: true});
++      fs.writeFileSync(target, bytes, {flag: 'wx'});
++      if (sha(fs.readFileSync(target)) !== file.sha256) throw new Error('Restored content differs: ' + file.path);
++    }
++  }
++  for (const artifact of ['TRACKED.patch', 'REPOSITORY.bundle']) {
++    if (sha(fs.readFileSync(path.join(directory, artifact))) !== manifest.artifacts[artifact].sha256) throw new Error('Snapshot artifact differs: ' + artifact);
++  }
++  git(['bundle', 'verify', path.join(directory, 'REPOSITORY.bundle')]);
++  return {ok: true, files: manifest.files.length, zipCrcValid: true, allHashesMatch: true, bundleValid: true, restored: Boolean(restore), restoredDirectory};
++}
++
++async function main() {
++  const args = process.argv.slice(2);
++  if (args.length === 2 && args[0] === '--check') {
++    const directory = safeArchiveDirectory(args[1], true);
++    console.log(JSON.stringify({directory, ...await verify(directory, false)}, null, 2));
++    return;
++  }
++  if (args.length !== 2 || args[0] !== '--out') throw new Error('Usage: node scripts/storeflow-source-snapshot.cjs --out local-work/archives/<new-name> | --check local-work/archives/<name>');
++  const directory = safeArchiveDirectory(args[1], false);
++  const head = git(['rev-parse', 'HEAD']).trim();
++  const branch = git(['branch', '--show-current']).trim();
++  const status = git(['status', '--porcelain=v1', '-uall']);
++  const {included, excluded} = sourceFiles();
++  if (!included.some(x => x.path === 'package.json') || !included.some(x => x.path === 'src/main.ts')) throw new Error('Incomplete source selection');
++  fs.mkdirSync(directory, {recursive: true});
++  const zip = new JSZip();
++  for (const file of included) zip.file(file.path, file.bytes);
++  const zipBytes = await zip.generateAsync({type: 'nodebuffer', compression: 'DEFLATE', compressionOptions: {level: 6}});
++  fs.writeFileSync(path.join(directory, 'SOURCE.zip'), zipBytes, {flag: 'wx'});
++  fs.writeFileSync(path.join(directory, 'TRACKED.patch'), git(['diff', '--binary', 'HEAD']), {flag: 'wx'});
++  git(['bundle', 'create', path.join(directory, 'REPOSITORY.bundle'), '--all']);
++  const manifest = {schemaVersion: 1, createdAt: new Date().toISOString(), project: root, head, branch, status, scope: 'Current source/configuration/tests/docs/prompts plus Git history; excludes profiles, working databases, binaries and historical evidence', syntheticFixtures: included.filter(x => /^test\/fixtures\/.*\.sqlite$/i.test(x.path)).map(x => x.path), files: included.map(x => ({path: x.path, bytes: x.bytes.length, sha256: sha(x.bytes)})), excluded, archive: {file: 'SOURCE.zip', bytes: zipBytes.length, sha256: sha(zipBytes)}, artifacts: Object.fromEntries(['TRACKED.patch', 'REPOSITORY.bundle'].map(n => {const b = fs.readFileSync(path.join(directory, n)); return [n, {bytes: b.length, sha256: sha(b)}];}))};
++  fs.writeFileSync(path.join(directory, 'MANIFEST.json'), JSON.stringify(manifest, null, 2) + '\n', {flag: 'wx'});
++  const verification = await verify(directory, true);
++  const changed = manifest.files.filter(x => !fs.existsSync(path.join(root, x.path)) || sha(fs.readFileSync(path.join(root, x.path))) !== x.sha256).map(x => x.path);
++  if (changed.length || git(['rev-parse', 'HEAD']).trim() !== head) throw new Error('Project changed while snapshot was being created: ' + changed.join(', '));
++  fs.writeFileSync(path.join(directory, 'VERIFIED.json'), JSON.stringify({...verification, currentSourceMatches: true, headUnchanged: true, checkedAt: new Date().toISOString()}, null, 2) + '\n');
++  fs.writeFileSync(path.join(directory, 'RESTORE.md'), `# Восстановление исходников StoreFlow
++
++SOURCE.zip содержит зафиксированные исходники с выбранными untracked. Извлекать только в новую пустую папку и сверять каждый файл с MANIFEST.json. Зависимости и исполняемые пакеты создаются отдельно.
++
++REPOSITORY.bundle сохраняет локальные Git refs и историю. В Windows у старых UI-доказательств есть длинные пути: обычный clone в глубоком каталоге может отказать. Используйте короткое новое назначение и настройку только новой копии:
++
++    git clone --config core.longpaths=true --branch "${branch}" REPOSITORY.bundle NEW_EMPTY_CHECKOUT
++
++После clone проверьте HEAD по MANIFEST.json. Затем наложите SOURCE.zip на эту новую частную копию и сверьте все SHA-256: именно ZIP задаёт captured dirty-исходники. TRACKED.patch поверх такого ZIP не применять. Patch — отдельная альтернатива только для tracked-изменений; untracked в нём нет.
++
++Не восстанавливать поверх рабочего проекта или профилей. Рабочие БД, main/example, CURRENT.json, бинарники, исторические untracked evidence, установка и ярлыки в SOURCE.zip не входят. Bundle сохраняет Git-историю; исключения ZIP не переписывают исторические Git objects. Фикстуры test/fixtures/*.sqlite синтетические и перечислены в manifest.
++
++Это локальный снимок исходников/Git, не независимый off-device backup. Параметр core.longpaths меняется только в новой восстановленной копии; глобальный Git и политики Windows не меняются.
++`);
++  console.log(JSON.stringify({directory, archive: manifest.archive, head, branch, ...verification}, null, 2));
++}
++
++main().catch(error => { console.error(error.message); process.exitCode = 1; });

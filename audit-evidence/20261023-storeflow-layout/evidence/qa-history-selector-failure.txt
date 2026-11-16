@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Error: strict mode violation: getByRole('row', { name: /Пример: переместить 5/ }).getByRole('button', { name: 'Подробнее: Пример: переместить 5', exact: true }) resolved to 2 elements:
+    1) <button aria-label="Подробнее: Пример: переместить 5">Подробнее</button> aka getByRole('row', { name: '23.10.2026, 04:24:05' }).getByLabel('Подробнее: Пример: переместить')
+    2) <button aria-label="Подробнее: Пример: переместить 5">Подробнее</button> aka getByRole('row', { name: '23.10.2026, 04:13:03' }).getByLabel('Подробнее: Пример: переместить')
+
+Call log:
+  - waiting for getByRole('row', { name: /Пример: переместить 5/ }).getByRole('button', { name: 'Подробнее: Пример: переместить 5', exact: true })
+
+    at D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\local-work\layout-20261023\qa-relocation.mjs:24:86 {
+  log: [
+    "  - waiting for getByRole('row', { name: /Пример: переместить 5/ }).getByRole('button', { name: 'Подробнее: Пример: переместить 5', exact: true })"
+  ]
+}
+
+Node.js v24.21.0

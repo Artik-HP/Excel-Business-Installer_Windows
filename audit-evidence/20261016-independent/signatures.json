@@ -1,0 +1,34 @@
+[
+  {
+    "File": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\audit-20261016-independent\\StoreFlow-Portable-0.3.0.exe",
+    "Bytes": 121019049,
+    "SHA256": "5B42DADEAC04B5156E0FDBAB8B870E44E5368E451F83C763B7FCC190F61606FF",
+    "Status": "NotSigned",
+    "SignerSubject": null,
+    "TimestampSubject": null
+  },
+  {
+    "File": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\audit-20261016-independent\\StoreFlow-Setup-0.3.0.exe",
+    "Bytes": 121156394,
+    "SHA256": "6CEACFCD93A1B56C7B1DE85A8ECF023ACE7A6D66CA2B23677B5C3D8936073037",
+    "Status": "NotSigned",
+    "SignerSubject": null,
+    "TimestampSubject": null
+  },
+  {
+    "File": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\audit-20261016-independent\\win-unpacked\\StoreFlow Business Manager.exe",
+    "Bytes": 246306304,
+    "SHA256": "0DFA67BDF496217B042BE48928BAB5A2D81D45065A1F1A643789748989D64955",
+    "Status": "NotSigned",
+    "SignerSubject": null,
+    "TimestampSubject": null
+  },
+  {
+    "File": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\StoreFlow-Setup-0.2.0.msi",
+    "Bytes": 133754880,
+    "SHA256": "79291BEB7D629FC9F513702D5A098EC6DED8CEA04899287BF359614B86B49E52",
+    "Status": "NotSigned",
+    "SignerSubject": null,
+    "TimestampSubject": null
+  }
+]

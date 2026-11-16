@@ -1,0 +1,20 @@
+[
+  {
+    "name": "StoreFlow Business Manager 0.4.2.msi",
+    "bytes": 135573504,
+    "sha256": "ADAD04E0672B1FF02B479B4873F90E0891A28BABFA8CB6D13C9F32C60C751484",
+    "signature": "NotSigned"
+  },
+  {
+    "name": "StoreFlow-Portable-0.4.2.exe",
+    "bytes": 121136863,
+    "sha256": "36B3EFDE319873EA4BF9868E5B393AFC71EA993DE93342A877C5727CE7201093",
+    "signature": "NotSigned"
+  },
+  {
+    "name": "StoreFlow-Setup-0.4.2.exe",
+    "bytes": 121274284,
+    "sha256": "3A037947A4B3E93DFF21F42BE13EC39BA4998EA3B312C4468366918E31EE5F7B",
+    "signature": "NotSigned"
+  }
+]

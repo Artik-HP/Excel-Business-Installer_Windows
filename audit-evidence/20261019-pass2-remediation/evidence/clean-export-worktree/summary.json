@@ -1,0 +1,49 @@
+﻿{
+    "mode":  "worktree",
+    "work":  "C:\\Users\\artik\\AppData\\Local\\Temp\\storeflow-clean-worktree-20261019",
+    "head":  "43c7e91",
+    "export":  {
+                   "exit":  0,
+                   "seconds":  3
+               },
+    "npm-ci":  {
+                   "exit":  0,
+                   "seconds":  26
+               },
+    "typecheck":  {
+                      "exit":  0,
+                      "seconds":  16
+                  },
+    "lint":  {
+                 "exit":  0,
+                 "seconds":  8
+             },
+    "unit":  {
+                 "exit":  0,
+                 "seconds":  46
+             },
+    "ui-dev":  {
+                   "exit":  0,
+                   "seconds":  400
+               },
+    "audit-runtime":  {
+                          "exit":  0,
+                          "seconds":  2
+                      },
+    "build-win":  {
+                      "exit":  0,
+                      "seconds":  221
+                  },
+    "verify-package":  {
+                           "exit":  1,
+                           "seconds":  0
+                       },
+    "ui-packaged":  {
+                        "exit":  0,
+                        "seconds":  307
+                    },
+    "audit-msi":  {
+                      "exit":  0,
+                      "seconds":  189
+                  }
+}

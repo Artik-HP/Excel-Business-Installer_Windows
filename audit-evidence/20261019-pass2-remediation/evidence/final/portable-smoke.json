@@ -1,0 +1,10 @@
+{
+ "exe": "C:\\Users\\artik\\AppData\\Local/Temp/storeflow-pass2-final-20261019/StoreFlow-Portable-0.4.2.exe",
+ "exitCode": 0,
+ "ok": true,
+ "seconds": 11.1,
+ "platform": "win32",
+ "electron": "44.7.0",
+ "node": "24.21.0",
+ "screenshot": "audit-evidence/20261019-pass2-remediation/evidence/final/portable-smoke.png"
+}

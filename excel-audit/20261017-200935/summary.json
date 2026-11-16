@@ -1,0 +1,140 @@
+{
+  "checkedAt": "2026-10-17T17:34:17.156Z",
+  "version": "0.4.0",
+  "scope": "StoreFlow Excel module audit; no product fixes",
+  "conclusion": "OPEN_HIGH_PRIORITY_DATA_INTEGRITY_FINDINGS",
+  "findings": {
+    "total": 10,
+    "P1": 5,
+    "P2": 5,
+    "limitations": 1
+  },
+  "unit": {
+    "passed": 1027,
+    "failed": 0,
+    "files": 59
+  },
+  "sourceUI": {
+    "startTime": "2026-10-17T17:15:43.372Z",
+    "duration": 218336.12,
+    "expected": 90,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "isolatedRerun": {
+    "startTime": "2026-10-17T17:20:44.203Z",
+    "duration": 17782.471,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "additionalPackagedUI": {
+    "passed": 0,
+    "failed": 6,
+    "skipped": 0
+  },
+  "probes": {
+    "passed": 11,
+    "failed": 10,
+    "errors": 0
+  },
+  "nativeExcel": {
+    "version": "12.0 / Excel 2007",
+    "opened": 7,
+    "rejected": 1,
+    "orderOnlyControlOpens": true
+  },
+  "benchmark": {
+    "scope": "synthetic local benchmark, single process, not a speed guarantee",
+    "node": "v24.21.0",
+    "physicalRows": 99981,
+    "products": 4999,
+    "stores": 20,
+    "fileBytes": 8260636,
+    "sourceUnchanged": true,
+    "copyByteIdentical": true,
+    "plan": {
+      "lines": 94981,
+      "quantity": 194961,
+      "before": 199960,
+      "after": 199960
+    },
+    "phases": {
+      "writeFixture": {
+        "ms": 1332,
+        "rssMiB": 523
+      },
+      "open": {
+        "ms": 2346,
+        "rssMiB": 592
+      },
+      "quality": {
+        "ms": 302,
+        "rssMiB": 643
+      },
+      "simulate": {
+        "ms": 415,
+        "rssMiB": 713
+      },
+      "exportOriginal": {
+        "ms": 58,
+        "rssMiB": 740
+      }
+    }
+  },
+  "package": {
+    "ok": true,
+    "version": "0.4.0",
+    "checkedAt": "2026-10-17T17:26:21.579Z",
+    "compiledFilesMatch": 138,
+    "documentsMatch": 21,
+    "sourceDocumentsMatch": 20,
+    "postBuildNote": "COMMERCIAL_PLAN.md contains post-build acceptance results; its packaged snapshot is retained",
+    "readmeMatches": true,
+    "files": [
+      {
+        "file": "StoreFlow-Setup-0.4.0.exe",
+        "absolutePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\modernization-0.4.0-20261017-193133\\StoreFlow-Setup-0.4.0.exe",
+        "bytes": 121203664,
+        "sha256": "0A716E3304FB43E6478652E9CD9E89E14754B13EDE1F9D732F4C499BA8B9800C"
+      },
+      {
+        "file": "StoreFlow-Portable-0.4.0.exe",
+        "absolutePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\modernization-0.4.0-20261017-193133\\StoreFlow-Portable-0.4.0.exe",
+        "bytes": 121066234,
+        "sha256": "24E48E2AE7DFD843F57EF4929E54BB712E3560EBC6D2DA19157ED89BFD18A676"
+      },
+      {
+        "file": "StoreFlow-Setup-0.4.0.exe.blockmap",
+        "absolutePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\modernization-0.4.0-20261017-193133\\StoreFlow-Setup-0.4.0.exe.blockmap",
+        "bytes": 127168,
+        "sha256": "BBB0045B80AB4F1A32029D62268C56977053B688F224E937249074900FB21893"
+      },
+      {
+        "file": "latest.yml",
+        "absolutePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\modernization-0.4.0-20261017-193133\\latest.yml",
+        "bytes": 347,
+        "sha256": "61E1F7067A490CF56606E74C02F25BD8A50640CAABCE862FEC4A4A4A12A25DB6"
+      },
+      {
+        "file": "win-unpacked/resources/app.asar",
+        "absolutePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\modernization-0.4.0-20261017-193133\\win-unpacked\\resources\\app.asar",
+        "bytes": 82044731,
+        "sha256": "5289ABB348C6529CA1534EA2BD99323B1220E6C804B3FAE27D1F9ADA2212A5C9"
+      },
+      {
+        "file": "win-unpacked/StoreFlow Business Manager.exe",
+        "absolutePath": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\release\\modernization-0.4.0-20261017-193133\\win-unpacked\\StoreFlow Business Manager.exe",
+        "bytes": 246306304,
+        "sha256": "CF0A3FA86E196631C5AB6259E101BC24C80AD535E77A97E7E25819078FEF7126"
+      }
+    ]
+  },
+  "integrity": {
+    "originalsUnchanged": true,
+    "syntheticSourcesUnchanged": true,
+    "screenshotsRestored": true
+  }
+}

@@ -1,0 +1,128 @@
+[
+ {
+  "name": "answerCallbackQuery failure propagates again",
+  "file": "src/core/integrations/telegram-commands.ts",
+  "from": "            }).catch(() => undefined);",
+  "to": "            });",
+  "tests": [
+   "test/telegram-commands.test.ts"
+  ]
+ },
+ {
+  "name": "4xx treated as a generic (retried) failure",
+  "file": "src/core/integrations/telegram-commands.ts",
+  "from": "      if (result.status >= 400 && result.status < 500)\n        throw new TelegramRefused(result.status);",
+  "to": "",
+  "tests": [
+   "test/telegram-commands.test.ts"
+  ]
+ },
+ {
+  "name": "every send failure swallowed (transient errors dropped)",
+  "file": "src/core/integrations/telegram-commands.ts",
+  "from": "                if (!(error instanceof TelegramRefused)) throw error;",
+  "to": "",
+  "tests": [
+   "test/telegram-commands.test.ts"
+  ]
+ },
+ {
+  "name": "store: any read error treated as an empty file again",
+  "file": "src/core/integrations/store.ts",
+  "from": "      if ((e as NodeJS.ErrnoException).code === \"ENOENT\") return {};",
+  "to": "      return {};",
+  "tests": [
+   "test/integrations.test.ts"
+  ]
+ },
+ {
+  "name": "mirror: settings read outside the try again",
+  "file": "src/core/integrations/index.ts",
+  "from": "        try {\n          const info = this.store.get(id);",
+  "to": "        const info = this.store.get(id);\n        try {",
+  "tests": [
+   "test/integrations.test.ts"
+  ]
+ },
+ {
+  "name": "registry: any read error treated as an empty list again",
+  "file": "src/core/local-registry.ts",
+  "from": "      if ((e as NodeJS.ErrnoException).code === \"ENOENT\") return [];",
+  "to": "      return [];",
+  "tests": [
+   "test/local-registry.test.ts"
+  ]
+ },
+ {
+  "name": "tick runs during an open import transaction again",
+  "file": "src/core/workflow/engine.ts",
+  "from": "    if (this.disposed || this.svc.demo || this.db.pending) return;",
+  "to": "    if (this.disposed || this.svc.demo) return;",
+  "tests": [
+   "test/workflow-isolation.test.ts"
+  ]
+ },
+ {
+  "name": "execute writes the step log inside an open import transaction again",
+  "file": "src/core/workflow/engine.ts",
+  "from": "      while (this.db.pending) await this.db.idle();\n      if (failure) {",
+  "to": "      if (failure) {",
+  "tests": [
+   "test/workflow-isolation.test.ts"
+  ]
+ },
+ {
+  "name": "Database.pending never set",
+  "file": "src/core/database.ts",
+  "from": "    this.waiting = run;\n",
+  "to": "",
+  "tests": [
+   "test/workflow-isolation.test.ts"
+  ]
+ },
+ {
+  "name": "folder file marked seen before it is queued again",
+  "file": "src/core/workflow/engine.ts",
+  "from": "            this.markSeen(row.id, f.key, now);\n          });\n        } catch {\n          break;",
+  "to": "          });\n        } catch {\n          this.markSeen(row.id, f.key, now);\n          break;",
+  "tests": [
+   "test/workflow.test.ts"
+  ]
+ },
+ {
+  "name": "backup written straight to the target again",
+  "file": "src/core/database.ts",
+  "from": "    const temp = `${file}.${randomUUID()}.tmp`;",
+  "to": "    const temp = file;",
+  "tests": [
+   "test/backup-atomic.test.ts"
+  ]
+ },
+ {
+  "name": "temporary backup file not removed after a failure",
+  "file": "src/core/database.ts",
+  "from": "      for (const suffix of [\"\", \"-wal\", \"-shm\", \"-journal\"])\n        fs.rmSync(temp + suffix, { force: true });",
+  "to": "",
+  "tests": [
+   "test/backup-atomic.test.ts"
+  ]
+ },
+ {
+  "name": "telegram /orders shows the internal status code again",
+  "file": "src/core/modules/system.ts",
+  "from": "${label(\"ru\", `po_${r.status}` as DocKey)}",
+  "to": "${r.status}",
+  "tests": [
+   "test/telegram-commands.test.ts"
+  ]
+ },
+ {
+  "name": "collector: result objects { ok, message } not collected again",
+  "file": "scripts/error-messages.cjs",
+  "from": "    if (names.includes(\"ok\") && names.includes(\"message\"))",
+  "to": "    if (false)",
+  "tests": [
+   "test/error-i18n.test.ts"
+  ]
+ }
+]

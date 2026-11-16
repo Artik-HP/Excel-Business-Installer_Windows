@@ -11,6 +11,7 @@ import path from "node:path";
 import ExcelJS from "exceljs";
 import { randomUUID } from "node:crypto";
 import type { Snapshot } from "../../src/shared/contracts";
+import { docScreenshot } from "./doc-screenshot";
 let app: ElectronApplication;
 let page: Page;
 let dir: string;
@@ -121,7 +122,7 @@ test("navigation, empty states, themes, Ukrainian and independent demo", async (
   ).toBeVisible();
   await expect(page.locator(".busy")).not.toBeVisible();
   await page.screenshot({
-    path: "docs/screenshots/demo-dark.png",
+    path: docScreenshot("docs/screenshots/demo-dark.png"),
     fullPage: false,
   });
   await nav("Настройки");
@@ -141,7 +142,7 @@ test("shop acceptance: preview 500 products, receipt, sale, return, export and r
   await book.xlsx.writeFile(file);
   await mockFile(file);
   await nav("Excel");
-  await page.getByRole("button", { name: "Выбрать XLSX" }).click();
+  await page.getByRole("button", { name: "Открыть таблицу" }).click();
   await expect(page.getByText("500 строк", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Проверить без записи" }).click();
   await expect(
@@ -246,7 +247,7 @@ test("shop acceptance: preview 500 products, receipt, sale, return, export and r
     .toBe(1);
   await nav("Главная");
   await page.screenshot({
-    path: "docs/screenshots/acceptance.png",
+    path: docScreenshot("docs/screenshots/acceptance.png"),
     fullPage: true,
   });
 });
@@ -298,7 +299,11 @@ test("network transfer, error feedback and IPC boundary", async () => {
       node: typeof Reflect.get(window, "require"),
       bridge: Object.keys(window.storeflow),
     })),
-  ).toEqual({ node: "undefined", bridge: ["call", "onProgress"] });
+  ).toEqual({
+    node: "undefined",
+    // Fixed callbacks only: prepare-close adds no arbitrary channel or filesystem access.
+    bridge: ["onPrepareClose", "call", "pathForFile", "onProgress", "onEvent"],
+  });
   await expect(
     page.evaluate(() => window.storeflow.call("post", {})),
   ).rejects.toThrow();
@@ -322,6 +327,9 @@ test("network transfer, error feedback and IPC boundary", async () => {
   await expect(dlg).toBeVisible();
   await dlg.getByRole("button", { name: "Отмена" }).click();
   await expect(page.getByRole("alert")).toContainText("уже существует");
+  // текст ошибки приходит без технической приставки Electron («Error invoking remote method …»)
+  await expect(page.getByRole("alert")).toContainText("Ошибка: Артикул (SKU) уже существует");
+  await expect(page.getByRole("alert")).not.toContainText("Error invoking");
 });
 test("persistence after relaunch and 125% rendering at 1024px", async () => {
   await entity("Магазины", "Сохранённая точка");
@@ -354,7 +362,7 @@ test("persistence after relaunch and 125% rendering at 1024px", async () => {
     w.setSize(1024, 768);
     w.webContents.setZoomFactor(1.25);
   });
-  await page.screenshot({ path: "docs/screenshots/scaling.png" });
+  await page.screenshot({ path: docScreenshot("docs/screenshots/scaling.png") });
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -385,7 +393,7 @@ test("workbook editor corrects cells, appends columns and exports an independent
     { original, output },
   );
   await nav("Excel");
-  await page.getByRole("button", { name: "Выбрать XLSX" }).click();
+  await page.getByRole("button", { name: "Открыть таблицу" }).click();
   await page.getByRole("button", { name: "Редактор таблицы" }).click();
   const editor = page.getByRole("dialog", { name: "Редактор таблицы" });
   await editor.getByLabel("2 · Название", { exact: true }).fill("Зелёный чай");
@@ -506,7 +514,7 @@ test("workbook append at a page boundary edits the correct new row and protects 
   const before = fs.readFileSync(original);
   await mockFile(original);
   await nav("Excel");
-  await page.getByRole("button", { name: "Выбрать XLSX" }).click();
+  await page.getByRole("button", { name: "Открыть таблицу" }).click();
   await page.getByRole("button", { name: "Редактор таблицы" }).click();
   const editor = page.getByRole("dialog", { name: "Редактор таблицы" });
   await editor
@@ -553,4 +561,216 @@ test("switching to demo clears a catalog category from the real database", async
     page.getByRole("combobox", { name: "Категория", exact: true }),
   ).toHaveValue("");
   await expect(page.getByText("36 · Страница 1")).toBeVisible();
+});
+test("settings: system panel with integrity check and English interface", async () => {
+  await nav("Настройки");
+  await expect(
+    page.getByRole("region", { name: "Система и данные" }),
+  ).toBeVisible();
+  await expect(page.getByText("Версия схемы базы")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Проверить целостность базы" })
+    .click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("status")).toContainText("Ошибок не найдено");
+  await dialog.getByRole("button", { name: "Закрыть", exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+  await page.getByLabel("Язык", { exact: true }).selectOption("en");
+  await expect(
+    page.getByRole("heading", { name: "Settings", exact: true }).first(),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Check database integrity" }),
+  ).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.getByLabel("Language", { exact: true }).selectOption("ru");
+  await expect(
+    page.getByRole("heading", { name: "Настройки", exact: true }).first(),
+  ).toBeVisible();
+});
+
+test("Ctrl+F and Ctrl+R work on the Russian and Ukrainian keyboard layouts", async () => {
+  await nav("Товары");
+  const search = page.getByLabel("Поиск по названию, SKU, штрихкоду", { exact: true });
+  const press = (key: string, code: string, ctrl = true) =>
+    page.evaluate(
+      ([k, c, withCtrl]) =>
+        // false — приложение отменило действие по умолчанию, то есть сочетание распознано
+        !window.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: k as string,
+            code: c as string,
+            ctrlKey: withCtrl as boolean,
+            bubbles: true,
+            cancelable: true,
+          }),
+        ),
+      [key, code, ctrl] as const,
+    );
+  // русская раскладка: физическая клавиша F даёт «а», R — «к»; украинская: F — «а», R — «к»
+  await page.locator("h1").click();
+  expect(await press("а", "KeyF")).toBe(true);
+  await expect(search).toBeFocused();
+  expect(await press("к", "KeyR")).toBe(true);
+  // латинская раскладка работает как раньше
+  await page.locator("h1").click();
+  expect(await press("f", "KeyF")).toBe(true);
+  await expect(search).toBeFocused();
+  expect(await press("r", "KeyR")).toBe(true);
+  // посторонние сочетания и клавиши без Ctrl не перехватываются
+  expect(await press("я", "KeyZ")).toBe(false);
+  expect(await press("а", "KeyF", false)).toBe(false);
+  // удержание клавиши (повтор события) обновление не запускает
+  expect(
+    await page.evaluate(
+      () =>
+        !window.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "к", code: "KeyR", ctrlKey: true, repeat: true, bubbles: true, cancelable: true }),
+        ),
+    ),
+  ).toBe(false);
+  // то же настоящими (доверенными) событиями ввода: русская раскладка даёт «а» на клавише F
+  const client = await page.context().newCDPSession(page);
+  const real = async (key: string, code: string, vk: number) => {
+    for (const type of ["keyDown", "keyUp"] as const)
+      await client.send("Input.dispatchKeyEvent", { type, modifiers: 2, key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
+  };
+  await page.locator("h1").click();
+  await real("а", "KeyF", 70);
+  await expect(search).toBeFocused();
+  // смена раздела не ломает обработчик
+  await nav("Склады и остатки");
+  await page.locator("h1").click();
+  await real("а", "KeyF", 70);
+  await expect(search).toBeFocused();
+});
+
+// Проход 3, 20.10.2026 (F119/U1): горячие клавиши разделов и F5 — настоящими (доверенными) событиями ввода.
+test("Ctrl+1…Ctrl+9 open sections in menu order on any layout, F5 refreshes, modal windows are not interrupted", async () => {
+  const client = await page.context().newCDPSession(page);
+  const key = async (key: string, code: string, vk: number, modifiers = 2) => {
+    for (const type of ["keyDown", "keyUp"] as const)
+      await client.send("Input.dispatchKeyEvent", { type, modifiers, key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
+  };
+  const menu = await page.locator("nav button").evaluateAll((els) => els.map((e) => (e.textContent ?? "").trim()).filter(Boolean));
+  expect(menu.slice(0, 3)).toEqual(["Главная", "Товары", "Склады и остатки"]);
+  await page.locator("h1").click();
+  await key("2", "Digit2", 50);
+  await expect(page.getByRole("heading", { name: "Товары", exact: true }).first()).toBeVisible();
+  await key("3", "Digit3", 51);
+  await expect(page.getByRole("heading", { name: "Склады и остатки", exact: true }).first()).toBeVisible();
+  // цифровая клавиатура и девятый раздел
+  await key("9", "Numpad9", 105);
+  await expect(page.getByRole("heading", { name: menu[8], exact: true }).first()).toBeVisible();
+  await key("1", "Digit1", 49);
+  await expect(page.getByRole("heading", { name: "Главная", exact: true }).first()).toBeVisible();
+  // с Shift сочетание не срабатывает (Ctrl+Shift — другие действия)
+  await key("@", "Digit2", 50, 2 | 8);
+  await expect(page.getByRole("heading", { name: "Главная", exact: true }).first()).toBeVisible();
+  // F5 перечитывает данные: снимок запрашивается заново, а окно не перезагружается
+  const before = await page.evaluate(() => performance.getEntriesByType("navigation").length);
+  await app.evaluate(({ ipcMain }) => {
+    const original = (ipcMain as unknown as { _invokeHandlers: Map<string, (...a: unknown[]) => unknown> })._invokeHandlers.get("storeflow:call")!;
+    (globalThis as unknown as { __snapshots: number }).__snapshots = 0;
+    ipcMain.removeHandler("storeflow:call");
+    ipcMain.handle("storeflow:call", (event, action: string, input: unknown) => {
+      if (action === "snapshot") (globalThis as unknown as { __snapshots: number }).__snapshots++;
+      return original(event, action, input);
+    });
+  });
+  await key("F5", "F5", 116, 0);
+  await expect.poll(() => app.evaluate(() => (globalThis as unknown as { __snapshots: number }).__snapshots)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => performance.getEntriesByType("navigation").length)).toBe(before);
+  // в открытом окне (форма товара) сочетания не переключают раздел
+  await key("2", "Digit2", 50);
+  await page.getByRole("button", { name: "Добавить товар" }).click();
+  await key("3", "Digit3", 51);
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Товары", exact: true }).first()).toBeVisible();
+  await page.getByRole("dialog").getByRole("button", { name: "Отмена" }).click();
+  // подсказка о сочетаниях — в «Настройках»
+  await nav("Настройки");
+  await expect(page.getByText(/Горячие клавиши: Ctrl\+1…Ctrl\+9/)).toBeVisible();
+});
+
+test("opens a windows-1251 CSV, shows format info, re-reads with another encoding and imports", async () => {
+  const file = path.join(dir, "прайс.csv");
+  // "SKU;Название;Цена" in windows-1251 followed by two products
+  const text = "SKU;Название;Цена\nA-1;Чай;10,50\nA-2;Кофе;7\n";
+  const table = new TextDecoder("windows-1251");
+  void table;
+  const bytes = Buffer.from(
+    [...text].map((ch) => {
+      const code = ch.charCodeAt(0);
+      if (code < 128) return code;
+      if (code >= 0x410 && code <= 0x44f) return code - 0x410 + 0xc0;
+      if (ch === "ё") return 0xb8;
+      if (ch === "Ё") return 0xa8;
+      return 0x3f;
+    }),
+  );
+  fs.writeFileSync(file, bytes);
+  await mockFile(file);
+  await nav("Excel");
+  await page.getByRole("button", { name: "Открыть таблицу" }).click();
+  await expect(page.getByTestId("file-info")).toContainText("CSV");
+  await expect(page.getByTestId("file-info")).toContainText("windows-1251");
+  await expect(page.getByTestId("file-info")).toContainText(";");
+  await expect(page.getByText("2 строк", { exact: true })).toBeVisible();
+  // force a wrong encoding, then correct it with "re-read"
+  await page.getByLabel("Кодировка", { exact: true }).selectOption("utf-8");
+  await page.getByRole("button", { name: "Перечитать файл" }).click();
+  await expect(page.getByTestId("file-info")).toContainText("utf-8");
+  await page
+    .getByLabel("Кодировка", { exact: true })
+    .selectOption("windows-1251");
+  await page.getByRole("button", { name: "Перечитать файл" }).click();
+  await expect(page.getByTestId("file-info")).toContainText("windows-1251");
+  await expect(
+    page.getByRole("cell", { name: "Чай", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Проверить без записи" }).click();
+  await expect(
+    page.getByText("Создать: 2 · Обновить: 0 · Ошибки: 0"),
+  ).toBeVisible();
+});
+
+test("settings: CSV export options are saved and applied", async () => {
+  await nav("Настройки");
+  await page
+    .getByLabel("Кодировка CSV при экспорте", { exact: true })
+    .selectOption("windows-1251");
+  await page
+    .getByLabel("Разделитель CSV при экспорте", { exact: true })
+    .selectOption(",");
+  await expect(
+    page.getByLabel("Кодировка CSV при экспорте", { exact: true }),
+  ).toHaveValue("windows-1251");
+  const settings = await page.evaluate(
+    async () =>
+      (await (
+        window as unknown as {
+          storeflow: { call: (a: string, i: unknown) => Promise<unknown> };
+        }
+      ).storeflow.call("snapshot", {})) as { settings: Record<string, string> },
+  );
+  expect(settings.settings.csvEncoding).toBe("windows-1251");
+  expect(settings.settings.csvDelimiter).toBe(",");
+  // десятичный разделитель: по умолчанию «автоматически», выбор сохраняется
+  const decimal = page.getByLabel("Десятичный разделитель чисел в CSV и TSV", { exact: true });
+  await expect(decimal).toHaveValue("auto");
+  await decimal.selectOption("comma");
+  await expect(decimal).toHaveValue("comma");
+  const saved = await page.evaluate(
+    async () =>
+      (await (
+        window as unknown as {
+          storeflow: { call: (a: string, i: unknown) => Promise<unknown> };
+        }
+      ).storeflow.call("snapshot", {})) as { settings: Record<string, string> },
+  );
+  expect(saved.settings.csvDecimal).toBe("comma");
+  // прежние настройки не потеряны при смене десятичного разделителя
+  expect(saved.settings.csvDelimiter).toBe(",");
+  expect(saved.settings.csvEncoding).toBe("windows-1251");
 });

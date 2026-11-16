@@ -1,0 +1,454 @@
+[
+  {
+    "id": "A01",
+    "title": "XLSX native values and leading zeros",
+    "expected": "007 / numeric 0 / boolean false / spaces retained",
+    "status": "PASS",
+    "observed": [
+      "007",
+      "A",
+      0,
+      false,
+      " "
+    ]
+  },
+  {
+    "id": "A02",
+    "title": "Date and time preservation",
+    "expected": "15:30:45 remains available after import and transformed export",
+    "severity": "P1",
+    "status": "PASS",
+    "observed": {
+      "imported": "2026-10-17T15:30:45.000Z",
+      "exported": "2026-10-17T15:30:45.000Z"
+    }
+  },
+  {
+    "id": "A03",
+    "title": "Grouped report rows with incomplete product data",
+    "expected": "Both a SKU without a name and a name without a SKU remain for diagnostics",
+    "severity": "P1",
+    "status": "PASS",
+    "observed": {
+      "rows": [
+        [
+          "007",
+          "",
+          5,
+          "A"
+        ],
+        [
+          "",
+          "Missing SKU",
+          7,
+          "A"
+        ],
+        [
+          "009",
+          "Valid",
+          3,
+          "A"
+        ]
+      ],
+      "physicalRows": [
+        4,
+        5,
+        6
+      ],
+      "quality": {
+        "records": 3,
+        "issueCount": 1,
+        "counts": {
+          "duplicate": 0,
+          "negative": 0,
+          "invalid": 0,
+          "missing": 1
+        },
+        "issues": [
+          {
+            "table": "5f9b1f57-e6ad-4089-8961-2bf7b70ba556",
+            "row": 5,
+            "file": "grouped-incomplete.xlsx",
+            "sheet": "Data",
+            "sku": "",
+            "store": "A",
+            "kind": "missing",
+            "field": "Номенклатура.Артикул",
+            "value": null,
+            "detail": "Пустой артикул или магазин"
+          }
+        ],
+        "truncated": false
+      }
+    }
+  },
+  {
+    "id": "A04",
+    "title": "Grouped static totals after confirmed plan and original export",
+    "expected": "Per-store totals equal the changed item quantities",
+    "severity": "P1",
+    "status": "PASS",
+    "observed": {
+      "storeA": {
+        "total": 5,
+        "item": 5
+      },
+      "storeB": {
+        "total": 5,
+        "item": 5
+      },
+      "warnings": [
+        "Итоги магазинов исключены. Пустые числовые ячейки остаются пустыми; считать их нулём можно только отдельной настройкой."
+      ]
+    }
+  },
+  {
+    "id": "A05",
+    "title": "Calculation settings preserved during original XLSX edit",
+    "expected": "iterate, iterateCount, fullPrecision remain unchanged",
+    "severity": "P1",
+    "status": "PASS",
+    "observed": {
+      "source": "<calcPr iterate=\"1\" iterateCount=\"500\" iterateDelta=\"0.0001\" fullPrecision=\"0\"/>",
+      "output": "<calcPr iterate=\"1\" iterateCount=\"500\" iterateDelta=\"0.0001\" fullPrecision=\"0\" fullCalcOnLoad=\"1\" forceFullCalc=\"1\"/>"
+    }
+  },
+  {
+    "id": "A06",
+    "title": "Workbook element order when calcPr was absent",
+    "expected": "calcPr inserted before extLst",
+    "severity": "P2",
+    "status": "PASS",
+    "observed": {
+      "calcPrOffset": 587,
+      "extLstOffset": 649
+    }
+  },
+  {
+    "id": "A07",
+    "title": "Hidden column state survives rename",
+    "expected": "Renamed column remains hidden in preview and export",
+    "severity": "P2",
+    "status": "PASS",
+    "observed": {
+      "preview": [
+        {
+          "name": "SKU",
+          "hidden": false,
+          "type": "text"
+        },
+        {
+          "name": "Qty",
+          "hidden": true,
+          "type": "number"
+        }
+      ],
+      "exportHidden": true
+    }
+  },
+  {
+    "id": "A08",
+    "title": "Computed numeric zero stays numeric",
+    "expected": "Numeric computation matches numberZero, not textZero",
+    "severity": "P2",
+    "status": "PASS",
+    "observed": {
+      "value": 0,
+      "type": "number",
+      "numberZero": true,
+      "textZero": false
+    }
+  },
+  {
+    "id": "A09",
+    "title": "Diagnostic catches conflicting per-SKU pack sizes",
+    "expected": "Data check identifies a conflict that blocks planning",
+    "severity": "P2",
+    "status": "PASS",
+    "observed": {
+      "qualityIssues": 2,
+      "planningError": "Error: Разная кратность упаковки у артикула 007"
+    }
+  },
+  {
+    "id": "A10",
+    "title": "500 independent randomized multi-source inventory scenarios",
+    "expected": "Each SKU conserves stock; sources keep reserve/minimum; no mutation",
+    "status": "PASS",
+    "observed": {
+      "scenarios": 500,
+      "methods": 6,
+      "skuPerCase": 4,
+      "storesPerCase": 8
+    }
+  },
+  {
+    "id": "A11",
+    "title": "Malformed and conflicting quantities rejected",
+    "expected": "Negative, boolean, whitespace, formula, >3dp, missing and duplicate are refused",
+    "status": "PASS",
+    "observed": {
+      "values": [
+        -1,
+        true,
+        " ",
+        "=1+1",
+        "0.0001",
+        null
+      ],
+      "rejected": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "A12",
+    "title": "Missing CSV field versus explicit empty CSV field",
+    "expected": "CSV missing fields become blank and this contract is explained visibly",
+    "severity": "P3",
+    "status": "PASS",
+    "observed": {
+      "warnings": [
+        "CSV/TSV/TXT: отсутствующие поля коротких строк дополнены пустыми ячейками. Условие «пустая ячейка» выбирает их вместе с явно пустыми полями; условие «отсутствует» не различает исходный синтаксис CSV."
+      ],
+      "rows": [
+        [
+          "007",
+          "A",
+          ""
+        ],
+        [
+          "008",
+          "B",
+          ""
+        ]
+      ],
+      "missing": [
+        false,
+        false
+      ],
+      "blank": [
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "A13",
+    "title": "Import and XLSX export keep all data through undo",
+    "expected": "copy/move/fill/undo returns stable native quantities",
+    "status": "PASS",
+    "observed": [
+      [
+        "007",
+        0
+      ],
+      [
+        "008",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "A14",
+    "title": "Source workbook cannot be overwritten",
+    "expected": "Canonical path and hard-link protection",
+    "status": "PASS",
+    "observed": {
+      "pathBlocked": true,
+      "linkBlocked": true
+    }
+  },
+  {
+    "id": "A15",
+    "title": "All Excel actions have core handler registration",
+    "expected": "No declared Excel/trade action missing from dispatcher",
+    "status": "PASS",
+    "observed": {
+      "count": 54,
+      "names": [
+        "excelOpen",
+        "excelEdit",
+        "excelRows",
+        "excelAppend",
+        "excelExport",
+        "excelCombine",
+        "excelValidate",
+        "excelCommit",
+        "excelSave",
+        "excelEditRange",
+        "excelSheet",
+        "excelExportBook",
+        "excelReopen",
+        "excelOpenPath",
+        "excelClean",
+        "excelCheck",
+        "excelUndo",
+        "excelRedo",
+        "excelDeleteRows",
+        "tradeCompatibility",
+        "tradeOpen",
+        "tradeClose",
+        "tradeConfigure",
+        "tradeColumn",
+        "tradePlan",
+        "tradeApply",
+        "tradeUndo",
+        "tradeExport",
+        "tradeAnalyze",
+        "tradeQuality",
+        "tradeExcludeRows",
+        "tradeTemplates",
+        "tradeTemplateSave",
+        "tradeTemplateDelete",
+        "tradeTemplateExport",
+        "tradeTemplateImport",
+        "excelFormulaCopy",
+        "excelFormulaCheck",
+        "excelFormulaPrompt",
+        "excelFormulaProviderOpen",
+        "excelFormulaExport",
+        "transferOpen",
+        "transferReopen",
+        "transferClose",
+        "transferSuggest",
+        "transferPlan",
+        "transferRun",
+        "transferRuns",
+        "transferRunLog",
+        "transferRollback",
+        "transferReport",
+        "transferTemplates",
+        "transferTemplateSave",
+        "transferTemplateDelete"
+      ],
+      "missing": []
+    }
+  },
+  {
+    "id": "A16",
+    "title": "Standard XLS/XLSB imports preserve Unicode and text codes",
+    "expected": "SKU 007 and Ukrainian product name retained",
+    "status": "PASS",
+    "observed": [
+      [
+        "007",
+        "Львів",
+        2,
+        "Чай зелений"
+      ],
+      [
+        "007",
+        "Львів",
+        2,
+        "Чай зелений"
+      ]
+    ]
+  },
+  {
+    "id": "A17",
+    "title": "Formula caches never become stock in the new screen",
+    "expected": "Formula text retained; planning rejects use as quantity",
+    "status": "PASS",
+    "observed": {
+      "value": "=1+1",
+      "rejected": true
+    }
+  },
+  {
+    "id": "A18",
+    "title": "Analysis does not invent missing money or period data",
+    "expected": "Unmapped sales gives null demand/ABC and explicit limitations",
+    "status": "PASS",
+    "observed": {
+      "records": 1,
+      "stores": [
+        {
+          "store": "A",
+          "stock": 3,
+          "sales": null
+        }
+      ],
+      "products": [
+        {
+          "sku": "007",
+          "name": "",
+          "stock": 3,
+          "sales": null,
+          "abc": null,
+          "days": null,
+          "demand": null,
+          "purchase": null
+        }
+      ],
+      "model": "Средние продажи за 365 дней × 30 дней покрытия; без сезонности. ABC по неотрицательным итогам продаж (80/95%).",
+      "warnings": [
+        "Годовые итоги не содержат месячных наблюдений: XYZ, сезонность и месячная динамика не рассчитаны.",
+        "Прибыль, маржа и выручка требуют отдельного сопоставления денежных показателей и здесь не вычисляются.",
+        "Продажи не сопоставлены: ABC, покрытие, спрос и закупка недоступны."
+      ]
+    }
+  },
+  {
+    "id": "A19",
+    "title": "Legacy CSV editor accepts columns it displays",
+    "expected": "A 120-column CSV can edit column 120 through its declared action",
+    "severity": "P2",
+    "status": "PASS",
+    "observed": {
+      "importedColumns": 120,
+      "requestedColumn": 120,
+      "error": ""
+    }
+  },
+  {
+    "id": "A20",
+    "title": "Repeated legacy merges use the explicitly selected secondary file",
+    "expected": "A+B then A+C never reuses stale B",
+    "status": "PASS",
+    "observed": [
+      [
+        [
+          "SKU",
+          "Name"
+        ],
+        [
+          "A",
+          "Product"
+        ],
+        [
+          "B",
+          "Product"
+        ]
+      ],
+      [
+        [
+          "SKU",
+          "Name"
+        ],
+        [
+          "A",
+          "Product"
+        ],
+        [
+          "C",
+          "Product"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "A21",
+    "title": "Ragged range edits are blocked at action boundary",
+    "expected": "Nonrectangular range is refused before writing",
+    "status": "PASS",
+    "observed": {
+      "rejected": true
+    }
+  }
+]

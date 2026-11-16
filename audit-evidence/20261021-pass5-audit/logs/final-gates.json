@@ -1,0 +1,17 @@
+[
+  {
+    "gate": "typecheck",
+    "exit": 2,
+    "seconds": 10.5
+  },
+  {
+    "gate": "lint",
+    "exit": 0,
+    "seconds": 7.5
+  },
+  {
+    "gate": "test",
+    "exit": 0,
+    "seconds": 43.2
+  }
+]

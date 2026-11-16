@@ -1,0 +1,26 @@
+{
+  "build-win": {
+    "seconds": 216,
+    "exit": 0
+  },
+  "msi": {
+    "seconds": 170,
+    "exit": 0
+  },
+  "verify-package": {
+    "seconds": 1,
+    "exit": 0
+  },
+  "smoke-unpacked": {
+    "seconds": 3,
+    "exit": 0
+  },
+  "smoke-portable": {
+    "seconds": 8,
+    "exit": 0
+  },
+  "ui-packaged": {
+    "seconds": 375,
+    "exit": 1
+  }
+}

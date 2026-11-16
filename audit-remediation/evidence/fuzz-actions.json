@@ -1,0 +1,11 @@
+{
+  "name": "fuzz-actions",
+  "command": [
+    "node",
+    "node_modules/tsx/dist/cli.mjs",
+    "audit-evidence/20261016-independent/fuzz-actions.mts"
+  ],
+  "started": "2026-10-16T20:03:12.711Z",
+  "finished": "2026-10-16T20:03:18.420Z",
+  "exitCode": 0
+}

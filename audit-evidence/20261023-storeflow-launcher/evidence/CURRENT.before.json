@@ -1,0 +1,8 @@
+{
+  "bundle": "local-work/stages/storeflow-trade-workflow-20261023/artifacts-final",
+  "manifest": "local-work/stages/storeflow-trade-workflow-20261023/artifacts.json",
+  "profile": "local-work/profiles/main",
+  "exampleProfile": "local-work/profiles/example",
+  "exampleInput": "local-work/example/in/Пример-остатков.xlsx",
+  "exampleOutput": "local-work/example/out"
+}

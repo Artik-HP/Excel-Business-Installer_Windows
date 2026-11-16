@@ -1,0 +1,80 @@
+[
+ {
+  "name": "rules-leading-zero",
+  "title": "ведущие нули в артикулах (D-1)",
+  "code": 0,
+  "seconds": 0
+ },
+ {
+  "name": "float-noise-probe",
+  "title": "двоичный «шум» чисел из формул Excel (D-2)",
+  "code": 0,
+  "seconds": 0
+ },
+ {
+  "name": "date-rules-probe",
+  "title": "даты в условиях отбора",
+  "code": 0,
+  "seconds": 0
+ },
+ {
+  "name": "excel-dates-probe",
+  "title": "даты Excel и их круговой обмен",
+  "code": 0,
+  "seconds": 1
+ },
+ {
+  "name": "price-parse-probe",
+  "title": "цены из прайс-листа не склеиваются (D-6)",
+  "code": 0,
+  "seconds": 0
+ },
+ {
+  "name": "scaled-strict-probe",
+  "title": "строгий разбор чисел",
+  "code": 0,
+  "seconds": 0
+ },
+ {
+  "name": "edge-inputs-probe",
+  "title": "граничные значения ввода",
+  "code": 0,
+  "seconds": 1
+ },
+ {
+  "name": "ledger-transfers-probe",
+  "title": "перемещения: атомарность, повтор, резерв, стоимость (D-3)",
+  "code": 0,
+  "seconds": 1
+ },
+ {
+  "name": "locked-file-probe",
+  "title": "занятый файл: понятная ошибка, ничего не повреждено",
+  "code": 0,
+  "seconds": 3
+ },
+ {
+  "name": "service-friendly-errors",
+  "title": "понятные тексты ошибок ядра",
+  "code": 0,
+  "seconds": 1
+ },
+ {
+  "name": "trading-filters-fuzz",
+  "title": "фазз условий «Торговых таблиц»",
+  "code": 0,
+  "seconds": 2
+ },
+ {
+  "name": "trading-scale-probe",
+  "title": "«Торговые таблицы» на большом объёме",
+  "code": 0,
+  "seconds": 2
+ },
+ {
+  "name": "fuzz-ledger",
+  "title": "9 000 случайных операций учёта с проверкой инвариантов",
+  "code": 0,
+  "seconds": 29
+ }
+]

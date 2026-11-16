@@ -1,0 +1,47 @@
+[
+  {
+    "case": 1,
+    "pid": 25044,
+    "method": "WM_CLOSE to exact owned PID/window",
+    "window": 32509016,
+    "visible": false,
+    "closeRequested": true,
+    "requestedAtMs": 420,
+    "exitAfterCloseMs": 496,
+    "exited": true,
+    "exitCode": 0,
+    "timeoutLog": false,
+    "remainingChildren": [],
+    "profile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261024-next-stage\\native-close-verified-1\\profile"
+  },
+  {
+    "case": 2,
+    "pid": 18876,
+    "method": "WM_CLOSE to exact owned PID/window",
+    "window": 50531308,
+    "visible": false,
+    "closeRequested": true,
+    "requestedAtMs": 402,
+    "exitAfterCloseMs": 419,
+    "exited": true,
+    "exitCode": 0,
+    "timeoutLog": false,
+    "remainingChildren": [],
+    "profile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261024-next-stage\\native-close-verified-2\\profile"
+  },
+  {
+    "case": 3,
+    "pid": 40836,
+    "method": "WM_CLOSE to exact owned PID/window",
+    "window": 25692478,
+    "visible": false,
+    "closeRequested": true,
+    "requestedAtMs": 422,
+    "exitAfterCloseMs": 453,
+    "exited": true,
+    "exitCode": 0,
+    "timeoutLog": false,
+    "remainingChildren": [],
+    "profile": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261024-next-stage\\native-close-verified-3\\profile"
+  }
+]

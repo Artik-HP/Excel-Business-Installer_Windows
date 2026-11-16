@@ -1,28 +1,84 @@
+import type { KpiCompare, KpiDelta } from "../shared/analysis";
+import { PieChart } from "./Charts";
 import { useUI, Empty, Table } from "./ui";
 import type { Key } from "./i18n";
+import { useQueryState } from "./useQuery";
+import { QueryStatus } from "./QueryStatus";
+
+/** Изменение показателя к предыдущему периоду: стрелка и процент (при нулевой базе — прочерк). */
+function Delta({ d }: { d?: KpiDelta }) {
+  if (!d) return null;
+  if (d.percent === null) return <em className="delta flat">—</em>;
+  const dir = d.percent > 0 ? "up" : d.percent < 0 ? "down" : "flat";
+  const arrow = dir === "up" ? "▲" : dir === "down" ? "▼" : "●";
+  const text = Math.abs(d.percent).toLocaleString(
+    document.documentElement.lang || undefined,
+    { maximumFractionDigits: 1 },
+  );
+  return (
+    <em className={`delta ${dir}`}>
+      {arrow} {dir === "down" ? "−" : dir === "up" ? "+" : ""}
+      {text}%
+    </em>
+  );
+}
+
+/** Последние проведённые документы и быстрые переходы: история и умные перемещения. */
+function RecentOperations() {
+  const { data, t, money, navigate } = useUI();
+  const stores = new Map(data.stores.map((s) => [s.id, s.name]));
+  const recent = data.documents.slice(0, 6);
+  if (!recent.length) return null;
+  return (
+    <section className="panel" aria-label={t("dbRecent")}>
+      <h2>{t("dbRecent")}</h2>
+      <Table
+        headers={[t("date"), t("operation"), t("store"), t("total")]}
+        rows={recent.map((d) => [
+          new Date(d.created).toLocaleString(),
+          t(d.kind as Key),
+          stores.get(d.store) ?? "—",
+          money(d.total),
+        ])}
+      />
+      <div className="row-actions">
+        <button data-help-id="Dashboard.001" onClick={() => navigate("history")}>{t("history")}</button>
+        <button data-help-id="Dashboard.002" onClick={() => navigate("smartmove")}>{t("smartmove")}</button>
+      </div>
+    </section>
+  );
+}
+
 export function Dashboard({ extended = false }: { extended?: boolean }) {
   const { data, t, money, quantity } = useUI();
   const m = data.metrics;
+  const query = useQueryState<KpiCompare>("kpiCompare", {});
+  const cmp = query.data;
+  const deltas = cmp?.deltas ?? null;
   const cards = [
     {
       label: t("revenue"),
       value: money(m.revenue),
       hint: t("today") + ": " + money(m.today),
+      delta: deltas?.revenue,
     },
     {
       label: t("grossProfit"),
       value: money(m.grossProfit),
       hint: t("costOfSales") + ": " + money(m.cost),
+      delta: deltas?.profit,
     },
     {
       label: t("salesCount"),
       value: String(m.sales),
       hint: t("average") + ": " + money(m.average),
+      delta: deltas?.sales,
     },
     {
       label: t("inventoryValue"),
       value: money(m.inventoryValue),
       hint: t("low") + ": " + m.low,
+      delta: undefined,
     },
   ];
   const max = Math.max(1, ...m.daily.map((d) => Math.abs(d.revenue)));
@@ -34,12 +90,18 @@ export function Dashboard({ extended = false }: { extended?: boolean }) {
     .join(" ");
   return (
     <>
+      <QueryStatus query={query} />
       <div className="kpis">
         {cards.map((c, i) => (
-          <article className={"kpi kpi-" + i} key={c.label}>
+          <article className={"kpi kpi-" + i} key={c.label} tabIndex={0} data-help-metric={["revenue", "profit", "sales", "inventory"][i]}>
             <p>{c.label}</p>
             <strong>{c.value}</strong>
             <span>{c.hint}</span>
+            {c.delta && (
+              <span className="kpi-delta" title={t("anVsPrev")}>
+                <Delta d={c.delta} /> {t("anVsPrev")}
+              </span>
+            )}
           </article>
         ))}
       </div>
@@ -100,7 +162,7 @@ export function Dashboard({ extended = false }: { extended?: boolean }) {
         <section className="panel">
           <h2>{t("top")}</h2>
           {m.top.length ? (
-            <div className="rank-list">
+            <div className="rank-list" tabIndex={0} role="region" aria-label={t("top")}>
               {m.top.map((r, i) => (
                 <div className="rank-row" key={r.name}>
                   <span className="rank">{i + 1}</span>
@@ -135,8 +197,20 @@ export function Dashboard({ extended = false }: { extended?: boolean }) {
             headers={[t("category"), t("revenue")]}
             rows={m.categories.map((r) => [r.name, money(r.revenue)])}
           />
+          {extended && (
+            <PieChart
+              items={m.categories.map((r) => ({
+                label: r.name,
+                value: r.revenue,
+              }))}
+              format={money}
+              label={t("anCatShare")}
+              other={t("anOther")}
+            />
+          )}
         </section>
       </div>
+      {!extended && <RecentOperations />}
       {extended && (
         <section className="panel">
           <h2>{t("analytics")}</h2>

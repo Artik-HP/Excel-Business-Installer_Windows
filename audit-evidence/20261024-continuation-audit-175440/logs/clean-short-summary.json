@@ -1,0 +1,51 @@
+[
+  {
+    "name": "ui-u04-repeat",
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-ui-u04-repeat.txt",
+    "exitCode": 0,
+    "started": "2026-10-24T16:13:09.5204919Z",
+    "finished": "2026-10-24T16:13:21.1007529Z"
+  },
+  {
+    "name": "ui-dev-final",
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-ui-dev-final.txt",
+    "exitCode": 0,
+    "started": "2026-10-24T16:13:21.1516429Z",
+    "finished": "2026-10-24T16:22:58.3103082Z"
+  },
+  {
+    "name": "builder",
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-builder.txt",
+    "exitCode": 0,
+    "started": "2026-10-24T16:22:58.3454521Z",
+    "finished": "2026-10-24T16:26:40.3543935Z"
+  },
+  {
+    "name": "verify-package",
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-verify-package.txt",
+    "exitCode": 0,
+    "started": "2026-10-24T16:26:40.3561687Z",
+    "finished": "2026-10-24T16:26:40.9698936Z"
+  },
+  {
+    "name": "ui-packaged",
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-ui-packaged.txt",
+    "exitCode": 0,
+    "started": "2026-10-24T16:26:40.9715872Z",
+    "finished": "2026-10-24T16:35:46.8903488Z"
+  },
+  {
+    "name": "portable-smoke",
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-portable-smoke.txt",
+    "exitCode": 0,
+    "started": "2026-10-24T16:35:46.9151921Z",
+    "finished": "2026-10-24T16:35:52.6103471Z"
+  },
+  {
+    "name": "unpacked-smoke",
+    "log": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261024-continuation-audit-175440\\logs\\clean-unpacked-smoke.txt",
+    "exitCode": 0,
+    "started": "2026-10-24T16:35:52.6118828Z",
+    "finished": "2026-10-24T16:35:54.8564129Z"
+  }
+]

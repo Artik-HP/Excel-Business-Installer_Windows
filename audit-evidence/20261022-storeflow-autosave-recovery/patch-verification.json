@@ -1,0 +1,184 @@
+{
+  "baseHead": "7d171b30e361a2d8928e647a0ff17fb3cb7f0810",
+  "baseline": "D:\\Проекты\\AI_BOT\\storeflow-autosave-recovery-20261022\\baseline",
+  "project": "D:/Проекты/bisness-excel-desktop/Excel-Business-Installer_Windows",
+  "patch": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\audit-evidence\\20261022-storeflow-autosave-recovery\\STAGE_DELTA.patch",
+  "sha256": "c041b0e149d68d6940eb4d7ea1b4e07da9e6a29b0cef8b032e7be3e12a67ec49",
+  "forward": true,
+  "afterHashes": true,
+  "reverse": true,
+  "baselineRestored": true,
+  "verification": "D:\\Проекты\\AI_BOT\\storeflow-autosave-recovery-20261022\\verify-patch-4j8rAv",
+  "changed": [
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "before": "6d2a6efc47cc74c52e89b289fe5a9e644156702ac855d2f2047312eba54cc34e",
+      "after": "eb0db9cf061d290e44b2b95ec9dbd062a43f9c65035c296e72cd189897b3149a"
+    },
+    {
+      "path": "docs/BACKGROUND.md",
+      "before": "5624f11fa23d9c72e7c6d26ebc2227ab6404cb108beff13591afd9426a1c1804",
+      "after": "0c8fa5693395f8e974a7d7bd836b838e0a5f3080a8d0aec3d073945e33c7263f"
+    },
+    {
+      "path": "docs/EXCEL_MODULE.md",
+      "before": "80204f0a24ccb43ee458c9a80c09467798d2d83f4928d76d07fab50e174b05b7",
+      "after": "ea6b6f9d82d47030d34e42d072793dddfde0f07a8aa415535844746873b7dc87"
+    },
+    {
+      "path": "docs/KNOWN_LIMITATIONS.md",
+      "before": "ae57ba879e40a6eb4f889ed00128b989e455bf20d42f0f92e26b7aa67ddd72d6",
+      "after": "4d3183d9eeee723bc8b44dd9b43638e81c37e5b6c9fbefeb1b04e73feb11a8fc"
+    },
+    {
+      "path": "docs/REQUIREMENTS_MATRIX.md",
+      "before": "299364c935ddfb080b84cec95e17b2a0427970ab41e16b3b48b3d661b2ea7f33",
+      "after": "8be5a9cd3e606a3f98393862f80aadc451334666de96a9da55bedb3ff789e46f"
+    },
+    {
+      "path": "docs/TRADING.md",
+      "before": "bf9ef06d592fc3f8432affc75ada370b9cca856429fb870f70ba330e4e3f7f3c",
+      "after": "6c1e9c720efb8a15e0337f1a08dc2716a456c37762ea6f36be048351066917ef"
+    },
+    {
+      "path": "docs/TRADING_AUTOSAVE_RECOVERY_20261022.md",
+      "before": null,
+      "after": "d030e941ab4ea066247d972b295d86f514d9d4d74615285bd5c643234135cfb4"
+    },
+    {
+      "path": "docs/TRADING_SESSIONS_20261022.md",
+      "before": "a4e00dcfd38a85ad24da55053828995c378cd53d5bc8cfe036feea8b013f3c16",
+      "after": "d172c0d97312202159b3392de53380c7b29bb7a6bdcee625eda8f421f83ac7e6"
+    },
+    {
+      "path": "docs/USER_GUIDE_RU.md",
+      "before": "41ee68a719c423a904ed8786b04a14fdd9d114abd77bc0243ab6c71aaa9f785e",
+      "after": "bc31baa24aaaf74495ee7ba01f732bc3e7e6015a363e1c9ebf8b1375fb0d2c05"
+    },
+    {
+      "path": "src/core/modules/trading.ts",
+      "before": "d3ffb7faeab9e5ffea57528df1cf917e73f8500e55af7b6a6b6e711d8990c999",
+      "after": "9b3187f2ec0364efa39d644e1906fdc305de90e114a5d0eb98930d3064508448"
+    },
+    {
+      "path": "src/core/modules/types.ts",
+      "before": "1f6b5cd0f1e77d7cf1be8a6ec1f767fdda16ba6efff508e6bfd3f84e792591a8",
+      "after": "fae660f0aeb901c4a1a98df2a816d1727f04fe0d21e8fefc778ae14b5b5ef21a"
+    },
+    {
+      "path": "src/core/service.ts",
+      "before": "2a9e7f135cebc524c8d9b34dd348fffd6d9c5e2fb1fc3c7ac536e004e96a02e2",
+      "after": "62405e178d90dda95f8e17cb03cd868025a8d4c608b8d6b8f18acce79cbed5e7"
+    },
+    {
+      "path": "src/core/trading/recovery.ts",
+      "before": null,
+      "after": "59a5d97c8dbd5734294abea9563e0cd8f615f9e767202964824b85eb8a775345"
+    },
+    {
+      "path": "src/core/trading/session-file.ts",
+      "before": "57844e880b449ed0a80149c5797ff36e430def7b01bf6807b55546c093ca7fc4",
+      "after": "c9ac10eb039fb7ce7363c9e2d4eff41040f689022606caabbaa39ce0f3aaabf7"
+    },
+    {
+      "path": "src/core/trading/workbook.ts",
+      "before": "22bf828ada9d6865a0e2693af5bc36a2b23cd73f3c8c6ef12fc674456a4cb556",
+      "after": "fd6a04f6fa37794b3a2e1ddef49cdda6ae75fbc98827e176bc74d615f3059474"
+    },
+    {
+      "path": "src/core/worker.ts",
+      "before": "3f77dd568619e956582304c55a992b1f44cf746abd183ab67bc2baae08813d19",
+      "after": "a4039eaf6fbcde1d8cdaa2e9f878b7f54594a58335dad1b38032e4558660f4e4"
+    },
+    {
+      "path": "src/main.ts",
+      "before": "7251b2ac757a5d5af1409cb1d15cee0bc5b52b598683a9ed4b5a8efb5747da97",
+      "after": "0b32999ca3fb85cc8d8c154fbdc349b8a38f672a89aa5b606f8de02456bd803a"
+    },
+    {
+      "path": "src/preload.ts",
+      "before": "713d400232c99c17a79f4a76b58ef41463144ae29c72c80f2955aafe058d45b7",
+      "after": "39e6fe01672466b3e41340c7005bd6c3da9edf392da684f8e40ae76dc6eaf483"
+    },
+    {
+      "path": "src/renderer/App.tsx",
+      "before": "e9e7203f0169dd8229dde70c2c269c8526a1c3a246cd56c7dd4fdcf42afddc5b",
+      "after": "ddaac4e03cf7e98447c2687a88e5977d08cd2cfbf494e3eaa6373004b7f5196a"
+    },
+    {
+      "path": "src/renderer/TradeWorkspace.tsx",
+      "before": "c7838814d88e3876876c366bc098e7c7cde13b58a241177172d19812806e637d",
+      "after": "0a92acc24ba1de669e79efae9d73e89f9e7983dc62d5ad7e49a063e3a08caec6"
+    },
+    {
+      "path": "src/renderer/locales/trading.ts",
+      "before": "7d13997cedf5f2e23f9109fbbb76b62a16dec06ad8750f617ba309620681f49b",
+      "after": "aaf1d21665d3e1f820bb29574941c17924465035e60a45f2cf5a5960c269fff0"
+    },
+    {
+      "path": "src/renderer/trade-autosave.ts",
+      "before": null,
+      "after": "ed3b0526aad9645dd7cf0166588518f56059e52d8869ab1ec82bb0dec1fd4359"
+    },
+    {
+      "path": "src/renderer/trade-lifecycle.ts",
+      "before": null,
+      "after": "70a52b468c06037b9b3cdea85317b01a6e4be920f4ebb2065a40ddcb7586da5a"
+    },
+    {
+      "path": "src/renderer/ui.tsx",
+      "before": "d7b24046c427b991f144d52586e81fcd76823e37648ac8812447fb63e7959c24",
+      "after": "8e025339d33fa2acaaf92c6f585c61ea841381de73aaad3d8bbae93306ca7cc6"
+    },
+    {
+      "path": "src/shared/contracts.ts",
+      "before": "68c58c555afb8397138b40acc05d0ab8d227254baa81f6b5154409b078d9196c",
+      "after": "e729df67801a87a087f7e405e22827a445ce752636fe337ed87704cb6f53e2fc"
+    },
+    {
+      "path": "src/shared/error-catalog.ts",
+      "before": "f7ad84eb646c9f1ba81090c7e7db11a1a1461738062aeb2063e6c567649d1f23",
+      "after": "a5b8b7224baede1d75a75dd6ab2f3731445b9b77f56538221d7083a24ef3c53e"
+    },
+    {
+      "path": "src/shared/permissions.ts",
+      "before": "52ab383a8d8ceed4aec80e1c6536f76c51d40921ff8342d914b38e2880989126",
+      "after": "7e19fa8f0a1febf1931f07a45bf9e05019b5774d0d8ab84f492a3832fb47d6fb"
+    },
+    {
+      "path": "src/shared/quiet.ts",
+      "before": "68d090eab796ba2ff28aeb081339f5de9686c6dd50fef6889f2a7cb9ce2e74a0",
+      "after": "1fd1030e55a4819749e3517f8cd2da72051b0075d53e56cb735d9e2c5988945d"
+    },
+    {
+      "path": "src/shared/trading.ts",
+      "before": "35e59ddde4563962fd8ca5e15eff7c278a700a46ae2e1939ded0f3e26eed0a77",
+      "after": "1d501dd86505c563e3440864754e6b5cdd25084906ebb398ca179e7bffb22b69"
+    },
+    {
+      "path": "test/trade-autosave.test.ts",
+      "before": null,
+      "after": "44a010ab9af720d5be62d48ec5466c228cb7fc58e32183185955f159c0d76760"
+    },
+    {
+      "path": "test/trade-lifecycle.test.ts",
+      "before": null,
+      "after": "eb5808795c313470031b39537ca1b1ee9bf8f7ff15db9533e7da1902edbed7a1"
+    },
+    {
+      "path": "test/trade-recovery.test.ts",
+      "before": null,
+      "after": "4165bb8e88de2f759ea83858b8a8a880c31f156caebabbe57b4cd14c415676c8"
+    },
+    {
+      "path": "test/ui/app.spec.ts",
+      "before": "80d4e9f0748849a237ef14ad1356e5175b0073de6a8db3f8e464240ac60edc5c",
+      "after": "a02323dbab02bdb8f969c2094ffb1ecd82925c916c2bcf9dbe545d286372780b"
+    },
+    {
+      "path": "test/ui/trade-recovery.spec.ts",
+      "before": null,
+      "after": "dce5311da90b6de704e3e1c6c4f3b5df97276fade36ee545b383acc0a281680b"
+    }
+  ]
+}

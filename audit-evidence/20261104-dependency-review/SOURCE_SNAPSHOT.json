@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "directory": "local-work/archives/20261104-dependency-review-final",
+  "archive": {
+    "file": "SOURCE.zip",
+    "bytes": 3397350,
+    "sha256": "84b61c5bddb220a789b3a3fee2568681a9b7601900e78367859aa3e460bd3139"
+  },
+  "verification": {
+    "ok": true,
+    "files": 681,
+    "zipCrcValid": true,
+    "allHashesMatch": true,
+    "bundleValid": true,
+    "restored": true,
+    "restoredDirectory": "D:\\PROGECT_VS_CODE\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\20261104-dependency-review-final\\restore-check",
+    "currentSourceMatches": true,
+    "headUnchanged": true,
+    "checkedAt": "2026-11-03T22:33:43.206Z"
+  }
+}

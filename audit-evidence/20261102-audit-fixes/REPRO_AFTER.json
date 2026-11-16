@@ -1,0 +1,153 @@
+{
+  "root": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261102-deep-audit\\proof-jNXQYk",
+  "results": [
+    {
+      "id": "A01-mixed-fractional-weights",
+      "executed": true,
+      "evidence": {
+        "ok": true,
+        "problems": [],
+        "turnover": {
+          "A": 1,
+          "B": 0.5
+        },
+        "expected": {
+          "A": 20000,
+          "B": 10000
+        },
+        "actual": [
+          {
+            "to": "A",
+            "qty": 20000
+          },
+          {
+            "to": "B",
+            "qty": 10000
+          }
+        ]
+      }
+    },
+    {
+      "id": "A02-stale-license-lock",
+      "executed": true,
+      "evidence": {
+        "childExit": 0,
+        "lockExists": true,
+        "restart": "STATE_LOCKED"
+      }
+    },
+    {
+      "id": "A03-clock-repair-restart",
+      "executed": true,
+      "evidence": {
+        "activated": {
+          "status": "activated",
+          "writable": true
+        },
+        "storedStartAfterLastSeen": false,
+        "restarted": {
+          "status": "activated",
+          "writable": true
+        }
+      }
+    },
+    {
+      "id": "A04-connector-stale-success",
+      "executed": true,
+      "evidence": {
+        "response": {
+          "ok": false,
+          "message": "Настройки подключения изменились во время запроса. Повторите проверку с текущими настройками"
+        },
+        "currentOwner": "new",
+        "currentStatus": "pending"
+      }
+    },
+    {
+      "id": "A05-connector-invalid-health",
+      "executed": true,
+      "evidence": {
+        "response": {
+          "ok": false,
+          "message": "Neon backend не подтвердил работоспособность и поддерживаемую схему StoreFlow"
+        },
+        "status": "error"
+      }
+    },
+    {
+      "id": "A06-demo-suppresses-real-backup",
+      "executed": true,
+      "evidence": {
+        "demoCreated": true,
+        "realCreated": true,
+        "realAutomaticArchives": 1
+      }
+    },
+    {
+      "id": "A07-trade-export-text-corruption",
+      "executed": true,
+      "evidence": {
+        "expected": "_x0041_\rZ",
+        "independentSheetJS": "_x0041_\rZ",
+        "independentExcelJS": "_x005F_x0041_\rZ",
+        "ownReader": "_x0041_\rZ",
+        "corrupted": false
+      }
+    },
+    {
+      "id": "A08-xlsx-read-missing-unescape",
+      "executed": true,
+      "evidence": {
+        "xmlText": "line_x000D_end",
+        "expectedBySpecification": "line\rend",
+        "independentSheetJS": "line\rend",
+        "ownReader": "line\rend",
+        "corrupted": false
+      }
+    },
+    {
+      "id": "A09-installer-cache-growth",
+      "executed": true,
+      "evidence": {
+        "downloadsOfSameAsset": 3,
+        "filesAfterRestart": 1,
+        "priorDownloadUsable": false,
+        "installExecuted": false
+      }
+    },
+    {
+      "id": "A10-session-restore-canonical-temp",
+      "executed": true,
+      "evidence": {
+        "validBefore": true,
+        "tempPathCanonicalized": true,
+        "sessionError": null,
+        "recoveryError": null,
+        "originalAndCheckpointRetained": true,
+        "verifiedOriginalFiles": 2
+      }
+    },
+    {
+      "id": "A11-generated-guide-crlf",
+      "executed": true,
+      "evidence": {
+        "gitFilterExit": 0,
+        "checkoutHasCRLF": false,
+        "sameContentAfterNewlineNormalization": false,
+        "strictFreshnessAssertionPasses": false,
+        "htmlStrictAssertionPasses": true
+      }
+    },
+    {
+      "id": "C01-independent-ledger-invariants",
+      "executed": true,
+      "evidence": {
+        "cases": 60,
+        "idempotency": true,
+        "fullReturnConservesMoneyAndQuantity": true,
+        "failedOversellAtomic": true,
+        "postedDocumentsImmutable": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "path": ".gitignore",
+    "before": "0de9926158c5462119297ae2c8b02f094e24219ccd28f68bffecb02c37e64dab",
+    "after": "1411a3d1a50b092f9aeb74d2577c4ac710ac939037bf8b81597917cd42e875b3"
+  },
+  {
+    "path": "AGENTS.md",
+    "before": "4b7a90ce39053b019e3754039ddb15ef6103d6b4d87038aba2de657053b64784",
+    "after": "84a1b705d3bb4a784a50d60dd01eb9323cb70733cb204d748e91450094482b7b"
+  },
+  {
+    "path": "eslint.config.mjs",
+    "before": "ccca147c18392732e44e097c258d2e77b1c7addc9d9611bd8882234443becaf9",
+    "after": "69a135ba0b800f2861d34362d8e941d0acbcfe04cc6a2cfebb34c83873b0210d"
+  }
+]

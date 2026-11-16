@@ -335,8 +335,7 @@ it.each(["total", "fractional"])(
       changed.run("DROP TRIGGER documents_immutable");
       changed.run("UPDATE documents SET total=total+1 WHERE id=?", sale.id);
       changed.db.exec(trigger);
-    }
-    else changed.run("UPDATE products SET cost=1.5 WHERE id=?", product.id);
+    } else changed.run("UPDATE products SET cost=1.5 WHERE id=?", product.id);
     changed.close();
     await expect(svc.restore(file)).rejects.toThrow(
       kind === "total" ? "Итоги документов" : "суммы или количества",
