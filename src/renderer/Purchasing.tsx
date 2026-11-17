@@ -12,10 +12,11 @@ import { mulDiv, scaled } from "../core/numbers";
 import { HISTORY_LIST } from "../shared/limits";
 import type { Key } from "./i18n";
 import { OrdersTab } from "./PurchaseOrders";
+import { QueryStatus } from "./QueryStatus";
 import { Field, MoreRows, Table, useUI, errorText } from "./ui";
+import { useQueryState } from "./useQuery";
 
 // Раздел «Закупки»: расчёт заказа, заказы поставщикам, сравнение цен.
-const swallow = () => {};
 type Tab = "plan" | "orders" | "compare";
 const tabs: [Tab, Key][] = [
   ["plan", "poTabPlan"],
@@ -339,37 +340,35 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
 }
 
 function CompareTab() {
-  const { t, act, data, money, quantity } = useUI();
+  const { t, money, quantity } = useUI();
   const [search, setSearch] = useState("");
-  const [rows, setRows] = useState<PriceCompareRow[]>([]);
-  useEffect(() => {
-    let live = true;
-    setRows([]);
-    const timer = setTimeout(() => {
-      void act<PriceCompareRow[]>("priceCompare", {
-        search,
-        limit: HISTORY_LIST.priceCompare.page,
-      })
-        .then((result) => { if (live) setRows(result); })
-        .catch(swallow);
-    }, 250);
-    return () => { live = false; clearTimeout(timer); };
-  }, [search, data]);
+  const { page, max } = HISTORY_LIST.priceCompare;
+  const [limit, setLimit] = useState<number>(page);
+  const query = useQueryState<PriceCompareRow[]>("priceCompare", { search: search.trim(), limit });
+  const rows = query.data ?? [];
   return (
     <section className="panel no-padding">
       <div className="pad">
         <p className="footnote">{t("poCmpHint")}</p>
         <GuidedInput data-help-id="Purchasing.014"
-          aria-label={t("search")}
-          placeholder={t("search")}
+          type="search"
+          aria-label={t("poCmpSearch")}
+          placeholder={t("poCmpSearch")}
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          maxLength={300}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setLimit(page);
+          }}
         />
+        <QueryStatus query={query} />
       </div>
-      {!rows.length ? (
+      {query.data && !rows.length && (
         <p className="pad">{t("poCmpNone")}</p>
-      ) : (
+      )}
+      {rows.length > 0 && (
         <Table
+          variableRowHeight
           headers={[
             t("sku"),
             t("name"),
@@ -399,7 +398,10 @@ function CompareTab() {
       )}
       <MoreRows
         shown={rows.length}
-        limit={HISTORY_LIST.priceCompare.page}
+        limit={limit}
+        max={max}
+        onMore={() => setLimit((n) => Math.min(n + page, max))}
+        messages={{ more: "poCmpMore", max: "poCmpMax" }}
       />
     </section>
   );

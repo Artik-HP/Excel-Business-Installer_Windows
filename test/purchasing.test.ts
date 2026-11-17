@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -691,6 +691,43 @@ describe("Price comparison and export", () => {
     });
     const after = await run<PriceCompareRow[]>(c.svc, "priceCompare", {});
     expect(after[0].offers).toHaveLength(1);
+  });
+  it("ranks before limiting and reads ranked prices and offers from the same SQLite snapshot", async () => {
+    const c = setup();
+    const add = (product: string, supplier: string, price: number) =>
+      run(c.svc, "productSupplierSave", { product, supplier, price });
+    await add(c.coffee.id, c.alpha.id, 100);
+    await add(c.coffee.id, c.beta.id, 300);
+    await add(c.sugar.id, c.alpha.id, 0);
+    const other = new Database(c.svc.db.file);
+    const readOffers = c.svc.db.iterate.bind(c.svc.db);
+    const changePrice = vi.spyOn(c.svc.db, "iterate").mockImplementationOnce((sql, ...params) => {
+      other.run("UPDATE product_suppliers SET price=? WHERE product=? AND supplier=?", 400, c.coffee.id, c.alpha.id);
+      return readOffers(sql, ...params);
+    });
+    try {
+      const before = await run<PriceCompareRow[]>(c.svc, "priceCompare", { limit: 1 });
+      expect(changePrice).toHaveBeenCalledOnce();
+      expect(before).toMatchObject([{
+        sku: "C-1",
+        bestPrice: 100,
+        bestSupplier: c.alpha.id,
+        spreadPercent: 200,
+        offers: [{ price: 100 }, { price: 300 }],
+      }]);
+      const after = await run<PriceCompareRow[]>(c.svc, "priceCompare", { search: "кофе" });
+      expect(after).toMatchObject([{
+        sku: "C-1",
+        bestPrice: 300,
+        bestSupplier: c.beta.id,
+        spreadPercent: 33.3,
+        offers: [{ price: 300 }, { price: 400 }],
+      }]);
+      expect(await run<PriceCompareRow[]>(c.svc, "priceCompare", { search: "S-1" })).toEqual([]);
+    } finally {
+      changePrice.mockRestore();
+      other.close();
+    }
   });
   it("exports an order with supplier codes and a total row", async () => {
     const c = setup();

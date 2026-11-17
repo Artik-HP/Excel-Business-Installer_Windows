@@ -164,11 +164,13 @@ export function MoreRows({
   limit,
   max,
   onMore,
+  messages = { more: "moreMayBe", max: "moreMax" },
 }: {
   shown: number;
   limit: number;
   max?: number;
   onMore?: () => void;
+  messages?: { more: Key; max: Key };
 }) {
   const { t } = useUI();
   if (shown < limit) return null;
@@ -176,16 +178,16 @@ export function MoreRows({
   return (
     <div className="pagination">
       <span role="status">
-        {t("moreMayBe").replace("{n}", String(shown))}
+        {t(messages.more).replace("{n}", String(shown))}
       </span>
       {onMore && (
-        <HelpButton data-help-disabled-reason={atMax ? t("moreMax").replace("{n}", String(max)) : ""} data-help-id="ui.002" disabled={atMax} onClick={onMore}>
+        <HelpButton data-help-disabled-reason={atMax ? t(messages.max).replace("{n}", String(max)) : ""} data-help-id="ui.002" disabled={atMax} onClick={onMore}>
           {t("stMore")}
         </HelpButton>
       )}
       {atMax && (
         <span className="footnote" role="status">
-          {t("moreMax").replace("{n}", String(max))}
+          {t(messages.max).replace("{n}", String(max))}
         </span>
       )}
     </div>
@@ -197,11 +199,12 @@ const OVERSCAN = 12;
 const VIEW_HEIGHT = 560;
 
 type TableProps = { headers: string[]; rows: ReactNode[][] };
-export function Table(props: TableProps) {
-  return props.rows.length >= VIRTUAL_FROM ? (
+export function Table({ variableRowHeight = false, ...props }: TableProps & { variableRowHeight?: boolean }) {
+  const long = props.rows.length >= VIRTUAL_FROM;
+  return long && !variableRowHeight ? (
     <VirtualTable key={props.headers.join("|")} {...props} />
   ) : (
-    <PlainTable {...props} />
+    <PlainTable {...props} bounded={long} />
   );
 }
 
@@ -298,9 +301,29 @@ function VirtualTable({ headers, rows }: TableProps) {
   );
 }
 
-function PlainTable({ headers, rows }: TableProps) {
+function PlainTable({ headers, rows, bounded }: TableProps & { bounded: boolean }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [scrollable, setScrollable] = useState(false);
+  useLayoutEffect(() => {
+    const element = box.current;
+    const table = element?.firstElementChild;
+    if (!element || !table) return;
+    const update = () => setScrollable(
+      element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight,
+    );
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    observer.observe(table);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <div className="table-wrap">
+    <div
+      className="table-wrap"
+      ref={box}
+      tabIndex={scrollable ? 0 : undefined}
+      style={bounded ? { maxHeight: VIEW_HEIGHT } : undefined}
+    >
       <table>
         <thead>
           <tr>

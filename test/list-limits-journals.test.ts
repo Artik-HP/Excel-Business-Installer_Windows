@@ -129,6 +129,25 @@ describe("журнал документов и источники для печ�
     expect(actions.docJournal.safeParse({ limit: LIST_LIMIT_MAX + 1 }).success).toBe(false);
   });
 
+  it("filters old journal records before applying the limit and treats LIKE characters literally", async () => {
+    const { svc } = build();
+    const old = randomUUID();
+    svc.db.run(
+      "INSERT INTO doc_journal(id,kind,number,title,created,status,lang,model) VALUES(?,?,?,?,?,?,?,?)",
+      old, "offer", "КП-001%_\\", "Чёрный чай", stamp(0), "cancelled", "ru", "{}",
+    );
+    svc.db.run(
+      "INSERT INTO doc_journal(id,kind,number,title,created,status,lang,model) VALUES(?,?,?,?,?,?,?,?)",
+      randomUUID(), "invoice", "КП-001abc", "Чёрный чай", stamp(1), "issued", "ru", "{}",
+    );
+    const find = (input: object) => run<JournalRow[]>(svc, "docJournal", { limit: 1, ...input });
+    expect(await find({ search: "001%_\\" })).toMatchObject([{ id: old }]);
+    expect(await find({ search: " ЧЕРНЫЙ  ЧАЙ ", kind: "offer", status: "cancelled" })).toMatchObject([{ id: old }]);
+    expect(await find({ search: "черный чай", kind: "offer", status: "issued" })).toEqual([]);
+    expect(actions.docJournal.safeParse({ status: "draft" }).success).toBe(false);
+    expect(actions.docJournal.safeParse({ search: "x".repeat(301) }).success).toBe(false);
+  });
+
   it(`источники для печати: ${LIST_PAGE} по умолчанию, «ещё» доводит до всех`, async () => {
     const { svc, store } = build();
     svc.db.transaction(() => {

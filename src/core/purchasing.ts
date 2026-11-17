@@ -20,7 +20,7 @@ import {
 import type { ExcelSheet } from "../shared/contracts.js";
 import type { Ledger } from "./ledger.js";
 import { mulDiv, scaled } from "./numbers.js";
-import { likePattern } from "./search-fold.js";
+import { foldQuery, likePattern } from "./search-fold.js";
 import { EXPECTED_SQL, INCOMING_SQL, RESERVED_SQL } from "./availability.js";
 import {
   planReorder,
@@ -738,51 +738,55 @@ export class Purchasing {
 
   // ---------- сравнение цен ----------
   compare(search: string, limit: number): PriceCompareRow[] {
-    const pattern = likePattern(search);
-    const products = this.db.all<{
-      product: string;
-      sku: string;
-      name: string;
-      unit: string;
-      cost: number;
-    }>(
-      `SELECT p.id product,p.sku,p.name,p.unit,p.cost FROM products p WHERE p.active=1 AND (?='' OR storeflow_fold(p.name) LIKE ? ESCAPE '\\' OR storeflow_fold(p.sku) LIKE ? ESCAPE '\\') AND EXISTS(SELECT 1 FROM product_suppliers ps JOIN suppliers s ON s.id=ps.supplier WHERE ps.product=p.id AND ps.price>0 AND s.active=1)`,
-      search,
-      pattern,
-      pattern,
-    );
-    const offers = this.offers();
-    const rows: PriceCompareRow[] = products.map((p) => {
-      const list = (offers.get(p.product) ?? [])
-        .filter((o) => o.price > 0)
-        .sort((a, b) => a.price - b.price);
-      const best = list[0];
-      const worst = list.at(-1);
-      return {
-        ...p,
-        offers: list.map((o) => ({
-          supplier: o.supplier,
-          supplierName: o.supplierName,
-          price: o.price,
-          code: o.code,
-          moq: o.moq,
-          leadDays: o.leadDays,
-          currency: o.currency,
-          primary: o.primary,
-        })),
-        bestSupplier: best?.supplier ?? null,
-        bestPrice: best?.price ?? null,
-        spreadPercent:
-          best && worst && list.length > 1
-            ? Math.round(((worst.price - best.price) / best.price) * 1000) / 10
-            : 0,
-      };
+    const query = foldQuery(search);
+    const pattern = likePattern(query);
+    type Offer = PriceCompareRow["offers"][number];
+    type Product = Pick<PriceCompareRow, "product" | "sku" | "name" | "unit" | "cost">;
+    return this.db.readSnapshot(() => {
+      // Для ранжирования достаточно диапазона цен. Полные предложения
+      // читаются после ограничения выдачи и в том же снимке SQLite.
+      const products = this.db.all<Product & { low: number; high: number }>(
+        `SELECT p.id product,p.sku,p.name,p.unit,p.cost,MIN(ps.price) low,MAX(ps.price) high
+         FROM products p
+         CROSS JOIN product_suppliers ps ON ps.product=p.id
+         JOIN suppliers s ON s.id=ps.supplier
+         WHERE p.active=1 AND ps.price>0 AND s.active=1
+           AND (?='' OR storeflow_fold(p.name) LIKE ? ESCAPE '\\' OR storeflow_fold(p.sku) LIKE ? ESCAPE '\\')
+         GROUP BY p.rowid ORDER BY p.rowid`,
+        query,
+        pattern,
+        pattern,
+      );
+      const ranked = products.map(({ low, high, ...product }) => ({
+        ...product,
+        bestPrice: low,
+        spreadPercent: Math.round(((high - low) / low) * 1000) / 10,
+      }));
+      ranked.sort((a, b) => b.spreadPercent - a.spreadPercent || a.name.localeCompare(b.name));
+      const rows: PriceCompareRow[] = ranked.slice(0, limit).map((product) => ({
+        ...product,
+        offers: [],
+        bestSupplier: null,
+      }));
+      if (!rows.length) return rows;
+      const byId = new Map(rows.map((row) => [row.product, row]));
+      const offers = this.db.iterate<Omit<Offer, "primary"> & { product: string; isPrimary: number | null }>(
+        `SELECT ps.product,ps.supplier,s.name supplierName,ps.price,ps.code,ps.moq,
+                COALESCE(NULLIF(ps.leadDays,0),s.leadDays) leadDays,s.currency,
+                p.supplier=ps.supplier isPrimary
+         FROM json_each(?) ids
+         CROSS JOIN product_suppliers ps ON ps.product=ids.value
+         JOIN products p ON p.id=ps.product
+         JOIN suppliers s ON s.id=ps.supplier
+         WHERE ps.price>0 AND s.active=1
+         ORDER BY ids.key,ps.price,ps.rowid`,
+        JSON.stringify([...byId.keys()]),
+      );
+      for (const { product, isPrimary, ...offer } of offers) {
+        byId.get(product)!.offers.push({ ...offer, primary: isPrimary === 1 });
+      }
+      for (const row of rows) row.bestSupplier = row.offers[0].supplier;
+      return rows;
     });
-    return rows
-      .sort(
-        (a, b) =>
-          b.spreadPercent - a.spreadPercent || a.name.localeCompare(b.name),
-      )
-      .slice(0, limit);
   }
 }

@@ -1,5 +1,6 @@
 import { HelpButton } from "./HoverHelp";
-import { useEffect, useState } from "react";
+import { GuidedInput } from "./guidance";
+import { useState } from "react";
 import {
   numberedKinds,
   type DocBuild,
@@ -8,6 +9,8 @@ import {
 } from "../shared/documents";
 import { LIST_LIMIT_MAX, LIST_PAGE } from "../shared/limits";
 import { DocPreview } from "./DocPreview";
+import { QueryStatus } from "./QueryStatus";
+import { useQueryState } from "./useQuery";
 import type { Key } from "./i18n";
 import { Modal, MoreRows, Table, useUI, errorText } from "./ui";
 
@@ -20,26 +23,23 @@ export const numberedLabel = (kind: NumberedKind): Key =>
       : (kind as Key);
 
 /** Журнал сформированных документов: открыть, сохранить в файл или отменить. */
-export function DocJournal({ reload }: { reload: number }) {
+export function DocJournal() {
   const { t, act, busy, confirm } = useUI();
   const [kind, setKind] = useState<NumberedKind | "">("");
+  const [status, setStatus] = useState<JournalRow["status"] | "">("");
+  const [search, setSearch] = useState("");
   // Журнал отдаёт самые новые документы не больше `limit`; «ровно столько, сколько запрошено» значит «возможно, есть ещё».
   const [limit, setLimit] = useState(LIST_PAGE);
-  const [rows, setRows] = useState<JournalRow[]>([]);
   const [open, setOpen] = useState<DocBuild | null>(null);
-  const [tick, setTick] = useState(0);
   const [error, setError] = useState("");
-  const fail = (e: unknown) =>
-    setError(errorText(e));
-  useEffect(() => {
-    let live = true;
-    setRows([]);
-    setError("");
-    void act<JournalRow[]>("docJournal", { kind: kind || undefined, limit })
-      .then((result) => { if (live) setRows(result); })
-      .catch((e) => { if (live) fail(e); });
-    return () => { live = false; };
-  }, [kind, reload, tick, limit]);
+  const query = useQueryState<JournalRow[]>("docJournal", {
+    kind: kind || undefined,
+    status: status || undefined,
+    search: search.trim(),
+    limit,
+  });
+  const rows = query.data ?? [];
+  const fail = (e: unknown) => setError(errorText(e));
   const show = (row: JournalRow) =>
     void act<DocBuild>("docBuild", {
       source: { kind: "journal", id: row.id },
@@ -61,6 +61,18 @@ export function DocJournal({ reload }: { reload: number }) {
         </p>
       )}
       <div className="toolbar">
+        <GuidedInput
+          data-help-id="DocJournal.006"
+          type="search"
+          aria-label={t("docJournalSearch")}
+          placeholder={t("docJournalSearch")}
+          value={search}
+          maxLength={300}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setLimit(LIST_PAGE);
+          }}
+        />
         <label className="inline-check">
           {t("docJournalFilter")}
           <select data-help-id="DocJournal.001"
@@ -79,10 +91,27 @@ export function DocJournal({ reload }: { reload: number }) {
             ))}
           </select>
         </label>
+        <label className="inline-check">
+          {t("docStatus")}
+          <select
+            data-help-id="DocJournal.007"
+            value={status}
+            onChange={(e) => {
+              setStatus(e.target.value as JournalRow["status"] | "");
+              setLimit(LIST_PAGE);
+            }}
+          >
+            <option value="">{t("docAllStatuses")}</option>
+            <option value="issued">{t("docStatus_issued")}</option>
+            <option value="cancelled">{t("docStatus_cancelled")}</option>
+          </select>
+        </label>
       </div>
-      {rows.length === 0 ? (
-        <p>{t("docJournalEmpty")}</p>
-      ) : (
+      <QueryStatus query={query} />
+      {query.data && rows.length === 0 && (
+        <p>{t(kind || status || search.trim() ? "docJournalNoMatches" : "docJournalEmpty")}</p>
+      )}
+      {rows.length > 0 && (
         <Table
           headers={[
             t("docNumber"),
@@ -125,10 +154,12 @@ export function DocJournal({ reload }: { reload: number }) {
                   aria-label={`${t("docCancel")}: ${r.number}`}
                   onClick={() =>
                     void confirm(t("docCancelConfirm")).then((yes) => {
-                      if (yes)
+                      if (yes) {
+                        setError("");
                         void act("docCancel", { id: r.id })
-                          .then(() => setTick((n) => n + 1))
+                          .then(query.retry)
                           .catch(fail);
+                      }
                     })
                   }
                 >

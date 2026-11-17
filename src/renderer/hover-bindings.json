@@ -1605,8 +1605,24 @@
     "owner": "DocJournal",
     "tag": "button",
     "label": "{`${t(\"docCancel\")}: ${r.number}`}",
-    "handler": "{() =>\n                    void confirm(t(\"docCancelConfirm\")).then((yes) => {\n                      if (yes)\n                        void act(\"docCancel\", { id: r.id })\n                          .then(() => setTick((n) => n + 1))\n                          .catch(fail);\n                    })\n                  }",
+    "handler": "Confirm, cancel the issued document, then refresh the journal",
     "disabled": "{busy}"
+  },
+  "DocJournal.006": {
+    "file": "DocJournal.tsx",
+    "owner": "DocJournal",
+    "tag": "input",
+    "label": "{t(\"docJournalSearch\")}",
+    "handler": "Set the search text and reset the limit",
+    "disabled": ""
+  },
+  "DocJournal.007": {
+    "file": "DocJournal.tsx",
+    "owner": "DocJournal",
+    "tag": "select",
+    "label": "{t(\"docStatus\")}",
+    "handler": "Set the status filter and reset the limit",
+    "disabled": ""
   },
   "Documents.001": {
     "file": "Documents.tsx",
@@ -3923,8 +3939,8 @@
     "file": "Purchasing.tsx",
     "owner": "CompareTab",
     "tag": "GuidedInput",
-    "label": "{t(\"search\")}",
-    "handler": "{(e) => setSearch(e.target.value)}",
+    "label": "{t(\"poCmpSearch\")}",
+    "handler": "Set the product search and reset the limit",
     "disabled": ""
   },
   "QuickStart.001": {

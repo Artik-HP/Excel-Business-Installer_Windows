@@ -1937,7 +1937,7 @@ main:has(.assistant-page) > .page-heading {
 .table-wrap.virtual {
   overflow: auto;
 }
-.table-wrap.virtual:focus-visible {
+.table-wrap:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }

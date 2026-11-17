@@ -1181,6 +1181,20 @@
     "key": "docCancel",
     "disabled": "{busy}"
   },
+  "DocJournal.006": {
+    "file": "DocJournal.tsx",
+    "tag": "input",
+    "key": "docJournalSearch",
+    "disabled": "",
+    "text": "Ищет фрагмент номера или названия по всему журналу. Учитываются выбранные вид и статус документа."
+  },
+  "DocJournal.007": {
+    "file": "DocJournal.tsx",
+    "tag": "select",
+    "key": "docStatus",
+    "disabled": "",
+    "text": "Показывает выданные или отменённые документы. Фильтр только меняет выдачу и не изменяет сами документы."
+  },
   "Documents.001": {
     "file": "Documents.tsx",
     "tag": "button",
@@ -2849,7 +2863,7 @@
   "Purchasing.014": {
     "file": "Purchasing.tsx",
     "tag": "GuidedInput",
-    "key": "search",
+    "key": "poCmpSearch",
     "disabled": ""
   },
   "QuickStart.001": {

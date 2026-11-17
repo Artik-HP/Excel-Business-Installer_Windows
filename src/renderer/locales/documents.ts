@@ -81,6 +81,9 @@ const ru = {
   docCancelConfirm:
     "Отменить документ? Он останется в журнале со статусом «отменён», а его номер не освободится.",
   docJournalEmpty: "Сформированных документов пока нет",
+  docJournalSearch: "Поиск по номеру или названию",
+  docAllStatuses: "Все статусы",
+  docJournalNoMatches: "Документы по заданным фильтрам не найдены",
   docJournalHint:
     "Документ в журнале — неизменяемый снимок: правки товаров и реквизитов его не меняют.",
   docClose: "Закрыть",
@@ -185,6 +188,9 @@ const uk: Record<keyof typeof ru, string> = {
   docCancelConfirm:
     "Скасувати документ? Він залишиться в журналі зі статусом «скасовано», а його номер не звільниться.",
   docJournalEmpty: "Сформованих документів поки немає",
+  docJournalSearch: "Пошук за номером або назвою",
+  docAllStatuses: "Усі статуси",
+  docJournalNoMatches: "Документів за заданими фільтрами не знайдено",
   docJournalHint:
     "Документ у журналі — незмінний знімок: правки товарів і реквізитів його не змінюють.",
   docClose: "Закрити",
@@ -290,6 +296,9 @@ const en: Record<keyof typeof ru, string> = {
   docCancelConfirm:
     "Cancel the document? It stays in the journal as cancelled and its number is not reused.",
   docJournalEmpty: "No issued documents yet",
+  docJournalSearch: "Search by number or title",
+  docAllStatuses: "All statuses",
+  docJournalNoMatches: "No documents match the filters",
   docJournalHint:
     "A journal document is an immutable snapshot: later edits to products or requisites do not change it.",
   docClose: "Close",

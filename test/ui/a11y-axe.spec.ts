@@ -95,3 +95,16 @@ test("self-test: axe-core really runs in the window and reports an unnamed butto
   const found = await scan("самопроверка", "light");
   expect([...new Set(found.map((f) => f.id))].sort(), JSON.stringify(found)).toEqual(["button-name", "image-alt"]);
 });
+
+test("an overflowing table can be scrolled with the keyboard", async () => {
+  const wrapper = page.locator(".table-wrap:not(.virtual)").first();
+  await wrapper.evaluate((node) => {
+    node.style.maxWidth = "160px";
+    node.querySelector("table")!.style.minWidth = "600px";
+  });
+  await expect(wrapper).toHaveAttribute("tabindex", "0");
+  await wrapper.focus();
+  await expect(wrapper).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => wrapper.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0);
+});

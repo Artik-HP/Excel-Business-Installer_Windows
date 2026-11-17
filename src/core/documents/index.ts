@@ -19,6 +19,7 @@ import type { Database } from "../database.js";
 import type { Ledger } from "../ledger.js";
 import type { Purchasing } from "../purchasing.js";
 import type { ReportBuilder } from "../reportbuilder.js";
+import { foldQuery, likePattern } from "../search-fold.js";
 import {
   builderReport,
   fileName,
@@ -333,11 +334,21 @@ export class Documents {
       return this.build({ kind: "journal", id }, lang);
     });
   }
-  journal(filter: { kind?: NumberedKind; limit: number }): JournalRow[] {
+  journal(filter: { kind?: NumberedKind; status?: JournalRow["status"]; search?: string; limit: number }): JournalRow[] {
+    const search = foldQuery(filter.search ?? "");
+    const pattern = likePattern(search);
     return this.db.all<JournalRow>(
-      "SELECT id,kind,number,title,created,status,lang,source FROM doc_journal WHERE (? IS NULL OR kind=?) ORDER BY created DESC,number DESC LIMIT ?",
+      `SELECT id,kind,number,title,created,status,lang,source FROM doc_journal
+       WHERE (? IS NULL OR kind=?) AND (? IS NULL OR status=?)
+         AND (? = '' OR storeflow_fold(number) LIKE ? ESCAPE '\\' OR storeflow_fold(title) LIKE ? ESCAPE '\\')
+       ORDER BY created DESC,number DESC LIMIT ?`,
       filter.kind ?? null,
       filter.kind ?? null,
+      filter.status ?? null,
+      filter.status ?? null,
+      search,
+      pattern,
+      pattern,
       filter.limit,
     );
   }

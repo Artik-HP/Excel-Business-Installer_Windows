@@ -214,6 +214,8 @@ export const documentActions = {
   docCreate: z.object(target),
   docJournal: z.object({
     kind: z.enum(numberedKinds).optional(),
+    status: z.enum(["issued", "cancelled"]).optional(),
+    search: z.string().trim().max(300).optional(),
     limit: z.number().int().min(1).max(LIST_LIMIT_MAX).default(200),
   }),
   docCancel: z.object({ id }),

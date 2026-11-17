@@ -115,7 +115,7 @@ export function DocumentsPage() {
           reload={reload}
         />
       )}
-      {tab === "journal" && <DocJournal reload={reload} />}
+      {tab === "journal" && <DocJournal />}
       {tab === "company" && <CompanyForm />}
       <p className="footnote">{t("docLegal")}</p>
     </div>

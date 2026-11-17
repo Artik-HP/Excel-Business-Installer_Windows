@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import type { Product, Store, Supplier } from "../../src/shared/contracts";
+import type { DocBuild } from "../../src/shared/documents";
 import type { PurchaseDetail } from "../../src/shared/purchasing";
 
 // Real worker and renderer, with one IPC response held after its real handler completes.
@@ -125,6 +126,57 @@ test("document journal keeps its latest document kind", async () => {
   await release();
   await expect(page.getByRole("row").filter({ hasText: "IV-" })).toBeVisible();
   await expect(page.getByRole("row").filter({ hasText: "OF-" })).toHaveCount(0);
+});
+
+test("document journal searches a number and narrows by issued or cancelled status", async () => {
+  const data = { customer: "Покупатель", lines: [{ sku: "A", name: "Позиция", qty: 1000, price: 1234 }] };
+  const cancelled = await call<DocBuild>("docCreate", { source: { kind: "offer", data }, lang: "ru" });
+  const issued = await call<DocBuild>("docCreate", { source: { kind: "invoice", data }, lang: "ru" });
+  await call("docCancel", { id: cancelled.journalId });
+  await nav("Документы");
+  await page.getByRole("tab", { name: "Журнал", exact: true }).click();
+  const search = page.getByRole("searchbox", { name: "Поиск по номеру или названию" });
+  const status = page.getByRole("combobox", { name: "Статус", exact: true });
+  const row = (number: string) => page.getByRole("row").filter({ hasText: number });
+  await expect(row(cancelled.model.number)).toBeVisible();
+  await expect(row(issued.model.number)).toBeVisible();
+  await search.fill(cancelled.model.number.toLowerCase());
+  await expect(row(issued.model.number)).toHaveCount(0);
+  await expect(row(cancelled.model.number)).toBeVisible();
+  await status.selectOption("issued");
+  await expect(page.getByText("Документы по заданным фильтрам не найдены")).toBeVisible();
+  await status.selectOption("cancelled");
+  await expect(row(cancelled.model.number)).toBeVisible();
+  await search.clear();
+  await expect(row(cancelled.model.number)).toBeVisible();
+  await expect(row(issued.model.number)).toHaveCount(0);
+});
+
+test("price comparison reveals more rows and resets its limit for a new search", async () => {
+  const supplier = await call<Supplier>("supplierSave", { name: "Поставщик цены", contact: "" });
+  await page.evaluate(async (id) => {
+    for (let i = 0; i <= 200; i++) {
+      const sku = `COMPARE-${String(i).padStart(3, "0")}`;
+      const product = await window.storeflow.call<Product>("productSave", { sku, name: sku, cost: 100, price: 200 });
+      await window.storeflow.call("productSupplierSave", { product: product.id, supplier: id, price: 100 });
+    }
+  }, supplier.id);
+  await nav("Закупки");
+  await page.getByRole("tab", { name: "Сравнение цен", exact: true }).click();
+  const rows = page.getByRole("table").getByRole("row");
+  const more = page.getByRole("button", { name: "Показать ещё", exact: true });
+  await expect(rows).toHaveCount(201);
+  await more.click();
+  await expect(rows).toHaveCount(202);
+  const last = page.getByRole("row").filter({ hasText: "COMPARE-200" });
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport();
+  const search = page.getByRole("searchbox", { name: "Поиск по названию или артикулу", exact: true });
+  await search.fill("compare-200");
+  await expect(page.getByRole("row").filter({ hasText: "COMPARE-200" })).toBeVisible();
+  await search.clear();
+  await expect(rows).toHaveCount(201);
+  await expect(more).toBeVisible();
 });
 
 test("document source picker keeps the selected posted kind", async () => {

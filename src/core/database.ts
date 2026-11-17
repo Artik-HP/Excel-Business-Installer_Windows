@@ -227,6 +227,19 @@ export class Database {
       throw e;
     }
   }
+  /** Связывает несколько синхронных чтений одним снимком без захвата блокировки на запись. */
+  readSnapshot<T>(fn: () => T): T {
+    if (this.db.isTransaction) return fn();
+    this.db.exec("BEGIN");
+    try {
+      const value = fn();
+      this.db.exec("COMMIT");
+      return value;
+    } catch (e) {
+      this.db.exec("ROLLBACK");
+      throw e;
+    }
+  }
   /**
    * Открытая `transactionAsync`, которая сейчас ждёт (`await`). Соединение одно: всё, что в это время запишет
    * другой код worker (автоматизация по таймеру), попадёт в эту транзакцию и откатится вместе с ней.

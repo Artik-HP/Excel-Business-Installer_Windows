@@ -139,6 +139,9 @@ const ru = {
   poCmpSpread: "Разница",
   poCmpOffers: "Предложения поставщиков",
   poCmpNone: "Нет товаров с ценами от поставщиков",
+  poCmpSearch: "Поиск по названию или артикулу",
+  poCmpMore: "Показано товаров: {n}. В списке могут быть ещё позиции",
+  poCmpMax: "Достигнут предел в {n} товаров. Уточните поиск по названию или артикулу",
 };
 const uk: Record<keyof typeof ru, string> = {
   purchasing: "Закупівлі",
@@ -274,6 +277,9 @@ const uk: Record<keyof typeof ru, string> = {
   poCmpSpread: "Різниця",
   poCmpOffers: "Пропозиції постачальників",
   poCmpNone: "Немає товарів із цінами від постачальників",
+  poCmpSearch: "Пошук за назвою або артикулом",
+  poCmpMore: "Показано товарів: {n}. У списку можуть бути ще позиції",
+  poCmpMax: "Досягнуто межі у {n} товарів. Уточніть пошук за назвою або артикулом",
 };
 const en: Record<keyof typeof ru, string> = {
   purchasing: "Purchasing",
@@ -409,5 +415,8 @@ const en: Record<keyof typeof ru, string> = {
   poCmpSpread: "Spread",
   poCmpOffers: "Supplier offers",
   poCmpNone: "No products with supplier prices",
+  poCmpSearch: "Search by name or SKU",
+  poCmpMore: "Showing {n} products. There may be more matches",
+  poCmpMax: "The list is limited to {n} products. Narrow the search by name or SKU",
 };
 export const purchasing = { ru, uk, en };
