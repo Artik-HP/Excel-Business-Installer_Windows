@@ -54,6 +54,52 @@ const liveWording: Wording = {
   inCopy: "В базе",
 };
 
+function backupPathKey(file: string) {
+  return process.platform === "win32"
+    ? file.replace(/[. ]+$/, "").toLowerCase()
+    : file;
+}
+
+function canonicalParent(file: string) {
+  const absolute = path.resolve(file);
+  return path.join(fs.realpathSync.native(path.dirname(absolute)), path.basename(absolute));
+}
+
+function existingEntry(file: string) {
+  try {
+    const real = fs.realpathSync.native(file);
+    return { path: backupPathKey(real), stat: fs.statSync(real, { bigint: true }) };
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    return undefined;
+  }
+}
+
+function assertBackupDestination(file: string, databases: readonly string[]) {
+  const refuse = () => new Error("Нельзя перезаписать базу приложения или её служебный файл");
+  const key = backupPathKey(file);
+  const target = existingEntry(file);
+  for (const database of databases) {
+    if (database === ":memory:") continue;
+    const base = canonicalParent(database);
+    for (const suffix of ["", "-wal", "-shm", "-journal"]) {
+      const protectedFile = base + suffix;
+      const protectedKey = backupPathKey(protectedFile);
+      if (key === protectedKey || target?.path === protectedKey)
+        throw refuse();
+      if (!target) continue;
+      const protectedEntry = existingEntry(protectedFile);
+      if (
+        protectedEntry &&
+        (target.path === protectedEntry.path ||
+          (target.stat.ino !== 0n && target.stat.ino === protectedEntry.stat.ino &&
+            target.stat.dev === protectedEntry.stat.dev))
+      )
+        throw refuse();
+    }
+  }
+}
+
 export class Database {
   private readonly connectionId = randomUUID();
   db: DatabaseSync;
@@ -223,18 +269,19 @@ export class Database {
    * файла с именем копии не появляется. Короткое имя `.<uuid>.staged` оставляет место для служебных
    * суффиксов SQLite в Windows. Его остатки после аварии убирает следующая запись в эту папку.
    */
-  async backupTo(file: string) {
-    if (
-      path.resolve(file).toLowerCase() === path.resolve(this.file).toLowerCase()
-    )
-      throw new Error("Нельзя перезаписать рабочую базу");
-    await removeStaleSiblingTemps(file);
-    const temp = path.join(path.dirname(file), `.${randomUUID()}.staged`);
+  async backupTo(file: string, otherDatabases: readonly string[] = []) {
+    // Resolve a directory junction once and publish to the same directory as the stage.
+    const destination = canonicalParent(file);
+    const databases = [this.file, ...otherDatabases];
+    assertBackupDestination(destination, databases);
+    await removeStaleSiblingTemps(destination);
+    const temp = path.join(path.dirname(destination), `.${randomUUID()}.staged`);
     try {
       await backup(this.db, temp);
       Database.standalone(temp);
       Database.verify(temp);
-      fs.renameSync(temp, file);
+      assertBackupDestination(destination, databases);
+      fs.renameSync(temp, destination);
     } finally {
       for (const suffix of ["", "-wal", "-shm", "-journal"])
         fs.rmSync(temp + suffix, { force: true });

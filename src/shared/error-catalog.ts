@@ -587,6 +587,7 @@ export const ERROR_CATALOG: readonly (readonly [ru: string, uk: string, en: stri
   ["Неизвестная операция", "Невідома операція", "Unknown operation"],
   ["Валюту учёта нельзя менять после проведения документов", "Валюту обліку не можна змінювати після проведення документів", "The accounting currency cannot be changed after documents have been posted"],
   ["Нельзя перезаписать базу приложения", "Не можна перезаписати базу застосунку", "The app database cannot be overwritten"],
+  ["Нельзя перезаписать базу приложения или её служебный файл", "Не можна перезаписати базу застосунку або її службовий файл", "The app database or its auxiliary files cannot be overwritten"],
   ["Можно очистить только демо-базу", "Можна очистити лише демо-базу", "Only the demo database can be cleared"],
   ["Демо-копия и рабочая база несовместимы", "Демо-копія та робоча база несумісні", "The demo copy and the working database are not compatible"],
   ["Не задан разделитель", "Не задано роздільник", "No separator is set"],

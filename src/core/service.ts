@@ -519,15 +519,9 @@ export class Service {
       }
       case "backup":
         if (!file) return null;
-        if (
-          path.dirname(path.resolve(file)).toLowerCase() ===
-            path.resolve(this.directory).toLowerCase() &&
-          ["storeflow.sqlite", "demo.sqlite"].includes(
-            path.basename(file).toLowerCase(),
-          )
-        )
-          throw new Error("Нельзя перезаписать базу приложения");
-        await this.db.backupTo(file);
+        await this.db.backupTo(file, [
+          path.join(this.directory, this.demo ? "storeflow.sqlite" : "demo.sqlite"),
+        ]);
         this.db.run(
           "INSERT INTO settings VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
           "lastBackup",

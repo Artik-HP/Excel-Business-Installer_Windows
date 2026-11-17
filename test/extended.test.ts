@@ -143,6 +143,66 @@ it("protects both real and demo database from a backup overwrite", async () => {
     svc.execute("backup", {}, path.join(dir, "demo.sqlite")),
   ).rejects.toThrow("перезаписать");
 });
+it("does not overwrite the closed demo database through a directory alias", async () => {
+  await setup();
+  const demo = path.join(dir, "demo.sqlite");
+  const separate = new Database(demo);
+  separate.run("INSERT INTO settings VALUES('dataKind','demo')");
+  separate.close();
+  const before = fs.readFileSync(demo);
+  const alias = path.join(dir, "profile-alias");
+  fs.symlinkSync(dir, alias, process.platform === "win32" ? "junction" : "dir");
+  try {
+    const result = await svc.execute("backup", {}, path.join(alias, "demo.sqlite"))
+      .catch((error: unknown) => error);
+    expect(fs.readFileSync(demo).equals(before)).toBe(true);
+    expect(result).toBeInstanceOf(Error);
+    expect(result).toHaveProperty("message", expect.stringContaining("перезаписать"));
+    expect(svc.db.one("SELECT value FROM settings WHERE key='lastBackup'")).toBeUndefined();
+  } finally {
+    fs.unlinkSync(alias);
+  }
+});
+it("does not publish backups over SQLite sidecar names even when the sidecar is absent", async () => {
+  await setup();
+  for (const suffix of ["-wal", "-shm", "-journal"]) {
+    const file = path.join(dir, "demo.sqlite" + suffix);
+    const result = await svc.execute("backup", {}, file).catch((error: unknown) => error);
+    expect(fs.existsSync(file)).toBe(false);
+    expect(result).toHaveProperty("message", expect.stringContaining("перезаписать"));
+  }
+});
+it("rejects a hard-linked alias of the demo database and keeps the alias intact", async () => {
+  await setup();
+  const demo = path.join(dir, "demo.sqlite");
+  new Database(demo).close();
+  const alias = path.join(dir, "copy.sqlite");
+  fs.linkSync(demo, alias);
+  const result = await svc.execute("backup", {}, alias).catch((error: unknown) => error);
+  expect(fs.statSync(alias).nlink).toBe(2);
+  expect(result).toHaveProperty("message", expect.stringContaining("перезаписать"));
+});
+it("still creates and replaces ordinary backups through a directory alias", async () => {
+  await setup();
+  const alias = path.join(dir, "ordinary-alias");
+  fs.symlinkSync(dir, alias, process.platform === "win32" ? "junction" : "dir");
+  const file = path.join(alias, "ordinary.sqlite");
+  try {
+    expect(await svc.execute("backup", {}, file)).toBe(file);
+    svc.db.run("INSERT INTO settings VALUES('syntheticBackupMarker','updated')");
+    expect(await svc.execute("backup", {}, file)).toBe(file);
+    Database.verify(file);
+    const copy = new Database(file);
+    try {
+      expect(copy.one("SELECT value FROM settings WHERE key='syntheticBackupMarker'"))
+        .toEqual({ value: "updated" });
+    } finally {
+      copy.close();
+    }
+  } finally {
+    fs.unlinkSync(alias);
+  }
+});
 it("locks accounting currency after financial documents exist", async () => {
   await setup();
   const s = svc.ledger.saveStore({
