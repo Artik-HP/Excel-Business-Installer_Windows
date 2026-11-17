@@ -14,4 +14,6 @@ License Manager запускается отдельно: `npm run license:manage
 
 Optional Neon backend имеет собственный `server/neon-bridge/package.json`: `npm ci --prefix server/neon-bridge`, миграция и запуск только после выбора отдельной серверной базы. Он не нужен для desktop build. Контрактные тесты не обращаются к production Neon.
 
+Корневой `.env` служит для локальных параметров и исключён из Git. Например, `STOREFLOW_REQUIRE_ACTIVATION_KEY=1` требует производственный открытый ключ при запуске `node --env-file=.env scripts/check-activation-key.mjs`. Для локально запущенного Neon Bridge `HOST=127.0.0.1` сохраняет доступ с этого компьютера. Если оба сервера запущены локально, оставьте `PORT` незаданным, чтобы Neon Bridge занял 8788, а сервер лицензий 17843. Обычное приложение настраивает внешние интеграции в профиле. Реквизиты Neon и действующего сервера лицензий задаются в защищённом окружении по INTEGRATIONS.md и LICENSE_SYSTEM.md.
+
 GitHub Actions проверяет source и отдельный verification package, runtime audit, Windows installers и disposable install/upgrade/uninstall. События push включают main, feature/** и codex/**; workflow имеет только contents:read и не публикует релизы. Локально установка и обновление действующего приложения не выполняются автоматически.

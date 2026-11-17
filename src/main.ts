@@ -441,13 +441,20 @@ async function htmlToPdf(html: string): Promise<Buffer> {
 }
 /** Документ → PDF: worker строит страницу, main спрашивает место сохранения и печатает. */
 async function exportPdf(input: unknown): Promise<string | null> {
+  const epoch = authorityEpoch;
+  const assertCaller = () => {
+    authorize("docPdf", input);
+    if (epoch !== authorityEpoch || quitting) throw new Error("Недостаточно прав для этого действия");
+  };
   const built = (await callWorker("docHtml", input)) as DocBuild;
+  assertCaller();
   const saved = await dialog.showSaveDialog(win, {
     title: "Сохранить документ в PDF",
     defaultPath: built.name + ".pdf",
     filters: [{ name: "PDF", extensions: ["pdf"] }],
   });
   if (saved.canceled || !saved.filePath) return null;
+  assertCaller();
   const pdf = await htmlToPdf(
     composePage({
       title: built.title,
@@ -457,6 +464,7 @@ async function exportPdf(input: unknown): Promise<string | null> {
       body: built.body,
     }),
   );
+  assertCaller();
   writeFileAtomic(saved.filePath, pdf);
   return saved.filePath;
 }

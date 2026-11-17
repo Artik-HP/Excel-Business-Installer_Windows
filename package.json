@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "exceljs": "^4.4.0",
-    "fast-xml-parser": "^5.11.2",
+    "fast-xml-parser": "^5.12.1",
     "jszip": "3.10.2",
     "lucide-react": "^0.577.0",
     "parse5": "^8.0.1",

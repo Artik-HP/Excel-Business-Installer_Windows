@@ -54,24 +54,32 @@ export function createBridge({ token, query, transaction, now = Date.now }) {
         return send(res, 200, row);
       }
       if (req.method === "POST" && url.pathname === "/snapshots") {
-        if (!req.headers["content-type"]?.startsWith("application/json")) return send(res, 415, { error: "application/json required" });
+        if (!/^application\/json(?:\s*;|$)/i.test(req.headers["content-type"] ?? "")) return send(res, 415, { error: "application/json required" });
         const chunks = []; let length = 0;
-        for await (const chunk of req) {
+        for await (const chunk of req.iterator({ destroyOnReturn: false })) {
           length += chunk.length;
-          if (length > 210000) { send(res, 413, { error: "body too large" }); req.destroy(); return; }
+          if (length > 210000) {
+            res.setHeader("Connection", "close");
+            return send(res, 413, { error: "body too large" });
+          }
           chunks.push(chunk);
         }
         let body;
         try { body = JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { return send(res, 400, { error: "invalid JSON" }); }
         if (!body || Object.keys(body).some(k => !["id", "snapshot"].includes(k)) || !safeId(body.id) || snapshotProblem(body.snapshot)) return send(res, 400, { error: "invalid or confidential snapshot" });
         const hash = snapshotHash(body.snapshot);
-        // The no-op update obtains the existing immutable row under the unique-key lock.
-        // Comparison after commit handles concurrent retries without replacing an earlier snapshot.
-        const result = await transaction([
-          { text: "INSERT INTO storeflow_bridge_snapshots(id,sha256,snapshot) VALUES($1,$2,$3::jsonb) ON CONFLICT(id) DO UPDATE SET id=EXCLUDED.id RETURNING id,sha256,snapshot,created_at", params: [body.id, hash, JSON.stringify(body.snapshot)] },
-          { text: "INSERT INTO storeflow_bridge_audit(snapshot_id,operation) VALUES($1,'import')", params: [body.id] },
+        // Audit only the row inserted by this request. In Read Committed the next
+        // statement can also see an existing row after waiting on a concurrent insert.
+        const [, rows] = await transaction([
+          { text: `WITH inserted AS (
+              INSERT INTO storeflow_bridge_snapshots(id,sha256,snapshot) VALUES($1,$2,$3::jsonb)
+              ON CONFLICT(id) DO NOTHING RETURNING id
+            ) INSERT INTO storeflow_bridge_audit(snapshot_id,operation) SELECT id,'import' FROM inserted`,
+            params: [body.id, hash, JSON.stringify(body.snapshot)] },
+          { text: "SELECT id,sha256,created_at FROM storeflow_bridge_snapshots WHERE id=$1", params: [body.id] },
         ]);
-        const row = result[0][0];
+        const row = rows[0];
+        if (!row) return send(res, 503, { error: "database unavailable" });
         if (row.sha256 !== hash) return send(res, 409, { error: "id already used for a different snapshot" });
         return send(res, 200, { ok: true, id: row.id, sha256: hash, created_at: row.created_at });
       }

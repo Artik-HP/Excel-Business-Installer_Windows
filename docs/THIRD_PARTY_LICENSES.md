@@ -38,8 +38,8 @@ Electron включает Chromium и Node.js; их уведомления на�
 | entities | 8.1.0 | BSD-2-Clause |
 | exceljs | 4.4.0 | MIT |
 | fast-csv | 4.3.6 | MIT |
-| fast-xml-builder | 1.3.1 | MIT |
-| fast-xml-parser | 5.11.2 | MIT |
+| fast-xml-builder | 1.3.2 | MIT |
+| fast-xml-parser | 5.12.1 | MIT |
 | fs-constants | 1.0.0 | MIT |
 | fs-extra | 11.3.1 | MIT |
 | fs.realpath | 1.0.0 | ISC |
@@ -49,7 +49,7 @@ Electron включает Chromium и Node.js; их уведомления на�
 | immediate | 3.0.6 | MIT |
 | inflight | 1.0.6 | ISC |
 | inherits | 2.0.4 | ISC |
-| is-unsafe | 2.0.2 | MIT |
+| is-unsafe | 2.0.3 | MIT |
 | isarray | 1.0.0 | MIT |
 | jsonfile | 6.2.1 | MIT |
 | jszip | 3.10.2 | (MIT OR GPL-3.0-or-later) |

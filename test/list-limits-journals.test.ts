@@ -43,13 +43,15 @@ function build() {
 
 /** n действующих резервов по одной штуке; время создания задаётся явно и возрастает, чтобы «самые новые» были однозначны. */
 function reserve(svc: Service, store: string, product: string, n: number) {
-  const ids: string[] = [];
-  for (let i = 0; i < n; i++) {
-    const row = svc.ledger.reserve({ id: randomUUID(), store, product, qty: 1000, customer: "К" + i, note: "" });
-    svc.db.run("UPDATE reservations SET created=? WHERE id=?", stamp(i), row.id);
-    ids.push(row.id);
-  }
-  return ids; // ids[0] — самый давний, ids[n-1] — самый новый
+  // Проверяем выдачу списка. Собираем фикстуру одной транзакцией, чтобы скорость диска CI не определяла результат.
+  return svc.db.transaction(() => Array.from({ length: n }, (_, i) => {
+    const id = randomUUID();
+    svc.db.run(
+      "INSERT INTO reservations(id,store,product,qty,status,customer,note,until,created,closed,document,fingerprint) VALUES(?,?,?,1000,'active',?,'',NULL,?,NULL,NULL,?)",
+      id, store, product, "К" + i, stamp(i), id,
+    );
+    return id;
+  }));
 }
 
 describe("резервы: предел выдачи не скрывает записи молча", () => {

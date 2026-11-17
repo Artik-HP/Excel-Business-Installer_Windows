@@ -1,8 +1,7 @@
 services:
   licensing:
     build:
-      context: ../..
-      dockerfile: server/license-manager/Dockerfile
+      context: .
     read_only: true
     restart: unless-stopped
     ports:

@@ -348,22 +348,16 @@ export class ReportBuilder {
       } else if (!additive.includes(key)) additive.push(key);
     };
     def.measures.forEach(need);
-    const select = [
-      ...def.groupBy.map((g, i) => `${spec.dims[g].sql} AS g${i}`),
-      ...additive.map(
-        (k, i) => `${(spec.measures[k] as Additive).sql} AS m${i}`,
-      ),
-    ].join(",");
+    const dimensions = def.groupBy.map((g, i) => `${spec.dims[g].sql} AS g${i}`);
+    const measures = additive.map((k, i) => `${(spec.measures[k] as Additive).sql} AS m${i}`);
     const base = `${spec.from} WHERE ${where.join(" AND ")}`;
-    const fetch = (grouped: boolean) =>
-      this.db.iterate<Record<string, string | number | null>>(
-        `SELECT ${grouped ? select : additive.map((k, i) => `${(spec.measures[k] as Additive).sql} AS m${i}`).join(",")} ${base}${
-          grouped && def.groupBy.length
-            ? ` GROUP BY ${def.groupBy.map((_, i) => `g${i}`).join(",")}`
-            : ""
-        }`,
-        ...params,
-      );
+    const groups = def.groupBy.map((_, i) => `g${i}`);
+    const select = `SELECT 0 AS is_total,${[...dimensions, ...measures].join(",")} ${base}`;
+    // Оба SELECT внутри одного запроса видят один снимок SQLite, даже если другое соединение пишет в это время.
+    const query = groups.length
+      ? `${select} GROUP BY ${groups.join(",")} UNION ALL
+         SELECT 1,${[...groups.map(() => "NULL"), ...measures].join(",")} ${base}`
+      : select;
     const compute = (row: Record<string, string | number | null>) => {
       const values = new Map<string, number>();
       additive.forEach((k, i) => values.set(k, Number(row[`m${i}`] ?? 0)));
@@ -414,8 +408,9 @@ export class ReportBuilder {
     const heap: Entry[] = [];
     let totalRows = 0;
     let aggregateRow: Record<string, string | number | null> | undefined;
-    for (const raw of fetch(true)) {
-      if (!def.groupBy.length) aggregateRow = raw;
+    for (const raw of this.db.iterate<Record<string, string | number | null>>(query, ...(groups.length ? [...params, ...params] : params))) {
+      if (raw.is_total || !groups.length) aggregateRow = raw;
+      if (raw.is_total) continue;
       const row = [...def.groupBy.map((_, i) => raw[`g${i}`] ?? "—"), ...compute(raw)];
       const entry = { row, ordinal: totalRows++ };
       if (heap.length < def.limit) {
@@ -440,8 +435,7 @@ export class ReportBuilder {
       }
     }
     const rows = heap.sort(compare).map(entry => entry.row);
-    const totalRow = def.groupBy.length ? [...fetch(false)][0] : aggregateRow;
-    const totals = [...def.groupBy.map(() => null), ...compute(totalRow ?? {})];
+    const totals = [...def.groupBy.map(() => null), ...compute(aggregateRow ?? {})];
     return { columns, rows, totals, totalRows, truncated: totalRows > rows.length, definition: def };
   }
 

@@ -54,6 +54,30 @@ describe("report completeness and validation", () => {
     expect(result.truncated).toBe(false);
     expect(result).toHaveProperty("totalRows", 3);
   });
+  it("reads visible groups and totals from the same SQLite snapshot", () => {
+    const { service, store } = shop(); seed(service, store.id, 3);
+    const writer = new DatabaseSync(service.db.file);
+    const iterate = service.db.iterate.bind(service.db);
+    let committed = false;
+    service.db.iterate = function* <T>(sql: string, ...params: (string | number | null)[]) {
+      for (const row of iterate<T>(sql, ...params)) {
+        if (!committed) {
+          writer.prepare("UPDATE balances SET value=2 WHERE product='p-000003'").run();
+          committed = true;
+        }
+        yield row;
+      }
+    };
+    try {
+      const result = service.reports.run(definition());
+      expect(committed).toBe(true);
+      expect(result.rows).toEqual([["SKU-000003", 999999]]);
+      expect(result.totals).toEqual([null, 1000001]);
+      expect(service.reports.run(definition()).totals).toEqual([null, 4]);
+    } finally {
+      writer.close();
+    }
+  });
   it("selects the actual largest group beyond the former 100000-group cutoff", () => {
     const { service, store } = shop(); seed(service, store.id, 100002);
     const result = service.reports.run(definition());

@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!server.mjs
+!engine.mjs
+!web/
+!web/index.html
+!web/app.js
+!web/styles.css

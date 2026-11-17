@@ -235,3 +235,16 @@ it("demo reset preserves real data and saves a recovery backup", async () => {
   await svc.execute("demo", { enabled: false });
   expect(svc.snapshot({}).products[0].sku).toBe("REAL");
 });
+it("keeps the working profile active when the demo file cannot be opened", async () => {
+  await setup();
+  svc.ledger.saveProduct({ sku: "REAL", name: "Рабочий товар" });
+  const demo = path.join(dir, "demo.sqlite");
+  fs.writeFileSync(demo, "corrupt synthetic database");
+
+  await expect(svc.execute("demo", { enabled: true })).rejects.toThrow();
+  expect(svc.demo).toBe(false);
+  expect(svc.snapshot({}).products.map(product => product.sku)).toEqual(["REAL"]);
+  expect(fs.readFileSync(demo, "utf8")).toBe("corrupt synthetic database");
+  await svc.execute("productSave", { sku: "AFTER", name: "После отказа" });
+  expect(svc.snapshot({}).productCount).toBe(2);
+});

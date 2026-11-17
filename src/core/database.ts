@@ -220,8 +220,8 @@ export class Database {
   /**
    * Копия пишется во временный файл рядом, переводится в один файл, проверяется и только потом заменяет `file`.
    * Если запись сорвётся (диск заполнен, носитель извлечён), прежняя копия с тем же именем остаётся целой, а битого
-   * файла с именем копии не появляется. Имя временного файла — `<file>.<uuid>.tmp`: его остатки после аварии убирает
-   * следующая запись в ту же папку (table/stale-temps.ts).
+   * файла с именем копии не появляется. Короткое имя `.<uuid>.staged` оставляет место для служебных
+   * суффиксов SQLite в Windows. Его остатки после аварии убирает следующая запись в эту папку.
    */
   async backupTo(file: string) {
     if (
@@ -229,7 +229,7 @@ export class Database {
     )
       throw new Error("Нельзя перезаписать рабочую базу");
     await removeStaleSiblingTemps(file);
-    const temp = `${file}.${randomUUID()}.tmp`;
+    const temp = path.join(path.dirname(file), `.${randomUUID()}.staged`);
     try {
       await backup(this.db, temp);
       Database.standalone(temp);

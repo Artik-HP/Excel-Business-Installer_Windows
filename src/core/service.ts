@@ -78,16 +78,19 @@ export class Service {
   constructor(public directory: string) {
     this.open();
   }
-  open() {
+  open(demo = this.demo) {
+    const db = new Database(
+      path.join(this.directory, demo ? "demo.sqlite" : "storeflow.sqlite"),
+    );
+    try {
+      db.run("INSERT OR IGNORE INTO settings VALUES(?,?)", "dataKind", demo ? "demo" : "real");
+    } catch (error) {
+      db.close();
+      throw error;
+    }
     this.workflow?.dispose();
-    this.db = new Database(
-      path.join(this.directory, this.demo ? "demo.sqlite" : "storeflow.sqlite"),
-    );
-    this.db.run(
-      "INSERT OR IGNORE INTO settings VALUES(?,?)",
-      "dataKind",
-      this.demo ? "demo" : "real",
-    );
+    this.demo = demo;
+    this.db = db;
     this.ledger = new Ledger(this.db);
     if (this.db.migratedFrom !== undefined)
       this.ledger.audit("db.migrate", "schema", {
@@ -543,9 +546,9 @@ export class Service {
       case "demo": {
         const enabled = actions.demo.parse(input).enabled;
         if (enabled !== this.demo) {
-          this.db.close();
-          this.demo = enabled;
-          this.open();
+          const current = this.db;
+          this.open(enabled);
+          current.close();
           if (enabled && !this.db.one("SELECT id FROM stores LIMIT 1"))
             this.seedDemo();
         }

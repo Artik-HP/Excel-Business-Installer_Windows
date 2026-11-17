@@ -37,6 +37,15 @@ async function mutate(file: string, change: (zip: JSZip) => void | Promise<void>
 }
 
 describe("verified checkpoints and recovery", () => {
+  it.skipIf(process.platform !== "win32")("backs up to a long Windows filename within the SQLite path budget", async () => {
+    const t = setup();
+    const directory = path.dirname(t.svc.db.file);
+    const suffix = ".sqlite";
+    const filename = "b".repeat(235 - directory.length - 1 - suffix.length) + suffix;
+    const target = path.join(directory, filename);
+    await t.svc.db.backupTo(target);
+    expect(Database.diagnose(target).issues).toEqual([]);
+  });
   it("creates a self-contained bundle and verifies schema, ledger and SHA round trip", async () => {
     const t = setup();
     const entry = await t.center.create();

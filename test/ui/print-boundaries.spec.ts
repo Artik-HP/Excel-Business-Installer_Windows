@@ -4,6 +4,44 @@ import os from "node:os";
 import path from "node:path";
 import type { DocBuild } from "../../src/shared/documents";
 
+test("PDF export drops a save request after the initiating session ends", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sf-pdf-session-"));
+  const output = path.join(dir, "private.pdf");
+  const env: Record<string, string> = { ...Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined)), STOREFLOW_TEST_DATA: dir };
+  delete env.ELECTRON_RUN_AS_NODE;
+  const app = await _electron.launch({ executablePath: process.env.STOREFLOW_PACKAGED_EXE, args: process.env.STOREFLOW_PACKAGED_EXE ? ["--verify"] : ["."], env });
+  try {
+    const page = await app.firstWindow();
+    await expect(page.getByRole("heading", { name: "Главная", exact: true })).toBeVisible();
+    const journalId = await page.evaluate(async () => {
+      await window.storeflow.call("userCreate", { name: "Owner", pin: "123456", role: "owner" });
+      const doc = await window.storeflow.call<DocBuild>("docCreate", { source: { kind: "invoice", data: { customer: "Покупатель", lines: [{ sku: "A", name: "Чай", qty: 1000, price: 100 }] } }, lang: "ru" });
+      return doc.journalId!;
+    });
+    await app.evaluate(({ dialog }, filePath) => {
+      dialog.showSaveDialog = () => new Promise(resolve => {
+        Reflect.set(globalThis, "finishStoreFlowPdfSave", () => resolve({ canceled: false, filePath }));
+      });
+    }, output);
+    const printing = page.evaluate(async id => {
+      try {
+        await window.storeflow.call("docPdf", { source: { kind: "journal", id }, lang: "ru" });
+        return "completed";
+      } catch (error) {
+        return String(error);
+      }
+    }, journalId);
+    await expect.poll(() => app.evaluate(() => Reflect.has(globalThis, "finishStoreFlowPdfSave"))).toBe(true);
+    await page.evaluate(() => window.storeflow.call("logout", {}));
+    await app.evaluate(() => Reflect.get(globalThis, "finishStoreFlowPdfSave")());
+    expect(await printing).toContain("Требуется вход в программу");
+    expect(fs.existsSync(output)).toBe(false);
+  } finally {
+    await app.close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("PDF keeps long Cyrillic names and identifiers inside every page and preserves a file after write failure", async ({}, info) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sf-pass5-print-"));
   const output = info.outputPath("long-document.pdf");

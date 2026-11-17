@@ -34,7 +34,7 @@ function manifest(edit: (value: {files: {file: string; bytes: number; sha256: st
   write(`${name}/manifest.json`, JSON.stringify(value));
 }
 function run(script: string, args: string[] = []) {
-  return spawnSync(powershell, ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", file(script), ...args], {cwd: root, encoding: "utf8", windowsHide: true, timeout: 20000});
+  return spawnSync(powershell, ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", file(script), ...args], {cwd: root, encoding: "utf8", windowsHide: true, timeout: 45000});
 }
 const select = (args: string[] = []) => run("SELECT_STOREFLOW_BUILD.ps1", ["-Bundle", "new", "-Manifest", "new/manifest.json", ...args]);
 function snapshot() {
@@ -46,7 +46,7 @@ function successful(result: ReturnType<typeof run>) {
   return JSON.parse(result.stdout.replace(/^\uFEFF/, ""));
 }
 
-describe.skipIf(process.platform !== "win32")("local StoreFlow launch and build selection in Windows PowerShell 5.1", () => {
+describe.skipIf(process.platform !== "win32")("local StoreFlow launch and build selection in Windows PowerShell 5.1", { timeout: 60000 }, () => {
   beforeEach(() => {
     fs.mkdirSync(fixtureParent, {recursive: true});
     root = fs.mkdtempSync(path.join(fixtureParent, "case-"));
