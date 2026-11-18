@@ -92,6 +92,31 @@ test("supplier orders keep the latest status filter after an older reply arrives
   await release();
   await expect(page.getByRole("row").filter({ hasText: cancelled.order.number })).toBeVisible();
   await expect(page.getByRole("row").filter({ hasText: draft.order.number })).toHaveCount(0);
+  const search = page.getByRole("searchbox", { name: "Поиск по номеру заказа" });
+  await search.fill(draft.order.number.toLowerCase());
+  await expect(page.getByText("Заказов нет", { exact: true })).toBeVisible();
+  await page.getByRole("combobox", { name: "Статус", exact: true }).selectOption("open");
+  await expect(page.getByRole("row").filter({ hasText: draft.order.number })).toBeVisible();
+});
+
+test("dashboard opens low-stock balances and reservations follow customer and point filters", async () => {
+  const { store, products } = await shop();
+  const other = await call<Store>("storeSave", { name: "Юг", active: true });
+  await call("post", { id: randomUUID(), kind: "receipt", store: store.id, lines: [{ product: products[0].id, qty: 3000 }] });
+  await call("reservationCreate", { product: products[0].id, store: store.id, qty: 1000, customer: "Семён%_" });
+  await call("reservationCreate", { product: products[0].id, store: store.id, qty: 1000, customer: "Семен другой" });
+  await page.reload();
+  await page.getByRole("button", { name: /Низкие остатки/ }).click();
+  await expect(page.getByRole("checkbox", { name: "Только низкие остатки" })).toBeChecked();
+  const balances = page.locator("main .table-wrap").first();
+  await expect(balances).toContainText(products[1].sku);
+  const panel = page.getByRole("region", { name: "Резервы", exact: true });
+  await panel.getByRole("searchbox", { name: "Поиск по клиенту" }).fill("семен%_");
+  await expect(panel.getByRole("row").filter({ hasText: "Семён%_" })).toBeVisible();
+  await expect(panel.getByText("Семен другой")).toHaveCount(0);
+  await panel.getByRole("combobox", { name: "Точка резерва" }).selectOption(other.id);
+  await expect(panel.getByText("Резервы по заданным фильтрам не найдены")).toBeVisible();
+  await expect(panel.getByRole("button", { name: "Снять резерв", exact: true })).toHaveCount(0);
 });
 
 test("price comparison keeps the latest product search", async () => {

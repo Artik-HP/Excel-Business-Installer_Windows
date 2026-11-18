@@ -9,7 +9,7 @@ import {
   type IntegrationList,
   type LlmConfig,
   type NotifyLevel,
-  type SendResult,
+  type IntegrationTestResult,
   type TelegramConfig,
   type WebhookConfig,
 } from "../shared/integrations";
@@ -87,7 +87,7 @@ function IntegrationCard({
   const [enabled, setEnabled] = useState(info.enabled);
   const [config, setConfig] = useState<IntegrationConfig>(info.config);
   const [secret, setSecret] = useState("");
-  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(
+  const [status, setStatus] = useState<{ ok: boolean; text: string; phase?: IntegrationTestResult["phase"] } | null>(
     null,
   );
   const kind = info.id;
@@ -301,9 +301,9 @@ function IntegrationCard({
           title={dirty ? t("igTestFirst") : undefined}
           aria-label={`${t("igTest")}: ${title}`}
           onClick={() =>
-            void act<SendResult>("integrationTest", { id: info.id })
+            void act<IntegrationTestResult>("integrationTest", { id: info.id })
               .then((r) => {
-                setStatus({ ok: r.ok, text: localizedMessage(r.message) });
+                setStatus({ ok: r.ok, text: localizedMessage(r.message), phase: r.phase });
                 reload();
               })
               .catch(fail)
@@ -319,6 +319,14 @@ function IntegrationCard({
         >
           {status.text}
         </p>
+      )}
+      {status?.phase && (
+        <ol className="footnote" aria-label={t("igDiagnosticStages")}>
+          {(["setup", "network", "provider"] as const).map((phase, index, phases) => {
+            const reached = status.phase === "success" ? phases.length : phases.indexOf(status.phase!);
+            return <li key={phase}>{t(`igDiagnostic_${phase}`)} · {t(index < reached ? "igDiagnosticPassed" : index === reached ? "igDiagnosticFailed" : "igDiagnosticSkipped")}</li>;
+          })}
+        </ol>
       )}
       {info.lastTest && !status && (
         <p className="footnote">

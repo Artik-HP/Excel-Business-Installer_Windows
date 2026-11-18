@@ -74,8 +74,13 @@ describe("verified checkpoints and recovery", () => {
     fs.writeFileSync(source, "Артикул;Остаток\nTEA;3");
     const entry = await t.center.create([source]);
     fs.writeFileSync(source, "user changed the original");
+    t.advance(1200);
     const preview = await t.center.preview(entry.id);
+    expect(Date.parse(preview.verifiedAt) - Date.parse(preview.created)).toBe(1200);
+    t.advance(500);
     const result = await t.center.restore(preview.token, ["files"], true);
+    expect(result).toMatchObject({ restored: ["files"], archiveCreated: preview.created });
+    expect(Date.parse(result.restoredAt) - Date.parse(preview.verifiedAt)).toBe(500);
     expect(result.recoveredFiles).toHaveLength(1);
     expect(result.recoveredFiles[0].length).toBeLessThanOrEqual(230);
     expect(fs.readFileSync(result.recoveredFiles[0], "utf8")).toContain("TEA;3");

@@ -185,6 +185,8 @@ export type Snapshot = {
   stores: Store[];
   suppliers: Supplier[];
   balances: Balance[];
+  lowStock?: true;
+  lowStockStore?: string | null;
   /** Последние документы периода (не больше `documentLimit`) и перемещения «в пути» (не больше `TRANSIT_LIST_LIMIT`). */
   documents: Document[];
   /** Всего документов за период и точку: если больше `documentLimit`, окно показывает, что часть не показана. */
@@ -241,6 +243,7 @@ const coreActions = {
     category: z.string().max(150).default(""),
     sort: z.enum(["name", "price", "sku"]).default("name"),
     store: id.optional(),
+    lowStock: z.boolean().optional(),
     from: z.string().datetime().optional(),
     to: z.string().datetime().optional(),
     // Сколько последних документов периода и записей журнала вернуть (окно просит больше кнопкой «Показать ещё»).

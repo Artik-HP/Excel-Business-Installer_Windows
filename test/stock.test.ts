@@ -15,6 +15,34 @@ import type {
   ReservationRow,
 } from "../src/shared/stock";
 import type { IntegrityReport } from "../src/shared/system";
+import { receiptDraftIssues } from "../src/renderer/receipt-draft";
+
+it("shows the same low-stock pairs as the KPI, including products without a balance row", () => {
+  const { svc, store, other, tea } = setup();
+  const p = svc.ledger.saveProduct({ sku: "ZERO", name: "Товар без движения", minimum: 1000 });
+  const snapshot = svc.snapshot({ store: store.id, lowStock: true });
+  expect(snapshot.lowStock).toBe(true);
+  expect(snapshot.balances).toMatchObject([{ store: store.id, product: p.id, qty: 0, value: 0 }]);
+  expect(snapshot.metrics.low).toBe(snapshot.balances.length);
+  expect(svc.snapshot({ store: other.id, lowStock: true, search: tea.sku }).balances).toMatchObject([{ product: tea.id, qty: 0 }]);
+  expect(svc.snapshot({ store: store.id }).balances.map((row) => row.product)).toEqual([tea.id]);
+});
+
+it("locates serial, lot expiry and price conflicts using draft row numbers", () => {
+  const base = { product: "tea", qty: "1", price: "10,00" };
+  expect(receiptDraftIssues([
+    { ...base, qty: "2", serials: "A" },
+    { ...base, serials: "A", price: "" },
+    { ...base, batch: "L", expiry: "2027-01-01" },
+    { ...base, batch: "L", expiry: "2027-02-01" },
+    { ...base, product: "other", serials: "A" },
+  ], new Map([["tea", 1100]]))).toEqual([
+    { key: "stReceiptSerialCount", rows: [1] },
+    { key: "stReceiptSerialRepeat", rows: [1, 2] },
+    { key: "stReceiptBatchExpiry", rows: [3, 4] },
+    { key: "stReceiptDifferentCost", rows: [1, 2, 3, 4] },
+  ]);
+});
 
 const dirs: string[] = [];
 const services: Service[] = [];

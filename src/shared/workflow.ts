@@ -265,6 +265,10 @@ export const workflowActions = {
 
 // ---------- результаты ----------
 export type FolderRow = { id: string; path: string; label: string };
+export type WorkflowSchedule = {
+  state: "disabled" | "demo" | "license" | "access" | "active" | "approval" | "references" | "manual" | "folder" | "due" | "scheduled";
+  at?: string;
+};
 export type WorkflowRow = {
   id: string;
   name: string;
@@ -273,6 +277,7 @@ export type WorkflowRow = {
   created: string;
   updated: string;
   lastFired: string | null;
+  schedule?: WorkflowSchedule;
   /** Последний запуск этого сценария. */
   lastRun: {
     id: string;

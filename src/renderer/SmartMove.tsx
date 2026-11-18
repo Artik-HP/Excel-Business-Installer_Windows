@@ -744,7 +744,7 @@ function PreviewPanel({
 }
 
 // ---------- история и откат ----------
-function History({ tick }: { tick: number }) {
+function History({ tick, onRepeat }: { tick: number; onRepeat: (spec: SmartMoveRun["spec"]) => void }) {
   const { t, act, confirm, data, quantity } = useUI();
   const [runs, setRuns] = useState<SmartMoveRun[]>([]);
   const [error, setError] = useState("");
@@ -796,13 +796,12 @@ function History({ tick }: { tick: number }) {
             r.summary.lines,
             quantity(r.summary.quantity),
             t(`smStatus_${r.status}` as Key),
-            r.status === "posted" ? (
-              <button data-help-id="SmartMove.037" key="r" onClick={() => void revert(r)}>
-                {t("smRevert")}
-              </button>
-            ) : (
-              ""
-            ),
+            <span className="row-actions" key="actions">
+              <button data-help-topic="strategy" onClick={() => onRepeat(r.spec)}>{t("smRepeatSettings")}</button>
+              {r.status === "posted" && (
+                <button data-help-id="SmartMove.037" onClick={() => void revert(r)}>{t("smRevert")}</button>
+              )}
+            </span>,
           ])}
         />
       )}
@@ -972,6 +971,7 @@ export function SmartMovePage() {
   const [catalog, setCatalog] = useState<SmartMoveCatalog | null>(null);
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [autoCalc, setAutoCalc] = useState(0);
+  const builder = useRef<HTMLDivElement>(null);
   const [tick, setTick] = useState(0);
   const [error, setError] = useState("");
   useEffect(() => {
@@ -1012,8 +1012,14 @@ export function SmartMovePage() {
         }}
       />
       <Scenarios draft={draft} setDraft={setDraft} presets={smartPresets(catalog.stores.filter((st) => st.active))} />
-      <SmartMoveBuilder runner={runner} draft={draft} setDraft={setDraft} autoCalc={autoCalc} onDone={() => setTick((n) => n + 1)} />
-      <History tick={tick} />
+      <div ref={builder} tabIndex={-1}>
+        <SmartMoveBuilder runner={runner} draft={draft} setDraft={setDraft} autoCalc={autoCalc} onDone={() => setTick((n) => n + 1)} />
+      </div>
+      <History tick={tick} onRepeat={(spec) => {
+        setDraft(fromSpec(spec));
+        setAutoCalc((n) => n + 1);
+        builder.current?.focus();
+      }} />
     </div>
   );
 }

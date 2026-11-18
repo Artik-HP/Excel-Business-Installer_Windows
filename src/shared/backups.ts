@@ -37,6 +37,7 @@ export type BackupPreview = {
   token: string;
   sha256: string;
   created: string;
+  verifiedAt: string;
   kind: "real" | "demo";
   schema: number;
   components: BackupComponent[];
@@ -44,4 +45,10 @@ export type BackupPreview = {
   files: string[];
   warnings: string[];
 };
-export type BackupRestoreResult = { restored: BackupComponent[]; rollback: string | null; recoveredFiles: string[] };
+export type BackupRestoreResult = {
+  restored: BackupComponent[];
+  archiveCreated: string;
+  restoredAt: string;
+  rollback: string | null;
+  recoveredFiles: string[];
+};

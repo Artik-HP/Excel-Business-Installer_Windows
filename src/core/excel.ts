@@ -179,6 +179,8 @@ export class ExcelEngine {
     for (const field of required)
       if (!p.mapping[field] || !sheet.headers.includes(p.mapping[field]))
         throw new Error("Не сопоставлено обязательное поле: " + field);
+    const missing = [...new Set(Object.values(p.mapping).filter((label) => label && !sheet.headers.includes(label)))];
+    if (missing.length) throw new Error("В источнике нет столбцов: " + missing.map((label) => `«${label}»`).join(", "));
     for (let i = 0; i < sheet.rows.length; i++) {
       try {
         const row = sheet.rows[i];

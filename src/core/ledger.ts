@@ -558,7 +558,19 @@ export class Ledger {
    * Остатки по точкам. `pattern` — готовый LIKE-шаблон (`%текст%`) для названия, артикула и штрихкода;
    * по умолчанию подходит всё. Строк не больше BALANCE_ROWS_LIMIT.
    */
-  balances(store?: string, pattern = "%"): Balance[] {
+  balances(store?: string, pattern = "%", lowStock = false): Balance[] {
+    if (lowStock) return this.db.all<Balance>(
+      `SELECT s.id store,p.id product,COALESCE(b.qty,0) qty,COALESCE(b.value,0) value,
+         p.name,p.sku,p.unit,p.minimum,s.name storeName,COALESCE(r.qty,0) reserved,
+         COALESCE(b.qty,0)-COALESCE(r.qty,0) available,COALESCE(i.qty,0) incoming
+       FROM products p CROSS JOIN stores s LEFT JOIN balances b ON b.product=p.id AND b.store=s.id
+       LEFT JOIN ${RESERVED_SQL} r ON r.store=s.id AND r.product=p.id
+       LEFT JOIN ${INCOMING_SQL} i ON i.store=s.id AND i.product=p.id
+       WHERE p.active=1 AND s.active=1 AND COALESCE(b.qty,0)<=p.minimum AND (? IS NULL OR s.id=?)
+         AND (storeflow_fold(p.name) LIKE ? ESCAPE '\\' OR storeflow_fold(p.sku) LIKE ? ESCAPE '\\' OR storeflow_fold(p.barcode) LIKE ? ESCAPE '\\')
+       ORDER BY storeflow_sortkey(p.name),p.name,s.id,p.id LIMIT ${BALANCE_ROWS_LIMIT}`,
+      store ?? null, store ?? null, pattern, pattern, pattern,
+    );
     return this.db.all<Balance>(
       `SELECT b.*,p.name,p.sku,p.unit,p.minimum,s.name storeName,COALESCE(r.qty,0) reserved,b.qty-COALESCE(r.qty,0) available,COALESCE(i.qty,0) incoming FROM balances b JOIN products p ON p.id=b.product JOIN stores s ON s.id=b.store LEFT JOIN ${RESERVED_SQL} r ON r.store=b.store AND r.product=b.product LEFT JOIN ${INCOMING_SQL} i ON i.store=b.store AND i.product=b.product WHERE (? IS NULL OR b.store=?) AND (storeflow_fold(p.name) LIKE ? ESCAPE '\\' OR storeflow_fold(p.sku) LIKE ? ESCAPE '\\' OR storeflow_fold(p.barcode) LIKE ? ESCAPE '\\') ORDER BY storeflow_sortkey(p.name),p.name,b.store LIMIT ${BALANCE_ROWS_LIMIT}`,
       store ?? null,

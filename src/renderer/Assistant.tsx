@@ -541,7 +541,8 @@ export function AssistantPage() {
                   disabled={busy || sending || reviewing}
                   onClick={() => {
                     setQuery(t(key));
-                    queryInput.current?.focus();
+                    setWorkspaceView("chat");
+                    focusInput();
                   }}
                 >
                   {t(key)}

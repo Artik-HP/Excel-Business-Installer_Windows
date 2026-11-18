@@ -17,6 +17,8 @@ import {
 } from "../shared/limits";
 import type { Key } from "./i18n";
 import { Field, Modal, MoreRows, Table, useUI, errorText } from "./ui";
+import { QueryStatus } from "./QueryStatus";
+import { useQueryState } from "./useQuery";
 
 // Резервы, история движений, поставщики товара и история цен (этап 4).
 // Ошибки действий показывает общий баннер приложения; здесь их только гасим.
@@ -97,20 +99,16 @@ export function ReserveForm({
 /** Список резервов со снятием. Обновляется вместе со снимком данных приложения. */
 export function ReservationsPanel() {
   const { t, act, busy, confirm, data, quantity } = useUI();
-  const [rows, setRows] = useState<ReservationRow[]>([]);
   const [all, setAll] = useState(false);
+  const [customer, setCustomer] = useState("");
+  const [store, setStore] = useState("");
   // Список отдаёт самые новые резервы не больше `limit`: старые действующие резервы не должны пропадать молча,
   // иначе их нельзя снять. Итога у списка нет — «ровно столько, сколько запрошено» значит «возможно, есть ещё».
   const [limit, setLimit] = useState(RESERVATIONS_PAGE);
-  useEffect(() => {
-    void act<ReservationRow[]>("reservations", {
-      status: all ? "all" : "active",
-      limit,
-    })
-      .then(setRows)
-      .catch(swallow);
-    // act пересоздаётся при каждом рендере приложения, поэтому следим за данными, а не за ним.
-  }, [data, all, limit]);
+  const query = useQueryState<ReservationRow[]>("reservations", {
+    status: all ? "all" : "active", customer: customer.trim(), store: store || undefined, limit,
+  });
+  const rows = query.data ?? [];
   return (
     <section className="panel" aria-label={t("reservations")}>
       <div className="panel-heading">
@@ -127,10 +125,22 @@ export function ReservationsPanel() {
           {t("stShowReleased")}
         </label>
       </div>
+      <div className="toolbar">
+        <GuidedInput data-help-topic="ledger" type="search" aria-label={t("stSearchCustomer")}
+          placeholder={t("stSearchCustomer")} value={customer} maxLength={200}
+          onChange={(e) => { setCustomer(e.target.value); setLimit(RESERVATIONS_PAGE); }} />
+        <select data-help-topic="ledger" aria-label={t("stReservationStore")} value={store}
+          onChange={(e) => { setStore(e.target.value); setLimit(RESERVATIONS_PAGE); }}>
+          <option value="">{t("stAllStores")}</option>
+          {data.stores.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+        </select>
+      </div>
+      <QueryStatus query={query} />
       <p className="footnote">{t("stReservationsHint")}</p>
-      {!rows.length ? (
-        <p>{t("stNoReservations")}</p>
-      ) : (
+      {query.data && !rows.length && (
+        <p>{t(customer.trim() || store || all ? "stNoMatchingReservations" : "stNoReservations")}</p>
+      )}
+      {rows.length > 0 && (
         <Table
           headers={[
             t("date"),

@@ -14,6 +14,8 @@ import { autoMapping } from "../core/table/aliases";
 import { LIST_LIMIT_MAX, LIST_PAGE } from "../shared/limits";
 import type { Key } from "./i18n";
 import { Field, Modal, MoreRows, Table, useUI, errorText } from "./ui";
+import { QueryStatus } from "./QueryStatus";
+import { useQueryState } from "./useQuery";
 
 // Заказы поставщикам: список, редактор черновика, карточка с действиями, приёмка, сверка.
 const swallow = () => {};
@@ -32,25 +34,17 @@ export function OrdersTab({
   openId: string | null;
   onOpened: () => void;
 }) {
-  const { t, act, data, money } = useUI();
+  const { t, data, money } = useUI();
   const [status, setStatus] = useState("all");
   const [supplier, setSupplier] = useState("");
+  const [number, setNumber] = useState("");
   // Список отдаёт самые новые заказы не больше `limit`: «ровно столько, сколько запрошено» значит «возможно, есть ещё».
   const [limit, setLimit] = useState(LIST_PAGE);
-  const [rows, setRows] = useState<PurchaseOrderRow[]>([]);
   const [view, setView] = useState<View>(null);
-  useEffect(() => {
-    let live = true;
-    setRows([]);
-    void act<PurchaseOrderRow[]>("purchases", {
-      status,
-      supplier: supplier || undefined,
-      limit,
-    })
-      .then((result) => { if (live) setRows(result); })
-      .catch(swallow);
-    return () => { live = false; };
-  }, [data, status, supplier, limit]);
+  const query = useQueryState<PurchaseOrderRow[]>("purchases", {
+    status, supplier: supplier || undefined, number: number.trim(), limit, store: undefined,
+  });
+  const rows = query.data ?? [];
   useEffect(() => {
     if (openId) {
       setView({ kind: "detail", id: openId });
@@ -63,6 +57,9 @@ export function OrdersTab({
         <button data-help-id="PurchaseOrders.001" className="primary" onClick={() => setView({ kind: "editor" })}>
           {t("poNew")}
         </button>
+        <GuidedInput data-help-topic="orders" type="search" aria-label={t("poSearchNumber")}
+          placeholder={t("poSearchNumber")} value={number} maxLength={200}
+          onChange={(e) => { setNumber(e.target.value); setLimit(LIST_PAGE); }} />
         <select data-help-id="PurchaseOrders.002"
           aria-label={t("status")}
           value={status}
@@ -95,10 +92,12 @@ export function OrdersTab({
           ))}
         </select>
       </div>
+      <QueryStatus query={query} />
       <section className="panel no-padding">
-        {!rows.length ? (
+        {query.data && !rows.length && (
           <p className="pad">{t("poNoOrders")}</p>
-        ) : (
+        )}
+        {rows.length > 0 && (
           <Table
             headers={[
               t("poNumber"),

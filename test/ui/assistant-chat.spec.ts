@@ -11,6 +11,7 @@ import path from "node:path";
 import http from "node:http";
 import { utils, write, read } from "xlsx";
 import ExcelJS from "exceljs";
+import { selectAssistantPane, useNarrowAssistantWindow } from "./assistant-panes";
 import type { AddressInfo } from "node:net";
 import type { Product, Store, Supplier } from "../../src/shared/contracts";
 import type { PurchaseOrderRow } from "../../src/shared/purchasing";
@@ -67,6 +68,7 @@ const plan = () => page.getByRole("region", { name: "План", exact: true });
 const input = () =>
   page.getByRole("textbox", { name: /Сообщение помощнику|Что нужно сделать/ });
 async function send(text: string) {
+  await selectAssistantPane(page, "chat");
   await input().fill(text);
   await page.getByRole("button", { name: "Отправить", exact: true }).click();
 }
@@ -114,6 +116,7 @@ test.beforeEach(async () => {
     config: { baseUrl, model: "openai/gpt-6.1-sol" },
   });
   await nav("AI-помощник");
+  await useNarrowAssistantWindow(app);
   await expect(page.getByLabel("Режим помощника")).toHaveValue("auto");
 });
 
@@ -634,7 +637,9 @@ test("the assistant proposes a file change, previews it locally and saves only a
     ).toBeVisible();
     await expect(panel).toContainText("600 → 600");
     expect(seen.at(-1)!.messages[0].content).toContain('"kind":"edit"');
+    await selectAssistantPane(page, "chat");
     await expect(log()).toContainText("Файл не сохранён.");
+    await selectAssistantPane(page, "result");
     expect(fs.existsSync(target)).toBe(false);
     if (process.env.STOREFLOW_CHAT_SCREENSHOTS) {
       fs.mkdirSync(process.env.STOREFLOW_CHAT_SCREENSHOTS, { recursive: true });

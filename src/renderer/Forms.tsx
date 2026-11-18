@@ -11,6 +11,7 @@ import type {
 } from "../shared/contracts";
 import type { Key } from "./i18n";
 import { scaled, mulDiv } from "../core/numbers";
+import { receiptDraftIssues } from "./receipt-draft";
 import { useUI, Field, Modal, errorText } from "./ui";
 
 /** Пояснения к полям карточки товара: только к тем, где новичку неочевидно, зачем поле нужно. */
@@ -412,6 +413,7 @@ export function DocumentForm({
     data.products.filter((p) => p.active),
   );
   const selectedProducts = lines.map((line) => line.product).join(",");
+  const receiptIssues = kind === "receipt" ? receiptDraftIssues(lines, new Map(options.map((p) => [p.id, p.cost]))) : [];
   useEffect(() => {
     let valid = true;
     const timer = setTimeout(() => {
@@ -653,6 +655,12 @@ export function DocumentForm({
             </div>
           ))}
         </div>
+        {receiptIssues.length > 0 && (
+          <aside className="notice" role="status" aria-label={t("stReceiptDraftIssues")}>
+            <strong>{t("stReceiptDraftIssues")}</strong>
+            <ul>{receiptIssues.map((issue, i) => <li key={i}>{t(issue.key).replace("{rows}", issue.rows.join(", "))}</li>)}</ul>
+          </aside>
+        )}
         <button data-help-id="Forms.045"
           type="button"
           onClick={() =>

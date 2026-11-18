@@ -97,7 +97,7 @@ export function BackupCenter({ children }: { children?: ReactNode }) {
       <p><b>{preview.id}</b><br />Состояние от {new Date(preview.created).toLocaleString()} · схема {preview.schema} · {preview.kind === "demo" ? "демо" : "рабочая база"}</p>
       <p>Товаров: {preview.counts.products}; документов: {preview.counts.documents}; схем импорта: {preview.counts.templates}; настроек: {preview.counts.preferences}; таблиц: {preview.counts.files}.</p>
       {preview.warnings.map(warning => <p key={warning}>{warning}</p>)}
-      <p className="footnote">SHA-256: {preview.sha256}. Подтверждение действует 5 минут и отменяется при изменении копии.</p>
+      <p className="footnote">Целостность копии проверена {new Date(preview.verifiedAt).toLocaleString()}. SHA-256: {preview.sha256}. Подтверждение действует 5 минут и отменяется при изменении копии.</p>
       <fieldset disabled={locked}><legend>Что восстановить</legend>
         {preview.components.map(component => <Field key={component} label={componentNames[component]}><GuidedInput data-help-topic="backup" data-help-id="BackupCenter.012" data-help-disabled-reason={locked ? "Дождитесь завершения текущей операции." : ""} type="checkbox" checked={components.includes(component)} onChange={() => toggle(component)} /></Field>)}
       </fieldset>
@@ -105,9 +105,13 @@ export function BackupCenter({ children }: { children?: ReactNode }) {
       <div className="modal-actions">
         <HelpButton data-help-topic="backup" data-help-id="BackupCenter.014" data-help-disabled-reason={locked ? "Дождитесь завершения текущей операции." : ""} title="Закрывает предпросмотр без изменения рабочих данных." disabled={locked} onClick={() => setPreview(null)}>Отмена</HelpButton>
         <HelpButton data-help-topic="backup" data-help-id="BackupCenter.015" data-help-disabled-reason={locked ? "Дождитесь завершения текущей операции." : ""} title="После отдельного подтверждения перепроверяет копию, сохраняет точку возврата и восстанавливает выбранные компоненты. Исходные таблицы не перезаписываются." className="primary" disabled={locked || !components.length || preview.kind !== (data.demo ? "demo" : "real")} onClick={() => void run(async () => {
-          if (!await confirm("Восстановить выбранные компоненты? Полная база заменит текущее состояние. Перед заменой будет создана проверенная копия для возврата.")) return;
+          const selected = components.map(item => componentNames[item]).join(", ");
+          const date = new Date(preview.created).toLocaleString();
+          if (!await confirm(`Восстановить из копии от ${date}? Будут восстановлены: ${selected}.${components.includes("database") ? " Перед заменой базы будет создана проверенная копия для возврата." : ""}`)) return;
           const result = await act<BackupRestoreResult>("backupCenterRestore", { token: preview.token, components, confirmed: true });
-          setPreview(null); setMessage(`Восстановлено: ${result.restored.map(item => componentNames[item]).join("; ")}.${result.rollback ? ` Копия до восстановления: ${result.rollback}.` : ""}${result.recoveredFiles.length ? ` Таблицы: ${result.recoveredFiles.join("; ")}` : ""}`); await reload();
+          setPreview(null);
+          setMessage(`Восстановлено ${new Date(result.restoredAt).toLocaleString()} из копии от ${new Date(result.archiveCreated).toLocaleString()}. ${result.restored.map(item => componentNames[item]).join(", ")}.${result.rollback ? ` Копия до восстановления: ${result.rollback}.` : ""}${result.recoveredFiles.length ? ` Таблицы: ${result.recoveredFiles.join(", ")}.` : ""}`);
+          await reload();
         })}>Подтвердить восстановление</HelpButton>
       </div>
     </Modal>}

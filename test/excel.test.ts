@@ -76,6 +76,15 @@ it("rejects missing required mapping", async () => {
   const p = await input(svc, file);
   expect(() => svc.excel.plan({ ...p, mapping: { sku: "Нет" } })).toThrow();
 });
+it("rejects a stale optional column before updating a catalogue", async () => {
+  const { svc, file } = await setup([["A", "Чай", 10, 1]]);
+  const p = await input(svc, file);
+  svc.excel.commit({ ...p, id: randomUUID() });
+  const stale = { ...p, policy: "update" as const, mapping: { ...p.mapping, price: "Старая цена" } };
+  expect(() => svc.excel.plan(stale)).toThrow(/Старая цена/);
+  expect(() => svc.excel.commit({ ...stale, id: randomUUID() })).toThrow(/Старая цена/);
+  expect(svc.snapshot({}).products[0].price).toBe(1000);
+});
 it("collects duplicate and invalid price errors without writing", async () => {
   const { svc, file } = await setup([
     ["A", "Чай", 1, 1],

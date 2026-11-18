@@ -8,7 +8,7 @@ export const quietActions: ReadonlySet<Action> = new Set<Action>([
   "bulkTransferItems", "bulkTransferPreview", "bulkTransferSelect",
   "smartMoveCatalog", "smartMovePreview", "smartMoveRuns", "smartMoveRevertPreview", "smartMoveTemplates", "smartMoveParseText", "smartMoveTablePlan", "smartMoveTableCatalog", "smartMoveTableSuggest", "smartMoveSchemas",
   "tradeRecoveryList", "tradeRecoveryWrite", "tradeRecoveryRestore", "tradeRecoveryDelete", "tradeRecoveryDiscard",
-  "tradeSessionOpen", "tradeSessionSave", "tradeSessionSource",
+  "tradeSessionOpen", "tradeSessionSave", "tradeSessionSource", "tradeSessionCompare",
   "tradeQuality", "tradeExcludeRows",
   "tradeOpen", "tradeClose", "tradeConfigure", "tradeColumn", "tradePlan", "tradeAnalyze", "tradeTemplates", "tradeTemplateImport",
   "excelEditRange", "excelSheet",

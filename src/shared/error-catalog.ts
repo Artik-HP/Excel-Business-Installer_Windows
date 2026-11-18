@@ -662,6 +662,8 @@ export const ERROR_CATALOG: readonly (readonly [ru: string, uk: string, en: stri
   ["Максимальный размер SQL — 100 МБ", "Максимальний розмір SQL — 100 МБ", "The maximum SQL size is 100 MB"],
   ["В SQL не найдено операторов INSERT", "У SQL не знайдено операторів INSERT", "No INSERT statements were found in the SQL"],
   ["В источнике нет столбцов: {0}", "У джерелі немає стовпців: {0}", "The source has no columns: {0}"],
+  ["Заголовки источника изменились: перепроверьте карту столбцов", "Заголовки джерела змінилися: перевірте карту стовпців", "The source headers changed. Review the column mapping."],
+  ["Заголовки целевой таблицы изменились: перепроверьте карту столбцов", "Заголовки цільової таблиці змінилися: перевірте карту стовпців", "The target headers changed. Review the column mapping."],
   ["«{0}»: «{1}» — не число", "«{0}»: «{1}» — не число", "«{0}»: «{1}» is not a number"],
   ["«{0}»: «{1}» — не дата", "«{0}»: «{1}» — не дата", "«{0}»: «{1}» is not a date"],
   ["Целевая таблица больше {0} строк: сопоставление по ключу в этом режиме недоступно", "Цільова таблиця більша за {0} рядків: зіставлення за ключем у цьому режимі недоступне", "The target table has more than {0} rows: key matching is not available in this mode"],

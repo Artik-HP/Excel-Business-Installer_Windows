@@ -313,6 +313,7 @@ function Scenarios({ showRuns }: { showRuns: () => void }) {
             t("wfTrigger"),
             t("wfSteps"),
             t("wfLastRun"),
+            t("wfScheduleNext"),
             "",
           ]}
           rows={workflows.map((w) => [
@@ -341,6 +342,11 @@ function Scenarios({ showRuns }: { showRuns: () => void }) {
             ) : (
               t("wfNever")
             ),
+            w.schedule ? (
+              w.schedule.state === "scheduled" && w.schedule.at
+                ? new Date(w.schedule.at).toLocaleString()
+                : t(`wfSchedule_${w.schedule.state}`)
+            ) : "—",
             <span key="a" className="row-actions">
               <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Automation.007"
                 disabled={busy}

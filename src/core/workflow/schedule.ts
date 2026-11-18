@@ -37,6 +37,17 @@ export function intervalDue(
   return !last || now.getTime() - last.getTime() >= minutes * 60_000;
 }
 
+/** Ближайший ещё не отработавший календарный слот в местном времени. */
+export function nextDailySlot(now: Date, last: Date | null, time: string, weekdays: number[]): Date | null {
+  if (dailyDue(now, last, time, weekdays)) return now;
+  const day = new Date(last && last > now ? last : now);
+  for (let i = 0; i <= 7; i++, day.setDate(day.getDate() + 1)) {
+    const slot = slotOf(day, time);
+    if (weekdays.includes(day.getDay()) && slot >= now && (!last || slot > last)) return slot;
+  }
+  return null;
+}
+
 /**
  * Совпадение имени с маской: «*» — любая последовательность, «?» — один символ, регистр не важен.
  * Алгоритм с возвратом только к последней «*» работает за O(n·m), без регулярных выражений.

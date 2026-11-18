@@ -247,6 +247,17 @@ describe("Order calculation from real data", () => {
 });
 
 describe("Purchase order life cycle", () => {
+  it("filters old order numbers before limiting and combines search with supplier and status", async () => {
+    const c = setup();
+    const first = await draft(c, [{ product: c.tea.id, qty: 1000 }]);
+    await draft(c, [{ product: c.coffee.id, qty: 1000 }]);
+    const number = first.order.number.toLowerCase();
+    const result = await run<PurchaseOrderRow[]>(c.svc, "purchases", { number, limit: 1, supplier: c.alpha.id, status: "open" });
+    expect(result.map((r) => r.id)).toEqual([first.order.id]);
+    expect(await run(c.svc, "purchases", { number, status: "cancelled" })).toEqual([]);
+    expect(await run(c.svc, "purchases", { number, supplier: c.beta.id })).toEqual([]);
+    expect(await run(c.svc, "purchases", { number: "%_" })).toEqual([]);
+  });
   it("numbers orders sequentially and takes prices from the supplier price list or the catalogue", async () => {
     const c = setup();
     const a = await draft(c, teaCoffee(c));

@@ -14,6 +14,7 @@ import {
 } from "../src/core/trading/workbook";
 import {
   readTradeSession,
+  compareTradeSession,
   writeTradeSession,
   SESSION_LIMITS,
 } from "../src/core/trading/session-file";
@@ -95,6 +96,25 @@ async function fixture() {
   await book.xlsx.writeFile(source);
   return { dir, source, bytes: await fs.readFile(source) };
 }
+
+it("compares a live draft against a verified saved session without changing either", async () => {
+  const { dir, source } = await fixture();
+  const session = await openTradeFiles([source]);
+  const file = path.join(dir, "compare.sftsession");
+  await writeTradeSession(session, draft(tradeView(session)), file);
+  const before = await fs.readFile(file);
+  const fresh = await openTradeFiles([source]);
+  expect(await compareTradeSession(fresh, draft(tradeView(fresh)), file)).toMatchObject({
+    settingsChanged: false, tables: [{ status: "same", changedRows: 0 }],
+  });
+  editColumn(fresh, fresh.tables[0].id, { operation: "fill", column: "Stock", value: 5 });
+  const current = structuredClone(fresh.tables);
+  expect(await compareTradeSession(fresh, { ...draft(tradeView(fresh)), onlyPurchase: false }, file)).toMatchObject({
+    settingsChanged: true, tables: [{ status: "changed", changedRows: 2, headersChanged: false, sourceChanged: false }],
+  });
+  expect(await fs.readFile(file)).toEqual(before);
+  expect(fresh.tables).toEqual(current);
+});
 
 it("exports the in-memory original after its former source path disappears", async () => {
   const { dir, source, bytes } = await fixture();

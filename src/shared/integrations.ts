@@ -131,6 +131,7 @@ export const integrationActions = {
 };
 
 export type SendResult = { ok: boolean; message: string };
+export type IntegrationTestResult = SendResult & { phase: "setup" | "network" | "provider" | "success" };
 /** Сообщение для внешнего сервиса: то же, что внутреннее уведомление. */
 export type ExternalMessage = {
   level: NotifyLevel;

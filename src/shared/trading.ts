@@ -213,6 +213,20 @@ export const tradeDraftSchema = z.object({
 export type TradeDraft = z.infer<typeof tradeDraftSchema>;
 export type TradeSessionDocument = { name: string; savedAt: string };
 export type TradeSessionOpened = { view: TradeView; draft: TradeDraft; document: TradeSessionDocument };
+export type TradeSessionComparison = {
+  document: TradeSessionDocument;
+  settingsChanged: boolean;
+  tables: {
+    file: string;
+    sheet: string;
+    status: "added" | "removed" | "changed" | "same" | "ambiguous";
+    savedRows?: number;
+    currentRows?: number;
+    changedRows?: number;
+    headersChanged?: boolean;
+    sourceChanged?: boolean;
+  }[];
+};
 export type TradeRecoveryItem = { id: string; savedAt: string; generations: number };
 export type TradeRecoveryOpened = { view: TradeView; draft: TradeDraft; id: string; savedAt: string; fallback: boolean };
 export const monthHistorySchema = z.array(z.object({month:z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),column})).min(1).max(60);
@@ -236,6 +250,7 @@ export const tradingActions = {
   tradeRecoveryDelete: z.object({ id:session }).strict(),
   tradeRecoveryDiscard: z.object({ session }).strict(),
   tradeSessionOpen: z.object({ replace: session.optional(), revision: z.number().int().min(0).optional() }),
+  tradeSessionCompare: z.object({ session, revision: z.number().int().min(0), draft: tradeDraftSchema }),
   tradeSessionSave: z.object({ session, revision: z.number().int().min(0), draft: tradeDraftSchema, saveAs: z.boolean().default(false) }),
   tradeSessionSource: z.object({ session, table: session }),
   tradeCompatibility: z.object({ session, version: z.enum(excelVersions), table: session.optional() }),

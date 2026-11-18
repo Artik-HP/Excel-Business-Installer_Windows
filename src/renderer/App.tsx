@@ -167,6 +167,7 @@ export function App() {
     window.scrollTo(0, 0);
   }, [section]);
   const [store, setStore] = useState("");
+  const [lowStock, setLowStock] = useState(false);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
   const [category, setCategory] = useState("");
@@ -235,7 +236,7 @@ export function App() {
     to: to ? new Date(to + "T23:59:59.999").toISOString() : undefined,
   };
   // Invalidate a reply as soon as filters/session change, including the debounce gap before the next request.
-  const snapshotKey = JSON.stringify([search, page, category, sort, store, from, to, documentLimit, auditLimit, session.ready, locked, session.user?.id]);
+  const snapshotKey = JSON.stringify([search, page, category, sort, store, from, to, lowStock, documentLimit, auditLimit, session.ready, locked, session.user?.id]);
   const currentSnapshotKey = useRef(snapshotKey);
   currentSnapshotKey.current = snapshotKey;
   const snapshotRequest = useRef(0);
@@ -249,6 +250,7 @@ export function App() {
         category,
         sort,
         store: store || undefined,
+        lowStock,
         from: from ? new Date(from + "T00:00:00").toISOString() : undefined,
         to: to ? new Date(to + "T23:59:59.999").toISOString() : undefined,
         documentLimit,
@@ -265,7 +267,7 @@ export function App() {
     } catch (e) {
       if (current()) throw e;
     }
-  }, [search, page, category, sort, store, from, to, documentLimit, auditLimit, snapshotKey]);
+  }, [search, page, category, sort, store, from, to, lowStock, documentLimit, auditLimit, snapshotKey]);
   // Новый период или точка — список документов снова начинается с последних 200.
   useEffect(() => setDocumentLimit(LIST_PAGE), [store, from, to]);
   // Обработчики кнопок держат «старую» версию refresh (до setCategory("") и т. п.). После действия
@@ -381,10 +383,12 @@ export function App() {
     );
   };
   /** Переход в раздел из меню, колокольчика и шагов помощника. */
-  const openSection = (key: Key) => {
+  const openSection = (key: Key, showLowStock = false) => {
     safe(async()=>{
       if(key!==section && !(await prepareTradingLeave("navigate"))) return;
       setSection(key);setPage(0);setSelected([]);setNotification(false);
+      setLowStock(showLowStock);
+      if (showLowStock) setSearch("");
       await refresh();
     });
   };
@@ -526,13 +530,14 @@ export function App() {
     safe(() =>
       act("docPdf", { source: { kind: "report", report, ...period }, lang }),
     );
+  const loadingBalances = lowStock !== !!data.lowStock || (lowStock && data.lowStockStore !== (store || null));
   let content: ReactNode;
   switch (section) {
     case "home":
       content = (
         <>
           <QuickStart />
-          <Dashboard />
+          <Dashboard onLowStock={() => openSection("stock", true)} />
         </>
       );
       break;
@@ -722,10 +727,15 @@ export function App() {
             >
               {t("stockOperation")}
             </button>
-            <button data-help-id="App.016" onClick={() => exportReport("stock")}>{t("export")}</button>
+            <button data-help-id="App.016" onClick={() => exportReport(lowStock ? "low" : "stock")}>{t("export")}</button>
+            <label className="inline-check">
+              <GuidedInput data-help-topic="minimum" type="checkbox" checked={lowStock}
+                onChange={(e) => setLowStock(e.target.checked)} />
+              {t("stOnlyLowStock")}
+            </label>
             {(!session.protected || (session.user && can(session.user.role,"stock"))) && <button data-help-id="App.017" onClick={()=>setModal(<BulkTransferForm store={store} close={close}/>)}>{t("btTitle")}</button>}
           </div>
-          <section className="panel no-padding">
+          {loadingBalances ? <p role="status">{t("loading")}</p> : <section className="panel no-padding">
             <Table
               headers={[
                 t("store"),
@@ -764,8 +774,8 @@ export function App() {
                 </HelpButton>,
               ])}
             />
-          </section>
-          {data.balances.length >= BALANCE_ROWS_LIMIT && (
+          </section>}
+          {!loadingBalances && data.balances.length >= BALANCE_ROWS_LIMIT && (
             <p className="footnote" role="status">
               {t("stockTruncated").replace("{n}", String(BALANCE_ROWS_LIMIT))}
             </p>

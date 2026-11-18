@@ -300,6 +300,10 @@ test("report builder: build, chart, export to XLSX and keep a saved view", async
     page.getByRole("checkbox", { name: "Месяц", exact: true }),
   ).not.toBeChecked();
   await expect(page.getByLabel("Вид", { exact: true })).toHaveValue("bar");
+  await page.getByRole("button", { name: "Сохранить представление", exact: true }).click();
+  const replace = page.getByRole("dialog", { name: "Подтверждение", exact: true });
+  await expect(replace).toContainText("Заменить параметры представления «Выручка по категориям»?");
+  await replace.getByRole("button", { name: "Отмена", exact: true }).click();
   // удаление
   await views()
     .getByRole("button", { name: /^Убрать: Выручка по категориям/ })

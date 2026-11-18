@@ -1283,7 +1283,7 @@ else {
               callerCapabilities,
             );
             if (key === "licenseActivate" || key === "licenseActivateOnline" || key === "licenseRefresh") telegramCommands?.start();
-            if(key.startsWith("assistantEdit")||key.startsWith("tradeRecovery")||key.startsWith("tradeTransfer")||key.startsWith("bulkTransfer")||key==="tradeDemand"||(key==="tradeExport"&&(parsed as {kind?:string}).kind==="demand")||key.startsWith("workflow")||key==="notifications"||key==="notificationsRead") { authorize(key,parsed); if(epoch!==authorityEpoch) throw new Error("Недостаточно прав для этого действия"); }
+            if(key.startsWith("assistantEdit")||key.startsWith("tradeRecovery")||key.startsWith("tradeTransfer")||key.startsWith("bulkTransfer")||key==="tradeDemand"||key==="tradeSessionCompare"||(key==="tradeExport"&&(parsed as {kind?:string}).kind==="demand")||key.startsWith("workflow")||key==="notifications"||key==="notificationsRead") { authorize(key,parsed); if(epoch!==authorityEpoch) throw new Error("Недостаточно прав для этого действия"); }
             const language=key==="settings"?(parsed as {language:string}).language:key==="snapshot"?(response as {settings?:Record<string,string>})?.settings?.language:undefined;
             if(language==="ru" || language==="uk" || language==="en") closeLanguage=language;
             return response;

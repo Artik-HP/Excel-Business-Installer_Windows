@@ -49,7 +49,7 @@ function RecentOperations() {
   );
 }
 
-export function Dashboard({ extended = false }: { extended?: boolean }) {
+export function Dashboard({ extended = false, onLowStock }: { extended?: boolean; onLowStock?: () => void }) {
   const { data, t, money, quantity } = useUI();
   const m = data.metrics;
   const query = useQueryState<KpiCompare>("kpiCompare", {});
@@ -96,7 +96,9 @@ export function Dashboard({ extended = false }: { extended?: boolean }) {
           <article className={"kpi kpi-" + i} key={c.label} tabIndex={0} data-help-metric={["revenue", "profit", "sales", "inventory"][i]}>
             <p>{c.label}</p>
             <strong>{c.value}</strong>
-            <span>{c.hint}</span>
+            {i === 3 && onLowStock
+              ? <button type="button" className="link-button" data-help-topic="minimum" onClick={onLowStock}>{c.hint}</button>
+              : <span>{c.hint}</span>}
             {c.delta && (
               <span className="kpi-delta" title={t("anVsPrev")}>
                 <Delta d={c.delta} /> {t("anVsPrev")}

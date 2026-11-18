@@ -152,7 +152,7 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "smartMoveTablePlan", "smartMoveTableCatalog", "smartMoveTableSuggest", "smartMoveSchemas", "smartMoveSchemaSave", "smartMoveSchemaDelete",
     "tradeDemand",
     "tradeRecoveryList", "tradeRecoveryWrite", "tradeRecoveryRestore", "tradeRecoveryDelete", "tradeRecoveryDiscard",
-    "tradeSessionOpen", "tradeSessionSave", "tradeSessionSource",
+    "tradeSessionOpen", "tradeSessionSave", "tradeSessionSource", "tradeSessionCompare",
     "excelFormulaCopy",
     "tradeCompatibility",
     "excelFormulaCheck", "excelFormulaPrompt", "excelFormulaProviderOpen", "excelFormulaExport",

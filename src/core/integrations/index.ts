@@ -9,6 +9,7 @@ import {
   type NotificationChannel,
   type NotifyLevel,
   type SendResult,
+  type IntegrationTestResult,
   type TelegramConfig,
   type WebhookConfig,
   type LlmModel,
@@ -87,6 +88,7 @@ export class Integrations {
     id: NotificationChannel,
     message: ExternalMessage,
     force: boolean,
+    transport = this.fetchImpl,
   ): Promise<SendResult> {
     const info = this.store.get(id);
     if (!force && !info.enabled)
@@ -100,7 +102,7 @@ export class Integrations {
     if (id === "telegram") {
       if (!secret) return { ok: false, message: "Токен бота не задан" };
       return sendTelegram(
-        this.fetchImpl,
+        transport,
         this.options.telegramBase ?? TELEGRAM_API,
         secret,
         info.config as TelegramConfig,
@@ -108,7 +110,7 @@ export class Integrations {
       );
     }
     return sendWebhook(
-      this.fetchImpl,
+      transport,
       secret,
       info.config as WebhookConfig,
       message,
@@ -135,10 +137,18 @@ export class Integrations {
   ): Promise<SendResult> {
     return this.deliver(id, message, false);
   }
-  async test(id: IntegrationId): Promise<SendResult> {
+  async test(id: IntegrationId): Promise<IntegrationTestResult> {
+    let attempted = false;
+    let responded = false;
+    const transport: FetchLike = async (url, init) => {
+      attempted = true;
+      const response = await this.fetchImpl(url, init);
+      responded = true;
+      return response;
+    };
     const result =
       id === "llm"
-        ? await this.testModel()
+        ? await this.testModel(transport)
         : await this.deliver(
             id,
             {
@@ -147,9 +157,10 @@ export class Integrations {
               body: "Тестовое сообщение: связь настроена",
             },
             true,
+            transport,
           );
     this.store.recordTest(id, this.now(), result.ok, result.message);
-    return result;
+    return { ...result, phase: result.ok ? "success" : responded ? "provider" : attempted ? "network" : "setup" };
   }
   /** Копия уведомления автоматизации в сервисы с включённым «дублированием»; ошибок не бросает. */
   async mirror(message: ExternalMessage): Promise<void> {
@@ -178,7 +189,7 @@ export class Integrations {
     return this.catalog;
   }
   usage() { return this.store.usage(dayOf(this.now())); }
-  private policy(config: LlmConfig) {
+  private policy(config: LlmConfig, transport = this.fetchImpl) {
     let lastReserved = 0;
     let blocked: string | null = null;
     const fetchImpl: FetchLike = async (url, init) => {
@@ -192,7 +203,7 @@ export class Integrations {
         if (usage.costUsd + usage.reservedUsd + lastReserved > config.dailyBudgetUsd) { blocked = "Запрос не отправлен: консервативная оценка превышает оставшийся дневной бюджет AI"; throw new Error("budgetLimit"); }
         this.store.reserve(usage.day, lastReserved);
       }
-      return this.fetchImpl(url, init);
+      return transport(url, init);
     };
     return { fetchImpl, reserved: () => lastReserved, problem: () => blocked };
   }
@@ -225,9 +236,9 @@ export class Integrations {
     }
     return result;
   }
-  private async testModel(): Promise<SendResult> {
+  private async testModel(transport: FetchLike): Promise<SendResult> {
     const info = this.store.get("llm");
-    const config = info.config as LlmConfig, problem = this.budgetProblem(config), policy = this.policy(config);
+    const config = info.config as LlmConfig, problem = this.budgetProblem(config), policy = this.policy(config, transport);
     if (problem) return { ok: false, message: problem };
     const answer = await askModel(
       policy.fetchImpl,

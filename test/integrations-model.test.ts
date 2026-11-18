@@ -172,7 +172,7 @@ describe("Request to the model", () => {
   });
   it("a test works before switching on, is remembered, and the key is stored encrypted", async () => {
     const { integrations, store, file } = await ready(answer("{}"), { enabled: false });
-    expect(await integrations.test("llm")).toEqual({ ok: true, message: "Модель ответила" });
+    expect(await integrations.test("llm")).toEqual({ ok: true, message: "Модель ответила", phase: "success" });
     expect(store.get("llm").lastTest).toMatchObject({ ok: true });
     expect(fs.readFileSync(file, "utf8")).not.toContain(KEY);
     expect(() => integrations.setSecret("llm", "ключ\nс переводом")).toThrow(/печатные/);

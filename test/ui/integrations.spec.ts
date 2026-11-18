@@ -9,6 +9,7 @@ import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
+import { selectAssistantPane, useNarrowAssistantWindow } from "./assistant-panes";
 import type { AddressInfo } from "node:net";
 
 // Внешние сервисы в реальном окне: токены шифруются и не возвращаются в окно, Telegram и веб-хук
@@ -478,6 +479,7 @@ test("model: a key is stored encrypted, a test reaches the server, the assistant
     })
     .click();
   await expect(card.getByText("Модель ответила")).toBeVisible();
+  await expect(card.getByRole("list", { name: "Этапы проверки" })).toContainText("Ответ сервиса · пройден");
   expect(seen).toHaveLength(1);
   expect(seen[0].url).toBe("/v1/chat/completions");
   expect(seen[0].headers.authorization).toBe(`Bearer ${key}`);
@@ -492,6 +494,7 @@ test("model: a key is stored encrypted, a test reaches the server, the assistant
   seen.length = 0;
   modelReply = '{"name":"lowStock","threshold":5,"inclusive":false}';
   await nav("AI-помощник");
+  await useNarrowAssistantWindow(app);
   await page.getByLabel("Режим помощника").selectOption("plan");
   await page.getByLabel("Что нужно сделать").fill("Покажи что-нибудь ненужное");
   await page.getByRole("button", { name: "Составить план" }).click();
@@ -499,6 +502,7 @@ test("model: a key is stored encrypted, a test reaches the server, the assistant
     page.getByRole("heading", { name: "Запрос не понят" }),
   ).toBeVisible();
   expect(seen).toHaveLength(0);
+  await selectAssistantPane(page, "chat");
   await page.getByLabel("Разобрать запрос внешней моделью").check();
   await page.getByRole("button", { name: "Составить план" }).click();
   const plan = page.getByRole("region", { name: "План", exact: true });
@@ -519,6 +523,7 @@ test("model: a key is stored encrypted, a test reaches the server, the assistant
 
   // сервер недоступен: запрос всё равно разобран локальными правилами, причина показана
   modelStatus = 500;
+  await selectAssistantPane(page, "chat");
   await page.getByLabel("Что нужно сделать").fill("Остатки меньше пяти");
   await page.getByRole("button", { name: "Составить план" }).click();
   await expect(

@@ -1,6 +1,7 @@
 import type { Handlers } from "./types.js";
 import type { Service } from "../service.js";
 import { availabilityRows } from "../availability.js";
+import { likePattern } from "../search-fold.js";
 import { bulkTransferItems, previewBulkTransfer, postBulkTransfer, selectBulkTransfer } from "../bulk-transfer.js";
 import type {
   MovementPage,
@@ -74,13 +75,19 @@ export const stockHandlers: Handlers = {
     const day = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
     return svc.db
       .all<Omit<ReservationRow, "overdue">>(
-        "SELECT r.id,r.store,s.name storeName,r.product,p.sku,p.name,p.unit,r.qty,r.status,r.customer,r.note,r.until,r.created,r.closed FROM reservations r JOIN stores s ON s.id=r.store JOIN products p ON p.id=r.product WHERE (? IS NULL OR r.store=?) AND (? IS NULL OR r.product=?) AND (?='all' OR r.status=?) ORDER BY r.created DESC,r.rowid DESC LIMIT ?",
+        `SELECT r.id,r.store,s.name storeName,r.product,p.sku,p.name,p.unit,r.qty,r.status,r.customer,r.note,r.until,r.created,r.closed
+         FROM reservations r JOIN stores s ON s.id=r.store JOIN products p ON p.id=r.product
+         WHERE (? IS NULL OR r.store=?) AND (? IS NULL OR r.product=?) AND (?='all' OR r.status=?)
+           AND (? IS NULL OR storeflow_fold(r.customer) LIKE ? ESCAPE '\\')
+         ORDER BY r.created DESC,r.rowid DESC LIMIT ?`,
         input.store ?? null,
         input.store ?? null,
         input.product ?? null,
         input.product ?? null,
         input.status,
         input.status,
+        input.customer || null,
+        likePattern(input.customer ?? ""),
         input.limit,
       )
       .map((r) => ({

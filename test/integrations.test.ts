@@ -385,13 +385,13 @@ describe("Telegram", () => {
     const srv = await serve(ok);
     const { integrations } = setup({ telegramBase: srv.base });
     integrations.save("telegram", true, telegram());
-    expect((await integrations.test("telegram")).message).toMatch(/Токен бота не задан/);
+    expect(await integrations.test("telegram")).toMatchObject({ phase: "setup", message: expect.stringMatching(/Токен бота не задан/) });
     expect(srv.seen).toHaveLength(0);
   });
   it("a test works before the service is switched on and is remembered", async () => {
     const { integrations, store } = await ready(ok, telegram(), false);
     const result = await integrations.test("telegram");
-    expect(result.ok).toBe(true);
+    expect(result).toMatchObject({ ok: true, phase: "success" });
     const last = store.get("telegram").lastTest;
     expect(last).toMatchObject({ ok: true, message: result.message });
     expect(Date.parse(last!.at)).not.toBeNaN();
@@ -412,6 +412,7 @@ describe("Telegram", () => {
     expect(result.message).toMatch(/Не удалось связаться/);
     expect(result.message).not.toContain(TOKEN);
     expect(result.message).not.toContain("127.0.0.1");
+    expect(await ctx.integrations.test("telegram")).toMatchObject({ ok: false, phase: "network" });
   });
 });
 
@@ -527,6 +528,7 @@ describe("Webhook", () => {
     expect(await pending).toEqual({
       ok: false,
       message: "Сервер не ответил за 10 секунд",
+      phase: "network",
     });
   });
 });

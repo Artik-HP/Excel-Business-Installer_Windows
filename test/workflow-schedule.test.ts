@@ -6,6 +6,7 @@ import {
   dailyDue,
   fillTemplate,
   intervalDue,
+  nextDailySlot,
   safeFileName,
   slotOf,
   uniqueFile,
@@ -17,6 +18,11 @@ const at = (day: number, hour: number, minute = 0, month = 10) =>
 const everyDay = [0, 1, 2, 3, 4, 5, 6];
 
 describe("Schedule", () => {
+  it("explains a due slot and finds the next scheduled weekday in local time", () => {
+    expect(nextDailySlot(at(14, 8), null, "09:05", [3])).toEqual(at(14, 9, 5));
+    expect(nextDailySlot(at(14, 12), null, "09:05", [3])).toEqual(at(14, 12));
+    expect(nextDailySlot(at(14, 12), at(14, 9, 5), "09:05", [3])).toEqual(at(21, 9, 5));
+  });
   it("builds the local time of a slot", () => {
     const slot = slotOf(at(14, 15, 30), "09:05");
     expect([slot.getFullYear(), slot.getMonth(), slot.getDate()]).toEqual([

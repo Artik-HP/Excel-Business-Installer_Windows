@@ -21,7 +21,7 @@ import {
 } from "../../shared/workflow.js";
 import type { Database } from "../database.js";
 import type { Service } from "../service.js";
-import { dailyDue, intervalDue, wildcardMatch } from "./schedule.js";
+import { dailyDue, intervalDue, nextDailySlot, wildcardMatch } from "./schedule.js";
 import { approvalOf, runStep, type RunVars, type StepEnv } from "./steps.js";
 import { wfText, type WfKey, type WfLang } from "./strings.js";
 import { STABLE_MS } from "./timing.js";
@@ -225,10 +225,34 @@ export class WorkflowEngine {
     return row;
   }
   list(): WorkflowRow[] {
+    const now = this.clock();
     return this.db
       .all<WorkflowDbRow>("SELECT * FROM workflows ORDER BY storeflow_sortkey(name),name,created")
       .map((r) => this.toRow(r))
-      .filter((r): r is WorkflowRow => r !== null);
+      .filter((r): r is WorkflowRow => r !== null)
+      .map((row) => ({ ...row, schedule: this.schedule(row, now) }));
+  }
+  private schedule(row: WorkflowRow, now: Date): NonNullable<WorkflowRow["schedule"]> {
+    if (!row.enabled) return { state: "disabled" };
+    if (this.svc.demo) return { state: "demo" };
+    if (!this.svc.licensed) return { state: "license" };
+    if (hasTradeStep(row.def) && !this.svc.tradeWorkflowAuthority.allowed) return { state: "access" };
+    if (this.unfinished(row.id)) return { state: row.lastRun?.status === "awaiting" ? "approval" : "active" };
+    const trigger = row.def.trigger;
+    try {
+      this.assertReferences(row.def);
+      if (trigger.kind === "folder") this.folderPath(trigger.folder);
+    } catch {
+      return { state: "references" };
+    }
+    if (trigger.kind === "folder" || trigger.kind === "manual") return { state: trigger.kind };
+    const last = row.lastFired ? new Date(row.lastFired) : null;
+    const at = trigger.kind === "interval"
+      ? new Date(Math.max(now.getTime(), last ? last.getTime() + trigger.minutes * 60_000 : 0))
+      : nextDailySlot(now, last, trigger.time, trigger.weekdays);
+    return at && Number.isFinite(at.getTime())
+      ? { state: at <= now ? "due" : "scheduled", at: iso(at) }
+      : { state: "references" };
   }
   get(id: string): WorkflowRow {
     const row = this.toRow(this.rowOf(id));

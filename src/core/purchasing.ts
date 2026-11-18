@@ -247,6 +247,7 @@ export class Purchasing {
     status: string;
     supplier?: string;
     store?: string;
+    number?: string;
     limit: number;
   }): PurchaseOrderRow[] {
     const statuses =
@@ -255,16 +256,22 @@ export class Purchasing {
         : filter.status === "open"
           ? openPurchaseStatuses
           : [filter.status];
-    return this.db
-      .all<PurchaseOrderRow>(
-        `${ORDER_SELECT} WHERE (? IS NULL OR po.supplier=?) AND (? IS NULL OR po.store=?) ORDER BY po.created DESC,po.number DESC`,
+    return this.db.all<PurchaseOrderRow>(
+      `${ORDER_SELECT}
+       WHERE (? IS NULL OR po.supplier=?) AND (? IS NULL OR po.store=?)
+         AND (? IS NULL OR po.status IN (SELECT value FROM json_each(?)))
+         AND (? IS NULL OR storeflow_fold(po.number) LIKE ? ESCAPE '\\')
+       ORDER BY po.created DESC,po.number DESC LIMIT ?`,
         filter.supplier ?? null,
         filter.supplier ?? null,
         filter.store ?? null,
         filter.store ?? null,
-      )
-      .filter((r) => !statuses || statuses.includes(r.status))
-      .slice(0, filter.limit);
+        statuses ? 1 : null,
+        JSON.stringify(statuses ?? []),
+        filter.number || null,
+        likePattern(filter.number ?? ""),
+        filter.limit,
+    );
   }
   order(id: string): PurchaseOrderRow {
     const row = this.db.one<PurchaseOrderRow>(

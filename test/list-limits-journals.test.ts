@@ -55,6 +55,18 @@ function reserve(svc: Service, store: string, product: string, n: number) {
 }
 
 describe("резервы: предел выдачи не скрывает записи молча", () => {
+  it("filters by customer and location before LIMIT, preserving literal % and _", async () => {
+    const { svc, store, tea } = build();
+    const ids = reserve(svc, store.id, tea.id, 3);
+    svc.db.run("UPDATE reservations SET customer=? WHERE id=?", "Семён%_", ids[0]);
+    svc.db.run("UPDATE reservations SET customer=? WHERE id=?", "Семенxx", ids[1]);
+    const other = svc.ledger.saveStore({ name: "Юг", active: true, address: "", contact: "" });
+    const result = await run<ReservationRow[]>(svc, "reservations", { limit: 1, store: store.id, customer: "семен%_" });
+    expect(result.map((r) => r.id)).toEqual([ids[0]]);
+    expect(await run(svc, "reservations", { store: other.id, customer: "семен" })).toEqual([]);
+    await run(svc, "reservationRelease", { id: ids[0] });
+    expect(await run(svc, "reservations", { store: store.id, customer: "семен%_" })).toEqual([]);
+  });
   it(`505 действующих резервов: по умолчанию ${RESERVATIONS_PAGE} самых новых, «ещё» доводит до всех`, async () => {
     const { svc, store, tea } = build();
     const ids = reserve(svc, store.id, tea.id, RESERVATIONS_PAGE + 5);

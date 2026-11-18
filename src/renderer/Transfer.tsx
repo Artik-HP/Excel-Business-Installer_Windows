@@ -5,6 +5,7 @@ import type { CleanOpInput } from "../shared/clean";
 import type { GroupNode, RuleNode } from "../shared/rules";
 import {
   transferModes,
+  sameTransferHeaders,
   type TransferDefInput,
   type TransferFileInfo,
   type TransferMode,
@@ -131,6 +132,7 @@ export function TransferPage() {
   >([]);
   const [templateName, setTemplateName] = useState("");
   const [picked, setPicked] = useState("");
+  const [expectedHeaders, setExpectedHeaders] = useState<TransferDefInput["expectedHeaders"]>();
   const sessionRef = useRef("");
   sessionRef.current = session;
   const sourceHeaders = useMemo(
@@ -138,6 +140,11 @@ export function TransferPage() {
     [sources, preClean],
   );
   const targetHeaders = headersOf(target);
+  const currentHeaders = { sources: sources.map(headersOf), target: target ? targetHeaders : undefined };
+  const changedHeaders = expectedHeaders && sources.length > 0 && (
+    currentHeaders.sources.some((headers) => !expectedHeaders.sources.some((saved) => sameTransferHeaders(headers, saved))) ||
+    ((expectedHeaders.target || target) && !sameTransferHeaders(expectedHeaders.target ?? [], targetHeaders))
+  );
   const keyed = keyedModes.includes(mode);
 
   useEffect(
@@ -201,6 +208,7 @@ export function TransferPage() {
     provenanceColumn: provenance.trim() || undefined,
     splitBy: splitBy || undefined,
     onRowError,
+    expectedHeaders,
   });
   const refs = () => ({
     session,
@@ -214,6 +222,7 @@ export function TransferPage() {
     if (keyed && !target) return t("tfNeedTarget");
     if (keyed && !def.key?.length) return t("tfNeedKey");
     if (!def.columns.length) return t("tfNeedColumns");
+    if (changedHeaders) return t("tfHeadersChanged");
     return "";
   };
 
@@ -338,7 +347,7 @@ export function TransferPage() {
     const p = problem();
     if (p) return setError(p);
     const name = templateName.trim();
-    await act("transferTemplateSave", { name, def: buildDef() });
+    await act("transferTemplateSave", { name, def: { ...buildDef(), expectedHeaders: currentHeaders } });
     setMessage(t("tfTemplateSaved"));
     setPicked(name);
     await refreshTemplates();
@@ -383,6 +392,7 @@ export function TransferPage() {
     setProvenance(def.provenanceColumn ?? "");
     setSplitBy(def.splitBy ?? "");
     setOnRowError(def.onRowError ?? "skip");
+    setExpectedHeaders(def.expectedHeaders);
     // Тип входа у рекурсивной схемы правил — unknown, поэтому уточняем вручную.
     const saved = def.filter as RuleNode | undefined;
     setFilter(
@@ -490,6 +500,16 @@ export function TransferPage() {
           {t("tfSaveTemplate")}
         </HelpButton>
       </section>
+      {changedHeaders && (
+        <div className="notice" role="status">
+          <p>{t("tfHeadersChanged")}</p>
+          <button type="button" data-help-topic="transfer" onClick={() => guard(async () => {
+            if (!(await confirm(t("tfConfirmHeaders")))) return;
+            setExpectedHeaders(currentHeaders);
+            invalidate();
+          })}>{t("tfConfirmHeadersButton")}</button>
+        </div>
+      )}
 
       {step === 0 && (
         <section className="panel">

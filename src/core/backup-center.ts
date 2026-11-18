@@ -317,10 +317,12 @@ export class BackupCenter {
       for (const [token, ticket] of this.tickets) if (ticket.expires <= this.now()) this.tickets.delete(token);
       if (this.tickets.size >= 20) this.tickets.delete(this.tickets.keys().next().value!);
       const token = randomUUID();
-      this.tickets.set(token, { id, hash: value.hash, expires: this.now() + PREVIEW_MS, kind: this.kind });
+      const verifiedAt = this.now();
+      this.tickets.set(token, { id, hash: value.hash, expires: verifiedAt + PREVIEW_MS, kind: this.kind });
       const bundle = id.endsWith(".sfbackup");
       return {
         id, token, sha256: value.hash, created: value.manifest.created, kind: value.manifest.kind, schema: value.manifest.schema,
+        verifiedAt: new Date(verifiedAt).toISOString(),
         components: bundle ? ["database", "preferences", "templates", ...(value.manifest.files.length ? ["files" as const] : [])] : ["database"],
         counts: { products, documents, templates, files: value.manifest.files.length, preferences: value.entries.has("preferences.json") ? Object.keys(JSON.parse(value.entries.get("preferences.json")!.toString("utf8"))).length : 0 },
         files: value.manifest.files.map(item => item.name),
@@ -381,7 +383,7 @@ export class BackupCenter {
       }
       this.tickets.delete(token);
       this.lastError = null;
-      return { restored: chosen, rollback, recoveredFiles };
+      return { restored: chosen, archiveCreated: value.manifest.created, restoredAt: new Date(this.now()).toISOString(), rollback, recoveredFiles };
     } catch (error) {
       if (recovered) fs.rmSync(recovered, { recursive: true, force: true });
       this.lastError = this.safeError(error);

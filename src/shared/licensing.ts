@@ -43,7 +43,7 @@ export const licenseReadActions: ReadonlySet<string> = new Set([
   "dbInfo", "integrityCheck", "backups", "backup", "export", "textWriteOptions", "authAudit", "telegramRead",
   "excelOpen", "excelOpenPath", "excelReopen", "excelRows", "excelValidate", "excelCheck", "excelExport", "excelExportBook",
   "transferOpen", "transferReopen", "transferClose", "transferSuggest", "transferPlan", "transferRuns", "transferRunLog", "transferTemplates", "transferReport",
-  "tradeOpen", "tradeClose", "tradeSessionOpen", "tradeSessionSave", "tradeSessionSource", "tradeExport", "tradeQuality", "tradeCompatibility", "tradeTemplates", "tradeTemplateExport", "tradeRecoveryList", "tradeRecoveryWrite", "tradeRecoveryRestore",
+  "tradeOpen", "tradeClose", "tradeSessionOpen", "tradeSessionSave", "tradeSessionSource", "tradeSessionCompare", "tradeExport", "tradeQuality", "tradeCompatibility", "tradeTemplates", "tradeTemplateExport", "tradeRecoveryList", "tradeRecoveryWrite", "tradeRecoveryRestore",
   "tradeTransferList", "tradeTransferPreview", "bulkTransferItems", "bulkTransferPreview", "bulkTransferSelect", "smartMoveCatalog", "smartMovePreview", "smartMoveRuns", "smartMoveRevertPreview", "smartMoveTemplates", "smartMoveSchemas", "smartMoveTableCatalog", "smartMoveParseText",
   "purchasePlan", "purchases", "purchase", "purchaseExport", "purchaseReconcile", "priceCompare", "rates", "markups", "pricelistProfile", "pricelistRows", "pricelistClose", "pricelistExport", "pricelistRuns",
   "kpiCompare", "storeCompare", "abcXyz", "turnover", "deadStock", "lowMargin", "heatmap", "financial", "reportCatalog", "reportRun", "reportViews", "reportExport",

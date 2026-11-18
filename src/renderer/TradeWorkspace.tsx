@@ -15,6 +15,7 @@ import {
   type TradeDraft,
   type TradeSessionDocument,
   type TradeSessionOpened,
+  type TradeSessionComparison,
   type TradeRecoveryItem,
   type TradeRecoveryOpened,
   type MonthHistory,
@@ -24,7 +25,7 @@ import { suggestTradeMapping, assertRecipeColumns } from "../shared/trade-mappin
 import { RuleEditor, emptyGroup } from "./RuleEditor";
 import { SmartTablePanel } from "./SmartMove";
 import { BarChart } from "./Charts";
-import { Field, Modal, useUI, errorText } from "./ui";
+import { Field, Modal, Table, useUI, errorText } from "./ui";
 import type { Key } from "./i18n";
 import { excelVersions, excelProfiles, sinceLabel, type ExcelVersion, type WorkbookCompatibility } from "../shared/excel-compatibility";
 import { matchesSearch } from "../shared/search-fold";
@@ -114,6 +115,7 @@ export function TradeWorkspace({ close }: { close: () => void }) {
   const [columnPage, setColumnPage] = useState(0);
   const [operating, setOperating] = useState(false);
   const [document, setDocument] = useState<TradeSessionDocument | null>(null);
+  const [comparison, setComparison] = useState<TradeSessionComparison | null>(null);
   const [savedFingerprint, setSavedFingerprint] = useState<string | null>(null);
   const [leaving, setLeaving] = useState<{ resolve: (choice: "save" | "discard" | "cancel") => void; recovery?:boolean } | null>(null);
   const leavingRef=useRef(leaving);
@@ -448,6 +450,12 @@ export function TradeWorkspace({ close }: { close: () => void }) {
         )}
         <div className="toolbar">
           <button data-help-id="TradeWorkspace.005" onClick={() => run(restoreWorkspace)}>{t("tradeSessionOpen")}</button>
+          {view && <button data-help-topic="workspace" onClick={() => run(async () => {
+            const result = await act<TradeSessionComparison | null>("tradeSessionCompare", {
+              session: view.session, revision: view.revision, draft: workspaceDraft,
+            });
+            if (result) setComparison(result);
+          })}>{t("tradeSessionCompare")}</button>}
           <HelpButton data-help-disabled-reason={(!view) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.006" disabled={!view} onClick={() => run(() => saveWorkspace())}>{t("tradeSessionSave")}</HelpButton>
           <HelpButton data-help-disabled-reason={(!view) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.007" disabled={!view} onClick={() => run(() => saveWorkspace(true))}>{t("tradeSessionSaveAs")}</HelpButton>
           <HelpButton data-help-disabled-reason={(!view) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : (!tableId) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="TradeWorkspace.008" disabled={!view || !tableId} onClick={() => run(async () => {
@@ -1509,6 +1517,17 @@ export function TradeWorkspace({ close }: { close: () => void }) {
           <button data-help-id="TradeWorkspace.079" onClick={()=>run(async()=>{if(await confirm(t("tradeRecoveryDeleteConfirm"))){await window.storeflow.call("tradeRecoveryDelete",{id:item.id});setRecoveryItems(await window.storeflow.call<TradeRecoveryItem[]>("tradeRecoveryList"));if(recoveryRef.current?.id===item.id){recoveryRef.current=null;setRecoverySaved(null);autosaver.forget();setAutosave(false);}}})}>{t("tradeRecoveryDelete")}</button>
         </div>)}
         <button data-help-id="TradeWorkspace.080" onClick={()=>setRecoveryOpen(false)}>{t("tradeRecoveryLater")}</button>
+      </Modal>}
+      {comparison && <Modal title={t("tradeSessionCompare")} close={() => setComparison(null)}>
+        <p>{comparison.document.name} · {new Date(comparison.document.savedAt).toLocaleString()}</p>
+        <p>{t(comparison.settingsChanged ? "tradeCompareSettingsChanged" : "tradeCompareSettingsSame")}</p>
+        <p className="footnote">{t("tradeCompareRowsHint")}</p>
+        <Table headers={[t("tradeCompareFile"), t("sheet"), t("status"), t("tradeCompareSavedRows"), t("tradeCompareCurrentRows"), t("tradeCompareChangedRows")]}
+          rows={comparison.tables.map((row) => [
+            row.file, row.sheet,
+            [t(`tradeCompare_${row.status}`), row.headersChanged && t("tradeCompareHeaders"), row.sourceChanged && t("tradeCompareSource")].filter(Boolean).join(" · "),
+            row.savedRows ?? "—", row.currentRows ?? "—", row.changedRows ?? "—",
+          ])} />
       </Modal>}
       {leaving && <Modal title={t("tradeSessionLeaveTitle")} close={() => answerLeaving("cancel")}>
         <p>{t(leaving.recovery?"tradeRecoveryQuitFailed":"tradeSessionLeaveMessage")}</p>

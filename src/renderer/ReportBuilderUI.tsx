@@ -15,6 +15,8 @@ import {
 import { BarChart, LineChart, PieChart, type Point } from "./Charts";
 import type { Key } from "./i18n";
 import { Field, Table, useUI, errorText } from "./ui";
+import { QueryStatus } from "./QueryStatus";
+import { useQueryState } from "./useQuery";
 
 // Конструктор отчётов: данные → группировки → показатели → отбор → таблица или диаграмма.
 const swallow = () => {};
@@ -55,7 +57,7 @@ const noFilters: Filters = {
 };
 
 export function ReportBuilderPage() {
-  const { t, act, busy, data, money, quantity } = useUI();
+  const { t, act, busy, data, money, quantity, confirm } = useUI();
   const owner = data.revision ?? data;
   const [catalog, setCatalog] = useState<ReportCatalog | null>(null);
   const [dataset, setDataset] = useState<ReportDataset>("sales");
@@ -71,7 +73,8 @@ export function ReportBuilderPage() {
   const [attempted, setAttempted] = useState(false);
   const request = useRef(0);
   useEffect(() => () => { request.current++; }, []);
-  const [views, setViews] = useState<ReportView[]>([]);
+  const viewQuery = useQueryState<ReportView[]>("reportViews", {});
+  const views = viewQuery.data ?? [];
   const [viewName, setViewName] = useState("");
   const [error, setError] = useState("");
   const fail = (e: unknown) =>
@@ -80,7 +83,6 @@ export function ReportBuilderPage() {
     void act<ReportCatalog>("reportCatalog", {})
       .then(setCatalog)
       .catch(swallow);
-    void act<ReportView[]>("reportViews", {}).then(setViews).catch(swallow);
   }, []);
   const spec = catalog?.[dataset];
   const toggle = (list: string[], key: string, max: number) =>
@@ -395,19 +397,21 @@ export function ReportBuilderPage() {
           onChange={(e) => setViewName(e.target.value)}
         />
         <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!viewName.trim()) ? "Заполните обязательные значения этой формы и проверьте их допустимость." : (!measures.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="ReportBuilderUI.019"
-          disabled={busy || !viewName.trim() || !validDefinition}
+          disabled={busy || !viewQuery.data || !viewName.trim() || !validDefinition}
           onClick={() =>
-            void act<ReportView[]>("reportViewSave", {
-              name: viewName.trim(),
-              definition: definition(),
-            })
-              .then(setViews)
-              .catch(fail)
+            void (async () => {
+              const name = viewName.trim();
+              const current = views.find((v) => v.name === name);
+              if (current && !(await confirm(t("rbReplaceView").replace("{name}", name)))) return;
+              await act("reportViewSave", { id: current?.id, name, definition: definition() });
+              viewQuery.retry();
+            })().catch(fail)
           }
         >
           {t("rbSaveView")}
         </HelpButton>
       </div>
+      <QueryStatus query={viewQuery} />
       {!!views.length && (
         <div className="views" role="group" aria-label={t("rbViews")}>
           <strong>{t("rbViews")}:</strong>{" "}
@@ -434,7 +438,7 @@ export function ReportBuilderPage() {
                 aria-label={`${t("ruleRemove")}: ${v.name}`}
                 onClick={() =>
                   void act<ReportView[]>("reportViewDelete", { id: v.id })
-                    .then(setViews)
+                    .then(viewQuery.retry)
                     .catch(fail)
                 }
               >

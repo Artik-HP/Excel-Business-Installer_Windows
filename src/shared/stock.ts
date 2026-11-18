@@ -19,6 +19,7 @@ export const stockActions = {
   reservations: z.object({
     store: id.optional(),
     product: id.optional(),
+    customer: z.string().trim().max(200).optional(),
     status: z
       .enum(["active", "released", "fulfilled", "all"])
       .default("active"),

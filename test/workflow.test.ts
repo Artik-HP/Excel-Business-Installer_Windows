@@ -789,6 +789,18 @@ describe("Queue", () => {
 });
 
 describe("Schedule triggers", () => {
+  it("shows schedule status for disabled, due and not yet due workflows", () => {
+    const { engine, set } = setup();
+    const disabled = engine.save(undefined, define({ name: "Disabled" }));
+    const daily = engine.save(undefined, define({ name: "Daily", enabled: true, trigger: { kind: "daily", time: "12:30", weekdays: [3] } }));
+    const interval = engine.save(undefined, define({ name: "Interval", enabled: true, trigger: { kind: "interval", minutes: 30 } }));
+    const schedules = Object.fromEntries(engine.list().map((row) => [row.id, row.schedule]));
+    expect(schedules[disabled.id]).toEqual({ state: "disabled" });
+    expect(schedules[daily.id]).toEqual({ state: "scheduled", at: at(14, 12, 30).toISOString() });
+    expect(schedules[interval.id]).toEqual({ state: "scheduled", at: at(14, 10, 30).toISOString() });
+    set(at(14, 10, 30));
+    expect(engine.list().find((row) => row.id === interval.id)?.schedule).toEqual({ state: "due", at: at(14, 10, 30).toISOString() });
+  });
   it("runs a daily workflow at its time and not again the same day", async () => {
     const c = setup();
     const wf = c.engine.save(

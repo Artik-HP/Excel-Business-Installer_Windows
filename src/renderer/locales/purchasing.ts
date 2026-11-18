@@ -65,6 +65,7 @@ const ru = {
   poProgress: "Принято",
   poOpen: "Открыть",
   poNoOrders: "Заказов нет",
+  poSearchNumber: "Поиск по номеру заказа",
   poAllSuppliers: "Все поставщики",
   // редактор и карточка
   poEditor: "Заказ поставщику",
@@ -207,6 +208,7 @@ const uk: Record<keyof typeof ru, string> = {
   poProgress: "Прийнято",
   poOpen: "Відкрити",
   poNoOrders: "Замовлень немає",
+  poSearchNumber: "Пошук за номером замовлення",
   poAllSuppliers: "Усі постачальники",
   poEditor: "Замовлення постачальнику",
   poNote: "Примітка",
@@ -345,6 +347,7 @@ const en: Record<keyof typeof ru, string> = {
   poProgress: "Received",
   poOpen: "Open",
   poNoOrders: "No orders",
+  poSearchNumber: "Search by order number",
   poAllSuppliers: "All suppliers",
   poEditor: "Supplier order",
   poNote: "Note",

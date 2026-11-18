@@ -51,6 +51,7 @@ export const purchasingActions = {
     status: z.enum([...purchaseStatuses, "open", "all"]).default("all"),
     supplier: id.optional(),
     store: id.optional(),
+    number: z.string().trim().max(200).optional(),
     limit: z.number().int().min(1).max(LIST_LIMIT_MAX).default(200),
   }),
   purchase: z.object({ id }),

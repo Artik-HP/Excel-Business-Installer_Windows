@@ -136,6 +136,11 @@ test("the six-step builder previews and runs the empty-receipt scenario and the 
   await expect(history.getByText("Отменено", { exact: true })).toBeVisible();
   expect(await c.qty(1, 1)).toBe(10);
   expect(await c.qty(5, 1)).toBe(7);
+  const beforeRepeat = await c.transfers();
+  await history.getByRole("button", { name: "Повторить параметры" }).click();
+  await expect(main().getByRole("button", { name: "5. Предпросмотр" })).toHaveAttribute("aria-current", "step");
+  await expect(main().getByRole("cell", { name: "SKU-1", exact: true }).first()).toBeVisible();
+  expect(await c.transfers()).toEqual(beforeRepeat);
 });
 
 test("a phrase without the neural network fills the builder and opens the preview; unclear phrases are refused", async () => {

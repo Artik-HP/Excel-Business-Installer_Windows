@@ -113,6 +113,11 @@ test("saves settings, fully restarts, restores without original and recalculates
     "Сохранено",
   );
   expect(fs.existsSync(session)).toBe(true);
+  await choose(session, output);
+  await modal.getByRole("button", { name: "Сравнить с сохранённым сеансом" }).click();
+  const comparison = page.getByRole("dialog", { name: "Сравнить с сохранённым сеансом" });
+  await expect(comparison).toContainText("Настройки и выбранные листы совпадают");
+  await expect(comparison.getByRole("row", { name: /stock.xlsx.*Data.*Совпадает/ })).toBeVisible();
   const firstProcess = app.process().pid;
   await app.close();
   fs.unlinkSync(source);

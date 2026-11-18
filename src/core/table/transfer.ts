@@ -2,6 +2,7 @@ import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
+import { sameTransferHeaders } from "../../shared/transfer.js";
 import type {
   ColumnMap,
   PlanDiff,
@@ -313,6 +314,10 @@ export async function runTransfer(
         hooks,
       )
     : undefined;
+  if (def.expectedHeaders && (def.expectedHeaders.target || targetTable) &&
+      (!def.expectedHeaders.target || !targetTable || !sameTransferHeaders(def.expectedHeaders.target, targetTable.headers))) {
+    throw new Error("Заголовки целевой таблицы изменились: перепроверьте карту столбцов");
+  }
   const others = targetTable
     ? { target: { headers: targetTable.headers, rows: targetTable.rows } }
     : undefined;
@@ -436,6 +441,9 @@ export async function runTransfer(
         cancelled: hooks.cancelled,
         progress: hooks.progress,
       });
+      if (def.expectedHeaders && !def.expectedHeaders.sources.some((headers) => sameTransferHeaders(headers, stream.headers))) {
+        throw new Error("Заголовки источника изменились: перепроверьте карту столбцов");
+      }
       for (const w of stream.warnings)
         if (!plan.warnings.includes(w)) plan.warnings.push(w);
       // Заголовки после очистки (строк не нужно: заголовки зависят только от структуры операций).

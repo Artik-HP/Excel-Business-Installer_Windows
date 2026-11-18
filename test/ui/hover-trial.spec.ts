@@ -13,8 +13,11 @@ async function launch() {
   env.STOREFLOW_TEST_DATA = profile;
   app = await _electron.launch({ executablePath: process.env.STOREFLOW_PACKAGED_EXE, args: process.env.STOREFLOW_PACKAGED_EXE ? ["--verify"] : ["."], env });
   page = await app.firstWindow(); await expect(page.getByRole("heading", { name: "Главная", exact: true })).toBeVisible();
-  // DOM visibility alone does not establish native input focus in headful Electron.
-  const window = await app.browserWindow(page); await window.evaluate(win => win.focus());
+  // Keep native pointer movements on the shared desktop out of this temporary
+  // window. Playwright still sends its mouse and keyboard input through CDP.
+  // DOM visibility alone does not establish native input focus in Electron.
+  const window = await app.browserWindow(page);
+  await window.evaluate(win => { win.setIgnoreMouseEvents(true); win.focus(); });
   await expect.poll(() => page.evaluate(() => document.hasFocus())).toBe(true);
   await page.mouse.move(1, 1);
 }

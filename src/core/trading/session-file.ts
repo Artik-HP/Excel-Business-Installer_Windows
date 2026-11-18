@@ -2,11 +2,13 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { brand } from "../../shared/brand.js";
 import {
   tradeDraftSchema,
   type TradeDraft,
+  type TradeSessionComparison,
   type TradeTable,
 } from "../../shared/trading.js";
 import {
@@ -490,4 +492,64 @@ export async function readTradeSession(
     await file.close();
     if (temporary) await fs.rm(temporary, { recursive: true, force: true });
   }
+}
+
+export async function compareTradeSession(
+  current: TradeSession, draft: TradeDraft, file: string,
+): Promise<TradeSessionComparison> {
+  validateDraft(draft, current);
+  const saved = await readTradeSession(file);
+  const keyOf = (table: TradeTable) => JSON.stringify([table.file, table.sheet]);
+  const group = (tables: TradeTable[]) => {
+    const groups = new Map<string, TradeTable[]>();
+    for (const table of tables) {
+      const key = keyOf(table);
+      const list = groups.get(key);
+      if (list) list.push(table);
+      else groups.set(key, [table]);
+    }
+    return groups;
+  };
+  const before = group(saved.session.tables);
+  const after = group(current.tables);
+  const tables: TradeSessionComparison["tables"] = [];
+  for (const key of new Set([...before.keys(), ...after.keys()])) {
+    const previous = before.get(key) ?? [];
+    const next = after.get(key) ?? [];
+    const { file, sheet } = (next[0] ?? previous[0]);
+    if (previous.length > 1 || next.length > 1) {
+      tables.push({ file, sheet, status: "ambiguous" });
+      continue;
+    }
+    const left = previous[0], right = next[0];
+    if (!left || !right) {
+      tables.push({ file, sheet, status: left ? "removed" : "added", savedRows: left?.rows.length, currentRows: right?.rows.length });
+      continue;
+    }
+    const oldRaw = saved.session.raw.get(left.id)!, newRaw = current.raw.get(right.id)!;
+    const headersChanged = !isDeepStrictEqual(left.headers, right.headers);
+    const sourceChanged = oldRaw.source.hash !== newRaw.source.hash;
+    let changedRows = Math.abs(left.rows.length - right.rows.length);
+    for (let row = 0; row < Math.min(left.rows.length, right.rows.length); row++) {
+      if (!isDeepStrictEqual(left.rows[row], right.rows[row])) changedRows++;
+    }
+    const changed = headersChanged || sourceChanged || changedRows > 0 ||
+      oldRaw.headerRow !== newRaw.headerRow || oldRaw.grouped !== newRaw.grouped ||
+      !isDeepStrictEqual(saved.session.hidden.get(left.id) ?? new Set(), current.hidden.get(right.id) ?? new Set()) ||
+      !isDeepStrictEqual(left.dateCells, right.dateCells) || !isDeepStrictEqual(left.formulaCells, right.formulaCells) ||
+      !isDeepStrictEqual(left.rowNumbers, right.rowNumbers) || (left.excludedRows ?? 0) !== (right.excludedRows ?? 0);
+    tables.push({
+      file, sheet, status: changed ? "changed" : "same",
+      savedRows: left.rows.length, currentRows: right.rows.length, changedRows, headersChanged, sourceChanged,
+    });
+  }
+  const settings = (value: TradeDraft, session: TradeSession) => {
+    const keys = new Map(session.tables.map((table) => [table.id, keyOf(table)]));
+    return { ...value, table: keys.get(value.table), selected: value.selected.map((id) => keys.get(id)) };
+  };
+  return {
+    document: { name: path.basename(file), savedAt: saved.session.document!.savedAt },
+    settingsChanged: !isDeepStrictEqual(settings(saved.draft, saved.session), settings(draft, current)),
+    tables,
+  };
 }

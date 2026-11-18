@@ -62,7 +62,15 @@ export const transferDefSchema = z.object({
   /** Один файл → несколько: разложить результат по значениям этого столбца результата. */
   splitBy: z.string().max(300).optional(),
   onRowError: z.enum(["skip", "fail"]).default("skip"),
+  /** Исходные заголовки до очистки при сохранении шаблона. */
+  expectedHeaders: z.object({
+    sources: z.array(z.array(z.string().max(10000)).max(2000)).min(1).max(20),
+    target: z.array(z.string().max(10000)).max(2000).optional(),
+  }).optional(),
 });
+export function sameTransferHeaders(left: readonly string[], right: readonly string[]): boolean {
+  return left.length === right.length && left.every((name, index) => name === right[index]);
+}
 export type TransferDef = z.output<typeof transferDefSchema>;
 export type TransferDefInput = z.input<typeof transferDefSchema>;
 

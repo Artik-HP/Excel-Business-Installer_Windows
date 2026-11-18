@@ -225,6 +225,7 @@ nav button:hover {
 .shell {
   margin-left: 236px;
   width: calc(100% - 236px);
+  min-width: 0;
 }
 header {
   height: 76px;
@@ -251,6 +252,8 @@ header {
   display: flex;
   gap: 12px;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 .header-controls select {
   max-width: 230px;
@@ -298,6 +301,7 @@ main {
   padding-left: 12px;
   color: var(--muted);
   width: 310px;
+  min-width: 0;
 }
 .search-box input {
   border: 0;
@@ -1676,7 +1680,7 @@ main:has(.assistant-page) {
   display: flex;
   flex-direction: column;
   height: calc(100dvh - 76px);
-  min-height: 660px;
+  min-height: 480px;
   padding-bottom: 18px;
 }
 main:has(.assistant-page) > .page-heading {

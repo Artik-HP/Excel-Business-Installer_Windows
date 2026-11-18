@@ -444,3 +444,18 @@ describe("Reports, rollback, templates", () => {
     ).rejects.toThrow(/ровно одно/);
   });
 });
+
+it("checks template headers against the actual file even if it changed after opening", async () => {
+  const { svc, dir } = setup();
+  const source = write(dir, "source.csv", "A;B\n1;2\n");
+  const session = await open(svc, "source", [source]);
+  const def = defOf({ mode: "copy", columns: [{ source: "A", target: "A" }], expectedHeaders: { sources: [["A", "B"]] } });
+  const input = { session: session.session, sources: [{ id: session.files[0].id }], def };
+  expect(await E<TransferPlan>(svc, "transferPlan", input)).toMatchObject({ selected: 1 });
+  write(dir, "source.csv", "B;A\n2;1\n");
+  const output = path.join(dir, "result.csv");
+  await expect(E(svc, "transferPlan", input)).rejects.toThrow(/Заголовки источника изменились/);
+  await expect(E(svc, "transferRun", input, { file: output })).rejects.toThrow(/Заголовки источника изменились/);
+  expect(fs.existsSync(output)).toBe(false);
+  expect(await E<TransferPlan>(svc, "transferPlan", { ...input, def: { ...def, expectedHeaders: { sources: [["B", "A"]] } } })).toMatchObject({ selected: 1 });
+});

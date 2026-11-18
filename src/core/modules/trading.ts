@@ -25,7 +25,7 @@ import { simulate, analyze } from "../trading/planner.js";
 import { inspectTradeData } from "../trading/quality.js";
 import { assertRecipeColumns } from "../../shared/trade-mapping.js";
 import { removeStaleSiblingTemps } from "../table/stale-temps.js";
-import { readTradeSession, writeTradeSession } from "../trading/session-file.js";
+import { compareTradeSession, readTradeSession, writeTradeSession } from "../trading/session-file.js";
 import { TradeRecoveryStore } from "../trading/recovery.js";
 import { demandHistory } from "../trading/demand-history.js";
 import {previewTransferDrafts,createTransferDrafts,listTransferDrafts,postTransferDrafts,cancelTransferDrafts,existingTransferDraft} from "../trading/ledger-drafts.js";
@@ -193,6 +193,15 @@ export const tradingHandlers: Handlers = {
       }
       return { view: tradeView(session), draft, document: { name: path.basename(ctx.file), savedAt: session.document!.savedAt } };
     } finally { if (previous) previous.busy = false; }
+  },
+  tradeSessionCompare: async (svc, input, ctx) => {
+    dataAccess(ctx);
+    if (!ctx.file) return null;
+    const s = get(svc, input.session);
+    if (s.revision !== input.revision) throw new Error("Сеанс изменился: повторите операцию");
+    s.busy = true;
+    try { return await compareTradeSession(s, input.draft, ctx.file); }
+    finally { s.busy = false; }
   },
   tradeSessionSave: async (svc, input, ctx) => {
     dataAccess(ctx);

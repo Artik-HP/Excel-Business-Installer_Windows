@@ -9,6 +9,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import http from "node:http";
+import { selectAssistantPane, useNarrowAssistantWindow } from "./assistant-panes";
 import type { AddressInfo } from "node:net";
 import type { Product, Store, Snapshot } from "../../src/shared/contracts";
 let app: ElectronApplication, page: Page, dir: string, server: http.Server;
@@ -224,7 +225,9 @@ test("AI prepares real transfer lines; text confirmation never dispatches and th
     },
   });
   await nav("AI-помощник");
+  await useNarrowAssistantWindow(app);
   const send = async (text: string) => {
+    await selectAssistantPane(page, "chat");
     await page.getByRole("textbox", { name: /Сообщение помощнику/ }).fill(text);
     await page.getByRole("button", { name: "Отправить", exact: true }).click();
   };

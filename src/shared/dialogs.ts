@@ -39,6 +39,7 @@ export const dialogSpecs: DialogSpecs = {
   backupCenterCreate: (input: { includeFiles: boolean }) => input.includeFiles ? { open: { title: "Выбрать таблицы для резервной копии", multi: true, filters: [{ name: "Таблицы", extensions: ["xlsx", "xls", "xlsm", "xlsb", "ods", "csv", "tsv"] }] } } : undefined,
   filePreflight: (input: { token?: string }) => input.token ? undefined : { open: { title: "Проверить файл без изменения", filters: [...tableOpenFilters, { name: "Текст", extensions: ["md", "log"] }] } },
   tradeSessionOpen: () => ({ open: { filters: [{ name: "StoreFlow session", extensions: ["sftsession"] }] } }),
+  tradeSessionCompare: () => ({ open: { filters: [{ name: "StoreFlow session", extensions: ["sftsession"] }] } }),
   tradeSessionSave: (input: { saveAs: boolean }) => input.saveAs ? { save: { defaultName: "StoreFlow-session.sftsession", filters: [{ name: "StoreFlow session", extensions: ["sftsession"] }] } } : undefined,
   tradeSessionSource: () => ({ open: { filters: [{ name: "Excel / CSV", extensions: ["xlsx", "xls", "xlsb", "csv", "tsv"] }] } }),
   excelFormulaExport: () => ({ save: { defaultName: "StoreFlow-formula.xlsx", filters: [{ name: "Excel 2007–2021 (XLSX)", extensions: ["xlsx"] }] } }),

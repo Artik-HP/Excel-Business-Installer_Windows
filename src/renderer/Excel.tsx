@@ -42,6 +42,7 @@ export function ExcelPage({ store }: { store: string }) {
   const [encoding, setEncoding] = useState("auto");
   const [delimiter, setDelimiter] = useState("auto");
   const sheet = preview?.sheets.find((s) => s.name === sheetName);
+  const missingHeaders = [...new Set(Object.values(mapping).filter((label) => label && !sheet?.headers.includes(label)))];
   const textual = ["csv", "tsv", "txt", "json", "xml", "html", "sql"].includes(
     preview?.format ?? "",
   );
@@ -285,6 +286,9 @@ export function ExcelPage({ store }: { store: string }) {
           </section>
           <section className="panel">
             <h2>{t("mapping")}</h2>
+            {missingHeaders.length > 0 && <p role="alert" className="error-text">
+              {t("tfMappingMissingHeaders").replace("{names}", missingHeaders.join(", "))}
+            </p>}
             <div className="mapping-grid">
               {Object.keys(labels).map((k) => (
                 <Field key={k} label={t(k as Key)}>
@@ -296,6 +300,7 @@ export function ExcelPage({ store }: { store: string }) {
                     }}
                   >
                     <option value="">—</option>
+                    {missingHeaders.includes(mapping[k]) && <option value={mapping[k]} disabled>{mapping[k]}</option>}
                     {sheet.headers.map((h) => (
                       <option key={h}>{h}</option>
                     ))}
@@ -311,7 +316,7 @@ export function ExcelPage({ store }: { store: string }) {
                 onChange={(e) => setTemplate(e.target.value)}
               />
               <HelpButton data-help-disabled-reason={(!template) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Excel.017"
-                disabled={!template || busy}
+                disabled={!template || busy || missingHeaders.length > 0}
                 onClick={() => {
                   void act("templateSave", { name: template, mapping }).catch(
                     () => {},
@@ -322,7 +327,7 @@ export function ExcelPage({ store }: { store: string }) {
               </HelpButton>
               <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Excel.018"
                 className="primary"
-                disabled={busy}
+                disabled={busy || missingHeaders.length > 0}
                 onClick={() => {
                   void act<Validation>("excelValidate", input)
                     .then(setValidation)
