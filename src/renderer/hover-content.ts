@@ -161,6 +161,16 @@ const disabledHints: [RegExp, string][] = [
   [/page|offset|limit|step/i, "Переход ограничен текущей страницей, шагом или пределом списка."],
   [/name|code|query|prompt|text|pin/i, "Введите необходимые значения в форме и проверьте их допустимость."],
 ];
+const stockCountHelp: Record<string, string> = {
+  stCounted: "stCountInstruction",
+  stCountReason: "stCountReason",
+  stCountReview: "stCountReviewHelp",
+  stCountPost: "stCountReviewInstruction",
+  stCountEdit: "stCountEditHelp",
+  stCountExport: "stCountExportHelp",
+  stCountOnlyDifferences: "stCountFilterHelp",
+};
+
 export function controlHelp(id: string, dynamicKey?: string, section?: string, lang: keyof typeof dictionaries = "ru") {
   const b = registry[id];
   if (!b) return undefined;
@@ -169,7 +179,8 @@ export function controlHelp(id: string, dynamicKey?: string, section?: string, l
   const entry = helpTopics[topic];
   const labels: Record<string, string> = dictionaries[lang];
   const fieldHint = key && (id === "Forms.002" || id === "Forms.004") ? productHint(k => labels[k], key) : undefined;
-  let text = fieldHint ?? b.text ?? siteDetails[id] ?? actionDetails[id] ?? (key ? explanations[key] ?? fieldDetails[key] : undefined);
+  const stockCountText = key ? labels[stockCountHelp[key]] : undefined;
+  let text = stockCountText ?? fieldHint ?? b.text ?? siteDetails[id] ?? actionDetails[id] ?? (key ? explanations[key] ?? fieldDetails[key] : undefined);
   if (lang !== "ru" && topic === "bulkRetailPrice") text = labels.gdBulkPriceHint;
   const authored = Boolean(text);
   if (!text && b.tag === "summary") text = "Раскрывает подробности текущего результата или настройки. Это просмотр пояснений; данные и исходные файлы не изменяются. Повторное нажатие сворачивает блок.";

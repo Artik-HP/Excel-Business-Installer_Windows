@@ -1,5 +1,7 @@
 import type { Handlers } from "./types.js";
 import type { Service } from "../service.js";
+import path from "node:path";
+import { assertDocumentOutput } from "../database.js";
 import { availabilityRows } from "../availability.js";
 import { likePattern } from "../search-fold.js";
 import { MOVEMENT_TIME, RECEIPT_TIME_JOIN } from "../movement-time.js";
@@ -11,6 +13,21 @@ import type {
 } from "../../shared/stock.js";
 
 type Movements = Parameters<NonNullable<Handlers["stockMovements"]>>[1];
+
+const countExportLabels = {
+  ru: {
+    headers: ["Магазин", "Причина пересчёта", "Время проверки UTC", "Статус", "Артикул", "Товар", "Единица", "По учёту", "Фактически насчитано", "Разница", "Изменение стоимости", "В резерве"],
+    status: "Предварительная сверка; не складской документ",
+  },
+  uk: {
+    headers: ["Магазин", "Причина перерахунку", "Час перевірки UTC", "Статус", "Артикул", "Товар", "Одиниця", "За обліком", "Фактично нараховано", "Різниця", "Зміна вартості", "У резерві"],
+    status: "Попередня звірка; не складський документ",
+  },
+  en: {
+    headers: ["Store", "Stocktake reason", "Checked at UTC", "Status", "SKU", "Product", "Unit", "Recorded stock", "Counted quantity", "Difference", "Value change", "Reserved"],
+    status: "Preliminary review; not a posted stock document",
+  },
+};
 
 const MOVEMENT_COLUMNS =
   `m.id,${MOVEMENT_TIME} created,m.document,d.kind,d.status,m.store,s.name storeName,m.product,p.sku,p.name,p.unit,m.qty,m.value`;
@@ -60,6 +77,38 @@ function movements(svc: Service, f: Movements): MovementPage {
 }
 
 export const stockHandlers: Handlers = {
+  stockCountPreview: (svc, input, ctx) => {
+    if (ctx.callerCapabilities && !ctx.callerCapabilities.includes("stock"))
+      throw new Error("Недостаточно прав для этого действия");
+    return svc.ledger.previewStockCount(input);
+  },
+  stockCountPost: (svc, input, ctx) => {
+    if (ctx.callerCapabilities && !ctx.callerCapabilities.includes("stock"))
+      throw new Error("Недостаточно прав для этого действия");
+    return svc.ledger.post(input.count, input.hash);
+  },
+  stockCountExport: async (svc, input, ctx) => {
+    if (ctx.callerCapabilities && !ctx.callerCapabilities.includes("stock"))
+      throw new Error("Недостаточно прав для этого действия");
+    if (!ctx.file) return null;
+    if (path.extname(ctx.file).toLowerCase() !== ".xlsx")
+      throw new Error("Для сверки инвентаризации выберите файл XLSX");
+    assertDocumentOutput(ctx.file, svc.directory, ".xlsx");
+    const review = svc.ledger.previewStockCount(input.count);
+    if (review.hash !== input.hash)
+      throw new Error("Остатки или резервы изменились. Сверьте фактическое количество и повторите проверку.");
+    const language = svc.db.one<{ value: string }>("SELECT value FROM settings WHERE key='language'")?.value;
+    const labels = countExportLabels[language === "uk" || language === "en" ? language : "ru"];
+    const currency = svc.db.one<{ value: string }>("SELECT value FROM settings WHERE key='currency'")?.value ?? "UAH";
+    const headers = labels.headers.map((header, i) => i === 10 ? header + " (" + currency + ")" : header);
+    const checkedAt = new Date().toISOString();
+    await svc.excel.write(ctx.file, headers, review.rows.map(row => [
+      review.storeName, input.count.note, checkedAt, labels.status,
+      row.sku, row.name, row.unit, row.onHand / 1000, row.counted / 1000,
+      row.difference / 1000, row.valueChange / 100, row.reserved / 1000,
+    ]));
+    return ctx.file;
+  },
   bulkTransferItems: (svc,input) => bulkTransferItems(svc,input),
   bulkTransferPreview: (svc,input) => previewBulkTransfer(svc,input),
   bulkTransferSelect: (svc,input) => selectBulkTransfer(svc,input.store,input.target,input.selection),

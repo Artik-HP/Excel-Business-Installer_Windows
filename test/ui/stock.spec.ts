@@ -44,6 +44,53 @@ test.afterEach(async () => {
 const nav = (name: string) =>
   page.locator("nav").getByRole("button", { name, exact: true }).click();
 
+test("stocktaking reviews counts, preserves the draft on stale stock, and posts the reviewed difference", async () => {
+  const { store, tea } = await shop();
+  await call("reservationCreate", { store: store.id, product: tea.id, qty: 3000 });
+  await nav("Склады и остатки");
+  await page.getByRole("button", { name: "Складская операция", exact: true }).click();
+  const form = page.getByRole("dialog", { name: "Складская операция", exact: true });
+  await form.getByLabel("Магазин", { exact: true }).selectOption(store.id);
+  await form.getByLabel("Операция").selectOption("adjustment");
+  const reason = form.getByLabel("Причина / комментарий");
+  await expect(reason).toHaveAttribute("required", "");
+  await expect(form.getByText("Укажите причину пересчёта. Она сохранится в документе.")).toBeVisible();
+  await reason.fill("Пересчёт полки");
+  await form.getByLabel("Товары", { exact: true }).selectOption(tea.id);
+  const counted = form.getByLabel("Фактически насчитано");
+  const review = form.getByRole("button", { name: "Сверить расхождения" });
+  const post = form.getByRole("button", { name: "Провести инвентаризацию" });
+  await expect(counted).toHaveValue("");
+  await counted.fill("10");
+  await clickAfterScroll(review);
+  await expect(post).toBeDisabled();
+  await form.getByRole("button", { name: "Изменить подсчёт" }).click();
+  await expect(counted).toHaveValue("10");
+  await counted.fill("2");
+  await clickAfterScroll(review);
+  await expect(form.getByRole("heading", { name: "Сверить расхождения · Центр" })).toBeFocused();
+  const row = form.getByRole("row", { name: /T-1.*Чай/ });
+  await expect(row.getByRole("cell", { name: "-8 шт", exact: true })).toBeVisible();
+  await expect(row).toContainText("Фактического остатка не хватит на резервы");
+
+  await call("post", { id: crypto.randomUUID(), kind: "receipt", store: store.id, lines: [{ product: tea.id, qty: 1000 }] });
+  await post.click();
+  await confirmDialog();
+  await expect(form.getByRole("alert")).toContainText("Остатки или резервы изменились");
+  await expect(counted).toHaveValue("2");
+  await clickAfterScroll(review);
+  await expect(row.getByRole("cell", { name: "-9 шт", exact: true })).toBeVisible();
+  await post.click();
+  await confirmDialog();
+  await expect(form).not.toBeVisible();
+
+  const moves = await call<{ rows: { qty: number; value: number }[] }>("stockMovements", {
+    store: store.id, product: tea.id, kind: "adjustment",
+  });
+  expect(moves.rows).toHaveLength(1);
+  expect(moves.rows[0]).toMatchObject({ qty: -9000, value: -9000 });
+});
+
 test("batches: receipt form records unique serials and shows expiry and history", async () => {
   const { store, tea } = await shop();
   await nav("Склады и остатки");

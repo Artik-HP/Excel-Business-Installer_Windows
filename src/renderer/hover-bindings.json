@@ -1,4 +1,14 @@
 {
+  "Forms.053": {
+    "owner": "DocumentForm",
+    "label": "stCountOnlyDifferences",
+    "handler": "setDifferencesOnly"
+  },
+  "Forms.054": {
+    "owner": "DocumentForm",
+    "label": "stCountExport",
+    "handler": "exportReview"
+  },
   "Analytics.001": {
     "owner": "AnalyticsPage",
     "label": "{t(label)}",
@@ -1587,6 +1597,11 @@
   "Forms.051": {
     "owner": "ReturnForm",
     "label": "{t(\"post\")}",
+    "handler": ""
+  },
+  "Forms.052": {
+    "owner": "DocumentForm",
+    "label": "{t(\"stCountEdit\")}",
     "handler": ""
   },
   "FormulaWorkspace.001": {

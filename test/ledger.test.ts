@@ -9,6 +9,10 @@ import { Analytics } from "../src/core/analytics";
 import { Service } from "../src/core/service";
 import { scaled, mulDiv } from "../src/core/numbers";
 import { LATEST_VERSION } from "../src/core/migrations";
+import type { StockCountInput } from "../src/shared/contracts";
+import { capabilityOf } from "../src/shared/permissions";
+import { allowedWithoutLicense } from "../src/shared/licensing";
+import { unitDirectory } from "./unit-directory";
 
 const open: Database[] = [];
 const dirs: string[] = [];
@@ -42,6 +46,96 @@ function setup() {
   });
   return { db, l, s, p, receipt, a: new Analytics(db) };
 }
+describe("Stock count review", () => {
+  function fixture() {
+    const data = setup();
+    const count: StockCountInput = {
+      id: randomUUID(), kind: "adjustment", store: data.s.id,
+      note: "Пересчёт полки", lines: [{ product: data.p.id, qty: 0 }],
+    };
+    return { ...data, count };
+  }
+
+  it("reviews signed quantity and value changes, then posts once using the same costing", () => {
+    const { db, l, s, p, count } = fixture();
+    const loose = l.saveProduct({ sku: "KG", name: "Весовой товар", unit: "kg", cost: 999 });
+    const same = l.saveProduct({ sku: "OK", name: "Без расхождений" });
+    l.reserve({ id: randomUUID(), store: s.id, product: p.id, qty: 2000, customer: "Покупатель", note: "" });
+    count.lines.push({ product: loose.id, qty: 1250, price: 102 }, { product: same.id, qty: 0 });
+    const review = l.previewStockCount(count);
+    expect(review.storeName).toBe(s.name);
+    expect(review.rows).toMatchObject([
+      { onHand: 10000, counted: 0, difference: -10000, reserved: 2000, valueChange: -10000 },
+      { onHand: 0, counted: 1250, difference: 1250, reserved: 0, valueChange: 128 },
+      { onHand: 0, counted: 0, difference: 0, reserved: 0, valueChange: 0 },
+    ]);
+    expect(db.one("SELECT id FROM documents WHERE id=?", count.id)).toBeUndefined();
+    expect(l.balance(s.id, p.id)).toEqual({ qty: 10000, value: 10000 });
+
+    const posted = l.post(count, review.hash);
+    expect(l.post(count, review.hash)).toEqual(posted);
+    expect(posted).toMatchObject({ kind: "adjustment", status: "posted", note: count.note });
+    expect(l.balance(s.id, p.id)).toEqual({ qty: 0, value: 0 });
+    expect(l.balance(s.id, loose.id)).toEqual({ qty: 1250, value: 128 });
+    expect(l.reserved(s.id, p.id)).toBe(2000);
+    expect(l.lines(count.id)).toHaveLength(2);
+    expect(() => l.post({ ...count, note: "Другая причина" }, review.hash)).toThrow(/уже использован/);
+  });
+
+  it("rejects stale counts after movements that net to zero, or after reservations change", () => {
+    const { db, l, s, p, count } = fixture();
+    const review = l.previewStockCount(count);
+    for (const kind of ["receipt", "writeoff"] as const)
+      l.post({ id: randomUUID(), store: s.id, kind, lines: [{ product: p.id, qty: 1000 }] });
+    expect(l.balance(s.id, p.id)).toEqual({ qty: 10000, value: 10000 });
+    expect(() => l.post(count, review.hash)).toThrow(/Остатки или резервы изменились/);
+
+    const next = l.previewStockCount(count);
+    l.reserve({ id: randomUUID(), store: s.id, product: p.id, qty: 1000, customer: "Покупатель", note: "" });
+    expect(() => l.post(count, next.hash)).toThrow(/Остатки или резервы изменились/);
+    expect(db.one("SELECT id FROM documents WHERE id=?", count.id)).toBeUndefined();
+  });
+
+  it("binds the review to the counted input and rejects no-change and duplicate postings", () => {
+    const { db, l, p, count } = fixture();
+    const matching = { ...count, lines: [{ product: p.id, qty: 10000 }] };
+    const review = l.previewStockCount(matching);
+    expect(() => l.post(count, review.hash)).toThrow(/Остатки или резервы изменились/);
+    expect(() => l.post(matching, review.hash)).toThrow(/Корректировка не требуется/);
+    expect(() => l.previewStockCount({ ...count, lines: [...count.lines, ...count.lines] })).toThrow(/повторяющиеся товары/);
+    expect(() => l.previewStockCount({ ...count, lines: [{ product: p.id, qty: 50 }] })).toThrow(/целого количества/);
+    expect(db.one("SELECT id FROM documents WHERE id=?", count.id)).toBeUndefined();
+  });
+
+  it("rolls back all stock and lot writes if one of several rows cannot be posted", () => {
+    const { db, l, p, s, count } = fixture();
+    const other = l.saveProduct({ sku: "LATE", name: "Вторая строка", cost: 900 });
+    count.lines.push({ product: other.id, qty: 2000, batch: { code: "B1", serials: ["Z1"] } });
+    const review = l.previewStockCount(count);
+    expect(() => l.post(count, review.hash)).toThrow(/серийных номеров/);
+    expect(l.balance(s.id, p.id)).toEqual({ qty: 10000, value: 10000 });
+    expect(l.balance(s.id, other.id)).toEqual({ qty: 0, value: 0 });
+    expect(db.one("SELECT id FROM documents WHERE id=?", count.id)).toBeUndefined();
+    expect(db.one("SELECT id FROM movements WHERE document=?", count.id)).toBeUndefined();
+  });
+
+  it("requires stock authority for both IPC actions and prevents posting in read-only mode", async () => {
+    const svc = new Service(unitDirectory("sf-stock-count-"));
+    try {
+      const { count } = fixture();
+      expect(capabilityOf("stockCountPreview", count)).toBe("stock");
+      expect(capabilityOf("stockCountPost", { count })).toBe("stock");
+      expect(allowedWithoutLicense("stockCountPreview")).toBe(true);
+      expect(allowedWithoutLicense("stockCountPost")).toBe(false);
+      await expect(svc.execute("stockCountPreview", count, undefined, undefined, undefined, ["read"])).rejects.toThrow(/Недостаточно прав/);
+      await expect(svc.execute("stockCountPost", { count, hash: "1".repeat(64) }, undefined, undefined, undefined, ["read"])).rejects.toThrow(/Недостаточно прав/);
+    } finally {
+      svc.workflow.dispose();
+      svc.db.close();
+    }
+  });
+});
+
 describe("Exact fixed point arithmetic", () => {
   it.each([
     ["1.234,56", 123456],

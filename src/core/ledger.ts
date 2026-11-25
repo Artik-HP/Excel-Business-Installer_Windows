@@ -14,6 +14,7 @@ import type {
   PriceHistoryRow,
   ProductSupplierRow,
   ReservationRow,
+  StockCountPreview,
 } from "../shared/stock.js";
 import { BALANCE_ROWS_LIMIT } from "../shared/limits.js";
 import { Database } from "./database.js";
@@ -39,6 +40,8 @@ const localDay = () => {
 export function fingerprint(value: unknown): string {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
+type Posting = z.output<typeof actions.post>;
+
 export class Ledger {
   constructor(public db: Database) {}
   get lots() {
@@ -293,11 +296,33 @@ export class Ledger {
       id,
     );
   }
-  post(input: z.input<typeof actions.post>): Document {
+  post(input: z.input<typeof actions.post>, stockCountHash?: string): Document {
     const p = actions.post.parse(input);
-    return this.db.transaction(() => this.postInside(p));
+    return this.db.transaction(() => this.postInside(p, stockCountHash));
   }
-  postInside(p: z.infer<typeof actions.post>): Document {
+  previewStockCount(input: z.input<typeof actions.stockCountPreview>): StockCountPreview {
+    const p = actions.post.parse(actions.stockCountPreview.parse(input));
+    return this.db.readSnapshot(() => this.stockCountSnapshot(p, this.preparePosting(p)));
+  }
+  private stockCountSnapshot(p: Posting, lines: ReturnType<Ledger["preparePosting"]>): StockCountPreview {
+    const rows = lines.map(({ item, current, qty, diff, cost }) => ({
+      product: item.id, sku: item.sku, name: item.name, unit: item.unit,
+      onHand: current.qty, counted: qty, difference: diff,
+      reserved: this.reserved(p.store, item.id),
+      valueChange: diff < 0 ? -cost : cost,
+    }));
+    // Даже приход и расход одинакового количества делают предыдущий подсчёт неактуальным.
+    const revisions = lines.map(({ item, current }) => ({
+      value: current.value,
+      lastMovement: this.db.one<{ id: number }>(
+        "SELECT id FROM movements WHERE store=? AND product=? ORDER BY id DESC LIMIT 1",
+        p.store, item.id,
+      )?.id ?? null,
+    }));
+    const storeName = this.db.one<{ name: string }>("SELECT name FROM stores WHERE id=?", p.store)!.name;
+    return { storeName, rows, hash: fingerprint({ p, storeName, rows, revisions }) };
+  }
+  postInside(p: Posting, stockCountHash?: string): Document {
     const hash = fingerprint(p);
     const existing = this.db.one<{ fingerprint: string }>(
       "SELECT fingerprint FROM documents WHERE id=?",
@@ -310,67 +335,13 @@ export class Ledger {
         );
       return this.document(p.id);
     }
-    this.checkStore(p.store);
-    if (p.kind === "transfer") {
-      if (!p.target || p.target === p.store)
-        throw new Error("Магазины перемещения должны отличаться");
-      this.checkStore(p.target);
+    const lines = this.preparePosting(p);
+    if (stockCountHash !== undefined) {
+      if (this.stockCountSnapshot(p, lines).hash !== stockCountHash)
+        throw new Error("Остатки или резервы изменились. Сверьте фактическое количество и повторите проверку.");
+      if (!lines.some((line) => line.quantity))
+        throw new Error("Расхождений нет. Корректировка не требуется.");
     }
-    if (new Set(p.lines.map((l) => l.product)).size !== p.lines.length)
-      throw new Error("Объедините повторяющиеся товары в одну позицию");
-    if (p.kind !== "sale" && (p.discount || p.lines.some((l) => l.discount)))
-      throw new Error("Скидки доступны только для продажи");
-    if (p.kind === "adjustment" && !p.note.trim())
-      throw new Error("Для инвентаризации нужна причина корректировки");
-    const lines = p.lines.map((l) => {
-      const product = this.product(l.product);
-      if (!product.active)
-        throw new Error("Товар архивирован: " + product.name);
-      if (product.unit === "pcs" && l.qty % 1000 !== 0)
-        throw new Error("Штучный товар требует целого количества");
-      const current = this.balance(p.store, l.product);
-      const diff = p.kind === "adjustment" ? l.qty - current.qty : l.qty;
-      if (p.kind !== "adjustment" && l.qty === 0)
-        throw new Error("Количество должно быть положительным");
-      const outgoing =
-        ["sale", "writeoff", "supplierReturn", "transfer"].includes(p.kind) ||
-        diff < 0;
-      const quantity = p.kind === "adjustment" ? Math.abs(diff) : l.qty;
-      if (outgoing && quantity > current.qty)
-        throw new Error("Недостаточно товара: " + product.name);
-      // Резервы уменьшают свободный остаток. Инвентаризация отражает фактическое наличие,
-      // поэтому её резервы не ограничивают.
-      if (outgoing && p.kind !== "adjustment") {
-        const free = current.qty - this.reserved(p.store, l.product);
-        if (quantity > free)
-          throw new Error(
-            `Товар в резерве: ${product.name}. Свободно ${free / 1000}, нужно ${quantity / 1000}`,
-          );
-      }
-      const cost = outgoing
-        ? quantity === current.qty
-          ? current.value
-          : mulDiv(current.value, quantity, current.qty)
-        : mulDiv(l.price ?? product.cost, quantity, 1000);
-      const storePrice = this.db.one<{ price: number }>(
-        "SELECT price FROM store_prices WHERE store=? AND product=?",
-        p.store,
-        l.product,
-      )?.price;
-      const gross =
-        p.kind === "sale"
-          ? mulDiv(l.price ?? storePrice ?? product.price, l.qty, 1000)
-          : 0;
-      if (l.discount > gross) throw new Error("Скидка превышает сумму позиции");
-      return {
-        ...l,
-        quantity,
-        diff,
-        outgoing,
-        cost,
-        amount: gross - l.discount,
-      };
-    });
     const subtotal = lines.reduce((s, l) => add(s, l.amount), 0);
     if (p.discount > subtotal)
       throw new Error("Скидка превышает сумму документа");
@@ -423,7 +394,7 @@ export class Ledger {
         l.outgoing ? -l.quantity : l.quantity,
         l.outgoing ? -l.cost : l.cost,
       );
-      if (l.batch?.serials.length && this.product(l.product).unit !== "pcs")
+      if (l.batch?.serials.length && l.item.unit !== "pcs")
         throw new Error("Серийные номера доступны только для штучного товара");
       if (l.outgoing)
         this.lots.outgoing(
@@ -448,6 +419,71 @@ export class Ledger {
     }
     this.audit("document." + p.kind, p.id, p);
     return this.document(p.id);
+  }
+  private preparePosting(p: Posting) {
+    this.checkStore(p.store);
+    if (p.kind === "transfer") {
+      if (!p.target || p.target === p.store)
+        throw new Error("Магазины перемещения должны отличаться");
+      this.checkStore(p.target);
+    }
+    if (new Set(p.lines.map((l) => l.product)).size !== p.lines.length)
+      throw new Error("Объедините повторяющиеся товары в одну позицию");
+    if (p.kind !== "sale" && (p.discount || p.lines.some((l) => l.discount)))
+      throw new Error("Скидки доступны только для продажи");
+    if (p.kind === "adjustment" && !p.note.trim())
+      throw new Error("Для инвентаризации нужна причина корректировки");
+    return p.lines.map((l) => {
+      const product = this.product(l.product);
+      if (!product.active)
+        throw new Error("Товар архивирован: " + product.name);
+      if (product.unit === "pcs" && l.qty % 1000 !== 0)
+        throw new Error("Штучный товар требует целого количества");
+      const current = this.balance(p.store, l.product);
+      const diff = p.kind === "adjustment" ? l.qty - current.qty : l.qty;
+      if (p.kind !== "adjustment" && l.qty === 0)
+        throw new Error("Количество должно быть положительным");
+      const outgoing =
+        ["sale", "writeoff", "supplierReturn", "transfer"].includes(p.kind) ||
+        diff < 0;
+      const quantity = p.kind === "adjustment" ? Math.abs(diff) : l.qty;
+      if (outgoing && quantity > current.qty)
+        throw new Error("Недостаточно товара: " + product.name);
+      // Резервы уменьшают свободный остаток. Инвентаризация отражает фактическое наличие,
+      // поэтому её резервы не ограничивают.
+      if (outgoing && p.kind !== "adjustment") {
+        const free = current.qty - this.reserved(p.store, l.product);
+        if (quantity > free)
+          throw new Error(
+            `Товар в резерве: ${product.name}. Свободно ${free / 1000}, нужно ${quantity / 1000}`,
+          );
+      }
+      const cost = outgoing
+        ? quantity === current.qty
+          ? current.value
+          : mulDiv(current.value, quantity, current.qty)
+        : mulDiv(l.price ?? product.cost, quantity, 1000);
+      const storePrice = p.kind === "sale" && l.price === undefined
+        ? this.db.one<{ price: number }>(
+            "SELECT price FROM store_prices WHERE store=? AND product=?", p.store, l.product,
+          )?.price
+        : undefined;
+      const gross =
+        p.kind === "sale"
+          ? mulDiv(l.price ?? storePrice ?? product.price, l.qty, 1000)
+          : 0;
+      if (l.discount > gross) throw new Error("Скидка превышает сумму позиции");
+      return {
+        ...l,
+        item: product,
+        current,
+        quantity,
+        diff,
+        outgoing,
+        cost,
+        amount: gross - l.discount,
+      };
+    });
   }
   returnSale(input: z.input<typeof actions.returnSale>): Document {
     const p = actions.returnSale.parse(input);

@@ -1,6 +1,6 @@
 import { HelpButton } from "./HoverHelp";
 import { GuidedInput, GuidedTextarea } from "./guidance";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type {
   Product,
   Store,
@@ -8,7 +8,9 @@ import type {
   Line,
   Document,
   ProductInput,
+  StockCountInput,
 } from "../shared/contracts";
+import type { StockCountPreview } from "../shared/stock";
 import { productHint } from "./guidance-data";
 import type { Key } from "./i18n";
 import { scaled, mulDiv } from "../core/numbers";
@@ -384,8 +386,19 @@ export function DocumentForm({
   close: () => void;
 }) {
   const [error, setError] = useState("");
-  const { data, t, act, busy, confirm, money } = useUI();
+  const { data, t, act, busy, confirm, money, quantity } = useUI();
   const [kind, setKind] = useState(sale ? "sale" : "receipt");
+  const counting = kind === "adjustment";
+  const [review, setReview] = useState<{ count: StockCountInput; result: StockCountPreview } | null>(null);
+  const [differencesOnly, setDifferencesOnly] = useState(false);
+  const [exportNotice, setExportNotice] = useState("");
+  const visibleReviewRows = review?.result.rows.filter(row => !differencesOnly || row.difference !== 0) ?? [];
+  const reviewHeading = useRef<HTMLHeadingElement>(null);
+  const reviewButton = useRef<HTMLButtonElement>(null);
+  const hasDifferences = review?.result.rows.some((row) => row.difference !== 0);
+  useEffect(() => {
+    if (review) reviewHeading.current?.focus();
+  }, [review]);
   const [lotPolicy, setLotPolicy] = useState<"fifo" | "fefo">("fefo");
   const [lines, setLines] = useState<FormLine[]>([
     {
@@ -449,6 +462,19 @@ export function DocumentForm({
   }
   async function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy) return;
+    setError("");
+    if (review) {
+      if (!hasDifferences || !(await confirm(t("confirmPost")))) return;
+      try {
+        await act("stockCountPost", { count: review.count, hash: review.result.hash });
+      } catch (e) {
+        setReview(null);
+        throw e;
+      }
+      close();
+      return;
+    }
     const f = new FormData(e.currentTarget);
     const input = {
       id: docId,
@@ -479,9 +505,31 @@ export function DocumentForm({
             : undefined,
       })),
     };
+    if (counting) {
+      const count: StockCountInput = {
+        id: docId, kind: "adjustment", store: input.store,
+        note: input.note, lotPolicy, lines: input.lines,
+      };
+      const result = await act<StockCountPreview>("stockCountPreview", count);
+      setDifferencesOnly(false);
+      setExportNotice("");
+      setReview({ count, result });
+      return;
+    }
     if (!(await confirm(t("confirmPost")))) return;
     await act("post", input);
     close();
+  }
+  async function exportReview() {
+    if (!review || busy) return;
+    setError("");
+    setExportNotice("");
+    try {
+      const file = await act<string | null>("stockCountExport", { count: review.count, hash: review.result.hash });
+      if (file) setExportNotice(t("stCountExportSaved"));
+    } catch (e) {
+      setError(errorText(e));
+    }
   }
   return (
     <Modal title={t(sale ? "newSale" : "stockOperation")} close={close}>
@@ -497,6 +545,7 @@ export function DocumentForm({
             {error}
           </p>
         )}
+        <fieldset className="document-form-fields" disabled={counting && (busy || review !== null)} hidden={review !== null}>
         <div className="form-grid">
           <Field label={t("store")} help="documentStore">
             <select data-help-id="Forms.030" data-help-topic="documentStore" name="store" defaultValue={store} required>
@@ -512,7 +561,12 @@ export function DocumentForm({
           </Field>
           {!sale && (
             <Field label={t("operation")}>
-              <select data-help-id="Forms.031" value={kind} onChange={(e) => setKind(e.target.value)}>
+              <select data-help-id="Forms.031" value={kind} onChange={(e) => {
+                const next = e.target.value;
+                setKind(next);
+                if (next === "adjustment" || counting)
+                  setLines((previous) => previous.map((line) => ({ ...line, qty: next === "adjustment" ? "" : (line.qty || "1") })));
+              }}>
                 {(
                   [
                     "receipt",
@@ -543,8 +597,9 @@ export function DocumentForm({
               </select>
             </Field>
           )}
-          <Field label={t("note")}>
-            <GuidedInput data-help-id="Forms.033" name="note" required={kind === "adjustment"} />
+          <Field label={t("note")} help={counting ? "stockCount" : undefined} hint={counting ? t("stCountReason") : undefined}>
+            <GuidedInput data-help-id="Forms.033" data-help-key={counting ? "stCountReason" : undefined}
+              data-help-topic={counting ? "stockCount" : undefined} name="note" required={counting} />
           </Field>
         </div>
         <Field label={t("search")}>
@@ -560,6 +615,7 @@ export function DocumentForm({
           </select>
         </Field>
         <p className="footnote">{t("lotHelp")}</p>
+        {counting && <p className="footnote">{t("stCountInstruction")}</p>}
         <div className="document-lines">
           {lines.map((line, i) => (
             <div className="doc-line" key={line.key}>
@@ -572,6 +628,7 @@ export function DocumentForm({
                     update(i, {
                       product: e.target.value,
                       price: p ? String((sale ? p.price : p.cost) / 100) : "",
+                      ...(counting ? { qty: "", batch: "", expiry: "", serials: "" } : {}),
                     });
                   }}
                 >
@@ -585,15 +642,18 @@ export function DocumentForm({
                     ))}
                 </select>
               </Field>
-              <Field label={t("quantity")}>
+              <Field label={t(counting ? "stCounted" : "quantity")} help={counting ? "stockCount" : undefined}>
                 <GuidedInput data-help-id="Forms.037"
+                  data-help-topic={counting ? "stockCount" : undefined}
+                  data-help-key={counting ? "stCounted" : "quantity"}
                   required
+                  inputMode="decimal"
                   value={line.qty}
                   onChange={(e) => update(i, { qty: e.target.value })}
                 />
               </Field>
               {(sale || kind === "receipt" || kind === "adjustment") && (
-                <Field label={t(sale ? "price" : "cost")}>
+                <Field label={t(sale ? "price" : counting ? "stCountSurplusCost" : "cost")}>
                   <GuidedInput data-help-id="Forms.038" data-help-key={sale ? "price" : "cost"}
                     value={line.price}
                     onChange={(e) => update(i, { price: e.target.value })}
@@ -658,7 +718,7 @@ export function DocumentForm({
               {
                 key: crypto.randomUUID(),
                 product: "",
-                qty: "1",
+                qty: counting ? "" : "1",
                 price: "",
                 discount: "0",
               },
@@ -680,12 +740,67 @@ export function DocumentForm({
             </strong>
           </div>
         )}
+        </fieldset>
+        {review && (
+          <section aria-labelledby="stock-count-review">
+            <h2 id="stock-count-review" tabIndex={-1} ref={reviewHeading}>{t("stCountReview")} · {review.result.storeName}</h2>
+            <p>{t("note")}: {review.count.note}</p>
+            <p role="status">{t(hasDifferences ? "stCountReviewInstruction" : "stCountMatches")}</p>
+            <p className="footnote">{t("stCountExportNotice")}</p>
+            <div className="toolbar">
+              <label>
+                <input type="checkbox" data-help-id="Forms.053"
+                  data-help-key="stCountOnlyDifferences" checked={differencesOnly}
+                  onChange={e => setDifferencesOnly(e.target.checked)} />
+                {t("stCountOnlyDifferences")}
+              </label>
+              <span>{t("stCountShown")}: {visibleReviewRows.length} / {review.result.rows.length}</span>
+              <HelpButton type="button" data-help-id="Forms.054" data-help-key="stCountExport"
+                data-help-disabled-reason={busy ? t("loading") : ""}
+                disabled={busy} onClick={() => void exportReview()}>
+                {t("stCountExport")}
+              </HelpButton>
+            </div>
+            {exportNotice && <p role="status">{exportNotice}</p>}
+            <div className="table-wrap" role="region" aria-label={t("stCountReview")} tabIndex={0}>
+              <table>
+                <thead><tr>
+                  <th scope="col">{t("products")}</th>
+                  <th scope="col">{t("stCountOnHand")}</th>
+                  <th scope="col">{t("stCounted")}</th>
+                  <th scope="col">{t("stCountDifference")}</th>
+                  <th scope="col">{t("stCountValueChange")}</th>
+                  <th scope="col">{t("stReserved")}</th>
+                </tr></thead>
+                <tbody>{visibleReviewRows.map((row) => (
+                  <tr key={row.product}>
+                    <th scope="row">{row.sku} · {row.name}</th>
+                    <td>{quantity(row.onHand)} {t(row.unit)}</td>
+                    <td>{quantity(row.counted)} {t(row.unit)}</td>
+                    <td>{row.difference > 0 && "+"}{quantity(row.difference)} {t(row.unit)}</td>
+                    <td>{row.valueChange > 0 && "+"}{money(row.valueChange)}</td>
+                    <td>{quantity(row.reserved)} {t(row.unit)}{row.reserved > row.counted && <div>{t("stCountReserveShortage")}</div>}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          </section>
+        )}
         <div className="modal-actions">
           <button data-help-id="Forms.047" type="button" onClick={close}>
             {t("cancel")}
           </button>
-          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Forms.048" className="primary" disabled={busy}>
-            {t("post")}
+          {review && <button data-help-id="Forms.052" type="button" disabled={busy} onClick={() => {
+            setReview(null);
+            setError("");
+            requestAnimationFrame(() => reviewButton.current?.focus());
+          }}>{t("stCountEdit")}</button>}
+          <HelpButton ref={reviewButton}
+            data-help-id="Forms.048" data-help-key={counting ? (review ? "stCountPost" : "stCountReview") : "post"}
+            data-help-topic={counting ? "stockCount" : undefined}
+            data-help-disabled-reason={busy ? t("loading") : (review && !hasDifferences ? t("stCountMatches") : "")}
+            className="primary" disabled={busy || (review !== null && !hasDifferences)}>
+            {t(counting ? (review ? "stCountPost" : "stCountReview") : "post")}
           </HelpButton>
         </div>
       </form>

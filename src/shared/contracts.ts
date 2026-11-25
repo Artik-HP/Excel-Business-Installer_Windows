@@ -237,6 +237,39 @@ export type Validation = {
   count: number;
   duplicate: boolean;
 };
+const postSchema = z.object({
+  id,
+  kind: z.enum([
+    "receipt",
+    "sale",
+    "writeoff",
+    "supplierReturn",
+    "adjustment",
+    "transfer",
+  ]),
+  store: id,
+  target: id.optional(),
+  lotPolicy: z.enum(["fifo", "fefo"]).optional(),
+  note: z.string().max(2000).default(""),
+  discount: amount.default(0),
+  lines: z
+    .array(
+      z.object({
+        product: id,
+        qty,
+        price: amount.optional(),
+        discount: amount.default(0),
+        batch: batchSchema.optional(),
+      }),
+    )
+    .min(1)
+    .max(500),
+  created: z.string().datetime().optional(),
+});
+const stockCountSchema = postSchema.omit({ target: true, created: true, discount: true })
+  .extend({ kind: z.literal("adjustment") }).strict();
+export type StockCountInput = z.input<typeof stockCountSchema>;
+
 const coreActions = {
   snapshot: z.object({
     search: z.string().max(300).default(""),
@@ -284,35 +317,10 @@ const coreActions = {
     note: z.string().trim().max(1000).optional(),
     active: z.boolean().optional(),
   }),
-  post: z.object({
-    id,
-    kind: z.enum([
-      "receipt",
-      "sale",
-      "writeoff",
-      "supplierReturn",
-      "adjustment",
-      "transfer",
-    ]),
-    store: id,
-    target: id.optional(),
-    lotPolicy: z.enum(["fifo", "fefo"]).optional(),
-    note: z.string().max(2000).default(""),
-    discount: amount.default(0),
-    lines: z
-      .array(
-        z.object({
-          product: id,
-          qty,
-          price: amount.optional(),
-          discount: amount.default(0),
-          batch: batchSchema.optional(),
-        }),
-      )
-      .min(1)
-      .max(500),
-    created: z.string().datetime().optional(),
-  }),
+  post: postSchema,
+  stockCountPreview: stockCountSchema,
+  stockCountPost: z.object({ count: stockCountSchema, hash: z.string().regex(/^[a-f0-9]{64}$/) }),
+  stockCountExport: z.object({ count: stockCountSchema, hash: z.string().regex(/^[a-f0-9]{64}$/) }),
   returnSale: z.object({
     id,
     sale: id,

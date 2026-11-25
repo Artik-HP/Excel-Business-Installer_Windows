@@ -106,7 +106,7 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "docCreate",
     "docCancel",
   ],
-  stock: ["receiveTransfer", "tradeTransferPreview", "tradeTransferCreate", "tradeTransferList", "tradeTransferPost", "tradeTransferCancel", "bulkTransferItems", "bulkTransferPreview", "bulkTransferPost", "bulkTransferSelect", "smartMoveCatalog", "smartMovePreview", "smartMovePost", "smartMoveRuns", "smartMoveRevertPreview", "smartMoveRevert", "smartMoveTemplates", "smartMoveTemplateSave", "smartMoveTemplateDelete", "smartMoveParseText"],
+  stock: ["stockCountPreview", "stockCountPost", "stockCountExport", "receiveTransfer", "tradeTransferPreview", "tradeTransferCreate", "tradeTransferList", "tradeTransferPost", "tradeTransferCancel", "bulkTransferItems", "bulkTransferPreview", "bulkTransferPost", "bulkTransferSelect", "smartMoveCatalog", "smartMovePreview", "smartMovePost", "smartMoveRuns", "smartMoveRevertPreview", "smartMoveRevert", "smartMoveTemplates", "smartMoveTemplateSave", "smartMoveTemplateDelete", "smartMoveParseText"],
   catalog: [
     "productSave",
     "bulkPrice",

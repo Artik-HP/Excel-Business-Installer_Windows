@@ -2,6 +2,22 @@ import { z } from "zod";
 import { id, qty, amount, dayString } from "./primitives.js";
 import { RESERVATIONS_LIST_MAX, RESERVATIONS_PAGE } from "./limits.js";
 
+export type StockCountPreview = {
+  storeName: string;
+  hash: string;
+  rows: {
+    product: string;
+    sku: string;
+    name: string;
+    unit: "pcs" | "kg" | "l";
+    onHand: number;
+    counted: number;
+    difference: number;
+    reserved: number;
+    valueChange: number;
+  }[];
+};
+
 // Остатки с резервами, движения, дополнительные поставщики товара и история цен.
 const movementKinds = [
   "receipt",

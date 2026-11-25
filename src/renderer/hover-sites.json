@@ -1,4 +1,18 @@
 {
+  "Forms.053": {
+    "file": "Forms.tsx",
+    "tag": "input",
+    "key": "stCountOnlyDifferences",
+    "disabled": "",
+    "topic": "stockCount"
+  },
+  "Forms.054": {
+    "file": "Forms.tsx",
+    "tag": "button",
+    "key": "stCountExport",
+    "disabled": "{busy}",
+    "topic": "stockCount"
+  },
   "Analytics.001": {
     "file": "Analytics.tsx",
     "tag": "button",
@@ -1872,6 +1886,13 @@
     "tag": "button",
     "key": "post",
     "disabled": "{busy}"
+  },
+  "Forms.052": {
+    "file": "Forms.tsx",
+    "tag": "button",
+    "key": "stCountEdit",
+    "disabled": "{busy}",
+    "topic": "stockCount"
   },
   "FormulaWorkspace.001": {
     "file": "FormulaWorkspace.tsx",
