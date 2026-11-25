@@ -50,15 +50,19 @@ const ru = {
   gdQsHide: "Скрыть",
 
   gdHelpSearch: "Поиск по инструкции",
+  gdBeginnerTitle: "С чего начать",
+  gdResultsCount: "Найдено разделов",
+  gdKeepLine: "В документе нужна хотя бы одна строка. Чтобы заменить товар, выберите другой в этой строке.",
+  gdBulkPriceHint: "У каждой отмеченной карточки будет эта цена за единицу. Например, введите 150, чтобы каждый выбранный товар стоил 150.",
   gdHelpToc: "Содержание",
-  gdHelpNone: "Ничего не найдено",
+  gdHelpNone: "Ничего не найдено. Попробуйте одно-два слова по-русски, например «поступление» или «возврат». Очистите строку поиска, чтобы увидеть содержание.",
   gdHelpRuOnly: "Инструкция написана по-русски.",
   gdHelpTop: "Наверх",
 
-  gdHintSku: "Уникальный код товара: по нему программа узнаёт товар при импорте и в прайс-листах. Одинаковых артикулов быть не может.",
+  gdHintSku: "Придумайте код товара, например TEA-001, или возьмите его из своего каталога. У каждой карточки свой код.",
   gdHintBarcode: "Необязательно. Если указан, должен быть уникальным: по нему товар находится в поиске.",
-  gdHintCost: "Сколько вы платите поставщику. От неё считаются себестоимость и прибыль.",
-  gdHintPrice: "Цена, по которой товар продаётся покупателю.",
+  gdHintCost: "Укажите, за сколько покупаете одну единицу у поставщика. При поступлении сверьте цену с накладной.",
+  gdHintPrice: "Укажите, за сколько продаёте одну единицу покупателю. Для пачки чая это цена одной пачки.",
   gdHintMinimum: "Когда остаток в точке становится равен этому числу или меньше, товар попадает в «Низкие остатки» и учитывается при расчёте закупки.",
 };
 const uk: typeof ru = {
@@ -110,15 +114,19 @@ const uk: typeof ru = {
   gdQsHide: "Сховати",
 
   gdHelpSearch: "Пошук в інструкції",
+  gdBeginnerTitle: "З чого почати",
+  gdResultsCount: "Знайдено розділів",
+  gdKeepLine: "У документі потрібен хоча б один рядок. Щоб замінити товар, виберіть інший у цьому рядку.",
+  gdBulkPriceHint: "Кожен позначений товар матиме цю ціну за одиницю. Наприклад, введіть 150, щоб кожен вибраний товар коштував 150.",
   gdHelpToc: "Зміст",
-  gdHelpNone: "Нічого не знайдено",
+  gdHelpNone: "Нічого не знайдено. Введіть одне-два слова російською, наприклад «поступление» або «возврат». Очистьте поле пошуку, щоб побачити зміст.",
   gdHelpRuOnly: "Інструкція наразі доступна лише російською мовою.",
   gdHelpTop: "Нагору",
 
-  gdHintSku: "Унікальний код товару: за ним програма впізнає товар під час імпорту й у прайс-листах. Однакових артикулів бути не може.",
+  gdHintSku: "Введіть код зі свого каталогу або придумайте його, наприклад TEA-001. Кожна картка має свій код.",
   gdHintBarcode: "Необов’язково. Якщо вказано, має бути унікальним: за ним товар знаходиться в пошуку.",
-  gdHintCost: "Скільки ви платите постачальнику. Від неї рахуються собівартість і прибуток.",
-  gdHintPrice: "Ціна, за якою товар продається покупцеві.",
+  gdHintCost: "Вкажіть, скільки платите постачальнику за одну одиницю. Під час надходження звірте ціну з накладною.",
+  gdHintPrice: "Вкажіть ціну однієї одиниці для покупця. Для пачки чаю це ціна однієї пачки.",
   gdHintMinimum: "Коли залишок у точці стає рівним цьому числу або меншим, товар потрапляє до низьких залишків і враховується під час розрахунку закупівлі.",
 };
 const en: typeof ru = {
@@ -170,15 +178,19 @@ const en: typeof ru = {
   gdQsHide: "Hide",
 
   gdHelpSearch: "Search the guide",
+  gdBeginnerTitle: "Getting started",
+  gdResultsCount: "Sections found",
+  gdKeepLine: "The document needs at least one row. To replace this product, choose another one in this row.",
+  gdBulkPriceHint: "This will be the unit price of every selected product. For example, enter 150 to set each one to 150.",
   gdHelpToc: "Contents",
-  gdHelpNone: "Nothing found",
+  gdHelpNone: "Nothing found. Try one or two Russian words from the guide. Clear the search to see the contents.",
   gdHelpRuOnly: "The guide is currently available in Russian only.",
   gdHelpTop: "Back to top",
 
-  gdHintSku: "A unique product code: the program recognises the product by it in imports and price lists. Two products cannot share a SKU.",
+  gdHintSku: "Use the item's code from your catalogue or make one up, such as TEA-001. Each product needs its own code.",
   gdHintBarcode: "Optional. If set it must be unique: the product can be found by it in search.",
-  gdHintCost: "What you pay the supplier. Cost of goods and profit are calculated from it.",
-  gdHintPrice: "The price the customer pays.",
+  gdHintCost: "Enter what you pay the supplier for one unit. Check the invoice when you receive stock.",
+  gdHintPrice: "Enter what a customer pays for one unit. For a pack of tea, enter the price of one pack.",
   gdHintMinimum: "When the stock at a location reaches this number or less, the product is flagged as low stock and included in purchase planning.",
 };
 export const guide = { ru, uk, en };

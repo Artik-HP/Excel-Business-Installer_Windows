@@ -1,11 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
-import { hoverBindings, controlHelp } from "../src/renderer/hover-content";
+import { hoverSites, controlHelp } from "../src/renderer/hover-content";
+import sourceDetails from "../src/renderer/hover-bindings.json";
 import { helpTopics } from "../src/renderer/guidance-data";
 
+const details: Record<string, { label: string }> = sourceDetails;
+
 export function hoverCoverage() {
-  const rows = Object.entries(hoverBindings).map(([id, b]) => ({ id, file: b.file, tag: b.tag, label: b.label, disabled: Boolean(b.disabled), article: controlHelp(id)!.topic, text: controlHelp(id)!.text, specificText: controlHelp(id)!.authored }));
+  const rows = Object.entries(hoverSites).map(([id, b]) => ({ id, file: b.file, tag: b.tag, label: details[id].label, disabled: Boolean(b.disabled), article: controlHelp(id)!.topic, text: controlHelp(id)!.text, specificText: controlHelp(id)!.authored }));
   const unbound: string[] = [], missing: string[] = [];
   const controls = new Set(["button", "HelpButton", "input", "select", "HelpSelect", "textarea", "summary", "a", "GuidedInput", "GuidedTextarea"]);
   for (const file of fs.readdirSync("src/renderer").filter(f => f.endsWith(".tsx"))) {
@@ -18,7 +21,7 @@ export function hoverCoverage() {
         // The popup action explains itself; the HelpButton forwards the caller's id.
         const infrastructure = file === "HoverHelp.tsx";
         if (!id && !attr("data-help-topic") && !attr("data-help-skip") && !infrastructure) unbound.push(`${file}:${ast.getLineAndCharacterOfPosition(node.pos).line + 1}`);
-        if (id && ts.isStringLiteral(id) && !(id.text in hoverBindings)) missing.push(id.text);
+        if (id && ts.isStringLiteral(id) && !(id.text in hoverSites)) missing.push(id.text);
       }
       ts.forEachChild(node, walk);
     }; walk(ast);

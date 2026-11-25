@@ -2,6 +2,7 @@ import type { Handlers } from "./types.js";
 import type { Service } from "../service.js";
 import { availabilityRows } from "../availability.js";
 import { likePattern } from "../search-fold.js";
+import { MOVEMENT_TIME, RECEIPT_TIME_JOIN } from "../movement-time.js";
 import { bulkTransferItems, previewBulkTransfer, postBulkTransfer, selectBulkTransfer } from "../bulk-transfer.js";
 import type {
   MovementPage,
@@ -12,9 +13,9 @@ import type {
 type Movements = Parameters<NonNullable<Handlers["stockMovements"]>>[1];
 
 const MOVEMENT_COLUMNS =
-  "m.id,d.created,m.document,d.kind,d.status,m.store,s.name storeName,m.product,p.sku,p.name,p.unit,m.qty,m.value";
+  `m.id,${MOVEMENT_TIME} created,m.document,d.kind,d.status,m.store,s.name storeName,m.product,p.sku,p.name,p.unit,m.qty,m.value`;
 const MOVEMENT_JOINS =
-  "FROM movements m JOIN documents d ON d.id=m.document JOIN stores s ON s.id=m.store JOIN products p ON p.id=m.product";
+  `FROM movements m JOIN documents d ON d.id=m.document JOIN stores s ON s.id=m.store JOIN products p ON p.id=m.product ${RECEIPT_TIME_JOIN}`;
 
 function movements(svc: Service, f: Movements): MovementPage {
   const filter = [
@@ -28,7 +29,7 @@ function movements(svc: Service, f: Movements): MovementPage {
     f.to ?? "9999",
   ];
   const where =
-    "(? IS NULL OR m.store=?) AND (? IS NULL OR m.product=?) AND (? IS NULL OR d.kind=?) AND d.created>=? AND d.created<=?";
+    `(? IS NULL OR m.store=?) AND (? IS NULL OR m.product=?) AND (? IS NULL OR d.kind=?) AND ${MOVEMENT_TIME}>=? AND ${MOVEMENT_TIME}<=?`;
   const total = svc.db.one<{ n: number }>(
     `SELECT COUNT(*) n ${MOVEMENT_JOINS} WHERE ${where}`,
     ...filter,
@@ -37,7 +38,7 @@ function movements(svc: Service, f: Movements): MovementPage {
   const rows =
     f.store && f.product
       ? svc.db.all<MovementRow>(
-          `SELECT * FROM (SELECT ${MOVEMENT_COLUMNS},SUM(m.qty) OVER (ORDER BY m.id) balance ${MOVEMENT_JOINS} WHERE m.store=? AND m.product=?) x WHERE (? IS NULL OR x.kind=?) AND x.created>=? AND x.created<=? ORDER BY x.id DESC LIMIT ? OFFSET ?`,
+          `SELECT * FROM (SELECT ${MOVEMENT_COLUMNS},SUM(m.qty) OVER (ORDER BY ${MOVEMENT_TIME},m.id) balance ${MOVEMENT_JOINS} WHERE m.store=? AND m.product=?) x WHERE (? IS NULL OR x.kind=?) AND x.created>=? AND x.created<=? ORDER BY x.created DESC,x.id DESC LIMIT ? OFFSET ?`,
           f.store,
           f.product,
           f.kind ?? null,
@@ -49,7 +50,7 @@ function movements(svc: Service, f: Movements): MovementPage {
         )
       : svc.db
           .all<Omit<MovementRow, "balance">>(
-            `SELECT ${MOVEMENT_COLUMNS} ${MOVEMENT_JOINS} WHERE ${where} ORDER BY m.id DESC LIMIT ? OFFSET ?`,
+            `SELECT ${MOVEMENT_COLUMNS} ${MOVEMENT_JOINS} WHERE ${where} ORDER BY ${MOVEMENT_TIME} DESC,m.id DESC LIMIT ? OFFSET ?`,
             ...filter,
             f.limit,
             f.offset,
@@ -97,7 +98,7 @@ export const stockHandlers: Handlers = {
   },
   reservationCreate: (svc, input) => svc.ledger.reserve(input),
   reservationRelease: (svc, input) => svc.ledger.releaseReservation(input.id),
-  stockMovements: (svc, input) => movements(svc, input),
+  stockMovements: (svc, input) => svc.db.readSnapshot(()=>movements(svc, input)),
   productSuppliers: (svc, input) => svc.ledger.productSuppliers(input.product),
   productSupplierSave: (svc, input) => svc.ledger.saveProductSupplier(input),
   productSupplierDelete: (svc, input) =>

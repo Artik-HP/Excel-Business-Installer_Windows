@@ -56,15 +56,11 @@ import { dictionaries, intlLocale, type Key, type Lang } from "./i18n";
 import { Context, Field, Modal, Table, errorText, setErrorLanguage } from "./ui";
 import { ProductForm, EntityForm, DocumentForm, ReturnForm } from "./Forms";
 import { Dashboard } from "./Dashboard";
+import { ProductStoryModal, QualityPanel } from "./Insights";
 import { ExcelPage } from "./Excel";
 import { TransferPage } from "./Transfer";
 import { PurchasingPage } from "./Purchasing";
 import { PricelistsPage } from "./Pricelists";
-import { AnalyticsPage } from "./Analytics";
-import { DocumentsPage } from "./Documents";
-import { AutomationPage } from "./Automation";
-import { IntegrationsPage } from "./Integrations";
-import { AssistantPage } from "./Assistant";
 import { QuickStart } from "./QuickStart";
 import { ErrorAdvice, HelpProvider, HelpSettings, HelpWelcome } from "./guidance";
 import { helpLabels } from "./guidance-data";
@@ -84,7 +80,13 @@ import {
   TRANSIT_LIST_LIMIT,
 } from "../shared/limits";
 import { scaled } from "../core/numbers";
+
+const AnalyticsPage = lazy(() => import("./Analytics").then(module => ({ default: module.AnalyticsPage })));
+const AssistantPage = lazy(() => import("./Assistant").then(module => ({ default: module.AssistantPage })));
+const AutomationPage = lazy(() => import("./Automation").then(module => ({ default: module.AutomationPage })));
+const DocumentsPage = lazy(() => import("./Documents").then(module => ({ default: module.DocumentsPage })));
 const HelpPage = lazy(() => import("./Help").then(module => ({ default: module.HelpPage })));
+const IntegrationsPage = lazy(() => import("./Integrations").then(module => ({ default: module.IntegrationsPage })));
 
 const nav = [
   ["home", LayoutDashboard],
@@ -587,7 +589,7 @@ export function App() {
                 </option>
               ))}
             </select>
-            <HelpButton data-help-disabled-reason={(!selected.length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : (busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="App.007"
+            <HelpButton data-help-disabled-reason={!selected.length ? t("bulkPriceSelectFirst") : busy ? t("bulkPriceBusy") : ""} data-help-id="App.007"
               disabled={!selected.length || busy}
               onClick={() =>
                 setModal(
@@ -639,6 +641,7 @@ export function App() {
                 </span>,
                 <div className="row-actions">
                   <button data-help-id="App.009" onClick={() => editProduct(p)}>{t("edit")}</button>
+                  <button data-help-topic="story" onClick={()=>setModal(<ProductStoryModal product={p.id} close={close}/>)}>{t("insHistory")}</button>
                   <HelpButton data-help-disabled-reason={(!p.active) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : (busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="App.010"
                     disabled={!p.active || busy}
                     onClick={() =>
@@ -763,7 +766,7 @@ export function App() {
                 ) : (
                   "—"
                 ),
-                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (b.available <= 0) ? "Условия доступности этой формы ещё не выполнены; проверьте выбранные данные и обязательные поля." : ""} data-help-id="App.018"
+                <div className="row-actions"><button data-help-topic="story" onClick={()=>setModal(<ProductStoryModal product={b.product} store={b.store} close={close}/>)}>{t("insHistory")}</button><HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (b.available <= 0) ? "Доступного количества для нового резерва нет. Проверьте физический запас и действующие резервы." : ""} data-help-id="App.018"
                   key="r"
                   disabled={busy || b.available <= 0}
                   onClick={() =>
@@ -771,7 +774,7 @@ export function App() {
                   }
                 >
                   {t("stReserve")}
-                </HelpButton>,
+                </HelpButton></div>,
               ])}
             />
           </section>}
@@ -974,11 +977,12 @@ export function App() {
       content = <AssistantPage />;
       break;
     case "help":
-      content = <Suspense fallback={<p role="status">{t("loading")}</p>}><HelpPage allowed={visibleNav.map(([key]) => key)} /></Suspense>;
+      content = <HelpPage allowed={visibleNav.map(([key]) => key)} />;
       break;
     case "settings":
       content = (
         <>
+          <QualityPanel key={`${data.demo}:${session.user?.id??"local"}:${session.user?.role??"open"}`} />
           <HelpSettings />
           <LicenseSummary />
           <section className="panel settings-panel">
@@ -1400,7 +1404,10 @@ export function App() {
                 </button>
               </div>
             )}
-            {content}
+            {/* A section change unmounts the previous page even while the next chunk is loading. */}
+            <Suspense key={section} fallback={<p role="status">{t("loading")}</p>}>
+              {content}
+            </Suspense>
           </main>
         </div>
       </div>
@@ -1473,7 +1480,7 @@ function PriceInner({
   const { t, act, busy } = useUI();
   return (
     <Modal title={t("bulkPrice")} close={close}>
-      <Field label={t("changePrices")}>
+      <Field label={t("changePrices")} hint={t("gdBulkPriceHint")}>
         <GuidedInput data-help-id="App.058" value={price} onChange={(e) => setPrice(e.target.value)} />
       </Field>
       {error && <p role="alert">{error}</p>}

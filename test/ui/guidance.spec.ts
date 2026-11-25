@@ -44,7 +44,7 @@ test("first-run offer is optional, remembered and resets; lessons never change b
   expect(await call("snapshot")).toEqual(before);
   await nav("Настройки");
   const settings = page.getByRole("region", { name: "Подсказки и обучение", exact: true });
-  await expect(settings).toContainText("Завершено уроков: 1 из 5");
+  await expect(settings).toContainText("Завершено уроков: 1 из 9");
   await settings.getByRole("button", { name: "Сбросить прогресс обучения" }).click();
   await settings.getByRole("button", { name: "Как пользоваться программой?" }).click();
   await page.getByRole("complementary", { name: "Как загрузить Excel" }).getByRole("button", { name: "Пропустить обучение" }).click();

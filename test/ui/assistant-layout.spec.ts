@@ -38,6 +38,8 @@ const test = base.extend({
 let script: string;
 test.beforeAll(async () => {
   const result = await build({
+    // Match Vite's ?raw document imports reached through the actual guidance component.
+    loader: { ".md": "text" },
     stdin: {
       resolveDir: process.cwd(),
       loader: "tsx",

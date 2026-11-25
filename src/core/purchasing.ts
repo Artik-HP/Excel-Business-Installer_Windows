@@ -46,8 +46,11 @@ const localDay = () => {
 type PlanInput = z.output<typeof actions.purchasePlan>;
 type SaveInput = z.output<typeof actions.purchaseSave>;
 type ReceiveInput = z.output<typeof actions.purchaseReceive>;
+type PlanSnapshot = { store: {id:string;name:string}; rows: Omit<ReorderItem,"offers">[]; offers: Map<string,SupplierOffer[]>; at:string; since:string; revision:string; windowDays:number };
+type CachedPlan = {plan:ReorderPlan; source:PlanSnapshot; writeRevision:string; owner:string; expires:number; created:Map<string,{fingerprint:string;id:string;supplier:string}>};
 
 export class Purchasing {
+  private plans = new Map<string,CachedPlan>();
   constructor(public ledger: Ledger) {}
   get db() {
     return this.ledger.db;
@@ -118,16 +121,20 @@ export class Purchasing {
         });
     return map;
   }
-  plan(input: PlanInput): ReorderPlan {
-    const store = this.db.one<{ id: string; name: string }>(
+  plan(input: PlanInput, owner = "local"): ReorderPlan {
+    return this.db.readSnapshot(() => this.planInside(input,owner));
+  }
+  private planInside(input: PlanInput, owner:string, frozen?:PlanSnapshot): ReorderPlan {
+    const at = frozen?.at ?? new Date().toISOString();
+    const store = frozen?.store ?? this.db.one<{ id: string; name: string }>(
       "SELECT id,name FROM stores WHERE id=?",
       input.store,
     );
     if (!store) throw new Error("Точка не найдена");
-    const since = new Date(
-      Date.now() - input.windowDays * 24 * 3600 * 1000,
+    const since = frozen?.since ?? new Date(
+      Date.parse(at) - input.windowDays * 24 * 3600 * 1000,
     ).toISOString();
-    const rows = this.db.all<Omit<ReorderItem, "offers">>(
+    const rows = frozen?.rows ?? this.db.all<Omit<ReorderItem, "offers">>(
       `SELECT p.id product,p.sku,p.name,p.unit,p.minimum,p.maximum,p.safety,p.pack,p.cost,
         COALESCE(b.qty,0) onHand,COALESCE(r.qty,0) reserved,COALESCE(i.qty,0) incoming,COALESCE(e.qty,0) expected,COALESCE(s.qty,0) sold
       FROM products p
@@ -135,7 +142,7 @@ export class Purchasing {
       LEFT JOIN ${RESERVED_SQL} r ON r.product=p.id AND r.store=?
       LEFT JOIN ${INCOMING_SQL} i ON i.product=p.id AND i.store=?
       LEFT JOIN ${EXPECTED_SQL} e ON e.product=p.id AND e.store=?
-      LEFT JOIN (SELECT l.product product,SUM(CASE WHEN d.kind='sale' THEN l.qty ELSE -l.qty END) qty FROM lines l JOIN documents d ON d.id=l.document WHERE d.store=? AND d.kind IN ('sale','return') AND d.created>=? GROUP BY l.product) s ON s.product=p.id
+      LEFT JOIN (SELECT l.product product,SUM(CASE WHEN d.kind='sale' THEN l.qty ELSE -l.qty END) qty FROM lines l JOIN documents d ON d.id=l.document WHERE d.store=? AND d.kind IN ('sale','return') AND d.created>=? AND d.created<=? GROUP BY l.product) s ON s.product=p.id
       WHERE p.active=1 AND (p.minimum>0 OR p.maximum>0 OR COALESCE(b.qty,0)>0 OR COALESCE(r.qty,0)>0 OR COALESCE(i.qty,0)>0 OR COALESCE(e.qty,0)>0 OR COALESCE(s.qty,0)>0)`,
       input.store,
       input.store,
@@ -143,8 +150,10 @@ export class Purchasing {
       input.store,
       input.store,
       since,
+      at,
     );
-    const offers = this.offers();
+    const offers = frozen?.offers ?? this.offers();
+    const revision = frozen?.revision ?? this.db.revision;
     const lines = planReorder(
       rows.map((r) => ({ ...r, offers: offers.get(r.product) ?? [] })),
       {
@@ -188,10 +197,11 @@ export class Purchasing {
       (a, b) =>
         b.total - a.total || a.supplierName.localeCompare(b.supplierName),
     );
-    return {
+    const plan: ReorderPlan = {
+      token: randomUUID(), revision, since, defaultLeadDays:input.defaultLeadDays,
       store: store.id,
       storeName: store.name,
-      generated: new Date().toISOString(),
+      generated: at,
       windowDays: input.windowDays,
       coverDays: input.coverDays,
       supplierChoice: input.supplierChoice,
@@ -201,6 +211,56 @@ export class Purchasing {
       total: ordered.reduce((s, g) => s + g.total, 0),
       lineCount: lines.filter((l) => l.qty > 0).length,
     };
+    for (const [key,entry] of this.plans) if(entry.expires<Date.now()) this.plans.delete(key);
+    while(this.plans.size>=16) this.plans.delete(this.plans.keys().next().value!);
+    this.plans.set(plan.token,{plan,source:frozen??{store,rows,offers,at,since,revision,windowDays:input.windowDays},writeRevision:revision,owner,expires:Date.now()+10*60_000,created:new Map()});
+    return plan;
+  }
+
+  private checkedPlan(token:string,owner:string) {
+    const entry = this.plans.get(token);
+    if (!entry || entry.owner!==owner || entry.expires<Date.now()) throw new Error("План устарел. Пересчитайте закупку.");
+    return entry;
+  }
+  comparePlan(input:z.output<typeof actions.purchasePlanCompare>,owner="local") {
+    return this.db.readSnapshot(() => {
+      const entry=this.checkedPlan(input.baseline,owner);
+      if(entry.source.revision!==this.db.revision) throw new Error("Исходные данные изменились. Пересчитайте оба плана.");
+      if(input.params.store!==entry.source.store.id || input.params.windowDays!==entry.source.windowDays) throw new Error("Точка или период изменились. Рассчитайте новую базу сравнения.");
+      return {baseline:entry.plan,variant:this.planInside(input.params,owner,entry.source)};
+    });
+  }
+  createPlanned(input:z.output<typeof actions.purchasePlanCreate>,owner="local") {
+    const entry=this.checkedPlan(input.token,owner);
+    const fingerprint=JSON.stringify({supplier:input.supplier,lines:[...input.lines].sort((a,b)=>a.product.localeCompare(b.product))});
+    const done=entry.created.get(input.request);
+    if(done) {
+      if(done.fingerprint!==fingerprint) throw new Error("Ключ повтора относится к другому заказу");
+      return this.detail(done.id);
+    }
+    const supplierDone=Array.from(entry.created.values()).find(v=>v.supplier===input.supplier);
+    if(supplierDone) {
+      if(supplierDone.fingerprint!==fingerprint)throw new Error("Для поставщика уже создан черновик этого плана. Проверьте журнал.");
+      return this.detail(supplierDone.id);
+    }
+    const group=entry.plan.groups.find(g=>g.supplier===input.supplier);
+    if(!group) throw new Error("Поставщик отсутствует в плане");
+    if(new Set(input.lines.map(l=>l.product)).size!==input.lines.length) throw new Error("Товар повторяется в заказе");
+    for(const line of input.lines) {
+      const expected=group.lines.find(l=>l.product===line.product);
+      if(!expected || line.qty>expected.qty || (line.price!==undefined && line.price!==expected.price)) throw new Error("Количество или цена отличаются от допустимого плана. Пересчитайте закупку.");
+      if(line.qty<expected.moq || (expected.pack>0 && line.qty%expected.pack!==0))throw new Error("Количество не соответствует упаковке или минимальной партии плана");
+    }
+    const detail=this.save({id:input.request,supplier:input.supplier,store:entry.plan.store,note:"",lines:input.lines},()=> {
+      if(entry.expires<Date.now())throw new Error("План устарел. Пересчитайте закупку.");
+      if(entry.writeRevision!==this.db.revision) throw new Error("Исходные данные изменились. План устарел, пересчитайте закупку перед созданием заказа.");
+      if(this.db.one("SELECT id FROM purchase_orders WHERE id=?",input.request)) throw new Error("Идентификатор заказа уже используется. Проверьте журнал.");
+    });
+    entry.created.set(input.request,{fingerprint,id:detail.order.id,supplier:input.supplier});
+    // Drafts do not affect EXPECTED_SQL. Further groups may use this same snapshot,
+    // provided the only intervening writes were our own checked draft creation.
+    entry.writeRevision=this.db.revision;
+    return detail;
   }
 
   /**
@@ -307,8 +367,9 @@ export class Purchasing {
       warnings.push("overdue");
     return { order, lines, receipts, warnings, minOrder: supplier.minOrder };
   }
-  save(input: SaveInput): PurchaseDetail {
+  save(input: SaveInput, beforeWrite?:()=>void): PurchaseDetail {
     return this.db.transaction(() => {
+      beforeWrite?.();
       const supplier = this.db.one<Supplier>(
         "SELECT * FROM suppliers WHERE id=?",
         input.supplier,

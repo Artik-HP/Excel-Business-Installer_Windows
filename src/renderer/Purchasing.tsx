@@ -1,6 +1,6 @@
 import { HelpButton } from "./HoverHelp";
 import { GuidedInput } from "./guidance";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type {
   PriceCompareRow,
   PurchaseDetail,
@@ -15,6 +15,7 @@ import { OrdersTab } from "./PurchaseOrders";
 import { QueryStatus } from "./QueryStatus";
 import { Field, MoreRows, Table, useUI, errorText } from "./ui";
 import { useQueryState } from "./useQuery";
+import { ProductStoryModal } from "./Insights";
 
 // Раздел «Закупки»: расчёт заказа, заказы поставщикам, сравнение цен.
 type Tab = "plan" | "orders" | "compare";
@@ -62,7 +63,7 @@ export function PurchasingPage() {
 const windows = [7, 30, 60, 90] as const;
 
 function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
-  const { t, act, data, busy, money, quantity } = useUI();
+  const { t, act, data, busy, money, quantity,session,refresh } = useUI();
   const stores = data.stores.filter((s) => s.active);
   const [store, setStore] = useState(stores[0]?.id ?? "");
   const [windowDays, setWindowDays] = useState<(typeof windows)[number]>(30);
@@ -70,7 +71,25 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
   const [lead, setLead] = useState("7");
   const [choice, setChoice] = useState<"primary" | "cheapest">("primary");
   const [budget, setBudget] = useState("");
-  const [plan, setPlan] = useState<ReorderPlan | null>(null);
+  const [storedPlan, setPlan] = useState<ReorderPlan | null>(null);
+  const [storedBaseline,setBaseline]=useState<ReorderPlan|null>(null);
+  const [planScope,setPlanScope]=useState("");
+  const [storyProduct,setStoryProduct]=useState<string|null>(null);
+  const [calculatedKey,setCalculatedKey]=useState("");
+  const [calculating,setCalculating]=useState(false);
+  const requests=useRef(new Map<string,string>());
+  let parsedBudget:number|undefined, budgetError="";
+  try {parsedBudget=budget.trim()?scaled(budget,2):undefined;} catch(e) {budgetError=errorText(e);}
+  const params={store,windowDays,coverDays:Number(coverDays||0),defaultLeadDays:Number(lead||0),supplierChoice:choice,budget:parsedBudget};
+  const scope=`${data.demo}:${session.protected}:${session.user?.id??"local"}:${session.user?.role??"open"}`;
+  const plan=planScope===scope?storedPlan:null;
+  const baseline=planScope===scope?storedBaseline:null;
+  const formKey=JSON.stringify({params,scope,budget});
+  const latest=useRef(formKey); latest.current=formKey;
+  const sequence=useRef(0);
+  const [serverStale,setServerStale]=useState(false);
+  const stale=!!plan && (serverStale || calculatedKey!==formKey || plan.revision!==data.revision);
+  useEffect(()=>{setPlan(null);setBaseline(null);setCreated([]);setCalculating(false);sequence.current++;},[scope]);
   const [edits, setEdits] = useState<Record<string, string>>({});
   const [skip, setSkip] = useState<Set<string>>(new Set());
   const [created, setCreated] = useState<{ id: string; number: string }[]>([]);
@@ -78,23 +97,33 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
   useEffect(() => {
     if (!store && stores[0]) setStore(stores[0].id);
   }, [stores.length]);
-  const fail = (e: unknown) =>
+  const fail = (e: unknown) => {
+    if(/устар|исходные данные изменились|точка или период изменились/i.test(e instanceof Error?e.message:String(e)))setServerStale(true);
     setError(errorText(e));
+  };
   async function calculate() {
+    if(budgetError)throw new Error(budgetError);
+    const key=formKey, request=++sequence.current;
     setError("");
-    setPlan(
-      await act<ReorderPlan>("purchasePlan", {
-        store,
-        windowDays,
-        coverDays: Number(coverDays || 0),
-        defaultLeadDays: Number(lead || 0),
-        supplierChoice: choice,
-        budget: budget.trim() ? scaled(budget, 2) : undefined,
-      }),
-    );
-    setEdits({});
-    setSkip(new Set());
-    setCreated([]);
+    setCalculating(true);
+    try {
+      const result=await act<ReorderPlan>("purchasePlan",params);
+      await refresh();
+      if(latest.current!==key || sequence.current!==request) return;
+      setPlan(result);setPlanScope(scope);setServerStale(false);setBaseline(null);setCalculatedKey(key);setEdits({});setSkip(new Set());setCreated([]);
+    } finally {if(sequence.current===request) setCalculating(false);}
+  }
+  async function compare() {
+    if(budgetError)throw new Error(budgetError);
+    if(!baseline)return;
+    const key=formKey, request=++sequence.current;
+    setError("");setCalculating(true);
+    try {
+      const result=await act<{baseline:ReorderPlan;variant:ReorderPlan}>("purchasePlanCompare",{baseline:baseline.token,params});
+      await refresh();
+      if(latest.current!==key || sequence.current!==request)return;
+      setPlan(result.variant);setServerStale(false);setCalculatedKey(key);setEdits({});setSkip(new Set());setCreated([]);
+    } finally {if(sequence.current===request)setCalculating(false);}
   }
   const qtyOf = (l: ReorderLine): number => {
     const text = edits[l.product];
@@ -115,10 +144,12 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
       qty: qtyOf(l),
       price: l.price,
     }));
-    if (!lines.length || !plan) return;
-    const d = await act<PurchaseDetail>("purchaseSave", {
+    if (!lines.length || !plan || stale) return;
+    const key=`${plan.token}:${g.supplier}`;
+    if(!requests.current.has(key)) requests.current.set(key,crypto.randomUUID());
+    const d = await act<PurchaseDetail>("purchasePlanCreate", {
+      token:plan.token,request:requests.current.get(key),
       supplier: g.supplier,
-      store: plan.store,
       lines,
     });
     setCreated((c) => [...c, { id: d.order.id, number: d.order.number }]);
@@ -180,6 +211,15 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
         </span>
       ))}
     </span>,
+    <details key="explain"><summary data-help-topic="purchaseExplain">{t("insHow")}</summary>
+      <p>{plan?.storeName} · {plan?.since} → {plan?.generated} · {t("poWindow")}: {plan?.windowDays}</p>
+      <p>{t("sales")}: {quantity(l.sold)} / {plan?.windowDays}; {t("poGroupLead")}: {l.leadDays}; {t("stSafety")}: {quantity(l.safety)}</p>
+      <p>{t("poStockBreakdown").replace("{a}",quantity(l.onHand)).replace("{b}",quantity(l.reserved)).replace("{c}",quantity(l.incoming)).replace("{d}",quantity(l.expected))} = {quantity(l.position)}</p>
+      <p>{t("poColRop")}: {quantity(l.rop)}; {t("poColTarget")}: {quantity(l.target)}; {t("insUnmet")}: {quantity(l.need)} → {t("stPack")}: {quantity(l.pack)}; MOQ: {quantity(l.moq)} → {t("poColOrder")}: {quantity(l.qty)} × {money(l.price)} = {money(l.amount)}</p>
+      <p>{quantity(l.need)} → {quantity(l.rounded)} → {quantity(l.beforeBudget)} → {quantity(l.qty)}; {t("insSource")}: {t(l.priceSource==="offer"?"poColPrice":"cost")}; {t("stMaximum")}: {quantity(l.maximum)}</p>
+      <p>{t("insUnmet")}: {quantity(Math.max(0,l.need-l.qty))}; {l.warnings.map(w=>t(`poWarn_${w}` as Key)).join("; ")}</p>
+      <button data-help-topic="story" onClick={()=>setStoryProduct(l.product)}>{t("insHistory")}</button>
+    </details>,
   ];
   const headers = [
     "",
@@ -194,9 +234,11 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
     t("poColPrice"),
     t("poColSum"),
     t("poColNotes"),
+    t("insHow"),
   ];
   return (
     <>
+      {storyProduct&&plan&&<ProductStoryModal product={storyProduct} store={plan.store} close={()=>setStoryProduct(null)}/>}
       <section className="panel">
         <p className="footnote">{t("poPlanHint")}</p>
         <div className="form-grid">
@@ -268,7 +310,17 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
           >
             {t("poCalculate")}
           </HelpButton>
+          <HelpButton data-help-topic="purchaseScenario" disabled={!plan||stale||calculating} data-help-disabled-reason={!plan?t("poCalculate"):stale?t("insStale"):calculating?t("loading"):""} onClick={()=>setBaseline(plan)}>{t("insKeepBase")}</HelpButton>
+          <HelpButton data-help-topic="purchaseScenario" disabled={!baseline||calculating||busy||baseline.store!==store||baseline.windowDays!==windowDays} data-help-disabled-reason={!baseline?t("insKeepBase"):baseline.store!==store||baseline.windowDays!==windowDays?t("insFixed"):calculating||busy?t("loading"):""} onClick={()=>void compare().catch(fail)}>{t("insCompare")}</HelpButton>
         </div>
+        {calculating&&<p role="status">{t("loading")}</p>}
+        {budgetError&&<p role="alert">{budgetError}</p>}
+        {stale&&<p className="notice" role="status">{t("insStale")}</p>}
+        {baseline&&plan&&<section aria-label={t("insSnapshot")}><p>{t("insFixed")}</p><p>{t("insSnapshot")}: {baseline.generated}</p><Table headers={[t("name"),t("total"),t("insUnitQty"),t("insUnmet")]} rows={[baseline,plan].map((p,i)=>{
+          const units=new Map<string,{qty:number;unmet:number}>();
+          for(const l of [...p.groups.flatMap(g=>g.lines),...p.unassigned]){const u=units.get(l.unit)??{qty:0,unmet:0};u.qty+=l.supplier?l.qty:0;u.unmet+=Math.max(0,l.need-(l.supplier?l.qty:0));units.set(l.unit,u);}
+          return [t(i?"insVariant":"insBase"),money(p.total),[...units].map(([unit,v])=>`${quantity(v.qty)} ${t(unit as Key)}`).join("; "),[...units].map(([unit,v])=>`${quantity(v.unmet)} ${t(unit as Key)}`).join("; ")];
+        })}/></section>}
         {error && (
           <p className="error-text" role="alert">
             {error}
@@ -304,9 +356,9 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
           )}
           <Table headers={headers} rows={g.lines.map(lineRow)} />
           <div className="toolbar">
-            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!included(g).length) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="Purchasing.012"
+            <HelpButton data-help-disabled-reason={busy?t("loading"):stale?t("insStale"):!included(g).length?t("poInclude"):""} data-help-id="Purchasing.012"
               className="primary"
-              disabled={busy || !included(g).length}
+              disabled={busy || stale || !included(g).length}
               onClick={() => void create(g).catch(fail)}
             >
               {t("poCreateDraft")}
@@ -316,8 +368,8 @@ function PlanTab({ onOpen }: { onOpen: (id: string) => void }) {
       ))}
       {plan && plan.groups.length > 1 && (
         <div className="toolbar">
-          <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Purchasing.013"
-            disabled={busy}
+          <HelpButton data-help-disabled-reason={busy?t("loading"):stale?t("insStale"):""} data-help-id="Purchasing.013"
+            disabled={busy || stale}
             onClick={() =>
               void (async () => {
                 for (const g of plan.groups) await create(g);

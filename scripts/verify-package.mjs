@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
+import { parse } from "parse5";
 const { extractFile, listPackage } = createRequire(import.meta.url)("@electron/asar");
 const { getCurrentFuseWire, FuseV1Options } = createRequire(import.meta.url)("@electron/fuses");
 const build = path.resolve(process.argv[2] || "release");
@@ -12,6 +13,11 @@ const localNoUpdate = process.argv.includes("--local-no-update");
 const version = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
 const unpacked = path.join(build, "win-unpacked");
 const archive = path.join(unpacked, "resources", "app.asar");
+// 5.5.3 ships about 24 MB of ASAR and 1.70 MB of startup JS. Small changes
+// fit within these budgets, while reinstating the former payload fails CI.
+const limits = { asar: 28 * 1024 * 1024, initialRendererJs: 1_800_000 };
+const asarBytes = fs.statSync(archive).size;
+if (asarBytes > limits.asar) throw new Error(`ASAR size ${asarBytes} exceeds ${limits.asar} bytes`);
 const fuseWire = await getCurrentFuseWire(path.join(unpacked, "StoreFlow Business Manager.exe"));
 if (fuseWire[FuseV1Options.EnableNodeCliInspectArguments] !== 48)
   throw new Error("Normal production package must disable Node CLI inspector");
@@ -27,6 +33,31 @@ if (packed.version !== version)
   fail("Packaged version differs from source version");
 const activation = JSON.parse(extractFile(archive, "assets/activation-public-key.json").toString("utf8"));
 compareActivation();
+const packagePaths = listPackage(archive).map(file => file.replaceAll("\\", "/"));
+const initialRendererJs = new Set();
+function collectInitialScripts(node) {
+  const attribute = name => node.attrs?.find(attr => attr.name === name)?.value;
+  const source = node.nodeName === "script"
+    ? attribute("src")
+    : node.nodeName === "link" && attribute("rel") === "modulepreload"
+      ? attribute("href")
+      : undefined;
+  if (source) {
+    if (!/^\.\/assets\/[\w.-]+\.js$/.test(source)) fail("Unexpected renderer JavaScript URL: " + source);
+    initialRendererJs.add(path.join("dist", "renderer", source.slice(2)));
+  }
+  node.childNodes?.forEach(collectInitialScripts);
+}
+collectInitialScripts(parse(extractFile(archive, path.join("dist", "renderer", "index.html")).toString("utf8")));
+if (!initialRendererJs.size) fail("Renderer HTML has no JavaScript entry point");
+const initialRendererBytes = [...initialRendererJs].reduce((bytes, file) => bytes + extractFile(archive, file).length, 0);
+if (initialRendererBytes > limits.initialRendererJs)
+  fail(`Initial renderer JavaScript size ${initialRendererBytes} exceeds ${limits.initialRendererJs} bytes`);
+const duplicateRuntime = /^\/node_modules\/(?:(?:lucide-react|react|react-dom|scheduler)\/.+|exceljs\/dist\/.+|xlsx\/dist\/xlsx\..+)/;
+if (packagePaths.some(file => duplicateRuntime.test(file)))
+  fail("Redundant renderer or browser dependency in the Windows package");
+for (const file of ["exceljs/excel.js", "exceljs/lib/exceljs.nodejs.js", "xlsx/xlsx.mjs", "xlsx/xlsx.js", "xlsx/dist/cpexcel.js", "xlsx/dist/cpexcel.full.mjs"])
+  if (!packagePaths.includes("/node_modules/" + file)) fail("Missing spreadsheet runtime: " + file);
 function compareActivation() {
   if (!fs.readFileSync("assets/activation-public-key.json").equals(extractFile(archive, "assets/activation-public-key.json"))) fail("Activation configuration differs");
   if (/PRIVATE KEY/.test(JSON.stringify(activation))) fail("Private activation key in package");
@@ -83,6 +114,7 @@ const result = {
   ok: true,
   version,
   checkedAt: new Date().toISOString(),
+  sizes: { asarBytes, initialRendererBytes, limits },
   compiledFilesMatch: compiled.length,
   documentsMatch: documents,
   sourceDocumentsMatch: sourceDocuments,

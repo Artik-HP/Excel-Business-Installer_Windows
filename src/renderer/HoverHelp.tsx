@@ -1,20 +1,24 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { useGuidance } from "./guidance";
-import { helpTopics, type HelpId } from "./guidance-data";
+import { useGuidance } from "./guidance-context";
+import { helpLabels, helpTopics, type HelpId } from "./guidance-data";
 import { controlHelp, HOVER_DELAY_MS, HOVER_LEAVE_MS } from "./hover-content";
 
 /** Disabled native buttons keep their disabled semantics. Only their explanation can receive focus. */
 export function explainDisabled(control: ReactNode, props: { disabled?: boolean; "aria-label"?: string }) {
   if (!props.disabled) return control;
-  const attrs = props as typeof props & { "data-help-id"?: string; "data-help-key"?: string; "data-help-disabled-reason"?: string };
-  return <span className="help-disabled-shell" tabIndex={0} data-help-id={attrs["data-help-id"]} data-help-key={attrs["data-help-key"]} data-help-disabled-reason={attrs["data-help-disabled-reason"]} data-help-disabled="true" aria-label={props["aria-label"] ? `Почему недоступно: ${props["aria-label"]}` : undefined}>{control}</span>;
+  const attrs = props as typeof props & { "data-help-id"?: string; "data-help-key"?: string; "data-help-topic"?: string; "data-help-disabled-reason"?: string };
+  return <span className="help-disabled-shell" tabIndex={0} data-help-id={attrs["data-help-id"]} data-help-key={attrs["data-help-key"]} data-help-topic={attrs["data-help-topic"]} data-help-disabled-reason={attrs["data-help-disabled-reason"]} data-help-disabled="true" aria-label={props["aria-label"] ? `Почему недоступно: ${props["aria-label"]}` : undefined}>{control}<DisabledReason reason={attrs["data-help-disabled-reason"]}/></span>;
+}
+function DisabledReason({reason}:{reason?:string}) {
+  const guide=useGuidance();
+  return guide && !guide.preferences.tooltips && reason ? <small className="help-disabled-reason" role="note">{reason}</small> : null;
 }
 export function HelpButton(props: ComponentProps<"button">) {
   return explainDisabled(<button {...props} />, props);
 }
 export function HelpSelect(props: ComponentProps<"select">) { return explainDisabled(<select {...props} />, props); }
-type Popup = { anchor: HTMLElement; topic: HelpId; title: string; text: string; disabled?: string };
+type Popup = { anchor: HTMLElement; topic: HelpId; title: string; text: string; example?: string; warning?: string; disabled?: string };
 const metricHelp: Record<string, string> = {
   revenue: "Выручка выбранного периода по проведённым продажам с учётом правил отчёта. Возвраты и скидки показываются в сводке по данным документов; это не остаток денег на банковском счёте.",
   profit: "Валовая прибыль — выручка минус исходная себестоимость проданного по проведённым документам. Это не чистая прибыль после всех хозяйственных расходов. Возвраты используют исходную себестоимость.",
@@ -56,20 +60,26 @@ export function HoverHelp() {
     let pending: Popup | null = null;
     const clear = () => { clearTimeout(timer); clearTimeout(dismiss); pending = null; };
     const close = () => { clear(); setCurrent(null); active.current = null; };
+    const lang = guide?.lang ?? "ru";
     const resolve = (target: EventTarget | null) => {
       if (!(target instanceof Element) || target.closest(".help-tooltip")) return null;
       const anchor = target.closest<HTMLElement>("[data-help-id],[data-help-topic],[data-help-metric],[data-help-status]");
       if (!anchor || anchor === suppressed.current) return null;
       const explicit = anchor.dataset.helpTopic as HelpId | undefined;
       const entry = explicit && helpTopics[explicit];
-      const metadata = anchor.dataset.helpId ? controlHelp(anchor.dataset.helpId, anchor.dataset.helpKey, anchor.dataset.helpSection) : undefined;
+      const metadata = anchor.dataset.helpId ? controlHelp(anchor.dataset.helpId, anchor.dataset.helpKey, anchor.dataset.helpSection, lang) : undefined;
       const metric = anchor.dataset.helpMetric, status = anchor.dataset.helpStatus;
       const statusTopic = anchor.dataset.helpStatusTopic;
       const passive = metric && metricHelp[metric] ? { topic: "report" as HelpId, title: "Расчёт показателя", text: metricHelp[metric] } : status && statusHelp[status] ? { topic: statusTopic && statusTopic in helpTopics ? statusTopic as HelpId : "automation" as HelpId, title: "Значение статуса", text: statusHelp[status] } : undefined;
-      const detail = passive ?? metadata ?? (entry ? { topic: explicit!, title: entry.title, text: `${entry.short} ${guide?.preferences.detailed ? entry.detail + " Пример: " + entry.example : ""}` } : undefined);
+      const summaryTopic = entry ?? (metadata && !metadata.authored && !anchor.matches("a, summary") ? helpTopics[metadata.topic] : undefined);
+      const detail = passive ?? (summaryTopic ? {
+        topic: explicit ?? metadata!.topic,
+        title: metadata?.title ?? summaryTopic.title,
+        text: summaryTopic.short,
+      } : metadata);
       if (!detail) return null;
       const disabled = anchor.dataset.helpDisabled === "true" || (anchor instanceof HTMLButtonElement && anchor.disabled);
-      return { anchor, topic: detail.topic, title: detail.title, text: detail.text, ...(disabled ? { disabled: anchor.dataset.helpDisabledReason || metadata?.disabled || "Действие отключено. Проверьте условия и права в текущей форме." } : {}) };
+      return { anchor, topic: detail.topic, title: detail.title, text: detail.text, example: !passive && guide?.preferences.detailed ? summaryTopic?.example : undefined, warning: !passive ? summaryTopic?.warning : undefined, ...(disabled ? { disabled: anchor.dataset.helpDisabledReason || metadata?.disabled || "Действие отключено. Проверьте условия и права в текущей форме." } : {}) };
     };
     const show = (target: EventTarget | null, immediately = false) => {
       const next = resolve(target);
@@ -136,7 +146,7 @@ export function HoverHelp() {
       document.removeEventListener("keydown", keys, true); document.removeEventListener("click", click, true);
       document.removeEventListener("storeflow:help-restore-focus", restoreFocus);
     };
-  }, [enabled, guide?.preferences.detailed]);
+  }, [enabled, guide?.preferences.detailed, guide?.lang]);
   useLayoutEffect(() => {
     if (!current || !enabled) return;
     const el = popup.current;
@@ -161,11 +171,16 @@ export function HoverHelp() {
     };
   }, [current, enabled]);
   if (!current || !enabled) return null;
+  const labels = guide?.labels ?? helpLabels.ru;
   const container = current.anchor.closest("dialog[open]") ?? document.body;
   return createPortal(<div id="storeflow-hover-help" ref={popup} popover="manual" className="help-tooltip" role="dialog" aria-label={current.title}>
-    <strong>{current.title}</strong><p>{current.text}</p>
-    {current.disabled && <p className="help-caution"><strong>Почему недоступно: </strong>{current.disabled}</p>}
-    <p className="footnote">Escape — закрыть. F1 или Alt+↓ — перейти к справке.</p>
-    <button type="button" onClick={() => { setCurrent(null); active.current = null; topic.current?.(current.topic, current.anchor); }}>Подробнее в справке</button>
+    <strong>{current.title}</strong>
+    {current.disabled && <p className="help-caution"><strong>{labels.disabled}. </strong>{current.disabled}</p>}
+    <p>{current.text}</p>
+    {current.example && <p><strong>{labels.example}. </strong>{current.example}</p>}
+    {current.warning && <p className="help-caution">{current.warning}</p>}
+
+    <p className="footnote">{labels.keyboard}</p>
+    <button type="button" onClick={() => { setCurrent(null); active.current = null; topic.current?.(current.topic, current.anchor); }}>{labels.more}</button>
   </div>, container);
 }

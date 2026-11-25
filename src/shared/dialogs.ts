@@ -36,6 +36,7 @@ export type DialogSpecs = Partial<
 
 // Модули добавляют свои записи через spread (src/shared/<модуль>-dialogs.ts).
 export const dialogSpecs: DialogSpecs = {
+  catalogQualityExport: () => ({save:{defaultName:"StoreFlow-quality-summary.xlsx",filters:[{name:"Excel",extensions:["xlsx"]}]}}),
   backupCenterCreate: (input: { includeFiles: boolean }) => input.includeFiles ? { open: { title: "Выбрать таблицы для резервной копии", multi: true, filters: [{ name: "Таблицы", extensions: ["xlsx", "xls", "xlsm", "xlsb", "ods", "csv", "tsv"] }] } } : undefined,
   filePreflight: (input: { token?: string }) => input.token ? undefined : { open: { title: "Проверить файл без изменения", filters: [...tableOpenFilters, { name: "Текст", extensions: ["md", "log"] }] } },
   tradeSessionOpen: () => ({ open: { filters: [{ name: "StoreFlow session", extensions: ["sftsession"] }] } }),

@@ -37,6 +37,7 @@ export type LicenseStatus = {
 
 /** Explicit read/recovery exceptions. Unknown/new actions fail closed after expiry. */
 export const licenseReadActions: ReadonlySet<string> = new Set([
+  "attention", "productStory", "insightDocument", "catalogQuality", "catalogQualityExport", "purchasePlanCompare",
   "licenseStatus", "licenseStart", "licenseActivate", "licenseActivateOnline", "licenseRefresh", "licenseDeactivate", "licenseCheck", "licenseDraftSave", "licenseRescue",
   "session", "login", "logout", "userRecover", "userList", "cancel", "backgroundQuit", "backgroundStatus",
   "manualOpen", "preferences", "snapshot", "productSearch", "lines", "availability", "reservations", "stockMovements", "productSuppliers", "priceHistory", "lotBalances", "lotMovements",

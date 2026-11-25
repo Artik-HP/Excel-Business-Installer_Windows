@@ -7,9 +7,9 @@ const read: QueryCall = (action, input) => window.storeflow.call(action, input);
 export type QueryState<T> = { data: T | null; loading: boolean; error: string; retry: () => void };
 
 function useReadQuery<T>(action: Action, input: object, deps: unknown[], enabled: boolean, perform: QueryCall): QueryState<T> {
-  const { data, period } = useUI();
+  const { data, period, session } = useUI();
   const owner = data;
-  const key = JSON.stringify({ action, input: { ...period, ...input } });
+  const key = JSON.stringify({ action, input: { ...period, ...input }, scope: [data.demo,session.protected,session.user?.id,session.user?.role] });
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<{ key: string; owner: typeof owner; attempt: number; value: T | null; error: string } | null>(null);
   const call = useRef(perform);

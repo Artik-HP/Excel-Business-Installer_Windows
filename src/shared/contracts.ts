@@ -25,6 +25,7 @@ import { assistantChatActions } from "./assistant-chat.js";
 import { authActions } from "./auth.js";
 import { lotActions, batchSchema } from "./lots.js";
 import { connectionActions } from "./connections.js";
+import { insightsActions } from "./insights.js";
 export const productSchema = z.object({
   id: id.optional(),
   sku: text,
@@ -436,6 +437,7 @@ export const actions = {
   ...bulkTransferActions,
   ...smartMoveActions,
   ...stockActions,
+  ...insightsActions,
   ...purchasingActions,
   ...pricelistActions,
   ...analysisActions,

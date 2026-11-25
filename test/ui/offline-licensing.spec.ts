@@ -1,10 +1,10 @@
+import { test } from "./profile-fixture";
 import type { LicenseStatus } from "../../src/shared/licensing";
-import { test, expect, _electron, type ElectronApplication, type Page } from "@playwright/test";
+import { expect, _electron, type ElectronApplication, type Page } from "@playwright/test";
 import fs from "node:fs";
-import path from "node:path";
 let app: ElectronApplication, page: Page, profile: string;
 async function start() { const env = Object.fromEntries(Object.entries(process.env).filter((v): v is [string,string] => v[1] !== undefined)); delete env.ELECTRON_RUN_AS_NODE; env.STOREFLOW_TEST_DATA = profile; app = await _electron.launch({ executablePath: process.env.STOREFLOW_PACKAGED_EXE, args: process.env.STOREFLOW_PACKAGED_EXE ? ["--verify"] : ["."], env }); page = await app.firstWindow(); await expect(page.getByRole("heading", { name: "Главная", exact: true })).toBeVisible(); }
-test.beforeEach(async () => { fs.mkdirSync(path.resolve("local-work/profiles"), { recursive: true }); profile = fs.mkdtempSync(path.resolve("local-work/profiles/offline-license-")); await start(); });
+test.beforeEach(async ({profile: directory}) => { profile = directory; await start(); });
 test.afterEach(async () => { await app?.close(); });
 test("settings exposes the installation UUID and activation entry without opening files", async () => {
   await expect(page.getByRole("complementary", { name: "Три дня бесплатного доступа", exact: true })).toBeVisible();

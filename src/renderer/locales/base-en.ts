@@ -138,6 +138,8 @@ export const baseEn = {
   saveTemplate: "Save template",
   export: "Export XLSX",
   bulkPrice: "Change prices of selected",
+  bulkPriceSelectFirst: "Select at least one product in the table.",
+  bulkPriceBusy: "Wait for the current operation to finish.",
   select: "Select",
   next: "Next",
   previous: "Back",

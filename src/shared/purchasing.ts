@@ -32,8 +32,7 @@ const orderLine = z.object({
   price: amount.optional(),
 });
 
-export const purchasingActions = {
-  purchasePlan: z.object({
+export const purchasePlanInput = z.object({
     store: id,
     /** Период, по которому считается скорость продаж. */
     windowDays: z
@@ -46,7 +45,11 @@ export const purchasingActions = {
     supplierChoice: z.enum(["primary", "cheapest"]).default("primary"),
     /** Бюджет на закупку, копейки (общий для всех поставщиков). */
     budget: amount.optional(),
-  }),
+  });
+export const purchasingActions = {
+  purchasePlan: purchasePlanInput,
+  purchasePlanCompare: z.object({ baseline: id, params: purchasePlanInput }),
+  purchasePlanCreate: z.object({ token: id, request: id, supplier: id, lines: z.array(orderLine).min(1).max(500) }),
   purchases: z.object({
     status: z.enum([...purchaseStatuses, "open", "all"]).default("all"),
     supplier: id.optional(),
@@ -149,6 +152,10 @@ export type ReorderLine = {
   pack: number;
   /** Потребность до округлений. */
   need: number;
+  rounded: number;
+  beforeBudget: number;
+  maximum: number;
+  priceSource: "offer" | "catalog";
   /** Количество к заказу после кратности упаковке и минимальной партии. */
   qty: number;
   amount: number;
@@ -167,6 +174,11 @@ export type ReorderGroup = {
   belowMinOrder: boolean;
 };
 export type ReorderPlan = {
+  /** Process-local capability bound to a read snapshot; expires and is checked on create. */
+  token: string;
+  revision: string;
+  since: string;
+  defaultLeadDays: number;
   store: string;
   storeName: string;
   generated: string;

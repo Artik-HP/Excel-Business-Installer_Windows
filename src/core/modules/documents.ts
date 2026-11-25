@@ -22,7 +22,7 @@ export const documentHandlers: Handlers = {
       final: true,
     });
     await svc.excel.assertWritable(ctx.file);
-    await writeModelXlsx(built.model, ctx.file);
+    await writeModelXlsx(built.model, ctx.file, svc.directory);
     return ctx.file;
   },
 };

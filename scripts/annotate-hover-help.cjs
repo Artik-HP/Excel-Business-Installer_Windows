@@ -4,7 +4,8 @@ const path = require('node:path');
 const ts = require('typescript');
 const root = path.resolve(__dirname, '../src/renderer');
 const registryFile = path.join(root, 'hover-bindings.json');
-const previous = fs.existsSync(registryFile) ? JSON.parse(fs.readFileSync(registryFile, 'utf8')) : {};
+const sitesFile = path.join(root, 'hover-sites.json');
+const previous = fs.existsSync(sitesFile) ? JSON.parse(fs.readFileSync(sitesFile, 'utf8')) : {};
 const bindings = {};
 const tagNames = new Set(['button', 'input', 'textarea', 'select', 'HelpSelect', 'summary', 'a', 'GuidedInput', 'GuidedTextarea', 'HelpButton']);
 const whyDisabled = term => {
@@ -77,7 +78,8 @@ for (const file of fs.readdirSync(root).filter(f => f.endsWith('.tsx') && !['Hov
   if (selectWrappers) source = 'import { HelpSelect } from "./HoverHelp";\n' + source;
   fs.writeFileSync(path.join(root, file), source);
 }
-fs.writeFileSync(registryFile, JSON.stringify(bindings, null, 2) + '\n');
+const sourceDetails = Object.fromEntries(Object.entries(bindings).map(([id, { owner, label, handler }]) => [id, { owner, label, handler }]));
+fs.writeFileSync(registryFile, JSON.stringify(sourceDetails, null, 2) + '\n');
 const sites = Object.fromEntries(Object.entries(bindings).map(([id, b]) => [id, { file: b.file, tag: b.tag, key: b.label.match(/t\(["'`]([\w]+)["'`]\)/)?.[1], disabled: b.disabled, ...(b.topic ? { topic: b.topic } : {}), ...(b.text ? { text: b.text } : {}) }]));
-fs.writeFileSync(path.join(root, 'hover-sites.json'), JSON.stringify(sites, null, 2) + '\n');
+fs.writeFileSync(sitesFile, JSON.stringify(sites, null, 2) + '\n');
 console.log(JSON.stringify({ sites: Object.keys(bindings).length, files: new Set(Object.values(bindings).map(b => b.file)).size }));

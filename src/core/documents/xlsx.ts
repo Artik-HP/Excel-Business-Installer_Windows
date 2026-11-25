@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import ExcelJS from "exceljs";
+import { assertDocumentOutput } from "../database.js";
 import type {
   DocBlock,
   DocCell,
@@ -31,7 +32,9 @@ const textOf = (c: DocCell) => (typeof c === "string" ? c : c.text);
 export async function writeModelXlsx(
   model: DocModel,
   file: string,
+  profileDirectory: string,
 ): Promise<void> {
+  assertDocumentOutput(file, profileDirectory, ".xlsx");
   const book = new ExcelJS.Workbook();
   book.creator = "StoreFlow";
   book.title = model.title;
@@ -193,6 +196,7 @@ export async function writeModelXlsx(
   const temp = file + "." + randomUUID() + ".tmp";
   try {
     await book.xlsx.writeFile(temp);
+    assertDocumentOutput(file, profileDirectory, ".xlsx");
     await fs.rename(temp, file);
   } finally {
     await fs.rm(temp, { force: true });

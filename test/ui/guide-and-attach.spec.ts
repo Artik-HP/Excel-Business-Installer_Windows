@@ -109,10 +109,52 @@ test("quick start follows the data, opens the sections and can be hidden", async
   await expect(page.getByRole("region", { name: "Быстрый старт" })).toHaveCount(0);
 });
 
+test("beginner exercise: receive five packs in demo, sell two and find the remaining three", async () => {
+  await nav("Настройки").click();
+  await page.getByRole("button", { name: "Открыть демо", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Вернуться к рабочей базе" })).toBeVisible();
+  await nav("Товары").click();
+  await page.getByRole("button", { name: "Добавить товар", exact: true }).click();
+  const card = page.locator("dialog[open]");
+  await card.getByLabel("Артикул", { exact: true }).fill("TEA-005");
+  await card.getByLabel("Название", { exact: true }).fill("Чай учебный");
+  await card.getByLabel("Закупочная цена", { exact: true }).fill("80");
+  await card.getByLabel("Розничная цена", { exact: true }).fill("120");
+  await card.getByRole("button", { name: "Сохранить", exact: true }).click();
+  await expect(card).toHaveCount(0);
+
+  let shop = "";
+  for (const [section, action, qty, expected] of [
+    ["Склады и остатки", "Складская операция", "5", "5 шт"],
+    ["Продажи", "Новая продажа", "2", "3 шт"],
+  ]) {
+    await nav(section).click();
+    await page.getByRole("button", { name: action, exact: true }).click();
+    const form = page.getByRole("dialog", { name: action, exact: true });
+    const store = form.getByLabel("Магазин", { exact: true });
+    if (!shop) shop = await store.locator('option:not([value=""])').first().innerText();
+    await store.selectOption({ label: shop });
+    await form.getByRole("textbox", { name: "Поиск по названию, SKU, штрихкоду", exact: true }).fill("TEA-005");
+    await form.getByLabel("Товары", { exact: true }).selectOption({ label: "TEA-005 · Чай учебный" });
+    await form.getByLabel("Количество", { exact: true }).fill(qty);
+    await form.getByRole("button", { name: "Провести", exact: true }).click();
+    await page.getByRole("dialog", { name: "Подтверждение" }).getByRole("button", { name: "Подтверждение" }).click();
+    await expect(form).toHaveCount(0);
+    await nav("Склады и остатки").click();
+    await page.locator("input[data-help-id='App.044']").fill("TEA-005");
+    const row = page.getByRole("row").filter({ hasText: "TEA-005" }).filter({ hasText: shop });
+    await expect(row.getByRole("cell", { name: expected, exact: true })).toBeVisible();
+  }
+});
+
 test("help page: contents, search and internal links; Ukrainian interface says the guide is Russian", async () => {
   await nav("Справка").click();
   await expect(page.getByRole("heading", { name: "Справка", exact: true }).first()).toBeVisible();
   const toc = page.getByRole("group", { name: "Содержание" });
+  const firstSteps = page.getByRole("region", { name: "С чего начать" });
+  const exercise = "Принять пять пачек чая и продать две";
+  await firstSteps.getByRole("link", { name: exercise }).click();
+  await expect(page.getByRole("heading", { name: exercise, exact: true })).toBeInViewport();
   await expect(toc.getByRole("link", { name: "Быстрый старт", exact: true })).toBeVisible();
   await expect(toc.getByRole("link", { name: "Словарь терминов", exact: true })).toBeVisible();
 

@@ -109,6 +109,7 @@ export function reorderLine(
   const step =
     item.unit === "pcs" ? (pack > 0 ? lcm(pack, 1000) : 1000) : pack || 1;
   let qty = ceilTo(need, step);
+  const rounded = qty;
   if (pack > 0 && qty !== need) warnings.push("packRounded");
   const moq = offer?.moq ?? 0;
   if (moq > 0 && qty < moq) {
@@ -144,6 +145,10 @@ export function reorderLine(
     moq,
     pack,
     need,
+    rounded,
+    beforeBudget: qty,
+    maximum: item.maximum,
+    priceSource: offer?.price ? "offer" : "catalog",
     qty,
     amount: mulDiv(price, qty, 1000),
     reason: position <= 0 ? "outOfStock" : "belowRop",

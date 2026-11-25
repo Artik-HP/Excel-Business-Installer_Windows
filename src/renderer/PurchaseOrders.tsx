@@ -382,14 +382,14 @@ function PurchaseEditor({
   );
 }
 
-function PurchaseDetailModal({
+export function PurchaseDetailModal({
   id,
   close,
   onEdit,
 }: {
   id: string;
   close: () => void;
-  onEdit: (d: PurchaseDetail) => void;
+  onEdit?: (d: PurchaseDetail) => void;
 }) {
   const { t, act, busy, confirm, data, money, quantity } = useUI();
   const [d, setD] = useState<PurchaseDetail | null>(null);
@@ -499,9 +499,9 @@ function PurchaseDetailModal({
       <div className="modal-actions wrap">
         {s === "draft" && (
           <>
-            <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.017" disabled={busy} onClick={() => onEdit(d)}>
+            {onEdit && <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.017" disabled={busy} onClick={() => onEdit(d)}>
               {t("poEdit")}
-            </HelpButton>
+            </HelpButton>}
             <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="PurchaseOrders.018"
               disabled={busy}
               onClick={() => step("purchaseDelete", "poDeleteConfirm")}

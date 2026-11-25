@@ -4,6 +4,7 @@ import { useUI, Empty, Table } from "./ui";
 import type { Key } from "./i18n";
 import { useQueryState } from "./useQuery";
 import { QueryStatus } from "./QueryStatus";
+import { AttentionPanel } from "./Insights";
 
 /** Изменение показателя к предыдущему периоду: стрелка и процент (при нулевой базе — прочерк). */
 function Delta({ d }: { d?: KpiDelta }) {
@@ -91,6 +92,7 @@ export function Dashboard({ extended = false, onLowStock }: { extended?: boolean
   return (
     <>
       <QueryStatus query={query} />
+      {!extended && <AttentionPanel />}
       <div className="kpis">
         {cards.map((c, i) => (
           <article className={"kpi kpi-" + i} key={c.label} tabIndex={0} data-help-metric={["revenue", "profit", "sales", "inventory"][i]}>

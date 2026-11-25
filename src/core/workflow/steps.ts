@@ -138,7 +138,7 @@ async function exportStep(
       );
     } else {
       await svc.excel.assertWritable(file);
-      await writeModelXlsx(built.model, file);
+      await writeModelXlsx(built.model, file, svc.directory);
     }
   }
   const name = path.basename(file);

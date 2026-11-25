@@ -1,8 +1,10 @@
 import { GuidedInput } from "./guidance";
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import guideSource from "../../docs/USER_GUIDE_RU.md?raw";
 import manualSource from "../../docs/USER_MANUAL_RU.md?raw";
-import { parseGuide, sectionMatches, type Block, type Inline } from "./markdown";
+import { parseGuide, type Block, type Inline } from "./markdown";
+import { helpTopics, type HelpId } from "./guidance-data";
+import { searchGuide,helpWords } from "./help-search";
 import { errorText, useUI } from "./ui";
 import { LessonList, useGuidance } from "./guidance";
 
@@ -123,14 +125,20 @@ export function HelpPage({ allowed }: { allowed: readonly string[] }) {
   const [full, setFull] = useState(false);
   const [error, setError] = useState("");
   const book = full ? manual : guide;
+  const results=useMemo(()=>searchGuide(book,query),[query,book]);
   const sections = useMemo(
-    () => (query.trim() ? book.sections.filter((section) => sectionMatches(section, query)) : book.sections),
-    [query, book],
+    () => (query.trim() ? results.map(r=>r.section) : book.sections),
+    [query, book,results],
   );
   const searching = query.trim() !== "";
   const lang = document.documentElement.lang;
   return (
     <>
+    {!full && !searching && <section className="panel help-body" aria-label={t("gdBeginnerTitle")}>
+      <h2>{t("gdBeginnerTitle")}</h2>
+      {lang && lang !== "ru" && <p className="footnote">{t("gdHelpRuOnly")}</p>}
+      <Blocks blocks={guide.intro} />
+    </section>}
     <LessonList allowed={allowed} />
     <div className="toolbar" role="group" aria-label="Вариант справочника">
       <button data-help-id="Help.002" type="button" aria-pressed={!full} onClick={() => { setFull(false); setQuery(""); }}>Инструкция по разделам</button>
@@ -146,6 +154,7 @@ export function HelpPage({ allowed }: { allowed: readonly string[] }) {
           aria-label={t("gdHelpSearch")}
           placeholder={t("gdHelpSearch")}
           value={query}
+          maxLength={300}
           onChange={(e) => setQuery(e.target.value)}
         />
         <div className="help-toc" role="group" aria-label={t("gdHelpToc")}>
@@ -168,8 +177,9 @@ export function HelpPage({ allowed }: { allowed: readonly string[] }) {
         </div>
       </div>
       <article className="help-body">
-        {lang && lang !== "ru" && <p className="notice">{t("gdHelpRuOnly")}</p>}
-        {!searching && <Blocks blocks={book.intro} />}
+        {searching&&<section aria-label={t("gdHelpSearch")}>{results.length > 0 && <p role="status">{t("gdResultsCount")} {results.length}</p>}{results.map(r=><p key={r.section.id}><a data-help-topic="search" href={`#${r.section.id}`} onClick={e=>{e.preventDefault();goTo(r.section.id);}}>{r.section.title}</a><br/><SearchSnippet text={r.snippet} query={query}/></p>)}</section>}
+        {(full || searching) && lang && lang !== "ru" && <p className="notice">{t("gdHelpRuOnly")}</p>}
+        {full && !searching && <Blocks blocks={book.intro} />}
         {sections.map((section) => (
           // Без aria-labelledby: иначе каждая из 25 глав стала бы отдельной «областью» для программ чтения с экрана.
           <section key={section.id}>
@@ -189,4 +199,33 @@ export function HelpPage({ allowed }: { allowed: readonly string[] }) {
     </div>
     </>
   );
+}
+
+function SearchSnippet({text,query}:{text:string;query:string}) {
+  const words=helpWords(query).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  if(!words.length)return <>{text}</>;
+  const pattern=new RegExp(`(${words.join("|")})`,"gi");
+  return <>{text.split(pattern).map((part,i)=>i%2?<mark key={i}>{part}</mark>:part)}</>;
+}
+
+/** Full offline chapter with unique DOM anchors, opened inside the existing topic dialog. */
+export function TopicGuide({id}:{id:HelpId}) {
+  const root=useRef<HTMLDivElement>(null);
+  const prefix="context-manual-";
+  const parts=(value:Inline[]):Inline[]=>value.map(p=>p.kind==="link"?{...p,id:prefix+p.id}:p);
+  const transform=(items:Block[]):Block[]=>items.map(b=>{
+    switch(b.kind){
+      case "heading":return {...b,id:prefix+b.id};
+      case "paragraph":case "note":return {...b,inline:parts(b.inline)};
+      case "list":return {...b,items:b.items.map(i=>({...i,inline:parts(i.inline),children:transform(i.children)}))};
+      case "table":return {...b,header:b.header.map(parts),rows:b.rows.map(r=>r.map(parts))};
+      default:return b;
+    }
+  });
+  useEffect(()=>{
+    const headings=root.current?.querySelectorAll("h2,h3,h4");
+    const target=Array.from(headings??[]).find(h=>h.textContent===helpTopics[id].title);
+    target?.scrollIntoView({block:"start"});
+  },[id]);
+  return <div ref={root} className="help-body">{manual.sections.map(s=><section key={s.id}><h2 id={prefix+s.id}>{s.title}</h2><Blocks blocks={transform(s.blocks)}/></section>)}</div>;
 }

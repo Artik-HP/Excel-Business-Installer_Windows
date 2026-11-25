@@ -69,7 +69,7 @@ for (const base of ['UpdatesPanel', 'ConnectorCenter', 'ModelPolicy', 'BackupCen
           const text = extra[id] ?? descriptions[base]?.[n] ?? attr('title')?.text ?? 'Выбирает параметр резервной копии для текущего действия. Перед сохранением проверьте состав, режим базы и последствия восстановления.';
           const topic = base === 'License' ? 'license' : base === 'BackupCenter' ? 'backup' : base === 'UpdatesPanel' ? 'backup' : 'integration';
           const row = { file, tag: tag === 'HelpButton' ? 'button' : tag, disabled: attr('disabled')?.getText(ast) ?? '', topic, text };
-          sites[id] = row; bindings[id] = { ...row, owner: base, label: text.slice(0, 70), handler: '' };
+          sites[id] = row; bindings[id] = { owner: base, label: text.slice(0, 70), handler: '' };
         }
       }
     }

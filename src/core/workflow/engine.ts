@@ -1056,14 +1056,6 @@ export class WorkflowEngine {
         this.notify(level, title, body, run.row.id),
     };
   }
-  private saveVars(run: Run) {
-    this.db.run(
-      "UPDATE workflow_runs SET context=? WHERE id=?",
-      JSON.stringify(run.vars),
-      run.row.id,
-    );
-  }
-
   private async execute(id: string): Promise<void> {
     const run = this.load(id);
     const def = run.def;

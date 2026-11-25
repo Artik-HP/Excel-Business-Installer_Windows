@@ -1,13 +1,13 @@
 import { describe, it, expect } from "vitest";
 import { hoverCoverage } from "../scripts/hover-coverage";
-import { hoverBindings, controlHelp, HOVER_DELAY_MS } from "../src/renderer/hover-content";
+import { hoverSites, controlHelp, HOVER_DELAY_MS } from "../src/renderer/hover-content";
 describe("source inventory and stable hover bindings", () => {
   it("every control site has a registered stable binding or an explicit infrastructure exception", () => {
     const r = hoverCoverage(); expect(r.unbound).toEqual([]); expect(r.missing).toEqual([]); expect(r.validArticles).toBe(true);
     expect(r.sourceSites).toBeGreaterThan(800);
   });
   it("every primary button has a concrete explanation; dynamic quantities have contextual identity", () => {
-    for (const [id, b] of Object.entries(hoverBindings)) {
+    for (const [id, b] of Object.entries(hoverSites)) {
       const help = controlHelp(id)!;
       expect(help.text.length, id).toBeGreaterThan(40);
       if (b.tag === "button") expect(help.authored, id).toBe(true);

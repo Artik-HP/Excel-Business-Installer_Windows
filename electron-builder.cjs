@@ -25,6 +25,11 @@ module.exports = {
     "!docs/FINAL_REPORT.md",
     "docs/*.txt",
     "docs/*.html",
+    // Vite embeds these libraries in the renderer. Keep their notices in docs/.
+    "!node_modules/{lucide-react,react,react-dom,scheduler}/**/*",
+    // Node uses exceljs/lib and the SheetJS entry points. Keep SheetJS code pages.
+    "!node_modules/exceljs/dist/**/*",
+    "!node_modules/xlsx/dist/xlsx.*",
   ],
   asar: true,
   extraFiles: [

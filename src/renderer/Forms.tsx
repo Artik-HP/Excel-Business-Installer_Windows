@@ -9,23 +9,12 @@ import type {
   Document,
   ProductInput,
 } from "../shared/contracts";
+import { productHint } from "./guidance-data";
 import type { Key } from "./i18n";
 import { scaled, mulDiv } from "../core/numbers";
 import { receiptDraftIssues } from "./receipt-draft";
 import { useUI, Field, Modal, errorText } from "./ui";
 
-/** Пояснения к полям карточки товара: только к тем, где новичку неочевидно, зачем поле нужно. */
-const productHints: Partial<Record<string, Key>> = {
-  sku: "gdHintSku",
-  barcode: "gdHintBarcode",
-  cost: "gdHintCost",
-  price: "gdHintPrice",
-  minimum: "gdHintMinimum",
-};
-const productHint = (t: (key: Key) => string, field: string): string | undefined => {
-  const key = productHints[field];
-  return key ? t(key) : undefined;
-};
 import { ProductExtras } from "./Stock";
 
 export function ProductForm({
@@ -509,8 +498,8 @@ export function DocumentForm({
           </p>
         )}
         <div className="form-grid">
-          <Field label={t("store")}>
-            <select data-help-id="Forms.030" name="store" defaultValue={store} required>
+          <Field label={t("store")} help="documentStore">
+            <select data-help-id="Forms.030" data-help-topic="documentStore" name="store" defaultValue={store} required>
               <option value="">{t("selectStore")}</option>
               {data.stores
                 .filter((s) => s.active)
@@ -605,7 +594,7 @@ export function DocumentForm({
               </Field>
               {(sale || kind === "receipt" || kind === "adjustment") && (
                 <Field label={t(sale ? "price" : "cost")}>
-                  <GuidedInput data-help-id="Forms.038"
+                  <GuidedInput data-help-id="Forms.038" data-help-key={sale ? "price" : "cost"}
                     value={line.price}
                     onChange={(e) => update(i, { price: e.target.value })}
                   />
@@ -619,7 +608,7 @@ export function DocumentForm({
                   />
                 </Field>
               )}
-              <HelpButton data-help-disabled-reason={(lines.length === 1) ? "Сначала выберите необходимые данные, позиции, файл или точки для этой операции." : ""} data-help-id="Forms.040"
+              <HelpButton data-help-disabled-reason={(lines.length === 1) ? t("gdKeepLine") : ""} data-help-id="Forms.040"
                 type="button"
                 disabled={lines.length === 1}
                 onClick={() =>

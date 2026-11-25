@@ -1,20 +1,13 @@
 import { HelpButton, HoverHelp, explainDisabled } from "./HoverHelp";
-import { createContext, useContext, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { useEffect, useRef, useState, lazy, Suspense, type ComponentProps, type ReactNode } from "react";
 import { defaultHelpPreferences, fieldExamples, fieldTopics, helpLabels, helpTopics, lessons, readHelpPreferences, type HelpId, type HelpPreferences } from "./guidance-data";
+import { HelpContext, useGuidance, type Guidance } from "./guidance-context";
 import { errorHelp } from "./error-help";
 import { dictionaries } from "./i18n";
 
-type Guidance = {
-  preferences: HelpPreferences;
-  update: (patch: Partial<HelpPreferences>) => void;
-  labels: typeof helpLabels.ru;
-  lang: "ru" | "uk" | "en";
-  topic: (id: HelpId, source?: HTMLElement) => void;
-  start: (index?: number) => void;
-};
-const HelpContext = createContext<Guidance | null>(null);
-export const useGuidance = () => useContext(HelpContext);
+export { useGuidance } from "./guidance-context";
 const storageKey = "storeflow.help.v1";
+const TopicGuide=lazy(()=>import("./Help").then(m=>({default:m.TopicGuide})));
 const placeholderKeys = [...new Set([...Object.keys(fieldExamples), ...Object.keys(fieldTopics)])];
 const placeholderLabels = new Map(placeholderKeys.map(key => [(dictionaries.ru as Record<string, string>)[key], key]));
 
@@ -44,6 +37,7 @@ export function HelpProvider({ children, lang, navigate, section, allowed }: {
   });
   const [storageError, setStorageError] = useState(false);
   const [article, setArticle] = useState<HelpId | null>(null);
+  const [readChapter,setReadChapter]=useState(false);
   const [training, setTraining] = useState<{ lesson: number; step: number } | null>(null);
   const panel = useRef<HTMLDialogElement>(null);
   const articleOpener = useRef<HTMLElement | null>(null);
@@ -52,6 +46,7 @@ export function HelpProvider({ children, lang, navigate, section, allowed }: {
   const labels = helpLabels[lang];
   const update = (patch: Partial<HelpPreferences>) => setPreferences(p => ({ ...p, ...patch }));
   const openArticle = (id: HelpId, source?: HTMLElement) => {
+    setReadChapter(false);
     articleOpener.current = source ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     setArticle(id);
   };
@@ -104,7 +99,8 @@ export function HelpProvider({ children, lang, navigate, section, allowed }: {
         <p>{entry.short}</p><p>{entry.detail}</p>
         <p><strong>{labels.example}: </strong>{entry.example}</p>
         {entry.warning && <p className="notice" role="note">{entry.warning}</p>}
-        <p className="footnote">Руководство пользователя, глава {entry.chapter}. Полное содержание и поиск — в разделе «Справка».</p>
+        <button data-help-topic={article!} type="button" onClick={()=>setReadChapter(true)}>{labels.chapter} {entry.chapter}</button>
+        {readChapter&&<Suspense fallback={<p role="status">…</p>}><TopicGuide id={article!}/></Suspense>}
         <button data-help-id="guidance.004" type="button" onClick={() => setArticle(null)}>{labels.close}</button>
       </dialog>}
       {training && lesson && <aside ref={lessonRef} tabIndex={-1} className="lesson-card" aria-label={lesson.title} onKeyDown={e => { if (e.key === "Escape") { e.stopPropagation(); end(); } }}>

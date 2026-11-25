@@ -75,7 +75,8 @@ function existingEntry(file: string) {
   }
 }
 
-function assertBackupDestination(file: string, databases: readonly string[]) {
+/** Reject a database, its sidecars, and filesystem aliases before publishing an output. */
+export function assertDatabaseOutput(file: string, databases: readonly string[]) {
   const refuse = () => new Error("Нельзя перезаписать базу приложения или её служебный файл");
   const key = backupPathKey(file);
   const target = existingEntry(file);
@@ -98,6 +99,12 @@ function assertBackupDestination(file: string, databases: readonly string[]) {
         throw refuse();
     }
   }
+}
+
+export function assertDocumentOutput(file: string, directory: string, extension: ".xlsx" | ".pdf") {
+  if (path.extname(file).toLowerCase() !== extension)
+    throw new Error(`Выберите файл ${extension.slice(1).toUpperCase()} для сохранения документа`);
+  assertDatabaseOutput(file, ["storeflow.sqlite", "demo.sqlite"].map(name => path.join(directory, name)));
 }
 
 export class Database {
@@ -286,14 +293,14 @@ export class Database {
     // Resolve a directory junction once and publish to the same directory as the stage.
     const destination = canonicalParent(file);
     const databases = [this.file, ...otherDatabases];
-    assertBackupDestination(destination, databases);
+    assertDatabaseOutput(destination, databases);
     await removeStaleSiblingTemps(destination);
     const temp = path.join(path.dirname(destination), `.${randomUUID()}.staged`);
     try {
       await backup(this.db, temp);
       Database.standalone(temp);
       Database.verify(temp);
-      assertBackupDestination(destination, databases);
+      assertDatabaseOutput(destination, databases);
       fs.renameSync(temp, destination);
     } finally {
       for (const suffix of ["", "-wal", "-shm", "-journal"])

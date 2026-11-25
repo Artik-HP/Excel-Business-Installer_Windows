@@ -20,6 +20,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { actions, type Action, type Progress } from "./shared/contracts.js";
 import { formulaProviders, type FormulaProvider } from "./shared/excel-compatibility.js";
 import { validateDroppedPath } from "./core/table/paths.js";
+import { assertDocumentOutput } from "./core/database.js";
 import { brand } from "./shared/brand.js";
 import { composePage } from "./core/documents/render.js";
 import type { DocBuild } from "./shared/documents.js";
@@ -455,6 +456,7 @@ async function exportPdf(input: unknown): Promise<string | null> {
   });
   if (saved.canceled || !saved.filePath) return null;
   assertCaller();
+  assertDocumentOutput(saved.filePath, app.getPath("userData"), ".pdf");
   const pdf = await htmlToPdf(
     composePage({
       title: built.title,
@@ -470,6 +472,7 @@ async function exportPdf(input: unknown): Promise<string | null> {
 }
 /** Запись через временный файл: частично записанный PDF не появляется. */
 function writeFileAtomic(file: string, data: Buffer) {
+  assertDocumentOutput(file, app.getPath("userData"), ".pdf");
   const temp = file + "." + randomUUID() + ".tmp";
   try {
     fs.writeFileSync(temp, data);

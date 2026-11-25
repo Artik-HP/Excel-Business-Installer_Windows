@@ -1,8 +1,11 @@
 import type { Handlers } from "./types.js";
+import { requireInsight } from "../insights.js";
 
 // Обработчики модуля закупок. Бизнес-правила — в core/purchasing.ts и core/reorder.ts.
 export const purchasingHandlers: Handlers = {
-  purchasePlan: (svc, input) => svc.purchasing.plan(input),
+  purchasePlan: (svc, input,ctx) => { requireInsight(ctx.callerCapabilities,"purchasing"); return svc.purchasing.plan(input,`${ctx.callerPrincipal??"local"}:${ctx.authorityEpoch??0}`); },
+  purchasePlanCompare: (svc,input,ctx) => { requireInsight(ctx.callerCapabilities,"purchasing"); return svc.purchasing.comparePlan(input,`${ctx.callerPrincipal??"local"}:${ctx.authorityEpoch??0}`); },
+  purchasePlanCreate: (svc,input,ctx) => { requireInsight(ctx.callerCapabilities,"purchasing"); return svc.purchasing.createPlanned(input,`${ctx.callerPrincipal??"local"}:${ctx.authorityEpoch??0}`); },
   purchases: (svc, input) => svc.purchasing.list(input),
   purchase: (svc, input) => svc.purchasing.detail(input.id),
   purchaseSave: (svc, input) => svc.purchasing.save(input),

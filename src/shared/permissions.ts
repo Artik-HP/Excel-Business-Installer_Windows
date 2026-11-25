@@ -88,6 +88,9 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "lines",
     "cancel",
     "availability",
+    "attention",
+    "productStory",
+    "insightDocument",
     "reservations",
     "stockMovements",
     "productSuppliers",
@@ -114,6 +117,8 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
   ],
   purchasing: [
     "purchasePlan",
+    "purchasePlanCompare",
+    "purchasePlanCreate",
     "purchases",
     "purchase",
     "purchaseSave",
@@ -239,6 +244,8 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
   ],
   assistant: ["assistantPlan", "assistantExport", "assistantChat", "assistantHistory", "assistantHistoryClear", "assistantStatus", "assistantAttach", "assistantAttachPath", "assistantEditSave", "assistantEditReview", "assistantEditContinue", "assistantCopy"],
   admin: [
+    "catalogQuality",
+    "catalogQualityExport",
     "updateCheck", "updateDownload", "diagnosticsExport",
     "backupCenterList", "backupCenterCreate", "backupCenterVerify", "backupCenterPreview", "backupCenterPolicy",
     "backgroundStatus",

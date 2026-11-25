@@ -1,5 +1,5 @@
 import bindings from "./hover-sites.json";
-import { fieldTopics, helpTopics, type HelpId } from "./guidance-data";
+import { fieldTopics, helpTopics, productHint, type HelpId } from "./guidance-data";
 import { fieldDetails, siteDetails } from "./hover-details";
 import { actionDetails } from "./hover-actions";
 import { dictionaries } from "./i18n";
@@ -16,24 +16,25 @@ for (const n of [3, 7, 9, 10, 13, 14, 59]) siteTopics[`App.${String(n).padStart(
 for (const n of [15, 17, 18, 19, 20, 22, 57]) siteTopics[`App.${String(n).padStart(3, "0")}`] = "ledger";
 for (const n of [33, 35]) siteTopics[`App.${String(n).padStart(3, "0")}`] = "backup";
 siteTopics["App.034"] = "undo";
+for (const id of ["App.007", "App.058", "App.059"]) siteTopics[id] = "bulkRetailPrice";
 for (let n = 1; n <= 29; n++) siteTopics[`Forms.${String(n).padStart(3, "0")}`] = "catalog";
 const keyTopics: Record<string, HelpId> = { newProduct: "catalog", newStore: "catalog", newSupplier: "catalog", archive: "catalog", bulkPrice: "price", backup: "backup", restore: "undo", backups: "backup", docPdf: "document", docXlsx: "document", post: "ledger", returnItems: "ledger", stReserve: "ledger", btTitle: "ledger", gdQsGuide: "appHelp" };
 /** Keys identify source controls or commands, never matching rendered button captions. */
 const explanations: Record<string, string> = {
   retryLoad: "Повторяет чтение состояния после ошибки загрузки. Проверьте доступ к профилю. Повтор не меняет документы.",
-  newProduct: "Открывает новую карточку товара. Укажите уникальный артикул и название; запись появится в каталоге после сохранения.",
-  bulkPrice: "Меняет розничные цены выбранных товаров на указанный процент после сохранения. Сначала отметьте товары; проверьте знак процента и итоговые цены.",
+  newProduct: "Введите название и уникальный артикул товара, например TEA-001. После сохранения товар появится в каталоге. Количество на складе укажите отдельно в «Поступлении».",
+  bulkPrice: "Задайте одну розничную цену всем отмеченным товарам. Например, при новой цене 150 товары с ценами 100 и 200 после сохранения оба будут стоить 150.",
   archive: "Убирает товар из активного каталога после подтверждения. Проведённая история сохраняется. Используйте архивирование только для товара, с которым больше не планируете новые операции.",
   previous: "Показывает предыдущую страницу текущего списка. Данные и файлы не меняются; на первой странице переход недоступен.",
   next: "Показывает следующую страницу текущего списка. Данные и файлы не меняются; когда следующей страницы нет, переход недоступен.",
   stMore: "Загружает следующую порцию строк текущего списка. При достижении предела уточните поиск или период. Скрытые строки не означают отсутствие данных.",
   newStore: "Открывает карточку новой торговой точки или склада. До сохранения база не меняется. Укажите различимое название и правильный тип точки.",
   newSupplier: "Открывает карточку поставщика. Укажите название, контакты и условия; после сохранения его можно выбирать в товарах и закупках.",
-  stockOperation: "Открывает форму прихода, списания, инвентаризации или перемещения. Выберите точки и товары, затем проверьте количества; проводка создаётся только отдельным подтверждением.",
+  stockOperation: "Чтобы записать доставку, выберите «Поступление», укажите магазин, товар и полученное количество. После подтверждения остаток этого магазина увеличится.",
   receive: "Подтверждает получение отправленного перемещения. Товар перестаёт числиться в пути и становится остатком получателя; проверьте, что фактически приняты именно эти позиции.",
-  newSale: "Открывает форму продажи по выбранному магазину. Добавьте товары и количества; до проведения остаток не списывается. Доступное количество учитывает резервы.",
+  newSale: "Выберите магазин и то, что купил клиент. Проверьте количество и цену. После подтверждения продажи количество товара в этом магазине уменьшится.",
   returnItems: "Открывает возврат по исходной продаже. Выберите возвращаемые позиции и количество; исходная себестоимость сохраняется, повторный возврат сверх проданного не допускается.",
-  backup: "Предлагает место для отдельной SQLite-копии текущей базы. Копия не включает исходные Excel-файлы и ключи внешних сервисов. Сохраните копию до восстановления или обновления.",
+  backup: "Выберите папку для запасной копии базы. По этой копии можно вернуть учёт к моменту сохранения. Исходные таблицы Excel храните отдельно.",
   restore: "Заменяет текущую базу выбранной резервной копией после подтверждения. Программа сначала делает безопасную копию; проверьте правильность выбранного файла и закройте незавершённую работу.",
   backups: "Показывает найденные автоматические резервные копии. Просмотр списка не восстанавливает базу; проверьте даты и выберите нужную копию отдельным действием.",
   startDemo: "Переключает приложение на отдельную демонстрационную базу. Рабочая база сохраняется; незаписанный торговой сеанс сначала потребует решения о сохранении. Пробный срок не сбрасывается.",
@@ -48,7 +49,7 @@ const explanations: Record<string, string> = {
   cancel: "Отменяет текущий выбор или закрывает форму. Если идёт длительная обработка, отправляет запрос её остановки; начатая транзакция завершается или откатывается штатно. Проверьте отдельное предупреждение о несохранённой работе.",
   confirm: "Подтверждает действие, описанное в открытом предупреждении. Перед продолжением проверьте точки, файл и последствия. Это согласие применяется только к текущей операции.",
   close: "Закрывает эту панель или форму и возвращает к предыдущему экрану. Если есть незаписанная работа, используйте её штатное сохранение; само закрытие не является сохранением.",
-  openExcel: "Открывает локальную таблицу в рабочую копию. База и исходник не меняются. Для импорта затем выберите лист, назначьте роли колонок и выполните проверку.",
+  openExcel: "Выберите файл и посмотрите, правильно ли открылись строки и столбцы. Чтобы добавить товары из таблицы в каталог, затем выберите операцию импорта и проверьте предпросмотр.",
   newWorkbook: "Открывает ввод новой таблицы: заголовки разделяются табуляцией, каждая строка — новой строкой. Файл появится только после отдельного сохранения.",
   tradeTitle: "Открывает торговое рабочее место по Excel/CSV. Оно рассчитывает изменения таблиц; складские документы создаются только через отдельную передачу в учёт и подтверждение.",
   fxTitle: "Открывает помощник проверки формул и совместимости Excel. Для внешнего AI используется отдельный переход; сама проверка выполняется локально.",
@@ -160,19 +161,22 @@ const disabledHints: [RegExp, string][] = [
   [/page|offset|limit|step/i, "Переход ограничен текущей страницей, шагом или пределом списка."],
   [/name|code|query|prompt|text|pin/i, "Введите необходимые значения в форме и проверьте их допустимость."],
 ];
-export function controlHelp(id: string, dynamicKey?: string, section?: string) {
+export function controlHelp(id: string, dynamicKey?: string, section?: string, lang: keyof typeof dictionaries = "ru") {
   const b = registry[id];
   if (!b) return undefined;
   const key = dynamicKey ?? b.key;
   const topic = (b.topic && b.topic in helpTopics ? b.topic : key && fieldTopics[key] ? fieldTopics[key] : siteTopics[id] ?? (section && sections[section] ? sections[section] : key && keyTopics[key] ? keyTopics[key] : files[b.file.replace(".tsx", "")] ?? "appHelp")) as HelpId;
   const entry = helpTopics[topic];
-  const authored = Boolean(b.text || siteDetails[id] || actionDetails[id] || (key && (explanations[key] || fieldDetails[key])));
-  let text = b.text ?? siteDetails[id] ?? actionDetails[id] ?? (key ? explanations[key] ?? fieldDetails[key] : undefined);
+  const labels: Record<string, string> = dictionaries[lang];
+  const fieldHint = key && (id === "Forms.002" || id === "Forms.004") ? productHint(k => labels[k], key) : undefined;
+  let text = fieldHint ?? b.text ?? siteDetails[id] ?? actionDetails[id] ?? (key ? explanations[key] ?? fieldDetails[key] : undefined);
+  if (lang !== "ru" && topic === "bulkRetailPrice") text = labels.gdBulkPriceHint;
+  const authored = Boolean(text);
   if (!text && b.tag === "summary") text = "Раскрывает подробности текущего результата или настройки. Это просмотр пояснений; данные и исходные файлы не изменяются. Повторное нажатие сворачивает блок.";
   if (!text && b.tag === "a") text = "Переходит к указанной статье или месту в руководстве. Настройки и документы этим переходом не изменяются.";
   if (!text && b.tag !== "button") text = `${entry.short} ${entry.detail} Пример: ${entry.example}`;
   if (!text) text = `${entry.short} ${entry.detail} Перед запуском проверьте заполнение формы и доступные права. Подробнее и ограничения приведены в статье.`;
   const reasons = disabledHints.filter(([pattern]) => pattern.test(b.disabled)).map(([, hint]) => hint);
-  return { topic, title: key && (dictionaries.ru as Record<string, string>)[key] || entry.title, text, authored, disabled: reasons.length ? [...new Set(reasons)].join(" ") : "Действие пока недоступно в текущем состоянии. Проверьте заполнение формы, выбранные данные и права; пояснение операции приведено выше." };
+  return { topic, title: key && labels[key] || entry.title, text, authored, disabled: reasons.length ? [...new Set(reasons)].join(" ") : "Действие пока недоступно в текущем состоянии. Проверьте заполнение формы, выбранные данные и права; пояснение операции приведено выше." };
 }
-export { default as hoverBindings } from "./hover-bindings.json";
+export { registry as hoverSites };
