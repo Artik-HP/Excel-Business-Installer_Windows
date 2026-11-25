@@ -42,7 +42,7 @@ export const licenseReadActions: ReadonlySet<string> = new Set([
   "session", "login", "logout", "userRecover", "userList", "cancel", "backgroundQuit", "backgroundStatus",
   "manualOpen", "preferences", "snapshot", "productSearch", "lines", "availability", "reservations", "stockMovements", "productSuppliers", "priceHistory", "lotBalances", "lotMovements",
   "dbInfo", "integrityCheck", "backups", "backup", "export", "textWriteOptions", "authAudit", "telegramRead",
-  "excelOpen", "excelOpenPath", "excelReopen", "excelRows", "excelValidate", "excelCheck", "excelExport", "excelExportBook",
+  "excelOpen", "excelOpenPath", "excelReopen", "excelRows", "excelValidate", "excelStockReviewRows", "excelCheck", "excelExport", "excelExportBook",
   "transferOpen", "transferReopen", "transferClose", "transferSuggest", "transferPlan", "transferRuns", "transferRunLog", "transferTemplates", "transferReport",
   "tradeOpen", "tradeClose", "tradeSessionOpen", "tradeSessionSave", "tradeSessionSource", "tradeSessionCompare", "tradeExport", "tradeQuality", "tradeCompatibility", "tradeTemplates", "tradeTemplateExport", "tradeRecoveryList", "tradeRecoveryWrite", "tradeRecoveryRestore",
   "stockCountPreview", "stockCountExport", "tradeTransferList", "tradeTransferPreview", "bulkTransferItems", "bulkTransferPreview", "bulkTransferSelect", "smartMoveCatalog", "smartMovePreview", "smartMoveRuns", "smartMoveRevertPreview", "smartMoveTemplates", "smartMoveSchemas", "smartMoveTableCatalog", "smartMoveParseText",

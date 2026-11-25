@@ -13,6 +13,7 @@ import {
   type Validation,
   type ProductInput,
 } from "../shared/contracts.js";
+import { STOCK_IMPORT_REVIEW_PAGE, type StockImportReview, type StockImportReviewRow } from "../shared/stock.js";
 import { normalizeHeader, scaled, mulDiv } from "./numbers.js";
 import { Ledger, fingerprint } from "./ledger.js";
 import { cellText, dateFormatFor, nativeRows, type NativeCell } from "./table/cell-values.js";
@@ -33,11 +34,13 @@ export { autoMapping } from "./table/aliases.js";
 
 type ImportInput = z.infer<typeof actions.excelValidate>;
 type Planned = {
+  sourceRow: number;
   product: ProductInput;
   qty: number;
   price: number;
   created?: string;
 };
+const staleStockReview = "Данные инвентаризации изменились. Сверьте фактическое количество и повторите проверку.";
 type OpenFile = {
   hash: string;
   /** Identity of the source bytes; hash changes when the working table is edited. */
@@ -67,6 +70,7 @@ async function hashFile(file: string, cancelled: () => boolean = () => false): P
 }
 export class ExcelEngine {
   files = new Map<string, OpenFile>();
+  private stockReviewCache?: { hash: string; rows: StockImportReviewRow[] };
   cancelled = false;
   progress: (phase: string, completed: number, total: number) => void =
     () => {};
@@ -309,7 +313,8 @@ export class ExcelEngine {
             throw new Error("Недостаточно товара: " + old!.name);
           sold.set(old!.id, cumulative);
         }
-        records.push({ product: checked, qty, price: checked.price, created });
+        records.push({ product: checked, qty, price: checked.price, created,
+          sourceRow: sheet.rowNumbers?.[i] ?? i + (sheet.headerRow ?? 1) + 1 });
         if (existing) validation.updates++;
         else validation.creates++;
       } catch (e) {
@@ -321,12 +326,59 @@ export class ExcelEngine {
     }
     return { validation, records, hash };
   }
-  commit(p: z.infer<typeof actions.excelCommit>): string {
+
+  validateImport(p: ImportInput): Validation {
+    return this.ledger.db.readSnapshot(() => {
+      const plan = this.plan(p);
+      if (p.mode === "stock") {
+        this.stockReviewCache = undefined;
+        if (!plan.validation.errors.length && !plan.validation.duplicate) {
+          const { hash, storeName, rows } = this.reviewStock(p.store!, plan);
+          this.stockReviewCache = { hash, rows };
+          const stockReview: StockImportReview = {
+            hash, storeName, total: rows.length,
+            differences: rows.filter(row => row.difference !== 0).length,
+            reserveShortages: rows.filter(row => row.counted < row.reserved).length,
+            rows: rows.slice(0, STOCK_IMPORT_REVIEW_PAGE),
+          };
+          plan.validation.stockReview = stockReview;
+        }
+      }
+      return plan.validation;
+    });
+  }
+
+  stockReviewRows(hash: string, offset: number) {
+    if (this.stockReviewCache?.hash !== hash) throw new Error(staleStockReview);
+    return this.stockReviewCache.rows.slice(offset, offset + STOCK_IMPORT_REVIEW_PAGE);
+  }
+
+  private reviewStock(store: string, plan: ReturnType<ExcelEngine["plan"]>) {
+    const { storeName, rows, revisions } = this.ledger.previewImportedStock(store, plan.records.map(record => ({
+      product: record.product.id!, qty: record.qty, price: record.product.cost, discount: 0,
+    })));
+    return {
+      storeName,
+      hash: fingerprint({ file: plan.hash, storeName, rows, revisions }),
+      rows: rows.map((row, i) => ({ ...row, sourceRow: plan.records[i].sourceRow })),
+    };
+  }
+
+  private checkedImport(p: z.infer<typeof actions.excelCommit>) {
     const plan = this.plan(p);
     if (plan.validation.duplicate) throw new Error("Этот импорт уже проведён");
-    if (plan.validation.errors.length)
-      throw new Error("Исправьте ошибки перед импортом");
+    if (plan.validation.errors.length) throw new Error("Исправьте ошибки перед импортом");
+    if (p.mode === "stock" && p.stockReviewHash !== undefined) {
+      const review = this.reviewStock(p.store!, plan);
+      if (p.stockReviewHash !== review.hash) throw new Error(staleStockReview);
+      if (!review.rows.some(row => row.difference)) throw new Error("Расхождений нет. Корректировка не требуется.");
+    }
+    return plan;
+  }
+
+  commit(p: z.infer<typeof actions.excelCommit>): string {
     return this.ledger.db.transaction(() => {
+      const plan = this.checkedImport(p);
       for (const record of plan.records) {
         this.applyRecord(record, p);
       }
@@ -336,11 +388,9 @@ export class ExcelEngine {
   }
   async commitAsync(p: z.infer<typeof actions.excelCommit>): Promise<string> {
     this.cancelled = false;
-    const plan = this.plan(p);
-    if (plan.validation.duplicate) throw new Error("Этот импорт уже проведён");
-    if (plan.validation.errors.length)
-      throw new Error("Исправьте ошибки перед импортом");
+    if (p.mode === "stock" && p.stockReviewHash !== undefined) await this.assertSourceUnchanged(p.token);
     return this.ledger.db.transactionAsync(async () => {
+      const plan = this.checkedImport(p);
       for (let i = 0; i < plan.records.length; i++) {
         if (this.cancelled)
           throw new Error("Операция отменена; изменения откачены");

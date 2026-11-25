@@ -13,7 +13,7 @@ import { formulaActions } from "./excel-compatibility.js";
 import { transferActions } from "./transfer.js";
 import { bulkTransferActions } from "./bulk-transfer.js";
 import { smartMoveActions } from "./smart-move.js";
-import { stockActions } from "./stock.js";
+import { stockActions, type StockImportReview } from "./stock.js";
 import { purchasingActions } from "./purchasing.js";
 import { pricelistActions } from "./pricelist.js";
 import { analysisActions } from "./analysis.js";
@@ -236,6 +236,7 @@ export type Validation = {
   errors: { row: number; message: string }[];
   count: number;
   duplicate: boolean;
+  stockReview?: StockImportReview;
 };
 const postSchema = z.object({
   id,
@@ -401,6 +402,11 @@ const coreActions = {
     mode: z.enum(["catalog", "stock", "sales"]).default("catalog"),
     policy: z.enum(["create", "update"]).default("create"),
     id,
+    stockReviewHash: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+  }),
+  excelStockReviewRows: z.object({
+    hash: z.string().regex(/^[a-f0-9]{64}$/),
+    offset: z.number().int().min(0).max(250_000).default(0),
   }),
   templateSave: z.object({
     name: text,

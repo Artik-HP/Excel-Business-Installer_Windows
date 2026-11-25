@@ -1492,7 +1492,7 @@
     "file": "Excel.tsx",
     "tag": "button",
     "key": "validate",
-    "disabled": "{busy}"
+    "disabled": "{busy || missingHeaders.length > 0}"
   },
   "Excel.019": {
     "file": "Excel.tsx",
@@ -1504,7 +1504,7 @@
     "file": "Excel.tsx",
     "tag": "button",
     "key": "commit",
-    "disabled": "{\n                    busy || !!validation.errors.length || validation.duplicate\n                  }"
+    "disabled": "{busy || importDisabled}"
   },
   "Excel.021": {
     "file": "Excel.tsx",
@@ -1523,6 +1523,22 @@
     "tag": "button",
     "key": "save",
     "disabled": ""
+  },
+  "Excel.024": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "btPrevious",
+    "topic": "stockCount",
+    "text": "Показывает предыдущие 100 строк сверки из файла. Результаты проверки и учёт сохраняются.",
+    "disabled": "{busy || page.offset === 0}"
+  },
+  "Excel.025": {
+    "file": "Excel.tsx",
+    "tag": "button",
+    "key": "btNext",
+    "topic": "stockCount",
+    "text": "Показывает следующие 100 строк сверки из файла. Итоги над таблицей относятся ко всему листу.",
+    "disabled": "{busy || page.offset + page.rows.length >= review.total}"
   },
   "FileCheck.001": {
     "file": "FileCheck.tsx",

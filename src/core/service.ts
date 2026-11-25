@@ -353,6 +353,15 @@ export class Service {
     if (action === "backupCenterPreview") return this.backupCenter.preview(actions.backupCenterPreview.parse(parsed).id);
     if (action === "backupCenterRestore") { const p = actions.backupCenterRestore.parse(parsed); return this.backupCenter.restore(p.token, p.components, p.confirmed); }
     if (action === "backupCenterPolicy") return this.backupCenter.policy(actions.backupCenterPolicy.parse(parsed).policy);
+    if (action === "excelValidate" || action === "excelCommit" || action === "excelStockReviewRows") {
+      const excelInput = parsed as { mode?: string; stockReviewHash?: string };
+      if (action === "excelStockReviewRows" || excelInput.mode === "stock") {
+        if (callerCapabilities && (!callerCapabilities.includes("data") || !callerCapabilities.includes("stock")))
+          throw new Error("Недостаточно прав для этого действия");
+        if (action === "excelCommit" && !excelInput.stockReviewHash)
+          throw new Error("Сначала выполните сверку инвентаризации.");
+      }
+    }
     await this.backupCenter.beforeBulk(action, parsed);
     const handle = moduleHandlers[action] as
       ((svc: Service, value: unknown, ctx: Ctx) => unknown) | undefined;
@@ -451,7 +460,11 @@ export class Service {
           : null;
       }
       case "excelValidate":
-        return this.excel.plan(actions.excelValidate.parse(input)).validation;
+        return this.excel.validateImport(actions.excelValidate.parse(input));
+      case "excelStockReviewRows": {
+        const p = actions.excelStockReviewRows.parse(input);
+        return this.excel.stockReviewRows(p.hash, p.offset);
+      }
       case "excelCommit":
         return this.excel.commitAsync(actions.excelCommit.parse(input));
       case "excelEdit":

@@ -4,6 +4,8 @@
 // Полноту проверяет test/error-i18n.test.ts: русское сообщение в new Error(...) без строки здесь — красный тест
 // (список недостающих печатает `node scripts/error-messages.cjs`).
 export const ERROR_CATALOG: readonly (readonly [ru: string, uk: string, en: string])[] = [
+  ["Сначала выполните сверку инвентаризации.", "Спочатку виконайте звірку інвентаризації.", "Review the stocktake first."],
+  ["Данные инвентаризации изменились. Сверьте фактическое количество и повторите проверку.", "Дані інвентаризації змінилися. Звірте фактичну кількість і повторіть перевірку.", "Stocktake data changed. Verify the quantities you counted and review the differences again."],
   ["Для сверки инвентаризации выберите файл XLSX", "Для звірки інвентаризації виберіть файл XLSX", "Choose an XLSX file for the stocktake review"],
   ["Остатки или резервы изменились. Сверьте фактическое количество и повторите проверку.","Залишки або резерви змінилися. Звірте фактичну кількість і повторіть перевірку.","Stock or reservations changed. Verify the quantities you counted and review the differences again."],
   ["Расхождений нет. Корректировка не требуется.","Розбіжностей немає. Коригування не потрібне.","The quantities match. No adjustment is needed."],

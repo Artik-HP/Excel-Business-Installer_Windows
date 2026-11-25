@@ -305,10 +305,18 @@ export class Ledger {
     return this.db.readSnapshot(() => this.stockCountSnapshot(p, this.preparePosting(p)));
   }
   private stockCountSnapshot(p: Posting, lines: ReturnType<Ledger["preparePosting"]>): StockCountPreview {
+    const snapshot = this.describeStockCount(p.store, lines);
+    return { storeName: snapshot.storeName, rows: snapshot.rows, hash: fingerprint({ p, ...snapshot }) };
+  }
+  previewImportedStock(store: string, lines: Posting["lines"]) {
+    const prepared = this.preparePosting({ store, lines, kind: "adjustment", note: "Импорт", discount: 0 });
+    return this.describeStockCount(store, prepared);
+  }
+  private describeStockCount(store: string, lines: ReturnType<Ledger["preparePosting"]>) {
     const rows = lines.map(({ item, current, qty, diff, cost }) => ({
       product: item.id, sku: item.sku, name: item.name, unit: item.unit,
       onHand: current.qty, counted: qty, difference: diff,
-      reserved: this.reserved(p.store, item.id),
+      reserved: this.reserved(store, item.id),
       valueChange: diff < 0 ? -cost : cost,
     }));
     // Даже приход и расход одинакового количества делают предыдущий подсчёт неактуальным.
@@ -316,11 +324,11 @@ export class Ledger {
       value: current.value,
       lastMovement: this.db.one<{ id: number }>(
         "SELECT id FROM movements WHERE store=? AND product=? ORDER BY id DESC LIMIT 1",
-        p.store, item.id,
+        store, item.id,
       )?.id ?? null,
     }));
-    const storeName = this.db.one<{ name: string }>("SELECT name FROM stores WHERE id=?", p.store)!.name;
-    return { storeName, rows, hash: fingerprint({ p, storeName, rows, revisions }) };
+    const storeName = this.db.one<{ name: string }>("SELECT name FROM stores WHERE id=?", store)!.name;
+    return { storeName, rows, revisions };
   }
   postInside(p: Posting, stockCountHash?: string): Document {
     const hash = fingerprint(p);
@@ -420,7 +428,7 @@ export class Ledger {
     this.audit("document." + p.kind, p.id, p);
     return this.document(p.id);
   }
-  private preparePosting(p: Posting) {
+  private preparePosting(p: Pick<Posting, "store" | "kind" | "target" | "lines" | "discount" | "note">) {
     this.checkStore(p.store);
     if (p.kind === "transfer") {
       if (!p.target || p.target === p.store)

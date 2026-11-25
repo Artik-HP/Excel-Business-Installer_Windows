@@ -1262,7 +1262,7 @@
   "Excel.018": {
     "owner": "ExcelPage",
     "label": "{t(\"validate\")}",
-    "handler": "{() => {\n                  void act<Validation>(\"excelValidate\", input)\n                    .then(setValidation)\n                    .catch(() => {});\n                }}"
+    "handler": "{() => void validateImport().catch(() => {})}"
   },
   "Excel.019": {
     "owner": "ExcelPage",
@@ -1271,8 +1271,8 @@
   },
   "Excel.020": {
     "owner": "ExcelPage",
-    "label": "{t(\"commit\")}",
-    "handler": "{() => {\n                    void (async () => {\n                      if (!(await confirm(t(\"commit\")))) return;\n                      const result = await act<string>(\"excelCommit\", {\n                        ...input,\n                        id: crypto.randomUUID(),\n                      });\n                      setMessage(result);\n                      setValidation(null);\n                    })().catch(() => {});\n                  }}"
+    "label": "{t(stockMode ? \"stImportApply\" : \"commit\")}",
+    "handler": "{() => void commitImport().catch(() => {})}"
   },
   "Excel.021": {
     "owner": "ExcelPage",
@@ -1288,6 +1288,16 @@
     "owner": "ExcelPage",
     "label": "{t(\"save\")}",
     "handler": "{() => {\n                void act(\"excelSave\", {\n                  headers: headers.split(\"\\t\"),\n                  rows: rows\n                    .split(\"\\n\")\n                    .filter(Boolean)\n                    .map((r) => r.split(\"\\t\")),\n                })\n                  .then(() => setScratch(false))\n                  .catch(() => {});\n              }}"
+  },
+  "Excel.024": {
+    "owner": "StockImportReviewTable",
+    "label": "{t(\"btPrevious\")}",
+    "handler": "{() => void load(page.offset - STOCK_IMPORT_REVIEW_PAGE).catch(() => {})}"
+  },
+  "Excel.025": {
+    "owner": "StockImportReviewTable",
+    "label": "{t(\"btNext\")}",
+    "handler": "{() => void load(page.offset + STOCK_IMPORT_REVIEW_PAGE).catch(() => {})}"
   },
   "FileCheck.001": {
     "owner": "FileCheckButton",

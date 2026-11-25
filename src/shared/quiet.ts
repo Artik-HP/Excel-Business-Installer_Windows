@@ -33,6 +33,7 @@ export const quietActions: ReadonlySet<Action> = new Set<Action>([
   "snapshot",
   "lines",
   "excelValidate",
+  "excelStockReviewRows",
   "excelOpen",
   "backups",
   "dbInfo",

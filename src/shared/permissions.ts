@@ -171,6 +171,7 @@ export const actionGroups: Record<Capability, readonly Action[]> = {
     "excelExport",
     "excelCombine",
     "excelValidate",
+    "excelStockReviewRows",
     "excelCommit",
     "excelSave",
     "excelReopen",

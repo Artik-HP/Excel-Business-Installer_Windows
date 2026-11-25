@@ -6,8 +6,9 @@ import { TradeWorkspace } from "./TradeWorkspace";
 import { FormulaWorkspace } from "./FormulaWorkspace";
 import { DataTools } from "./DataTools";
 import type { Preview, Validation, Mapping } from "../shared/contracts";
+import { STOCK_IMPORT_REVIEW_PAGE, type StockImportReview, type StockImportReviewRow } from "../shared/stock";
 import type { Key } from "./i18n";
-import { useUI, Table, Field, Modal } from "./ui";
+import { useUI, Table, Field, Modal, localizedMessage } from "./ui";
 // Same dictionary as the engine; these are suggestions, never implicit writes.
 import { normalizeHeader } from "../core/numbers";
 const labels: Record<string, string[]> = {
@@ -15,13 +16,50 @@ const labels: Record<string, string[]> = {
   name: ["название", "наименование", "назва", "найменування"],
   price: ["цена", "ціна", "розничная цена"],
   cost: ["закупочная цена", "закупівельна ціна"],
-  quantity: ["количество", "кількість", "остаток", "залишок"],
+  quantity: ["количество", "кількість", "остаток", "залишок", "quantity"],
   barcode: ["штрихкод"],
   category: ["категория", "категорія"],
   unit: ["единица", "одиниця"],
   supplier: ["поставщик", "постачальник"],
   date: ["дата", "date"],
 };
+const countedHeaders = ["фактически насчитано", "фактично нараховано", "counted quantity"];
+const quantityHeader = (headers: string[], mode: string) =>
+  (mode === "stock" ? headers.find(h => countedHeaders.includes(normalizeHeader(h))) : undefined) ??
+  headers.find(h => labels.quantity.includes(normalizeHeader(h))) ?? "";
+
+function StockImportReviewTable({ review }: { review: StockImportReview }) {
+  const { t, act, busy, quantity, money } = useUI();
+  const [page, setPage] = useState({ offset: 0, rows: review.rows });
+  async function load(offset: number) {
+    const rows = offset === 0 ? review.rows : await act<StockImportReviewRow[]>("excelStockReviewRows", { hash: review.hash, offset });
+    setPage({ offset, rows });
+  }
+  return <div>
+    <h3>{t("stImportReview")} · {review.storeName}</h3>
+    <p role="status">{t(review.differences ? "stImportReviewInstruction" : "stCountMatches")}</p>
+    <p>{t("stImportDifferences")}: {review.differences} / {review.total} · {t("stImportReserveShortages")}: {review.reserveShortages}</p>
+    {review.rows.length > 0 && <Table
+      headers={["#", t("products"), t("stCountOnHand"), t("stCounted"), t("stCountDifference"), t("stCountValueChange"), t("stReserved")]}
+      rows={page.rows.map(row => {
+        const withUnit = (value: number) => quantity(value) + " " + t(row.unit);
+        return [row.sourceRow, `${row.sku} · ${row.name}`, withUnit(row.onHand), withUnit(row.counted),
+          (row.difference > 0 ? "+" : "") + withUnit(row.difference),
+          (row.valueChange > 0 ? "+" : "") + money(row.valueChange),
+          <span>{withUnit(row.reserved)}{row.reserved > row.counted && <span className="error-text"> · {t("stCountReserveShortage")}</span>}</span>,
+        ];
+      })}
+    />}
+    {review.total > STOCK_IMPORT_REVIEW_PAGE && <div className="toolbar">
+      <button data-help-id="Excel.024" type="button" disabled={busy || page.offset === 0}
+        onClick={() => void load(page.offset - STOCK_IMPORT_REVIEW_PAGE).catch(() => {})}>{t("btPrevious")}</button>
+      <span role="status">{t("stCountShown")}: {page.offset + 1}–{page.offset + page.rows.length} / {review.total}</span>
+      <button data-help-id="Excel.025" type="button" disabled={busy || page.offset + page.rows.length >= review.total}
+        onClick={() => void load(page.offset + STOCK_IMPORT_REVIEW_PAGE).catch(() => {})}>{t("btNext")}</button>
+    </div>}
+  </div>;
+}
+
 export function ExcelPage({ store }: { store: string }) {
   const [trading, setTrading] = useState(false);
   const [formulas, setFormulas] = useState(false);
@@ -29,7 +67,7 @@ export function ExcelPage({ store }: { store: string }) {
   const [preview, setPreview] = useState<Preview | null>(null);
   const [sheetName, setSheet] = useState("");
   const [mapping, setMapping] = useState<Mapping>({});
-  const [validation, setValidation] = useState<Validation | null>(null);
+  const [checked, setChecked] = useState<{ signature: string; validation: Validation } | null>(null);
   const [mode, setMode] = useState("catalog");
   const [policy, setPolicy] = useState("create");
   const [message, setMessage] = useState("");
@@ -58,11 +96,11 @@ export function ExcelPage({ store }: { store: string }) {
       Object.fromEntries(
         Object.entries(labels).map(([k, names]) => [
           k,
-          s.headers.find((h) => names.includes(normalizeHeader(h))) ?? "",
+          k === "quantity" ? quantityHeader(s.headers, mode) : s.headers.find((h) => names.includes(normalizeHeader(h))) ?? "",
         ]),
       ),
     );
-    setValidation(null);
+    setChecked(null);
   }
   async function open() {
     const p = await act<Preview | null>("excelOpen");
@@ -101,6 +139,31 @@ export function ExcelPage({ store }: { store: string }) {
     policy,
     store: store || undefined,
   };
+  const signature = JSON.stringify(input);
+  const validation = checked?.signature === signature ? checked.validation : null;
+  const review = validation?.stockReview;
+  const stockMode = mode === "stock";
+  const importDisabled = !!validation?.errors.length || !!validation?.duplicate || (stockMode && !review?.differences);
+
+  async function validateImport() {
+    setChecked(null);
+    const result = await act<Validation>("excelValidate", input);
+    setChecked({ signature, validation: result });
+  }
+  async function commitImport() {
+    if (importDisabled || !validation) return;
+    const confirmation = review ? t("stImportConfirm").replace("{count}", String(review.differences))
+      .replace("{store}", () => review.storeName) : t("commit");
+    if (!(await confirm(confirmation))) return;
+    try {
+      const result = await act<string>("excelCommit", { ...input, id: crypto.randomUUID(), stockReviewHash: review?.hash });
+      setMessage(result);
+      setChecked(null);
+    } catch (error) {
+      if (stockMode) setChecked(null);
+      throw error;
+    }
+  }
   return (
     <div
       className="drop-area"
@@ -242,7 +305,13 @@ export function ExcelPage({ store }: { store: string }) {
                   value={mode}
                   onChange={(e) => {
                     setMode(e.target.value);
-                    setValidation(null);
+                    if (e.target.value === "stock") {
+                      const counted = sheet.headers.find(h => countedHeaders.includes(normalizeHeader(h)));
+                      if (counted) setMapping(current => ({ ...current, quantity: counted }));
+                    } else if (countedHeaders.includes(normalizeHeader(mapping.quantity ?? ""))) {
+                      setMapping(current => ({ ...current, quantity: quantityHeader(sheet.headers, e.target.value) }));
+                    }
+                    setChecked(null);
                   }}
                 >
                   <option value="catalog">{t("catalog")}</option>
@@ -255,7 +324,7 @@ export function ExcelPage({ store }: { store: string }) {
                   value={policy}
                   onChange={(e) => {
                     setPolicy(e.target.value);
-                    setValidation(null);
+                    setChecked(null);
                   }}
                 >
                   <option value="create">{t("createOnly")}</option>
@@ -271,7 +340,7 @@ export function ExcelPage({ store }: { store: string }) {
                     );
                     if (temp) {
                       setMapping(JSON.parse(temp.mapping));
-                      setValidation(null);
+                      setChecked(null);
                     }
                   }}
                 >
@@ -296,7 +365,7 @@ export function ExcelPage({ store }: { store: string }) {
                     value={mapping[k] ?? ""}
                     onChange={(e) => {
                       setMapping({ ...mapping, [k]: e.target.value });
-                      setValidation(null);
+                      setChecked(null);
                     }}
                   >
                     <option value="">—</option>
@@ -325,18 +394,16 @@ export function ExcelPage({ store }: { store: string }) {
               >
                 {t("saveTemplate")}
               </HelpButton>
-              <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : ""} data-help-id="Excel.018"
+              <HelpButton data-help-disabled-reason={(busy) ? t("loading") : ""} data-help-id="Excel.018"
+                data-help-key={stockMode ? "stImportReview" : "validate"}
                 className="primary"
                 disabled={busy || missingHeaders.length > 0}
-                onClick={() => {
-                  void act<Validation>("excelValidate", input)
-                    .then(setValidation)
-                    .catch(() => {});
-                }}
+                onClick={() => void validateImport().catch(() => {})}
               >
                 {t("validate")}
               </HelpButton>
             </div>
+            {stockMode && <p className="footnote">{t("stImportReviewInstruction")}</p>}
           </section>
           {validation && (
             <section className="panel">
@@ -353,11 +420,12 @@ export function ExcelPage({ store }: { store: string }) {
                   headers={["#", t("errors")]}
                   rows={validation.errors
                     .slice(0, 100)
-                    .map((r) => [r.row, r.message])}
+                    .map((r) => [r.row, localizedMessage(r.message)])}
                 />
               ) : (
                 <p>{t("noErrors")}</p>
               )}
+              {review && <StockImportReviewTable key={review.hash} review={review} />}
               <div className="toolbar">
                 {!!validation.errors.length && (
                   <button data-help-id="Excel.019"
@@ -374,24 +442,13 @@ export function ExcelPage({ store }: { store: string }) {
                     {t("export")}
                   </button>
                 )}
-                <HelpButton data-help-disabled-reason={(busy) ? "Дождитесь завершения текущей операции." : (!!validation.errors.length) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : (validation.duplicate) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : ""} data-help-id="Excel.020"
+                <HelpButton data-help-disabled-reason={busy ? t("loading") : review && !review.differences ? t("stCountMatches") : importDisabled ? t("validate") : ""} data-help-id="Excel.020"
+                  data-help-key={stockMode ? "stImportApply" : "commit"}
                   className="primary"
-                  disabled={
-                    busy || !!validation.errors.length || validation.duplicate
-                  }
-                  onClick={() => {
-                    void (async () => {
-                      if (!(await confirm(t("commit")))) return;
-                      const result = await act<string>("excelCommit", {
-                        ...input,
-                        id: crypto.randomUUID(),
-                      });
-                      setMessage(result);
-                      setValidation(null);
-                    })().catch(() => {});
-                  }}
+                  disabled={busy || importDisabled}
+                  onClick={() => void commitImport().catch(() => {})}
                 >
-                  {t("commit")}
+                  {t(stockMode ? "stImportApply" : "commit")}
                 </HelpButton>
               </div>
             </section>
@@ -423,7 +480,7 @@ export function ExcelPage({ store }: { store: string }) {
           sheet={sheetName}
           change={(p) => {
             setPreview(p);
-            setValidation(null);
+            setChecked(null);
           }}
           close={() => setTools(false)}
         />
@@ -435,7 +492,7 @@ export function ExcelPage({ store }: { store: string }) {
           change={(p, nextSheet) => {
             setPreview(p);
             if (nextSheet) chooseSheet(p, nextSheet);
-            setValidation(null);
+            setChecked(null);
           }}
           close={() => setEditor(false)}
         />

@@ -18,6 +18,17 @@ export type StockCountPreview = {
   }[];
 };
 
+export const STOCK_IMPORT_REVIEW_PAGE = 100;
+export type StockImportReviewRow = StockCountPreview["rows"][number] & { sourceRow: number };
+export type StockImportReview = {
+  hash: string;
+  storeName: string;
+  total: number;
+  differences: number;
+  reserveShortages: number;
+  rows: StockImportReviewRow[];
+};
+
 // Остатки с резервами, движения, дополнительные поставщики товара и история цен.
 const movementKinds = [
   "receipt",

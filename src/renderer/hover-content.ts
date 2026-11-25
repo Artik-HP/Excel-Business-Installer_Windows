@@ -169,13 +169,15 @@ const stockCountHelp: Record<string, string> = {
   stCountEdit: "stCountEditHelp",
   stCountExport: "stCountExportHelp",
   stCountOnlyDifferences: "stCountFilterHelp",
+  stImportReview: "stImportReviewInstruction",
+  stImportApply: "stImportApplyHelp",
 };
 
 export function controlHelp(id: string, dynamicKey?: string, section?: string, lang: keyof typeof dictionaries = "ru") {
   const b = registry[id];
   if (!b) return undefined;
   const key = dynamicKey ?? b.key;
-  const topic = (b.topic && b.topic in helpTopics ? b.topic : key && fieldTopics[key] ? fieldTopics[key] : siteTopics[id] ?? (section && sections[section] ? sections[section] : key && keyTopics[key] ? keyTopics[key] : files[b.file.replace(".tsx", "")] ?? "appHelp")) as HelpId;
+  const topic = (key === "stImportReview" || key === "stImportApply" ? "stockCount" : b.topic && b.topic in helpTopics ? b.topic : key && fieldTopics[key] ? fieldTopics[key] : siteTopics[id] ?? (section && sections[section] ? sections[section] : key && keyTopics[key] ? keyTopics[key] : files[b.file.replace(".tsx", "")] ?? "appHelp")) as HelpId;
   const entry = helpTopics[topic];
   const labels: Record<string, string> = dictionaries[lang];
   const fieldHint = key && (id === "Forms.002" || id === "Forms.004") ? productHint(k => labels[k], key) : undefined;
