@@ -13,7 +13,10 @@ import {
   type Validation,
   type ProductInput,
 } from "../shared/contracts.js";
-import { STOCK_IMPORT_REVIEW_PAGE, type StockImportReview, type StockImportReviewRow } from "../shared/stock.js";
+import {
+  countedStockHeaders, stocktakeProductHeader, stocktakeStoreHeader, stocktakeUnitHeaders, STOCK_IMPORT_REVIEW_PAGE,
+  type StockImportReview, type StockImportReviewRow,
+} from "../shared/stock.js";
 import { normalizeHeader, scaled, mulDiv } from "./numbers.js";
 import { Ledger, fingerprint } from "./ledger.js";
 import { cellText, dateFormatFor, nativeRows, type NativeCell } from "./table/cell-values.js";
@@ -139,6 +142,21 @@ export class ExcelEngine {
     if (!file) throw new Error("Выберите файл повторно");
     const sheet = file.sheets.find((s) => s.name === p.sheet);
     if (!sheet) throw new Error("Лист не найден");
+    const stocktakeStore = sheet.headers.indexOf(stocktakeStoreHeader);
+    const stocktakeProduct = sheet.headers.indexOf(stocktakeProductHeader);
+    const countSheet = stocktakeStore >= 0 || stocktakeProduct >= 0;
+    const stocktakeUnit = countSheet
+      ? sheet.headers.findIndex(header => stocktakeUnitHeaders.includes(normalizeHeader(header)))
+      : -1;
+    if (countSheet) {
+      if (p.mode !== "stock") throw new Error("Для листа подсчёта выберите операцию «Остатки (инвентаризация)».");
+      if (stocktakeStore < 0 || stocktakeProduct < 0 || stocktakeUnit < 0)
+        throw new Error("Структура листа подсчёта изменена. Сформируйте новый лист.");
+      if (!countedStockHeaders.includes(normalizeHeader(p.mapping.quantity || "")))
+        throw new Error("Для листа подсчёта сопоставьте столбец фактического количества.");
+      if (p.mapping.cost || p.mapping.date)
+        throw new Error("Для листа подсчёта уберите сопоставление даты и себестоимости.");
+    }
     const identity = {
       file: file.hash,
       sheet: p.sheet,
@@ -188,6 +206,8 @@ export class ExcelEngine {
     for (let i = 0; i < sheet.rows.length; i++) {
       try {
         const row = sheet.rows[i];
+        if (countSheet && row[stocktakeStore] !== p.store)
+          throw new Error("Лист подсчёта относится к другой точке. Выберите точку, указанную в листе.");
         const read = (field: string) => {
           const col = sheet.headers.indexOf(p.mapping[field]);
           return col >= 0 ? (row[col]?.trim() ?? "") : "";
@@ -202,6 +222,10 @@ export class ExcelEngine {
           sku,
         );
         const old = existing ? this.ledger.product(existing.id) : undefined;
+        if (countSheet && old?.id !== row[stocktakeProduct])
+          throw new Error("Товар в листе подсчёта изменён. Сформируйте новый лист.");
+        if (countSheet && old?.unit !== row[stocktakeUnit])
+          throw new Error("Единица измерения в листе подсчёта изменилась. Сформируйте новый лист.");
         if (p.mode !== "catalog" && !old)
           throw new Error("Товар отсутствует в каталоге");
         if (p.mode !== "catalog" && old && !old.active)
@@ -581,7 +605,7 @@ export class ExcelEngine {
     );
     return options;
   }
-  async write(file: string, headers: string[], rows: NativeCell[][]) {
+  async write(file: string, headers: string[], rows: NativeCell[][], hiddenColumns: number[] = []) {
     await this.assertWritable(file);
     // CSV/TSV/TXT/JSON/XML/HTML/SQL: общий писатель (атомарная запись, защита от формул).
     if (path.extname(file).toLowerCase() !== ".xlsx") {
@@ -611,6 +635,7 @@ export class ExcelEngine {
     sheet.columns.forEach((c) => {
       c.width = 24;
     });
+    for (const column of hiddenColumns) sheet.getColumn(column).hidden = true;
     // Strings stay strings in XLSX; no untrusted cell is converted to a formula.
     // Старые «…<uuid>.tmp» от прерванной записи этого же файла (src/core/table/stale-temps.ts).
     await removeStaleSiblingTemps(file);

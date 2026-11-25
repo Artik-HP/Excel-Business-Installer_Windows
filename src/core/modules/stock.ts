@@ -6,6 +6,7 @@ import { availabilityRows } from "../availability.js";
 import { likePattern } from "../search-fold.js";
 import { MOVEMENT_TIME, RECEIPT_TIME_JOIN } from "../movement-time.js";
 import { bulkTransferItems, previewBulkTransfer, postBulkTransfer, selectBulkTransfer } from "../bulk-transfer.js";
+import { stocktakeProductHeader, stocktakeStoreHeader } from "../../shared/stock.js";
 import type {
   MovementPage,
   MovementRow,
@@ -13,6 +14,11 @@ import type {
 } from "../../shared/stock.js";
 
 type Movements = Parameters<NonNullable<Handlers["stockMovements"]>>[1];
+
+function countLanguage(svc: Service) {
+  const language = svc.db.one<{ value: string }>("SELECT value FROM settings WHERE key='language'")?.value;
+  return language === "uk" || language === "en" ? language : "ru";
+}
 
 const countExportLabels = {
   ru: {
@@ -97,8 +103,7 @@ export const stockHandlers: Handlers = {
     const review = svc.ledger.previewStockCount(input.count);
     if (review.hash !== input.hash)
       throw new Error("Остатки или резервы изменились. Сверьте фактическое количество и повторите проверку.");
-    const language = svc.db.one<{ value: string }>("SELECT value FROM settings WHERE key='language'")?.value;
-    const labels = countExportLabels[language === "uk" || language === "en" ? language : "ru"];
+    const labels = countExportLabels[countLanguage(svc)];
     const currency = svc.db.one<{ value: string }>("SELECT value FROM settings WHERE key='currency'")?.value ?? "UAH";
     const headers = labels.headers.map((header, i) => i === 10 ? header + " (" + currency + ")" : header);
     const checkedAt = new Date().toISOString();
@@ -107,6 +112,32 @@ export const stockHandlers: Handlers = {
       row.sku, row.name, row.unit, row.onHand / 1000, row.counted / 1000,
       row.difference / 1000, row.valueChange / 100, row.reserved / 1000,
     ]));
+    return ctx.file;
+  },
+  stockCountSheet: async (svc, input, ctx) => {
+    if (ctx.callerCapabilities && !ctx.callerCapabilities.includes("stock"))
+      throw new Error("Недостаточно прав для этого действия");
+    if (!ctx.file) return null;
+    assertDocumentOutput(ctx.file, svc.directory, ".xlsx");
+    const sheet = svc.db.readSnapshot(() => {
+      const store = svc.db.one<{ name: string }>("SELECT name FROM stores WHERE id=? AND active=1", input.store);
+      if (!store) throw new Error("Выберите активный магазин");
+      if (new Set(input.products).size !== input.products.length)
+        throw new Error("Выберите каждый товар только один раз.");
+      const { headers } = countExportLabels[countLanguage(svc)];
+      const columns = [headers[0], headers[4], headers[5], headers[6], headers[8]];
+      const rows = input.products.map(id => {
+        const product = svc.ledger.product(id);
+        if (!product.active) throw new Error("Товар архивирован: " + product.name);
+        const cells = [store.name, product.sku, product.name, product.unit];
+        // Leave the counted quantity cell empty and write the binding in columns F and G.
+        cells[5] = input.store;
+        cells[6] = product.id;
+        return cells;
+      });
+      return { columns, rows };
+    });
+    await svc.excel.write(ctx.file, [...sheet.columns, stocktakeStoreHeader, stocktakeProductHeader], sheet.rows, [6, 7]);
     return ctx.file;
   },
   bulkTransferItems: (svc,input) => bulkTransferItems(svc,input),

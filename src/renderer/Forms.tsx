@@ -388,10 +388,11 @@ export function DocumentForm({
   const [error, setError] = useState("");
   const { data, t, act, busy, confirm, money, quantity } = useUI();
   const [kind, setKind] = useState(sale ? "sale" : "receipt");
+  const [selectedStore, setSelectedStore] = useState(store);
   const counting = kind === "adjustment";
   const [review, setReview] = useState<{ count: StockCountInput; result: StockCountPreview } | null>(null);
   const [differencesOnly, setDifferencesOnly] = useState(false);
-  const [exportNotice, setExportNotice] = useState("");
+  const [exportNotice, setExportNotice] = useState<"sheet" | "review" | null>(null);
   const visibleReviewRows = review?.result.rows.filter(row => !differencesOnly || row.difference !== 0) ?? [];
   const reviewHeading = useRef<HTMLHeadingElement>(null);
   const reviewButton = useRef<HTMLButtonElement>(null);
@@ -415,6 +416,7 @@ export function DocumentForm({
     data.products.filter((p) => p.active),
   );
   const selectedProducts = lines.map((line) => line.product).join(",");
+  const countSheetDisabled = !selectedStore || lines.some(line => !line.product);
   const receiptIssues = kind === "receipt" ? receiptDraftIssues(lines, new Map(options.map((p) => [p.id, p.cost]))) : [];
   useEffect(() => {
     let valid = true;
@@ -512,7 +514,7 @@ export function DocumentForm({
       };
       const result = await act<StockCountPreview>("stockCountPreview", count);
       setDifferencesOnly(false);
-      setExportNotice("");
+      setExportNotice(null);
       setReview({ count, result });
       return;
     }
@@ -523,10 +525,23 @@ export function DocumentForm({
   async function exportReview() {
     if (!review || busy) return;
     setError("");
-    setExportNotice("");
+    setExportNotice(null);
     try {
       const file = await act<string | null>("stockCountExport", { count: review.count, hash: review.result.hash });
-      if (file) setExportNotice(t("stCountExportSaved"));
+      if (file) setExportNotice("review");
+    } catch (e) {
+      setError(errorText(e));
+    }
+  }
+  async function exportCountSheet() {
+    if (busy || countSheetDisabled) return;
+    setError("");
+    setExportNotice(null);
+    try {
+      const file = await act<string | null>("stockCountSheet", {
+        store: selectedStore, products: lines.map(line => line.product),
+      });
+      if (file) setExportNotice("sheet");
     } catch (e) {
       setError(errorText(e));
     }
@@ -548,7 +563,8 @@ export function DocumentForm({
         <fieldset className="document-form-fields" disabled={counting && (busy || review !== null)} hidden={review !== null}>
         <div className="form-grid">
           <Field label={t("store")} help="documentStore">
-            <select data-help-id="Forms.030" data-help-topic="documentStore" name="store" defaultValue={store} required>
+            <select data-help-id="Forms.030" data-help-topic="documentStore" name="store"
+              value={selectedStore} onChange={e => setSelectedStore(e.target.value)} required>
               <option value="">{t("selectStore")}</option>
               {data.stores
                 .filter((s) => s.active)
@@ -727,6 +743,16 @@ export function DocumentForm({
         >
           {t("addLine")}
         </button>
+        {counting && (
+          <div className="toolbar">
+            <HelpButton type="button" data-help-id="Forms.055" data-help-key="stCountSheet"
+              data-help-disabled-reason={busy ? t("loading") : countSheetDisabled ? t("stCountSheetSelect") : ""}
+              disabled={busy || countSheetDisabled} onClick={() => void exportCountSheet()}>
+              {t("stCountSheet")}
+            </HelpButton>
+            {exportNotice === "sheet" && <span role="status">{t("stCountSheetSaved")}</span>}
+          </div>
+        )}
         {sale && (
           <div className="sale-total">
             <Field label={t("discount")}>
@@ -761,7 +787,7 @@ export function DocumentForm({
                 {t("stCountExport")}
               </HelpButton>
             </div>
-            {exportNotice && <p role="status">{exportNotice}</p>}
+            {exportNotice === "review" && <p role="status">{t("stCountExportSaved")}</p>}
             <div className="table-wrap" role="region" aria-label={t("stCountReview")} tabIndex={0}>
               <table>
                 <thead><tr>

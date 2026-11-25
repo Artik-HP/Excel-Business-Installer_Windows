@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import ExcelJS from "exceljs";
 import { Service } from "../src/core/service";
 import { Database } from "../src/core/database";
-import type { StockCountInput } from "../src/shared/contracts";
+import type { StockCountInput, Validation } from "../src/shared/contracts";
 import { capabilityOf } from "../src/shared/permissions";
 import { allowedWithoutLicense } from "../src/shared/licensing";
 import { specFor } from "../src/shared/dialogs";
@@ -121,5 +121,103 @@ describe("stocktake review export", () => {
     const lang = language as "ru" | "uk" | "en";
     expect(controlHelp("Forms.054", undefined, undefined, lang)).toMatchObject({ topic: "stockCount", authored: true });
     expect(controlHelp("Forms.053", undefined, undefined, lang)?.text.length).toBeGreaterThan(40);
+  });
+});
+
+describe("physical count sheet", () => {
+  it("exports blank counting cells before any stock review and imports zero and fractional counts", async () => {
+    const { svc, dir, store, tea, loose } = setup();
+    const revision = svc.db.revision, file = path.join(dir, "count.xlsx");
+    expect(await svc.execute("stockCountSheet", { store: store.id, products: [tea.id, loose.id] }, file,
+      undefined, undefined, ["stock"])).toBe(file);
+    expect(svc.db.revision).toBe(revision);
+    const book = new ExcelJS.Workbook();
+    await book.xlsx.readFile(file);
+    const sheet = book.worksheets[0];
+    expect(sheet.getRow(1).values).toEqual([
+      undefined, "Магазин", "Артикул", "Товар", "Единица", "Фактически насчитано",
+      "StoreFlow Stocktake Store ID", "StoreFlow Stocktake Product ID",
+    ]);
+    expect(sheet.getColumn(6).hidden).toBe(true);
+    expect(sheet.getColumn(7).hidden).toBe(true);
+    expect(sheet.getCell("B2").value).toBe("00123");
+    expect(sheet.getCell("E2").value).toBeNull();
+    expect(sheet.getCell("E3").value).toBeNull();
+    const open = async () => {
+      const preview = await svc.excel.open(file);
+      return { token: preview.token, sheet: preview.sheets[0].name, store: store.id,
+        mode: "stock", policy: "create", mapping: { sku: "Артикул", quantity: "Фактически насчитано" } };
+    };
+    const blank = await svc.execute("excelValidate", await open()) as Validation;
+    expect(blank.stockReview).toBeUndefined();
+    expect(blank.errors.map(error => error.row)).toEqual([2, 3]);
+    sheet.getCell("E2").value = 0;
+    sheet.getCell("E3").value = 1.25;
+    await book.xlsx.writeFile(file);
+    const request = await open();
+    const review = (await svc.execute("excelValidate", request) as Validation).stockReview;
+    expect(review?.rows.map(row => row.counted)).toEqual([0, 1250]);
+    expect(svc.db.revision).toBe(revision);
+    await expect(svc.execute("excelCommit", { ...request, id: randomUUID(), stockReviewHash: review?.hash }))
+      .resolves.toBe("Импортировано: 2");
+    expect(svc.ledger.balance(store.id, tea.id).qty).toBe(0);
+    expect(svc.ledger.balance(store.id, loose.id).qty).toBe(1250);
+  });
+
+  it("blocks alternate stores, replacement SKUs, and unrelated import mappings", async () => {
+    const { svc, dir, store, tea, loose } = setup();
+    const other = svc.ledger.saveStore({ name: "Север", address: "", contact: "", active: true });
+    const file = path.join(dir, "count.xlsx");
+    await svc.execute("stockCountSheet", { store: store.id, products: [tea.id] }, file);
+    const book = new ExcelJS.Workbook();
+    await book.xlsx.readFile(file);
+    book.worksheets[0].getCell("E2").value = 1;
+    await book.xlsx.writeFile(file);
+    const open = async () => {
+      const preview = await svc.excel.open(file);
+      return { token: preview.token, sheet: preview.sheets[0].name, store: store.id,
+        mode: "stock", policy: "create", mapping: { sku: "Артикул", quantity: "Фактически насчитано" } };
+    };
+    const input = await open();
+    const revision = svc.db.revision;
+    const validate = (patch: Partial<typeof input>) =>
+      svc.execute("excelValidate", { ...input, ...patch }) as Promise<Validation>;
+    await expect(validate({ mode: "catalog" })).rejects.toThrow(/выберите операцию/);
+    await expect(validate({ mapping: { ...input.mapping, quantity: "Товар" } })).rejects.toThrow(/фактического количества/);
+    await expect(svc.execute("excelValidate", { ...input, mapping: { ...input.mapping, cost: "Фактически насчитано" } }))
+      .rejects.toThrow(/даты и себестоимости/);
+    const wrongStore = await validate({ store: other.id });
+    expect(wrongStore.errors).toMatchObject([{ row: 2, message: expect.stringContaining("другой точке") }]);
+    expect(wrongStore.stockReview).toBeUndefined();
+    await expect(svc.execute("excelCommit", {
+      ...input, store: other.id, id: randomUUID(), stockReviewHash: "a".repeat(64),
+    })).rejects.toThrow(/Исправьте ошибки/);
+    book.worksheets[0].getCell("B2").value = loose.sku;
+    await book.xlsx.writeFile(file);
+    const wrongProduct = await svc.execute("excelValidate", await open()) as Validation;
+    expect(wrongProduct.errors).toMatchObject([{ row: 2, message: expect.stringContaining("Товар в листе подсчёта изменён") }]);
+    book.worksheets[0].getCell("B2").value = tea.sku;
+    book.worksheets[0].getCell("D2").value = "kg";
+    await book.xlsx.writeFile(file);
+    const wrongUnit = await svc.execute("excelValidate", await open()) as Validation;
+    expect(wrongUnit.errors).toMatchObject([{ row: 2, message: expect.stringContaining("Единица измерения") }]);
+    expect(svc.db.revision).toBe(revision);
+  });
+
+  it("checks access, cancel, distinct products, and the output target", async () => {
+    const { svc, dir, store, tea } = setup();
+    const file = path.join(dir, "count.xlsx");
+    const input = { store: store.id, products: [tea.id] };
+    await expect(svc.execute("stockCountSheet", input, file, undefined, undefined, ["read"])).rejects.toThrow(/прав/);
+    await expect(svc.execute("stockCountSheet", input)).resolves.toBeNull();
+    await expect(svc.execute("stockCountSheet", { ...input, products: [tea.id, tea.id] }, file)).rejects.toThrow(/один раз/);
+    expect(fs.existsSync(file)).toBe(false);
+    const demo = path.join(dir, "demo.sqlite");
+    new Database(demo).close();
+    fs.linkSync(demo, file);
+    const before = fs.readFileSync(demo);
+    await expect(svc.execute("stockCountSheet", input, file)).rejects.toThrow(/перезаписать/);
+    expect(fs.readFileSync(demo)).toEqual(before);
+    expect(capabilityOf("stockCountSheet", input)).toBe("stock");
   });
 });

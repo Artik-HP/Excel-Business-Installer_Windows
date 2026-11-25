@@ -6,7 +6,10 @@ import { TradeWorkspace } from "./TradeWorkspace";
 import { FormulaWorkspace } from "./FormulaWorkspace";
 import { DataTools } from "./DataTools";
 import type { Preview, Validation, Mapping } from "../shared/contracts";
-import { STOCK_IMPORT_REVIEW_PAGE, type StockImportReview, type StockImportReviewRow } from "../shared/stock";
+import {
+  countedStockHeaders, stocktakeStoreHeader, STOCK_IMPORT_REVIEW_PAGE,
+  type StockImportReview, type StockImportReviewRow,
+} from "../shared/stock";
 import type { Key } from "./i18n";
 import { useUI, Table, Field, Modal, localizedMessage } from "./ui";
 // Same dictionary as the engine; these are suggestions, never implicit writes.
@@ -23,9 +26,8 @@ const labels: Record<string, string[]> = {
   supplier: ["поставщик", "постачальник"],
   date: ["дата", "date"],
 };
-const countedHeaders = ["фактически насчитано", "фактично нараховано", "counted quantity"];
 const quantityHeader = (headers: string[], mode: string) =>
-  (mode === "stock" ? headers.find(h => countedHeaders.includes(normalizeHeader(h))) : undefined) ??
+  (mode === "stock" ? headers.find(h => countedStockHeaders.includes(normalizeHeader(h))) : undefined) ??
   headers.find(h => labels.quantity.includes(normalizeHeader(h))) ?? "";
 
 function StockImportReviewTable({ review }: { review: StockImportReview }) {
@@ -92,11 +94,13 @@ export function ExcelPage({ store }: { store: string }) {
   function chooseSheet(p: Preview, name: string) {
     setSheet(name);
     const s = p.sheets.find((s) => s.name === name)!;
+    const nextMode = s.headers.includes(stocktakeStoreHeader) ? "stock" : mode;
+    if (mode !== nextMode) setMode(nextMode);
     setMapping(
       Object.fromEntries(
         Object.entries(labels).map(([k, names]) => [
           k,
-          k === "quantity" ? quantityHeader(s.headers, mode) : s.headers.find((h) => names.includes(normalizeHeader(h))) ?? "",
+          k === "quantity" ? quantityHeader(s.headers, nextMode) : s.headers.find((h) => names.includes(normalizeHeader(h))) ?? "",
         ]),
       ),
     );
@@ -306,9 +310,9 @@ export function ExcelPage({ store }: { store: string }) {
                   onChange={(e) => {
                     setMode(e.target.value);
                     if (e.target.value === "stock") {
-                      const counted = sheet.headers.find(h => countedHeaders.includes(normalizeHeader(h)));
+                      const counted = sheet.headers.find(h => countedStockHeaders.includes(normalizeHeader(h)));
                       if (counted) setMapping(current => ({ ...current, quantity: counted }));
-                    } else if (countedHeaders.includes(normalizeHeader(mapping.quantity ?? ""))) {
+                    } else if (countedStockHeaders.includes(normalizeHeader(mapping.quantity ?? ""))) {
                       setMapping(current => ({ ...current, quantity: quantityHeader(sheet.headers, e.target.value) }));
                     }
                     setChecked(null);

@@ -19,6 +19,10 @@ export type StockCountPreview = {
 };
 
 export const STOCK_IMPORT_REVIEW_PAGE = 100;
+export const stocktakeStoreHeader = "StoreFlow Stocktake Store ID";
+export const stocktakeProductHeader = "StoreFlow Stocktake Product ID";
+export const countedStockHeaders = ["фактически насчитано", "фактично нараховано", "counted quantity"];
+export const stocktakeUnitHeaders = ["единица", "одиниця", "unit"];
 export type StockImportReviewRow = StockCountPreview["rows"][number] & { sourceRow: number };
 export type StockImportReview = {
   hash: string;

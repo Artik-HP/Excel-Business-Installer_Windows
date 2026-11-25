@@ -9,6 +9,11 @@
     "label": "stCountExport",
     "handler": "exportReview"
   },
+  "Forms.055": {
+    "owner": "DocumentForm",
+    "label": "stCountSheet",
+    "handler": "exportCountSheet"
+  },
   "Analytics.001": {
     "owner": "AnalyticsPage",
     "label": "{t(label)}",

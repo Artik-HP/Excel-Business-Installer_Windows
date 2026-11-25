@@ -322,6 +322,7 @@ const coreActions = {
   stockCountPreview: stockCountSchema,
   stockCountPost: z.object({ count: stockCountSchema, hash: z.string().regex(/^[a-f0-9]{64}$/) }),
   stockCountExport: z.object({ count: stockCountSchema, hash: z.string().regex(/^[a-f0-9]{64}$/) }),
+  stockCountSheet: z.object({ store: id, products: z.array(id).min(1).max(500) }).strict(),
   returnSale: z.object({
     id,
     sale: id,

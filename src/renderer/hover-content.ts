@@ -168,6 +168,7 @@ const stockCountHelp: Record<string, string> = {
   stCountPost: "stCountReviewInstruction",
   stCountEdit: "stCountEditHelp",
   stCountExport: "stCountExportHelp",
+  stCountSheet: "stCountSheetHelp",
   stCountOnlyDifferences: "stCountFilterHelp",
   stImportReview: "stImportReviewInstruction",
   stImportApply: "stImportApplyHelp",

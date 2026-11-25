@@ -13,6 +13,13 @@
     "disabled": "{busy}",
     "topic": "stockCount"
   },
+  "Forms.055": {
+    "file": "Forms.tsx",
+    "tag": "button",
+    "key": "stCountSheet",
+    "disabled": "{busy || countSheetDisabled}",
+    "topic": "stockCount"
+  },
   "Analytics.001": {
     "file": "Analytics.tsx",
     "tag": "button",
