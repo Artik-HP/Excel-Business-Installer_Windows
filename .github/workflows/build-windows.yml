@@ -18,7 +18,8 @@ concurrency:
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 45
+    # One source Electron pass took 26 minutes on this runner before the packaged suite.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,19 +29,17 @@ jobs:
       - run: npm ci
       - name: Install optional Neon backend dependencies
         run: npm ci --prefix server/neon-bridge --ignore-scripts
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm test
+      # build:win runs typecheck, lint and the complete Vitest suite before packaging.
+      - name: Validate source and build installers (NSIS + Portable)
+        run: npm run build:win
+      - name: Verify packaged files (asar contents, version, bundled documents)
+        run: node scripts/verify-package.mjs release
       - name: UI tests (real Electron window)
         run: npm run test:ui
       - name: Dependency audit (runtime)
         run: npm audit --omit=dev --audit-level=high
       - name: Optional Neon backend dependency audit
         run: npm audit --prefix server/neon-bridge --omit=dev --audit-level=high
-      - name: Build installers (NSIS + Portable)
-        run: npm run build:win
-      - name: Verify packaged files (asar contents, version, bundled documents)
-        run: node scripts/verify-package.mjs release
       - name: Build an isolated verification artifact for license mutation tests
         shell: pwsh
         run: |

@@ -583,7 +583,7 @@ export function AssistantPage() {
         </button>
         <HelpButton data-help-disabled-reason={(!hasPreview) ? "Сначала получите актуальный предпросмотр без ошибок и выберите результат." : ""} data-help-id="Assistant.011"
           aria-pressed={workspaceView === "preview" && hasPreview}
-          aria-controls="as-preview-workspace"
+          aria-controls={hasPreview ? "as-preview-workspace" : undefined}
           disabled={!hasPreview}
           onClick={() => setWorkspaceView("preview")}
         >

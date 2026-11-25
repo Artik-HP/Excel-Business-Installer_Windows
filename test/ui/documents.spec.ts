@@ -356,8 +356,9 @@ test("documents: changing the source immediately invalidates an issued preview a
   await page.getByRole("button", { name: "Сформировать документ" }).click();
   const save = page.getByRole("button", { name: "Сохранить PDF" });
   await expect(save).toBeEnabled();
-  await page.clock.install();
-  await page.clock.pauseAt(new Date());
+  const now = Date.now();
+  await page.clock.install({ time: now });
+  await page.clock.pauseAt(now + 60_000);
   await receipts.nth(1).check();
   await expect(save).toBeDisabled();
   await expect(preview).toContainText("Заполните поля слева");

@@ -1709,8 +1709,9 @@ main:has(.assistant-page) > .page-heading {
 .as-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   flex: 1;
-  min-height: 0;
+  min-height: 220px;
   gap: 14px;
 }
 .as-workspace.has-preview {
@@ -1750,8 +1751,6 @@ main:has(.assistant-page) > .page-heading {
 }
 .assistant-page .as-composer {
   flex: 0 0 auto;
-  position: sticky;
-  bottom: 0;
   max-height: 60%;
   overflow-y: auto;
   border: 0;

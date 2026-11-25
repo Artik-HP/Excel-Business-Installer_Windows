@@ -199,6 +199,7 @@ test.afterEach(async () => {
 });
 
 test("conversation greets, remembers earlier messages and survives navigation and restart", async () => {
+  await page.setViewportSize({ width: 1000, height: 700 });
   await send("Привет! Меня зовут Артик.");
   await expect(log()).toContainText("Привет! Я помогу");
   await finish();
@@ -209,6 +210,7 @@ test("conversation greets, remembers earlier messages and survives navigation an
   const logBox = await log().boundingBox();
   const inputBox = await input().boundingBox();
   expect(logBox!.y + logBox!.height).toBeLessThan(inputBox!.y);
+  await expect(page.getByRole("button", { name: "Результат", exact: true })).not.toHaveAttribute("aria-controls");
   expect(seen[1].messages.slice(1).map((m) => m.content)).toEqual([
     "Привет! Меня зовут Артик.",
     "Привет! Я помогу с вопросами и задачами StoreFlow.",
