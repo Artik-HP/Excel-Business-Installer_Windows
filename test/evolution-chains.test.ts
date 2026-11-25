@@ -1,5 +1,6 @@
 import {afterEach,expect,it} from "vitest";
 import fs from "node:fs";
+import {unitDirectory} from "./unit-directory";
 import path from "node:path";
 import {randomUUID,createHash} from "node:crypto";
 import ExcelJS from "exceljs";
@@ -11,9 +12,9 @@ import {readTradeSession,writeTradeSession,compareTradeSession} from "../src/cor
 import {allocationRuleSchema,type TradeDraft} from "../src/shared/trading";
 import {Database} from "../src/core/database";
 
-const services:Service[]=[],dirs:string[]=[];
-afterEach(()=>{for(const s of services.splice(0)){s.workflow.dispose();s.db.close();}for(const dir of dirs.splice(0))fs.rmSync(dir,{recursive:true,force:true});});
-function setup(){const parent=path.resolve("local-work/profiles/553-chains");fs.mkdirSync(parent,{recursive:true});const dir=fs.mkdtempSync(path.join(parent,"p-"));dirs.push(dir);const svc=new Service(dir);services.push(svc);return {svc,dir};}
+const services:Service[]=[];
+afterEach(()=>{for(const s of services.splice(0)){s.workflow.dispose();s.db.close();}});
+function setup(){const dir=unitDirectory("sf-chain-");const svc=new Service(dir);services.push(svc);return {svc,dir};}
 const sha=(file:string)=>createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 
 it("D4 imports a changed price map, compares one snapshot, and receives a partial order exactly once",async()=>{
@@ -51,8 +52,7 @@ it("D5 preserves identifiers, date/number types, formula source, session diff, e
   // Declared modes: working table stores formula text, original-copy preserves formula and source bytes.
   // Stock oracle: 10 receipts at1.00 => qty10000/value1000; writeoff1 then restore => same original ledger.
   const {svc}=setup(),l=svc.ledger;
-  const base=path.resolve("local-work/example/553");fs.mkdirSync(base,{recursive:true});
-  const short=fs.mkdtempSync(path.join(base,"d5-")),source=path.join(short,"in.xlsx"),saved=path.join(short,"work.sftsession"),output=path.join(short,"out.xlsx"),original=path.join(short,"original.xlsx");
+  const short=unitDirectory("sf-d5-"),source=path.join(short,"in.xlsx"),saved=path.join(short,"work.sftsession"),output=path.join(short,"out.xlsx"),original=path.join(short,"original.xlsx");
   const b=new ExcelJS.Workbook(),s=b.addWorksheet("Data");s.addRows([["SKU","Store","Stock","Date","Value","Formula"],["00123","A",10,new Date("2026-11-18T00:00:00.000Z"),12.5,{formula:"E2*2",result:25}]]);s.getCell("D2").numFmt="yyyy-mm-dd";await b.xlsx.writeFile(source);
   const sourceHash=sha(source),session=await openTradeFiles([source]),view=tradeView(session);
   const draft:TradeDraft={selected:view.tables.map(t=>t.id),table:view.tables[0].id,mapping:{},rules:[allocationRuleSchema.parse({name:"D5"})],blankNumbers:"reject",scope:"store",excelVersion:"2007",search:"",onlyPurchase:false};
@@ -70,5 +70,4 @@ it("D5 preserves identifiers, date/number types, formula source, session diff, e
   await svc.backupCenter.restore(preview.token,["database"],true);
   expect(svc.db.one("SELECT qty,value FROM balances WHERE product=? AND store=?",product.id,store.id)).toMatchObject({qty:10000,value:1000});
   expect(Database.diagnose(svc.db.file,true).issues).toEqual([]);
-  fs.writeFileSync("local-work/stages/20261118-553/D5-files.json",JSON.stringify({at:new Date().toISOString(),files:[source,saved,output,original].map(file=>({file,sha256:sha(file)})),stock:{qty:10000,value:1000},office:"NOT_RUN: library round-trip only"},null,2));
 });

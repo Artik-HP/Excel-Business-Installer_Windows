@@ -1,18 +1,16 @@
-import { describe, it, expect, afterEach } from "vitest";
-import fs from "node:fs";
+import { unitDirectory } from "./unit-directory";
+import { describe, it, expect } from "vitest";
 import path from "node:path";
 import { modelCatalog } from "../src/core/integrations/model-catalog";
 import { Integrations } from "../src/core/integrations";
 import { IntegrationStore } from "../src/core/integrations/store";
 import { llmConfig } from "../src/shared/integrations";
 import type { FetchLike } from "../src/core/integrations/http";
-const base = path.resolve("local-work/stages/20261102-commercial/model-tests"); fs.mkdirSync(base, { recursive: true });
-const dirs: string[] = [];
-afterEach(() => { for (const dir of dirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true }); });
+
 const config = llmConfig.parse({ baseUrl: "https://openrouter.ai/api/v1", model: "primary" });
 const catalog = { data: [{ id: "primary", name: "Primary", context_length: 10000, pricing: { prompt: "0.000001", completion: "0.000002" } }, { id: "secondary", pricing: { prompt: "0.000001", completion: "0.000002" } }] };
 function fixture(patch: Record<string, unknown> = {}, replies: Response[] = []) {
-  const dir = fs.mkdtempSync(path.join(base, "p-")); dirs.push(dir);
+  const dir = unitDirectory("sf-model-");
   const calls: { url: string; body?: string }[] = [];
   const fetcher: FetchLike = async (url, init) => { calls.push({ url: String(url), body: init.body }); return String(url).endsWith("/models") ? Response.json(catalog) : replies.shift() ?? Response.json({ choices: [{ message: { content: "test answer" } }], usage: { prompt_tokens: 5, completion_tokens: 2, cost: 0.001 } }); };
   const store = new IntegrationStore(path.join(dir, "i.json"), { available: () => true, encrypt: value => Buffer.from(value), decrypt: value => value.toString() });

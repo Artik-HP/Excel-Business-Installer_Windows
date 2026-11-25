@@ -1,13 +1,12 @@
-import { test, expect, _electron, type ElectronApplication, type Page } from "@playwright/test";
+import { expect, _electron, type ElectronApplication, type Page } from "@playwright/test";
+import { test } from "./profile-fixture";
 import fs from "node:fs";
 import path from "node:path";
 import ExcelJS from "exceljs";
 
 let app: ElectronApplication, page: Page, profile: string;
-test.beforeEach(async () => {
-  const root = path.resolve("local-work/stages/20261103-full-audit/ui");
-  fs.mkdirSync(root, { recursive: true });
-  profile = fs.mkdtempSync(path.join(root, "p-"));
+test.beforeEach(async ({ profile: testProfile }) => {
+  profile = testProfile;
   if (process.env.STOREFLOW_PACKAGED_EXE && !process.env.STOREFLOW_VERIFICATION_ROOT)
     throw new Error("Packaged mutation tests require isolated verification anchors");
   const env = Object.fromEntries(Object.entries(process.env).filter((e): e is [string, string] => e[1] !== undefined));
@@ -57,7 +56,7 @@ test("preflight locks its parameters until a pending file selection completes", 
   await expect(dialog.getByLabel("Операция проверки", { exact: true })).toBeEnabled();
   await expect(dialog.getByRole("heading", { name: "Проверенные требования выполнены" })).toBeVisible();
 });
-test("editor changes flow into formula export with a clear notice and preserved source", async () => {
+test("editor changes flow into formula export with a clear notice and preserved source", async ({}, testInfo) => {
   const source = await workbook(), before = fs.readFileSync(source), output = path.join(profile, "working-formula.xlsx");
   await app.evaluate(({ dialog }, f) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath: f }); }, output);
   await page.locator("nav").getByRole("button", { name: "Excel", exact: true }).click();
@@ -82,5 +81,5 @@ test("editor changes flow into formula export with a clear notice and preserved 
   expect(saved.getWorksheet("Первый")!.getCell("D2").formula).toBe("1+1");
   expect(saved.worksheets).toHaveLength(2);
   expect(fs.readFileSync(source)).toEqual(before);
-  await page.screenshot({ path: path.join(profile, "working-formula.png") });
+  await page.screenshot({ path: testInfo.outputPath("working-formula.png") });
 });

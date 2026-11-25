@@ -1,16 +1,15 @@
 import { test as base } from "@playwright/test";
 import fs from "node:fs/promises";
 import path from "node:path";
+import os from "node:os";
 
 export const test = base.extend<{ profile: string }>({
   profile: async ({}, use) => {
-    const parent = path.resolve("local-work/profiles/ui-tests");
-    await fs.mkdir(parent, { recursive: true });
-    const profile = await fs.mkdtemp(path.join(parent, "p-"));
+    const profile = await fs.mkdtemp(path.join(os.tmpdir(), "sf-ui-"));
     try {
       await use(profile);
     } finally {
-      await fs.rm(profile, { recursive: true, maxRetries: 4, retryDelay: 150 });
+      await fs.rm(profile, { recursive: true, force: true, maxRetries: 4, retryDelay: 150 });
     }
   },
 });

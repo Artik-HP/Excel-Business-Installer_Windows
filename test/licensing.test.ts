@@ -1,3 +1,4 @@
+import { unitDirectory } from "./unit-directory";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash, generateKeyPairSync, sign, randomUUID } from "node:crypto";
@@ -8,13 +9,12 @@ import { actions } from "../src/shared/contracts";
 import { Service } from "../src/core/service";
 import { workflowDef } from "../src/shared/workflow";
 
-const root = path.resolve("local-work/stages/20261101-hover-trial/unit"); fs.mkdirSync(root, { recursive: true });
 const keys = generateKeyPairSync("ed25519");
 const publicKey = keys.publicKey.export({ type: "spki", format: "pem" }).toString();
 const services: Service[] = [];
 afterEach(() => { vi.restoreAllMocks(); for (const s of services.splice(0)) { s.workflow.dispose(); s.db.close(); } });
 function setup(start = true) {
-  const dir = fs.mkdtempSync(path.join(root, "p-"));
+  const dir = unitDirectory("sf-lic-");
   let now = Date.UTC(2026, 10, 1, 10);
   const options = { files: [path.join(dir, "outside-db/a.json"), path.join(dir, "mirror/b.json")], publicKey, start, clock: () => now, monotonic: () => 0 };
   const access = new Licensing(options);

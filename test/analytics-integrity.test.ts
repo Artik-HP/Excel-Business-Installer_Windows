@@ -1,5 +1,5 @@
+import { unitDirectory } from "./unit-directory";
 import { afterEach, describe, expect, it } from "vitest";
-import fs from "node:fs";
 import path from "node:path";
 import { Service } from "../src/core/service";
 import { validateDefinition } from "../src/core/reportbuilder";
@@ -9,24 +9,20 @@ import type { ReportDefinitionInput } from "../src/shared/analysis";
 import { DatabaseSync } from "node:sqlite";
 import ExcelJS from "exceljs";
 
-const root = path.resolve("local-work/stages/20261104-analytics-552/unit-profiles");
-const profiles: { dir: string; service: Service }[] = [];
+const services: Service[] = [];
 const definition = (patch: Partial<ReportDefinitionInput> = {}): ReportDefinitionInput => ({
   dataset: "stock", groupBy: ["sku"], measures: ["value"], limit: 1, ...patch,
 });
 afterEach(() => {
-  for (const { dir, service } of profiles.splice(0)) {
+  for (const service of services.splice(0)) {
     service.workflow.dispose();
     service.db.close();
-    if (!dir.startsWith(root + path.sep)) throw Error("Unexpected test profile path");
-    fs.rmSync(dir, { recursive: true, force: true });
   }
 });
 function shop() {
-  fs.mkdirSync(root, { recursive: true });
-  const dir = fs.mkdtempSync(path.join(root, "report-"));
+  const dir = unitDirectory("sf-analytics-report-");
   const service = new Service(dir);
-  profiles.push({ dir, service });
+  services.push(service);
   const store = service.ledger.saveStore({ name: "Тестовый склад", address: "", contact: "", active: true });
   return { service, store };
 }

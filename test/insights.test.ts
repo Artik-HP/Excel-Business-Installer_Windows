@@ -1,3 +1,4 @@
+import { unitDirectory } from "./unit-directory";
 import {afterEach,describe,expect,it,vi} from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -9,11 +10,10 @@ import {insightsActions} from "../src/shared/insights";
 import {actions} from "../src/shared/contracts";
 import {roleCapabilities} from "../src/shared/permissions";
 
-const services:Service[]=[],dirs:string[]=[];
-afterEach(()=>{vi.useRealTimers();for(const s of services.splice(0)){s.workflow.dispose();s.db.close();}for(const d of dirs.splice(0))fs.rmSync(d,{recursive:true,force:true});});
+const services:Service[]=[];
+afterEach(()=>{vi.useRealTimers();for(const s of services.splice(0)){s.workflow.dispose();s.db.close();}});
 function setup(unit:"pcs"|"kg"="pcs") {
-  const parent=path.resolve("local-work/profiles/553-unit");fs.mkdirSync(parent,{recursive:true});
-  const dir=fs.mkdtempSync(path.join(parent,"p-"));dirs.push(dir);const svc=new Service(dir);services.push(svc);
+  const dir=unitDirectory("sf-insight-");const svc=new Service(dir);services.push(svc);
   const l=svc.ledger, a=l.saveStore({name:"A",address:"",contact:"",active:true}),b=l.saveStore({name:"B",address:"",contact:"",active:true});
   const supplier=l.saveSupplier({name:"Поставщик",contact:""});
   const p=l.saveProduct({sku:"00123",name:"Пример",unit,cost:unit==="pcs"?10000:8000,price:unit==="pcs"?15000:12000,supplier:supplier.id,minimum:unit==="pcs"?8000:0,maximum:unit==="pcs"?15000:0});

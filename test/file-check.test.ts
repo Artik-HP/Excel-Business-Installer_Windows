@@ -1,3 +1,4 @@
+import { unitDirectory } from "./unit-directory";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -7,11 +8,10 @@ import { afterEach, describe, expect, it } from "vitest";
 import { Service } from "../src/core/service";
 import { fileCheckActions, type FileCheck } from "../src/shared/file-check";
 import { checkFile } from "../src/core/file-check";
-const root = path.resolve("local-work/stages/20261101-hover-trial/file-tests"); fs.mkdirSync(root, { recursive: true });
 const services: Service[] = [];
 afterEach(() => { for (const s of services.splice(0)) { s.workflow.dispose(); s.db.close(); } });
 const hash = (file: string) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
-function setup() { const dir = fs.mkdtempSync(path.join(root, "p-")); const svc = new Service(path.join(dir, "data")); services.push(svc); return { dir, svc }; }
+function setup() { const dir = unitDirectory("sf-file-"); const svc = new Service(path.join(dir, "data")); services.push(svc); return { dir, svc }; }
 async function book(file: string, merge = false) { const b = new ExcelJS.Workbook(), s = b.addWorksheet("Товары"); s.addRow(["SKU", "Название", "Количество"]); s.addRow(["A", "Чай", 2]); if (merge) s.mergeCells("B2:C2"); await b.xlsx.writeFile(file); }
 describe("operation-specific file preflight", () => {
   it("accepts a merged workbook for chat reading, rejects strict import without modifying file or DB", async () => {

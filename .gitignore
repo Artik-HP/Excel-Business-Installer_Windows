@@ -1,6 +1,9 @@
 node_modules/
 dist/
 release/
+/release-msi/
+/installer-evidence/
+/coverage/
 local-work/
 /*.lnk
 test-results/

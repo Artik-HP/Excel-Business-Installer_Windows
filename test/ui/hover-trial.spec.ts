@@ -1,10 +1,10 @@
-import { test, expect, _electron, type ElectronApplication, type Page } from "@playwright/test";
+import { expect, _electron, type ElectronApplication, type Page } from "@playwright/test";
+import { test } from "./profile-fixture";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import ExcelJS from "exceljs";
 let app: ElectronApplication, page: Page, profile: string;
-const stage = path.resolve("local-work/stages/20261101-hover-trial/ui");
 const call = <T>(action: string, input: unknown = {}) => page.evaluate(([a, i]) => window.storeflow.call<T>(a as never, i), [action, input] as const);
 const nav = (name: string) => page.locator("nav").getByRole("button", { name, exact: true }).click();
 async function launch() {
@@ -29,7 +29,10 @@ function nearExpiry(remainingMs: number) {
     record.checksum = createHash("sha256").update(JSON.stringify(record.data)).digest("hex"); fs.writeFileSync(file, JSON.stringify(record));
   }
 }
-test.beforeEach(async () => { fs.mkdirSync(stage, { recursive: true }); profile = fs.mkdtempSync(path.join(stage, "p-")); await launch(); });
+test.beforeEach(async ({ profile: testProfile }) => {
+  profile = testProfile;
+  await launch();
+});
 test.afterEach(async () => { await app?.close(); });
 
 test("primary hover delay, one popup, pointer entry, article and command keep their behavior", async () => {

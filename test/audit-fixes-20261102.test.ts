@@ -1,3 +1,4 @@
+import { unitDirectory } from "./unit-directory";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -22,18 +23,14 @@ import { readTradeSession, writeTradeSession } from "../src/core/trading/session
 import { TradeRecoveryStore } from "../src/core/trading/recovery";
 import { allocationRuleSchema } from "../src/shared/trading";
 
-const root = path.resolve("local-work/stages/20261102-audit-fixes/unit");
-fs.mkdirSync(root, { recursive: true });
-const directories: string[] = [];
 const services: Service[] = [];
 function temp() {
-  const dir = fs.mkdtempSync(path.join(root, "case-")); directories.push(dir); return dir;
+  return unitDirectory("sf-audit-case-");
 }
 const cipher = { available: () => true, encrypt: (s: string) => Buffer.from(s), decrypt: (s: Buffer) => s.toString() };
 afterEach(() => {
   vi.restoreAllMocks();
   for (const svc of services.splice(0)) { svc.workflow.dispose(); svc.db.close(); }
-  for (const dir of directories.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
 });
 
 it("F01 restores a valid session and recovery checkpoint through a canonicalized TEMP junction", async () => {

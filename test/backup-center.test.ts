@@ -1,3 +1,4 @@
+import { unitDirectory } from "./unit-directory";
 import fs from "node:fs";
 import path from "node:path";
 import { randomUUID, createHash } from "node:crypto";
@@ -8,17 +9,13 @@ import { BackupCenter } from "../src/core/backup-center";
 import { backupCenterActions, backupPolicy } from "../src/shared/backups";
 import { Database } from "../src/core/database";
 
-const root = path.resolve("local-work/stages/20261102-commercial/bt");
-fs.mkdirSync(root, { recursive: true });
 const services: Service[] = [];
-const directories: string[] = [];
 afterEach(() => {
   vi.restoreAllMocks();
   for (const service of services.splice(0)) { service.workflow.dispose(); service.db.close(); }
-  for (const dir of directories.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
 });
 function setup() {
-  const dir = fs.mkdtempSync(path.join(root, "p-")); directories.push(dir);
+  const dir = unitDirectory("sf-bt-");
   const svc = new Service(path.join(dir, "p")); services.push(svc);
   let now = Date.UTC(2026, 10, 2, 10);
   const center = new BackupCenter(svc, { now: () => now });

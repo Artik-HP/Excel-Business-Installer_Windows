@@ -1,3 +1,4 @@
+import { unitDirectory } from "./unit-directory";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,15 +9,12 @@ import { connectorJson, redactConnectorData } from "../src/core/connectors/http"
 import type { Cipher } from "../src/core/integrations/store";
 import type { FetchLike } from "../src/core/integrations/http";
 
-const dirs: string[] = [];
-const testRoot = path.resolve("local-work/stages/20261102-commercial/connector-tests");
 const TOKEN = "test-only-connector-secret";
 const cipher: Cipher = { available: () => true, encrypt: value => Buffer.from([...value].reverse().join("")), decrypt: value => [...value.toString()].reverse().join("") };
 afterEach(() => {
   vi.useRealTimers();
-  for (const dir of dirs.splice(0)) { if (!dir.startsWith(testRoot + path.sep)) throw new Error("Unsafe test cleanup"); fs.rmSync(dir, { recursive: true, force: true }); }
 });
-function tempFile() { fs.mkdirSync(testRoot, { recursive: true }); const dir = fs.mkdtempSync(path.join(testRoot, "case-")); dirs.push(dir); return path.join(dir, "connectors.json"); }
+function tempFile() { const dir = unitDirectory("sf-connector-case-"); return path.join(dir, "connectors.json"); }
 const config = (change: Partial<ConnectorConfig> = {}) => connectorConfigSchema.parse({ baseUrl: "https://example.invalid/odata/standard.odata", owner: "owner", repo: "repo", projectId: "project", resourceId: "resource", teamId: "team", entity: "Catalog_Products", ...change });
 function fixture(id: ConnectorId = "github", data: unknown = [], change: Partial<ConnectorConfig> = {}, status = 200) {
   const file = tempFile(), store = new ConnectorStore(file, cipher), seen: { url: string; init: Parameters<FetchLike>[1] }[] = [];

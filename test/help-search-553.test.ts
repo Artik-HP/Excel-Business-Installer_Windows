@@ -9,8 +9,6 @@ describe("fixed engineering help search set (20 tuning / 10 control)",()=>{
     const results=questions.map(q=>({...q,top:searchGuide(book,q.question).slice(0,3).map(r=>r.section.title)}));
     const hits=results.filter(r=>r.top.includes(r.expected));
     const control=hits.filter(r=>r.split==="control");
-    fs.mkdirSync("local-work/stages/20261118-553",{recursive:true});
-    fs.writeFileSync("local-work/stages/20261118-553/help-search-results.json",JSON.stringify({at:new Date().toISOString(),hits:hits.length,control:control.length,results},null,2));
     expect(hits.length,JSON.stringify(results.filter(r=>!r.top.includes(r.expected)))).toBeGreaterThanOrEqual(27);
     expect(control.length).toBeGreaterThanOrEqual(9);
   });

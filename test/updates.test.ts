@@ -1,13 +1,11 @@
-import { describe, it, expect, afterEach } from "vitest";
+import { unitDirectory } from "./unit-directory";
+import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { Updates, newerVersion } from "../src/core/updates";
 import type { FetchLike } from "../src/core/integrations/http";
-const root = path.resolve("local-work/stages/20261102-commercial/update-tests");
-fs.mkdirSync(root, { recursive: true });
-const dirs: string[] = [];
-afterEach(() => { for (const dir of dirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true }); });
+
 const bytes = Buffer.from("synthetic test installer bytes");
 const digest = createHash("sha256").update(bytes).digest("hex");
 const prefix = "https://github.com/Artik-HP/Excel-Business-Installer_Windows/releases/";
@@ -16,7 +14,7 @@ function release(overrides: Record<string, unknown> = {}) {
     assets: [{ id: 1, name: "StoreFlow-Setup-5.5.0.exe", size: bytes.length, digest: "sha256:" + digest, browser_download_url: prefix + "download/v5.5.0/StoreFlow-Setup-5.5.0.exe" }], ...overrides };
 }
 function setup(responses: Response[], signature: "valid" | "invalid" | "unsigned" = "unsigned") {
-  const dir = fs.mkdtempSync(path.join(root, "case-")); dirs.push(dir);
+  const dir = unitDirectory("sf-update-case-");
   const calls: { url: string; init: RequestInit | undefined }[] = [];
   const fetcher: FetchLike = async (url, init) => { calls.push({ url: String(url), init }); const response = responses.shift(); if (!response) throw new Error("unexpected request"); return response; };
   const updates = new Updates(dir, "5.4.0", fetcher, async () => ({ signature, publisher: signature === "valid" ? "Test publisher" : null }));

@@ -1,3 +1,4 @@
+import { unitDirectory } from "./unit-directory";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -5,14 +6,13 @@ import { afterEach, describe, expect, it } from "vitest";
 import { randomUUID, createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { Licensing, validateLicense } from "../src/core/licensing";
 const { LicenseDesk } = await import(pathToFileURL(path.resolve("license-manager/store.mjs")).href);
-const root = path.resolve("local-work/stages/20261102-license-system/unit"); fs.mkdirSync(root, { recursive: true });
-const opened: { close(): void }[] = [], directories: string[] = [];
+const opened: { close(): void }[] = [];
 function profileCipher() {
   const key = randomBytes(32);
   return { available: () => true, encrypt(value: string) { const iv = randomBytes(12), c = createCipheriv("aes-256-gcm", key, iv); return Buffer.concat([iv, c.update(value), c.final(), c.getAuthTag()]); }, decrypt(value: Buffer) { const c = createDecipheriv("aes-256-gcm", key, value.subarray(0, 12)); c.setAuthTag(value.subarray(-16)); return Buffer.concat([c.update(value.subarray(12, -16)), c.final()]).toString(); } };
 }
-afterEach(() => { for (const item of opened.splice(0)) item.close(); for (const directory of directories.splice(0)) fs.rmSync(directory, { recursive: true, force: true }); });
-function setup() { const directory = fs.mkdtempSync(path.join(root, "desk-")), cipher = profileCipher(); directories.push(directory); let now = Date.UTC(2026, 10, 2, 12); const desk = new LicenseDesk(directory, cipher, () => now); opened.push(desk); desk.initialize(); return { desk, directory, cipher, now: () => now, advance: (ms: number) => { now += ms; } }; }
+afterEach(() => { for (const item of opened.splice(0)) item.close(); });
+function setup() { const directory = unitDirectory("sf-desk-desk-"), cipher = profileCipher(); let now = Date.UTC(2026, 10, 2, 12); const desk = new LicenseDesk(directory, cipher, () => now); opened.push(desk); desk.initialize(); return { desk, directory, cipher, now: () => now, advance: (ms: number) => { now += ms; } }; }
 describe("offline administrative issuance", () => {
   it.each([["trial", 3], ["monthly", 30], ["quarterly", 90], ["annual", 365]])("%s has exactly %s days and activates in the client", (plan, days) => {
     const t = setup(), license = t.desk.issue({ owner: "Synthetic customer", plan })[0];

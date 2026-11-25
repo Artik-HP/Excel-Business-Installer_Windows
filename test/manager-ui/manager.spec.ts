@@ -1,27 +1,27 @@
-import { test, expect, _electron, type ElectronApplication, type Page } from "@playwright/test";
+import { expect, _electron, type ElectronApplication, type Page } from "@playwright/test";
+import { test } from "../ui/profile-fixture";
 import fs from "node:fs";
 import path from "node:path";
 let app: ElectronApplication, page: Page, profile: string;
 let previousClipboard = "";
-const root = path.resolve("local-work/profiles");
 async function launch() {
   const env = Object.fromEntries(Object.entries(process.env).filter((v): v is [string, string] => v[1] !== undefined)); delete env.ELECTRON_RUN_AS_NODE; env.STOREFLOW_MANAGER_TEST_DATA = profile;
   app = await _electron.launch({ executablePath: process.env.STOREFLOW_MANAGER_QA_EXE, args: process.env.STOREFLOW_MANAGER_QA_EXE ? ["--manager-qa"] : ["license-manager"], env });
   page = await app.firstWindow(); await expect(page.getByRole("heading", { name: "Excel Business License Manager", exact: true })).toBeVisible();
   await app.evaluate(({ dialog }) => { dialog.showMessageBox = async () => ({ response: 1, checkboxChecked: false }); });
 }
-test.beforeEach(async () => { fs.mkdirSync(root, { recursive: true }); profile = fs.mkdtempSync(path.join(root, "manager-qa-")); await launch(); previousClipboard = await app.evaluate(({ clipboard }) => clipboard.readText()); await page.getByRole("button", { name: "Создать центр выпуска", exact: true }).click(); await expect(page.getByRole("heading", { name: "Главная панель", exact: true })).toBeVisible(); });
+test.beforeEach(async ({ profile: testProfile }) => {
+  profile = testProfile; await launch(); previousClipboard = await app.evaluate(({ clipboard }) => clipboard.readText()); await page.getByRole("button", { name: "Создать центр выпуска", exact: true }).click(); await expect(page.getByRole("heading", { name: "Главная панель", exact: true })).toBeVisible(); });
 test.afterEach(async () => { await app?.evaluate(({ clipboard }, value) => clipboard.writeText(value), previousClipboard).catch(() => {}); await app?.close(); });
 const nav = async (name: string) => { await page.getByRole("navigation").getByRole("button", { name, exact: true }).click(); await expect(page.getByRole("heading", { name, exact: true })).toBeVisible(); };
 async function issue() { await nav("Генерация лицензий"); await page.getByLabel("Клиент или организация", { exact: true }).fill("Synthetic customer"); await page.getByLabel("Комментарий", { exact: true }).fill("<script>plain text</script>"); await page.getByRole("button", { name: "Создать лицензии", exact: true }).click(); await expect(page.getByRole("table")).toContainText("Synthetic customer"); }
-test("issues an offline key, copies it and searches customer/key without executing HTML", async () => {
+test("issues an offline key, copies it and searches customer/key without executing HTML", async ({}, testInfo) => {
   await issue(); await page.getByRole("button", { name: "Копировать код", exact: true }).click(); const code = await app.evaluate(({ clipboard }) => clipboard.readText()); expect(code).toMatch(/^SF1\./);
-  const screenshots = path.resolve("local-work/stages/20261102-license-system/manager-screenshots"); fs.mkdirSync(screenshots, { recursive: true });
-  await page.screenshot({ path: path.join(screenshots, "licenses.png"), fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath("licenses.png"), fullPage: true });
   await page.getByLabel("Поиск: клиент, ключ, ID или комментарий", { exact: true }).fill(code); await page.getByRole("button", { name: "Найти", exact: true }).click(); await expect(page.getByRole("table")).toContainText("<script>plain text</script>");
   await nav("Клиенты"); await expect(page.getByRole("heading", { name: "Synthetic customer", exact: true })).toBeVisible(); await nav("История операций"); await expect(page.getByRole("table")).toContainText("license.issue");
   expect(await page.evaluate(() => typeof (window as unknown as { require?: unknown }).require)).toBe("undefined");
-  await nav("Главная панель"); await page.screenshot({ path: path.join(screenshots, "home.png"), fullPage: true });
+  await nav("Главная панель"); await page.screenshot({ path: testInfo.outputPath("home.png"), fullPage: true });
 });
 test("password locks the database and remains required after restarting", async () => {
   await nav("Настройки безопасности"); const fields = page.locator('input[type="password"]'); await fields.nth(0).fill("Manager-test-password-2026"); await fields.nth(1).fill("Manager-test-password-2026"); await page.getByRole("button", { name: "Установить пароль", exact: true }).click(); await page.getByRole("button", { name: "Заблокировать программу", exact: true }).click();

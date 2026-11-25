@@ -1,10 +1,10 @@
-import { test, expect, _electron, type ElectronApplication, type Page } from "@playwright/test";
+import { expect, _electron, type ElectronApplication, type Page } from "@playwright/test";
+import { test } from "./profile-fixture";
 import fs from "node:fs";
 import path from "node:path";
 import axe from "axe-core";
 
 let app: ElectronApplication, page: Page, profile: string;
-const stage = path.resolve("local-work/stages/20261101-hover-trial/guidance");
 const nav = (name: string) => page.locator("nav").getByRole("button", { name, exact: true }).click();
 const call = <T>(action: string, input: unknown = {}) => page.evaluate(([a, i]) => window.storeflow.call<T>(a as never, i), [action, input] as const);
 async function launch() {
@@ -15,9 +15,8 @@ async function launch() {
   page = await app.firstWindow();
   await expect(page.getByRole("heading", { name: "Главная", exact: true })).toBeVisible();
 }
-test.beforeEach(async () => {
-  fs.mkdirSync(path.join(stage, "profiles"), { recursive: true });
-  profile = fs.mkdtempSync(path.join(stage, "profiles", "p-"));
+test.beforeEach(async ({ profile: testProfile }) => {
+  profile = testProfile;
   await launch();
 });
 test.afterEach(async () => { await app?.close(); });
@@ -101,7 +100,7 @@ test("simple and advanced modes, disabled tooltips and preferences survive windo
   await expect(page.locator(".field-hint").first()).toBeVisible();
 });
 
-test("tooltip stays inside light/dark windows at 100%, 125%, 150%; accessible by keyboard", async () => {
+test("tooltip stays inside light/dark windows at 100%, 125%, 150%; accessible by keyboard", async ({}, testInfo) => {
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1120, 850));
   await nav("Умные перемещения");
   await page.getByRole("button", { name: "4. Стратегия и ограничения", exact: true }).click();
@@ -123,7 +122,9 @@ test("tooltip stays inside light/dark windows at 100%, 125%, 150%; accessible by
       // DevTools screenshot в Electron при 150% и прокрутке может вернуть однотонный фон.
       // NativeImage снимает фактически нарисованный viewport, не меняя метрики окна для снимка.
       const png = await app.evaluate(async ({ BrowserWindow }) => (await BrowserWindow.getAllWindows()[0].webContents.capturePage()).toPNG().toString("base64"));
-      fs.writeFileSync(path.join(stage, `tooltip-${theme}-${zoom}.png`), Buffer.from(png, "base64"));
+      const file = testInfo.outputPath(`tooltip-${theme}-${zoom}.png`);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, Buffer.from(png, "base64"));
       await page.keyboard.press("Escape");
       await expect(popup).toHaveCount(0);
     }

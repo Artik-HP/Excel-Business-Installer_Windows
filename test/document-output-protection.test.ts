@@ -1,3 +1,4 @@
+import { unitDirectory } from "./unit-directory";
 import fs from "node:fs";
 import path from "node:path";
 import { afterEach, expect, it } from "vitest";
@@ -6,17 +7,12 @@ import { Service } from "../src/core/service";
 import { Database } from "../src/core/database";
 import type { DocBuild } from "../src/shared/documents";
 
-const root = path.resolve("local-work/stages/20261119-capability-audit/ut");
 const services: Service[] = [];
-const directories: string[] = [];
 afterEach(() => {
   for (const svc of services.splice(0)) { svc.workflow.dispose(); svc.db.close(); }
-  for (const dir of directories.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
 });
 async function setup() {
-  fs.mkdirSync(root, { recursive: true });
-  const dir = fs.mkdtempSync(path.join(root, "p-"));
-  directories.push(dir);
+  const dir = unitDirectory("sf-output-");
   const svc = new Service(dir);
   services.push(svc);
   const demo = path.join(dir, "demo.sqlite");

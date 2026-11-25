@@ -1,11 +1,12 @@
 import {afterEach, beforeEach, describe, expect, test} from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
 
 const project = process.cwd();
-const fixtureParent = path.join(project, "local-work", "launcher-tests");
+const fixtureParent = fs.realpathSync(os.tmpdir());
 const powershell = path.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
 const runtime = ["chrome_100_percent.pak", "chrome_200_percent.pak", "resources.pak", "icudtl.dat", "ffmpeg.dll", "snapshot_blob.bin", "v8_context_snapshot.bin", "d3dcompiler_47.dll", "dxcompiler.dll", "dxil.dll", "vk_swiftshader.dll", "vk_swiftshader_icd.json", "vulkan-1.dll", "locales/ru.pak"];
 const sha = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
@@ -48,8 +49,7 @@ function successful(result: ReturnType<typeof run>) {
 
 describe.skipIf(process.platform !== "win32")("local StoreFlow launch and build selection in Windows PowerShell 5.1", { timeout: 60000 }, () => {
   beforeEach(() => {
-    fs.mkdirSync(fixtureParent, {recursive: true});
-    root = fs.mkdtempSync(path.join(fixtureParent, "case-"));
+    root = fs.mkdtempSync(path.join(fixtureParent, "sf-launch-"));
     for (const relative of ["OPEN_STOREFLOW.ps1", "SELECT_STOREFLOW_BUILD.ps1", "scripts/storeflow-local.ps1"]) write(relative, fs.readFileSync(path.join(project, relative)));
     makeBundle("old");
     makeBundle("new");
@@ -58,7 +58,7 @@ describe.skipIf(process.platform !== "win32")("local StoreFlow launch and build 
     write("local-work/CURRENT.json", JSON.stringify({bundle: "old", manifest: "old/manifest.json", profile: "local-work/profiles/main", exampleProfile: "local-work/profiles/example", retained: {text: "Прежняя работа", number: 7}}));
   });
   afterEach(() => {
-    if (path.dirname(root) !== fixtureParent || !path.basename(root).startsWith("case-")) throw new Error("Unsafe fixture cleanup");
+    if (path.dirname(root) !== fixtureParent || !path.basename(root).startsWith("sf-launch-")) throw new Error("Unsafe fixture cleanup");
     fs.rmSync(root, {recursive: true, force: true});
   });
 

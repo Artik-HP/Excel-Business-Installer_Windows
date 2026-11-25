@@ -1,3 +1,4 @@
+import { unitDirectory } from "./unit-directory";
 import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
@@ -11,15 +12,13 @@ import { readOdsTables } from "../src/core/table/ods";
 import { buildSheet, LIMITS } from "../src/core/table/sheet";
 import { BackupCenter } from "../src/core/backup-center";
 
-const root = path.resolve("local-work/stages/20261103-full-audit/unit");
-fs.mkdirSync(root, { recursive: true });
 const services: Service[] = [];
 afterEach(() => {
   vi.restoreAllMocks();
   for (const svc of services.splice(0)) { svc.workflow.dispose(); svc.db.close(); }
 });
 function setup() {
-  const dir = fs.mkdtempSync(path.join(root, "p-"));
+  const dir = unitDirectory("sf-reg-");
   const svc = new Service(path.join(dir, "data"));
   services.push(svc);
   return { dir, svc };
@@ -88,7 +87,7 @@ it("restores source identity and formula-copy formatting when all edits are undo
   expect(saved.getWorksheet("Data")!.getCell("B2").font.bold).toBe(true);
 });
 it("preserves activation details after expiry and limits repeated anchor writes", () => {
-  const dir = fs.mkdtempSync(path.join(root, "license-"));
+  const dir = unitDirectory("sf-reg-license-");
   const keys = generateKeyPairSync("ed25519");
   let now = Date.UTC(2026, 10, 3, 12);
   const access = new Licensing({ files: [path.join(dir, "a.json"), path.join(dir, "b.json")], publicKey: keys.publicKey.export({ type: "spki", format: "pem" }).toString(), start: true, clock: () => now, monotonic: () => 0 });

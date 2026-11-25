@@ -1,3 +1,4 @@
+import { unitDirectory } from "./unit-directory";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -11,14 +12,13 @@ const serverPath = pathToFileURL(path.resolve("server/license-manager/server.mjs
 const { LicenseEngine, plans: rawPlans } = await import(enginePath);
 const plans = rawPlans as string[];
 const { createLicenseServer } = await import(serverPath);
-const root = path.resolve("local-work/stages/20261102-commercial/license-tests"); fs.mkdirSync(root, { recursive: true });
 const keys = generateKeyPairSync("ed25519");
 const publicKey = keys.publicKey.export({ type: "spki", format: "pem" }).toString();
 const engines: { close(): void }[] = [];
 const servers: { close(callback: () => void): void; closeAllConnections(): void }[] = [];
 afterEach(async () => { for (const server of servers.splice(0)) { server.closeAllConnections(); await new Promise<void>(resolve => server.close(resolve)); } for (const engine of engines.splice(0)) engine.close(); });
 function setup() {
-  const directory = fs.mkdtempSync(path.join(root, "state-")); let now = Date.UTC(2026, 10, 2, 12);
+  const directory = unitDirectory("sf-issuer-state-"); let now = Date.UTC(2026, 10, 2, 12);
   const engine = new LicenseEngine({ directory, privateKey: keys.privateKey, now: () => now }); engines.push(engine);
   const make = (patch: Record<string, unknown> = {}) => engine.create({ owner: "Тестовый клиент", plan: "monthly", ...(patch.plan === "lifetime" ? { maxVersion: brand.version } : {}), ...patch });
   const deviceId = randomUUID();
@@ -35,13 +35,14 @@ describe("administrative license policies", () => {
     finally { spy.mockRestore(); }
   });
   it("owner setup refuses repository paths before generating or storing any private material", () => {
-    for (const directory of [path.resolve("local-work/never-create-signing"), ...(process.platform === "win32" ? [path.resolve("local-work/never-create-signing").toUpperCase()] : [])]) {
+    const target = path.resolve(".tmp-signing-" + randomUUID());
+    for (const directory of [target, ...(process.platform === "win32" ? [target.toUpperCase()] : [])]) {
       const result = spawnSync(process.execPath, ["server/license-manager/setup.mjs", "--directory", directory, "--server-url", "https://license.invalid"], { encoding: "utf8", windowsHide: true });
       expect(result.status).toBe(1); expect(result.stderr).toContain("outside the repository"); expect(fs.existsSync(directory)).toBe(false);
     }
   });
   it("bounds anonymous trial enrollment globally and persists the hourly limit across restart", () => {
-    const directory = fs.mkdtempSync(path.join(root, "cap-")); const now = Date.now();
+    const directory = unitDirectory("sf-issuer-cap-"); const now = Date.now();
     const engine = new LicenseEngine({ directory, privateKey: keys.privateKey, now: () => now, trialsPerHour: 1 });
     engine.trial({ deviceId: randomUUID(), startedAt: new Date(now).toISOString() }); engine.close();
     const reopened = new LicenseEngine({ directory, privateKey: keys.privateKey, now: () => now, trialsPerHour: 1 }); engines.push(reopened);
@@ -50,7 +51,7 @@ describe("administrative license policies", () => {
     expect(reopened.activate({ key, deviceId: randomUUID() }).code).toMatch(/^SF2\./);
   });
   it("keeps trial tombstones at capacity while existing devices and paid licenses remain usable", () => {
-    const directory = fs.mkdtempSync(path.join(root, "cap-")); const now = Date.now();
+    const directory = unitDirectory("sf-issuer-cap-"); const now = Date.now();
     const engine = new LicenseEngine({ directory, privateKey: keys.privateKey, now: () => now, maxTrialRecords: 1 }); engines.push(engine);
     const input = { deviceId: randomUUID(), startedAt: new Date(now).toISOString() };
     expect(engine.trial(input).code).toMatch(/^SF2\./); expect(engine.trial(input).code).toMatch(/^SF2\./);
@@ -58,7 +59,7 @@ describe("administrative license policies", () => {
     expect(engine.list().items).toHaveLength(1);
   });
   it("bounds the retained audit and records how many historical entries were rotated", () => {
-    const directory = fs.mkdtempSync(path.join(root, "audit-"));
+    const directory = unitDirectory("sf-issuer-audit-");
     const engine = new LicenseEngine({ directory, privateKey: keys.privateKey, maxAuditRecords: 2 }); engines.push(engine);
     for (let n = 0; n < 4; n++) engine.create({ owner: "Synthetic", plan: "monthly" });
     expect(engine.audit()).toHaveLength(2);

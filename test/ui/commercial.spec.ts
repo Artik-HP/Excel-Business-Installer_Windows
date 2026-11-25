@@ -1,15 +1,15 @@
-import { test, expect, _electron, type ElectronApplication, type Page } from "@playwright/test";
+import { expect, _electron, type ElectronApplication, type Page } from "@playwright/test";
+import { test } from "./profile-fixture";
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { createHash } from "node:crypto";
 let app: ElectronApplication, page: Page, profile: string;
-const stage = path.resolve("local-work/stages/20261102-commercial/ui");
 const call = <T>(action: string, input: unknown = {}) => page.evaluate(([a, i]) => window.storeflow.call<T>(a as never, i), [action, input] as const);
 const nav = (name: string) => page.locator("nav").getByRole("button", { name, exact: true }).click();
-test.beforeEach(async () => {
-  fs.mkdirSync(stage, { recursive: true }); profile = fs.mkdtempSync(path.join(stage, "p-"));
+test.beforeEach(async ({ profile: testProfile }) => {
+  profile = testProfile;
   const env = Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined)); delete env.ELECTRON_RUN_AS_NODE; env.STOREFLOW_TEST_DATA = profile;
   app = await _electron.launch({ executablePath: process.env.STOREFLOW_PACKAGED_EXE, args: process.env.STOREFLOW_PACKAGED_EXE ? ["--verify"] : ["."], env });
   page = await app.firstWindow(); await expect(page.getByRole("heading", { name: "Главная", exact: true })).toBeVisible();
@@ -40,23 +40,23 @@ test("model catalogue and usage cross main IPC using the real Electron network s
     expect(await call("integrationUsage")).toMatchObject({ requests: 0, costUsd: 0 });
   } finally { server.closeAllConnections(); await new Promise<void>(resolve => server.close(() => resolve())); }
 });
-test("verified backup, preview and dark theme use the real IPC boundary", async () => {
+test("verified backup, preview and dark theme use the real IPC boundary", async ({}, testInfo) => {
   await nav("Настройки"); const panel = page.getByRole("region", { name: "Центр резервного копирования и восстановления", exact: true });
   await expect(panel).toBeVisible(); await panel.getByRole("button", { name: "Создать проверенную копию", exact: true }).click();
   await expect(panel.getByRole("status")).toContainText("Копия создана и проверена");
   await panel.getByRole("button", { name: "Предпросмотр восстановления", exact: true }).first().click();
   await expect(page.getByRole("dialog")).toContainText("SHA-256");
-  await page.getByRole("dialog").screenshot({ path: path.join(stage, "backup-preview.png") });
+  await page.getByRole("dialog").screenshot({ path: testInfo.outputPath("backup-preview.png") });
   await page.keyboard.press("Escape");
   await page.getByRole("combobox", { name: "Тема", exact: true }).selectOption("dark");
-  await panel.screenshot({ path: path.join(stage, "backup-dark.png") });
+  await panel.screenshot({ path: testInfo.outputPath("backup-dark.png") });
 });
-test("connector centre starts with eight truthful disabled states and has a real settings form", async () => {
+test("connector centre starts with eight truthful disabled states and has a real settings form", async ({}, testInfo) => {
   await nav("Интеграции"); const panel = page.getByRole("region", { name: "Центр интеграций", exact: true });
   await expect(panel).toBeVisible(); const result = await call<{ items: { id: string; status: string }[] }>("connectorList");
   expect(result.items).toHaveLength(8); expect(result.items.every(i => i.status === "disabled")).toBe(true);
   await panel.getByLabel("Сервис", { exact: true }).selectOption("onec"); await expect(panel).toContainText("OData");
-  await panel.screenshot({ path: path.join(stage, "integrations.png") });
+  await panel.screenshot({ path: testInfo.outputPath("integrations.png") });
 });
 test("diagnostics is written by native save dialog with no paths or credentials", async () => {
   const target = path.join(profile, "diagnostics.json");
