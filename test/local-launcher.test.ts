@@ -6,7 +6,7 @@ import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
 
 const project = process.cwd();
-const fixtureParent = fs.realpathSync(os.tmpdir());
+const fixtureParent = fs.realpathSync.native(os.tmpdir());
 const powershell = path.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
 const runtime = ["chrome_100_percent.pak", "chrome_200_percent.pak", "resources.pak", "icudtl.dat", "ffmpeg.dll", "snapshot_blob.bin", "v8_context_snapshot.bin", "d3dcompiler_47.dll", "dxcompiler.dll", "dxil.dll", "vk_swiftshader.dll", "vk_swiftshader_icd.json", "vulkan-1.dll", "locales/ru.pak"];
 const sha = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");

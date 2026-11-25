@@ -49,7 +49,19 @@ describe("protected owner storage and recovery", () => {
   });
   it("does not store plaintext private material or codes in SQLite", () => { const t = setup(), row = t.desk.issue({ owner: "X", plan: "annual" })[0]; t.desk.db.exec("PRAGMA wal_checkpoint(TRUNCATE)"); const bytes = fs.readFileSync(path.join(t.directory, "licenses.sqlite")).toString(); expect(bytes).not.toContain(row.code); expect(bytes).not.toContain("PRIVATE KEY"); expect(() => t.desk.initialize()).toThrow(); });
   it("password survives restart and blocks administrative functions", () => { const t = setup(); t.desk.password("strong-test-password-2026"); t.desk.lock(); expect(() => t.desk.issue({ owner: "X", plan: "annual" })).toThrow(); expect(() => t.desk.unlock("wrong-password-2026")).toThrow(); t.desk.unlock("strong-test-password-2026"); expect(t.desk.state().locked).toBe(false); const reopened = new LicenseDesk(t.directory, t.cipher); opened.push(reopened); expect(reopened.state().locked).toBe(true); });
-  it("restores issuer identity, full history and licenses from authenticated encrypted backup", () => { const t = setup(), row = t.desk.issue({ owner: "X", plan: "lifetime" })[0]; for (let i = 0; i < 2050; i++) t.desk.event("control.event"); const bytes = t.desk.backup("backup-secret-password"); expect(bytes.toString()).not.toContain(row.code); const target = setup(); target.desk.restore(bytes, "backup-secret-password"); expect(target.desk.publicKey()).toBe(t.desk.publicKey()); expect(target.desk.get(row.id).code).toBe(row.code); expect(target.desk.db.prepare("SELECT COUNT(*) n FROM audit").get().n).toBeGreaterThan(2050); });
+  it("restores issuer identity, full history and licenses from authenticated encrypted backup", () => {
+    const t = setup(), row = t.desk.issue({ owner: "X", plan: "lifetime" })[0];
+    t.desk.transaction(() => {
+      for (let i = 0; i < 2050; i++) t.desk.event("control.event");
+    });
+    const bytes = t.desk.backup("backup-secret-password");
+    expect(bytes.toString()).not.toContain(row.code);
+    const target = setup();
+    target.desk.restore(bytes, "backup-secret-password");
+    expect(target.desk.publicKey()).toBe(t.desk.publicKey());
+    expect(target.desk.get(row.id).code).toBe(row.code);
+    expect(target.desk.db.prepare("SELECT COUNT(*) n FROM audit").get().n).toBeGreaterThan(2050);
+  });
   it("wrong password and corruption cannot alter the current issuer or database", () => { const t = setup(); t.desk.issue({ owner: "X", plan: "annual" }); const before = t.desk.publicKey(), bytes = t.desk.backup("backup-secret-password"); expect(() => t.desk.restore(bytes, "incorrect-password")).toThrow(); const corrupted = Buffer.from(bytes); corrupted[corrupted.length - 20] ^= 1; expect(() => t.desk.restore(corrupted, "backup-secret-password")).toThrow(); expect(t.desk.publicKey()).toBe(before); expect(t.desk.list()).toHaveLength(1); });
   it("client enforces the optional installation binding and preserves activation through restart", () => {
     const t = setup(), files = [path.join(t.directory, "a.json"), path.join(t.directory, "b.json")];
