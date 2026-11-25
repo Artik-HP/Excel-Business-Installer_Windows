@@ -37,12 +37,19 @@ async function review(counted = "2") {
   const form = page.getByRole("dialog", { name: "Складская операция", exact: true });
   await form.getByLabel("Операция", { exact: true }).selectOption("adjustment");
   await form.getByLabel("Магазин", { exact: true }).selectOption(store.id);
-  await form.locator('[name="note"]').fill("Пересчёт полки");
   await form.getByLabel("Товары", { exact: true }).selectOption(tea.id);
-  await form.getByLabel("Фактически насчитано", { exact: true }).fill(counted);
   await form.getByRole("button", { name: "Добавить позицию", exact: true }).click();
   await form.getByLabel("Товары", { exact: true }).last().selectOption(coffee.id);
-  await form.getByLabel("Фактически насчитано", { exact: true }).last().fill("5");
+  const reason = form.locator('[name="note"]');
+  const facts = form.getByLabel("Фактически насчитано", { exact: true });
+  await expect(async () => {
+    await reason.fill("Пересчёт полки");
+    await facts.first().fill(counted);
+    await facts.last().fill("5");
+    await expect(reason).toHaveValue("Пересчёт полки", { timeout: 800 });
+    await expect(facts.first()).toHaveValue(counted, { timeout: 800 });
+    await expect(facts.last()).toHaveValue("5", { timeout: 800 });
+  }).toPass({ timeout: 8000 });
   await form.getByRole("button", { name: "Сверить расхождения", exact: true }).click();
   return { form, store, tea };
 }

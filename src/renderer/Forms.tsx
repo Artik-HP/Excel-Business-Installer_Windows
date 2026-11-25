@@ -389,6 +389,7 @@ export function DocumentForm({
   const { data, t, act, busy, confirm, money, quantity } = useUI();
   const [kind, setKind] = useState(sale ? "sale" : "receipt");
   const [selectedStore, setSelectedStore] = useState(store);
+  const [note, setNote] = useState("");
   const counting = kind === "adjustment";
   const [review, setReview] = useState<{ count: StockCountInput; result: StockCountPreview } | null>(null);
   const [differencesOnly, setDifferencesOnly] = useState(false);
@@ -484,7 +485,7 @@ export function DocumentForm({
       lotPolicy,
       store: String(f.get("store")),
       target: String(f.get("target") || "") || undefined,
-      note: String(f.get("note") ?? ""),
+      note,
       discount: sale ? scaled(discount, 2) : 0,
       lines: lines.map((l) => ({
         product: l.product,
@@ -615,7 +616,8 @@ export function DocumentForm({
           )}
           <Field label={t("note")} help={counting ? "stockCount" : undefined} hint={counting ? t("stCountReason") : undefined}>
             <GuidedInput data-help-id="Forms.033" data-help-key={counting ? "stCountReason" : undefined}
-              data-help-topic={counting ? "stockCount" : undefined} name="note" required={counting} />
+              data-help-topic={counting ? "stockCount" : undefined} name="note" required={counting}
+              value={note} onChange={e => setNote(e.target.value)} />
           </Field>
         </div>
         <Field label={t("search")}>

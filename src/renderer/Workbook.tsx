@@ -11,6 +11,7 @@ type Grid = {
   offset: number;
   rowNumbers: number[];
 };
+type LoadedGrid = Grid & { token: string; sheet: string };
 type Comparison = { headers: string[]; rows: string[][]; secondToken: string; sheets: string[]; rightHeaders: string[] };
 export function Workbook({
   preview,
@@ -24,7 +25,7 @@ export function Workbook({
   close: () => void;
 }) {
   const { t, act, busy } = useUI();
-  const [grid, setGrid] = useState<Grid | null>(null);
+  const [grid, setGrid] = useState<LoadedGrid | null>(null);
   const [offset, setOffset] = useState(0);
   const [column, setColumn] = useState("");
   const [filter, setFilter] = useState("");
@@ -43,6 +44,8 @@ export function Workbook({
   const [mappingTarget, setMappingTarget] = useState("");
   const [comparisonFilter, setComparisonFilter] = useState("");
   const operationInFlight = useRef(false);
+  const operations = useRef(Promise.resolve());
+  const cellEdits = useRef(new Map<string, { value: string; error?: string }>());
   useEffect(() => { setComparison(null); }, [preview, sheet]);
   const [error, setError] = useState("");
   const [rangeRow, setRangeRow] = useState(1);
@@ -57,13 +60,9 @@ export function Workbook({
     setOffset(0);
   });
   async function load(nextOffset = offset) {
-    setGrid(
-      await act<Grid>("excelRows", {
-        token: preview.token,
-        sheet,
-        offset: nextOffset,
-      }),
-    );
+    const token = preview.token;
+    const value = await act<Grid>("excelRows", { token, sheet, offset: nextOffset });
+    setGrid({ ...value, token, sheet });
   }
   useEffect(() => {
     let valid = true;
@@ -72,7 +71,7 @@ export function Workbook({
     void window.storeflow
       .call<Grid>("excelRows", { token: preview.token, sheet, offset })
       .then((value) => {
-        if (valid) setGrid(value);
+        if (valid) setGrid({ ...value, token: preview.token, sheet });
       })
       .catch((e) => {
         if (valid) setError(errorText(e));
@@ -81,12 +80,51 @@ export function Workbook({
       valid = false;
     };
   }, [preview.token, sheet, offset]);
+  const enqueue = (fn: () => Promise<void>) => {
+    operations.current = operations.current.then(fn).catch(e => setError(errorText(e)));
+  };
   const run = (fn: () => Promise<unknown>) => {
     if (operationInFlight.current) return;
     operationInFlight.current = true;
-    setError("");
-    void Promise.resolve().then(fn).catch((e) => setError(errorText(e))).finally(() => { operationInFlight.current = false; });
+    enqueue(async () => {
+      try {
+        const failedEdit = [...cellEdits.current.values()].find(edit => edit.error);
+        if (failedEdit) throw new Error(failedEdit.error);
+        setError("");
+        await fn();
+      } finally {
+        operationInFlight.current = false;
+      }
+    });
   };
+  function editCell(from: LoadedGrid, row: number, column: number, value: string) {
+    const { token, sheet } = from;
+    const position = from.offset + row;
+    const key = JSON.stringify([token, sheet, position, column]);
+    const pending = cellEdits.current.get(key);
+    if (!pending?.error && value === (pending?.value ?? from.rows[row][column])) return;
+    const edit: { value: string; error?: string } = { value };
+    cellEdits.current.set(key, edit);
+    enqueue(async () => {
+      try {
+        change(await act<Preview>("excelEdit", { token, sheet, row: position, column, value }));
+        if (cellEdits.current.get(key) === edit) cellEdits.current.delete(key);
+        setGrid(current => {
+          if (!current || current.token !== token || current.sheet !== sheet) return current;
+          const index = position - current.offset;
+          if (!current.rows[index]) return current;
+          const rows = current.rows.map((cells, i) =>
+            i === index ? cells.map((cell, j) => j === column ? value : cell) : cells,
+          );
+          return { ...current, rows };
+        });
+        setError([...cellEdits.current.values()].find(pending => pending.error)?.error ?? "");
+      } catch (e) {
+        edit.error = errorText(e);
+        throw e;
+      }
+    });
+  }
   return (
     <Modal title={t("editWorkbook")} close={close}>
       {error && (
@@ -129,22 +167,7 @@ export function Workbook({
                           aria-label={`${grid.rowNumbers[i]} · ${grid.headers[j]}`}
                           defaultValue={value}
                           key={value}
-                          onBlur={(e) => {
-                            const next = e.target.value;
-                            if (next !== value)
-                              run(async () => {
-                                change(
-                                  await act<Preview>("excelEdit", {
-                                    token: preview.token,
-                                    sheet,
-                                    row: grid.offset + i,
-                                    column: j,
-                                    value: next,
-                                  }),
-                                );
-                                await load();
-                              });
-                          }}
+                          onBlur={(e) => editCell(grid, i, j, e.currentTarget.value)}
                         />
                       </td>
                     ))}

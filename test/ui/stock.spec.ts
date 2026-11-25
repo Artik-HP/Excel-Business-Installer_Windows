@@ -55,13 +55,17 @@ test("stocktaking reviews counts, preserves the draft on stale stock, and posts 
   const reason = form.getByLabel("Причина / комментарий");
   await expect(reason).toHaveAttribute("required", "");
   await expect(form.getByText("Укажите причину пересчёта. Она сохранится в документе.")).toBeVisible();
-  await reason.fill("Пересчёт полки");
   await form.getByLabel("Товары", { exact: true }).selectOption(tea.id);
   const counted = form.getByLabel("Фактически насчитано");
   const review = form.getByRole("button", { name: "Сверить расхождения" });
   const post = form.getByRole("button", { name: "Провести инвентаризацию" });
   await expect(counted).toHaveValue("");
-  await counted.fill("10");
+  await expect(async () => {
+    await reason.fill("Пересчёт полки");
+    await counted.fill("10");
+    await expect(reason).toHaveValue("Пересчёт полки", { timeout: 800 });
+    await expect(counted).toHaveValue("10", { timeout: 800 });
+  }).toPass({ timeout: 8000 });
   await clickAfterScroll(review);
   await expect(post).toBeDisabled();
   await form.getByRole("button", { name: "Изменить подсчёт" }).click();

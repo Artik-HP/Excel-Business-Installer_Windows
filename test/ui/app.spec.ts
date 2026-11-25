@@ -520,11 +520,34 @@ test("workbook append at a page boundary edits the correct new row and protects 
   await editor
     .getByRole("button", { name: "Добавить строку", exact: true })
     .click();
+  await app.evaluate(({ ipcMain }) => {
+    const handlers = (ipcMain as unknown as {
+      _invokeHandlers: Map<string, (event: unknown, action: string, input: unknown) => unknown>;
+    })._invokeHandlers;
+    const original = handlers.get("storeflow:call")!;
+    const gate: { waiting: boolean; release?: () => void } = { waiting: false };
+    (globalThis as unknown as { workbookEditGate: typeof gate }).workbookEditGate = gate;
+    ipcMain.removeHandler("storeflow:call");
+    ipcMain.handle("storeflow:call", async (event, action: string, input: unknown) => {
+      const result = await original(event, action, input);
+      if (action === "excelEdit" && (input as { column?: number }).column === 0 && !gate.waiting) {
+        gate.waiting = true;
+        await new Promise<void>(resolve => { gate.release = resolve; });
+      }
+      return result;
+    });
+  });
   await editor.getByLabel("22 · SKU", { exact: true }).fill("NEW");
   await editor
     .getByLabel("22 · Название", { exact: true })
     .fill("Новая строка");
-  await editor.getByRole("heading", { name: "Экспорт XLSX" }).click();
+  await expect.poll(() => app.evaluate(() =>
+    (globalThis as unknown as { workbookEditGate: { waiting: boolean } }).workbookEditGate.waiting,
+  )).toBe(true);
+  await editor.getByLabel("22 · Название", { exact: true }).blur();
+  await app.evaluate(() =>
+    (globalThis as unknown as { workbookEditGate: { release?: () => void } }).workbookEditGate.release?.(),
+  );
   await editor
     .getByRole("button", { name: "Экспорт XLSX", exact: true })
     .click();
