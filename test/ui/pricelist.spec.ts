@@ -138,12 +138,10 @@ test("price list: analyze a CSV, confirm a similar product, apply and roll back"
   await expect(result.getByRole("row", { name: /A-TEA/ })).toContainText("+10");
   // похожая строка сама не применяется: её нужно подтвердить
   const reviewTab = result.getByRole("tab", { name: /^Нужна проверка/ });
+  await expect(reviewTab).toHaveText("Нужна проверка (1)");
   await reviewTab.click();
-  let fuzzy = result.getByRole("row", { name: /крупнолистовой 100г/ });
-  if ((await fuzzy.count()) === 0) {
-    await result.getByRole("tab", { name: /^Новые/ }).click();
-    fuzzy = result.getByRole("row", { name: /крупнолистовой 100г/ });
-  }
+  await expect(reviewTab).toHaveAttribute("aria-selected", "true");
+  const fuzzy = result.getByRole("row", { name: /крупнолистовой 100г/ });
   await expect(fuzzy).toBeVisible();
   await fuzzy.getByLabel(/^Выбрать товар/).selectOption(tea.id);
   await result.getByRole("tab", { name: /^Изменения цен/ }).click();

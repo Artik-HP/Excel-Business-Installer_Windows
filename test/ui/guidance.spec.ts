@@ -21,6 +21,14 @@ test.beforeEach(async ({ profile: testProfile }) => {
 });
 test.afterEach(async () => { await app?.close(); });
 
+async function prepareKeyboardHelp() {
+  const window = await app.browserWindow(page);
+  await window.evaluate(win => { win.setIgnoreMouseEvents(true); win.focus(); });
+  await expect.poll(() => page.evaluate(() => document.hasFocus())).toBe(true);
+  await page.mouse.move(1, 1);
+  return window;
+}
+
 test("first-run offer is optional, remembered and resets; lessons never change business data", async () => {
   const offer = page.getByRole("region", { name: "Как пользоваться программой?" });
   await expect(offer).toBeVisible();
@@ -60,6 +68,7 @@ test("field hints, placeholders, context article and keyboard popover preserve f
   await sku.fill("ACTUAL-12");
   const initial = await dialog.locator("form").evaluate(f => { const values: [string, string][] = []; new FormData(f as HTMLFormElement).forEach((v, k) => values.push([k, String(v)])); return values; });
   const help = dialog.getByRole("button", { name: "Справка и обучение: Артикул товара", exact: true });
+  await prepareKeyboardHelp();
   await help.focus();
   await expect(page.locator(".help-tooltip")).toBeVisible();
   await page.keyboard.press("ArrowDown");
@@ -67,8 +76,10 @@ test("field hints, placeholders, context article and keyboard popover preserve f
   await expect(page.locator(".help-tooltip")).toHaveCount(0);
   await expect(help).toBeFocused();
   await expect(dialog).toBeVisible();
-  await help.click();
-  await page.locator(".help-tooltip").getByRole("button", { name: "Подробнее в справке" }).click();
+  await help.press("F1");
+  const more = page.locator(".help-tooltip").getByRole("button", { name: "Подробнее в справке" });
+  await expect(more).toBeFocused();
+  await page.keyboard.press("Enter");
   const article = page.getByRole("dialog", { name: "Артикул товара", exact: true });
   await expect(article).toContainText("Постоянный уникальный код");
   await page.keyboard.press("Escape");
@@ -104,21 +115,26 @@ test("tooltip stays inside light/dark windows at 100%, 125%, 150%; accessible by
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1120, 850));
   await nav("Умные перемещения");
   await page.getByRole("button", { name: "4. Стратегия и ограничения", exact: true }).click();
+  // Exercise keyboard help independently of the physical pointer on the Windows runner.
+  const window = await prepareKeyboardHelp();
+  const baseScale = await page.evaluate(() => devicePixelRatio);
   for (const theme of ["light", "dark"]) {
     await call("preferences", { theme });
     await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
     for (const zoom of [1, 1.25, 1.5]) {
-      await app.evaluate(({ BrowserWindow }, z) => BrowserWindow.getAllWindows()[0].webContents.setZoomFactor(z), zoom);
+      await window.evaluate((win, z) => win.webContents.setZoomFactor(z), zoom);
+      await expect.poll(() => page.evaluate(() => devicePixelRatio)).toBeCloseTo(baseScale * zoom, 2);
       const button = page.getByRole("button", { name: "Справка и обучение: Минимальный остаток отправителя", exact: true }).first();
       await button.scrollIntoViewIfNeeded();
-      // Keyboard activation keeps the anchor stable while Electron changes zoom.
-      // Pointer-hover delay and popup entry have separate acceptance coverage.
       await button.focus();
+      await expect(button).toBeFocused();
       await page.keyboard.press("F1");
       const popup = page.locator(".help-tooltip");
-      await expect(popup).toBeVisible();
-      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      expect(await popup.evaluate(el => { const r = el.getBoundingClientRect(); return r.left >= 0 && r.top >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1; })).toBe(true);
+      await expect.poll(() => popup.evaluateAll(elements => elements.map(el => {
+        const r = el.getBoundingClientRect();
+        return el.matches(":popover-open") && r.width > 0 && r.height > 0 &&
+          r.left >= 0 && r.top >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1;
+      }))).toEqual([true]);
       // DevTools screenshot в Electron при 150% и прокрутке может вернуть однотонный фон.
       // NativeImage снимает фактически нарисованный viewport, не меняя метрики окна для снимка.
       const png = await app.evaluate(async ({ BrowserWindow }) => (await BrowserWindow.getAllWindows()[0].webContents.capturePage()).toPNG().toString("base64"));
@@ -129,7 +145,7 @@ test("tooltip stays inside light/dark windows at 100%, 125%, 150%; accessible by
       await expect(popup).toHaveCount(0);
     }
   }
-  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].webContents.setZoomFactor(1));
+  await window.evaluate(win => win.webContents.setZoomFactor(1));
   await page.evaluate(axe.source);
   const violations = await page.evaluate(async () => (await (window as unknown as { axe: typeof axe }).axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] })).violations);
   expect(violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }))).toEqual([]);
