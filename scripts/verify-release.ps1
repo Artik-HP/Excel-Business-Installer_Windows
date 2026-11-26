@@ -188,7 +188,8 @@ Step 'Portable: запуск без установки (временная ба�
 # --- 8. MSI (необязательно) ----------------------------------------------------------------------
 if ($Msi) {
   Step 'MSI: тихая установка, запуск, тихое удаление' {
-    $log = Join-Path $env:TEMP 'storeflow-msi-verify.log'
+    $logDirectory = if ($ShotDir) { $ShotDir } else { $env:TEMP }
+    $log = Join-Path $logDirectory 'storeflow-msi-verify.log'
     $p = Start-Process msiexec -ArgumentList '/i', "`"$Msi`"", '/qn', '/norestart', '/l*v', "`"$log`"" -Wait -PassThru
     Check 'msiexec /i завершился успешно' (@(0, 3010) -contains $p.ExitCode) "код $($p.ExitCode)"
     $found = Get-ChildItem $programs -Recurse -Filter 'StoreFlow Business Manager.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
