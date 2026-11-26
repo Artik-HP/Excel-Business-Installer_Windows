@@ -5,6 +5,11 @@ on:
     branches: [main, "feature/**", "codex/**"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      verify_installers_only:
+        description: Build and verify Windows installers without running the Electron UI suites
+        type: boolean
+        default: false
 
 # Токену запуска достаточно читать репозиторий: workflow ничего не публикует (артефакты загружаются действием upload-artifact).
 permissions:
@@ -12,7 +17,7 @@ permissions:
 
 # Новый push в ту же ветку отменяет ещё идущую проверку прежнего коммита: результат нужен по последнему коду.
 concurrency:
-  group: build-windows-${{ github.ref }}
+  group: build-windows-${{ github.ref }}-${{ inputs.verify_installers_only && 'installers' || 'full' }}
   cancel-in-progress: true
 
 jobs:
@@ -31,21 +36,26 @@ jobs:
         run: npm ci --prefix server/neon-bridge --ignore-scripts
       # build:win runs typecheck, lint and the complete Vitest suite before packaging.
       - name: Validate source and build installers (NSIS + Portable)
+        id: build_windows
         run: npm run build:win
       - name: Verify packaged files (asar contents, version, bundled documents)
+        id: verify_package
         run: node scripts/verify-package.mjs release
       - name: UI tests (real Electron window)
+        if: ${{ !inputs.verify_installers_only }}
         run: npm run test:ui
       - name: Dependency audit (runtime)
         run: npm audit --omit=dev --audit-level=high
       - name: Optional Neon backend dependency audit
         run: npm audit --prefix server/neon-bridge --omit=dev --audit-level=high
       - name: Build an isolated verification artifact for license mutation tests
+        if: ${{ !inputs.verify_installers_only }}
         shell: pwsh
         run: |
           $env:STOREFLOW_VERIFICATION_CANDIDATE = Join-Path $PWD 'release'
           node scripts/build-verification.mjs ci-verification
       - name: Packaged Electron tests
+        if: ${{ !inputs.verify_installers_only }}
         shell: pwsh
         run: |
           $env:STOREFLOW_PACKAGED_EXE = Join-Path $PWD 'local-work\stages\20261102-commercial\ci-verification\win-unpacked\StoreFlow Business Manager.exe'
@@ -54,8 +64,11 @@ jobs:
           $env:PLAYWRIGHT_JSON_OUTPUT_NAME = 'playwright-report/packaged.json'
           npx playwright test --reporter=list,json
       - name: Build MSI with standard WiX validation
+        id: build_msi
+        if: ${{ !cancelled() && steps.build_windows.outcome == 'success' && steps.verify_package.outcome == 'success' }}
         run: node scripts/audit-msi.cjs "${{ github.workspace }}\release-msi"
       - name: NSIS and MSI install, shortcuts and uninstall (disposable runner)
+        if: ${{ !cancelled() && steps.build_msi.outcome == 'success' }}
         # Leave time to collect diagnostics if the native wizard or installer stalls.
         timeout-minutes: 12
         shell: pwsh
@@ -77,7 +90,7 @@ jobs:
         run: Get-FileHash release\*.exe -Algorithm SHA256 | Format-Table -AutoSize
       - uses: actions/upload-artifact@v4
         with:
-          name: storeflow-windows
+          name: ${{ inputs.verify_installers_only && 'storeflow-windows-installer-check' || 'storeflow-windows' }}
           path: |
             release/*.exe
             release/*.blockmap

@@ -8,10 +8,13 @@ import {
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { execFileSync, type ChildProcess } from "node:child_process";
+import { execFile, type ChildProcess } from "node:child_process";
+import { promisify } from "node:util";
 import ExcelJS from "exceljs";
 import { docScreenshot } from "./doc-screenshot";
 import { UserStore } from "../../src/core/auth/users";
+
+const terminateProcessTree = promisify(execFile);
 
 let root: string, app: ElectronApplication, page: Page;
 let processHandle: ChildProcess | undefined,
@@ -42,22 +45,27 @@ async function start(login = false) {
       : page.getByRole("heading", { name: "Главная", exact: true }),
   ).toBeVisible();
 }
-function kill() {
-  const pid = processHandle?.pid;
-  if (pid && processAlive && processHandle?.exitCode === null) {
-    processAlive = false;
-    execFileSync("taskkill.exe", ["/PID", String(pid), "/T", "/F"], {
-      windowsHide: true,
-      stdio: "ignore",
-    });
+async function kill() {
+  const process = processHandle;
+  const pid = process?.pid;
+  if (!pid || !processAlive || process.exitCode !== null || process.signalCode !== null) {
+    return;
   }
+
+  // Wait for Electron to exit and release the profile before the test reopens it.
+  await Promise.all([
+    app.waitForEvent("close"),
+    terminateProcessTree("taskkill.exe", ["/PID", String(pid), "/T", "/F"], {
+      windowsHide: true,
+    }),
+  ]);
 }
 test.beforeEach(async () => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), "sf-recovery-ui-"));
   await start();
 });
 test.afterEach(async () => {
-  kill();
+  await kill();
   if (root) {
     const target = path.resolve(root);
     if (
@@ -176,7 +184,7 @@ test("reverting settings before debounce restores the final draft after a crash"
   await page.waitForTimeout(150);
   await coverage.fill("10");
   await page.waitForTimeout(3000);
-  kill();
+  await kill();
   await start();
   modal=await workspace();
   const recovery=await list(modal);
@@ -202,7 +210,7 @@ test("abrupt kill restores settings without sources, recalculates procurement an
     "Есть несохранённые изменения",
   );
   const oldPid = app.process().pid;
-  kill();
+  await kill();
   fs.unlinkSync(source);
   await start();
   expect(app.process().pid).not.toBe(oldPid);
@@ -377,7 +385,7 @@ test("damaged latest generation explicitly falls back to the previous draft", as
   await saved(modal);
   await modal.getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true }).fill("20");
   await saved(modal);
-  kill();
+  await kill();
   fs.writeFileSync(generations().at(-1)!, "corrupt");
   await start();
   modal = await workspace();
@@ -435,7 +443,7 @@ test("failed final checkpoint offers stay; fixing storage permits a verified qui
   ).toHaveValue("47");
 });
 test("background hide/show keeps the workspace and backgroundQuit flushes before a new process", async () => {
-  kill();
+  await kill();
   fs.writeFileSync(
     path.join(root, "data", "background.json"),
     JSON.stringify({ enabled: true }),
@@ -480,7 +488,7 @@ test("background hide/show keeps the workspace and backgroundQuit flushes before
 test("recovery stays private across anonymous protection, lock, users and a role without data", async () => {
   const initial = await openStock();
   await saved(initial.modal);
-  kill();
+  await kill();
   const users = new UserStore(path.join(root, "data", "users.json"));
   users.create({ name: "Alice", role: "owner", pin: "4321" });
   users.create({ name: "Boris", role: "manager", pin: "5432" });
@@ -553,7 +561,7 @@ test("recovery stays private across anonymous protection, lock, users and a role
 test("real and demo recovery lists stay separate through actual settings changes", async () => {
   const real = await openStock();
   await saved(real.modal);
-  kill();
+  await kill();
   await start();
   await page
     .locator("nav")
@@ -576,7 +584,7 @@ test("real and demo recovery lists stay separate through actual settings changes
     .getByRole("button", { name: "Открыть торговые файлы", exact: true })
     .click();
   await saved(demo);
-  kill();
+  await kill();
   await start();
   const next = await workspace();
   const copies = await list(next);
@@ -646,7 +654,7 @@ test("a crash before the next checkpoint restores the acknowledged draft, withou
   await opened.modal
     .getByRole("spinbutton", { name: "Дней в периоде продаж", exact: true })
     .fill("99");
-  kill();
+  await kill();
   await start();
   const next = await workspace();
   await (
@@ -717,7 +725,7 @@ test("a fully damaged recovery reports inside the list and never replaces the cu
   await expect(modal).toContainText("001");
 });
 test("locking during a quit choice cancels the old guard and cannot block the next user's quit", async () => {
-  kill();
+  await kill();
   const users = new UserStore(path.join(root, "data", "users.json"));
   users.create({ name: "Alice", role: "owner", pin: "4321" });
   users.create({ name: "Boris", role: "manager", pin: "5432" });
@@ -874,7 +882,7 @@ test("restoring the current logical work with autosave off retains its confirmed
       exact: true,
     }),
   ).not.toBeChecked();
-  kill();
+  await kill();
   await start();
   const next = await workspace();
   await (
