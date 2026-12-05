@@ -1,7 +1,0 @@
-﻿[06:49:30] build msi v1 (0.4.2)
-[06:55:00] build msi v1 exit=0
-[06:55:00] build msi v2 (0.4.3)
-[07:00:30] build msi v2 exit=0
-[07:00:30] msi test: StoreFlow Remediation Test 0.4.2.msi -> StoreFlow Remediation Test 0.4.3.msi
-[07:01:30] msi test exit=0
-MSI TEST DONE

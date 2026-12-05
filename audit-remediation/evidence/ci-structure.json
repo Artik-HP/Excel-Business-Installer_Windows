@@ -1,8 +1,0 @@
-{
-  "steps": 16,
-  "packaged": true,
-  "msi": true,
-  "installer": true,
-  "diagnostics": true,
-  "remoteRun": false
-}

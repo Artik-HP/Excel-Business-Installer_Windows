@@ -34,6 +34,7 @@ StoreFlow ведёт локальный управленческий учёт м
 | [16. Настройки, доступ и восстановление](#16-настройки-доступ-и-восстановление) | Разделить роли, создать проверенную копию, вернуть данные, собрать диагностику. |
 | [17. Устранение проблем](#17-устранение-проблем) | Найти причину отказа, неверного остатка, ошибки импорта или подключения. |
 | [18. Администрирование и разработка](#18-администрирование-и-разработка) | Выпускать офлайн-лицензии, работать с локальными комплектами и собирать проект. |
+| [19. Восстановление программы из исходников](#19-восстановление-программы-из-исходников) | Восстановить исходники, собрать и проверить Windows EXE. |
 
 ## 1. Запуск, обновление и лицензия
 
@@ -887,6 +888,250 @@ $env:STOREFLOW_BUILD_OUT = Join-Path (Get-Location).Path ("local-work\stages\bui
 npm run build:win -- --publish never
 node scripts/verify-package.mjs "$env:STOREFLOW_BUILD_OUT" "$env:STOREFLOW_BUILD_OUT\verification.json" --local-no-update
 ```
+
+Архитектура, рабочий процесс и история проекта:
+
+- Пользовательская справка в программе и её автономные версии. [Руководство MD](docs/USER_MANUAL_RU.md) · [Руководство HTML](docs/USER_MANUAL_RU.html).
+- Текущие исходники, передача работы, изменения выпусков и исторические материалы. [HANDOFF](HANDOFF.md) · [Изменения выпусков](docs/RELEASE_NOTES.md) · [Индекс промптов](prompts/storeflow/README.md).
+- Архитектура, правила SQLite и рабочий процесс проверки. [Архитектура](docs/ARCHITECTURE.md) · [Правила базы](docs/DATABASE.md) · [Разработка](docs/DEVELOPMENT.md).
+- Установщики, проверка содержимого, подпись и условия коммерческого распространения. [Сборка Windows](docs/BUILD_WINDOWS.md) · [Цифровая подпись](docs/SIGNING.md) · [Локальный аудит 5.5.2](audit-evidence/20261117-audit-552/REPORT.md).
+
+## 19. Восстановление программы из исходников
+
+Обычный порядок на Windows — **получить исходники нужного коммита → установить зависимости из lockfile → собрать → проверить EXE → восстановить данные в совместимой версии**.
+
+| Что сохранилось | Как действовать |
+| --- | --- |
+| Доступ к GitHub или к другой копии репозитория | Клонировать проект и перейти на нужный SHA. |
+| `SOURCE.zip` и `MANIFEST.json` | Распаковать исходники в новый каталог и сверить контрольные суммы. Из них можно собрать приложение. |
+| Полный `REPOSITORY.bundle` | Восстановить ветки и коммиты. Для точного восстановления незакоммиченных изменений дополнительно использовать `SOURCE.zip` того же снимка. |
+| Только готовый Setup или Portable | Запустить проверенный EXE. Для пересборки понадобится репозиторий или архив исходников. |
+| Только `.sfbackup` или `.sqlite` | Подготовить совместимый StoreFlow, затем восстановить данные штатной командой. |
+
+### 19.1. Что установить на Windows
+
+| Нужно | Для чего |
+| --- | --- |
+| Windows 10/11 x64 с доступом к рабочему столу | Сборка Windows x64 и проверки реального окна Electron. |
+| Git для Windows | Клонирование, выбор коммита и восстановление из Git bundle. При наличии исходного ZIP сборка возможна без клонирования. |
+| Node.js 24.x x64 с npm | Установка зависимостей, TypeScript, тесты и упаковка. Для 5.5.3 тот же major задан в Windows CI. |
+| Соединение с Интернетом при первой сборке | Получение зависимостей из npm, SheetJS и компонентов упаковщика Electron/NSIS. Повторное использование кэша зависит от его полноты. |
+| Несколько свободных гигабайт и короткая папка проекта | Установленные зависимости, распакованный Electron, Setup и Portable занимают место одновременно. Короткий путь уменьшает риск ошибок Windows и старого Excel. |
+
+Команды рассчитаны на PowerShell в Windows или терминал PowerShell в VS Code. Для запуска npm используется `npm.cmd`, чтобы PowerShell выбрал Windows-обёртку npm. Основная клиентская сборка использует встроенный в Electron runtime и не требует установленного Office, Python, Visual Studio Build Tools или собственного сервера.
+
+```powershell
+git --version
+node --version
+npm.cmd --version
+node -p "process.platform + ' ' + process.arch"
+```
+
+Ожидаются Node.js `v24.x` и результат `win32 x64`. Если Windows показывает несколько установок Node.js, `where.exe node` и `where.exe npm` помогут найти используемую. После установки инструментов откройте новый терминал.
+
+### 19.2. Выбор версии исходников
+
+Версия папки, версия ярлыка и версия сборки могут различаться. Итоговый код 5.5.3 находится в `main`. Для восстановления 5.5.2 используйте точный коммит.
+
+| Нужный результат | Точка исходников | Версия |
+| --- | --- | --- |
+| Итоговая 5.5.3 с листом физического подсчёта | Ветка `main`, тег выпуска `v5.5.3` | 5.5.3 |
+| 5.5.2 с исправлениями локального аудита | `af1ed298d72f0a044912f219b80c513b8bfda9b6` | 5.5.2 |
+| Исходники точной пользовательской сборки | SHA коммита или снимок из отчёта к этой сборке | Проверить по `package.json` |
+
+**Новый клон.** В примере используется короткая папка `sf-src` в профиле Windows. Подставьте другой свободный путь при необходимости.
+
+```powershell
+$sourceFolder = Join-Path $env:USERPROFILE 'sf-src'
+git clone --config core.longpaths=true https://github.com/Artik-HP/Excel-Business-Installer_Windows.git $sourceFolder
+if ($LASTEXITCODE -ne 0) { throw 'Git не смог склонировать проект' }
+Set-Location -LiteralPath $sourceFolder
+
+# Для сборки 5.5.3 выберите этот коммит.
+$revision = 'v5.5.3'
+# Для точной 5.5.2 присвойте $revision значение af1ed298d72f0a044912f219b80c513b8bfda9b6.
+git switch --detach $revision
+if ($LASTEXITCODE -ne 0) { throw 'Требуемый коммит недоступен в этом клоне' }
+git log -1 --format='%H %s'
+git status --short
+node -p "require('./package.json').version"
+```
+
+`--detach` фиксирует исходники на коммите для повторяемой сборки. Для дальнейшей разработки создайте новую ветку от этого коммита через `git switch -c имя-новой-ветки`. В используемом рабочем репозитории сохраните свои изменения и клонируйте проект отдельно, чтобы исходники для восстановления не смешались с текущей работой. При закрытом доступе к GitHub потребуется авторизация с правом чтения, либо используйте локальный архив.
+
+### 19.3. Восстановление из ZIP или Git bundle
+
+**Архив исходников.** Возьмите `SOURCE.zip` и `MANIFEST.json` из одного снимка. При наличии `RESTORE.md` сверяйтесь с ним. В примере архив уже скопирован в `D:\backups\storeflow-snapshot`, а `sf-restored` должен быть новым каталогом.
+
+```powershell
+$snapshotFolder = 'D:\backups\storeflow-snapshot'
+$restoreFolder = Join-Path $env:USERPROFILE 'sf-restored'
+$sourceZip = Join-Path $snapshotFolder 'SOURCE.zip'
+$manifest = Get-Content -LiteralPath (Join-Path $snapshotFolder 'MANIFEST.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if (Test-Path -LiteralPath $restoreFolder) { throw 'Выберите новый каталог восстановления' }
+if ((Get-FileHash -LiteralPath $sourceZip -Algorithm SHA256).Hash -ne $manifest.archive.sha256) {
+    throw 'SHA-256 исходного ZIP не совпадает'
+}
+Expand-Archive -LiteralPath $sourceZip -DestinationPath $restoreFolder
+foreach ($entry in $manifest.files) {
+    $restoredFile = Join-Path $restoreFolder $entry.path
+    if (!(Test-Path -LiteralPath $restoredFile -PathType Leaf) -or
+        (Get-FileHash -LiteralPath $restoredFile -Algorithm SHA256).Hash -ne $entry.sha256) {
+        throw ('Файл отсутствует или отличается от снимка: ' + $entry.path)
+    }
+}
+Set-Location -LiteralPath $restoreFolder
+node -p "require('./package.json').version"
+```
+
+**История Git.** Полный `REPOSITORY.bundle` можно клонировать в другой новый каталог. Ветку подставьте из `RESTORE.md` или `MANIFEST.json`. Если Git сообщает о недостающих базовых коммитах, используйте копию репозитория с указанной базой и выполните `git bundle verify` в этой копии. Такой bundle содержит только изменения поверх базы.
+
+```powershell
+$bundlePath = Join-Path $snapshotFolder 'REPOSITORY.bundle'
+git bundle list-heads $bundlePath
+git clone --config core.longpaths=true --branch $manifest.branch $bundlePath (Join-Path $env:USERPROFILE 'sf-git')
+```
+
+Для восстановления незакоммиченных правок распакованный и проверенный `SOURCE.zip` служит точным деревом файлов. Накладывайте его на клонированный bundle только по инструкции снимка. `TRACKED.patch` предназначен для альтернативного восстановления tracked-правок на указанной базе. Рабочие профили, данные магазина, ключи, зависимости и готовые EXE хранятся отдельно.
+
+### 19.4. Установка зависимостей и запуск исходников
+
+Из корня проекта, рядом с `package.json` и `package-lock.json`:
+
+```powershell
+Get-Item -LiteralPath package.json,package-lock.json
+npm.cmd ci
+if ($LASTEXITCODE -ne 0) { throw 'Установка зависимостей не завершилась' }
+
+$env:STOREFLOW_TEST_DATA = Join-Path (Get-Location).Path 'local-work\profiles\dev-debug'
+New-Item -ItemType Directory -Path $env:STOREFLOW_TEST_DATA -Force | Out-Null
+npm.cmd run dev
+```
+
+`npm ci` восстанавливает версии из lockfile. При ошибке сверки проверьте, что оба файла получены из одного коммита или архива. `npm run dev` генерирует справку, компилирует основной процесс, preload и React-интерфейс, затем запускает Electron с отдельной папкой данных. Проверьте открывшуюся версию на экране и попробуйте сценарий первого рабочего дня в демо. Выход из приложения возвращает управление PowerShell. Если `dist` уже собран и вы хотите открыть его повторно с тем же тестовым профилем, используйте `npm.cmd start` в том же терминале.
+
+### 19.5. Исходные проверки
+
+Закройте окно разработки и запустите проверки из отдельного терминала в корне проекта.
+
+```powershell
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd test
+npm.cmd run test:ui
+```
+
+Первые три команды проверяют типы, правила кода и модульные/интеграционные сценарии. `test:ui` пересобирает `dist` и запускает реальные окна Electron с тестовыми данными. Ему нужен интерактивный сеанс Windows. Если процесс Electron, локальный loopback или создание junction запрещены средой, смотрите первый отказ и журнал. Успешная компиляция подтверждает только свой уровень проверки. Для сценариев подписанной активации CI использует отдельный verification EXE.
+
+### 19.6. Сборка Setup и Portable
+
+Откройте отдельный PowerShell. Собранный пакет будет записан в новый каталог `local-work/stages/rebuild-<дата-время>/candidate`. Текущие исходники 5.5.3 уже задают `--publish never` в npm-скрипте. У выбранных исходников 5.5.2 этот параметр передаётся один раз из команды. Блок ниже проверяет фактический скрипт перед запуском.
+
+```powershell
+$version = (node -p "require('./package.json').version").Trim()
+$buildScript = node -p "require('./package.json').scripts['build:win']"
+if (!$version -or !$buildScript) { throw 'Откройте корень исходников StoreFlow' }
+$stageName = 'rebuild-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
+$artifactDir = Join-Path (Get-Location).Path "local-work\stages\$stageName\candidate"
+$env:STOREFLOW_BUILD_OUT = $artifactDir
+$env:STOREFLOW_SIGN = 'off'
+
+if ($buildScript -match '--publish\s+never') {
+    npm.cmd run build:win
+} else {
+    npm.cmd run build:win -- --publish never
+}
+if ($LASTEXITCODE -ne 0) { throw 'Сборка завершилась ошибкой. Проверьте первое сообщение выше' }
+
+Get-ChildItem -LiteralPath $artifactDir | Select-Object Name,Length
+```
+
+Эта команда повторяет типизацию, линтер и модульные тесты, компилирует приложение, собирает уведомления о зависимостях и упаковывает Windows x64. Сборка с `STOREFLOW_SIGN=off` подходит для локальной проверки. Для подписанного выпуска используется отдельная процедура с сертификатом издателя. [Подпись Windows](docs/SIGNING.md)
+
+| Что появится в `$artifactDir` | Назначение |
+| --- | --- |
+| `StoreFlow-Setup-<версия>.exe` | Мастер установки NSIS для конечного пользователя. |
+| `StoreFlow-Portable-<версия>.exe` | Запуск готового приложения без мастера установки. Профиль данных по-прежнему отдельный. |
+| `win-unpacked\StoreFlow Business Manager.exe` | Распакованный Electron для проверок. Для работы требуется вся папка `win-unpacked`. |
+| `win-unpacked\resources\app.asar` | Упакованный код и файлы приложения. Проверяется вместе со всем комплектом. |
+| `*.exe.blockmap` и, в зависимости от режима, `latest.yml` | Метаданные поставки и обновления. Для ручной локальной установки достаточно проверенного Setup. |
+
+### 19.7. Как проверить комплект
+
+В том же терминале, где объявлены `$artifactDir` и `$version`, выполните сверку и сохраните контрольные суммы.
+
+```powershell
+$verificationFile = Join-Path $artifactDir 'verification.json'
+$verifier = Get-Content -LiteralPath 'scripts/verify-package.mjs' -Raw
+if ($verifier.Contains('--local-no-update')) {
+    node scripts/verify-package.mjs $artifactDir $verificationFile --local-no-update
+} else {
+    node scripts/verify-package.mjs $artifactDir $verificationFile
+}
+if ($LASTEXITCODE -ne 0) { throw 'Проверка состава пакета не прошла' }
+
+$setup = Join-Path $artifactDir "StoreFlow-Setup-$version.exe"
+$portable = Join-Path $artifactDir "StoreFlow-Portable-$version.exe"
+$unpacked = Join-Path $artifactDir 'win-unpacked\StoreFlow Business Manager.exe'
+$asar = Join-Path $artifactDir 'win-unpacked\resources\app.asar'
+Get-FileHash -LiteralPath $setup,$portable,$asar -Algorithm SHA256 |
+    Export-Csv -LiteralPath (Join-Path $artifactDir 'sha256.csv') -NoTypeInformation -Encoding UTF8
+Get-Item -LiteralPath $setup,$portable,$unpacked |
+    Select-Object Name,@{Name='Version';Expression={$_.VersionInfo.ProductVersion}}
+Get-AuthenticodeSignature -LiteralPath $setup,$portable | Select-Object Path,Status
+```
+
+Проверка с `--local-no-update` в актуальных исходниках допускает отсутствие `latest.yml` у локальной поставки. У исторической версии сравните вывод с требованиями её скрипта. Для локальной неподписанной сборки ожидаем `NotSigned`. Скачанный файл проверяйте по опубликованному SHA-256 **того же** комплекта. Повторная сборка того же коммита может иметь другие SHA-256 EXE из-за метаданных упаковки.
+
+Проверьте запуск обычных EXE с кратким smoke-сценарием:
+
+```powershell
+node scripts/smoke.mjs $unpacked
+if ($LASTEXITCODE -ne 0) { throw 'Не прошёл smoke распакованной сборки' }
+node scripts/smoke.mjs $portable
+if ($LASTEXITCODE -ne 0) { throw 'Не прошёл smoke Portable' }
+```
+
+Smoke использует отдельный временный профиль и проверяет фактическое открытие приложения. Приёмку установки проводите отдельным запуском Setup на тестовой Windows или в виртуальной машине. Там проверьте первую установку, обновление с предыдущей версии, ярлыки, сохранение синтетической базы и удаление программы. Для пользовательской приёмки откройте демо, проведите приход и продажу и сверьте итоговый остаток. Установка рабочего экземпляра выполняется после проверки совместимости данных.
+
+### 19.8. Ошибки при восстановлении и сборке
+
+| Сообщение или ситуация | Как действовать |
+| --- | --- |
+| `npm.ps1 cannot be loaded` | Используйте `npm.cmd` в PowerShell. |
+| `package.json` не найден | Перейдите в Git-root. Проверьте, где лежат `package.json`, `src` и `scripts`. |
+| `npm ci` сообщает о несовпадении lockfile | Возьмите `package.json` и `package-lock.json` из одной подтверждённой точки, затем повторите `npm ci`. |
+| Ошибка Git `Filename too long` или длинный путь XLSX | Используйте новую копию в короткой папке, например `D:\sf`, и `core.longpaths=true` для её Git. Excel-файл тоже положите в короткую папку. |
+| `ENOTFOUND`, `ETIMEDOUT` или ошибка скачивания zip | Проверьте доступ к хосту из сообщения. Первая сборка может обращаться к npm, CDN SheetJS и GitHub за бинарными инструментами. |
+| `GH_TOKEN` запрошен при локальной упаковке | Проверьте `scripts.build:win`: аргумент `--publish never` должен быть передан один раз. В актуальной ветке достаточно `npm.cmd run build:win`. |
+| `EBUSY` или `EPERM` для `app.asar` | Закройте только свой экземпляр из папки сборки и выберите новый `STOREFLOW_BUILD_OUT`. |
+| `spawn UNKNOWN` при старте NSIS или окно Electron не открылось | Проверьте, допускает ли среда запуск дочерних Windows-приложений. Повторите в интерактивном сеансе, где запуск разрешён. Сохраняйте первый журнал ошибки. |
+| Windows сообщает `NotSigned` | Проверьте SHA-256 и источник. Для штатного распространения подготовьте подписанный комплект по процедуре издателя. |
+| Старый ярлык снова запускает прежнюю версию | Сверьте путь через `OPEN_STOREFLOW.ps1 -Check` или свойства ярлыка. Работающий экземпляр меняется установкой или выбором комплекта в разделе 18. |
+| Сборка есть, но в новом окне пустой каталог товаров | Проверьте выбранный профиль и режим. Новая или тестовая папка данных заполняется после импорта либо восстановления совместимой копии. |
+
+### 19.9. Восстановление рабочих данных
+
+Код приложения и данные магазина восстанавливаются двумя отдельными процедурами. Перед началом подготовьте подходящую версию StoreFlow, копию `.sfbackup` или `.sqlite` и, если нужны, отдельные рабочие книги, документы и доступ к издателю лицензии.
+
+1. Если старый StoreFlow запускается, откройте **Настройки → Центр резервного копирования** и создайте проверенную копию активной рабочей базы. Сохраните её на отдельном диске. Для отдельного снимка используйте команду копирования SQLite в приложении.
+2. Для пробного восстановления откройте совместимую версию с отдельным тестовым профилем. Установите правильный режим «Рабочая база» или «Демо». В центре копирования проверьте файл и используйте **«Предпросмотр восстановления»**. Восстановите только нужные компоненты; у отдельной SQLite-копии используется полное восстановление базы.
+3. Сверьте магазины, позиции товаров, остатки и резервы, суммы по продажам и последние движения. Откройте несколько внешних XLSX и PDF из резервной копии. Восстановленные сценарии автоматизации включайте после проверки путей, разрешений и источников.
+4. Для переноса проверенных данных повторите процедуру на рабочем профиле. В новой системе снова настройте необходимые подключения и доступы. Офлайн-лицензия и привязка к установке обрабатываются отдельно.
+5. Если нужен откат, сначала определите схему данных, которую поддерживает предыдущий EXE. Верните подходящую копию, сохранённую до миграции. Если менялся только локальный выбор комплекта, начните с `SELECT_STOREFLOW_BUILD.ps1 -Previous -Check` и применяйте выбор после проверки базы.
+
+В рабочем профиле основная БД называется `storeflow.sqlite`, демонстрационная — `demo.sqlite`. Живые файлы SQLite могут сопровождаться `-wal` и `-shm`. Для переноса используйте штатный backup, чтобы получить согласованный снимок. При переезде на новый компьютер храните отдельно пакет программы, проверенную копию базы, пользовательские файлы, SHA-256 и сведения о версии источника. [Резервное копирование и восстановление](docs/BACKUP_AND_RECOVERY.md)
+
+### 19.10. Структура проекта
+
+| Путь | Назначение |
+| --- | --- |
+| `src/renderer` | React-интерфейс, локализация, формы и контекстная справка. |
+| `src/preload.ts`, `src/main.ts` | Ограниченный IPC, запуск окна, системные диалоги и управление профилем Electron. |
+| `src/core`, `src/shared` | Учёт и SQLite, обработка файлов, контракты операций и права. Денежные суммы хранятся в целых копейках, количества — в тысячных долях. |
+| `test`, `test/ui` | Модульные и сквозные тесты. |
+| `scripts`, `electron-builder.cjs`, `build` | Упаковка, проверка состава EXE, генерация справки, установщик и инструменты восстановления. |
+| `local-work/stages`, `local-work/archives`, `local-work/profiles` | Сборки и материалы этапов, снимки исходников и отдельные локальные профили. В новом клоне эти данные восстанавливаются по необходимости. |
 
 Архитектура, рабочий процесс и история проекта:
 
