@@ -26,5 +26,3 @@ npm run build:win
 [Сборка из исходников и восстановление](README.md#19-восстановление-программы-из-исходников) · [Текущая передача](HANDOFF.md) · [Промпты StoreFlow](prompts/storeflow/README.md)
 
 Рабочие профили, книги примера и архивы находятся в `local-work`, за пределами Git. Снимок исходников можно создать командой `node scripts/storeflow-source-snapshot.cjs --out local-work/archives/source-NEW-NAME`. Он сохраняет код и историю Git. Для базы создавайте проверенную копию через приложение.
-
-Сохранённые исторические Temp-материалы и прежний системный ярлык перечислены в [реестре](audit-evidence/20261023-prompt-reconciliation/EXTERNAL_RETENTION.md).
