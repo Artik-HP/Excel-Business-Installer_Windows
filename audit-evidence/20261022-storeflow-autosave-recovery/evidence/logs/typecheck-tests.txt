@@ -1,5 +1,0 @@
-
-> storeflow-desktop@0.4.2 typecheck
-> tsc --noEmit && tsc -p tsconfig.main.json --noEmit
-
-test/trade-recovery.test.ts(29,84): error TS2353: Object literal may only specify known properties, and 'type' does not exist in type '{ operation: string; column?: string | undefined; name?: string | undefined; position?: number | undefined; value?: TradeCell | undefined; expression?: string | undefined; filter?: RuleNode | undefined; }'.

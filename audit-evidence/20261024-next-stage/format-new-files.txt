@@ -1,7 +1,0 @@
-src/core/trading/dates.ts 42ms
-src/core/trading/demand-history.ts 31ms
-src/core/trading/ledger-drafts.ts 26ms
-src/renderer/TradeLedger.tsx 26ms
-src/renderer/TradeHistory.tsx 17ms
-src/renderer/locales/trade-next.ts 6ms
-test/trade-next.test.ts 41ms

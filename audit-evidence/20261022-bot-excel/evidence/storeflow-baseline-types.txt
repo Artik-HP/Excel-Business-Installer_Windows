@@ -1,4 +1,0 @@
-
-> storeflow-desktop@0.4.2 typecheck
-> tsc --noEmit && tsc -p tsconfig.main.json --noEmit
-

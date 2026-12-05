@@ -1,8 +1,0 @@
-
-> storeflow-desktop@0.4.2 typecheck
-> tsc --noEmit && tsc -p tsconfig.main.json --noEmit
-
-test/ui/early-close.spec.ts(14,150): error TS2322: Type 'ProcessEnv' is not assignable to type '{ [key: string]: string; }'.
-  'string' index signatures are incompatible.
-    Type 'string | undefined' is not assignable to type 'string'.
-      Type 'undefined' is not assignable to type 'string'.

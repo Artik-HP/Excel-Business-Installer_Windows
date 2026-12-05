@@ -1,9 +1,0 @@
-[04:06:15] msi-inspect exit=0 seconds=1
-[04:06:26] portable-smoke exit=1 seconds=12
-[04:07:27] build-test-installer-v1 exit=0 seconds=60
-[04:08:26] build-test-installer-v2 exit=0 seconds=59
-[04:09:19] install-test-default-with-upgrade exit=0 seconds=53
-[04:09:45] install-test-no-desktop-shortcut exit=0 seconds=27
-real database unchanged: True (561BADF68DBA686D66FE7A0B6DE8DB00065DA177E4E76E05B9EE55EDCB11F519)
-POST DONE
-post-run exit=0

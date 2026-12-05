@@ -1,9 +1,0 @@
-[23:00:41] export exit=0 seconds=22
-[23:01:09] npm-ci exit=0 seconds=28
-[23:01:23] typecheck exit=0 seconds=14
-[23:01:31] lint exit=0 seconds=8
-[23:02:07] unit exit=0 seconds=36
-[23:02:08] audit-runtime exit=0 seconds=1
-CLEAN EXPORT DONE (head) 23:02:08
-ci-head exit=0
-23:02:08 ci-head end

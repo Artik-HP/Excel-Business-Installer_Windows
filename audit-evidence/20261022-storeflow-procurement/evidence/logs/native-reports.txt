@@ -1,1 +1,0 @@
-[{"scope":"network","output":"D:\\Проекты\\AI_BOT\\storeflow-next-20261022\\native-fixtures\\network-report.xlsx","rows":1},{"scope":"store","output":"D:\\Проекты\\AI_BOT\\storeflow-next-20261022\\native-fixtures\\store-report.xlsx","rows":2}]

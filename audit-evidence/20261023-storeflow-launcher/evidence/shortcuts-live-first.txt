@@ -1,8 +1,0 @@
-Example app did not close normally
-At D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\local-work\launcher-20261023\check-shortcuts.ps1:2
-4 char:45
-+ ... ss.WaitForExit(20000)) { throw 'Example app did not close normally' }
-+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : OperationStopped: (Example app did not close normally:String) [], RuntimeException
-    + FullyQualifiedErrorId : Example app did not close normally
- 

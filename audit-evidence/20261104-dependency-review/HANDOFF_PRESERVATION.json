@@ -1,7 +1,0 @@
-{
-  "ok": true,
-  "originalBytes": 101261,
-  "currentBytes": 106224,
-  "method": "Full original body retained as an ordinal suffix; only original first title replaced",
-  "draftIssue": "CRLF split on LF source corrected from originals before final delta/snapshot"
-}

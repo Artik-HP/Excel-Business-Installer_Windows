@@ -1,9 +1,0 @@
-﻿Get-FileHash : Имя "Get-FileHash" не распознано как имя командлета, функции, файла сценария или выполняемой программы. 
-Проверьте правильность написания имени, а также наличие и правильность пути, после чего повторите попытку.
-D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\OPEN_STOREFLOW.ps1:26 знак:7
-+   if((Get-FileHash -LiteralPath $pair[1] -Algorithm SHA256).Hash.ToLo ...
-+       ~~~~~~~~~~~~
-    + CategoryInfo          : ObjectNotFound: (Get-FileHash:String) [], CommandNotFoundException
-    + FullyQualifiedErrorId : CommandNotFoundException
- 
-в <ScriptBlock>, D:\Проекты\bisness-excel-desktop\Excel-Business-Installer_Windows\OPEN_STOREFLOW.ps1: строка 26

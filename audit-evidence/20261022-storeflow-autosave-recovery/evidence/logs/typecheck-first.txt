@@ -1,7 +1,0 @@
-
-> storeflow-desktop@0.4.2 typecheck
-> tsc --noEmit && tsc -p tsconfig.main.json --noEmit
-
-src/core/modules/trading.ts(104,93): error TS2339: Property 'headerRow' does not exist on type 'TradeTable'.
-src/core/modules/trading.ts(104,105): error TS2339: Property 'grouped' does not exist on type 'TradeTable'.
-src/main.ts(94,125): error TS18048: 'closeRequest' is possibly 'undefined'.

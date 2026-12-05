@@ -1,1 +1,0 @@
-{"hidden":true,"revealed":true,"fullQuitAndNewProcess":true,"restoredAgain":true,"savedFileUnchanged":true,"windowsTaskRegistered":false,"mode":"packaged"}

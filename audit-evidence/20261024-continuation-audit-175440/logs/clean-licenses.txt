@@ -1,5 +1,0 @@
-
-> storeflow-desktop@0.4.3 licenses
-> node scripts/licenses.mjs
-
-Runtime components: 98

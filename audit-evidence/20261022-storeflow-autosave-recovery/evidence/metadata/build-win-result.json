@@ -1,6 +1,0 @@
-{
-  "command": "npm run build:win -- --publish never",
-  "exitCode": 0,
-  "sourceManifest": "source-delivery.json",
-  "finishedUtc": "2026-10-22T17:35:41.2374532Z"
-}

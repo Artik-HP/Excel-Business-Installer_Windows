@@ -1,9 +1,0 @@
-
-> storeflow-desktop@0.4.2 typecheck
-> tsc --noEmit && tsc -p tsconfig.main.json --noEmit
-
-test/ui/trade-session.spec.ts(21,41): error TS2322: Type 'Promise<{ canceled: false; filePath: string; } | { canceled: true; filePath: undefined; }>' is not assignable to type 'Promise<SaveDialogReturnValue>'.
-  Type '{ canceled: false; filePath: string; } | { canceled: true; filePath: undefined; }' is not assignable to type 'SaveDialogReturnValue'.
-    Type '{ canceled: true; filePath: undefined; }' is not assignable to type 'SaveDialogReturnValue'.
-      Types of property 'filePath' are incompatible.
-        Type 'undefined' is not assignable to type 'string'.

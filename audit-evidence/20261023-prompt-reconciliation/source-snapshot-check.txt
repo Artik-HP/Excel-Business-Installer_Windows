@@ -1,9 +1,0 @@
-{
-  "directory": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\20261023-prompt-reconciliation",
-  "ok": true,
-  "files": 469,
-  "zipCrcValid": true,
-  "allHashesMatch": true,
-  "bundleValid": true,
-  "restored": false
-}

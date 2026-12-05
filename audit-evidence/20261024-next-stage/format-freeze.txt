@@ -1,3 +1,0 @@
-src/renderer/TradeLedger.tsx 76ms (unchanged)
-src/renderer/locales/trade-next.ts 8ms (unchanged)
-test/trade-next.test.ts 50ms

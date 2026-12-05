@@ -1,9 +1,0 @@
-{
-  "ok": true,
-  "sourceFilesStillMatch": 681,
-  "diffCheck": "PASS",
-  "newEvidenceSecretPatternMatches": 0,
-  "head": "87f5636486c7b176dbda42b813acf97beaf717c3",
-  "branch": "codex/full-audit-5-5-1",
-  "status": "PASS_WITH_LIMITATIONS"
-}

@@ -1,4 +1,0 @@
-
-> storeflow-desktop@0.4.2 lint
-> eslint .
-

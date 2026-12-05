@@ -1,9 +1,0 @@
-{
-  "directory": "D:\\Проекты\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\archives\\20261024-next-stage-final",
-  "ok": true,
-  "files": 480,
-  "zipCrcValid": true,
-  "allHashesMatch": true,
-  "bundleValid": true,
-  "restored": false
-}

@@ -1,7 +1,0 @@
-generated 1000000 rows in 2.4s (109 MB)
-{"label":"csv→csv copy+map+convert+compute","rows":1000000,"seconds":12.77,"rowsPerSec":78327,"peakRssMB":467,"inserted":1000000,"errors":0}
-{"label":"csv→csv with nested filter (dry run)","rows":1000000,"seconds":9.69,"rowsPerSec":103199,"peakRssMB":444,"selected":390000}
-{"label":"csv→xlsx (streaming writer)","rows":1000000,"seconds":33.65,"rowsPerSec":29717,"peakRssMB":819,"inserted":1000000}
-{"label":"keyed target above limit (expected rejection)","rows":1000000,"seconds":2.44,"rowsPerSec":409836,"peakRssMB":1073,"status":"EXPECTED_REJECTION","limit":500000}
-saved bench-results.json
-exit=0

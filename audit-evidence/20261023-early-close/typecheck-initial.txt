@@ -1,5 +1,0 @@
-
-> storeflow-desktop@0.4.2 typecheck
-> tsc --noEmit && tsc -p tsconfig.main.json --noEmit
-
-test/ui/early-close.spec.ts(13,14): error TS2339: Property 'ELECTRON_RUN_AS_NODE' does not exist on type '{ STOREFLOW_TEST_DATA: string; }'.

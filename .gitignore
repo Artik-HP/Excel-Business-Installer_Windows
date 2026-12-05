@@ -20,3 +20,5 @@ bench-results.json
 # Environment secrets
 .env
 .env.*
+# Журналы проверок старых версий удалены из репозитория в 5.5.3; новые прогоны остаются локальными.
+/audit-evidence/

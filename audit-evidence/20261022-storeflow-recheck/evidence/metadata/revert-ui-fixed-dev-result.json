@@ -1,5 +1,0 @@
-{
-  "command": "npm run test:ui -- test/ui/trade-recovery.spec.ts -g reverting settings",
-  "exitCode": 0,
-  "finishedUtc": "2026-10-22T19:54:11.1567531Z"
-}

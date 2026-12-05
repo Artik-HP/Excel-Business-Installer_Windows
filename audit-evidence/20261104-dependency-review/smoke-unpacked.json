@@ -1,9 +1,0 @@
-{
-  "ok": true,
-  "label": "unpacked",
-  "executable": "D:\\PROGECT_VS_CODE\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261104-dependency-review\\artifacts-release\\win-unpacked\\StoreFlow Business Manager.exe",
-  "exitCode": 0,
-  "runId": "cfbb25b1-20c9-49ad-87a4-fc7669c51082",
-  "receipt": "D:\\PROGECT_VS_CODE\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261104-dependency-review\\smoke-unpacked\\storeflow-smoke-XCMZpA\\smoke.json",
-  "isolatedTemp": "D:\\PROGECT_VS_CODE\\bisness-excel-desktop\\Excel-Business-Installer_Windows\\local-work\\stages\\20261104-dependency-review\\smoke-unpacked"
-}

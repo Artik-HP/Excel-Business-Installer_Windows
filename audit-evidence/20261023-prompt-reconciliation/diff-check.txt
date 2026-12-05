@@ -1,6 +1,0 @@
-warning: in the working copy of '.vscode/extensions.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of '.vscode/launch.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of '.vscode/settings.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of '.vscode/tasks.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'HANDOFF.md', LF will be replaced by CRLF the next time Git touches it

@@ -1,6 +1,0 @@
-{
-  "entries": [],
-  "cleanVMAvailable": false,
-  "installLifecycleExecuted": false,
-  "reason": "No clean Windows VM; existing machine was not modified by install/uninstall tests."
-}

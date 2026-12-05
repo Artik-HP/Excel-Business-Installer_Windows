@@ -1,6 +1,0 @@
-
-> storeflow-desktop@0.4.2 typecheck
-> tsc --noEmit && tsc -p tsconfig.main.json --noEmit
-
-test/ui/trade-recovery.spec.ts(775,5): error TS2322: Type '(_window: BaseWindow, options: MessageBoxOptions) => Promise<{ response: number; checkboxChecked: false; }>' is not assignable to type '{ (window: BaseWindow, options: MessageBoxOptions): Promise<MessageBoxReturnValue>; (options: MessageBoxOptions): Promise<...>; }'.
-  Target signature provides too few arguments. Expected 2 or more, but got 1.

@@ -1,9 +1,0 @@
-﻿?? AUDIT_REPORT.md
-?? audit-evidence/
-?? scripts/audit-finalize.mjs
-?? scripts/audit-inventory.mjs
-?? scripts/audit-launch.mjs
-?? scripts/audit-msi.cjs
-?? scripts/audit-report.mjs
-?? scripts/audit-ui.mjs
-?? test/audit-independent.test.ts
