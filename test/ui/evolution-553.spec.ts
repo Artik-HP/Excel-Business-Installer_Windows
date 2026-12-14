@@ -8,6 +8,8 @@ import {actions} from "../../src/shared/contracts";
 import {workflowDef} from "../../src/shared/workflow";
 import type {ReorderPlan} from "../../src/shared/purchasing";
 
+// Продажи должны попадать в 30-дневное окно планировщика при любой дате запуска, поэтому даты фикстуры считаются от текущего времени.
+const daysAgo=(days:number)=>new Date(Date.now()-days*24*3600*1000).toISOString();
 let app:ElectronApplication,page:Page,profile:string;
 let ids:{a:string;b:string;product:string;orderProduct:string;supplier:string;sale:string;receipt:string;reservation:string;workflow:string};
 const call=<T>(action:string,input:unknown={})=>page.evaluate(([a,i])=>window.storeflow.call<T>(a as never,i),[action,input] as const);
@@ -19,8 +21,8 @@ test.beforeEach(async({profile: directory})=>{
     const a=l.saveStore({name:"А-553",address:"",contact:"",active:true}),b=l.saveStore({name:"Б-553",address:"",contact:"",active:true});
     const supplier=l.saveSupplier({name:"Поставщик-553",contact:""});
     const product=l.saveProduct({sku:"D1-553",name:"Чай-553",cost:10000,price:15000,minimum:8000,supplier:supplier.id});
-    const receipt=l.post({id:randomUUID(),kind:"receipt",store:a.id,lines:[{product:product.id,qty:10000,batch:{code:"EXPIRED-553",expiry:"2099-01-01"}}],created:"2026-11-01T09:00:00.000Z"});
-    const sale=l.post({id:randomUUID(),kind:"sale",store:a.id,lotPolicy:"fifo",lines:[{product:product.id,qty:3000}],created:"2026-11-02T09:00:00.000Z"});
+    const receipt=l.post({id:randomUUID(),kind:"receipt",store:a.id,lines:[{product:product.id,qty:10000,batch:{code:"EXPIRED-553",expiry:"2099-01-01"}}],created:daysAgo(4)});
+    const sale=l.post({id:randomUUID(),kind:"sale",store:a.id,lotPolicy:"fifo",lines:[{product:product.id,qty:3000}],created:daysAgo(3)});
     l.returnSale({id:randomUUID(),sale:sale.id,lines:[{line:l.lines(sale.id)[0].id,qty:1000}]});
     const reservation=l.reserve(actions.reservationCreate.parse({id:randomUUID(),store:a.id,product:product.id,qty:2000,until:"2099-01-01"}));
     // Synthetic ageing fixture: the valid reservation has survived past its due date.

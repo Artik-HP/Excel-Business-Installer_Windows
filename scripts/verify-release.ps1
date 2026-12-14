@@ -81,7 +81,18 @@ function ShotArg([string]$Name) { if ($ShotDir) { @{ Screenshot = (Join-Path $Sh
 function AllStoreFlowLinks {
   @($desktopLnk) + @(Get-ChildItem $startRoot -Recurse -Filter 'StoreFlow*.lnk' -ErrorAction SilentlyContinue | ForEach-Object FullName) | Where-Object { Test-Path $_ }
 }
+# Если папка осталась после удаления, показать, что в ней лежит и какие процессы запущены из неё: без этого красный запуск нечем разбирать.
+function Show-Leftovers([string]$Name, [string]$Folder) {
+  if (-not (Test-Path $Folder)) { return }
+  Write-Host "[$Name] папка осталась: $Folder"
+  Get-ChildItem -LiteralPath $Folder -Recurse -Force -ErrorAction SilentlyContinue | Select-Object -First 40 |
+    ForEach-Object { Write-Host ("  {0}  {1}" -f $_.FullName, $_.Length) }
+  $running = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($Folder, [StringComparison]::OrdinalIgnoreCase) })
+  if ($running.Count) { $running | ForEach-Object { Write-Host ("  процесс из папки: {0} {1} {2}" -f $_.Id, $_.Name, $_.Path) } }
+  else { Write-Host '  процессов из этой папки нет' }
+}
 function Clean([string]$Name) {
+  Show-Leftovers $Name $dir
   Check "${Name}: папка программы удалена" (-not (Test-Path $dir))
   Check "${Name}: ярлыков не осталось" (@(AllStoreFlowLinks).Count -eq 0)
   Check "${Name}: запись в «Установка и удаление» удалена" ($null -eq (UninstallEntry))
@@ -205,6 +216,7 @@ if ($Msi) {
     Check 'запись в «Установка и удаление»' ($null -ne $entry) $(if ($entry) { "$($entry.DisplayName); издатель: $($entry.Publisher)" })
     $p = Start-Process msiexec -ArgumentList '/x', "`"$Msi`"", '/qn', '/norestart' -Wait -PassThru
     Check 'msiexec /x завершился успешно' (@(0, 3010) -contains $p.ExitCode) "код $($p.ExitCode)"
+    if ($found) { Show-Leftovers 'MSI' $found.DirectoryName }
     $left = if ($found) { Test-Path $found.DirectoryName } else { $false }
     Check 'папка программы удалена' (-not $left)
     Check 'ярлыков не осталось' (@(Get-ChildItem ([Environment]::GetFolderPath('Desktop')) -Filter 'StoreFlow*.lnk' -ErrorAction SilentlyContinue).Count -eq 0 -and @(Get-ChildItem $startRoot -Recurse -Filter 'StoreFlow*.lnk' -ErrorAction SilentlyContinue).Count -eq 0)
