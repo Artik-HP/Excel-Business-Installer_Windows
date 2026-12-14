@@ -96,8 +96,8 @@ function Get-WizardProcs {
   if ($Uninstaller) {
     # Деинсталлятор NSIS копирует себя во временную папку ~nsu.tmp как Un_<буква>.exe (цепочка Un_A -> Un_B -> Un_C);
     # окно принадлежит одному из порождённых процессов.
-    $tempRoot = [System.IO.Path]::GetTempPath()
-    return @(Get-Process -Name 'Un_*' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like ($tempRoot + '~nsu*') -and $_.StartTime -ge $t0.AddSeconds(-2) })
+    # Путь к временной папке не сравниваем: на раннере GitHub GetTempPath() даёт короткое имя (RUNNER~1), а Process.Path — длинное (runneradmin).
+    return @(Get-Process -Name 'Un_*' -ErrorAction SilentlyContinue | Where-Object { $_.Path -match '\\~nsu[^\\]*\\Un_[^\\]*\.exe$' -and $_.StartTime -ge $t0.AddSeconds(-2) })
   }
   $proc.Refresh()
   if ($proc.HasExited) { return @() } else { return @($proc) }

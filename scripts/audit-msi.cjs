@@ -8,6 +8,8 @@ if (!output || !path.isAbsolute(output))
 console.log("Standard MSI build: WiX ICE validation enabled.");
 build({
   targets: Platform.WINDOWS.createTarget(["msi"], Arch.x64),
+  // На CI electron-builder сам включает публикацию и требует GH_TOKEN; эта сборка ничего не публикует.
+  publish: "never",
   config: {
     ...base,
     directories: { ...base.directories, output },
