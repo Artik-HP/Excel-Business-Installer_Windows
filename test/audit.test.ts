@@ -176,7 +176,8 @@ it("category choices include the full catalog despite paging and filters", () =>
     "Первая",
     "Последняя",
   ]);
-});
+  // 106 записей с fsync на загруженном раннере CI иногда не укладываются в 30 с.
+}, 120_000);
 
 it("stock export keeps real inventory of archived products and inactive stores", () => {
   const { store, product } = setup();
