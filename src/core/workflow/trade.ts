@@ -14,6 +14,8 @@ import {fillTemplate,safeFileName} from "./schedule.js";
 import {wfText,type WfLang} from "./strings.js";
 import type {StepEnv,StepResult} from "./steps.js";
 import type {Service} from "../service.js";
+import {replaceFile} from "../atomic-file.js";
+import {localDay} from "../local-day.js";
 
 export const hasTradeStep=(def: Pick<WorkflowDef,"steps">|null|undefined)=>Boolean(def?.steps.some(s=>s.kind==="tradePlan"));
 const digest=(data:Buffer|string)=>createHash("sha256").update(data).digest("hex");
@@ -89,7 +91,7 @@ function pruneReceipts(svc:Service,dir:string,lang:WfLang){
 }
 async function storeReceipt(file:string,content:unknown){
   const temp=file+"."+randomUUID()+".tmp";let owned=false;
-  try{const data=Buffer.from(JSON.stringify(content));const handle=await fsp.open(temp,"wx",0o600);owned=true;try{await handle.writeFile(data);await handle.sync();}finally{await handle.close();}await fsp.rename(temp,file);}
+  try{const data=Buffer.from(JSON.stringify(content));const handle=await fsp.open(temp,"wx",0o600);owned=true;try{await handle.writeFile(data);await handle.sync();}finally{await handle.close();}await replaceFile(temp,file);}
   finally{if(owned)await fsp.rm(temp,{force:true});}
 }
 
@@ -104,7 +106,7 @@ export async function runTradePlan(step:Extract<Step,{kind:"tradePlan"}>,env:Ste
     const dir=metadataDirectory(env.svc,env.lang),metadataBytes=pruneReceipts(env.svc,dir,env.lang);
     const key=`${env.runId}-${step.id}`,receiptFile=path.join(dir,key+".json");
     const recipeHash=digest(JSON.stringify({recipe:step.recipe,sheet:step.sheet,header:step.headerRow,grouped:step.grouped}));
-    const date=(env.created??env.now.toISOString()).slice(0,10),stem=safeFileName(fillTemplate(step.name,{date,workflow:env.workflow,time:""})).slice(0,40);
+    const date=localDay(new Date(env.created??env.now)),stem=safeFileName(fillTemplate(step.name,{date,workflow:env.workflow,time:""})).slice(0,40);
     const output=path.join(outputDir,`Trade-${key}-${stem}.xlsx`);
     let previous:z.infer<typeof receiptSchema>|undefined;
     if(fs.existsSync(receiptFile)){

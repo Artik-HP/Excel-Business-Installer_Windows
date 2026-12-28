@@ -1,4 +1,3 @@
-import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
@@ -35,6 +34,8 @@ import { readHtmlTables, htmlFooter, htmlHeader, htmlRow } from "./html.js";
 import { readOdsTables } from "./ods.js";
 import { readSqlTables, sqlHeader, sqlRows } from "./sql.js";
 import { removeStaleSiblingTemps } from "./stale-temps.js";
+import { replaceFile } from "../atomic-file.js";
+import { FileSink } from "./file-sink.js";
 
 export type TableFormat =
   | "xlsx"
@@ -519,10 +520,6 @@ export function typedXlsxCell(value: string | number | null): string | number | 
   return value;
 }
 
-async function writeChunk(stream: fs.WriteStream, data: string) {
-  if (!stream.write(data, "utf8"))
-    await new Promise<void>((resolve) => stream.once("drain", resolve));
-}
 export async function createTableWriter(
   file: string,
   headers: string[],
@@ -542,10 +539,20 @@ export async function createTableWriter(
   await removeStaleSiblingTemps(file);
   const temp = `${file}.${randomUUID()}.tmp`;
   const finish = async () => {
-    await fsp.rename(temp, file);
+    await replaceFile(temp, file);
   };
+  // Отказ уборки не должен скрыть причину, по которой запись прервана; остаток уберёт следующая запись этого файла.
   const discard = async () => {
-    await fsp.rm(temp, { force: true });
+    await fsp.rm(temp, { force: true, maxRetries: 3, retryDelay: 50 }).catch(() => undefined);
+  };
+  // Начало файла пишется раньше, чем писатель отдан вызывающему: при сбое поток и временный файл убираются здесь.
+  const begin = async (write: () => Promise<void>, abort: () => Promise<void>) => {
+    try {
+      await write();
+    } catch (e) {
+      await abort();
+      throw e;
+    }
   };
   if (format === "ods") {
     const rows: Cell[][] = [];
@@ -572,7 +579,11 @@ export async function createTableWriter(
       neutralize: options.neutralize ?? true,
       decimal: options.decimal,
     });
-    await writer.write(headers);
+    const abort = async () => {
+      await writer.abort();
+      await discard();
+    };
+    await begin(() => writer.write(headers), abort);
     const numeric = new Set(options.decimalColumns ?? []);
     const shape = (row: Cell[]) => {
       const plain = plainRow(row);
@@ -589,15 +600,13 @@ export async function createTableWriter(
         await writer.close();
         await finish();
       },
-      abort: async () => {
-        await writer.abort();
-        await discard();
-      },
+      abort,
     };
   }
   if (format === "xlsx") {
+    const sink = new FileSink(temp);
     const workbook = new ExcelJS.stream.xlsx.WorkbookWriter({
-      filename: temp,
+      stream: sink.stream,
       useStyles: true,
       useSharedStrings: false,
     });
@@ -624,6 +633,7 @@ export async function createTableWriter(
     let rows = 0;
     return {
       write: async (row) => {
+        sink.check();
         if (rows >= XLSX_MAX_ROWS) {
           // Лист Excel вмещает 1 048 576 строк: продолжаем на следующем листе.
           await sheet.commit();
@@ -642,34 +652,38 @@ export async function createTableWriter(
       },
       close: async () => {
         await sheet.commit();
-        await workbook.commit();
+        // Сборщик книги ждёт поток, который после сбоя диска молчит: сбой ждём сами.
+        await Promise.race([workbook.commit(), sink.failed()]);
+        await sink.close();
         await finish();
       },
       abort: async () => {
-        try {
-          await workbook.commit();
-        } catch {
-          /* поток уже закрыт */
-        }
+        await sink.abort();
         await discard();
       },
     };
   }
   // текстовые структурные форматы: JSON, XML, HTML, SQL
-  const stream = fs.createWriteStream(temp, { encoding: "utf8" });
+  const sink = new FileSink(temp);
   const table = options.tableName ?? (path.basename(file, ext) || "data");
   const names = headers.map(xmlName);
   let first = true;
   let sqlBatch: Exclude<Cell, Date>[][] = [];
   const flushSql = async () => {
     if (sqlBatch.length)
-      await writeChunk(stream, sqlRows(table, headers, sqlBatch));
+      await sink.write(sqlRows(table, headers, sqlBatch));
     sqlBatch = [];
   };
-  if (format === "json") await writeChunk(stream, "[\n");
-  if (format === "xml") await writeChunk(stream, xmlHeader());
-  if (format === "html") await writeChunk(stream, htmlHeader(table, headers));
-  if (format === "sql") await writeChunk(stream, sqlHeader(table, headers));
+  const abort = async () => {
+    await sink.abort();
+    await discard();
+  };
+  await begin(async () => {
+    if (format === "json") await sink.write("[\n");
+    if (format === "xml") await sink.write(xmlHeader());
+    if (format === "html") await sink.write(htmlHeader(table, headers));
+    if (format === "sql") await sink.write(sqlHeader(table, headers));
+  }, abort);
   return {
     write: async (cells) => {
       const row = plainRow(cells);
@@ -677,13 +691,12 @@ export async function createTableWriter(
         const object = Object.fromEntries(
           headers.map((h, i) => [h, row[i] ?? ""]),
         );
-        await writeChunk(
-          stream,
+        await sink.write(
           (first ? "" : ",\n") + "  " + JSON.stringify(object),
         );
       } else if (format === "xml")
-        await writeChunk(stream, xmlRow(names, headers, row));
-      else if (format === "html") await writeChunk(stream, htmlRow(row));
+        await sink.write(xmlRow(names, headers, row));
+      else if (format === "html") await sink.write(htmlRow(row));
       else {
         sqlBatch.push(row);
         if (sqlBatch.length >= 500) await flushSql();
@@ -691,20 +704,14 @@ export async function createTableWriter(
       first = false;
     },
     close: async () => {
-      if (format === "json") await writeChunk(stream, "\n]\n");
-      if (format === "xml") await writeChunk(stream, xmlFooter);
-      if (format === "html") await writeChunk(stream, htmlFooter);
+      if (format === "json") await sink.write("\n]\n");
+      if (format === "xml") await sink.write(xmlFooter);
+      if (format === "html") await sink.write(htmlFooter);
       if (format === "sql") await flushSql();
-      await new Promise<void>((resolve, reject) => {
-        stream.once("error", reject);
-        stream.end(resolve);
-      });
+      await sink.close();
       await finish();
     },
-    abort: async () => {
-      if(!stream.closed)await new Promise<void>((resolve)=>{stream.once("close",resolve);stream.destroy();});
-      await discard();
-    },
+    abort,
   };
 }
 

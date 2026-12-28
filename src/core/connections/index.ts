@@ -13,6 +13,7 @@ import {
   type ProviderRegistry,
   type Requester,
 } from "./providers.js";
+import { replaceFile } from "../atomic-file.js";
 /**
  * Откуда загрузка таблицы берёт параметры записи текстового файла (разделитель, кодировка, BOM) для расширения
  * «.csv», «.tsv» и т. п. В программе это настройки из базы рабочего потока (main спрашивает их действием
@@ -221,7 +222,7 @@ export class Connections {
       if (Buffer.isBuffer(result)) {
         try {
           await fs.writeFile(temp, result, { flag: "wx" });
-          await fs.rename(temp, file);
+          await replaceFile(temp, file);
         } finally {
           await fs.rm(temp, { force: true });
         }

@@ -3,6 +3,7 @@ import fsp from "node:fs/promises";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
+import { replaceFile } from "../atomic-file.js";
 
 const entrySchema = z.object({
   file: z.string().min(1),
@@ -48,7 +49,7 @@ export async function saveFileCommit(file: string, entries: FileCommit[]) {
     await handle.close();
   }
   try {
-    await fsp.rename(temp, file);
+    await replaceFile(temp, file);
   } catch (e) {
     await fsp.rm(temp, { force: true });
     throw e;
@@ -88,7 +89,7 @@ export async function recoverFileCommit(file: string) {
       const temp = `${entry.file}.${randomUUID()}.restore`;
       try {
         await fsp.copyFile(entry.original.copy, temp);
-        await fsp.rename(temp, entry.file);
+        await replaceFile(temp, entry.file);
       } finally {
         await fsp.rm(temp, { force: true });
       }

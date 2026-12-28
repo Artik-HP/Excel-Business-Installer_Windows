@@ -44,7 +44,7 @@ export class LicenseDesk {
   close() { this.db.close(); }
   meta(key) { return this.db.prepare("SELECT value FROM metadata WHERE key=?").get(key)?.value; }
   setMeta(key, value) { this.db.prepare("INSERT INTO metadata VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").run(key, value); }
-  transaction(fn) { this.db.exec("BEGIN IMMEDIATE"); try { const result = fn(); this.db.exec("COMMIT"); return result; } catch (error) { this.db.exec("ROLLBACK"); throw error; } }
+  transaction(fn) { this.db.exec("BEGIN IMMEDIATE"); try { const result = fn(); this.db.exec("COMMIT"); return result; } catch (error) { if (this.db.isTransaction) this.db.exec("ROLLBACK"); throw error; } }
   event(action, licenseId = null, detail = {}) { this.db.prepare("INSERT INTO audit VALUES(?,?,?,?,?)").run(randomUUID(), new Date(this.now()).toISOString(), action, licenseId, JSON.stringify(detail)); }
   require() { if (!this.unlocked) throw Error("Разблокируйте административную программу"); if (!this.meta("identity")) throw Error("Сначала создайте или восстановите центр выпуска"); }
   initialize() {

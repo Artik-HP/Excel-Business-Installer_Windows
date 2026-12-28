@@ -1,6 +1,14 @@
 import type { Metrics, Period } from "../shared/contracts.js";
 import { Database } from "./database.js";
 import { availabilityRows } from "./availability.js";
+import { MOVEMENT_TIME, RECEIPT_TIME_JOIN } from "./movement-time.js";
+
+const PRICE_KINDS: Record<string, string> = {
+  price: "Розничная",
+  cost: "Закупочная",
+  wholesale: "Оптовая",
+  supplier: "Цена поставщика",
+};
 
 export class Analytics {
   constructor(public db: Database) {}
@@ -302,14 +310,30 @@ export class Analytics {
     }
     if (kind === "prices")
       return {
-        headers: ["Дата UTC", "Товар", "Изменение"],
+        headers: ["Дата UTC", "SKU", "Товар", "Вид цены", "Поставщик", "Было", "Стало"],
         rows: this.db
-          .all<{ created: string; entity: string; details: string }>(
-            `SELECT * FROM audit WHERE action='product.update' AND created>=? AND created<=?`,
+          .all<{
+            created: string;
+            sku: string;
+            name: string;
+            kind: string;
+            supplier: string | null;
+            oldValue: number;
+            newValue: number;
+          }>(
+            "SELECT h.created,p.sku,p.name,h.kind,s.name supplier,h.oldValue,h.newValue FROM price_history h JOIN products p ON p.id=h.product LEFT JOIN suppliers s ON s.id=h.ref WHERE h.created>=? AND h.created<=? ORDER BY h.id",
             p.from ?? "0000",
             p.to ?? "9999",
           )
-          .map((r) => [r.created, r.entity, r.details]),
+          .map((r) => [
+            r.created,
+            r.sku,
+            r.name,
+            PRICE_KINDS[r.kind] ?? r.kind,
+            r.supplier ?? "",
+            r.oldValue / 100,
+            r.newValue / 100,
+          ]),
       };
     if (kind === "movements") {
       const rows = this.db.all<{
@@ -322,7 +346,7 @@ export class Analytics {
         qty: number;
         value: number;
       }>(
-        `SELECT d.created,d.id,d.kind,s.name store,p.sku,p.name,m.qty,m.value FROM movements m JOIN documents d ON d.id=m.document JOIN products p ON p.id=m.product JOIN stores s ON s.id=m.store WHERE (? IS NULL OR m.store=?) AND d.created>=? AND d.created<=? ORDER BY m.id`,
+        `SELECT * FROM (SELECT m.id seq,${MOVEMENT_TIME} created,d.id,d.kind,s.name store,p.sku,p.name,m.qty,m.value FROM movements m JOIN documents d ON d.id=m.document JOIN products p ON p.id=m.product JOIN stores s ON s.id=m.store ${RECEIPT_TIME_JOIN} WHERE (? IS NULL OR m.store=?)) WHERE created>=? AND created<=? ORDER BY seq`,
         ...dates,
       );
       return {

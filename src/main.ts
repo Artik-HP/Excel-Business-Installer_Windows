@@ -54,7 +54,7 @@ import type { ConnectionConfig } from "./shared/connections.js";
 import { BackgroundSettings } from "./core/background.js";
 import { Licensing } from "./core/licensing.js";
 import { Updates } from "./core/updates.js";
-import { diagnosticReport } from "./core/diagnostics.js";
+import { diagnosticReport, saveDiagnosticReport } from "./core/diagnostics.js";
 import { ConnectorHub } from "./core/connectors/index.js";
 import { ConnectorStore } from "./core/connectors/store.js";
 import { connectorActions } from "./shared/connectors.js";
@@ -79,6 +79,8 @@ import {
   tableOpenFilters,
   tableSaveFilters,
 } from "./shared/dialogs.js";
+import { writeFileAtomicSync } from "./core/atomic-file.js";
+import { withRedirects } from "./core/redirect-fetch.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 /** Журнал ошибок операций; после 1 МБ переименовывается в errors.log.1, чтобы не расти бесконечно. */
@@ -89,8 +91,18 @@ function logError(key: string, message: string) {
   } catch {
     /* журнала ещё нет */
   }
-  fs.appendFileSync(file, `${new Date().toISOString()} ${key} ${message}\n`);
+  try {
+    fs.appendFileSync(file, `${new Date().toISOString()} ${key} ${message}\n`);
+  } catch (e) {
+    // Недоступный журнал не должен подменить ошибку, о которой он сообщает.
+    console.error(key, message, e);
+  }
 }
+/** Обновления и облачные файлы: GitHub и OneDrive отвечают перенаправлением, адрес которого проверяет вызывающий код. */
+const redirectingFetch = withRedirects(
+  (target, init) => net.fetch(target, init),
+  (options) => net.request(options),
+);
 let connections: Connections;
 let backgroundSettings: BackgroundSettings;
 let syncProfiles: SyncProfiles;
@@ -437,7 +449,10 @@ async function htmlToPdf(html: string): Promise<Buffer> {
   } finally {
     clearTimeout(timer);
     printer.destroy();
-    fs.rmSync(dir, { recursive: true, force: true });
+    // Страницу ещё может читать закрываемое окно печати: отказ уборки не отменяет готовый PDF.
+    await fs.promises
+      .rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
+      .catch((e) => logError("pdf.cleanup", String(e)));
   }
 }
 /** Документ → PDF: worker строит страницу, main спрашивает место сохранения и печатает. */
@@ -473,13 +488,7 @@ async function exportPdf(input: unknown): Promise<string | null> {
 /** Запись через временный файл: частично записанный PDF не появляется. */
 function writeFileAtomic(file: string, data: Buffer) {
   assertDocumentOutput(file, app.getPath("userData"), ".pdf");
-  const temp = file + "." + randomUUID() + ".tmp";
-  try {
-    fs.writeFileSync(temp, data);
-    fs.renameSync(temp, file);
-  } finally {
-    fs.rmSync(temp, { force: true });
-  }
+  writeFileAtomicSync(file, data);
 }
 /** Запрос worker: напечатать готовую страницу в PDF-файл (его путь выбрал сам сценарий). */
 async function printForWorker(request: {
@@ -832,7 +841,7 @@ else {
       args.includes("--background-worker")
     )
       return;
-    void revealUI();
+    void revealUI().catch((e) => logError("window", String(e)));
     if (win) {
       if (win.isMinimized()) win.restore();
       win.focus();
@@ -876,7 +885,7 @@ else {
         available: () => safeStorage.isEncryptionAvailable(), encrypt: value => safeStorage.encryptString(value), decrypt: value => safeStorage.decryptString(value),
       });
       connectorHub = new ConnectorHub(connectorStore, (target, init) => { assertLicensed("externalRequest"); return net.fetch(target, init); });
-      updates = new Updates(path.join(app.getPath("userData"), "updates"), brand.version, (target, init) => net.fetch(target, init), installerSignature);
+      updates = new Updates(path.join(app.getPath("userData"), "updates"), brand.version, redirectingFetch, installerSignature);
       const integrationStore = new IntegrationStore(
         path.join(app.getPath("userData"), "integrations.json"),
         {
@@ -904,7 +913,7 @@ else {
             decrypt: (bytes) => safeStorage.decryptString(bytes),
           },
         ),
-        (target, init) => { assertLicensed("externalRequest"); return net.fetch(target, init); },
+        (target, init) => { assertLicensed("externalRequest"); return redirectingFetch(target, init); },
         async (url) => {
           await shell.openExternal(url);
         },
@@ -1012,9 +1021,11 @@ else {
       );
       session.defaultSession.setPermissionCheckHandler(() => false);
       if (!headlessMode) ensureWindow();
-      ipcMain.handle(
-        "storeflow:call",
-        async (event, action: unknown, input: unknown) => {
+      const handleCall = async (
+        event: Electron.IpcMainInvokeEvent,
+        action: unknown,
+        input: unknown,
+      ) => {
           if (
             !win ||
             event.sender !== win.webContents ||
@@ -1087,7 +1098,7 @@ else {
             const saved = await dialog.showSaveDialog(win, { defaultPath: "StoreFlow-diagnostics.json", filters: [{ name: "JSON", extensions: ["json"] }] });
             if (saved.canceled || !saved.filePath) return null;
             authorize(key, parsed); if (epoch !== authorityEpoch) throw new Error("Недостаточно прав для этого действия");
-            fs.writeFileSync(saved.filePath, JSON.stringify(report, null, 2), { flag: "wx", mode: 0o600 }); return { saved: true };
+            await saveDiagnosticReport(saved.filePath, app.getPath("userData"), report); return { saved: true };
           }
           if (key === "manualOpen") {
             // В разработке appPath — корень проекта; в поставке HTML лежит рядом с EXE, за пределами ASAR.
@@ -1295,6 +1306,20 @@ else {
             logError(key, message);
             throw new Error(humanizeDbError(message) ?? message);
           }
+      };
+      // Действия, которые main выполняет сам (PDF, диагностика, облако), сообщают об отказе диска так же понятно, как worker.
+      ipcMain.handle(
+        "storeflow:call",
+        async (event, action: unknown, input: unknown) => {
+          try {
+            return await handleCall(event, action, input);
+          } catch (e) {
+            const message = e instanceof Error ? e.message : String(e);
+            const readable = humanizeDbError(message);
+            if (!readable) throw e;
+            logError(String(action), message);
+            throw new Error(readable);
+          }
         },
       );
       if (!backgroundMode) await win.loadURL(url);
@@ -1317,10 +1342,12 @@ else {
         console.log("STOREFLOW_SMOKE " + output);
         app.quit();
       } else {
-        void callWorker("auto").catch((e) => console.error("Backup:", e));
+        const backupFailed = (e: unknown) =>
+          logError("backup.auto", e instanceof Error ? e.message : String(e));
+        void callWorker("auto").catch(backupFailed);
         const timer = setInterval(
           () => {
-            void callWorker("auto").catch((e) => console.error("Backup:", e));
+            void callWorker("auto").catch(backupFailed);
           },
           60 * 60 * 1000,
         );

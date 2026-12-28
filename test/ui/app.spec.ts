@@ -421,7 +421,7 @@ test("workbook editor corrects cells, appends columns and exports an independent
   const result = new ExcelJS.Workbook();
   await result.xlsx.readFile(output);
   expect(result.worksheets[0].getCell("B2").value).toBe("Зелёный чай");
-  expect(result.worksheets[0].getCell("C2").value).toBe("11.00");
+  expect(result.worksheets[0].getCell("C2").value).toBe(11);
   expect(fs.readFileSync(original)).toEqual(before);
 });
 

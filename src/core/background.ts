@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { removeTemp, writeFileAtomicSync } from "./atomic-file.js";
 const exec = promisify(execFile);
 /** Системные программы запускаются по полному пути из System32, а не по имени (порядок поиска CreateProcess). */
 const systemExe = (name: string) =>
@@ -104,7 +105,7 @@ export class BackgroundSettings {
           "/F",
         ]);
       } finally {
-        fs.rmSync(folder, { recursive: true, force: true });
+        removeTemp(folder);
       }
     } else if (await this.taskExists()) {
       await this.command("schtasks.exe", [
@@ -115,20 +116,14 @@ export class BackgroundSettings {
       ]);
     }
     fs.mkdirSync(this.directory, { recursive: true });
-    const temp = this.file + "." + randomUUID() + ".tmp";
-    try {
-      fs.writeFileSync(
-        temp,
-        JSON.stringify({
-          enabled,
-          taskName: this.taskName,
-          executable: this.executable,
-        }),
-      );
-      fs.renameSync(temp, this.file);
-    } finally {
-      fs.rmSync(temp, { force: true });
-    }
+    writeFileAtomicSync(
+      this.file,
+      JSON.stringify({
+        enabled,
+        taskName: this.taskName,
+        executable: this.executable,
+      }),
+    );
     return this.status();
   }
 }

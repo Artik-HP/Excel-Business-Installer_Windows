@@ -38,6 +38,7 @@ import {
 } from "./attachments.js";
 import { LIMITS } from "../table/sheet.js";
 import { preserveXlsx } from "./xlsx-preserve.js";
+import { replaceFile } from "../atomic-file.js";
 
 // Изменение прикреплённого файла: модель описывает шаги, программа применяет их к исходному
 // файлу целиком (а не к сокращённому тексту, который видела модель). Исходный файл не меняется:
@@ -597,7 +598,7 @@ async function writeAtomic(file: string, data: Buffer) {
   const temp = `${file}.${randomUUID()}.tmp`;
   try {
     await fsp.writeFile(temp, data);
-    await fsp.rename(temp, file);
+    await replaceFile(temp, file);
   } finally {
     await fsp.rm(temp, { force: true });
   }

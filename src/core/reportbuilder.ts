@@ -10,6 +10,7 @@ import type {
 import { reportDefinition } from "../shared/analysis.js";
 import type { Database } from "./database.js";
 import { likePattern } from "./search-fold.js";
+import { MOVEMENT_TIME, RECEIPT_TIME_JOIN } from "./movement-time.js";
 
 // Конструктор отчётов. Поля, группировки и величины берутся ТОЛЬКО из белого списка ниже:
 // пользовательский ввод никогда не попадает в SQL как текст (только значения параметров).
@@ -149,11 +150,12 @@ const SPECS: Record<ReportDataset, Spec> = {
     },
   },
   movements: {
-    from: "FROM movements m JOIN documents d ON d.id=m.document JOIN products p ON p.id=m.product JOIN stores s ON s.id=m.store LEFT JOIN suppliers sp ON sp.id=p.supplier",
+    // День приёмки перемещения, а не отправки — как в журнале движений (src/core/movement-time.ts).
+    from: `FROM movements m JOIN documents d ON d.id=m.document JOIN products p ON p.id=m.product JOIN stores s ON s.id=m.store LEFT JOIN suppliers sp ON sp.id=p.supplier ${RECEIPT_TIME_JOIN}`,
     where: "1=1",
     dims: {
-      day: { label: "День", sql: DAY_LOCAL },
-      month: { label: "Месяц", sql: "strftime('%Y-%m',d.created,'localtime')" },
+      day: { label: "День", sql: `date(${MOVEMENT_TIME},'localtime')` },
+      month: { label: "Месяц", sql: `strftime('%Y-%m',${MOVEMENT_TIME},'localtime')` },
       store: { label: "Магазин", sql: "s.name" },
       kind: { label: "Операция", sql: "d.kind" },
       ...PRODUCT_DIMS,
@@ -182,7 +184,7 @@ const SPECS: Record<ReportDataset, Spec> = {
       supplier: "p.supplier=?",
       category: "p.category=?",
       kind: "d.kind=?",
-      created: "d.created",
+      created: `(${MOVEMENT_TIME})`,
     },
   },
   purchases: {

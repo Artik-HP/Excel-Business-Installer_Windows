@@ -49,6 +49,12 @@ describe("protected owner storage and recovery", () => {
   });
   it("does not store plaintext private material or codes in SQLite", () => { const t = setup(), row = t.desk.issue({ owner: "X", plan: "annual" })[0]; t.desk.db.exec("PRAGMA wal_checkpoint(TRUNCATE)"); const bytes = fs.readFileSync(path.join(t.directory, "licenses.sqlite")).toString(); expect(bytes).not.toContain(row.code); expect(bytes).not.toContain("PRIVATE KEY"); expect(() => t.desk.initialize()).toThrow(); });
   it("password survives restart and blocks administrative functions", () => { const t = setup(); t.desk.password("strong-test-password-2026"); t.desk.lock(); expect(() => t.desk.issue({ owner: "X", plan: "annual" })).toThrow(); expect(() => t.desk.unlock("wrong-password-2026")).toThrow(); t.desk.unlock("strong-test-password-2026"); expect(t.desk.state().locked).toBe(false); const reopened = new LicenseDesk(t.directory, t.cipher); opened.push(reopened); expect(reopened.state().locked).toBe(true); });
+  it("reports the real cause when SQLite has already cancelled the transaction", () => {
+    const t = setup();
+    const insert = "INSERT OR ROLLBACK INTO metadata VALUES('sample','1')";
+    t.desk.db.exec(insert);
+    expect(() => t.desk.transaction(() => t.desk.db.exec(insert))).toThrow("UNIQUE constraint failed");
+  });
   it("restores issuer identity, full history and licenses from authenticated encrypted backup", () => {
     const t = setup(), row = t.desk.issue({ owner: "X", plan: "lifetime" })[0];
     t.desk.transaction(() => {

@@ -6,6 +6,7 @@ import {
   resolveEncoding,
   encodeText,
 } from "./encoding.js";
+import { FileSink } from "./file-sink.js";
 
 // CSV/TSV/TXT: RFC 4180 с терпимостью к «грязным» файлам. Все значения остаются строками —
 // ведущие нули артикулов и штрихкодов сохраняются.
@@ -298,7 +299,7 @@ export function csvLine(
 }
 /** Потоковая запись: write() накапливает блок и сбрасывает на диск с учётом обратного давления. */
 export class CsvWriter {
-  private stream: fs.WriteStream;
+  private sink: FileSink;
   private block: string[] = [];
   private size = 0;
   private delimiter: string;
@@ -309,7 +310,7 @@ export class CsvWriter {
   private first = true;
   private bom: boolean;
   constructor(file: string, options: CsvWriteOptions = {}) {
-    this.stream = fs.createWriteStream(file);
+    this.sink = new FileSink(file);
     this.delimiter = options.delimiter ?? ";";
     this.neutralize = options.neutralize ?? true;
     this.decimal = options.decimal ?? ".";
@@ -333,21 +334,16 @@ export class CsvWriter {
     this.first = false;
     this.block = [];
     this.size = 0;
-    if (!this.stream.write(data))
-      await new Promise<void>((resolve) => this.stream.once("drain", resolve));
+    await this.sink.write(data);
   }
   async close() {
     await this.flush();
     if (this.first && this.bom)
-      this.stream.write(encodeText("", this.encoding, true));
-    await new Promise<void>((resolve, reject) => {
-      this.stream.once("error", reject);
-      this.stream.end(resolve);
-    });
+      await this.sink.write(encodeText("", this.encoding, true));
+    await this.sink.close();
   }
   /** Прервать запись и закрыть поток (файл удаляет вызывающий код). */
   async abort() {
-    if(this.stream.closed)return;
-    await new Promise<void>((resolve)=>{this.stream.once("close",resolve);this.stream.destroy();});
+    await this.sink.abort();
   }
 }

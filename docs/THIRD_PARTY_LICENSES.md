@@ -35,7 +35,7 @@ Electron включает Chromium и Node.js; их уведомления на�
 | dayjs | 1.11.23 | MIT |
 | duplexer2 | 0.1.4 | BSD-3-Clause |
 | end-of-stream | 1.4.5 | MIT |
-| entities | 8.1.0 | BSD-2-Clause |
+| entities | 9.0.0 | BSD-2-Clause |
 | exceljs | 4.4.0 | MIT |
 | fast-csv | 4.3.6 | MIT |
 | fast-xml-builder | 1.3.2 | MIT |
@@ -75,7 +75,7 @@ Electron включает Chromium и Node.js; их уведомления на�
 | normalize-path | 3.0.0 | MIT |
 | once | 1.4.0 | ISC |
 | pako | 1.0.11 | (MIT AND Zlib) |
-| parse5 | 8.0.1 | MIT |
+| parse5 | 8.1.1 | MIT |
 | path-expression-matcher | 1.6.2 | MIT |
 | path-is-absolute | 1.0.1 | MIT |
 | pend | 1.2.0 | MIT |

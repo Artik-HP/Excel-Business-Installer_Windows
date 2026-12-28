@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import { writeFileAtomicSync } from "./atomic-file.js";
+import { assertOutsideData } from "./connections/paths.js";
 import { z } from "zod";
 import type { DbInfo } from "../shared/system.js";
 /** Only an explicit allowlist is exported. No paths, messages, settings, rows or credentials. */
@@ -16,4 +19,12 @@ export function diagnosticReport(input: {
     license: { status: input.license.status, publicKeyConfigured: input.license.keyConfigured },
     privacy: "No credentials, file paths, customer records, logs or device identifiers included",
   };
+}
+/**
+ * Новый отчёт сохраняется в любую папку, в том числе сетевую. Замену существующего файла пользователь уже
+ * подтвердил в окне сохранения, но файлы каталога данных (база, настройки) отчёт не заменяет никогда.
+ */
+export async function saveDiagnosticReport(file: string, userData: string, report: unknown) {
+  if (fs.existsSync(file)) await assertOutsideData(file, userData);
+  writeFileAtomicSync(file, JSON.stringify(report, null, 2), { mode: 0o600 });
 }

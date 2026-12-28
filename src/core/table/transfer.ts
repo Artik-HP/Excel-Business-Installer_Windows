@@ -28,6 +28,7 @@ import { compileRule, type RowPredicate } from "./rules.js";
 import { normalizeKey, fold } from "./similarity.js";
 import { LIMITS } from "./sheet.js";
 import { fileHash, saveFileCommit, recoverFileCommit, type FileCommit } from "./file-transaction.js";
+import { replaceFile } from "../atomic-file.js";
 
 // Движок переноса. Исходные файлы никогда не изменяются; результат пишется во временный файл и
 // атомарно переименовывается. Режимы copy/move/replace работают потоком (любой размер CSV),
@@ -817,7 +818,7 @@ export async function runTransfer(
       options.output!.prepared?.(outputsDone, backup);
       for (const entry of commits) {
         if (hooks.cancelled()) throw new Error("Операция отменена");
-        await fsp.rename(entry.staged, entry.file);
+        await replaceFile(entry.staged, entry.file);
       }
       if (!options.output!.recoveryFile) await fsp.rm(recoveryFile!);
       commitSaved = false;

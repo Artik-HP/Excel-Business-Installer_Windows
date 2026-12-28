@@ -6,6 +6,7 @@ import { capabilityOf } from "../../shared/permissions.js";
 import {hasTradeStep} from "../workflow/trade.js";
 import type {Ctx} from "./types.js";
 import type {Service} from "../service.js";
+import { replaceFile } from "../atomic-file.js";
 
 const MAX_IMPORT_BYTES = 1024 * 1024;
 const tradeAllowed=(svc:Service,ctx:Ctx)=>Boolean(svc.tradeWorkflowAuthority.allowed&&ctx.callerPrincipal&&ctx.callerPrincipal===svc.tradeWorkflowAuthority.principal&&ctx.authorityEpoch===svc.tradeWorkflowAuthority.epoch&&ctx.callerCapabilities?.includes("automation")&&ctx.callerCapabilities.includes("data"));
@@ -40,7 +41,7 @@ export const workflowHandlers: Handlers = {
     const temp = ctx.file + "." + randomUUID() + ".tmp";
     try {
       await fs.writeFile(temp, content, "utf8");
-      await fs.rename(temp, ctx.file);
+      await replaceFile(temp, ctx.file);
     } finally {
       await fs.rm(temp, { force: true });
     }

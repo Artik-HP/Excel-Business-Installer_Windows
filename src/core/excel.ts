@@ -31,6 +31,7 @@ import {
   type WriteOptions,
 } from "./table/formats.js";
 import { LIMITS } from "./table/sheet.js";
+import { replaceFile } from "./atomic-file.js";
 
 // Словарь заголовков вынесен в table/aliases; экспорт сохранён для совместимости.
 export { autoMapping } from "./table/aliases.js";
@@ -534,17 +535,21 @@ export class ExcelEngine {
   }
   transform(p: z.infer<typeof actions.excelExport>) {
     const { sheet } = this.getSheet(p.token, p.sheet);
+    // Номер исходной строки остаётся при ней после отбора: по нему пользователь находит ошибку в файле.
     let rows = nativeRows(sheet)
+      .map((r, i) => ({
+        cells: [...r],
+        number: sheet.rowNumbers?.[i] ?? i + (sheet.headerRow ?? 1) + 1,
+      }))
       .filter(
-        (r) =>
+        ({ cells }) =>
           !p.filter ||
-          r.some((v) => normalizeHeader(cellText(v)).includes(normalizeHeader(p.filter))),
-      )
-      .map((r) => [...r]);
+          cells.some((v) => normalizeHeader(cellText(v)).includes(normalizeHeader(p.filter))),
+      );
     if (p.deduplicate) {
       const seen = new Set<string>();
-      rows = rows.filter((r) => {
-        const key = JSON.stringify(r);
+      rows = rows.filter(({ cells }) => {
+        const key = JSON.stringify(cells);
         if (seen.has(key)) return false;
         seen.add(key);
         return true;
@@ -553,13 +558,22 @@ export class ExcelEngine {
     if (p.pricePercent) {
       const col = sheet.headers.indexOf(p.priceColumn);
       if (col < 0) throw new Error("Выберите колонку цены");
-      rows.forEach((r) => {
-        r[col] = (
-          mulDiv(scaled(String(r[col]), 2), 100 + p.pricePercent, 100) / 100
-        ).toFixed(2);
-      });
+      for (const { cells, number } of rows) {
+        const text = cellText(cells[col]).trim();
+        if (!text) continue; // цены нет — менять нечего
+        let price: number;
+        try {
+          price = scaled(text, 2);
+        } catch {
+          throw new Error(
+            `Строка ${number}: цена «${text}» не распознана. Исправьте её или уберите изменение цены`,
+          );
+        }
+        // Число, а не текст: в XLSX по столбцу можно считать, в CSV действует выбранный десятичный знак.
+        cells[col] = mulDiv(price, 100 + p.pricePercent, 100) / 100;
+      }
     }
-    return { headers: sheet.headers, rows };
+    return { headers: sheet.headers, rows: rows.map((r) => r.cells) };
   }
   combine(p: z.infer<typeof actions.excelCombine>, second: ExcelSheet) {
     const { sheet } = this.getSheet(p.token, p.sheet);
@@ -642,7 +656,7 @@ export class ExcelEngine {
     const temp = file + "." + randomUUID() + ".tmp";
     try {
       await book.xlsx.writeFile(temp);
-      await fs.rename(temp, file);
+      await replaceFile(temp, file);
     } finally {
       await fs.rm(temp, { force: true });
     }

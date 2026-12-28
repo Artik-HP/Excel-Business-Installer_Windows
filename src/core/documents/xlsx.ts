@@ -11,6 +11,7 @@ import type {
 } from "../../shared/documents.js";
 import { label } from "./strings.js";
 import { removeStaleSiblingTemps } from "../table/stale-temps.js";
+import { replaceFile } from "../atomic-file.js";
 
 // Документ → книга XLSX: шапка, стороны, таблицы с настоящими числами (а не строками), итоги.
 const GREEN = "FF205E58";
@@ -197,7 +198,7 @@ export async function writeModelXlsx(
   try {
     await book.xlsx.writeFile(temp);
     assertDocumentOutput(file, profileDirectory, ".xlsx");
-    await fs.rename(temp, file);
+    await replaceFile(temp, file);
   } finally {
     await fs.rm(temp, { force: true });
   }

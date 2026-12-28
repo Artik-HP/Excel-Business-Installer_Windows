@@ -6,6 +6,7 @@ import { migrations, LATEST_VERSION, numericColumnsAt } from "./migrations.js";
 import { removeStaleSiblingTemps } from "./table/stale-temps.js";
 import { sortKey } from "./text-order.js";
 import { searchFold } from "./search-fold.js";
+import { replaceFile } from "./atomic-file.js";
 
 // Исходная схема (версия 1). Развитие схемы — только через migrations.ts.
 export const schema = `
@@ -223,6 +224,13 @@ export class Database {
   run(sql: string, ...params: (string | number | null)[]) {
     return this.statement(sql).run(...params);
   }
+  /**
+   * Откат после ошибки. При нехватке места или сбое диска SQLite отменяет транзакцию сам: второй ROLLBACK
+   * сообщил бы «нет активной транзакции» и скрыл от пользователя настоящую причину.
+   */
+  private rollback() {
+    if (this.db.isTransaction) this.db.exec("ROLLBACK");
+  }
   transaction<T>(fn: () => T): T {
     this.db.exec("BEGIN IMMEDIATE");
     try {
@@ -230,7 +238,7 @@ export class Database {
       this.db.exec("COMMIT");
       return value;
     } catch (e) {
-      this.db.exec("ROLLBACK");
+      this.rollback();
       throw e;
     }
   }
@@ -243,7 +251,7 @@ export class Database {
       this.db.exec("COMMIT");
       return value;
     } catch (e) {
-      this.db.exec("ROLLBACK");
+      this.rollback();
       throw e;
     }
   }
@@ -272,7 +280,7 @@ export class Database {
         this.db.exec("COMMIT");
         return value;
       } catch (e) {
-        this.db.exec("ROLLBACK");
+        this.rollback();
         throw e;
       }
     })();
@@ -301,7 +309,7 @@ export class Database {
       Database.standalone(temp);
       Database.verify(temp);
       assertDatabaseOutput(destination, databases);
-      fs.renameSync(temp, destination);
+      await replaceFile(temp, destination);
     } finally {
       for (const suffix of ["", "-wal", "-shm", "-journal"])
         fs.rmSync(temp + suffix, { force: true });

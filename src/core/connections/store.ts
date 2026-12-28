@@ -8,6 +8,7 @@ import {
   type ConnectionInfo,
 } from "../../shared/connections.js";
 import type { Cipher } from "../integrations/store.js";
+import { writeFileAtomicSync } from "../atomic-file.js";
 const tokensSchema = z.object({
   access: z.string().min(1).max(16000),
   refresh: z.string().max(16000).optional(),
@@ -55,15 +56,7 @@ export class ConnectionStore {
   }
   private write(items: Record<string, Entry>) {
     fs.mkdirSync(path.dirname(this.file), { recursive: true });
-    const temp = this.file + "." + randomUUID() + ".tmp";
-    try {
-      fs.writeFileSync(temp, JSON.stringify({ version: 1, items }, null, 2), {
-        mode: 0o600,
-      });
-      fs.renameSync(temp, this.file);
-    } finally {
-      fs.rmSync(temp, { force: true });
-    }
+    writeFileAtomicSync(this.file, JSON.stringify({ version: 1, items }, null, 2), { mode: 0o600 });
   }
   entry(id: string): Entry {
     const e = this.read()[id];

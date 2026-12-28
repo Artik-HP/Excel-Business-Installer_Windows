@@ -31,6 +31,7 @@ import type {
   TradeQuality,
   TradeRowRef,
 } from "../../shared/trading.js";
+import { replaceFile } from "../atomic-file.js";
 
 export const TRADE_LIMITS = {
   cells: 2_000_000,
@@ -653,7 +654,7 @@ export async function saveBook(output: string, book: ExcelJS.Workbook) {
   const temp = `${output}.${randomUUID()}.tmp`;
   try {
     await book.xlsx.writeFile(temp);
-    await fs.rename(temp, output);
+    await replaceFile(temp, output);
   } finally {
     await fs.rm(temp, { force: true });
   }
@@ -794,7 +795,7 @@ export async function exportOriginal(
   const temp = `${output}.${randomUUID()}.tmp`;
   try {
     await fs.writeFile(temp, outputBytes);
-    await fs.rename(temp, output);
+    await replaceFile(temp, output);
   } finally {
     await fs.rm(temp, { force: true });
   }
@@ -876,7 +877,7 @@ export async function exportFormulaCopy(
   const temp = `${output}.${randomUUID()}.tmp`;
   try {
     await fs.writeFile(temp, bytes);
-    await fs.rename(temp, output);
+    await replaceFile(temp, output);
   } finally {
     await fs.rm(temp, { force: true });
   }

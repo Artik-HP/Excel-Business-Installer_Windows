@@ -14,6 +14,7 @@ import type {
   UserRow,
 } from "../../shared/auth.js";
 import { roles, type Role } from "../../shared/permissions.js";
+import { writeFileAtomicSync } from "../atomic-file.js";
 
 // Пользователи этого компьютера: имя, роль и PIN. Лежат в каталоге данных (users.json), а не в базе:
 // смена базы (демо, восстановление из копии) не меняет и не воскрешает старые PIN-коды. PIN хранится
@@ -109,16 +110,7 @@ export class UserStore {
     }
   }
   private write(data: File) {
-    const temp = `${this.file}.${randomUUID()}.tmp`;
-    try {
-      fs.writeFileSync(temp, JSON.stringify(data, null, 2), {
-        encoding: "utf8",
-        mode: 0o600,
-      });
-      fs.renameSync(temp, this.file);
-    } finally {
-      fs.rmSync(temp, { force: true });
-    }
+    writeFileAtomicSync(this.file, JSON.stringify(data, null, 2), { mode: 0o600 });
   }
 
   get protected(): boolean {

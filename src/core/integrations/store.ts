@@ -11,6 +11,7 @@ import {
   type IntegrationInfo,
   type LlmUsage,
 } from "../../shared/integrations.js";
+import { writeFileAtomicSync } from "../atomic-file.js";
 
 /**
  * Шифрование секретов. В программе это `safeStorage` Electron (DPAPI Windows: расшифровать может
@@ -97,22 +98,7 @@ export class IntegrationStore {
     }
   }
   private write(items: Record<string, Entry>) {
-    const temp = `${this.file}.${randomUUID()}.tmp`;
-    try {
-      fs.writeFileSync(temp, JSON.stringify({ version: 1, items }, null, 2), {
-        encoding: "utf8",
-        mode: 0o600,
-      });
-      for (let attempt = 0; ; attempt++) {
-        try { fs.renameSync(temp, this.file); break; }
-        catch (error) {
-          if (attempt === 4 || !["EPERM", "EACCES", "EBUSY"].includes((error as NodeJS.ErrnoException).code ?? "")) throw error;
-          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10 * 2 ** attempt);
-        }
-      }
-    } finally {
-      fs.rmSync(temp, { force: true });
-    }
+    writeFileAtomicSync(this.file, JSON.stringify({ version: 1, items }, null, 2), { mode: 0o600 });
   }
 
   private decrypt(entry: Entry | undefined): string | null {

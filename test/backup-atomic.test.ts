@@ -53,7 +53,7 @@ it("a failed backup over an existing backup file keeps the previous backup intac
   expect(() => Database.verify(target)).not.toThrow();
   failing.on = true;
   // пользователь выбрал в диалоге то же имя («заменить»), а запись сорвалась
-  await expect(svc.execute("backup", {}, target)).rejects.toThrow(/disk is full/);
+  await expect(svc.execute("backup", {}, target)).rejects.toThrow(/Недостаточно места на диске/);
   failing.on = false;
   expect(fs.readFileSync(target).equals(before)).toBe(true);
   expect(() => Database.verify(target)).not.toThrow();
@@ -64,7 +64,7 @@ it("a failed backup to a new name leaves no file that looks like a backup", asyn
   setup();
   failing.on = true;
   const target = path.join(dir, "новая.sqlite");
-  await expect(svc.execute("backup", {}, target)).rejects.toThrow(/disk is full/);
+  await expect(svc.execute("backup", {}, target)).rejects.toThrow(/Недостаточно места на диске/);
   expect(fs.readdirSync(dir).filter((n) => n.startsWith("новая.sqlite"))).toEqual([]);
 });
 

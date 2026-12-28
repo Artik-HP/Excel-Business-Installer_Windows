@@ -28,6 +28,12 @@ export function humanizeDbError(message: string): string | null {
     return "Значение вне допустимого диапазона";
   if (/database is locked|SQLITE_BUSY/i.test(message))
     return "База данных занята другой операцией: повторите через несколько секунд";
+  if (/database or disk is full|SQLITE_FULL/i.test(message))
+    return "Недостаточно места на диске. Освободите место и повторите — операция отменена, прежние данные целы";
+  if (/disk I\/O error|SQLITE_IOERR/i.test(message))
+    return "Ошибка чтения или записи на диск. Проверьте диск и повторите — изменения не сохранены";
+  if (/attempt to write a readonly database|SQLITE_READONLY/i.test(message))
+    return "База данных доступна только для чтения. Проверьте права на папку данных и антивирус и повторите";
   return humanizeFileError(message);
 }
 
@@ -60,14 +66,25 @@ const fileMessages: Record<string, (name: string) => string> = {
   EIO: (n) =>
     `Ошибка чтения или записи диска при работе с «${n}». Проверьте диск и повторите`,
 };
+const UUID = "[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}";
+/** Собственные временные файлы и копии программы: их имена пользователю ничего не говорят. */
+const ownFile = new RegExp(
+  `\\.tmp\\b|\\.recovery\\.|[\\\\/]backups[\\\\/]|\\.${UUID}\\.(?:staged|restore)|\\.restore-${UUID}`,
+  "i",
+);
+/** «отчёт.csv.<uuid>.tmp» → «отчёт.csv»: временный файл называется по файлу, который записывал пользователь. */
+const ownSuffix = new RegExp(`(?:\\.${UUID}\\.(?:tmp|restore)|\\.restore-${UUID})$`, "i");
+const shownName = (file: string) => {
+  const name = path.basename(file).replace(ownSuffix, "");
+  return !name || ownFile.test(name) ? "файл" : name;
+};
 export function humanizeFileError(message: string): string | null {
   const code = /^(E[A-Z0-9]+): /.exec(message)?.[1];
   const make = code ? fileMessages[code] : undefined;
   if (!make) return null;
   const paths = [...message.matchAll(/'([^']+)'/g)].map((m) => m[1]);
-  const mine = paths.filter((p) => !/\.tmp\b|\.recovery\.|[\\/]backups[\\/]/i.test(p));
-  const shown = mine[0] ?? paths.at(-1) ?? "";
-  return make(shown ? path.basename(shown) : "файл");
+  const mine = paths.find((p) => !ownFile.test(p));
+  return make(mine ? path.basename(mine) : shownName(paths.at(-1) ?? ""));
 }
 
 export type BackupInfo = {

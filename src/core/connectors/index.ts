@@ -38,6 +38,10 @@ export class ConnectorHub {
     if (calls.length >= 20) throw new Error("Не более 20 запросов к одному сервису за минуту. Повторите позже");
     this.calls.set(id, [...calls, now]);
   }
+  /** The service has already answered: a busy journal file must not turn a finished action into a failure and invite a repeat. */
+  private journal(...entry: Parameters<ConnectorStore["record"]>) {
+    try { this.store.record(...entry); } catch { /* the result itself is returned to the user */ }
+  }
   async run(input: ConnectorRun): Promise<ConnectorResult> {
     const { id, operation } = input;
     const revision = this.store.revision(id);
@@ -66,13 +70,13 @@ export class ConnectorHub {
       }
       if (changed()) return stale();
       const message = operation === "test" ? "Соединение проверено. Доступ подтверждён текущим ответом сервиса" : connectorMutationOperations.has(operation) ? "Операция выполнена сервисом" : "Данные получены; показано до 100 записей, для полной истории используйте сервис";
-      this.store.record(id, { at: new Date(this.now()).toISOString(), operation, ok: true, message });
+      this.journal(id, { at: new Date(this.now()).toISOString(), operation, ok: true, message });
       return { ok: true, message, data: redactConnectorData(data, secret) };
     } catch (error) {
       if (changed()) return stale();
       // Our adapters never include server response text or fetch/exec error details.
       const message = error instanceof SyntaxError ? "Ответ сервиса не распознан" : error instanceof Error ? error.message.slice(0, 500) : "Не удалось выполнить запрос";
-      this.store.record(id, { at: new Date(this.now()).toISOString(), operation, ok: false, message });
+      this.journal(id, { at: new Date(this.now()).toISOString(), operation, ok: false, message });
       return { ok: false, message };
     }
   }

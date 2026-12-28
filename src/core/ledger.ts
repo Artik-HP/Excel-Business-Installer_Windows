@@ -22,6 +22,7 @@ import { Lots } from "./lots.js";
 import { add, mulDiv } from "./numbers.js";
 import { INCOMING_SQL, RESERVED_SQL } from "./availability.js";
 import type { z } from "zod";
+import { localDay } from "./local-day.js";
 
 /** Ссылка на изображение хранится как текст и не загружается: допускаются имена файлов и http(s). */
 function checkImageRef(value: string) {
@@ -32,10 +33,6 @@ function checkImageRef(value: string) {
   if (scheme && scheme !== "http" && scheme !== "https")
     throw new Error("Изображение: укажите имя файла или ссылку http(s)");
 }
-const localDay = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
 
 export function fingerprint(value: unknown): string {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");

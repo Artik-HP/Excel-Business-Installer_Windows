@@ -34,7 +34,8 @@ export function createLicenseServer({ engine, adminTokenHash, allowRemoteAdmin =
       if (isAdmin && !allowRemoteAdmin && !["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(remote)) throw problem("LOCAL_ADMIN_ONLY", 403);
       if (req.method === "GET" && ["/", "/web/app.js", "/web/styles.css"].includes(url.pathname)) {
         const name = url.pathname === "/" ? "index.html" : path.basename(url.pathname);
-        res.writeHead(200, { "Content-Type": name.endsWith(".js") ? "text/javascript; charset=utf-8" : name.endsWith(".css") ? "text/css; charset=utf-8" : "text/html; charset=utf-8" }); res.end(fs.readFileSync(path.join(assets, name))); return;
+        const page = fs.readFileSync(path.join(assets, name)); // read first: after the header a failure could not be answered
+        res.writeHead(200, { "Content-Type": name.endsWith(".js") ? "text/javascript; charset=utf-8" : name.endsWith(".css") ? "text/css; charset=utf-8" : "text/html; charset=utf-8" }); res.end(page); return;
       }
       if (url.pathname.startsWith("/admin/")) {
         const supplied = req.headers.authorization?.startsWith("Bearer ") ? req.headers.authorization.slice(7) : "";

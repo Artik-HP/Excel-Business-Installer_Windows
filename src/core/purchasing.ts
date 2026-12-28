@@ -27,6 +27,7 @@ import {
   type ReorderItem,
   type SupplierOffer,
 } from "./reorder.js";
+import { localDay } from "./local-day.js";
 
 // Закупки: расчёт заказа, заказы поставщикам с жизненным циклом, приёмка, сверка с накладной,
 // сравнение цен поставщиков. Складские проводки выполняет Ledger (приёмка = обычное поступление),
@@ -38,10 +39,6 @@ const ORDER_SELECT = `SELECT po.id,po.number,po.supplier,s.name supplierName,po.
   COALESCE((SELECT SUM((l.price*l.received+500)/1000) FROM purchase_lines l WHERE l.purchase=po.id),0) receivedValue
   FROM purchase_orders po JOIN suppliers s ON s.id=po.supplier JOIN stores st ON st.id=po.store`;
 
-const localDay = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
 
 type PlanInput = z.output<typeof actions.purchasePlan>;
 type SaveInput = z.output<typeof actions.purchaseSave>;

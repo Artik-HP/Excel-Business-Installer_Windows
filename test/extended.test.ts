@@ -92,7 +92,7 @@ it("filters and adjusts prices with exact rounding in exported copy", async () =
     priceColumn: "Цена",
     pricePercent: 10,
   });
-  expect(r.rows).toEqual([["A", "Чай", "1.38"]]);
+  expect(r.rows).toEqual([["A", "Чай", 1.38]]);
   expect(svc.excel.getSheet(p.token, p.sheet).sheet.rows[0][2]).toBe("1.25");
 });
 it("compares and merges compatible tables and rejects duplicate keys", async () => {

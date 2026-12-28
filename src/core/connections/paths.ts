@@ -9,6 +9,10 @@ export async function assertConnectionFile(file: string, userData: string) {
     file.slice(path.parse(file).root.length).includes(":")
   )
     throw new Error("Нужен обычный локальный файл");
+  return assertOutsideData(file, userData);
+}
+/** The data folder holds the DB, settings and secrets: an export must never replace a file there. Network folders are fine. */
+export async function assertOutsideData(file: string, userData: string) {
   const directory = await fs.realpath(path.dirname(file));
   const canonical = await fs
     .realpath(file)

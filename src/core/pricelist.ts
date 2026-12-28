@@ -24,6 +24,7 @@ import { Matcher, type CatalogItem } from "./table/matching.js";
 import { fold, nameKey, normalizeKey } from "./table/similarity.js";
 import { applyMarkup, resolveMarkup, type MarkupRule } from "./markup.js";
 import { mulDiv, scaled } from "./numbers.js";
+import { localDay } from "./local-day.js";
 
 // Импорт прайс-листов поставщиков. Файл разбирается в сеанс (анализ), пользователь проверяет
 // сопоставление и изменения, затем применяет. Нечёткое совпадение никогда не применяется само:
@@ -84,10 +85,6 @@ const currencyWords: Record<string, PriceCurrency> = {
   "₽": "RUB",
   руб: "RUB",
   "руб.": "RUB",
-};
-const localDay = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 
 /** Ключ псевдонима: код поставщика или название без порядка слов. */
@@ -344,6 +341,20 @@ export class Pricelists {
     const base = this.base();
     const rateDate = o.rateDate ?? localDay();
     const fallbackCurrency = o.currency || supplier.currency || base;
+    // Курс вручную относится к одной валюте: к валюте прайса, а если строк в ней нет — к единственной иностранной
+    // валюте строк. Остальные валюты берут курс из таблицы: цена в евро не считается по курсу доллара.
+    const manualCurrency = (() => {
+      if (!o.rate) return "";
+      const used = new Set<string>();
+      for (const row of sheet.rows) {
+        if (!(row[col.price] ?? "").trim()) continue;
+        const text = col.currency >= 0 ? (row[col.currency] ?? "").trim() : "";
+        const c = text ? currencyWords[fold(text)] : fallbackCurrency;
+        if (c && c !== base) used.add(c);
+      }
+      if (used.has(fallbackCurrency)) return fallbackCurrency;
+      return used.size === 1 ? [...used][0] : "";
+    })();
     // Курс для каждой валюты считается один раз; ошибка (нет курса) помечает только её строки.
     const rateCache = new Map<
       string,
@@ -353,7 +364,11 @@ export class Pricelists {
       let r = rateCache.get(currency);
       if (!r) {
         try {
-          r = this.rateFor(currency, rateDate, o.rate);
+          r = this.rateFor(
+            currency,
+            rateDate,
+            currency === manualCurrency ? o.rate : undefined,
+          );
         } catch (e) {
           r = e instanceof Error ? e : new Error(String(e));
         }
@@ -581,7 +596,9 @@ export class Pricelists {
     const sources = new Set<string>();
     for (const [, r] of rateCache)
       if (!(r instanceof Error)) sources.add(r.source);
-    const main = rateOf(fallbackCurrency);
+    // Введённый курс показывается с той валютой, к которой он применён.
+    if (manualCurrency && !rateCache.has(fallbackCurrency)) session.currency = manualCurrency;
+    const main = rateOf(session.currency);
     if (!(main instanceof Error)) {
       session.rate = main.rate;
       session.rateSource = main.source;
@@ -954,15 +971,18 @@ export class Pricelists {
     const costGoes =
       s.options.costMode === "all" ||
       (s.options.costMode === "primary" && product.supplier === s.supplier.id);
-    if (costGoes && product.cost !== price) {
+    if (costGoes) {
       const next = { ...product, cost: price };
-      changes.push({
-        product: id,
-        field: "cost",
-        old: product.cost,
-        next: price,
-      });
-      summary.costs++;
+      if (product.cost !== price) {
+        changes.push({
+          product: id,
+          field: "cost",
+          old: product.cost,
+          next: price,
+        });
+        summary.costs++;
+      }
+      // Розница пересчитывается и при прежней закупочной цене: предпросмотр обещает её по действующей наценке.
       if (s.options.recalcRetail) {
         const rule = resolveMarkup(rules, product, s.supplier.id);
         if (rule) {
@@ -979,7 +999,8 @@ export class Pricelists {
           }
         }
       }
-      this.ledger.saveProductInside(next, source);
+      if (next.cost !== product.cost || next.price !== product.price)
+        this.ledger.saveProductInside(next, source);
     }
     // Подтверждённое вручную соответствие запоминается: в следующем прайсе строка найдётся сама.
     if (item.method === "manual" || item.status === "suggested") {

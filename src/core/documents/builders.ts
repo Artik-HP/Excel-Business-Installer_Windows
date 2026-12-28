@@ -27,6 +27,7 @@ import type { ReportBuilder } from "../reportbuilder.js";
 import { code128, encodeRetail } from "./barcode.js";
 import type { Fmt } from "./format.js";
 import { label, type DocKey } from "./strings.js";
+import { localDay } from "../local-day.js";
 
 // Сборка моделей документов из данных программы. Здесь нет разметки: модель описывает содержание,
 // а превью, PDF и XLSX получают её через render.ts и xlsx.ts.
@@ -131,8 +132,7 @@ const slug = (s: string) =>
     .trim();
 /** Имя файла по умолчанию: номер или «Название-ГГГГ-ММ-ДД». */
 export function fileName(model: DocModel, now: Date): string {
-  const day = now.toISOString().slice(0, 10);
-  return slug(model.number || `${model.title}-${day}`);
+  return slug(model.number || `${model.title}-${localDay(now)}`);
 }
 
 // ---------- заказ поставщику ----------

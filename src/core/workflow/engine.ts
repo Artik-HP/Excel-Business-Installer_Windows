@@ -28,6 +28,7 @@ import { STABLE_MS } from "./timing.js";
 import {hasTradeStep,readTradeInput,assertTradeFolders,cleanupTradeTemps} from "./trade.js";
 import { FolderTrust } from "./trust.js";
 import { humanizeDbError } from "../errors.js";
+import { localDay } from "../local-day.js";
 import { fitText } from "../../shared/text-fit.js";
 
 // Движок автоматизации: расписание, наблюдение за папками, очередь запусков (по одному), повторы,
@@ -790,6 +791,7 @@ export class WorkflowEngine {
     if (!this.svc.licensed) return;
     if (this.disposed || this.svc.demo || this.db.pending) return;
     this.expire(now);
+    this.releaseRetries(now);
     this.fireSchedules(now);
     this.pollFolders(now);
     this.prune(now);
@@ -807,6 +809,13 @@ export class WorkflowEngine {
         this.text("expired", { days: APPROVAL_TTL_DAYS }),
       );
   }
+  /** Повтор шага ждёт не больше часа. Более поздняя отметка — след спешивших часов: она остановила бы весь сценарий. */
+  private releaseRetries(now: Date) {
+    this.db.run(
+      "UPDATE workflow_runs SET run_after=NULL WHERE status='queued' AND run_after>?",
+      iso(new Date(now.getTime() + 3_660_000)),
+    );
+  }
   private fireSchedules(now: Date) {
     for (const row of this.db.all<WorkflowDbRow>(
       "SELECT * FROM workflows WHERE enabled=1",
@@ -818,6 +827,20 @@ export class WorkflowEngine {
       // Пока предыдущий запуск не закончился или ждёт подтверждения, новый не ставится.
       if (this.unfinished(row.id)) continue;
       const last = row.last_fired ? new Date(row.last_fired) : null;
+      // Часы Windows ушли вперёд и потом исправлены: отметка из «будущего» остановила бы сценарий до той даты.
+      // Ежедневный сценарий с отметкой сегодняшнего дня уже выполнен сегодня и завтра продолжит сам.
+      if (
+        last &&
+        last.getTime() > now.getTime() + 60_000 &&
+        (t.kind === "interval" || localDay(last) > localDay(now))
+      ) {
+        this.db.run(
+          "UPDATE workflows SET last_fired=? WHERE id=?",
+          iso(now),
+          row.id,
+        );
+        continue;
+      }
       const due =
         t.kind === "interval"
           ? intervalDue(now, last, t.minutes)
@@ -991,14 +1014,51 @@ export class WorkflowEngine {
       runLimit,
       KEEP_RUNS,
     );
-    this.db.run(
-      "DELETE FROM workflow_files WHERE seen<?",
-      iso(new Date(now.getTime() - 120 * DAY)),
-    );
+    this.pruneFileMarks(iso(new Date(now.getTime() - 120 * DAY)));
     this.db.run(
       "DELETE FROM notifications WHERE is_read=1 AND created<?",
       runLimit,
     );
+  }
+
+  /**
+   * Старая отметка «файл обработан» удаляется, только когда самого файла в папке уже нет. Иначе сценарий принял бы
+   * давно лежащий файл за новый и выполнился бы для него ещё раз. Недоступная папка ничего не доказывает.
+   */
+  private pruneFileMarks(before: string) {
+    for (const { workflow } of this.db.all<{ workflow: string }>(
+      "SELECT DISTINCT workflow FROM workflow_files WHERE seen<?",
+      before,
+    )) {
+      let present = new Set<string>();
+      const row = this.db.one<WorkflowDbRow>(
+        "SELECT * FROM workflows WHERE id=?",
+        workflow,
+      );
+      const trigger = row && parseDef(row.def)?.trigger;
+      if (trigger?.kind === "folder")
+        try {
+          present = new Set(
+            this.listFiles(
+              this.folderPath(trigger.folder),
+              trigger.pattern,
+            ).map((f) => f.key),
+          );
+        } catch {
+          continue;
+        }
+      for (const { key } of this.db.all<{ key: string }>(
+        "SELECT key FROM workflow_files WHERE workflow=? AND seen<?",
+        workflow,
+        before,
+      ))
+        if (!present.has(key))
+          this.db.run(
+            "DELETE FROM workflow_files WHERE workflow=? AND key=?",
+            workflow,
+            key,
+          );
+    }
   }
 
   // ---------- выполнение ----------

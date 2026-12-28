@@ -17,6 +17,8 @@ import type {
   XyzClass,
 } from "../shared/analysis.js";
 import type { Database } from "./database.js";
+import { localDay } from "./local-day.js";
+import { MOVEMENT_TIME, RECEIPT_TIME_JOIN } from "./movement-time.js";
 
 // Аналитические расчёты по продажам, остаткам и движениям. Только чтение. Деньги — копейки,
 // количества — тысячные доли, проценты — сотые доли процента (целые), поэтому итоги точны.
@@ -35,10 +37,6 @@ const DAY = 24 * 3600 * 1000;
 /** Отношение a/b в сотых долях процента; null, если b ≤ 0. */
 const ratioBp = (a: number, b: number): number | null =>
   b > 0 ? Math.round((a / b) * 10000) : null;
-const localDay = (iso: string) => {
-  const d = new Date(iso);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
 const dayNumber = (day: string) => {
   const [y, m, d] = day.split("-").map(Number);
   return Math.floor(Date.UTC(y, m - 1, d) / DAY);
@@ -155,8 +153,8 @@ export class Analysis {
       `SELECT p.id product,date(d.created,'localtime') day,SUM(${SIGN}*l.qty) qty ${SALES} GROUP BY p.id,day`,
       ...args(p),
     );
-    let startDay = p.from ? localDay(p.from) : "";
-    const endDay = p.to ? localDay(p.to) : localDay(new Date().toISOString());
+    let startDay = p.from ? localDay(new Date(p.from)) : "";
+    const endDay = p.to ? localDay(new Date(p.to)) : localDay();
     if (!startDay)
       startDay = daily.reduce((m, r) => (!m || r.day < m ? r.day : m), "");
     const bucketOf = (day: string): number => {
@@ -252,7 +250,8 @@ export class Analysis {
       opening: number;
       closing: number;
     }>(
-      `SELECT m.product,COALESCE(SUM(CASE WHEN d.created<? THEN m.value ELSE 0 END),0) opening,COALESCE(SUM(CASE WHEN d.created<=? THEN m.value ELSE 0 END),0) closing FROM movements m JOIN documents d ON d.id=m.document WHERE (? IS NULL OR m.store=?) GROUP BY m.product`,
+      // Товар перемещения лежит у получателя с приёмки, а не с отправки: иначе остаток на начало и конец расходился бы с журналом.
+      `SELECT m.product,COALESCE(SUM(CASE WHEN ${MOVEMENT_TIME}<? THEN m.value ELSE 0 END),0) opening,COALESCE(SUM(CASE WHEN ${MOVEMENT_TIME}<=? THEN m.value ELSE 0 END),0) closing FROM movements m JOIN documents d ON d.id=m.document ${RECEIPT_TIME_JOIN} WHERE (? IS NULL OR m.store=?) GROUP BY m.product`,
       p.from ?? "0000",
       p.to ?? "9999",
       p.store ?? null,
@@ -347,7 +346,7 @@ export class Analysis {
          SELECT l.product product,MAX(d.created) at FROM lines l JOIN documents d ON d.id=l.document
          WHERE d.kind='sale' AND (? IS NULL OR d.store=?) GROUP BY l.product),
        last_move AS (
-         SELECT m.product product,MAX(d.created) at FROM movements m JOIN documents d ON d.id=m.document
+         SELECT m.product product,MAX(${MOVEMENT_TIME}) at FROM movements m JOIN documents d ON d.id=m.document ${RECEIPT_TIME_JOIN}
          WHERE (? IS NULL OR m.store=?) GROUP BY m.product)
        SELECT p.id product,p.sku,p.name,COALESCE(p.category,'') category,b.qty,b.value,s.at lastSale,v.at lastMovement
        FROM products p

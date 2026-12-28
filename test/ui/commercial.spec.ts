@@ -31,6 +31,30 @@ test("a failed installer restores editing after the real save-and-quit preparati
   await expect.poll(() => page.evaluate(() => document.documentElement.inert)).toBe(false);
   expect((await call<{ items: unknown[] }>("backupCenterList")).items.length).toBeGreaterThan(0);
 });
+test("an update downloads through the GitHub redirect in the real Electron network stack", async () => {
+  const payload = Buffer.from("synthetic installer");
+  const requested: string[] = [];
+  const server = http.createServer((req, res) => {
+    requested.push(req.url!);
+    if (req.url!.includes("/download/")) { res.writeHead(302, { location: "https://release-assets.githubusercontent.com/fixture" }); res.end(); }
+    else res.end(payload);
+  });
+  await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
+  try {
+    // Only host names are replaced: the redirect is handled by Electron itself, nothing leaves this computer.
+    await app.evaluate(({ app, net }, fixture) => {
+      const version = app.getVersion().split(".").map(Number); version[2]++;
+      const next = version.join("."), prefix = "https://github.com/Artik-HP/Excel-Business-Installer_Windows/releases/";
+      const local = (url: string) => fixture.base + new URL(url).pathname;
+      const fetch = net.fetch.bind(net), request = net.request.bind(net);
+      net.fetch = async (url, init) => String(url).endsWith("/releases/latest") ? new Response(JSON.stringify({ tag_name: "v" + next, draft: false, prerelease: false, published_at: new Date().toISOString(), body: "Synthetic fixture", html_url: prefix + "tag/v" + next, assets: [{ id: 1, name: `StoreFlow-Setup-${next}.exe`, size: fixture.size, digest: "sha256:" + fixture.hash, browser_download_url: prefix + "download/v" + next + "/fixture.exe" }] })) : fetch(local(String(url)), init);
+      net.request = options => request(typeof options === "string" ? local(options) : { ...options, url: local(options.url!) });
+    }, { base: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, hash: createHash("sha256").update(payload).digest("hex"), size: payload.length });
+    await call("updateCheck");
+    expect(await call("updateDownload", { asset: 1 })).toMatchObject({ bytes: payload.length });
+    expect(requested.at(-1)).toBe("/fixture");
+  } finally { server.closeAllConnections(); await new Promise<void>(resolve => server.close(() => resolve())); }
+});
 test("model catalogue and usage cross main IPC using the real Electron network stack", async () => {
   const server = http.createServer((_req, res) => { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify({ data: [{ id: "synthetic-model", name: "Synthetic model", pricing: { prompt: "0.000001", completion: "0.000002" } }] })); });
   await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));

@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { connectorConfigSchema, connectorIds, type ConnectorId, type ConnectorInfo, type ConnectorLog, type ConnectorConfig } from "../../shared/connectors.js";
 import type { Cipher } from "../integrations/store.js";
+import { writeFileAtomicSync } from "../atomic-file.js";
 
 const logSchema = z.object({ at: z.string(), operation: z.string(), ok: z.boolean(), message: z.string().max(500) }).strict();
 const entrySchema = z.object({ enabled: z.boolean(), config: connectorConfigSchema, revision: z.string().uuid().optional(), secret: z.string().max(16000).optional(), lastCheck: logSchema.nullable(), log: z.array(logSchema).max(200) }).strict();
@@ -23,17 +24,7 @@ export class ConnectorStore {
   }
   private write(entries: Partial<Record<ConnectorId, Entry>>) {
     fs.mkdirSync(path.dirname(this.file), { recursive: true });
-    const temp = `${this.file}.${randomUUID()}.tmp`;
-    try {
-      fs.writeFileSync(temp, JSON.stringify({ version: 1, entries }, null, 2), { mode: 0o600, flag: "wx" });
-      for (let attempt = 0; ; attempt++) {
-        try { fs.renameSync(temp, this.file); break; }
-        catch (error) {
-          if (attempt === 4 || !["EPERM", "EACCES", "EBUSY"].includes((error as NodeJS.ErrnoException).code ?? "")) throw error;
-          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10 * 2 ** attempt);
-        }
-      }
-    } finally { fs.rmSync(temp, { force: true }); }
+    writeFileAtomicSync(this.file, JSON.stringify({ version: 1, entries }, null, 2), { mode: 0o600 });
   }
   private entry(id: ConnectorId): Entry { return this.read()[id] ?? { enabled: false, config: connectorConfigSchema.parse({}), lastCheck: null, log: [] }; }
   secret(id: ConnectorId): string | null {

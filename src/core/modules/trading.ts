@@ -29,6 +29,7 @@ import { compareTradeSession, readTradeSession, writeTradeSession } from "../tra
 import { TradeRecoveryStore } from "../trading/recovery.js";
 import { demandHistory } from "../trading/demand-history.js";
 import {previewTransferDrafts,createTransferDrafts,listTransferDrafts,postTransferDrafts,cancelTransferDrafts,existingTransferDraft} from "../trading/ledger-drafts.js";
+import { replaceFile } from "../atomic-file.js";
 
 const stores = new WeakMap<Service, TradeRecoveryStore>();
 function recoveryStore(svc:Service) {
@@ -488,7 +489,7 @@ export const tradingHandlers: Handlers = {
     const temp = `${ctx.file}.${randomUUID()}.tmp`;
     try {
       await fs.writeFile(temp, JSON.stringify(input.recipe, null, 2), "utf8");
-      await fs.rename(temp, ctx.file);
+      await replaceFile(temp, ctx.file);
     } finally {
       await fs.rm(temp, { force: true });
     }

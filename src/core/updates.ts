@@ -4,6 +4,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import type { UpdateDownload, UpdateRelease } from "../shared/updates.js";
 import type { FetchLike } from "./integrations/http.js";
+import { replaceFileSync } from "./atomic-file.js";
 
 const MAX_INSTALLER = 700 * 1024 * 1024;
 const OWN_CACHE = /^(?:sf-update-[a-f0-9]{64}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})\.exe$/;
@@ -93,7 +94,9 @@ export class Updates {
     const release = this.release; const asset = release?.assets.find(a => a.id === id);
     if (!asset || !release?.available || !asset.sha256) throw new Error("Сначала проверьте релиз: требуется новый установщик с SHA-256 от GitHub");
     this.downloading = true;
-    const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 180000);
+    const controller = new AbortController(); let timer: NodeJS.Timeout | undefined;
+    // The limit is silence, not total time: a slow connection may need longer than any fixed limit for the installer.
+    const alive = () => { clearTimeout(timer); timer = setTimeout(() => controller.abort(), 60000); };
     const cached = path.join(this.directory, `sf-update-${asset.sha256}.exe`);
     const downloadId = [...this.downloads.values()].find(v => v.file === cached)?.id ?? randomUUID();
     let file: string | undefined;
@@ -118,7 +121,7 @@ export class Updates {
       file = path.join(this.directory, `${downloadId}.exe`);
       let url = release.urls.get(id)!; let response: Response | undefined;
       for (let hop = 0; hop <= 5; hop++) {
-        response = await this.request(url, controller.signal);
+        alive(); response = await this.request(url, controller.signal);
         if (![301, 302, 303, 307, 308].includes(response.status)) break;
         const location = response.headers.get("location"); await response.body?.cancel();
         if (!location || hop === 5) throw new Error("Некорректное перенаправление загрузки");
@@ -129,16 +132,18 @@ export class Updates {
       if (!response?.ok || !response.body) throw new Error("Не удалось загрузить установщик");
       const reader = response.body.getReader(); const fd = fs.openSync(file, "wx", 0o600);
       const hash = createHash("sha256"); let size = 0;
-      try { for (;;) { const chunk = await reader.read(); if (chunk.done) break;
+      const failed = () => new Error(controller.signal.aborted ? "Истекло время проверки или загрузки обновления" : "Сервер обновлений недоступен");
+      try { for (;;) { alive(); const chunk = await reader.read().catch(() => { throw failed(); }); if (chunk.done) break;
         size += chunk.value.length;
         if (size > asset.bytes || size > MAX_INSTALLER) throw new Error("Размер установщика не совпадает с релизом");
         hash.update(chunk.value); fs.writeFileSync(fd, chunk.value);
       } fs.fsyncSync(fd); } finally { fs.closeSync(fd); await reader.cancel().catch(() => {}); }
+      clearTimeout(timer);
       const sha256 = hash.digest("hex");
       if (size !== asset.bytes || sha256 !== asset.sha256) throw new Error("SHA-256 или размер установщика не совпадает: файл удалён");
       const signature = await this.signature(file);
       const result: UpdateDownload = { id: downloadId, name: asset.name, bytes: size, sha256, ...signature };
-      fs.renameSync(file, cached);
+      replaceFileSync(file, cached); // the antivirus is usually still scanning a fresh installer
       this.downloads.set(downloadId, { ...result, file: cached }); file = undefined; return result;
     } finally { clearTimeout(timer); this.downloading = false; if (file) fs.rmSync(file, { force: true }); }
   }

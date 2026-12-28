@@ -77,7 +77,7 @@ it("refuses a changed queued input and leaves its replacement untouched",async()
   expect(c.svc.workflow.detail(r.id).status).toBe("failed");expect(sha(c.file)).toBe(replacement);expect(fs.readdirSync(c.output)).toEqual([]);
 });
 it.each(["open","rename","link"] as const)("preserves input and retries the same run after an injected %s failure",async(operation)=>{
-  const c=await setup(),source=sha(c.file);const spy=vi.spyOn(fsp,operation).mockRejectedValueOnce(Object.assign(new Error("synthetic IO failure"),{code:operation==="link"?"ENOSPC":"EACCES"}));
+  const c=await setup(),source=sha(c.file);const spy=vi.spyOn(fsp,operation).mockRejectedValueOnce(Object.assign(new Error("synthetic IO failure"),{code:operation==="open"?"EACCES":"ENOSPC"}));
   const {run:r}=await run(c);expect(r.status).toBe("failed");expect(sha(c.file)).toBe(source);expect(fs.readdirSync(c.output)).toEqual([]);spy.mockRestore();
   c.svc.workflow.retryTrade(r.id);await c.svc.workflow.settle();expect(c.svc.workflow.detail(r.id).status).toBe("done");expect(fs.readdirSync(c.output).filter(n=>n.endsWith(".xlsx"))).toHaveLength(1);expect(sha(c.file)).toBe(source);
 });

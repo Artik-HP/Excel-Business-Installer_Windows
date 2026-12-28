@@ -18,6 +18,7 @@ import {
   openTradeFiles,
   type TradeSession,
 } from "./workbook.js";
+import { replaceFile } from "../atomic-file.js";
 
 export const SESSION_LIMITS = {
   manifest: 1024 * 1024,
@@ -352,7 +353,7 @@ export async function writePreparedTradeSession(
     } finally {
       await file.close();
     }
-    await fs.rename(temporary, output);
+    await replaceFile(temporary, output);
   } finally {
     if (created) await fs.rm(temporary, { force: true });
   }

@@ -8,6 +8,7 @@ import { z } from "zod";
 import { Database } from "./database.js";
 import type { Service } from "./service.js";
 import { backupPolicy, type BackupPolicy, type BackupComponent, type BackupEntry, type BackupList, type BackupPreview, type BackupRestoreResult } from "../shared/backups.js";
+import { removeTemp, replaceFileSync, writeFileAtomicSync } from "./atomic-file.js";
 
 const MiB = 1024 * 1024;
 const MAX_ARCHIVE = 256 * MiB;
@@ -79,7 +80,7 @@ export class BackupCenter {
     if (input) {
       const checked = backupPolicy.parse(input);
       const previous = this.policyState();
-      this.writeJson(this.policyFile, { ...previous, policy: checked });
+      writeFileAtomicSync(this.policyFile, JSON.stringify({ ...previous, policy: checked }, null, 2), { mode: 0o600 });
       return checked;
     }
     return this.policyState().policy;
@@ -98,13 +99,6 @@ export class BackupCenter {
       throw new Error("Настройки резервных копий повреждены или недоступны; исходный файл сохранён");
     }
   }
-  private writeJson(target: string, value: unknown) {
-    const temp = target + "." + randomUUID() + ".tmp";
-    try {
-      fs.writeFileSync(temp, JSON.stringify(value, null, 2), { flag: "wx", mode: 0o600 });
-      fs.renameSync(temp, target);
-    } finally { fs.rmSync(temp, { force: true }); }
-  }
   list(): BackupList {
     this.directoryReady();
     const items: BackupEntry[] = [];
@@ -115,7 +109,10 @@ export class BackupCenter {
       items.push({ id: name, created: stat.mtime.toISOString(), bytes: stat.size, automatic: OWN_AUTO.test(name), format: name.endsWith(".sfbackup") ? "bundle" : "sqlite" });
     }
     items.sort((a, b) => b.created.localeCompare(a.created) || a.id.localeCompare(b.id));
-    return { items, totalBytes: items.reduce((n, item) => n + item.bytes, 0), policy: this.policy(), lastError: this.lastError };
+    // Damaged schedule settings must not hide existing copies: the list opens with defaults and names the problem.
+    let policy = backupPolicy.parse({}), lastError = this.lastError;
+    try { policy = this.policy(); } catch (error) { lastError = error instanceof Error ? error.message : String(error); }
+    return { items, totalBytes: items.reduce((n, item) => n + item.bytes, 0), policy, lastError };
   }
   private preferences(database: DatabaseSync) {
     const values: Record<string, string> = {};
@@ -189,7 +186,7 @@ export class BackupCenter {
       // The public filename appears only after round-trip CRC/SHA/schema/ledger verification.
       const checked = await this.readFile(staged);
       this.release(checked);
-      fs.renameSync(staged, target);
+      replaceFileSync(staged, target);
       this.svc.ledger.audit("backup.checkpoint.create", id, { files: selected.length, automatic });
       this.lastError = null;
       const stat = fs.statSync(target);
@@ -198,7 +195,8 @@ export class BackupCenter {
       this.lastError = this.safeError(error);
       throw error;
     } finally {
-      if (work) fs.rmSync(work, { recursive: true, force: true });
+      // The archive is already published or the real error is on its way: a held temp folder must not replace either.
+      if (work) removeTemp(work);
       this.inFlight = false;
     }
   }
@@ -296,9 +294,9 @@ export class BackupCenter {
         if (manifest.kind !== kind || manifest.schema !== schema) throw new Error("Сведения манифеста не соответствуют базе данных");
       } finally { db.close(); }
       return { manifest, bytes, hash: sha(bytes), entries, database, temporary: work };
-    } catch (error) { fs.rmSync(work, { recursive: true, force: true }); throw error; }
+    } catch (error) { removeTemp(work); throw error; }
   }
-  private release(value: ReadBackup) { fs.rmSync(value.temporary, { recursive: true, force: true }); }
+  private release(value: ReadBackup) { removeTemp(value.temporary); }
   async verify(id: string) {
     const value = await this.readFile(this.archive(id));
     try { return { ok: true as const, id, sha256: value.hash, checkedAt: new Date(this.now()).toISOString() }; }
@@ -385,7 +383,7 @@ export class BackupCenter {
       this.lastError = null;
       return { restored: chosen, archiveCreated: value.manifest.created, restoredAt: new Date(this.now()).toISOString(), rollback, recoveredFiles };
     } catch (error) {
-      if (recovered) fs.rmSync(recovered, { recursive: true, force: true });
+      if (recovered) removeTemp(recovered);
       this.lastError = this.safeError(error);
       throw error;
     } finally { if (value) this.release(value); this.inFlight = false; }
@@ -394,10 +392,12 @@ export class BackupCenter {
   async automatic() {
     const state = this.policyState();
     const kind = this.kind;
-    if (!state.policy.enabled || this.inFlight || this.now() - state.lastAutomatic[kind] < state.policy.intervalHours * 3600000) return null;
+    // A mark from the future means the computer clock was ahead: it must not stop recovery points until that date.
+    const elapsed = this.now() - state.lastAutomatic[kind];
+    if (!state.policy.enabled || this.inFlight || (elapsed >= 0 && elapsed < state.policy.intervalHours * 3600000)) return null;
     const entry = await this.create([], true);
     const current = this.policyState();
-    this.writeJson(this.policyFile, { policy: current.policy, lastAutomatic: { ...current.lastAutomatic, [kind]: this.now() } });
+    writeFileAtomicSync(this.policyFile, JSON.stringify({ policy: current.policy, lastAutomatic: { ...current.lastAutomatic, [kind]: this.now() } }, null, 2), { mode: 0o600 });
     await this.prune();
     return entry;
   }

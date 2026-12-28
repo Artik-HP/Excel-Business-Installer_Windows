@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import { z } from "zod";
 import {
   integrationActions,
@@ -9,6 +9,7 @@ import {
 import type { IntegrationStore } from "./store.js";
 import { httpPost, type FetchLike } from "./http.js";
 import { TELEGRAM_API, fitTelegramText, telegramTokenOk } from "./providers.js";
+import { writeFileAtomicSync } from "../atomic-file.js";
 
 type Command = z.output<typeof integrationActions.telegramRead>;
 const chat = z.object({ id: z.number().int().safe() });
@@ -220,19 +221,7 @@ export class TelegramCommands {
         }
         offset = update.update_id + 1;
         fs.mkdirSync(this.directory, { recursive: true });
-        const temp = `${state}.${randomUUID()}.tmp`,
-          fd = fs.openSync(temp, "wx");
-        try {
-          fs.writeFileSync(fd, JSON.stringify({ offset }));
-          fs.fsyncSync(fd);
-        } finally {
-          fs.closeSync(fd);
-        }
-        try {
-          fs.renameSync(temp, state);
-        } finally {
-          fs.rmSync(temp, { force: true });
-        }
+        writeFileAtomicSync(state, JSON.stringify({ offset }));
       }
     } catch (error) {
       // Never include a transport exception or URL containing the token in a log.

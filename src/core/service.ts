@@ -39,6 +39,8 @@ import { likePattern } from "./search-fold.js";
 import { TRANSIT_LIST_LIMIT } from "../shared/limits.js";
 import { parseDecimalSetting, resolveDecimal } from "./table/csv.js";
 import { BackupCenter } from "./backup-center.js";
+import { removeTemp, replaceFileSync, writeFileAtomicSync } from "./atomic-file.js";
+import { localDay } from "./local-day.js";
 
 const catalogFilter =
   "(storeflow_fold(name) LIKE ? ESCAPE '\\' OR storeflow_fold(sku) LIKE ? ESCAPE '\\' OR storeflow_fold(barcode) LIKE ? ESCAPE '\\') AND (?='' OR category=?)";
@@ -333,9 +335,8 @@ export class Service {
       const directory = path.join(this.directory, "access-recovery");
       fs.mkdirSync(directory, { recursive: true });
       const file = this.accessDraftFiles.get(p.section) ?? path.join(directory, "form-" + Date.now() + "-" + randomUUID().slice(0, 8) + ".json");
-      const temporary = file + "." + randomUUID() + ".tmp";
-      try { fs.writeFileSync(temporary, JSON.stringify(p, null, 2), { flag: "wx", mode: 0o600 }); fs.renameSync(temporary, file); this.accessDraftFiles.set(p.section, file); }
-      finally { fs.rmSync(temporary, { force: true }); }
+      writeFileAtomicSync(file, JSON.stringify(p, null, 2), { mode: 0o600 });
+      this.accessDraftFiles.set(p.section, file);
       return { file };
     }
     if (action === "licenseActivate") { const status = this.access?.activate((parsed as { code: string }).code); this.workflow.pump(); return status; }
@@ -571,8 +572,12 @@ export class Service {
         );
         this.db.close();
         const file = path.join(this.directory, "demo.sqlite");
-        fs.renameSync(file, file + ".previous-" + randomUUID());
-        this.open();
+        try {
+          replaceFileSync(file, file + ".previous-" + randomUUID());
+        } finally {
+          // Если файл занят и очистка не удалась, программа продолжает работать с прежней базой.
+          this.open();
+        }
         this.seedDemo();
         return null;
       }
@@ -637,9 +642,9 @@ export class Service {
       let originalMoved = false;
       try {
         this.db.close();
-        fs.renameSync(target, previous);
+        replaceFileSync(target, previous);
         originalMoved = true;
-        fs.renameSync(staged, target);
+        replaceFileSync(staged, target);
         this.open();
         replacementOpen = true;
         this.ledger.audit("backup.restore", target, { rollback });
@@ -654,8 +659,14 @@ export class Service {
         let originalRestored = !originalMoved;
         if (fs.existsSync(previous)) {
           if (fs.existsSync(target))
-            fs.renameSync(target, target + ".failed-" + randomUUID());
-          fs.renameSync(previous, target);
+            replaceFileSync(target, target + ".failed-" + randomUUID());
+          try {
+            replaceFileSync(previous, target);
+          } catch {
+            // Занятый файл не переименовать, но прочитать обычно можно. Без базы на прежнем месте программа
+            // осталась бы закрытой, а при следующем запуске создала бы новую пустую.
+            fs.copyFileSync(previous, target, fs.constants.COPYFILE_EXCL);
+          }
           originalRestored = true;
         }
         this.open();
@@ -668,18 +679,34 @@ export class Service {
       return rollback;
     } finally {
       for (const suffix of ["", "-wal", "-shm"])
-        fs.rmSync(staged + suffix, { force: true });
+        removeTemp(staged + suffix);
     }
   }
+  /**
+   * Точки восстановления центра копий и ежедневная копия независимы: сбой одной не отменяет другую.
+   * Ошибка сообщается после того, как выполнены обе.
+   */
   async automaticBackup() {
-    await this.backupCenter.automatic();
+    const errors: unknown[] = [];
+    for (const step of [
+      () => this.backupCenter.automatic(),
+      () => this.dailyBackup(),
+    ])
+      try {
+        await step();
+      } catch (error) {
+        errors.push(error);
+      }
+    if (errors.length) throw errors[0];
+  }
+  private async dailyBackup() {
     const auto = this.db.one<{ value: string }>(
       "SELECT value FROM settings WHERE key='autoBackup'",
     )?.value;
     const last = this.db.one<{ value: string }>(
       "SELECT value FROM settings WHERE key='lastAutoBackup'",
     )?.value;
-    if (auto !== "daily" || last === new Date().toISOString().slice(0, 10))
+    if (auto !== "daily" || last === localDay())
       return;
     const dir = path.join(this.directory, "backups");
     fs.mkdirSync(dir, { recursive: true });
@@ -692,7 +719,7 @@ export class Service {
     this.db.run(
       "INSERT INTO settings VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
       "lastAutoBackup",
-      new Date().toISOString().slice(0, 10),
+      localDay(),
     );
     this.pruneAutomaticBackups(dir);
   }

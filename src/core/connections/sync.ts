@@ -5,6 +5,7 @@ import { z } from "zod";
 import type { SyncProfile, SyncRunResult } from "../../shared/connections.js";
 import type { Connections } from "./index.js";
 import { assertConnectionFile } from "./paths.js";
+import { writeFileAtomicSync } from "../atomic-file.js";
 const profile = z.object({
   id: z.string().uuid(),
   connection: z.string().uuid(),
@@ -40,13 +41,7 @@ export class SyncProfiles {
     }
   }
   private write(rows: Stored[]) {
-    const temp = this.file + "." + randomUUID() + ".tmp";
-    try {
-      fs.writeFileSync(temp, JSON.stringify(rows, null, 2), { mode: 0o600 });
-      fs.renameSync(temp, this.file);
-    } finally {
-      fs.rmSync(temp, { force: true });
-    }
+    writeFileAtomicSync(this.file, JSON.stringify(rows, null, 2), { mode: 0o600 });
   }
   list(): SyncProfile[] {
     return this.read().map((p) => ({

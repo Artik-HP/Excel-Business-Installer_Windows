@@ -1024,11 +1024,11 @@ describe("Folder trigger", () => {
     const c = setup();
     const { dir, wf } = watch(c);
     await tick(c, SECOND);
-    // очередь забита (200 запусков ждут своего времени): новый файл некуда поставить
+    // очередь забита (200 запусков ждут повтора, он бывает не позже чем через час): новый файл некуда поставить
     for (let i = 0; i < 200; i++) insertRun(c, wf, "queued");
     c.svc.db.run(
       "UPDATE workflow_runs SET run_after=? WHERE status='queued'",
-      at(30, 10).toISOString(),
+      at(14, 10, 50).toISOString(),
     );
     drop(dir, "ждёт.csv");
     await tick(c, SECOND);

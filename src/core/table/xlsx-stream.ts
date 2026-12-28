@@ -477,6 +477,11 @@ export class StreamingWorkbook {
     this.strings?.close();
     this.sharedMemory = null;
     this.zip.close();
-    if (this.temp) fs.rmSync(this.temp, { recursive: true, force: true });
+    if (!this.temp) return;
+    try {
+      fs.rmSync(this.temp, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 });
+    } catch {
+      /* Индекс строк ещё держит антивирус: книга уже прочитана, отказ уборки не должен отменить результат. */
+    }
   }
 }

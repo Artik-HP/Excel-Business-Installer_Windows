@@ -5,6 +5,7 @@ import { allowedWithoutLicense, TRIAL_MS, type LicenseStatus } from "../shared/l
 import { brand } from "../shared/brand.js";
 import { capabilityOf } from "../shared/permissions.js";
 import type { Action } from "../shared/contracts.js";
+import { writeFileAtomicSync } from "./atomic-file.js";
 
 type Payload = { product: "StoreFlow"; version: 1 | 2; id: string; owner: string; issuedAt: string; expiresAt?: string | null; plan?: string; seats?: number; features?: string[]; leaseUntil?: string; deviceId?: string; maxVersion?: string | null };
 type RecordData = { version: 1; started: number; lastSeen: number; code?: string; deviceId?: string; denied?: boolean; activatedAt?: number };
@@ -88,22 +89,11 @@ export class Licensing {
     const contents = JSON.stringify({ data: this.data, checksum: digest(JSON.stringify(this.data)) });
     let failed = false;
     for (const file of this.options.files) {
-      const temp = file + "." + randomUUID() + ".tmp";
       try {
         fs.mkdirSync(path.dirname(file), { recursive: true });
-        const fd = fs.openSync(temp, "wx", 0o600);
-        try { fs.writeFileSync(fd, contents); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
         // Same bounded Windows sharing-violation policy as LocalRegistry; never delete the old anchor.
-        for (let attempt = 0; ; attempt++) {
-          try { fs.renameSync(temp, file); break; }
-          catch (error) {
-            const code = (error as NodeJS.ErrnoException).code ?? "";
-            if (attempt === 4 || !["EPERM", "EACCES", "EBUSY"].includes(code)) throw error;
-            Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10 * 2 ** attempt);
-          }
-        }
+        writeFileAtomicSync(file, contents, { mode: 0o600 });
       } catch { failed = true; }
-      finally { try { fs.rmSync(temp, { force: true }); } catch { /* Preserve the original write outcome; only our temp may remain. */ } }
     }
     this.problem = failed;
     this.lastFlush = this.clock();
