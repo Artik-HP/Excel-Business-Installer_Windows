@@ -69,22 +69,16 @@ jobs:
         run: node scripts/audit-msi.cjs "${{ github.workspace }}\release-msi"
       - name: NSIS and MSI install, shortcuts and uninstall (disposable runner)
         if: ${{ !cancelled() && steps.build_msi.outcome == 'success' }}
-        # Leave time to collect diagnostics if the native wizard or installer stalls.
+        # The step limit alone did not stop a hung installer (Jan 2, 2027: the job ran into its 75 minutes and lost its log),
+        # so the script below keeps its own limit, records where it stopped and ends the step itself.
         timeout-minutes: 12
         shell: pwsh
         run: |
           $msi = Get-ChildItem -LiteralPath release-msi -Filter '*.msi' | Select-Object -First 1
           if (-not $msi) { throw 'MSI artifact missing' }
-          $evidence = New-Item -ItemType Directory -Force "$PWD\installer-evidence"
-          $env:SF_GUI_TRACE = Join-Path $evidence.FullName 'wizard-trace.log'
-          Start-Transcript -LiteralPath (Join-Path $evidence.FullName 'verify-release.log') | Out-Null
-          try {
-            .\scripts\verify-release.ps1 -BuildDir "$PWD\release" -Msi $msi.FullName -ShotDir $evidence.FullName
-            $result = $LASTEXITCODE
-          } finally {
-            Stop-Transcript | Out-Null
-          }
-          exit $result
+          $env:SF_GUI_TRACE = Join-Path $PWD 'installer-evidence\wizard-trace.log'
+          .\scripts\verify-release-ci.ps1 -BuildDir "$PWD\release" -Msi $msi.FullName -ShotDir "$PWD\installer-evidence"
+          exit $LASTEXITCODE
       - name: SHA-256
         shell: pwsh
         run: Get-FileHash release\*.exe -Algorithm SHA256 | Format-Table -AutoSize
